@@ -1,0 +1,37 @@
+name: Create What-If Stickman Video
+on:
+  push:
+    branches: [main]
+    paths:
+      - "videos/**"
+      - "render.py"
+      - ".github/workflows/render-video.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install rendering tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-dejavu-core
+          python -m pip install --upgrade pip
+          pip install pillow edge-tts
+      - name: Render Slovak stickman video
+        run: python render.py
+      - name: Upload MP4 and thumbnail
+        uses: actions/upload-artifact@v4
+        with:
+          name: what-if-video-${{ github.run_number }}
+          path: |
+            dist/what-if-15-energy-drinks-sk.mp4
+            dist/thumbnail.jpg
+          if-no-files-found: error
+          retention-days: 30
