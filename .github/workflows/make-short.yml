@@ -1,0 +1,68 @@
+name: Make What-If Short (EN + SK)
+on:
+  schedule:
+    - cron: "17 4 * * *"        # 1x daily (~05:17 Bratislava in winter)
+  workflow_dispatch:
+    inputs:
+      topic:
+        description: "Optional topic, e.g. What if you ate 1 kg of ketchup? (empty = AI picks)"
+        required: false
+        default: ""
+permissions:
+  contents: write
+concurrency: make-short
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      GOOGLE_TTS_KEY: ${{ secrets.GOOGLE_TTS_KEY }}
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      TG_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TG_CHAT: ${{ secrets.TELEGRAM_CHAT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - name: Install
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libcairo2-dev pkg-config
+          pip install -q pycairo cairosvg numpy scipy edge-tts
+          mkdir -p ~/.local/share/fonts && cp studio/fonts/*.ttf ~/.local/share/fonts/ && fc-cache -f >/dev/null
+      - name: Twemoji cache
+        id: tw
+        uses: actions/cache@v4
+        with: { path: studio/twemoji, key: twemoji-v1 }
+      - name: Twemoji download
+        if: steps.tw.outputs.cache-hit != 'true'
+        run: |
+          git clone -q --depth 1 --filter=blob:none --sparse https://github.com/jdecked/twemoji studio/twemoji
+          cd studio/twemoji && git sparse-checkout set assets/svg
+      - name: Write script (topic + EN + SK)
+        env:
+          TOPIC: ${{ github.event.inputs.topic }}
+        run: python3 studio/writer.py script.json --topic "$TOPIC"
+      - name: Render once, dub twice
+        run: |
+          SLUG=$(python3 -c "import json;print(json.load(open('script.json'))['slug'])")
+          echo "SLUG=$SLUG" >> $GITHUB_ENV
+          python3 studio/make_short.py script.json out
+          cp script.json out/${SLUG}_script.json
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: short-${{ env.SLUG }}
+          path: out/*.*
+          retention-days: 14
+      - name: Send to Telegram
+        if: env.TG_TOKEN != ''
+        run: python3 studio/telegram.py script.json out
+      - name: Remember topic
+        run: |
+          python3 -c "import json;print(json.load(open('script.json'))['topic'])" >> topics_done.txt
+          git config user.name "stickman-bot" && git config user.email "bot@users.noreply.github.com"
+          git add topics_done.txt && git commit -qm "topic done: ${{ env.SLUG }}" && git push -q
+      - name: Telegram alert on failure
+        if: failure() && env.TG_TOKEN != ''
+        run: curl -s "https://api.telegram.org/bot$TG_TOKEN/sendMessage" --data-urlencode chat_id="$TG_CHAT" --data-urlencode text="❌ Stickman Short zlyhal: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" >/dev/null

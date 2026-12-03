@@ -1,0 +1,4 @@
+studio/twemoji
+out/
+__pycache__/
+*.pyc

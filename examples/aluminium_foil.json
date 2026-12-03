@@ -1,0 +1,30 @@
+{
+ "topic": "What if you ate aluminium foil?",
+ "slug": "aluminium_foil",
+ "title_en": "What If You Ate Aluminium Foil? 🌯",
+ "title_sk": "Čo ak zješ alobal? 🌯",
+ "hook_en": "He ate the FOIL",
+ "hook_sk": "Zjedol ALOBAL",
+ "thumb_en": "He ate FOIL",
+ "thumb_sk": "Zjedol ALOBAL",
+ "desc_en": "Our stickman ate a whole roll of aluminium foil. Here is what happens inside your body. Don't try this at home.",
+ "desc_sk": "Náš panáčik zjedol celý alobal. Takto to vyzerá v tvojom tele. Neskúšaj to doma.",
+ "hashtags_en": "#whatif #stickman #shorts #funny #science #animation",
+ "hashtags_sk": "#cobybolo #panacik #shorts #vtipne #veda #animacia",
+ "beats": [
+  {"en": "What happens if you eat a whole roll of aluminium foil?", "sk": "Čo sa stane, ak zješ celý alobal?", "action": "intro", "prop": "🌯"},
+  {"en": "Your burrito came wrapped in foil, and you were way too hungry.", "sk": "Burrito bolo v alobale a ty si bol príliš hladný.", "action": "think", "prop": "🌯"},
+  {"en": "So you just bite into everything. Crunch!", "sk": "Tak hryzieš do všetkého naraz. Chrum!", "action": "eat", "prop": "🌯"},
+  {"en": "Biting foil with a metal filling can give you a tiny electric zap.", "sk": "Ak máš kovovú plombu, alobal ťa môže v ústach kopnúť.", "action": "shock", "prop": "⚡"},
+  {"en": "You swallow it anyway.", "sk": "Aj tak to prehltneš.", "action": "gulp", "prop": "🪙"},
+  {"en": "Your stomach acid can't digest aluminium foil.", "sk": "Žalúdočná kyselina alobal nestrávi.", "action": "xray", "prop": "🪙"},
+  {"en": "Small smooth pieces usually just pass through and come out the other end.", "sk": "Malé hladké kúsky väčšinou len prejdú celým telom von.", "action": "toilet", "prop": "🧻"},
+  {"en": "But a big crumpled ball with sharp edges is a real problem.", "sk": "Ale veľká pokrčená guľa s ostrými hranami je problém.", "action": "sick", "prop": "🪙"},
+  {"en": "It can scratch you inside or even get stuck in your gut.", "sk": "Môže ťa zvnútra poškriabať alebo sa zaseknúť v črevách.", "action": "hot", "prop": "🪙"},
+  {"en": "Then you need a doctor and an X-ray.", "sk": "Vtedy potrebuješ lekára a röntgen.", "action": "doctor", "prop": "🩻"},
+  {"en": "In the worst case, it has to be removed in hospital.", "sk": "V najhoršom prípade ho musia vybrať v nemocnici.", "action": "hospital", "prop": "🏥"},
+  {"en": "So no, foil is not a snack. Don't try this!", "sk": "Takže nie, alobal nie je jedlo. Neskúšaj to!", "action": "warning", "prop": "🌯"},
+  {"en": "Unwrap first, then eat. Your belly says thank you.", "sk": "Najprv rozbaľ, potom jedz. Tvoje brucho ďakuje.", "action": "happy", "prop": "🌯"},
+  {"en": "Follow for more crazy what ifs!", "sk": "Sleduj ma pre ďalšie šialené čo-keby!", "action": "outro", "prop": "🌯"}
+ ]
+}
