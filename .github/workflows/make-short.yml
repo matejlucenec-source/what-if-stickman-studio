@@ -76,6 +76,7 @@ jobs:
           retention-days: 14
       - name: Send to Telegram
         if: env.TG_TOKEN != ''
+        continue-on-error: true
         run: python3 studio/telegram.py script.json out
       - name: Remember topic
         run: |
