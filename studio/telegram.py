@@ -14,7 +14,13 @@ def post(method, fields, files=()):
     try: print(method, json.load(urllib.request.urlopen(req, timeout=300)).get('ok'))
     except Exception as e: print(method, 'failed', e)
 
-s = json.load(open(sys.argv[1])); od = sys.argv[2]; chat = os.environ['TG_CHAT']
+s = json.load(open(sys.argv[1])); od = sys.argv[2]; chat = os.environ.get('TG_CHAT', '').strip()
+if not chat:   # no chat id given: take it from the last message sent to the bot
+    up = json.load(urllib.request.urlopen(f"https://api.telegram.org/bot{os.environ['TG_TOKEN']}/getUpdates", timeout=60)).get('result', [])
+    ids = [(u.get('message') or u.get('my_chat_member') or {}).get('chat', {}).get('id') for u in up]
+    ids = [i for i in ids if i]
+    if not ids: sys.exit('TELEGRAM_CHAT_ID missing: send any message to your bot first, then run again')
+    chat = str(ids[-1]); print('chat id found automatically')
 dur = json.load(open(os.path.join(od, 'result.json')))['duration']
 for l, flag in (('en', '🇬🇧'), ('sk', '🇸🇰')):
     v = os.path.join(od, f"{s['slug']}_{l}.mp4"); th = os.path.join(od, f"{s['slug']}_{l}_thumb.jpg")
