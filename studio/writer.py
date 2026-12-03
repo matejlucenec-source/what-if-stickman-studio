@@ -34,16 +34,19 @@ Rules:
 - Never give instructions how to do something dangerous. Include one clear "don't try this" beat near the end.
 - No gore, no suicide, no drugs, no sexual content, nothing that mocks real people. Family friendly humour.
 - 12 to 15 beats; each beat is ONE short spoken sentence, max 14 words (EN). Total about 40-55 seconds.
-- Beat 1 is the hook (action intro). The last beat asks viewers to follow for more crazy what-ifs (action outro).
+- Beat 1 is the COLD OPEN: the most extreme consequence first, as a shocking statement (e.g. "This guy ate 1 kg of marshmallows. Look at his stomach!").
+  Beat 2 starts with "Let's rewind." and the story goes from the start.
+- "main_draw": an English description of the main object to draw (e.g. "a big pile of white fluffy marshmallows").
+  Any beat may have "draw": a different concrete object to show in that beat (e.g. "a glass of water", "a toothbrush"). Max 4 different draws. The last beat asks viewers to follow for more crazy what-ifs (action outro).
 - Each beat has an "action" from this list: ACTIONS, and a single emoji "prop" that shows the thing (the food/object).
   "stat" also needs "count" (how many props to show, 3-30). Use a varied sequence: intro, think, eat, gulp, xray ... warning, outro.
 - "sk" is a natural, fluent Slovak translation (correct grammar and cases, not word by word, informal "ty"), similar length.
 Return ONLY JSON:
-{"topic": "What if you ate ...?", "slug": "short_snake_case", "title_en": "<=60 chars, with 1 emoji", "title_sk": "...",
+{"topic": "What if you ate ...?", "main_draw": "...", "slug": "short_snake_case", "title_en": "<=60 chars, with 1 emoji", "title_sk": "...",
  "hook_en": "3-5 WORDS on screen", "hook_sk": "...", "thumb_en": "2-4 words", "thumb_sk": "2-4 words",
  "desc_en": "2 sentences + 'Don't try this at home.'", "desc_sk": "...",
  "hashtags_en": "#whatif #stickman ... (6)", "hashtags_sk": "#cobybolo ... (6)",
- "beats": [{"en": "...", "sk": "...", "action": "...", "prop": "🍅", "count": 0}]}""".replace('ACTIONS', ', '.join(ACTIONS))
+ "beats": [{"en": "...", "sk": "...", "action": "...", "prop": "🍅", "count": 0, "draw": ""}]}""".replace('ACTIONS', ', '.join(ACTIONS))
 
 def main():
     out = sys.argv[1]; topic = None

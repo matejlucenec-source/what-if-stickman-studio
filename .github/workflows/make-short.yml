@@ -43,6 +43,12 @@ jobs:
         run: |
           git clone -q --depth 1 --filter=blob:none --sparse https://github.com/jdecked/twemoji studio/twemoji
           cd studio/twemoji && git sparse-checkout set assets/svg
+      - name: Prop pictures cache
+        uses: actions/cache@v4
+        with:
+          path: studio/prop_cache
+          key: props-${{ github.run_id }}
+          restore-keys: props-
       - name: Write script (topic + EN + SK)
         env:
           TOPIC: ${{ github.event.inputs.topic }}

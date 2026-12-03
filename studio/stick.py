@@ -32,7 +32,13 @@ def emoji_surface(e, px):
     import io
     return cairo.ImageSurface.create_from_png(io.BytesIO(png))
 
+STICKERS = {}   # 'img:<n>' -> cairo surface of an AI-drawn prop (see props.py)
+
 def emoji(cr, e, x, y, size, rot=0.0, alpha=1.0):
+    if e in STICKERS:   # concrete drawn object, keep its aspect ratio, fit into size x size
+        s = STICKERS[e]; w, h = s.get_width(), s.get_height(); k = size * 1.25 / max(w, h)
+        cr.save(); cr.translate(x, y); cr.rotate(rot); cr.scale(k, k); cr.translate(-w / 2, -h / 2)
+        cr.set_source_surface(s, 0, 0); cr.get_source().set_filter(cairo.FILTER_GOOD); cr.paint_with_alpha(alpha); cr.restore(); return
     s = emoji_surface(e, max(8, int(size)))
     if s is None: return
     cr.save(); cr.translate(x, y); cr.rotate(rot); cr.translate(-size / 2, -size / 2)
@@ -143,11 +149,14 @@ def draw_stickman(cr, x, y, s, pose, face='normal', t=0.0, mouth=0.0, tint=(1, 1
     if xray:   # see-through belly: an oval window showing the stomach and what is inside
         bx, by = (hip[0] + neck[0]) / 2, (hip[1] + neck[1]) / 2 + s * 0.04
         ell(cr, bx, by, s * 0.17, s * 0.15); cr.set_source_rgba(0.25, 0.75, 0.95, 0.25); cr.fill_preserve(); stroke(cr, lw * 0.5, (0.2, 0.6, 0.9, 1))
-        ell(cr, bx + s * 0.02, by, s * 0.11, s * 0.08); cr.set_source_rgba(*hx(xray.get('color', '#ff8fa3'))); cr.fill_preserve(); stroke(cr, lw * 0.5)
+        sw = xray.get('swell', 1.0)
+        ell(cr, bx + s * 0.02, by, s * 0.11 * sw, s * 0.08 * sw); cr.set_source_rgba(*hx(xray.get('color', '#ff8fa3'))); cr.fill_preserve(); stroke(cr, lw * 0.5)
         if xray.get('prop'):
-            for k in range(xray.get('n', 3)):
-                a = t * 2 + k * 2.1
-                emoji(cr, xray['prop'], bx + s * 0.02 + math.cos(a) * s * 0.045, by + math.sin(a) * s * 0.03, s * 0.07, a)
+            n = xray.get('n', 3)
+            for k in range(n):   # props tumbling inside the stomach (golden-angle spread fills the oval)
+                rr = math.sqrt((k + 0.5) / n) * 0.8; a = k * 2.399 + t * 0.6
+                emoji(cr, xray['prop'], bx + s * 0.02 + math.cos(a) * rr * s * 0.1 * sw, by + math.sin(a) * rr * s * 0.07 * sw,
+                      s * (0.07 if n <= 4 else 0.05) * sw, math.sin(t * 3 + k) * 0.4)
         if xray.get('bubbles'):
             for k in range(5):
                 u = (t * 0.8 + k / 5) % 1.0
