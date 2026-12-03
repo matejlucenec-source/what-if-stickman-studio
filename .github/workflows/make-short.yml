@@ -1,7 +1,5 @@
 name: Make What-If Short (EN + SK)
 on:
-  schedule:
-    - cron: "17 4 * * *"        # 1x daily (~05:17 Bratislava in winter)
   push:
     branches: [main]
     paths: ["requests/**.json", "requests/**.txt"]      # ChatGPT (or you) adds requests/<name>.json -> one Short

@@ -1,3 +1,5 @@
+> **Presunuté:** stickman videá sa teraz vyrábajú v repozitári realistic-cartoon-video-studio (priečinok `stickman/`, návod STICKMAN.md), kde sú všetky kľúče. Tento repozitár už sám nič nevyrába.
+
 # What If? Stickman Studio
 
 Plne animované stickman Shorts (9:16, 1080x1920) typu „Čo ak zješ alobal?“. Bez grafickej karty, všetko beží zadarmo na GitHub Actions.
