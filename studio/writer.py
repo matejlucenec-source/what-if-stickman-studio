@@ -48,6 +48,19 @@ Return ONLY JSON:
 def main():
     out = sys.argv[1]; topic = None
     if '--topic' in sys.argv: topic = sys.argv[sys.argv.index('--topic') + 1].strip() or None
+    if '--fill' in sys.argv:   # a ready script (e.g. written by ChatGPT): just clean it up, no AI call
+        s = json.load(open(sys.argv[sys.argv.index('--fill') + 1], encoding='utf8'))
+        beats = [b for b in s['beats'] if b.get('en')]
+        for b in beats:
+            b.setdefault('sk', b['en'])
+            if b.get('action') not in ACTIONS: b['action'] = 'think'
+            b['prop'] = (b.get('prop') or '❓').strip()[:4]; b['count'] = int(b.get('count') or 0)
+        beats[0]['action'] = 'intro'; beats[-1]['action'] = 'outro'; s['beats'] = beats
+        s.setdefault('topic', s.get('title_en', 'What if?'))
+        for k in ('title', 'hook', 'thumb', 'desc', 'hashtags'):
+            s.setdefault(k + '_sk', s.get(k + '_en', ''))
+        s['slug'] = re.sub(r'[^a-z0-9_]+', '_', (s.get('slug') or s['topic']).lower()).strip('_')[:40] or 'what_if'
+        json.dump(s, open(out, 'w', encoding='utf8'), ensure_ascii=False, indent=1); print('script (ready) ->', out); return
     done = done_topics()
     if not topic:
         ask = ('Invent ONE new, extremely clickable, absurd but safe-to-watch topic for the channel, in the style of "What if you ate aluminium foil?", '

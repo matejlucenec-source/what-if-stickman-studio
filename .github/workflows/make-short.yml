@@ -2,6 +2,9 @@ name: Make What-If Short (EN + SK)
 on:
   schedule:
     - cron: "17 4 * * *"        # 1x daily (~05:17 Bratislava in winter)
+  push:
+    branches: [main]
+    paths: ["requests/**.json", "requests/**.txt"]      # ChatGPT (or you) adds requests/<name>.json -> one Short
   workflow_dispatch:
     inputs:
       topic:
@@ -23,6 +26,7 @@ jobs:
       TG_CHAT: ${{ secrets.TELEGRAM_CHAT_ID }}
     steps:
       - uses: actions/checkout@v4
+        with: { fetch-depth: 2 }
       - uses: actions/setup-python@v5
         with: { python-version: "3.11" }
       - name: Install
@@ -42,7 +46,22 @@ jobs:
       - name: Write script (topic + EN + SK)
         env:
           TOPIC: ${{ github.event.inputs.topic }}
-        run: python3 studio/writer.py script.json --topic "$TOPIC"
+        run: |
+          REQ=""
+          if [ "${{ github.event_name }}" = "push" ]; then
+            REQ=$(git diff --name-only --diff-filter=AM HEAD~1 HEAD -- requests | grep -E '\.(json|txt)$' | tail -1 || true)
+          fi
+          if [ -n "$REQ" ]; then
+            echo "request: $REQ"
+            if python3 -c "import json,sys;d=json.load(open(sys.argv[1]));sys.exit(0 if d.get('beats') else 1)" "$REQ" 2>/dev/null; then
+              python3 studio/writer.py script.json --fill "$REQ"
+            else
+              T=$(python3 -c "import json,sys;p=sys.argv[1];print(json.load(open(p)).get('topic','') if p.endswith('.json') else open(p).read().strip())" "$REQ")
+              python3 studio/writer.py script.json --topic "$T"
+            fi
+          else
+            python3 studio/writer.py script.json --topic "$TOPIC"
+          fi
       - name: Render once, dub twice
         run: |
           SLUG=$(python3 -c "import json;print(json.load(open('script.json'))['slug'])")
