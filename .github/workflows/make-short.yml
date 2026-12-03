@@ -65,4 +65,5 @@ jobs:
           git add topics_done.txt && git commit -qm "topic done: ${{ env.SLUG }}" && git push -q
       - name: Telegram alert on failure
         if: failure() && env.TG_TOKEN != ''
-        run: curl -s "https://api.telegram.org/bot$TG_TOKEN/sendMessage" --data-urlencode chat_id="$TG_CHAT" --data-urlencode text="❌ Stickman Short zlyhal: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" >/dev/null
+        run: |
+          curl -s "https://api.telegram.org/bot$TG_TOKEN/sendMessage" --data-urlencode chat_id="$TG_CHAT" --data-urlencode text="❌ Stickman Short zlyhal: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" >/dev/null
