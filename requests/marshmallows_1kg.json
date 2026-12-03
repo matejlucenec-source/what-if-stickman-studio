@@ -1,0 +1,100 @@
+{
+  "topic": "What if you ate 1 kg of marshmallows?",
+  "slug": "marshmallows_1kg",
+  "title_en": "What If You Ate 1 KG of Marshmallows? ☁️",
+  "title_sk": "Čo ak zješ 1 kg marshmallow? ☁️",
+  "hook_en": "1 KG OF MARSHMALLOWS",
+  "hook_sk": "1 KG MARSHMALLOW",
+  "thumb_en": "He ate 1 KG",
+  "thumb_sk": "Zjedol 1 KG",
+  "desc_en": "A mountain of marshmallows sounds fun until your stomach gets involved. Find out what all that sugar and fluff could do. Don't try this at home.",
+  "desc_sk": "Hora marshmallow vyzerá nevinne, kým sa neozve žalúdok. Pozri sa, čo s tebou môže urobiť toľko cukru a sladkej peny. Neskúšaj to doma.",
+  "hashtags_en": "#whatif #stickman #shorts #funny #science #animation",
+  "hashtags_sk": "#cobybolo #panacik #shorts #vtipne #veda #animacia",
+  "beats": [
+    {
+      "en": "What happens if you eat one whole kilogram of marshmallows?",
+      "sk": "Čo sa stane, keď zješ celý kilogram marshmallow?",
+      "action": "intro",
+      "prop": "☁️"
+    },
+    {
+      "en": "You open the bag, and a fluffy mountain appears.",
+      "sk": "Otvoríš vrecko a pred tebou sa zjaví sladká hora.",
+      "action": "think",
+      "prop": "🛍️"
+    },
+    {
+      "en": "You grab a handful. Then another. Terrible idea.",
+      "sk": "Naberieš si hrsť. Potom ďalšiu. To nebol dobrý nápad.",
+      "action": "eat",
+      "prop": "✋"
+    },
+    {
+      "en": "They melt into a sticky, sugary mouthful.",
+      "sk": "V ústach sa zmenia na lepkavú cukrovú masu.",
+      "action": "gulp",
+      "prop": "😋"
+    },
+    {
+      "en": "Your body starts breaking the sugar down for energy.",
+      "sk": "Tvoje telo začne cukor spracúvať a získavať z neho energiu.",
+      "action": "xray",
+      "prop": "⚡"
+    },
+    {
+      "en": "But that's a huge amount of sweet food at once.",
+      "sk": "Lenže naraz je to obrovské množstvo sladkostí.",
+      "action": "shock",
+      "prop": "🍬"
+    },
+    {
+      "en": "Your stomach may feel painfully full and uncomfortable.",
+      "sk": "Žalúdok môže byť nepríjemne plný a môže ťa bolieť.",
+      "action": "sick",
+      "prop": "🤢"
+    },
+    {
+      "en": "All that sugar can leave you feeling thirsty.",
+      "sk": "Po takom množstve cukru môžeš byť poriadne smädný.",
+      "action": "hot",
+      "prop": "🥵"
+    },
+    {
+      "en": "You reach for water, but the marshmallow mountain remains.",
+      "sk": "Siahneš po vode, no sladká hora stále čaká.",
+      "action": "run",
+      "prop": "🥤"
+    },
+    {
+      "en": "Your teeth also won't thank you for the sugar overload.",
+      "sk": "Ani tvoje zuby sa z tej cukrovej nálože nepotešia.",
+      "action": "doctor",
+      "prop": "🦷"
+    },
+    {
+      "en": "A balanced meal suddenly sounds much more exciting.",
+      "sk": "Zrazu znie obyčajné vyvážené jedlo oveľa lákavejšie.",
+      "action": "happy",
+      "prop": "🥗"
+    },
+    {
+      "en": "One kilogram is not a snack-sized portion. Seriously.",
+      "sk": "Jeden kilogram nie je porcia na maškrtenie. Fakt nie.",
+      "action": "warning",
+      "prop": "⚠️"
+    },
+    {
+      "en": "Don't try this at home!",
+      "sk": "Neskúšaj to doma!",
+      "action": "warning",
+      "prop": "🚫"
+    },
+    {
+      "en": "Follow for more crazy what ifs!",
+      "sk": "Sleduj ma pre ďalšie šialené čo-keby!",
+      "action": "outro",
+      "prop": "☁️"
+    }
+  ]
+}
