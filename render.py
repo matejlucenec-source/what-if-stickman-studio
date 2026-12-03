@@ -159,7 +159,7 @@ def scene_frame(idx,local,span,caption):
 def main():
  audio=OUT/"narration.mp3"
  text=" ".join(P)
- subprocess.run(["python","-m","edge_tts","--voice",VOICE,"--rate","-4%","--text",text,"--write-media",str(audio)],check=True)
+ subprocess.run(["python","-m","edge_tts","--voice",VOICE,"--rate=-4%","--text",text,"--write-media",str(audio)],check=True)
  dur=float(subprocess.check_output(["ffprobe","-v","error","-show_entries","format=duration","-of","default=noprint_wrappers=1:nokey=1",str(audio)],text=True).strip())
  weights=[len(x.split()) for x in P]; total=sum(weights); spans=[dur*w/total for w in weights]
  chunks=[]; cur=0
