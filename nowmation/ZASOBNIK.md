@@ -1,5 +1,9 @@
 # Zásobník tém na 2 týždne (od 17. 12. 2026)
 
+Pravidlá (majiteľ, 16. 12. 2026): kanály slúžia na monetizáciu. Každý kanál má krátke AJ dlhé videá.
+Slovenské kanály (Príbehobox, Naučíme sa) môžu mať aj čisto slovenské témy. Hlavné je, aby to bolo zaujímavé.
+Quietly Legendary môže byť o čomkoľvek legendárnom (ľudia, stavby, veci, miesta, udalosti).
+
 ## nowMation + Príbehobox (každý deň)
 Hotové príbehy v `bank/`: 17 (vystačia do 2. 1. 2027).
 Nový typ „Čo sa stane, keď…" (2D, výrazné postavy, podrobné prostredie) sa bude striedať s príbehmi, keď schváliš ukážku vzhľadu:
@@ -18,6 +22,15 @@ Nový typ „Čo sa stane, keď…" (2D, výrazné postavy, podrobné prostredie
 13. Čo sa stane, keď uviazneš cez noc na lanovke? / What happens if you get stuck on a chairlift overnight?
 14. Čo sa stane, keď kýchneš s otvorenými očami? / What happens if you sneeze with your eyes open?
 
+Len pre Príbehobox (slovenské témy):
+- Čo sa stane, keď v Tatrách zablúdiš v hmle?
+- Čo sa stane, keď ťa v lese na Slovensku stretne medveď?
+- Čo sa stane, keď v zime zostaneš stáť s autom na D1?
+
+Dlhé videá nowMation + Príbehobox (5–8 min, 1× týždenne):
+1. Čo sa naozaj deje v lietadle počas núdzového pristátia / What really happens during an emergency landing
+2. Ako prežiť 24 hodín stratený v horách / How to survive 24 hours lost in the mountains
+
 ## Get New Infos + Naučíme sa, krátke (každý druhý deň)
 Hotové skripty v `xbank/`: 7 (vystačia na 14 dní): ohriata ryža, oceľová loď, auto na slnku, komín, zmiznutý Mesiac, skleník, údiareň.
 
@@ -27,7 +40,13 @@ Hotové skripty v `xbank/`: 7 (vystačia na 14 dní): ohriata ryža, oceľová l
 3. Ako 500-tonové lietadlo udrží vo vzduchu / How a 500-ton plane stays in the air
 4. Čo sa deje s telom v mraze, minúta po minúte / What cold does to your body, minute by minute
 
-## Quietly Legendary (keď ho spustíme)
+Len pre Naučíme sa (slovenské témy, krátke aj dlhé):
+- Ako vznikli Demänovské jaskyne
+- Prečo je Dunaj v Bratislave taký rýchly
+- Ako funguje vodná elektráreň Gabčíkovo
+- Prečo sa Vysoké Tatry volajú veľhory, keď sú také malé
+
+## Quietly Legendary (keď ho spustíme; krátke aj dlhé)
 1. Stanislav Petrov – muž, ktorý v 1983 nespustil jadrovú vojnu
 2. Vasilij Archipov – jeden hlas proti jadrovému torpédu (1962)
 3. Violet Jessop – prežila Titanic aj Britannic
@@ -42,3 +61,11 @@ Hotové skripty v `xbank/`: 7 (vystačia na 14 dní): ohriata ryža, oceľová l
 12. Shackleton a loď Endurance – všetci prežili
 13. Milan Rastislav Štefánik – astronóm, generál, diplomat
 14. Hačikó – pes, ktorý čakal 10 rokov
+15. Voyager 1 – najvzdialenejšia vec, ktorú človek vyrobil
+16. Hrad Spiš – jeden z najväčších hradov v strednej Európe
+17. Kalašnikov AK-47 – prečo ho má celý svet (história, nie návod)
+18. Titanic – 160 minút od nárazu po potopenie
+
+## ATLAS (Simply Geographic)
+V `atlas-geography-studio/episodes/queue.json` čaká 31 tém (vystačia na mesiac), každý deň 1 krátke video.
+Dlhé videá ešte treba dorobiť.
