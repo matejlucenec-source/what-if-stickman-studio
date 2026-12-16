@@ -133,7 +133,11 @@ def voice(text, lang, path, preview=False):
     pcm = google_tts(text, lang, path + '.wav')
     if pcm is not None and len(pcm) > SR * 0.3:
         print('voice: google', GOOGLE_VOICES[lang], flush=True) if not getattr(voice, 'said', 0) else None; voice.said = 1
-        pcm = trim(pcm); return pcm, estimate_words(pcm, toks)
+        pcm = trim(pcm)
+        import align
+        words = align.align(pcm, SR, lang, text)
+        if words: return pcm, words
+        return pcm, estimate_words(pcm, toks)
     print('voice: microsoft (fallback)', flush=True) if not getattr(voice, 'saidm', 0) else None; voice.saidm = 1
     for attempt in range(5):
         try:
