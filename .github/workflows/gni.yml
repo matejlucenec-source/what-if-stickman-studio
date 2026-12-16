@@ -37,11 +37,16 @@ jobs:
         run: |
           if [ -n "$SCRIPT" ]; then cp "../$SCRIPT" script.json
           else python3 -c "
-          import os, json, shutil, sys
+          import os, json, sys
           done = set(open('xdone.txt').read().split()) if os.path.exists('xdone.txt') else set()
-          left = [f for f in sorted(os.listdir('xbank')) if f.endswith('.json') and f not in done] if os.path.isdir('xbank') else []
+          left = []
+          for f in sorted(os.listdir('xbank')) if os.path.isdir('xbank') else []:
+              if f.endswith('.json'):
+                  d = json.load(open('xbank/' + f, encoding='utf-8'))
+                  left += [s for s in (d if isinstance(d, list) else [d]) if s.get('slug') and s['slug'] not in done]
           if not left: sys.exit('xbank is empty - send new scripts')
-          shutil.copy('xbank/' + left[0], 'script.json'); open('pick.txt', 'w').write(left[0]); print('script:', left[0])
+          json.dump(left[0], open('script.json', 'w', encoding='utf-8'), ensure_ascii=False)
+          open('pick.txt', 'w').write(left[0]['slug']); print('script:', left[0]['slug'], '| left after this:', len(left) - 1)
           "; fi
           echo "SLUG=$(python3 -c "import json;print(json.load(open('script.json'))['slug'])")" >> $GITHUB_ENV
       - name: Render EN + SK
