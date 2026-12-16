@@ -35,7 +35,12 @@ jobs:
       - name: Install
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-montserrat libcairo2 >/dev/null
-          pip install -q cairocffi numpy scipy edge-tts
+          pip install -q cairocffi numpy scipy edge-tts faster-whisper
+      - name: Cache speech recogniser (caption timing)
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: whisper-small-v1
       - name: Write story
         env:
           STORY: ${{ github.event.inputs.story }}
@@ -50,8 +55,7 @@ jobs:
           python3 engine.py story.json out
           echo "SLUG=$(python3 -c "import json;print(json.load(open('story.json'))['slug'])")" >> $GITHUB_ENV
       - name: Send to Telegram
-        run: |
-          python3 telegram_send.py out "$SLUG" "nowMation" "Príbehobox"
+        run: python3 telegram_send.py out "$SLUG" "nowMation" "Príbehobox"
       - name: Remember topic
         run: |
           ID=$(python3 -c "import json;print(json.load(open('story.json')).get('topic_id',''))")
@@ -59,7 +63,7 @@ jobs:
           touch done.txt
           mkdir -p made && cp story.json "made/$(date +%F)_$SLUG.json"
           git config user.name "nowmation-bot" && git config user.email "bot@users.noreply.github.com"
-          git add done.txt made && git commit -qm "nowMation: $SLUG" && (git push -q || (git pull -q --rebase && git push -q)) || true
+          mkdir -p bank && git add done.txt made && git commit -qm "nowMation: $SLUG" && (git push -q || (git pull -q --rebase && git push -q)) || true
       - name: Telegram alert on failure
         if: failure()
         run: |
