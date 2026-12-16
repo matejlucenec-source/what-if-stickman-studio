@@ -59,7 +59,7 @@ Len pre Naučíme sa (slovenské témy, krátke aj dlhé):
 10. Witold Pilecki – dobrovoľne išiel do Osvienčimu
 11. Desmond Doss – zdravotník, ktorý nevzal zbraň
 12. Shackleton a loď Endurance – všetci prežili
-13. Hedy Lamarr – herečka, ktorá vymyslela základ Wi-Fi
+13. Hedy Lamarr – filmová hviezda, ktorá si dala patentovať vynález pre torpéda
 14. Hačikó – pes, ktorý čakal 10 rokov
 15. Voyager 1 – najvzdialenejšia vec, ktorú človek vyrobil
 16. Veľký čínsky múr – čo je pravda a čo mýtus
