@@ -41,7 +41,34 @@ jobs:
         with:
           path: ~/.cache/huggingface
           key: whisper-small-v1
+      - name: Pick today's format (what-if every second day while episodes are ready)
+        run: |
+          python3 - <<'PY'
+          import os, glob, json, datetime
+          done = set(open('wdone.txt').read().split()) if os.path.exists('wdone.txt') else set()
+          left = [f for f in sorted(glob.glob('wbank/*.json')) if json.load(open(f))['slug'] not in done]
+          day = datetime.date.today().toordinal()
+          manual = bool(os.environ.get('STORY') or os.environ.get('TOPIC'))
+          mode = 'whatif' if left and not manual and (day % 2 == 0 or os.environ.get('GITHUB_EVENT_NAME') == 'workflow_dispatch' and False) else 'story'
+          with open(os.environ['GITHUB_ENV'], 'a') as f:
+              f.write(f'MODE={mode}\n')
+              if mode == 'whatif': f.write(f'WFILE={left[0]}\n')
+          print('format:', mode, left[:1])
+          PY
+        env:
+          STORY: ${{ github.event.inputs.story }}
+          TOPIC: ${{ github.event.inputs.topic }}
+      - name: What-if episode
+        if: env.MODE == 'whatif'
+        run: |
+          python3 whatif.py "$WFILE" out
+          SLUG=$(python3 -c "import json;print(json.load(open('$WFILE'))['slug'])")
+          python3 telegram_send.py out "$SLUG" "nowMation" "Príbehobox"
+          echo "$SLUG" >> wdone.txt
+          git config user.name "nowmation-bot" && git config user.email "bot@users.noreply.github.com"
+          git add wdone.txt && git commit -qm "what-if: $SLUG" && (git push -q || (git pull -q --rebase && git push -q)) || true
       - name: Write story
+        if: env.MODE == 'story'
         env:
           STORY: ${{ github.event.inputs.story }}
           TOPIC: ${{ github.event.inputs.topic }}
@@ -51,12 +78,15 @@ jobs:
           else python3 writer.py story.json; fi
           python3 -c "import json;d=json.load(open('story.json'));print(d['slug']);[print('-',s['text']['en']) for s in d['scenes']]"
       - name: Render EN + SK
+        if: env.MODE == 'story'
         run: |
           python3 engine.py story.json out
           echo "SLUG=$(python3 -c "import json;print(json.load(open('story.json'))['slug'])")" >> $GITHUB_ENV
       - name: Send to Telegram
+        if: env.MODE == 'story'
         run: python3 telegram_send.py out "$SLUG" "nowMation" "Príbehobox"
       - name: Remember topic
+        if: env.MODE == 'story'
         run: |
           ID=$(python3 -c "import json;print(json.load(open('story.json')).get('topic_id',''))")
           if [ -n "$ID" ] && [ "$ID" != "manual" ]; then echo "$ID" >> done.txt; fi
