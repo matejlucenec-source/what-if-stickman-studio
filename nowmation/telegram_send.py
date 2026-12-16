@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Send finished videos to Telegram. For every language, as SEPARATE messages:
-cover photo, video, title, description, hashtags (title/description/hashtags in grey blocks: tap to copy).
+cover photo, video, then 3 tap-to-copy blocks without labels: title / YouTube description+hashtags / Instagram+TikTok caption+hashtags.
     python3 telegram_send.py <out_dir> <slug> <channel name EN> <channel name SK>
     python3 telegram_send.py --text "message"
 env TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID. Exits with an error if anything fails, so a failed send shows up red."""
@@ -36,19 +36,35 @@ def text(t, code=False):
     post('sendMessage', {'text': f'<code>{html.escape(t)}</code>' if code else t, 'parse_mode': 'HTML', 'disable_web_page_preview': 'true'})
 
 
+FOLLOW = {'en': 'Follow for more 🔔', 'sk': 'Sleduj ma pre viac 🔔'}
+
+
+def tags_social(tags):
+    """hashtags for Instagram / TikTok: no #shorts, add the reach tags of those apps"""
+    t = [h for h in tags.split() if h.lower() != '#shorts']
+    for extra in ('#fyp', '#reels', '#viral'):
+        if extra not in t: t.append(extra)
+    return ' '.join(t)
+
+
 def send_video(od, slug, lang, channel):
     flag = {'en': '🇬🇧', 'sk': '🇸🇰'}[lang]
     v = os.path.join(od, f'{slug}_{lang}.mp4'); th = os.path.join(od, f'{slug}_{lang}_thumb.jpg')
-    rd = lambda k: open(os.path.join(od, f'{slug}_{lang}_{k}.txt'), encoding='utf-8').read().strip()
+    def rd(k):
+        p = os.path.join(od, f'{slug}_{lang}_{k}.txt')
+        return open(p, encoding='utf-8').read().strip() if os.path.exists(p) else ''
     if os.path.getsize(v) > 48e6:
         small = v[:-4] + '_tg.mp4'
         subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', v, '-vf', 'scale=720:1280', '-crf', '27', '-c:a', 'copy', small], check=True); v = small
-    text(f'{flag} <b>{html.escape(channel)}</b>')
-    post('sendPhoto', {'caption': f'{flag} Náhľadovka'}, [('photo', th)])
+    title, desc, tags, q, cta = rd('title'), rd('description'), rd('hashtags'), rd('question'), rd('cta')
+    if '#shorts' not in tags.lower(): tags = (tags + ' #shorts').strip()
+    youtube = '\n\n'.join(x for x in (desc, q, cta, tags) if x)
+    social = '\n\n'.join(x for x in (title, q + (' 👇' if q else ''), FOLLOW[lang], tags_social(tags)) if x.strip())
+    post('sendPhoto', {'caption': f'{flag} {channel}'}, [('photo', th)])
     post('sendVideo', {'width': 1080, 'height': 1920, 'supports_streaming': 'true'}, [('video', v), ('thumbnail', th)])
-    text(f'{flag} <b>Názov</b>\n<code>{html.escape(rd("title"))}</code>')
-    text(f'{flag} <b>Popis</b>\n<code>{html.escape(rd("description"))}</code>')
-    text(f'{flag} <b>Hashtagy</b>\n<code>{html.escape(rd("hashtags"))}</code>')
+    # three messages, each one tap-to-copy and ready to paste: title / YouTube / Instagram + TikTok
+    for block in (title, youtube, social):
+        text(block, code=True)
 
 
 if __name__ == '__main__':
