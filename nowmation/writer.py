@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Turn the next topic from topics.json into a ready story JSON with Gemini (free tier).
+"""Next story: first a ready one from bank/, otherwise turn the next topic from topics.json into a ready story JSON with Gemini (free tier).
     python3 writer.py <out_story.json>          -> picks the next unused topic (done.txt)
     python3 writer.py <out_story.json> "topic"   -> writes this topic
 The API key is sent in a request header (never in the URL), so it can not leak into logs."""
@@ -79,9 +79,16 @@ def gemini(prompt):
     sys.exit('Gemini failed: ' + last)
 
 
+ALIAS = {'shepherd': 'farmer', 'poor_farmer': 'farmer', 'poor_man': 'man', 'grandfather': 'old_man', 'grandmother': 'old_woman',
+         'scholar': 'young_man', 'traveler': 'man', 'traveller': 'man', 'villager': 'neighbor', 'master': 'monk', 'wise_man': 'monk'}
+
+
 def clean(story):
     ok_kinds = set(D.ACTORS)
     for sc in story['scenes']:
+        for a in sc.get('actors') or []:
+            a['kind'] = ALIAS.get(a.get('kind'), a.get('kind'))
+        if isinstance(sc.get('cam'), dict) and sc['cam'].get('close') in ALIAS: sc['cam']['close'] = ALIAS[sc['cam']['close']]
         sc['bg'] = sc.get('bg') if sc.get('bg') in ('night', 'dusk', 'day', 'indoor', 'dark') else 'night'
         acts = []
         for a in (sc.get('actors') or [])[:4]:
@@ -115,15 +122,35 @@ def clean(story):
 
 def next_topic():
     topics = json.load(open(os.path.join(HERE, 'topics.json'), encoding='utf-8'))
-    done_p = os.path.join(HERE, 'done.txt')
-    done = set(open(done_p, encoding='utf-8').read().splitlines()) if os.path.exists(done_p) else set()
+    done = done_set()
     left = [t for t in topics if t['id'] not in done]
     if not left: sys.exit('topics.json is used up - add new topics')
     return left[0]
 
 
+def done_set():
+    p = os.path.join(HERE, 'done.txt')
+    return set(open(p, encoding='utf-8').read().splitlines()) if os.path.exists(p) else set()
+
+
+def from_bank(out):
+    """Ready, checked stories (written once, e.g. by ChatGPT) come first: bank/*.json (one story or a list), in name order."""
+    d = os.path.join(HERE, 'bank'); done = done_set()
+    for f in sorted(os.listdir(d)) if os.path.isdir(d) else []:
+        if not f.endswith('.json'): continue
+        data = json.load(open(os.path.join(d, f), encoding='utf-8'))
+        for story in (data if isinstance(data, list) else [data]):
+            sid = 'bank:' + story.get('slug', f[:-5])
+            if sid in done: continue
+            story = clean(story); story['topic_id'] = sid
+            json.dump(story, open(out, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+            print('story from bank:', f, story['slug']); return True
+    return False
+
+
 def main():
     out = sys.argv[1]
+    if len(sys.argv) == 2 and from_bank(out): return
     if len(sys.argv) > 2: t = {'id': 'manual', 'topic': sys.argv[2]}
     else: t = next_topic()
     topic = t['topic'] + (f" (angle for the ending: {t['angle']})" if t.get('angle') else '')
