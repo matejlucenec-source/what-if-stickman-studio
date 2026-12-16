@@ -11,7 +11,7 @@ from music import music, SR
 W, H, FPS = D.W, D.H, 30
 GY = 1360                         # ground line
 VOICES = {'en': os.environ.get('VOICE_EN', 'en-US-AndrewNeural'), 'sk': os.environ.get('VOICE_SK', 'sk-SK-LukasNeural')}
-RATE = {'en': '-4%', 'sk': '-2%'}
+RATE = {'en': '+8%', 'sk': '+8%'}
 FONT = os.environ.get('CAPTION_FONT', 'Montserrat')
 
 
@@ -34,7 +34,9 @@ def decode(path):
 
 
 GOOGLE_VOICES = {'en': os.environ.get('GVOICE_EN', 'en-US-Chirp3-HD-Charon'), 'sk': os.environ.get('GVOICE_SK', 'sk-SK-Chirp3-HD-Charon')}
-GRATE = {'en': 0.98, 'sk': 1.0}
+SPEED = float(os.environ.get('VOICE_SPEED', '1.12'))      # 1.0 = normal, higher = faster
+GRATE = {'en': SPEED, 'sk': SPEED}
+PAUSE = float(os.environ.get('PAUSE_SCALE', '0.75'))      # shorter / longer pauses between lines
 
 
 def google_tts(text, lang, path):
@@ -159,11 +161,12 @@ def voice(text, lang, path, preview=False):
 def gap_after(text, last=False):
     """natural pause after a scene: longer after '...', '?' or a dramatic line"""
     t = text.strip()
-    if last: return 0.7
-    if t.endswith(('...', '…')): return 0.75
-    if t.endswith('?'): return 0.55
-    if t.endswith('!'): return 0.45
-    return 0.38
+    if last: g = 0.7
+    elif t.endswith(('...', '…')): g = 0.75
+    elif t.endswith('?'): g = 0.55
+    elif t.endswith('!'): g = 0.45
+    else: g = 0.38
+    return g * PAUSE
 
 
 # ----------------------------------------------------------------------------- helpers
@@ -320,9 +323,9 @@ def render(story, lang, out_dir, preview=False):
     ends = starts[1:] + [t]
     # the ending question is spoken too (shown as a text card, no word captions)
     epcm, ewb = voice(story['ending'][lang], lang, os.path.join(tmp, 'vend.mp3'), preview)
-    end_start = t + 0.35
+    end_start = t + 0.25
     edur = len(epcm) / SR if not preview else (ewb[-1][1] if ewb else 2)
-    total = end_start + edur + 1.4
+    total = end_start + edur + 1.1
     starts_all = starts + [end_start]; pcms_all = pcms + [epcm]
     print(f'{lang}: {len(scenes)} scenes, {total:.1f}s', flush=True)
     emph = set(w.lower() for sc in scenes for w in sc.get('emph', []))
