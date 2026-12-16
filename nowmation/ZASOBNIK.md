@@ -63,7 +63,7 @@ Len pre Naučíme sa (slovenské témy, krátke aj dlhé):
 14. Hačikó – pes, ktorý čakal 10 rokov
 15. Voyager 1 – najvzdialenejšia vec, ktorú človek vyrobil
 16. Hrad Spiš – jeden z najväčších hradov v strednej Európe
-17. Kalašnikov AK-47 – prečo ho má celý svet (história, nie návod)
+17. Eiffelova veža – stavba, ktorú Paríž chcel zbúrať
 18. Titanic – 160 minút od nárazu po potopenie
 
 ## ATLAS (Simply Geographic)
