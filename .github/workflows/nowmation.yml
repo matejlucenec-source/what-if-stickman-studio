@@ -49,7 +49,8 @@ jobs:
           python3 engine.py story.json out
           echo "SLUG=$(python3 -c "import json;print(json.load(open('story.json'))['slug'])")" >> $GITHUB_ENV
       - name: Send to Telegram
-        run: python3 telegram_send.py out "$SLUG" "nowMation" "Príbehobox"
+        run: |
+          python3 telegram_send.py out "$SLUG" "nowMation" "Príbehobox"
       - name: Remember topic
         run: |
           ID=$(python3 -c "import json;print(json.load(open('story.json')).get('topic_id',''))")
@@ -60,4 +61,5 @@ jobs:
           git add done.txt made && git commit -qm "nowMation: $SLUG" && (git push -q || (git pull -q --rebase && git push -q)) || true
       - name: Telegram alert on failure
         if: failure()
-        run: python3 telegram_send.py --text "❌ nowMation dnes zlyhal: $RUN_URL" || true
+        run: |
+          python3 telegram_send.py --text "❌ nowMation dnes zlyhal - $RUN_URL" || true
