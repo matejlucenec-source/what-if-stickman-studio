@@ -40,11 +40,9 @@ FOLLOW = {'en': 'Follow for more 🔔', 'sk': 'Sleduj ma pre viac 🔔'}
 
 
 def tags_social(tags):
-    """hashtags for Instagram / TikTok: no #shorts, add the reach tags of those apps"""
-    t = [h for h in tags.split() if h.lower() != '#shorts']
-    for extra in ('#fyp', '#reels', '#viral'):
-        if extra not in t: t.append(extra)
-    return ' '.join(t)
+    """Instagram / TikTok: max 5 hashtags = the 4 most specific ones of the video + #fyp (no #shorts)"""
+    t = [h for h in tags.split() if h.lower() not in ('#shorts', '#fyp')][:4]
+    return ' '.join(t + ['#fyp'])
 
 
 def send_video(od, slug, lang, channel):
