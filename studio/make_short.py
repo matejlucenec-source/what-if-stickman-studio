@@ -10,6 +10,7 @@ import base64, json, math, os, random, re, subprocess, sys, time, urllib.request
 import numpy as np, cairo
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); sys.path.insert(0, os.path.join(HERE, 'audio'))
 import stick as K
+import scenes as SCN
 
 W, H, FPS, SR = 1080, 1920, 30, 48000
 VOICES = {'en': ('en-US-Chirp3-HD-Puck', 'en-US-AndrewNeural'), 'sk': ('sk-SK-Chirp3-HD-Puck', 'sk-SK-LukasNeural')}
@@ -151,16 +152,19 @@ def pile(cr, prop, n, cx, base, size, shown):
 
 def cold_open(cr, b, t, u, speaking, prop):
     """the first 3 seconds: the most extreme moment first (stuffed x-ray belly, alarm, props raining), then we rewind"""
-    room(cr, 'xray', t)
+    has_bg = bool(b.get('bg'))
+    if has_bg: SCN.backdrop(cr, b['bg'], t, W, H, FY); vignette(cr, 0.4)
+    else: room(cr, 'xray', t)
     for k in range(10):   # props raining down
         rs = random.Random(k); x = rs.uniform(60, W - 60); y = (rs.uniform(-H, 0) + t * 900) % (H + 200) - 100
         K.emoji(cr, prop, x, y, rs.uniform(90, 150), t * rs.uniform(-3, 3), 0.85)
     mouth = (0.5 + 0.5 * math.sin(t * 22)) * 0.8 if speaking else 0.3
     sw = 1.0 + 0.55 * K.ease(t / 1.2) + 0.05 * math.sin(t * 14)
     K.draw_stickman(cr, W / 2, FY, H * 0.46, K.animate_pose('shock', t), 'scared', t, mouth, (1, 0.8, 0.75, 1),
-                    {'prop': prop, 'n': 9, 'bubbles': True, 'swell': sw}, False, ['sweat'])
+                    (None if has_bg else {'prop': prop, 'n': 9, 'bubbles': True, 'swell': sw}), False, ['sweat'])
+    if has_bg: K.emoji(cr, prop, W * 0.5, H * 0.3, 430 * K.back(min(1.0, t * 2.5)), math.sin(t * 5) * 0.1)
     a = 0.35 + 0.25 * math.sin(t * 12)   # red alarm pulse
-    cr.rectangle(0, 0, W, H); cr.set_source_rgba(1, 0, 0, max(0, a) * 0.35); cr.fill()
+    cr.rectangle(0, 0, W, H); cr.set_source_rgba(1, 0, 0, max(0, a) * (0.10 if has_bg else 0.35)); cr.fill()
 
 def draw_beat(cr, b, t, u, dur, speaking, idx):
     act = b.get('action', 'talk'); prop = b.get('_prop') or b.get('prop') or '❓'
@@ -178,7 +182,10 @@ def draw_beat(cr, b, t, u, dur, speaking, idx):
         cold_open(cr, b, t, u, speaking, prop); cr.restore()
         if t < 0.15: cr.rectangle(0, 0, W, H); cr.set_source_rgba(1, 1, 1, 1 - t / 0.15); cr.fill()
         return
-    room(cr, ROOM_OF.get(act, 'kitchen'), t, u)
+    if b.get('card') == 'place':
+        SCN.place_card(cr, W, H, t - t0, u, b); cr.restore(); return
+    if b.get('bg') and SCN.backdrop(cr, b['bg'], t, W, H, FY): vignette(cr, 0.3)
+    else: room(cr, ROOM_OF.get(act, 'kitchen'), t, u)
     pose, face, tint, extras, xray, flip = 'talk' if speaking else 'idle', 'normal', (1, 1, 1, 1), [], None, False
     px = gx
     if act == 'intro':
@@ -204,7 +211,8 @@ def draw_beat(cr, b, t, u, dur, speaking, idx):
         K.emoji(cr, prop, W * 0.76, H * 0.3, 260 * K.back(u * 4), math.sin(t * 9) * 0.2)
     elif act == 'run':
         pose, face, extras = 'run', 'scared', ['sweat']; px = W * (-0.1 + 1.0 * u)
-        motion_lines(cr, px, gy - 80, 4, t); K.toilet(cr, W * 0.86, gy, 420)
+        motion_lines(cr, px, gy - 80, 4, t)
+        if not b.get('bg'): K.toilet(cr, W * 0.86, gy, 420)
     elif act == 'toilet':
         K.toilet(cr, gx, gy, 520); pose, face, tint, extras = 'sit', 'sick', (0.8, 0.95, 0.7, 1), ['sweat']; px = gx + math.sin(t * 40) * 4
     elif act == 'doctor':
@@ -261,6 +269,7 @@ def draw_beat(cr, b, t, u, dur, speaking, idx):
         for k in range(9):
             y = (k * 230 + t * 3000) % H; cr.rectangle(0, y, W, 26); cr.set_source_rgba(1, 1, 1, 0.5 * (1 - v)); cr.fill()
         cr.rectangle(0, 0, W, H); cr.set_source_rgba(0.1, 0.1, 0.2, 0.35 * (1 - v)); cr.fill()
+    if b.get('timer'): SCN.timer_overlay(cr, W, H, b['timer'][0], b['timer'][1], u, t)
 
 SFX_OF = {'think': ('tap', 0.12), 'eat': ('chomp', 0.16), 'gulp': ('sip', 0.14), 'xray': ('whoosh', 0.10), 'sick': ('groan', 0.12),
           'shock': ('boing', 0.12), 'run': ('whoosh', 0.10), 'doctor': ('ding', 0.10), 'clock': ('tick', 0.10), 'stat': ('pop', 0.12),
@@ -272,8 +281,8 @@ def ass_time(s): s = max(0, s); return f'{int(s // 3600)}:{int(s % 3600 // 60):0
 def make_ass(beats, lang, starts, durs, hook, path):
     head = ('[Script Info]\nScriptType: v4.00+\nPlayResX: 1080\nPlayResY: 1920\n\n[V4+ Styles]\n'
             'Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding\n'
-            'Style: Cap,Poppins,96,&H00FFFFFF,&H0000D7FF,&H00101010,&H64000000,1,0,0,0,100,100,0,0,1,9,4,2,60,60,190,1\n'
-            'Style: Hook,Poppins,104,&H00101010,&H00FFFFFF,&H0000D7FF,&H00000000,1,0,0,0,100,100,0,-3,3,18,0,8,60,60,150,1\n\n'
+            'Style: Cap,Poppins,96,&H00FFFFFF,&H0000F0C8,&H00101010,&H64000000,1,0,0,0,100,100,0,0,1,9,4,2,60,60,190,1\n'
+            'Style: Hook,Poppins,104,&H00101010,&H00FFFFFF,&H0000F0C8,&H00000000,1,0,0,0,100,100,0,-3,3,18,0,8,60,60,150,1\n\n'
             '[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n')
     ev = [f'Dialogue: 1,{ass_time(0.0)},{ass_time(3.0)},Hook,,0,0,0,,{{\\fad(0,200)\\fscx135\\fscy135\\frz-4\\t(0,160,\\fscx100\\fscy100)}}{hook.upper()}']
     for b, st, d in zip(beats, starts, durs[lang]):
@@ -308,10 +317,11 @@ def main():
             if surf_ is not None: keys[d] = f'img:{len(keys)}'; K.STICKERS[keys[d]] = surf_
         return keys.get(d)
     main_key = key_for(script.get('main_draw') or script.get('topic', '').replace('What if you ate', '').replace('?', '').strip() or None)
-    FOOD = {'intro', 'think', 'eat', 'gulp', 'xray', 'stat', 'outro', 'shock', 'warning'}
+    FOOD = set() if script.get('story') else {'intro', 'think', 'eat', 'gulp', 'xray', 'stat', 'outro', 'shock', 'warning'}   # story: only the hook + outro use the hero object
     for i, b in enumerate(beats):
         k_ = key_for(b.get('draw'))
-        b['_prop'] = k_ or (main_key if (i == 0 or b.get('action') in FOOD) and main_key else None) or b.get('prop') or '❓'
+        hero = i == 0 or (bool(script.get('story')) and i == len(beats) - 1) or b.get('action') in FOOD
+        b['_prop'] = k_ or (main_key if hero and main_key else None) or b.get('prop') or '❓'
     print('props:', {d: k for d, k in keys.items()}, flush=True)
     starts, beat_len = [], []; t = 0.1
     for i in range(len(beats)):
@@ -365,17 +375,7 @@ def main():
                         '-c:a', 'aac', '-b:a', '160k', '-shortest', '-movflags', '+faststart', out], check=True)
         outs[l] = out; print('video ->', out, flush=True)
         # thumbnail per language: the most dramatic frame + 2-4 big words
-        ts = cairo.ImageSurface.create_from_png(os.path.join(tmp, 'thumb_base.png')); c = cairo.Context(ts)
-        words = (script.get(f'thumb_{l}') or script.get(f'hook_{l}', '')).upper().split()
-        lines = [' '.join(words[i:i + 2]) for i in range(0, len(words), 2)][:3]
-        c.select_font_face('Poppins', cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD)
-        for k, ln in enumerate(lines):
-            size = 150; c.set_font_size(size); e = c.text_extents(ln)
-            if e.x_advance > W * 0.9: size *= W * 0.9 / e.x_advance; c.set_font_size(size); e = c.text_extents(ln)
-            c.move_to(W / 2 - e.x_advance / 2, 260 + k * size * 1.1); c.text_path(ln)
-            c.set_line_join(cairo.LINE_JOIN_ROUND); c.set_source_rgba(0.06, 0.06, 0.06, 1); c.set_line_width(size * 0.2); c.stroke_preserve()
-            c.set_source_rgba(*((1, 0.84, 0.0, 1) if k == len(lines) - 1 else (1, 1, 1, 1))); c.fill()
-        ts.write_to_png(os.path.join(tmp, f'thumb_{l}.png'))
+        SCN.thumbnail(os.path.join(tmp, 'thumb_base.png'), os.path.join(tmp, f'thumb_{l}.png'), script.get(f'thumb_{l}') or script.get(f'hook_{l}', ''), l, script.get(f'title_{l}', ''))
         subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', os.path.join(tmp, f'thumb_{l}.png'), '-q:v', '2', os.path.join(od, f"{script.get('slug', 'short')}_{l}_thumb.jpg")], check=True)
     json.dump({'duration': round(END, 1), 'videos': outs}, open(os.path.join(od, 'result.json'), 'w'))
 
