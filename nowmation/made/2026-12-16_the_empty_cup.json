@@ -1,0 +1,324 @@
+{
+ "slug": "the_empty_cup",
+ "mood": "mystery",
+ "thumb_scene": 4,
+ "thumb_text": {
+  "en": "The Master Kept Pouring",
+  "sk": "Majster stále nalieval"
+ },
+ "scenes": [
+  {
+   "bg": "night",
+   "props": [
+    {
+     "kind": "house",
+     "x": 0.15
+    },
+    {
+     "kind": "moon",
+     "x": 0.85
+    }
+   ],
+   "actors": [
+    {
+     "kind": "monk",
+     "x": 0.35,
+     "face": 1,
+     "pose": "stand",
+     "scale": 1.0
+    },
+    {
+     "kind": "young_man",
+     "x": 0.68,
+     "face": -1,
+     "pose": "stand",
+     "scale": 1.0
+    }
+   ],
+   "text": {
+    "en": "A young scholar traveled far to prove an old master wrong.",
+    "sk": "Mladý učenec cestoval ďaleko, aby dokázal starému majstrovi, že sa mýli."
+   },
+   "emph": [
+    "wrong.",
+    "mýli."
+   ],
+   "cam": {}
+  },
+  {
+   "bg": "indoor",
+   "props": [
+    {
+     "kind": "house",
+     "x": 0.5
+    },
+    {
+     "kind": "bucket",
+     "x": 0.75
+    }
+   ],
+   "actors": [
+    {
+     "kind": "monk",
+     "x": 0.35,
+     "face": 1,
+     "pose": "sit",
+     "scale": 1.0
+    },
+    {
+     "kind": "young_man",
+     "x": 0.68,
+     "face": -1,
+     "pose": "sit",
+     "scale": 1.0
+    }
+   ],
+   "text": {
+    "en": "He spoke about books, philosophy, and everything he had learned.",
+    "sk": "Rozprával o knihách, filozofii a všetkom, čo sa za tie roky naučil."
+   },
+   "emph": [
+    "everything",
+    "všetkom"
+   ],
+   "cam": {}
+  },
+  {
+   "bg": "indoor",
+   "props": [
+    {
+     "kind": "bucket",
+     "x": 0.5
+    }
+   ],
+   "actors": [
+    {
+     "kind": "monk",
+     "x": 0.35,
+     "face": 1,
+     "pose": "give",
+     "scale": 1.0
+    },
+    {
+     "kind": "young_man",
+     "x": 0.68,
+     "face": -1,
+     "pose": "sit",
+     "scale": 1.0
+    }
+   ],
+   "text": {
+    "en": "The master quietly placed a cup before him and began pouring tea.",
+    "sk": "Majster pred neho potichu položil šálku a začal nalievať čaj."
+   },
+   "emph": [
+    "pouring",
+    "nalievať"
+   ],
+   "cam": {}
+  },
+  {
+   "bg": "indoor",
+   "props": [
+    {
+     "kind": "bucket",
+     "x": 0.5
+    }
+   ],
+   "actors": [
+    {
+     "kind": "monk",
+     "x": 0.35,
+     "face": 1,
+     "pose": "give",
+     "scale": 1.0
+    },
+    {
+     "kind": "young_man",
+     "x": 0.68,
+     "face": -1,
+     "pose": "point",
+     "scale": 1.0
+    }
+   ],
+   "cam": {
+    "close": "young_man"
+   },
+   "text": {
+    "en": "The cup filled, then overflowed. The scholar shouted, telling him to stop.",
+    "sk": "Šálka sa naplnila a čaj začal pretekať. Učenec zakričal, aby prestal."
+   },
+   "emph": [
+    "overflowed.",
+    "pretekať."
+   ]
+  },
+  {
+   "bg": "indoor",
+   "actors": [
+    {
+     "kind": "monk",
+     "x": 0.35,
+     "face": 1,
+     "pose": "sit",
+     "scale": 1.0
+    },
+    {
+     "kind": "young_man",
+     "x": 0.68,
+     "face": -1,
+     "pose": "point",
+     "scale": 1.0
+    }
+   ],
+   "text": {
+    "en": "The master stopped. Then he asked why the scholar wanted more knowledge.",
+    "sk": "Majster prestal. Potom sa spýtal učenca, prečo chce vedieť ešte viac."
+   },
+   "emph": [
+    "why",
+    "prečo"
+   ],
+   "props": [],
+   "cam": {}
+  },
+  {
+   "bg": "indoor",
+   "actors": [
+    {
+     "kind": "monk",
+     "x": 0.35,
+     "face": 1,
+     "pose": "think",
+     "scale": 1.0
+    },
+    {
+     "kind": "young_man",
+     "x": 0.68,
+     "face": -1,
+     "pose": "sad",
+     "scale": 1.0
+    }
+   ],
+   "text": {
+    "en": "The scholar fell silent. He realized he had arrived with answers, not questions.",
+    "sk": "Učenec stíchol. Uvedomil si, že neprišiel s otázkami, ale s hotovými odpoveďami."
+   },
+   "emph": [
+    "answers,",
+    "odpoveďami."
+   ],
+   "props": [],
+   "cam": {}
+  },
+  {
+   "bg": "indoor",
+   "actors": [
+    {
+     "kind": "monk",
+     "x": 0.35,
+     "face": 1,
+     "pose": "give",
+     "scale": 1.0
+    },
+    {
+     "kind": "young_man",
+     "x": 0.68,
+     "face": -1,
+     "pose": "sit",
+     "scale": 1.0
+    }
+   ],
+   "text": {
+    "en": "The master offered him another cup, but this time he waited.",
+    "sk": "Majster mu ponúkol ďalšiu šálku, no tentoraz počkal, kým sa napije."
+   },
+   "emph": [
+    "waited.",
+    "počkal,"
+   ],
+   "props": [],
+   "cam": {}
+  },
+  {
+   "bg": "night",
+   "props": [
+    {
+     "kind": "moon",
+     "x": 0.8
+    }
+   ],
+   "actors": [
+    {
+     "kind": "young_man",
+     "x": 0.4,
+     "face": 1,
+     "pose": "think",
+     "scale": 1.0
+    },
+    {
+     "kind": "monk",
+     "x": 0.7,
+     "face": -1,
+     "pose": "sit",
+     "scale": 1.0
+    }
+   ],
+   "text": {
+    "en": "People today collect opinions like trophies, leaving no room for anyone else's truth.",
+    "sk": "Dnes ľudia zbierajú názory ako trofeje a nenechávajú priestor pravde niekoho iného."
+   },
+   "emph": [
+    "room",
+    "priestor"
+   ],
+   "cam": {}
+  },
+  {
+   "bg": "night",
+   "actors": [
+    {
+     "kind": "young_man",
+     "x": 0.4,
+     "face": 1,
+     "pose": "joy",
+     "scale": 1.0
+    },
+    {
+     "kind": "monk",
+     "x": 0.7,
+     "face": -1,
+     "pose": "joy",
+     "scale": 1.0
+    }
+   ],
+   "text": {
+    "en": "That evening, the scholar finally learned something new because he stopped pretending he knew everything.",
+    "sk": "V ten večer sa učenec konečne niečo nové naučil, pretože prestal predstierať, že vie všetko."
+   },
+   "emph": [
+    "new",
+    "nové"
+   ],
+   "props": [],
+   "cam": {}
+  }
+ ],
+ "ending": {
+  "en": "When was the last time you changed your mind after listening? Tell me in the comments.",
+  "sk": "Kedy naposledy si zmenil názor vďaka tomu, že si niekoho naozaj vypočul? Napíš to do komentárov."
+ },
+ "post": {
+  "en": {
+   "title": "The Master Poured Tea Until It Spilled",
+   "description": "An ancient Zen story with an uncomfortable lesson about pride and listening. Do you listen to understand or just to answer?",
+   "hashtags": "#zenstory #emptycup #wisdom #lifelessons #shorts"
+  },
+  "sk": {
+   "title": "Majster nalieval čaj, až kým nepretiekol",
+   "description": "Starý zenový príbeh o pýche a schopnosti počúvať. Počúvaš druhých, aby si ich pochopil, alebo len čakáš na svoju odpoveď?",
+   "hashtags": "#zenpribeh #mudrost #ponaucenie #zivot #shorts"
+  }
+ },
+ "topic_id": "bank:the_empty_cup"
+}
