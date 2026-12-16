@@ -1,0 +1,95 @@
+{
+ "topic": "What If a Hairball Grew Inside Your Stomach?",
+ "slug": "rapunzel_syndrome_hairball",
+ "title_en": "What If a Hairball Grew Inside Your Stomach? 💇",
+ "title_sk": "Čo ak ti v žalúdku narastie chuchvalec vlasov? 💇",
+ "hook_en": "RAPUNZEL SYNDROME",
+ "hook_sk": "RAPUNZELOV SYNDRÓM",
+ "thumb_en": "A hairball inside",
+ "thumb_sk": "Vlasy v žalúdku",
+ "desc_en": "Swallowing hair for years can build a giant hairball in the stomach. This is Rapunzel syndrome.",
+ "desc_sk": "Roky prehĺtania vlasov môžu v žalúdku vytvoriť obrovský chuchvalec. Volá sa to Rapunzelov syndróm.",
+ "story": true,
+ "main_draw": "a ball of tangled hair",
+ "hashtags_en": "#whatif #stickman #shorts #funny #science #animation",
+ "hashtags_sk": "#cobybolo #panacik #shorts #vtipne #veda #animacia",
+ "beats": [
+  {
+   "en": "What if a hairball grew inside your stomach?",
+   "sk": "Čo ak ti v žalúdku narastie chuchvalec vlasov?",
+   "action": "intro",
+   "prop": "💇"
+  },
+  {
+   "en": "India, 2013. A person has a habit of eating their own hair.",
+   "sk": "India, 2013. Jeden človek má zlozvyk jesť vlastné vlasy.",
+   "action": "think",
+   "prop": "📍",
+   "card": "place",
+   "city": "India",
+   "country": "India",
+   "flag": "🇮🇳",
+   "year": 2013
+  },
+  {
+   "en": "The hair is swallowed again and again.",
+   "sk": "Vlasy prehĺta stále dokola.",
+   "action": "eat",
+   "prop": "💇"
+  },
+  {
+   "en": "Stomach acid cannot digest hair.",
+   "sk": "Žalúdočná kyselina vlasy nestrávi.",
+   "action": "xray",
+   "prop": "🧶"
+  },
+  {
+   "en": "It tangles into a big ball.",
+   "sk": "Zamotajú sa do veľkej gule.",
+   "action": "think",
+   "prop": "🧶"
+  },
+  {
+   "en": "The ball grows and even sends a tail into the gut.",
+   "sk": "Guľa rastie a vysiela chvost až do čreva.",
+   "action": "xray",
+   "prop": "🧶"
+  },
+  {
+   "en": "Stomach pain, nausea and no appetite follow.",
+   "sk": "Príde bolesť brucha, nevoľnosť a strata chuti.",
+   "action": "sick",
+   "prop": "🤢"
+  },
+  {
+   "en": "A scan shows a huge hairball.",
+   "sk": "Vyšetrenie ukáže obrovský chuchvalec vlasov.",
+   "action": "hospital",
+   "prop": "🏥"
+  },
+  {
+   "en": "Surgeons remove it.",
+   "sk": "Chirurgovia ho vyberú.",
+   "action": "doctor",
+   "prop": "🔪"
+  },
+  {
+   "en": "The condition is called Rapunzel syndrome.",
+   "sk": "Stav sa volá Rapunzelov syndróm.",
+   "action": "think",
+   "prop": "🧠"
+  },
+  {
+   "en": "Talking to a doctor about the habit helps.",
+   "sk": "Pomôže rozhovor s lekárom o tomto zlozvyku.",
+   "action": "happy",
+   "prop": "💬"
+  },
+  {
+   "en": "Follow for more crazy what ifs!",
+   "sk": "Sleduj ma pre ďalšie šialené čo-keby!",
+   "action": "outro",
+   "prop": "💇"
+  }
+ ]
+}

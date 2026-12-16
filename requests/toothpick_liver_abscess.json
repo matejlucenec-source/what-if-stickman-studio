@@ -1,0 +1,91 @@
+{
+ "topic": "What If a Tiny Toothpick Travelled Through Your Body?",
+ "slug": "toothpick_liver_abscess",
+ "title_en": "What If a Tiny Toothpick Travelled Through Your Body? 🦷",
+ "title_sk": "Čo ak sa malé špáradlo vydá na cestu telom? 🦷",
+ "hook_en": "THE TOOTHPICK TRIP",
+ "hook_sk": "CESTA ŠPÁRADLA",
+ "thumb_en": "Toothpick danger",
+ "thumb_sk": "Nebezpečné špáradlo",
+ "desc_en": "A swallowed toothpick can travel through the gut wall and end up in the liver. A real medical case from Japan.",
+ "desc_sk": "Prehltnuté špáradlo môže prepichnúť stenu čreva a skončiť v pečeni. Skutočný prípad z Japonska.",
+ "story": true,
+ "main_draw": "a wooden toothpick",
+ "hashtags_en": "#whatif #stickman #shorts #funny #science #animation",
+ "hashtags_sk": "#cobybolo #panacik #shorts #vtipne #veda #animacia",
+ "beats": [
+  {
+   "en": "What if a tiny toothpick travelled through your body?",
+   "sk": "Čo ak sa malé špáradlo vydá na cestu telom?",
+   "action": "intro",
+   "prop": "🦷"
+  },
+  {
+   "en": "Japan, 2003. A meal ends with a toothpick.",
+   "sk": "Japonsko, 2003. Jedlo sa končí špáradlom.",
+   "action": "think",
+   "prop": "📍",
+   "card": "place",
+   "city": "Japan",
+   "country": "Japan",
+   "flag": "🇯🇵",
+   "year": 2003
+  },
+  {
+   "en": "A piece of it is swallowed by accident.",
+   "sk": "Kúsok sa omylom prehltne.",
+   "action": "gulp",
+   "prop": "😬"
+  },
+  {
+   "en": "Pointed and sharp, it can poke through the gut wall.",
+   "sk": "Špicaté a ostré môže prepichnúť stenu čreva.",
+   "action": "xray",
+   "prop": "🪵"
+  },
+  {
+   "en": "It slowly moves toward the liver.",
+   "sk": "Pomaly putuje k pečeni.",
+   "action": "think",
+   "prop": "🧭",
+   "draw": "a human liver"
+  },
+  {
+   "en": "Later: fever and pain.",
+   "sk": "Neskôr: horúčka a bolesť.",
+   "action": "sick",
+   "prop": "🤒"
+  },
+  {
+   "en": "A scan shows an abscess in the liver.",
+   "sk": "Vyšetrenie ukáže absces v pečeni.",
+   "action": "hospital",
+   "prop": "🏥",
+   "draw": "an x-ray scan"
+  },
+  {
+   "en": "And a toothpick is inside it!",
+   "sk": "A vo vnútri je špáradlo!",
+   "action": "shock",
+   "prop": "😲"
+  },
+  {
+   "en": "Doctors treat the infection and deal with the toothpick.",
+   "sk": "Lekári liečia infekciu a riešia špáradlo.",
+   "action": "doctor",
+   "prop": "🔧"
+  },
+  {
+   "en": "Never swallow toothpicks. Don't try this!",
+   "sk": "Špáradlá nikdy neprehĺtaj. Neskúšaj to!",
+   "action": "warning",
+   "prop": "⚠️"
+  },
+  {
+   "en": "Follow for more crazy what ifs!",
+   "sk": "Sleduj ma pre ďalšie šialené čo-keby!",
+   "action": "outro",
+   "prop": "🦷"
+  }
+ ]
+}

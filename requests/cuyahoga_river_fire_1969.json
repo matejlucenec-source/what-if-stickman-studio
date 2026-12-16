@@ -1,0 +1,111 @@
+{
+ "topic": "What If a River Caught Fire?",
+ "slug": "cuyahoga_river_fire_1969",
+ "title_en": "What If a River Caught Fire? 🔥",
+ "title_sk": "Čo ak sa rieka zapáli? 🔥",
+ "hook_en": "THE BURNING RIVER",
+ "hook_sk": "HORIACA RIEKA",
+ "thumb_en": "River on fire",
+ "thumb_sk": "Horiaca rieka",
+ "desc_en": "A river in Ohio caught fire in 1969. The shocking photos helped start the environmental movement.",
+ "desc_sk": "Rieka v Ohiu sa v roku 1969 zapálila. Šokujúce fotografie pomohli odštartovať ochranu životného prostredia.",
+ "story": true,
+ "main_draw": "a burning river",
+ "hashtags_en": "#whatif #stickman #shorts #funny #science #animation",
+ "hashtags_sk": "#cobybolo #panacik #shorts #vtipne #veda #animacia",
+ "beats": [
+  {
+   "en": "What if a river caught fire?",
+   "sk": "Čo ak sa rieka zapáli?",
+   "action": "intro",
+   "prop": "🔥",
+   "bg": "river_fire"
+  },
+  {
+   "en": "Cleveland, 1969. The Cuyahoga River is full of oil and waste.",
+   "sk": "Cleveland, 1969. Rieka Cuyahoga je plná oleja a odpadu.",
+   "action": "think",
+   "prop": "📍",
+   "bg": "river_fire",
+   "card": "place",
+   "city": "Cleveland",
+   "country": "USA",
+   "flag": "🇺🇸",
+   "year": 1969
+  },
+  {
+   "en": "Sparks land on the floating junk.",
+   "sk": "Iskry dopadnú na plávajúci odpad.",
+   "action": "shock",
+   "prop": "🔥",
+   "bg": "river_fire",
+   "draw": "an oil barrel and floating trash"
+  },
+  {
+   "en": "The river itself is on fire!",
+   "sk": "Horí samotná rieka!",
+   "action": "shock",
+   "prop": "🌊",
+   "bg": "river_fire"
+  },
+  {
+   "en": "Firefighters put it out in about half an hour.",
+   "sk": "Hasiči ju uhasia zhruba za pol hodiny.",
+   "action": "run",
+   "prop": "🚒",
+   "bg": "river_fire",
+   "draw": "a fire truck"
+  },
+  {
+   "en": "Photos of the fire spread around the country.",
+   "sk": "Fotografie požiaru obletia krajinu.",
+   "action": "think",
+   "prop": "📸",
+   "bg": "river_fire",
+   "draw": "an old camera"
+  },
+  {
+   "en": "People are shocked and angry.",
+   "sk": "Ľudia sú šokovaní a nahnevaní.",
+   "action": "shock",
+   "prop": "😠",
+   "bg": "river_fire"
+  },
+  {
+   "en": "Leaders pass new laws to protect the water.",
+   "sk": "Politici prijmú nové zákony na ochranu vody.",
+   "action": "think",
+   "prop": "🏛️",
+   "bg": "river_fire"
+  },
+  {
+   "en": "The first Earth Day follows in 1970.",
+   "sk": "V roku 1970 nasleduje prvý Deň Zeme.",
+   "action": "think",
+   "prop": "🌍",
+   "bg": "river_fire",
+   "draw": "planet Earth"
+  },
+  {
+   "en": "Today, fish live in the river again.",
+   "sk": "Dnes v rieke opäť žijú ryby.",
+   "action": "happy",
+   "prop": "🐟",
+   "bg": "river_fire"
+  },
+  {
+   "en": "One fire helped clean up a whole country.",
+   "sk": "Jeden požiar pomohol vyčistiť celú krajinu.",
+   "action": "happy",
+   "prop": "🌱",
+   "bg": "river_fire"
+  },
+  {
+   "en": "Follow for more crazy what ifs!",
+   "sk": "Sleduj ma pre ďalšie šialené čo-keby!",
+   "action": "outro",
+   "prop": "🔥",
+   "bg": "river_fire"
+  }
+ ]
+}

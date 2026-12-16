@@ -1,0 +1,94 @@
+{
+ "topic": "What If Raw Beans Could Poison You?",
+ "slug": "undercooked_kidney_beans",
+ "title_en": "What If Raw Beans Could Poison You? 🍲",
+ "title_sk": "Čo ak ťa môžu otráviť nedovarené fazule? 🍲",
+ "hook_en": "RAW BEANS WARNING",
+ "hook_sk": "VAROVANIE: FAZUĽA",
+ "thumb_en": "Raw beans = poison",
+ "thumb_sk": "Surová fazuľa = jed",
+ "desc_en": "Raw kidney beans contain a toxin that boiling destroys. Slow cookers may not get hot enough!",
+ "desc_sk": "Surová fazuľa obsahuje jed, ktorý var zničí. Pomalý hrniec nemusí byť dosť horúci!",
+ "story": true,
+ "main_draw": "red kidney beans in a bowl",
+ "hashtags_en": "#whatif #stickman #shorts #funny #science #animation",
+ "hashtags_sk": "#cobybolo #panacik #shorts #vtipne #veda #animacia",
+ "beats": [
+  {
+   "en": "What if raw beans could poison you?",
+   "sk": "Čo ak ťa môžu otráviť nedovarené fazule?",
+   "action": "intro",
+   "prop": "🍲"
+  },
+  {
+   "en": "Denmark, 1991. Kidney beans are not cooked enough.",
+   "sk": "Dánsko, 1991. Fazule nie sú dostatočne uvarené.",
+   "action": "think",
+   "prop": "📍",
+   "card": "place",
+   "city": "Denmark",
+   "country": "Denmark",
+   "flag": "🇩🇰",
+   "year": 1991
+  },
+  {
+   "en": "A bowl is served and eaten.",
+   "sk": "Servírujú misku a zjedia ju.",
+   "action": "eat",
+   "prop": "🍲"
+  },
+  {
+   "en": "Raw beans contain a toxin called lectin.",
+   "sk": "Surové fazule obsahujú jed lektín.",
+   "action": "xray",
+   "prop": "🌰"
+  },
+  {
+   "en": "Hours later, trouble starts.",
+   "sk": "O niekoľko hodín začnú ťažkosti.",
+   "action": "think",
+   "prop": "⏱️",
+   "timer": [
+    "1-3",
+    "H"
+   ]
+  },
+  {
+   "en": "Nausea, vomiting and stomach pain.",
+   "sk": "Nevoľnosť, vracanie a bolesť brucha.",
+   "action": "sick",
+   "prop": "🤢"
+  },
+  {
+   "en": "Then diarrhoea too.",
+   "sk": "K tomu sa pridá hnačka.",
+   "action": "toilet",
+   "prop": "🚽"
+  },
+  {
+   "en": "Most people recover within a few days.",
+   "sk": "Väčšina ľudí sa zotaví za pár dní.",
+   "action": "doctor",
+   "prop": "🩺"
+  },
+  {
+   "en": "Boiling hard for 10 minutes destroys the toxin.",
+   "sk": "Desať minút var jed zničí.",
+   "action": "think",
+   "prop": "🔥",
+   "draw": "a pot of boiling water"
+  },
+  {
+   "en": "Slow cookers may not get hot enough!",
+   "sk": "Pomalý hrniec nemusí byť dosť horúci!",
+   "action": "warning",
+   "prop": "⚠️"
+  },
+  {
+   "en": "Follow for more crazy what ifs!",
+   "sk": "Sleduj ma pre ďalšie šialené čo-keby!",
+   "action": "outro",
+   "prop": "🍲"
+  }
+ ]
+}

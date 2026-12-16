@@ -1,0 +1,111 @@
+{
+ "topic": "What If a Lake Released a Deadly Invisible Cloud?",
+ "slug": "lake_nyos_1986",
+ "title_en": "What If a Lake Released a Deadly Invisible Cloud? 🌋",
+ "title_sk": "Čo ak jazero uvoľní smrtiaci neviditeľný oblak? 🌋",
+ "hook_en": "THE KILLER LAKE",
+ "hook_sk": "JAZERO SMRTI",
+ "thumb_en": "Invisible danger",
+ "thumb_sk": "Neviditeľné nebezpečenstvo",
+ "desc_en": "In 1986 a quiet lake in Cameroon released an invisible gas cloud overnight. The deadly story of Lake Nyos.",
+ "desc_sk": "V roku 1986 uvoľnilo tiché jazero v Kamerune cez noc neviditeľný oblak plynu. Smrteľný príbeh jazera Nyos.",
+ "story": true,
+ "main_draw": "a calm mountain lake",
+ "hashtags_en": "#whatif #stickman #shorts #funny #science #animation",
+ "hashtags_sk": "#cobybolo #panacik #shorts #vtipne #veda #animacia",
+ "beats": [
+  {
+   "en": "What if a lake silently released a deadly gas cloud?",
+   "sk": "Čo ak jazero potichu uvoľní smrtiaci oblak plynu?",
+   "action": "intro",
+   "prop": "🌋",
+   "bg": "lake"
+  },
+  {
+   "en": "Cameroon, August 1986. A calm lake in the mountains.",
+   "sk": "Kamerun, august 1986. Pokojné horské jazero.",
+   "action": "think",
+   "prop": "📍",
+   "bg": "lake",
+   "card": "place",
+   "city": "Lake Nyos",
+   "country": "Cameroon",
+   "flag": "🇨🇲",
+   "year": 1986
+  },
+  {
+   "en": "Deep in the water, carbon dioxide has built up for years.",
+   "sk": "V hlbinách sa roky hromadil oxid uhličitý.",
+   "action": "think",
+   "prop": "🫧",
+   "bg": "lake",
+   "draw": "gas bubbles"
+  },
+  {
+   "en": "One night, the gas bursts out all at once.",
+   "sk": "Jednej noci sa plyn vyvalí naraz.",
+   "action": "shock",
+   "prop": "💥",
+   "bg": "lake"
+  },
+  {
+   "en": "The invisible cloud is heavier than air.",
+   "sk": "Neviditeľný oblak je ťažší než vzduch.",
+   "action": "shock",
+   "prop": "☁️",
+   "bg": "lake",
+   "draw": "a big white gas cloud"
+  },
+  {
+   "en": "It rolls down into the nearby valleys.",
+   "sk": "Valí sa dolu do okolitých dolín.",
+   "action": "run",
+   "prop": "🏘️",
+   "bg": "lake",
+   "draw": "a village in a valley"
+  },
+  {
+   "en": "People and animals can't breathe.",
+   "sk": "Ľudia a zvieratá nemôžu dýchať.",
+   "action": "shock",
+   "prop": "😶",
+   "bg": "lake"
+  },
+  {
+   "en": "Around 1,700 people lose their lives.",
+   "sk": "Prichádza o život približne 1 700 ľudí.",
+   "action": "shock",
+   "prop": "🕯️",
+   "bg": "lake"
+  },
+  {
+   "en": "Scientists later find out what happened.",
+   "sk": "Vedci neskôr zistia, čo sa stalo.",
+   "action": "think",
+   "prop": "🔬",
+   "bg": "lake"
+  },
+  {
+   "en": "Pipes are installed to release the gas slowly.",
+   "sk": "Nainštalujú rúry, aby plyn unikal pomaly.",
+   "action": "think",
+   "prop": "🔧",
+   "bg": "lake",
+   "draw": "a long pipe"
+  },
+  {
+   "en": "Some dangers are completely invisible.",
+   "sk": "Niektoré nebezpečenstvá sú úplne neviditeľné.",
+   "action": "think",
+   "prop": "⚠️",
+   "bg": "lake"
+  },
+  {
+   "en": "Follow for more crazy what ifs!",
+   "sk": "Sleduj ma pre ďalšie šialené čo-keby!",
+   "action": "outro",
+   "prop": "🌋",
+   "bg": "lake"
+  }
+ ]
+}

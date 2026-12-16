@@ -1,0 +1,117 @@
+{
+ "topic": "What If a City Released 1.5 Million Balloons?",
+ "slug": "balloonfest_1986",
+ "title_en": "What If a City Released 1.5 Million Balloons? 🎈",
+ "title_sk": "Čo ak mesto vypustí 1,5 milióna balónov? 🎈",
+ "hook_en": "1.5 MILLION BALLOONS",
+ "hook_sk": "1,5 MILIÓNA BALÓNOV",
+ "thumb_en": "Balloon disaster",
+ "thumb_sk": "Balónová katastrofa",
+ "desc_en": "In 1986 Cleveland released 1.5 million balloons for a world record. Rain, wind and a lake rescue turned it into a disaster nobody forgot.",
+ "desc_sk": "V roku 1986 vypustilo Cleveland 1,5 milióna balónov kvôli svetovému rekordu. Dážď, vietor a pátranie na jazere z toho spravili katastrofu, na ktorú sa nezabúda.",
+ "story": true,
+ "main_draw": "a bunch of colorful balloons",
+ "hashtags_en": "#whatif #stickman #shorts #funny #science #animation",
+ "hashtags_sk": "#cobybolo #panacik #shorts #vtipne #veda #animacia",
+ "beats": [
+  {
+   "en": "What happens if a city releases 1.5 million balloons at once?",
+   "sk": "Čo sa stane, keď mesto naraz vypustí 1,5 milióna balónov?",
+   "action": "intro",
+   "prop": "🎈",
+   "bg": "balloons"
+  },
+  {
+   "en": "Cleveland, 1986. A charity wants a world record.",
+   "sk": "Cleveland, 1986. Charita chce svetový rekord.",
+   "action": "think",
+   "prop": "📍",
+   "bg": "balloons",
+   "card": "place",
+   "city": "Cleveland",
+   "country": "USA",
+   "flag": "🇺🇸",
+   "year": 1986
+  },
+  {
+   "en": "Volunteers spend hours inflating the balloons.",
+   "sk": "Dobrovoľníci hodiny nafukujú balóny.",
+   "action": "run",
+   "prop": "🎈",
+   "bg": "balloons"
+  },
+  {
+   "en": "The crowd cheers as they float up!",
+   "sk": "Dav jasá, keď balóny stúpajú!",
+   "action": "happy",
+   "prop": "🎉",
+   "bg": "balloons"
+  },
+  {
+   "en": "They should drift far away across the sky...",
+   "sk": "Mali by odplávať ďaleko po oblohe...",
+   "action": "think",
+   "prop": "☁️",
+   "bg": "balloons"
+  },
+  {
+   "en": "But rain and cold air push them back down.",
+   "sk": "Lenže dážď a studený vzduch ich stlačia späť.",
+   "action": "shock",
+   "prop": "🌧️",
+   "bg": "balloons",
+   "draw": "a dark rain cloud with raindrops"
+  },
+  {
+   "en": "Balloons roll over streets and cars.",
+   "sk": "Balóny sa kotúľajú po uliciach a autách.",
+   "action": "run",
+   "prop": "🚗",
+   "bg": "balloons"
+  },
+  {
+   "en": "A runway at a nearby airport gets covered.",
+   "sk": "Dráha neďalekého letiska je zasypaná.",
+   "action": "shock",
+   "prop": "✈️",
+   "bg": "balloons",
+   "draw": "a passenger airplane"
+  },
+  {
+   "en": "Two fishermen go missing, and the balloons slow the search.",
+   "sk": "Dvaja rybári sa stratia a balóny sťažia pátranie.",
+   "action": "shock",
+   "prop": "🚤",
+   "bg": "balloons",
+   "draw": "a small fishing boat"
+  },
+  {
+   "en": "Lawsuits follow.",
+   "sk": "Nasledujú žaloby.",
+   "action": "think",
+   "prop": "⚖️",
+   "bg": "balloons"
+  },
+  {
+   "en": "A planned record became a famous failure.",
+   "sk": "Plánovaný rekord sa zmenil na slávny trapas.",
+   "action": "think",
+   "prop": "🏆",
+   "bg": "balloons"
+  },
+  {
+   "en": "Big stunts need a plan for bad weather.",
+   "sk": "Veľké akcie potrebujú plán na zlé počasie.",
+   "action": "think",
+   "prop": "⚠️",
+   "bg": "balloons"
+  },
+  {
+   "en": "Follow for more crazy what ifs!",
+   "sk": "Sleduj ma pre ďalšie šialené čo-keby!",
+   "action": "outro",
+   "prop": "🎈",
+   "bg": "balloons"
+  }
+ ]
+}

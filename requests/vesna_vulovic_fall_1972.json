@@ -1,0 +1,109 @@
+{
+ "topic": "What If You Survived a Fall From 10 Kilometres?",
+ "slug": "vesna_vulovic_fall_1972",
+ "title_en": "What If You Survived a Fall From 10 Kilometres? ✈️",
+ "title_sk": "Čo ak prežiješ pád z desiatich kilometrov? ✈️",
+ "hook_en": "THE IMPOSSIBLE FALL",
+ "hook_sk": "NEMOŽNÝ PÁD",
+ "thumb_en": "Survived 10 km",
+ "thumb_sk": "Prežila 10 km",
+ "desc_en": "A flight attendant survived a fall from about 10,000 metres in 1972. The luckiest woman in aviation.",
+ "desc_sk": "Letuška prežila v roku 1972 pád z výšky okolo 10 000 metrov. Najšťastnejšia žena v histórii letectva.",
+ "story": true,
+ "main_draw": "a passenger airplane",
+ "hashtags_en": "#whatif #stickman #shorts #funny #science #animation",
+ "hashtags_sk": "#cobybolo #panacik #shorts #vtipne #veda #animacia",
+ "beats": [
+  {
+   "en": "What if you survived a fall from 10 kilometres?",
+   "sk": "Čo ak prežiješ pád z desiatich kilometrov?",
+   "action": "intro",
+   "prop": "✈️",
+   "bg": "sky"
+  },
+  {
+   "en": "1972. Flight attendant Vesna Vulović is on a plane over Czechoslovakia.",
+   "sk": "1972. Letuška Vesna Vulović je v lietadle nad Československom.",
+   "action": "think",
+   "prop": "📍",
+   "bg": "sky",
+   "card": "place",
+   "city": "Czechoslovakia",
+   "country": "Europe",
+   "flag": "🇪🇺",
+   "year": 1972
+  },
+  {
+   "en": "The plane breaks apart in the air.",
+   "sk": "Lietadlo sa vo vzduchu rozpadne.",
+   "action": "shock",
+   "prop": "💥",
+   "bg": "sky",
+   "draw": "a plane breaking apart"
+  },
+  {
+   "en": "She falls from about 10,000 metres.",
+   "sk": "Padá z výšky okolo 10 000 metrov.",
+   "action": "shock",
+   "prop": "😱",
+   "bg": "sky"
+  },
+  {
+   "en": "She is trapped inside a piece of the plane.",
+   "sk": "Je uväznená vo vnútri úlomku lietadla.",
+   "action": "think",
+   "prop": "🧳",
+   "bg": "sky",
+   "draw": "a piece of airplane fuselage"
+  },
+  {
+   "en": "It crashes into a snowy forest slope.",
+   "sk": "Úlomok dopadne na zasnežený lesný svah.",
+   "action": "think",
+   "prop": "🌲",
+   "bg": "sky",
+   "draw": "a snowy pine forest slope"
+  },
+  {
+   "en": "Villagers find her alive.",
+   "sk": "Dedinčania ju nájdu živú.",
+   "action": "think",
+   "prop": "🧑‍🌾",
+   "bg": "sky"
+  },
+  {
+   "en": "She spends many days in a coma.",
+   "sk": "Mnoho dní je v kóme.",
+   "action": "hospital",
+   "prop": "🏥"
+  },
+  {
+   "en": "Her injuries are serious, but she survives.",
+   "sk": "Má vážne zranenia, ale prežije.",
+   "action": "hospital",
+   "prop": "🩹"
+  },
+  {
+   "en": "She gets a world record for the highest fall survived.",
+   "sk": "Získa svetový rekord za prežitie najvyššieho pádu.",
+   "action": "happy",
+   "prop": "🏆",
+   "bg": "sky",
+   "draw": "a gold trophy"
+  },
+  {
+   "en": "The luckiest flight attendant ever.",
+   "sk": "Najšťastnejšia letuška na svete.",
+   "action": "happy",
+   "prop": "🍀",
+   "bg": "sky"
+  },
+  {
+   "en": "Follow for more crazy what ifs!",
+   "sk": "Sleduj ma pre ďalšie šialené čo-keby!",
+   "action": "outro",
+   "prop": "✈️",
+   "bg": "sky"
+  }
+ ]
+}

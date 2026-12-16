@@ -1,0 +1,110 @@
+{
+ "topic": "What If Tortoises Flew Around the Moon First?",
+ "slug": "zond5_tortoises_1968",
+ "title_en": "What If Tortoises Flew Around the Moon First? 🐢",
+ "title_sk": "Čo ak obletia Mesiac prvé korytnačky? 🐢",
+ "hook_en": "TORTOISES IN SPACE",
+ "hook_sk": "KORYTNAČKY VO VESMÍRE",
+ "thumb_en": "Tortoises to the Moon",
+ "thumb_sk": "Korytnačky na Mesiac",
+ "desc_en": "Before any human, two tortoises flew around the Moon and came back alive. The story of Zond 5.",
+ "desc_sk": "Skôr než ktorýkoľvek človek, obleteli Mesiac dve korytnačky a vrátili sa živé. Príbeh lode Zond 5.",
+ "story": true,
+ "main_draw": "a tortoise",
+ "hashtags_en": "#whatif #stickman #shorts #funny #science #animation",
+ "hashtags_sk": "#cobybolo #panacik #shorts #vtipne #veda #animacia",
+ "beats": [
+  {
+   "en": "What if tortoises went around the Moon before humans?",
+   "sk": "Čo ak obletia Mesiac korytnačky skôr než ľudia?",
+   "action": "intro",
+   "prop": "🐢",
+   "bg": "space"
+  },
+  {
+   "en": "1968. The Soviet Union launches the Zond 5 spacecraft.",
+   "sk": "1968. Sovietsky zväz vystrelí loď Zond 5.",
+   "action": "think",
+   "prop": "🚀",
+   "bg": "space",
+   "card": "place",
+   "city": "Baikonur",
+   "country": "USSR",
+   "year": 1968
+  },
+  {
+   "en": "Inside are two tortoises, plants and tiny insects.",
+   "sk": "Vo vnútri sú dve korytnačky, rastliny a drobný hmyz.",
+   "action": "think",
+   "prop": "🐢",
+   "bg": "space",
+   "draw": "a space capsule"
+  },
+  {
+   "en": "It swings around the Moon.",
+   "sk": "Obletí Mesiac.",
+   "action": "happy",
+   "prop": "🌕",
+   "bg": "space",
+   "draw": "the Moon"
+  },
+  {
+   "en": "Then it heads back toward Earth.",
+   "sk": "Potom sa vydá späť k Zemi.",
+   "action": "shock",
+   "prop": "🌍",
+   "bg": "space"
+  },
+  {
+   "en": "The capsule hits the air hard.",
+   "sk": "Kapsula narazí na atmosféru poriadne tvrdo.",
+   "action": "hot",
+   "prop": "🔥",
+   "bg": "space",
+   "draw": "a fireball"
+  },
+  {
+   "en": "It splashes down in the Indian Ocean.",
+   "sk": "Pristane v Indickom oceáne.",
+   "action": "run",
+   "prop": "🌊",
+   "bg": "space"
+  },
+  {
+   "en": "Ships find the capsule and open it.",
+   "sk": "Lode kapsulu nájdu a otvoria ju.",
+   "action": "think",
+   "prop": "🚢",
+   "bg": "space",
+   "draw": "a ship"
+  },
+  {
+   "en": "The tortoises are alive. A bit thinner, but fine.",
+   "sk": "Korytnačky žijú. Trochu schudli, ale sú v poriadku.",
+   "action": "happy",
+   "prop": "🐢",
+   "bg": "space"
+  },
+  {
+   "en": "Soon after, astronauts fly a similar trip.",
+   "sk": "Čoskoro po nich letia podobnú trasu aj astronauti.",
+   "action": "think",
+   "prop": "👨‍🚀",
+   "bg": "space"
+  },
+  {
+   "en": "Space tortoises came first!",
+   "sk": "Vesmírne korytnačky boli prvé!",
+   "action": "happy",
+   "prop": "🏆",
+   "bg": "space"
+  },
+  {
+   "en": "Follow for more crazy what ifs!",
+   "sk": "Sleduj ma pre ďalšie šialené čo-keby!",
+   "action": "outro",
+   "prop": "🐢",
+   "bg": "space"
+  }
+ ]
+}

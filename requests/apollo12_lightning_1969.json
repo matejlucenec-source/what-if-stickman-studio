@@ -1,0 +1,111 @@
+{
+ "topic": "What If Lightning Struck a Rocket After Launch?",
+ "slug": "apollo12_lightning_1969",
+ "title_en": "What If Lightning Struck a Rocket After Launch? ⚡",
+ "title_sk": "Čo ak blesk zasiahne raketu po štarte? ⚡",
+ "hook_en": "LIGHTNING VS. APOLLO",
+ "hook_sk": "BLESK PROTI APOLLU",
+ "thumb_en": "Struck by lightning",
+ "thumb_sk": "Zasiahol ho blesk",
+ "desc_en": "Apollo 12 was hit by lightning seconds after launch. One odd switch saved the mission.",
+ "desc_sk": "Apollo 12 zasiahol blesk pár sekúnd po štarte. Jeden zvláštny prepínač zachránil misiu.",
+ "story": true,
+ "main_draw": "a rocket launching",
+ "hashtags_en": "#whatif #stickman #shorts #funny #science #animation",
+ "hashtags_sk": "#cobybolo #panacik #shorts #vtipne #veda #animacia",
+ "beats": [
+  {
+   "en": "What if lightning struck a rocket right after launch?",
+   "sk": "Čo ak blesk zasiahne raketu hneď po štarte?",
+   "action": "intro",
+   "prop": "⚡",
+   "bg": "storm"
+  },
+  {
+   "en": "November 1969. Apollo 12 lifts off in the rain.",
+   "sk": "November 1969. Apollo 12 štartuje v daždi.",
+   "action": "think",
+   "prop": "🚀",
+   "bg": "storm",
+   "card": "place",
+   "city": "Florida",
+   "country": "USA",
+   "flag": "🇺🇸",
+   "year": 1969
+  },
+  {
+   "en": "36 seconds later, lightning hits the rocket.",
+   "sk": "O 36 sekúnd udrie do rakety blesk.",
+   "action": "shock",
+   "prop": "⚡",
+   "bg": "storm"
+  },
+  {
+   "en": "A moment later, it strikes again.",
+   "sk": "O chvíľu udrie znova.",
+   "action": "shock",
+   "prop": "⚡",
+   "bg": "storm"
+  },
+  {
+   "en": "Alarms go off. Warning lights are everywhere.",
+   "sk": "Rozozvučia sa alarmy. Všade blikajú výstrahy.",
+   "action": "shock",
+   "prop": "🚨",
+   "bg": "storm",
+   "draw": "a control panel with red warning lights"
+  },
+  {
+   "en": "Mission control sees only nonsense data.",
+   "sk": "V riadiacom stredisku vidia len nezmyselné údaje.",
+   "action": "think",
+   "prop": "🖥️",
+   "bg": "storm"
+  },
+  {
+   "en": "One young engineer remembers an odd switch.",
+   "sk": "Jeden mladý inžinier si spomenie na zvláštny prepínač.",
+   "action": "think",
+   "prop": "🧠",
+   "bg": "storm",
+   "draw": "a young engineer"
+  },
+  {
+   "en": "His call: SCE to AUX.",
+   "sk": "Jeho pokyn: SCE to AUX.",
+   "action": "think",
+   "prop": "🔘",
+   "bg": "storm",
+   "draw": "a toggle switch"
+  },
+  {
+   "en": "An astronaut flips the switch...",
+   "sk": "Astronaut prepínač prepne...",
+   "action": "happy",
+   "prop": "👨‍🚀",
+   "bg": "storm"
+  },
+  {
+   "en": "...and the systems come back to life!",
+   "sk": "...a systémy ožijú!",
+   "action": "happy",
+   "prop": "✅",
+   "bg": "storm"
+  },
+  {
+   "en": "The crew still lands on the Moon.",
+   "sk": "Posádka napriek tomu pristane na Mesiaci.",
+   "action": "happy",
+   "prop": "🌕",
+   "bg": "storm",
+   "draw": "the Moon with a flag"
+  },
+  {
+   "en": "Follow for more crazy what ifs!",
+   "sk": "Sleduj ma pre ďalšie šialené čo-keby!",
+   "action": "outro",
+   "prop": "⚡",
+   "bg": "storm"
+  }
+ ]
+}

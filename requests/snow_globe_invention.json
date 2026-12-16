@@ -1,0 +1,111 @@
+{
+ "topic": "What If a Snow Globe Was an Accident?",
+ "slug": "snow_globe_invention",
+ "title_en": "What If a Snow Globe Was an Accident? ⛄",
+ "title_sk": "Čo ak snehová guľa vznikla náhodou? ⛄",
+ "hook_en": "THE SNOW GLOBE",
+ "hook_sk": "SNEHOVÁ GUĽA",
+ "thumb_en": "Invented by mistake",
+ "thumb_sk": "Vymyslená omylom",
+ "desc_en": "The snow globe was born from a failed attempt to make a better lamp. Vienna, 1900.",
+ "desc_sk": "Snehová guľa vznikla z nepodarenej snahy o lepšiu lampu. Viedeň, 1900.",
+ "story": true,
+ "main_draw": "a snow globe",
+ "hashtags_en": "#whatif #stickman #shorts #funny #science #animation",
+ "hashtags_sk": "#cobybolo #panacik #shorts #vtipne #veda #animacia",
+ "beats": [
+  {
+   "en": "What if the snow globe was invented by accident?",
+   "sk": "Čo ak snehovú guľu vymyslel niekto omylom?",
+   "action": "intro",
+   "prop": "⛄",
+   "bg": "lab"
+  },
+  {
+   "en": "Vienna, Austria, around 1900.",
+   "sk": "Viedeň, Rakúsko, okolo roku 1900.",
+   "action": "think",
+   "prop": "🇦🇹",
+   "bg": "lab",
+   "card": "place",
+   "city": "Vienna",
+   "country": "Austria",
+   "flag": "🇦🇹",
+   "year": 1900
+  },
+  {
+   "en": "Erwin Perzy tries to make a brighter lamp.",
+   "sk": "Erwin Perzy skúša vymyslieť jasnejšiu lampu.",
+   "action": "think",
+   "prop": "💡",
+   "bg": "lab",
+   "draw": "a lit oil lamp"
+  },
+  {
+   "en": "He puts a glass globe full of water in front of the light.",
+   "sk": "Pred svetlo dá sklenú guľu naplnenú vodou.",
+   "action": "think",
+   "prop": "🫙",
+   "bg": "lab",
+   "draw": "a glass globe full of water"
+  },
+  {
+   "en": "He adds tiny white flakes to make it shine.",
+   "sk": "Pridá drobné biele vločky, aby viac žiarila.",
+   "action": "think",
+   "prop": "🌾",
+   "bg": "lab"
+  },
+  {
+   "en": "The flakes drift down slowly, like falling snow.",
+   "sk": "Vločky pomaly klesajú ako padajúci sneh.",
+   "action": "shock",
+   "prop": "❄️",
+   "bg": "lab"
+  },
+  {
+   "en": "The light is not better. But the globe is magical!",
+   "sk": "Svetlo nie je lepšie. Ale guľa je čarovná!",
+   "action": "happy",
+   "prop": "✨",
+   "bg": "lab"
+  },
+  {
+   "en": "He builds a tiny scene inside and seals it.",
+   "sk": "Vnútri postaví miniatúrnu scénku a zapečatí ju.",
+   "action": "think",
+   "prop": "🏠",
+   "bg": "lab",
+   "draw": "a tiny house in glass"
+  },
+  {
+   "en": "He patents his snow globe in 1900.",
+   "sk": "Svoju snehovú guľu si necháva patentovať v roku 1900.",
+   "action": "happy",
+   "prop": "📜",
+   "bg": "lab",
+   "draw": "a patent certificate with a seal"
+  },
+  {
+   "en": "Soon people everywhere want one.",
+   "sk": "Čoskoro ju chce mať každý.",
+   "action": "think",
+   "prop": "🎁",
+   "bg": "lab"
+  },
+  {
+   "en": "A failed lamp became a famous gift.",
+   "sk": "Z nepodarenej lampy sa stal slávny darček.",
+   "action": "happy",
+   "prop": "🎉",
+   "bg": "lab"
+  },
+  {
+   "en": "Follow for more crazy what ifs!",
+   "sk": "Sleduj ma pre ďalšie šialené čo-keby!",
+   "action": "outro",
+   "prop": "⛄",
+   "bg": "lab"
+  }
+ ]
+}

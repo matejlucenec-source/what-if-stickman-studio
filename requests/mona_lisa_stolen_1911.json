@@ -1,0 +1,118 @@
+{
+ "topic": "What If the Mona Lisa Disappeared for Two Years?",
+ "slug": "mona_lisa_stolen_1911",
+ "title_en": "What If the Mona Lisa Disappeared for Two Years? 🖼️",
+ "title_sk": "Čo ak Mona Lisa zmizne na dva roky? 🖼️",
+ "hook_en": "THE MONA LISA THEFT",
+ "hook_sk": "KRÁDEŽ MONY LISY",
+ "thumb_en": "Stolen Mona Lisa",
+ "thumb_sk": "Ukradnutá Mona Lisa",
+ "desc_en": "The Mona Lisa vanished from the Louvre for two years. The theft made her the most famous painting on Earth.",
+ "desc_sk": "Mona Lisa zmizla z Louvru na dva roky. Krádež z nej spravila najslávnejší obraz na svete.",
+ "story": true,
+ "main_draw": "a portrait painting in a golden frame",
+ "hashtags_en": "#whatif #stickman #shorts #funny #science #animation",
+ "hashtags_sk": "#cobybolo #panacik #shorts #vtipne #veda #animacia",
+ "beats": [
+  {
+   "en": "What if the Mona Lisa disappeared for two years?",
+   "sk": "Čo ak Mona Lisa zmizne na dva roky?",
+   "action": "intro",
+   "prop": "🖼️",
+   "bg": "museum"
+  },
+  {
+   "en": "August 1911. The Louvre is closed on Monday.",
+   "sk": "August 1911. Louvre je v pondelok zatvorený.",
+   "action": "think",
+   "prop": "🏛️",
+   "bg": "museum",
+   "card": "place",
+   "city": "Paris",
+   "country": "France",
+   "flag": "🇫🇷",
+   "year": 1911
+  },
+  {
+   "en": "A worker hides in a closet overnight.",
+   "sk": "Zamestnanec sa cez noc ukryje v skrini.",
+   "action": "run",
+   "prop": "🤫",
+   "bg": "museum",
+   "draw": "a broom closet"
+  },
+  {
+   "en": "He takes the painting off the wall.",
+   "sk": "Zloží obraz zo steny.",
+   "action": "shock",
+   "prop": "🖼️",
+   "bg": "museum"
+  },
+  {
+   "en": "He hides it under his coat and walks out.",
+   "sk": "Schová ho pod kabát a vyjde von.",
+   "action": "run",
+   "prop": "🧥",
+   "bg": "museum"
+  },
+  {
+   "en": "The next day, the wall is empty.",
+   "sk": "Na druhý deň je stena prázdna.",
+   "action": "shock",
+   "prop": "😱",
+   "bg": "museum"
+  },
+  {
+   "en": "Police question many people, even famous artists.",
+   "sk": "Polícia vypytuje mnohých, aj slávnych umelcov.",
+   "action": "think",
+   "prop": "🕵️",
+   "bg": "museum",
+   "draw": "a detective with a magnifying glass"
+  },
+  {
+   "en": "Newspapers all over the world cover the story.",
+   "sk": "O prípade píšu noviny po celom svete.",
+   "action": "think",
+   "prop": "📰",
+   "bg": "museum",
+   "draw": "a newspaper"
+  },
+  {
+   "en": "The thief hides the painting at home.",
+   "sk": "Zlodej obraz ukrýva doma.",
+   "action": "think",
+   "prop": "🏠",
+   "bg": "museum",
+   "draw": "a wooden suitcase"
+  },
+  {
+   "en": "Two years later, he tries to sell it in Florence.",
+   "sk": "O dva roky neskôr ho skúsi predať vo Florencii.",
+   "action": "think",
+   "prop": "🇮🇹",
+   "bg": "museum"
+  },
+  {
+   "en": "An art dealer calls the police. The painting is saved!",
+   "sk": "Obchodník s umením zavolá políciu. Obraz je zachránený!",
+   "action": "happy",
+   "prop": "✅",
+   "bg": "museum"
+  },
+  {
+   "en": "The theft made the Mona Lisa world famous.",
+   "sk": "Krádež urobila z Mony Lisy svetovú hviezdu.",
+   "action": "happy",
+   "prop": "🌟",
+   "bg": "museum"
+  },
+  {
+   "en": "Follow for more crazy what ifs!",
+   "sk": "Sleduj ma pre ďalšie šialené čo-keby!",
+   "action": "outro",
+   "prop": "🖼️",
+   "bg": "museum"
+  }
+ ]
+}

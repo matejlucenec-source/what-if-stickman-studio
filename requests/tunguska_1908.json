@@ -1,0 +1,110 @@
+{
+ "topic": "What If a Space Rock Exploded Over Siberia?",
+ "slug": "tunguska_1908",
+ "title_en": "What If a Space Rock Exploded Over Siberia? ☄️",
+ "title_sk": "Čo ak nad Sibírom vybuchne vesmírny kameň? ☄️",
+ "hook_en": "THE SIBERIAN BLAST",
+ "hook_sk": "VÝBUCH NAD SIBÍROM",
+ "thumb_en": "No crater?!",
+ "thumb_sk": "Žiadny kráter?!",
+ "desc_en": "In 1908 a space rock exploded over Siberia and flattened millions of trees, yet left no crater.",
+ "desc_sk": "V roku 1908 vybuchol nad Sibírom vesmírny kameň a zvalil milióny stromov, no nezanechal žiadny kráter.",
+ "story": true,
+ "main_draw": "a fireball meteor",
+ "hashtags_en": "#whatif #stickman #shorts #funny #science #animation",
+ "hashtags_sk": "#cobybolo #panacik #shorts #vtipne #veda #animacia",
+ "beats": [
+  {
+   "en": "What if a space rock exploded over Siberia?",
+   "sk": "Čo ak nad Sibírom vybuchne vesmírny kameň?",
+   "action": "intro",
+   "prop": "☄️",
+   "bg": "forest"
+  },
+  {
+   "en": "June 1908. A quiet forest in Siberia.",
+   "sk": "Jún 1908. Pokojný les na Sibíri.",
+   "action": "think",
+   "prop": "🌲",
+   "bg": "forest",
+   "card": "place",
+   "city": "Siberia",
+   "country": "Russia",
+   "flag": "🇷🇺",
+   "year": 1908
+  },
+  {
+   "en": "A bright fireball streaks across the sky.",
+   "sk": "Oblohou preletí jasná ohnivá guľa.",
+   "action": "shock",
+   "prop": "☄️",
+   "bg": "forest",
+   "draw": "a fireball streaking in the sky"
+  },
+  {
+   "en": "It explodes high above the ground.",
+   "sk": "Vybuchne vysoko nad zemou.",
+   "action": "shock",
+   "prop": "💥",
+   "bg": "forest"
+  },
+  {
+   "en": "The blast knocks down millions of trees.",
+   "sk": "Tlaková vlna zvalí milióny stromov.",
+   "action": "shock",
+   "prop": "🌬️",
+   "bg": "forest",
+   "draw": "fallen tree trunks"
+  },
+  {
+   "en": "The flattened forest covers about 2,000 square kilometres.",
+   "sk": "Zničený les pokrýva asi 2 000 štvorcových kilometrov.",
+   "action": "think",
+   "prop": "🔭",
+   "bg": "forest"
+  },
+  {
+   "en": "But scientists find no crater.",
+   "sk": "Vedci však nenájdu žiadny kráter.",
+   "action": "think",
+   "prop": "🕳️",
+   "bg": "forest",
+   "draw": "a crater crossed out"
+  },
+  {
+   "en": "Where did the rock go?",
+   "sk": "Kam sa kameň podel?",
+   "action": "think",
+   "prop": "❓",
+   "bg": "forest"
+  },
+  {
+   "en": "It likely broke apart in the air and burned up.",
+   "sk": "Pravdepodobne sa rozlomil vo vzduchu a zhorel.",
+   "action": "think",
+   "prop": "🔬",
+   "bg": "forest"
+  },
+  {
+   "en": "It was an air burst, not a ground hit.",
+   "sk": "Bol to výbuch vo vzduchu, nie dopad na zem.",
+   "action": "happy",
+   "prop": "✅",
+   "bg": "forest"
+  },
+  {
+   "en": "Such events can happen again.",
+   "sk": "Také udalosti sa môžu opakovať.",
+   "action": "think",
+   "prop": "⚠️",
+   "bg": "forest"
+  },
+  {
+   "en": "Follow for more crazy what ifs!",
+   "sk": "Sleduj ma pre ďalšie šialené čo-keby!",
+   "action": "outro",
+   "prop": "☄️",
+   "bg": "forest"
+  }
+ ]
+}

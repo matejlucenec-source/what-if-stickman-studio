@@ -1,0 +1,96 @@
+{
+ "topic": "What If You Ate Apricot Kernels?",
+ "slug": "apricot_kernels_cyanide",
+ "title_en": "What If You Ate Apricot Kernels? 🍑",
+ "title_sk": "Čo ak zješ marhuľové jadrá? 🍑",
+ "hook_en": "APRICOT KERNELS",
+ "hook_sk": "MARHUĽOVÉ JADRÁ",
+ "thumb_en": "Not a snack!",
+ "thumb_sk": "Nie je to maškrta!",
+ "desc_en": "Bitter apricot kernels can release cyanide. A documented case shows why they are not a snack. Don't try this at home.",
+ "desc_sk": "Horké marhuľové jadrá môžu uvoľňovať kyanid. Zdokumentovaný prípad ukazuje, prečo to nie je maškrta. Neskúšaj to doma.",
+ "story": true,
+ "main_draw": "apricot kernels",
+ "hashtags_en": "#whatif #stickman #shorts #funny #science #animation",
+ "hashtags_sk": "#cobybolo #panacik #shorts #vtipne #veda #animacia",
+ "beats": [
+  {
+   "en": "What happens if you eat apricot kernels?",
+   "sk": "Čo sa stane, keď zješ marhuľové jadrá?",
+   "action": "intro",
+   "prop": "🍑"
+  },
+  {
+   "en": "Phoenix, 1998. A 41-year-old woman tries them.",
+   "sk": "Phoenix, 1998. Jedna 41-ročná žena ich ochutná.",
+   "action": "think",
+   "prop": "📍",
+   "card": "place",
+   "city": "Phoenix",
+   "country": "USA",
+   "flag": "🇺🇸",
+   "year": 1998
+  },
+  {
+   "en": "They look like harmless nuts.",
+   "sk": "Vyzerajú ako neškodné orechy.",
+   "action": "eat",
+   "prop": "🍑"
+  },
+  {
+   "en": "She swallows them.",
+   "sk": "Prehltne ich.",
+   "action": "gulp",
+   "prop": "😋"
+  },
+  {
+   "en": "But the kernels hide a chemical that makes cyanide.",
+   "sk": "Jadrá však skrývajú látku, z ktorej vzniká kyanid.",
+   "action": "xray",
+   "prop": "🍑",
+   "draw": "a chemical flask"
+  },
+  {
+   "en": "Cyanide stops cells from using oxygen.",
+   "sk": "Kyanid bráni bunkám využívať kyslík.",
+   "action": "shock",
+   "prop": "☠️"
+  },
+  {
+   "en": "She quickly feels very unwell.",
+   "sk": "Rýchlo sa jej začne robiť veľmi zle.",
+   "action": "sick",
+   "prop": "🤢"
+  },
+  {
+   "en": "She goes to the hospital.",
+   "sk": "Ide do nemocnice.",
+   "action": "hospital",
+   "prop": "🏥"
+  },
+  {
+   "en": "Doctors find cyanide poisoning.",
+   "sk": "Lekári zistia otravu kyanidom.",
+   "action": "doctor",
+   "prop": "🩺"
+  },
+  {
+   "en": "The medical team treats her.",
+   "sk": "Lekársky tím ju lieči.",
+   "action": "think",
+   "prop": "💉"
+  },
+  {
+   "en": "Bitter apricot kernels are not a snack. Don't try this!",
+   "sk": "Horké marhuľové jadrá nie sú maškrta. Neskúšaj to!",
+   "action": "warning",
+   "prop": "⚠️"
+  },
+  {
+   "en": "Follow for more crazy what ifs!",
+   "sk": "Sleduj ma pre ďalšie šialené čo-keby!",
+   "action": "outro",
+   "prop": "🍑"
+  }
+ ]
+}

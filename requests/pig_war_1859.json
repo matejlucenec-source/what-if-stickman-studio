@@ -1,0 +1,118 @@
+{
+ "topic": "What If a Pig Almost Started a War?",
+ "slug": "pig_war_1859",
+ "title_en": "What If a Pig Almost Started a War? 🐖",
+ "title_sk": "Čo ak prasa takmer vyvolá vojnu? 🐖",
+ "hook_en": "THE PIG WAR",
+ "hook_sk": "PRASAČIA VOJNA",
+ "thumb_en": "A pig vs. war",
+ "thumb_sk": "Prasa vs. vojna",
+ "desc_en": "One shot pig, two empires and hundreds of soldiers. The true story of the Pig War that ended without a single human casualty.",
+ "desc_sk": "Jedno zastrelené prasa, dve ríše a stovky vojakov. Pravdivý príbeh prasačej vojny, ktorá sa skončila bez jedinej ľudskej obete.",
+ "story": true,
+ "main_draw": "a pink pig",
+ "hashtags_en": "#whatif #stickman #shorts #funny #science #animation",
+ "hashtags_sk": "#cobybolo #panacik #shorts #vtipne #veda #animacia",
+ "beats": [
+  {
+   "en": "What if one pig almost started a war?",
+   "sk": "Čo ak jedno prasa takmer vyvolá vojnu?",
+   "action": "intro",
+   "prop": "🐖",
+   "bg": "field"
+  },
+  {
+   "en": "1859. An island is claimed by both Britain and America.",
+   "sk": "1859. Na ostrov si robia nárok Británia aj Amerika.",
+   "action": "think",
+   "prop": "🏝️",
+   "bg": "field",
+   "card": "place",
+   "city": "San Juan Island",
+   "country": "USA",
+   "flag": "🇺🇸",
+   "year": 1859
+  },
+  {
+   "en": "A hungry pig wanders into a farmer's potato patch.",
+   "sk": "Hladné prasa zablúdi do zemiakového poľa farmára.",
+   "action": "eat",
+   "prop": "🥔",
+   "bg": "field",
+   "draw": "a pile of potatoes"
+  },
+  {
+   "en": "The American farmer shoots it. Oops.",
+   "sk": "Americký farmár ho zastrelí. Ups.",
+   "action": "think",
+   "prop": "😡",
+   "bg": "field"
+  },
+  {
+   "en": "The pig belonged to a British company.",
+   "sk": "Prasa patrilo britskej spoločnosti.",
+   "action": "shock",
+   "prop": "🇬🇧",
+   "bg": "field"
+  },
+  {
+   "en": "Both sides demand payment and send soldiers.",
+   "sk": "Obe strany žiadajú odškodné a posielajú vojakov.",
+   "action": "hot",
+   "prop": "💢",
+   "bg": "field",
+   "draw": "a row of soldiers with rifles"
+  },
+  {
+   "en": "Hundreds of troops camp on the island.",
+   "sk": "Na ostrove sa utáboria stovky vojakov.",
+   "action": "run",
+   "prop": "🪖",
+   "bg": "field"
+  },
+  {
+   "en": "Warships arrive. Everyone stares at everyone.",
+   "sk": "Prichádzajú vojnové lode. Každý pozerá na každého.",
+   "action": "think",
+   "prop": "🚢",
+   "bg": "field",
+   "draw": "a warship"
+  },
+  {
+   "en": "Leaders calm things down. Nobody fires a shot.",
+   "sk": "Politici situáciu upokoja. Nikto nevystrelí.",
+   "action": "happy",
+   "prop": "🤝",
+   "bg": "field"
+  },
+  {
+   "en": "Years later, a judge gives the island to America.",
+   "sk": "O roky neskôr pridelí rozhodca ostrov Amerike.",
+   "action": "think",
+   "prop": "⚖️",
+   "bg": "field",
+   "draw": "a judge gavel"
+  },
+  {
+   "en": "The pig was the only victim.",
+   "sk": "Jedinou obeťou bolo prasa.",
+   "action": "happy",
+   "prop": "🐖",
+   "bg": "field"
+  },
+  {
+   "en": "Small arguments can grow fast.",
+   "sk": "Malé spory môžu rýchlo narásť.",
+   "action": "think",
+   "prop": "⚠️",
+   "bg": "field"
+  },
+  {
+   "en": "Follow for more crazy what ifs!",
+   "sk": "Sleduj ma pre ďalšie šialené čo-keby!",
+   "action": "outro",
+   "prop": "🐖",
+   "bg": "field"
+  }
+ ]
+}

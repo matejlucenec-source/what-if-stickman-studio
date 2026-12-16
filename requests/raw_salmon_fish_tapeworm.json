@@ -1,0 +1,97 @@
+{
+ "topic": "What If Your Sushi Came With a Surprise?",
+ "slug": "raw_salmon_fish_tapeworm",
+ "title_en": "What If Your Sushi Came With a Surprise? 🍣",
+ "title_sk": "Čo ak k tvojmu sushi patrí prekvapenie? 🍣",
+ "hook_en": "THE SUSHI WORM",
+ "hook_sk": "PÁSOMNICA V SUSHI",
+ "thumb_en": "Sushi surprise",
+ "thumb_sk": "Prekvapenie v sushi",
+ "desc_en": "Raw fish can hide tapeworm larvae that grow for weeks inside you. A real case from Taiwan. Cook or freeze your fish.",
+ "desc_sk": "V surovej rybe sa môžu ukrývať larvy pásomnice, ktoré v tebe týždne rastú. Skutočný prípad z Taiwanu. Rybu uvar alebo zmraz.",
+ "story": true,
+ "main_draw": "a plate of salmon sushi",
+ "hashtags_en": "#whatif #stickman #shorts #funny #science #animation",
+ "hashtags_sk": "#cobybolo #panacik #shorts #vtipne #veda #animacia",
+ "beats": [
+  {
+   "en": "What if your sushi dinner came with a surprise?",
+   "sk": "Čo ak k tvojmu sushi patrí prekvapenie?",
+   "action": "intro",
+   "prop": "🍣"
+  },
+  {
+   "en": "Taiwan, 2007. A person enjoys raw salmon.",
+   "sk": "Taiwan, 2007. Jeden človek si pochutnáva na surovom lososovi.",
+   "action": "think",
+   "prop": "📍",
+   "card": "place",
+   "city": "Taiwan",
+   "country": "Taiwan",
+   "flag": "🇹🇼",
+   "year": 2007
+  },
+  {
+   "en": "It tastes great.",
+   "sk": "Chutí výborne.",
+   "action": "eat",
+   "prop": "🍣"
+  },
+  {
+   "en": "Nobody sees what else is on the plate.",
+   "sk": "Nikto nevidí, čo ešte leží na tanieri.",
+   "action": "gulp",
+   "prop": "😋"
+  },
+  {
+   "en": "Tiny fish tapeworm larvae can hide in raw fish.",
+   "sk": "V surovej rybe sa môžu skrývať larvy pásomnice rybej.",
+   "action": "xray",
+   "prop": "🪱",
+   "draw": "a tiny tapeworm larva"
+  },
+  {
+   "en": "They grow slowly inside the gut.",
+   "sk": "V čreve pomaly rastú.",
+   "action": "think",
+   "prop": "⏳"
+  },
+  {
+   "en": "Fish tapeworms can grow several metres long.",
+   "sk": "Pásomnice rybie môžu dorásť na niekoľko metrov.",
+   "action": "think",
+   "prop": "📏",
+   "draw": "a very long tapeworm"
+  },
+  {
+   "en": "Later, a long worm appears in the toilet.",
+   "sk": "Neskôr sa v záchode objaví dlhý červ.",
+   "action": "shock",
+   "prop": "😱"
+  },
+  {
+   "en": "Time to see a doctor.",
+   "sk": "Je čas ísť k lekárovi.",
+   "action": "toilet",
+   "prop": "🚽"
+  },
+  {
+   "en": "Medicine clears the worm.",
+   "sk": "Liek červa vyženie.",
+   "action": "doctor",
+   "prop": "💊"
+  },
+  {
+   "en": "Cook or freeze fish properly. Don't try this at home!",
+   "sk": "Rybu správne uvar alebo zmraz. Neskúšaj to doma!",
+   "action": "warning",
+   "prop": "⚠️"
+  },
+  {
+   "en": "Follow for more crazy what ifs!",
+   "sk": "Sleduj ma pre ďalšie šialené čo-keby!",
+   "action": "outro",
+   "prop": "🍣"
+  }
+ ]
+}

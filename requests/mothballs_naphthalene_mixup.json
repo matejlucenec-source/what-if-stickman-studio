@@ -1,0 +1,97 @@
+{
+ "topic": "What If You Mixed Up Mothballs With Candy?",
+ "slug": "mothballs_naphthalene_mixup",
+ "title_en": "What If You Mixed Up Mothballs With Candy? 🧺",
+ "title_sk": "Čo ak si zameníš guľôčky proti moliam za cukríky? 🧺",
+ "hook_en": "THE MOTHBALL MIX-UP",
+ "hook_sk": "ZÁMENA GUĽÔČOK",
+ "thumb_en": "Mothball mix-up",
+ "thumb_sk": "Zámena guľôčok",
+ "desc_en": "Mothballs contain naphthalene, which can destroy red blood cells. Keep them far from kids and food.",
+ "desc_sk": "Guľôčky proti moliam obsahujú naftalén, ktorý môže ničiť červené krvinky. Drž ich ďaleko od detí a jedla.",
+ "story": true,
+ "main_draw": "white mothballs",
+ "hashtags_en": "#whatif #stickman #shorts #funny #science #animation",
+ "hashtags_sk": "#cobybolo #panacik #shorts #vtipne #veda #animacia",
+ "beats": [
+  {
+   "en": "What if mothballs get mixed up with something harmless?",
+   "sk": "Čo ak sa guľôčky proti moliam zamenia za niečo neškodné?",
+   "action": "intro",
+   "prop": "🧺"
+  },
+  {
+   "en": "India, 2015. A mix-up at home.",
+   "sk": "India, 2015. Zámena doma.",
+   "action": "think",
+   "prop": "📍",
+   "card": "place",
+   "city": "India",
+   "country": "India",
+   "flag": "🇮🇳",
+   "year": 2015
+  },
+  {
+   "en": "Mothballs are made of naphthalene.",
+   "sk": "Guľôčky proti moliam obsahujú naftalén.",
+   "action": "think",
+   "prop": "🐛"
+  },
+  {
+   "en": "They can look like small candies.",
+   "sk": "Môžu vyzerať ako malé cukríky.",
+   "action": "eat",
+   "prop": "⚪",
+   "draw": "small candies"
+  },
+  {
+   "en": "One gets swallowed by mistake.",
+   "sk": "Jedna sa omylom prehltne.",
+   "action": "gulp",
+   "prop": "😬"
+  },
+  {
+   "en": "Naphthalene can break red blood cells.",
+   "sk": "Naftalén môže rozbiť červené krvinky.",
+   "action": "xray",
+   "prop": "⚪",
+   "draw": "red blood cells"
+  },
+  {
+   "en": "The person turns pale, weak and tired.",
+   "sk": "Človek zbledne, zoslabne a je unavený.",
+   "action": "sick",
+   "prop": "🤒"
+  },
+  {
+   "en": "The urine turns dark.",
+   "sk": "Moč zhnedne.",
+   "action": "shock",
+   "prop": "🩸"
+  },
+  {
+   "en": "Doctors diagnose hemolysis from naphthalene.",
+   "sk": "Lekári určia hemolýzu spôsobenú naftalénom.",
+   "action": "hospital",
+   "prop": "🏥"
+  },
+  {
+   "en": "Treatment helps the body recover.",
+   "sk": "Liečba pomôže telu zotaviť sa.",
+   "action": "doctor",
+   "prop": "💉"
+  },
+  {
+   "en": "Store mothballs far away from food and kids!",
+   "sk": "Guľôčky proti moliam skladuj ďaleko od jedla a detí!",
+   "action": "warning",
+   "prop": "⚠️"
+  },
+  {
+   "en": "Follow for more crazy what ifs!",
+   "sk": "Sleduj ma pre ďalšie šialené čo-keby!",
+   "action": "outro",
+   "prop": "🧺"
+  }
+ ]
+}

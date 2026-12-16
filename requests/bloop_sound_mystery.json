@@ -1,0 +1,104 @@
+{
+ "topic": "What If the Ocean Made a Mysterious Sound?",
+ "slug": "bloop_sound_mystery",
+ "title_en": "What If the Ocean Made a Mysterious Sound? 🌊",
+ "title_sk": "Čo ak oceán vydá záhadný zvuk? 🌊",
+ "hook_en": "THE BLOOP",
+ "hook_sk": "BLOOP",
+ "thumb_en": "Mystery ocean sound",
+ "thumb_sk": "Záhadný zvuk oceánu",
+ "desc_en": "A huge underwater sound shocked scientists in 1997 and the internet blamed a monster. The truth was ice.",
+ "desc_sk": "Obrovský podmorský zvuk šokoval vedcov v roku 1997 a internet tipoval netvora. Pravda bola ľad.",
+ "story": true,
+ "main_draw": "an underwater sound wave",
+ "hashtags_en": "#whatif #stickman #shorts #funny #science #animation",
+ "hashtags_sk": "#cobybolo #panacik #shorts #vtipne #veda #animacia",
+ "beats": [
+  {
+   "en": "What if the ocean made a mysterious sound?",
+   "sk": "Čo ak oceán vydá záhadný zvuk?",
+   "action": "intro",
+   "prop": "🌊",
+   "bg": "ocean"
+  },
+  {
+   "en": "1997. Scientists listen to the ocean with underwater microphones.",
+   "sk": "1997. Vedci počúvajú oceán podvodnými mikrofónmi.",
+   "action": "think",
+   "prop": "🎧",
+   "bg": "ocean",
+   "card": "place",
+   "city": "Pacific Ocean",
+   "country": "Ocean",
+   "flag": "🌊",
+   "year": 1997
+  },
+  {
+   "en": "They hear a huge, strange noise: the Bloop!",
+   "sk": "Zachytia obrovský zvláštny zvuk: Bloop!",
+   "action": "shock",
+   "prop": "📢",
+   "bg": "ocean",
+   "draw": "an underwater microphone"
+  },
+  {
+   "en": "Sensors thousands of kilometres apart pick it up.",
+   "sk": "Zachytia ho snímače vzdialené tisíce kilometrov.",
+   "action": "think",
+   "prop": "📏",
+   "bg": "ocean"
+  },
+  {
+   "en": "It's louder than any known animal.",
+   "sk": "Je hlasnejší než ktorékoľvek známe zviera.",
+   "action": "shock",
+   "prop": "🦑",
+   "bg": "ocean",
+   "draw": "a blue whale"
+  },
+  {
+   "en": "People start guessing: a sea monster?",
+   "sk": "Ľudia začnú tipovať: morská obluda?",
+   "action": "think",
+   "prop": "🐙",
+   "bg": "ocean",
+   "draw": "a sea monster with tentacles"
+  },
+  {
+   "en": "Scientists trace it to the waters near Antarctica.",
+   "sk": "Vedci ho vystopujú do vôd pri Antarktíde.",
+   "action": "think",
+   "prop": "🧭",
+   "bg": "ocean"
+  },
+  {
+   "en": "The sound matches cracking ice.",
+   "sk": "Zvuk sa zhoduje s praskaním ľadu.",
+   "action": "think",
+   "prop": "🧊",
+   "bg": "ocean"
+  },
+  {
+   "en": "Huge icebergs break and make an icequake.",
+   "sk": "Obrovské ľadovce sa lámu a spôsobujú ľadotras.",
+   "action": "happy",
+   "prop": "🏔️",
+   "bg": "ocean",
+   "draw": "a cracking iceberg"
+  },
+  {
+   "en": "No monster. Just ice!",
+   "sk": "Žiadna obluda. Len ľad!",
+   "action": "happy",
+   "prop": "✅",
+   "bg": "ocean"
+  },
+  {
+   "en": "Follow for more crazy what ifs!",
+   "sk": "Sleduj ma pre ďalšie šialené čo-keby!",
+   "action": "outro",
+   "prop": "🌊",
+   "bg": "ocean"
+  }
+ ]
+}

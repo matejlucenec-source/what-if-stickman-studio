@@ -1,0 +1,118 @@
+{
+ "topic": "What If a Seamstress Was the Only Survivor?",
+ "slug": "ada_blackjack_wrangel_island",
+ "title_en": "What If a Seamstress Was the Only Survivor? 🧊",
+ "title_sk": "Čo ak je krajčírka jedinou preživšou? 🧊",
+ "hook_en": "THE ARCTIC SURVIVOR",
+ "hook_sk": "PREŽILA V ARKTÍDE",
+ "thumb_en": "Alone on the ice",
+ "thumb_sk": "Sama na ľade",
+ "desc_en": "A young seamstress outlived every man on an Arctic expedition. The true story of Ada Blackjack.",
+ "desc_sk": "Mladá krajčírka prežila všetkých mužov z arktickej výpravy. Pravdivý príbeh Ady Blackjack.",
+ "story": true,
+ "main_draw": "a sewing needle and thread",
+ "hashtags_en": "#whatif #stickman #shorts #funny #science #animation",
+ "hashtags_sk": "#cobybolo #panacik #shorts #vtipne #veda #animacia",
+ "beats": [
+  {
+   "en": "What if a seamstress was the only survivor of an Arctic expedition?",
+   "sk": "Čo ak je krajčírka jedinou preživšou arktickej výpravy?",
+   "action": "intro",
+   "prop": "🧊",
+   "bg": "ice"
+  },
+  {
+   "en": "1921. Four men and Ada Blackjack sail to Wrangel Island.",
+   "sk": "1921. Štyria muži a Ada Blackjack sa plavia na ostrov Wrangel.",
+   "action": "think",
+   "prop": "📍",
+   "bg": "ice",
+   "card": "place",
+   "city": "Wrangel Island",
+   "country": "Russia",
+   "flag": "🇷🇺",
+   "year": 1921
+  },
+  {
+   "en": "Ada is hired to sew warm clothes.",
+   "sk": "Ada je najatá, aby šila teplé oblečenie.",
+   "action": "think",
+   "prop": "🧵",
+   "bg": "ice"
+  },
+  {
+   "en": "The ice traps the camp. Food runs low.",
+   "sk": "Ľad uväzní tábor. Zásoby sa míňajú.",
+   "action": "shock",
+   "prop": "🥶",
+   "bg": "ice",
+   "draw": "a ship stuck in sea ice"
+  },
+  {
+   "en": "Three men leave to find help across the ice.",
+   "sk": "Traja muži odídu hľadať pomoc cez ľad.",
+   "action": "run",
+   "prop": "🏃",
+   "bg": "ice"
+  },
+  {
+   "en": "They never return.",
+   "sk": "Nikdy sa nevrátia.",
+   "action": "shock",
+   "prop": "😢",
+   "bg": "ice",
+   "draw": "a snowy footprint trail"
+  },
+  {
+   "en": "The man left behind becomes seriously ill.",
+   "sk": "Muž, ktorý zostal, ťažko ochorie.",
+   "action": "sick",
+   "prop": "🤒",
+   "bg": "ice"
+  },
+  {
+   "en": "He dies. Ada is alone on the island.",
+   "sk": "Zomrie. Ada ostane na ostrove sama.",
+   "action": "shock",
+   "prop": "🏝️",
+   "bg": "ice"
+  },
+  {
+   "en": "She learns to hunt and to fish.",
+   "sk": "Naučí sa loviť a rybárčiť.",
+   "action": "run",
+   "prop": "🎣",
+   "bg": "ice"
+  },
+  {
+   "en": "Her only company is a cat named Vic.",
+   "sk": "Jej jedinou spoločnosťou je mačka Vic.",
+   "action": "think",
+   "prop": "🐱",
+   "bg": "ice",
+   "draw": "a gray cat"
+  },
+  {
+   "en": "In 1923, a ship finally rescues her.",
+   "sk": "V roku 1923 ju konečne zachráni loď.",
+   "action": "happy",
+   "prop": "🚢",
+   "bg": "ice",
+   "draw": "a rescue ship"
+  },
+  {
+   "en": "The seamstress outlived every man on the trip.",
+   "sk": "Krajčírka prežila všetkých mužov z výpravy.",
+   "action": "happy",
+   "prop": "💪",
+   "bg": "ice"
+  },
+  {
+   "en": "Follow for more crazy what ifs!",
+   "sk": "Sleduj ma pre ďalšie šialené čo-keby!",
+   "action": "outro",
+   "prop": "🧊",
+   "bg": "ice"
+  }
+ ]
+}

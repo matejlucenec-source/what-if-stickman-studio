@@ -1,0 +1,90 @@
+{
+ "topic": "What If a Jar of Home-Canned Beans Was Deadly?",
+ "slug": "home_canned_beans_botulism",
+ "title_en": "What If a Jar of Home-Canned Beans Was Deadly? 🥫",
+ "title_sk": "Čo ak je domáca fazuľa v pohári smrteľná? 🥫",
+ "hook_en": "THE DEADLY JAR",
+ "hook_sk": "SMRTEĽNÝ POHÁR",
+ "thumb_en": "Botulism!",
+ "thumb_sk": "Botulizmus!",
+ "desc_en": "One badly canned jar can contain one of the strongest toxins known. A real botulism case from Germany.",
+ "desc_sk": "Jeden zle zavarený pohár môže obsahovať jeden z najsilnejších známych jedov. Skutočný prípad botulizmu z Nemecka.",
+ "story": true,
+ "main_draw": "a glass jar of canned green beans",
+ "hashtags_en": "#whatif #stickman #shorts #funny #science #animation",
+ "hashtags_sk": "#cobybolo #panacik #shorts #vtipne #veda #animacia",
+ "beats": [
+  {
+   "en": "What if a jar of home-canned beans was deadly?",
+   "sk": "Čo ak je domáca fazuľa v pohári smrteľná?",
+   "action": "intro",
+   "prop": "🥫"
+  },
+  {
+   "en": "Germany, 2018. Beans are canned at home.",
+   "sk": "Nemecko, 2018. Fazuľa je zavarená doma.",
+   "action": "think",
+   "prop": "📍",
+   "card": "place",
+   "city": "Germany",
+   "country": "Germany",
+   "flag": "🇩🇪",
+   "year": 2018
+  },
+  {
+   "en": "Later, someone eats them.",
+   "sk": "Neskôr ich niekto zje.",
+   "action": "eat",
+   "prop": "🥫"
+  },
+  {
+   "en": "But a germ lives in the jar: Clostridium botulinum.",
+   "sk": "V pohári však žije baktéria Clostridium botulinum.",
+   "action": "xray",
+   "prop": "🦠",
+   "draw": "a bacteria germ"
+  },
+  {
+   "en": "It makes one of the strongest toxins known.",
+   "sk": "Vyrába jeden z najsilnejších známych jedov.",
+   "action": "think",
+   "prop": "☠️"
+  },
+  {
+   "en": "Vision blurs, speech slows and muscles weaken.",
+   "sk": "Rozmaže sa zrak, reč spomalí a svaly zoslabnú.",
+   "action": "sick",
+   "prop": "😵"
+  },
+  {
+   "en": "Doctors recognise botulism.",
+   "sk": "Lekári rozpoznajú botulizmus.",
+   "action": "hospital",
+   "prop": "🏥"
+  },
+  {
+   "en": "They give an antitoxin and help with breathing.",
+   "sk": "Podajú antitoxín a pomôžu s dýchaním.",
+   "action": "doctor",
+   "prop": "💉"
+  },
+  {
+   "en": "Boiling food can destroy the toxin.",
+   "sk": "Povarenie jedla môže jed zničiť.",
+   "action": "think",
+   "prop": "🔥"
+  },
+  {
+   "en": "If a jar bulges or smells odd, throw it away!",
+   "sk": "Ak sa pohár vydúva alebo čudne zapácha, vyhoď ho!",
+   "action": "warning",
+   "prop": "⚠️"
+  },
+  {
+   "en": "Follow for more crazy what ifs!",
+   "sk": "Sleduj ma pre ďalšie šialené čo-keby!",
+   "action": "outro",
+   "prop": "🥫"
+  }
+ ]
+}

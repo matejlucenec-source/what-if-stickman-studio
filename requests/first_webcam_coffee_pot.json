@@ -1,0 +1,111 @@
+{
+ "topic": "What If the First Webcam Watched a Coffee Pot?",
+ "slug": "first_webcam_coffee_pot",
+ "title_en": "What If the First Webcam Watched a Coffee Pot? ☕",
+ "title_sk": "Čo ak prvá webkamera sledovala kávovar? ☕",
+ "hook_en": "THE COFFEE POT CAM",
+ "hook_sk": "KAMERA NA KÁVOVAR",
+ "thumb_en": "First webcam",
+ "thumb_sk": "Prvá webkamera",
+ "desc_en": "The first webcam watched a coffee pot so nobody walked to an empty one. Soon the whole world was watching.",
+ "desc_sk": "Prvá webkamera sledovala kávovar, aby nikto nechodil k prázdnemu. Čoskoro sa naň pozeral celý svet.",
+ "story": true,
+ "main_draw": "a coffee pot",
+ "hashtags_en": "#whatif #stickman #shorts #funny #science #animation",
+ "hashtags_sk": "#cobybolo #panacik #shorts #vtipne #veda #animacia",
+ "beats": [
+  {
+   "en": "What if the first webcam was built to watch a coffee pot?",
+   "sk": "Čo ak prvú webkameru postavia na sledovanie kávovaru?",
+   "action": "intro",
+   "prop": "☕",
+   "bg": "lab"
+  },
+  {
+   "en": "A computer lab in Cambridge has only one coffee pot.",
+   "sk": "V počítačovom laboratóriu v Cambridgei majú len jeden kávovar.",
+   "action": "think",
+   "prop": "🏫",
+   "bg": "lab",
+   "card": "place",
+   "city": "Cambridge",
+   "country": "UK",
+   "flag": "🇬🇧",
+   "year": 1991
+  },
+  {
+   "en": "People walk upstairs and the pot is empty.",
+   "sk": "Ľudia vyjdú schody a kanvica je prázdna.",
+   "action": "shock",
+   "prop": "🚶",
+   "bg": "lab",
+   "draw": "an empty coffee pot"
+  },
+  {
+   "en": "Annoying! They want to check first.",
+   "sk": "Otravné! Chcú to zistiť vopred.",
+   "action": "hot",
+   "prop": "😤",
+   "bg": "lab"
+  },
+  {
+   "en": "So they point a camera at the pot.",
+   "sk": "Tak namieria na kanvicu kameru.",
+   "action": "think",
+   "prop": "📷",
+   "bg": "lab",
+   "draw": "a video camera"
+  },
+  {
+   "en": "The picture is sent to computers in the building.",
+   "sk": "Obraz sa posiela na počítače v budove.",
+   "action": "think",
+   "prop": "💻",
+   "bg": "lab",
+   "draw": "an old computer monitor"
+  },
+  {
+   "en": "Now everyone can see if there is coffee.",
+   "sk": "Teraz každý vidí, či je káva.",
+   "action": "happy",
+   "prop": "☕",
+   "bg": "lab"
+  },
+  {
+   "en": "In 1993 it goes onto the early web.",
+   "sk": "V roku 1993 sa dostane na vtedajší web.",
+   "action": "think",
+   "prop": "🌐",
+   "bg": "lab"
+  },
+  {
+   "en": "Strangers around the world watch a coffee pot.",
+   "sk": "Cudzinci z celého sveta pozerajú na kanvicu s kávou.",
+   "action": "shock",
+   "prop": "👀",
+   "bg": "lab",
+   "draw": "planet Earth"
+  },
+  {
+   "en": "The pot becomes a tiny internet star.",
+   "sk": "Kávovar sa stane malou internetovou hviezdou.",
+   "action": "happy",
+   "prop": "📺",
+   "bg": "lab"
+  },
+  {
+   "en": "That's how webcams began!",
+   "sk": "Tak sa začali webkamery!",
+   "action": "happy",
+   "prop": "📹",
+   "bg": "lab"
+  },
+  {
+   "en": "Follow for more crazy what ifs!",
+   "sk": "Sleduj ma pre ďalšie šialené čo-keby!",
+   "action": "outro",
+   "prop": "☕",
+   "bg": "lab"
+  }
+ ]
+}

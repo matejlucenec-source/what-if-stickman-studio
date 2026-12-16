@@ -1,0 +1,111 @@
+{
+ "topic": "What If the Sun Shocked Telegraph Operators?",
+ "slug": "carrington_event_1859",
+ "title_en": "What If the Sun Shocked Telegraph Operators? ☀️",
+ "title_sk": "Čo ak Slnko zasiahne telegrafistov elektrickým prúdom? ☀️",
+ "hook_en": "THE SOLAR STORM",
+ "hook_sk": "SLNEČNÁ BÚRKA",
+ "thumb_en": "Sun vs. telegraph",
+ "thumb_sk": "Slnko vs. telegraf",
+ "desc_en": "In 1859 a giant solar storm shocked telegraph operators and lit the sky. It could happen again.",
+ "desc_sk": "V roku 1859 obrovská slnečná búrka šokovala telegrafistov a rozžiarila oblohu. Môže sa to zopakovať.",
+ "story": true,
+ "main_draw": "the Sun with solar flares",
+ "hashtags_en": "#whatif #stickman #shorts #funny #science #animation",
+ "hashtags_sk": "#cobybolo #panacik #shorts #vtipne #veda #animacia",
+ "beats": [
+  {
+   "en": "What if the Sun shocked telegraph operators?",
+   "sk": "Čo ak Slnko zasiahne telegrafistov elektrickým prúdom?",
+   "action": "intro",
+   "prop": "☀️",
+   "bg": "aurora"
+  },
+  {
+   "en": "1859. An astronomer sees a huge flash on the Sun.",
+   "sk": "1859. Astronóm zbadá na Slnku obrovský záblesk.",
+   "action": "think",
+   "prop": "🔭",
+   "bg": "aurora",
+   "card": "place",
+   "city": "Earth",
+   "country": "Solar storm",
+   "flag": "🌍",
+   "year": 1859
+  },
+  {
+   "en": "A day later, a giant solar storm hits Earth.",
+   "sk": "O deň neskôr zasiahne Zem obrovská slnečná búrka.",
+   "action": "think",
+   "prop": "🌌",
+   "bg": "aurora",
+   "draw": "a telescope"
+  },
+  {
+   "en": "Colourful lights fill the sky, even far from the poles.",
+   "sk": "Obloha sa zaplní farebnými svetlami, aj ďaleko od pólov.",
+   "action": "shock",
+   "prop": "🌈",
+   "bg": "aurora"
+  },
+  {
+   "en": "Telegraph lines suddenly go wild.",
+   "sk": "Telegrafné vedenia sa zrazu zbláznia.",
+   "action": "shock",
+   "prop": "📡",
+   "bg": "aurora"
+  },
+  {
+   "en": "Operators get electric shocks.",
+   "sk": "Telegrafisti dostávajú elektrické šoky.",
+   "action": "shock",
+   "prop": "⚡",
+   "bg": "aurora",
+   "draw": "a telegraph key"
+  },
+  {
+   "en": "Sparks fly and some paper catches fire.",
+   "sk": "Lietajú iskry a niekde sa vznieti papier.",
+   "action": "hot",
+   "prop": "🔥",
+   "bg": "aurora"
+  },
+  {
+   "en": "Some operators disconnect the batteries.",
+   "sk": "Niektorí telegrafisti odpoja batérie.",
+   "action": "think",
+   "prop": "🔌",
+   "bg": "aurora",
+   "draw": "sparks and a burning paper"
+  },
+  {
+   "en": "Messages still go through, powered by the storm!",
+   "sk": "Správy prejdú aj tak, poháňané búrkou!",
+   "action": "happy",
+   "prop": "✉️",
+   "bg": "aurora",
+   "draw": "an old battery"
+  },
+  {
+   "en": "Today, a storm like this could hit power grids and satellites.",
+   "sk": "Dnes by taká búrka mohla zasiahnuť elektrické siete a satelity.",
+   "action": "think",
+   "prop": "🏙️",
+   "bg": "aurora"
+  },
+  {
+   "en": "The Sun is powerful, so scientists keep watching it.",
+   "sk": "Slnko je mocné, preto ho vedci stále sledujú.",
+   "action": "think",
+   "prop": "⚠️",
+   "bg": "aurora"
+  },
+  {
+   "en": "Follow for more crazy what ifs!",
+   "sk": "Sleduj ma pre ďalšie šialené čo-keby!",
+   "action": "outro",
+   "prop": "☀️",
+   "bg": "aurora"
+  }
+ ]
+}

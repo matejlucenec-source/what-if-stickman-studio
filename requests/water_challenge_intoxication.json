@@ -1,0 +1,91 @@
+{
+ "topic": "What If Drinking Too Much Water Was Dangerous?",
+ "slug": "water_challenge_intoxication",
+ "title_en": "What If Drinking Too Much Water Was Dangerous? 💧",
+ "title_sk": "Čo ak je príliš veľa vody nebezpečné? 💧",
+ "hook_en": "TOO MUCH WATER",
+ "hook_sk": "PRÍLIŠ VEĽA VODY",
+ "thumb_en": "Water can hurt",
+ "thumb_sk": "Voda vie uškodiť",
+ "desc_en": "Drinking too much water can dilute the salt in your blood and swell your brain. A real case from Japan.",
+ "desc_sk": "Príliš veľa vody môže nariediť soľ v krvi a spôsobiť opuch mozgu. Skutočný prípad z Japonska.",
+ "story": true,
+ "main_draw": "a glass of water",
+ "hashtags_en": "#whatif #stickman #shorts #funny #science #animation",
+ "hashtags_sk": "#cobybolo #panacik #shorts #vtipne #veda #animacia",
+ "beats": [
+  {
+   "en": "What if drinking too much water was dangerous?",
+   "sk": "Čo ak je príliš veľa vody nebezpečné?",
+   "action": "intro",
+   "prop": "💧"
+  },
+  {
+   "en": "Japan, 2014. Someone takes on a water challenge.",
+   "sk": "Japonsko, 2014. Niekto sa pustí do vodnej výzvy.",
+   "action": "think",
+   "prop": "📍",
+   "card": "place",
+   "city": "Japan",
+   "country": "Japan",
+   "flag": "🇯🇵",
+   "year": 2014
+  },
+  {
+   "en": "Glass after glass goes down.",
+   "sk": "Pohár za pohárom mizne.",
+   "action": "gulp",
+   "prop": "🥤"
+  },
+  {
+   "en": "The blood gets watered down.",
+   "sk": "Krv sa nariedi.",
+   "action": "xray",
+   "prop": "💧"
+  },
+  {
+   "en": "Salt levels in the blood drop too low.",
+   "sk": "Hladina soli v krvi klesne príliš nízko.",
+   "action": "think",
+   "prop": "🧂",
+   "draw": "a salt shaker"
+  },
+  {
+   "en": "Cells swell, including brain cells.",
+   "sk": "Bunky napúchajú, aj mozgové.",
+   "action": "shock",
+   "prop": "🧠",
+   "draw": "a human brain"
+  },
+  {
+   "en": "Headache, confusion and vomiting appear.",
+   "sk": "Objaví sa bolesť hlavy, zmätenosť a vracanie.",
+   "action": "sick",
+   "prop": "😵"
+  },
+  {
+   "en": "Doctors diagnose water intoxication.",
+   "sk": "Lekári určia otravu vodou.",
+   "action": "hospital",
+   "prop": "🏥"
+  },
+  {
+   "en": "Careful treatment raises the salt level slowly.",
+   "sk": "Opatrná liečba hladinu soli pomaly zvyšuje.",
+   "action": "doctor",
+   "prop": "💉"
+  },
+  {
+   "en": "Water is healthy, but more is not always better.",
+   "sk": "Voda je zdravá, no viac neznamená vždy lepšie.",
+   "action": "warning",
+   "prop": "⚠️"
+  },
+  {
+   "en": "Follow for more crazy what ifs!",
+   "sk": "Sleduj ma pre ďalšie šialené čo-keby!",
+   "action": "outro",
+   "prop": "💧"
+  }
+ ]
+}

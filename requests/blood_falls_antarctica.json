@@ -1,0 +1,111 @@
+{
+ "topic": "What If a Glacier Bled Red?",
+ "slug": "blood_falls_antarctica",
+ "title_en": "What If a Glacier Bled Red? 🩸",
+ "title_sk": "Čo ak ľadovec krváca? 🩸",
+ "hook_en": "THE BLOOD WATERFALL",
+ "hook_sk": "KRVAVÝ VODOPÁD",
+ "thumb_en": "Blood waterfall?",
+ "thumb_sk": "Krvavý vodopád?",
+ "desc_en": "A glacier in Antarctica seems to bleed red. The truth is hidden salty water full of iron, and microbes that live without light.",
+ "desc_sk": "Ľadovec v Antarktíde akoby krvácal. Pravda je skrytá slaná voda plná železa a mikróby, ktoré žijú bez svetla.",
+ "story": true,
+ "main_draw": "a red waterfall flowing from a glacier",
+ "hashtags_en": "#whatif #stickman #shorts #funny #science #animation",
+ "hashtags_sk": "#cobybolo #panacik #shorts #vtipne #veda #animacia",
+ "beats": [
+  {
+   "en": "What is this blood-red waterfall in Antarctica?",
+   "sk": "Čo je to za krvavo červený vodopád v Antarktíde?",
+   "action": "intro",
+   "prop": "🧊",
+   "bg": "ice_red"
+  },
+  {
+   "en": "In 1911, a geologist finds it flowing from Taylor Glacier.",
+   "sk": "V roku 1911 ho geológ objaví, ako vyteká z ľadovca Taylor.",
+   "action": "think",
+   "prop": "🧭",
+   "bg": "ice_red",
+   "card": "place",
+   "city": "Taylor Glacier",
+   "country": "Antarctica",
+   "flag": "🇦🇶",
+   "year": 1911
+  },
+  {
+   "en": "The ice looks like it is bleeding.",
+   "sk": "Ľad vyzerá, akoby krvácal.",
+   "action": "shock",
+   "prop": "🩸",
+   "bg": "ice_red"
+  },
+  {
+   "en": "At first, people guess red algae.",
+   "sk": "Spočiatku sa tipuje červená riasa.",
+   "action": "think",
+   "prop": "🌿",
+   "bg": "ice_red",
+   "draw": "a green algae blob"
+  },
+  {
+   "en": "Wrong. Under the ice is a hidden lake of very salty water.",
+   "sk": "Omyl. Pod ľadom je skryté jazero veľmi slanej vody.",
+   "action": "think",
+   "prop": "🧂",
+   "bg": "ice_red",
+   "draw": "a lake of salty water under ice"
+  },
+  {
+   "en": "That water is rich in iron and has been trapped for ages.",
+   "sk": "Tá voda je bohatá na železo a je tam uväznená veky.",
+   "action": "think",
+   "prop": "🔩",
+   "bg": "ice_red"
+  },
+  {
+   "en": "When it hits the air, the iron rusts.",
+   "sk": "Keď sa dostane na vzduch, železo zhrdzavie.",
+   "action": "hot",
+   "prop": "💨",
+   "bg": "ice_red",
+   "draw": "a rusty iron nail"
+  },
+  {
+   "en": "The rust turns the ice blood red.",
+   "sk": "Hrdza zafarbí ľad na krvavo červeno.",
+   "action": "shock",
+   "prop": "🔴",
+   "bg": "ice_red"
+  },
+  {
+   "en": "Even stranger, microbes live in there without light.",
+   "sk": "Ešte zvláštnejšie: žijú v nej mikróby bez svetla.",
+   "action": "happy",
+   "prop": "🦠",
+   "bg": "ice_red",
+   "draw": "tiny microbes"
+  },
+  {
+   "en": "Scientists study them to imagine life on icy worlds.",
+   "sk": "Vedci ich skúmajú, aby pochopili život na ľadových svetoch.",
+   "action": "think",
+   "prop": "🪐",
+   "bg": "ice_red"
+  },
+  {
+   "en": "The mystery was just rusty water!",
+   "sk": "Záhada bola len hrdzavá voda!",
+   "action": "happy",
+   "prop": "❄️",
+   "bg": "ice_red"
+  },
+  {
+   "en": "Follow for more crazy what ifs!",
+   "sk": "Sleduj ma pre ďalšie šialené čo-keby!",
+   "action": "outro",
+   "prop": "🩸",
+   "bg": "ice_red"
+  }
+ ]
+}

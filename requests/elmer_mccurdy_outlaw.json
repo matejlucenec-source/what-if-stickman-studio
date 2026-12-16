@@ -1,0 +1,118 @@
+{
+ "topic": "What If a Dead Outlaw Became a Carnival Prop?",
+ "slug": "elmer_mccurdy_outlaw",
+ "title_en": "What If a Dead Outlaw Became a Carnival Prop? 🤠",
+ "title_sk": "Čo ak sa mŕtvy zločinec stane atrakciou na pútach? 🤠",
+ "hook_en": "THE OUTLAW DUMMY",
+ "hook_sk": "ZLOČINEC AKO FIGURÍNA",
+ "thumb_en": "Dummy or outlaw?",
+ "thumb_sk": "Figurína či zločinec?",
+ "desc_en": "A dead outlaw was displayed as a dummy for about 65 years, until a film crew noticed a real bone.",
+ "desc_sk": "Mŕtveho zločinca vystavovali asi 65 rokov ako figurínu, až kým filmový štáb nezbadal skutočnú kosť.",
+ "story": true,
+ "main_draw": "a cowboy hat",
+ "hashtags_en": "#whatif #stickman #shorts #funny #science #animation",
+ "hashtags_sk": "#cobybolo #panacik #shorts #vtipne #veda #animacia",
+ "beats": [
+  {
+   "en": "What if a dead outlaw became a carnival prop?",
+   "sk": "Čo ak sa mŕtvy zločinec stane atrakciou na pútach?",
+   "action": "intro",
+   "prop": "🤠",
+   "bg": "carnival"
+  },
+  {
+   "en": "1911, Oklahoma. An outlaw named Elmer McCurdy is killed.",
+   "sk": "1911, Oklahoma. Zločinec Elmer McCurdy je zastrelený.",
+   "action": "think",
+   "prop": "📍",
+   "bg": "carnival",
+   "card": "place",
+   "city": "Oklahoma",
+   "country": "USA",
+   "flag": "🇺🇸",
+   "year": 1911
+  },
+  {
+   "en": "Nobody claims his body, so the undertaker preserves it.",
+   "sk": "Nikto si jeho telo nevyzdvihne, tak ho pohrebník zakonzervuje.",
+   "action": "think",
+   "prop": "🏚️",
+   "bg": "carnival",
+   "draw": "a wooden coffin"
+  },
+  {
+   "en": "He charges people a few coins to see it.",
+   "sk": "Ľuďom ukazuje telo za pár mincí.",
+   "action": "think",
+   "prop": "💰",
+   "bg": "carnival",
+   "draw": "a few gold coins"
+  },
+  {
+   "en": "Years later, a carnival takes the body.",
+   "sk": "O roky neskôr si ho vezme putovný cirkus.",
+   "action": "think",
+   "prop": "🎪",
+   "bg": "carnival"
+  },
+  {
+   "en": "He is sold again and again as a wax figure.",
+   "sk": "Predávajú ho znova a znova ako voskovú figurínu.",
+   "action": "think",
+   "prop": "🎭",
+   "bg": "carnival",
+   "draw": "a wax mannequin"
+  },
+  {
+   "en": "Decades later, he hangs in a funhouse.",
+   "sk": "O desaťročia visí v dome hrôzy.",
+   "action": "think",
+   "prop": "🎢",
+   "bg": "carnival"
+  },
+  {
+   "en": "1976. A film crew moves the dummy.",
+   "sk": "1976. Filmový štáb presúva figurínu.",
+   "action": "shock",
+   "prop": "🎬",
+   "bg": "carnival",
+   "draw": "a film camera"
+  },
+  {
+   "en": "An arm breaks off and shows real bone.",
+   "sk": "Odlomí sa ruka a ukáže skutočnú kosť.",
+   "action": "shock",
+   "prop": "🦴",
+   "bg": "carnival"
+  },
+  {
+   "en": "Police identify him as Elmer McCurdy.",
+   "sk": "Polícia ho identifikuje ako Elmera McCurdyho.",
+   "action": "think",
+   "prop": "🔍",
+   "bg": "carnival"
+  },
+  {
+   "en": "In 1977, he is finally buried.",
+   "sk": "V roku 1977 ho konečne pochovajú.",
+   "action": "happy",
+   "prop": "⚰️",
+   "bg": "carnival"
+  },
+  {
+   "en": "He spent about 65 years as a prop.",
+   "sk": "Strávil asi 65 rokov ako rekvizita.",
+   "action": "think",
+   "prop": "⚠️",
+   "bg": "carnival"
+  },
+  {
+   "en": "Follow for more crazy what ifs!",
+   "sk": "Sleduj ma pre ďalšie šialené čo-keby!",
+   "action": "outro",
+   "prop": "🤠",
+   "bg": "carnival"
+  }
+ ]
+}

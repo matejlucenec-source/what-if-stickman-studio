@@ -1,0 +1,111 @@
+{
+ "topic": "What If a Lab Mistake Made a Pan Nothing Sticks To?",
+ "slug": "teflon_discovery_1938",
+ "title_en": "What If a Lab Mistake Made a Pan Nothing Sticks To? 🍳",
+ "title_sk": "Čo ak chyba v laboratóriu vyrobí panvicu, na ktorej nič nelipne? 🍳",
+ "hook_en": "THE ACCIDENT IN THE LAB",
+ "hook_sk": "NEHODA V LABORATÓRIU",
+ "thumb_en": "Teflon by accident",
+ "thumb_sk": "Teflón omylom",
+ "desc_en": "A chemist opened a gas cylinder and found a strange white powder. That mistake became Teflon.",
+ "desc_sk": "Chemik otvoril tlakovú fľašu a našiel zvláštny biely prášok. Tá chyba sa stala teflónom.",
+ "story": true,
+ "main_draw": "a non-stick frying pan",
+ "hashtags_en": "#whatif #stickman #shorts #funny #science #animation",
+ "hashtags_sk": "#cobybolo #panacik #shorts #vtipne #veda #animacia",
+ "beats": [
+  {
+   "en": "What if a lab mistake created a pan nothing sticks to?",
+   "sk": "Čo ak chyba v laboratóriu vyrobí panvicu, na ktorej nič nelipne?",
+   "action": "intro",
+   "prop": "🍳",
+   "bg": "lab"
+  },
+  {
+   "en": "1938. Chemist Roy Plunkett works on cooling gases.",
+   "sk": "1938. Chemik Roy Plunkett pracuje na chladiacich plynoch.",
+   "action": "think",
+   "prop": "🧪",
+   "bg": "lab",
+   "card": "place",
+   "city": "New Jersey",
+   "country": "USA",
+   "flag": "🇺🇸",
+   "year": 1938
+  },
+  {
+   "en": "He stores a gas in cylinders and chills it.",
+   "sk": "Plyn uloží do fliaš a schladí ho.",
+   "action": "think",
+   "prop": "🧊",
+   "bg": "lab",
+   "draw": "a metal gas cylinder"
+  },
+  {
+   "en": "He opens a valve. Nothing comes out.",
+   "sk": "Otvorí ventil. Nič nevyjde.",
+   "action": "shock",
+   "prop": "🧯",
+   "bg": "lab"
+  },
+  {
+   "en": "The cylinder is still heavy, so the gas must be inside.",
+   "sk": "Fľaša je stále ťažká, plyn teda musí byť vnútri.",
+   "action": "think",
+   "prop": "⚖️",
+   "bg": "lab"
+  },
+  {
+   "en": "He saws the cylinder open.",
+   "sk": "Fľašu prepíli.",
+   "action": "think",
+   "prop": "🔧",
+   "bg": "lab",
+   "draw": "a hand saw"
+  },
+  {
+   "en": "Inside is a strange white, waxy powder.",
+   "sk": "Vo vnútri je zvláštny biely voskový prášok.",
+   "action": "shock",
+   "prop": "⚪",
+   "bg": "lab",
+   "draw": "a pile of white powder"
+  },
+  {
+   "en": "It's super slippery. Almost nothing sticks to it.",
+   "sk": "Je neuveriteľne klzký. Takmer nič naň nelipne.",
+   "action": "happy",
+   "prop": "🧈",
+   "bg": "lab"
+  },
+  {
+   "en": "It also survives heat and strong chemicals.",
+   "sk": "Znáša aj teplo a silné chemikálie.",
+   "action": "think",
+   "prop": "🔥",
+   "bg": "lab"
+  },
+  {
+   "en": "Soon it becomes the coating on frying pans.",
+   "sk": "Čoskoro z neho robia povrch panvíc.",
+   "action": "happy",
+   "prop": "🍳",
+   "bg": "lab",
+   "draw": "a frying pan"
+  },
+  {
+   "en": "A mistake created Teflon!",
+   "sk": "Z omylu vznikol teflón!",
+   "action": "happy",
+   "prop": "🏆",
+   "bg": "lab"
+  },
+  {
+   "en": "Follow for more crazy what ifs!",
+   "sk": "Sleduj ma pre ďalšie šialené čo-keby!",
+   "action": "outro",
+   "prop": "🍳",
+   "bg": "lab"
+  }
+ ]
+}

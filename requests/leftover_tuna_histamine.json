@@ -1,0 +1,90 @@
+{
+ "topic": "What If Leftover Tuna Made You Sick?",
+ "slug": "leftover_tuna_histamine",
+ "title_en": "What If Leftover Tuna Made You Sick? 🐟",
+ "title_sk": "Čo ak ti zvyšný tuniak urobí zle? 🐟",
+ "hook_en": "THE TUNA TRAP",
+ "hook_sk": "PASCA V TUNIAKOVI",
+ "thumb_en": "Fine smell, bad fish",
+ "thumb_sk": "Vonia, ale škodí",
+ "desc_en": "Fish can smell fine and still make you sick. Histamine poisoning from leftover tuna explained.",
+ "desc_sk": "Ryba môže voňať v poriadku a aj tak ti urobí zle. Otrava histamínom zo zvyšného tuniaka vysvetlená.",
+ "story": true,
+ "main_draw": "a bowl of tuna salad",
+ "hashtags_en": "#whatif #stickman #shorts #funny #science #animation",
+ "hashtags_sk": "#cobybolo #panacik #shorts #vtipne #veda #animacia",
+ "beats": [
+  {
+   "en": "What if leftover tuna made you sick, even when it smells fine?",
+   "sk": "Čo ak ti zvyšný tuniak urobí zle, hoci voní normálne?",
+   "action": "intro",
+   "prop": "🐟"
+  },
+  {
+   "en": "Canada, 2003. Leftover tuna is eaten later.",
+   "sk": "Kanada, 2003. Zvyšný tuniak sa zje neskôr.",
+   "action": "think",
+   "prop": "📍",
+   "card": "place",
+   "city": "Canada",
+   "country": "Canada",
+   "flag": "🇨🇦",
+   "year": 2003
+  },
+  {
+   "en": "It smells and tastes fine.",
+   "sk": "Vonia aj chutí v poriadku.",
+   "action": "eat",
+   "prop": "🐟"
+  },
+  {
+   "en": "But bacteria have turned the fish proteins into histamine.",
+   "sk": "Baktérie však premenili bielkoviny ryby na histamín.",
+   "action": "xray",
+   "prop": "🐟",
+   "draw": "bacteria"
+  },
+  {
+   "en": "Cooking does not destroy histamine.",
+   "sk": "Varenie histamín nezničí.",
+   "action": "think",
+   "prop": "🔥"
+  },
+  {
+   "en": "Soon: flushed face, headache and rash.",
+   "sk": "Čoskoro: sčervenaná tvár, bolesť hlavy a vyrážka.",
+   "action": "hot",
+   "prop": "🥵"
+  },
+  {
+   "en": "Stomach pain and nausea follow.",
+   "sk": "Nasleduje bolesť brucha a nevoľnosť.",
+   "action": "sick",
+   "prop": "🤢"
+  },
+  {
+   "en": "Doctors recognise histamine fish poisoning.",
+   "sk": "Lekári rozpoznajú otravu histamínom z ryby.",
+   "action": "hospital",
+   "prop": "🏥"
+  },
+  {
+   "en": "Allergy medicine helps with the symptoms.",
+   "sk": "Lieky proti alergii zmiernia príznaky.",
+   "action": "doctor",
+   "prop": "💊"
+  },
+  {
+   "en": "Keep fish cold, and eat it fresh!",
+   "sk": "Rybu skladuj v chlade a jedz ju čerstvú!",
+   "action": "warning",
+   "prop": "⚠️"
+  },
+  {
+   "en": "Follow for more crazy what ifs!",
+   "sk": "Sleduj ma pre ďalšie šialené čo-keby!",
+   "action": "outro",
+   "prop": "🐟"
+  }
+ ]
+}

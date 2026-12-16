@@ -1,0 +1,109 @@
+{
+ "topic": "What If an Animal Pooped Perfect Cubes?",
+ "slug": "wombat_cube_poop",
+ "title_en": "What If an Animal Pooped Perfect Cubes? 🐾",
+ "title_sk": "Čo ak zviera robí z trusu dokonalé kocky? 🐾",
+ "hook_en": "CUBE-SHAPED POOP",
+ "hook_sk": "KOCKOVITÝ TRUS",
+ "thumb_en": "Cube poop?!",
+ "thumb_sk": "Kockový trus?!",
+ "desc_en": "Wombats are the only known animals that poop cubes. Scientists finally found out how their guts do it.",
+ "desc_sk": "Vombaty sú jediné známe zvieratá, ktoré robia kocky z trusu. Vedci konečne zistili, ako to ich črevá dokážu.",
+ "story": true,
+ "main_draw": "a wombat",
+ "hashtags_en": "#whatif #stickman #shorts #funny #science #animation",
+ "hashtags_sk": "#cobybolo #panacik #shorts #vtipne #veda #animacia",
+ "beats": [
+  {
+   "en": "Why does this animal poop in perfect cubes?",
+   "sk": "Prečo toto zviera robí z trusu dokonalé kocky?",
+   "action": "intro",
+   "prop": "🐾",
+   "bg": "outback"
+  },
+  {
+   "en": "Wombats from Australia are the only known animals that do it.",
+   "sk": "Vombaty z Austrálie sú jediné známe zvieratá, ktoré to robia.",
+   "action": "think",
+   "prop": "🇦🇺",
+   "bg": "outback",
+   "card": "place",
+   "city": "Australia",
+   "country": "Oceania",
+   "flag": "🇦🇺"
+  },
+  {
+   "en": "Their poop comes out as little cubes. Really.",
+   "sk": "Ich trus vychádza ako malé kocky. Naozaj.",
+   "action": "shock",
+   "prop": "🎲",
+   "bg": "outback",
+   "draw": "a brown cube"
+  },
+  {
+   "en": "Scientists studied wombat intestines to find out how.",
+   "sk": "Vedci skúmali vombatie črevá, aby zistili ako.",
+   "action": "think",
+   "prop": "🔬",
+   "bg": "outback",
+   "draw": "a microscope"
+  },
+  {
+   "en": "The gut wall is stiff in some parts and stretchy in others.",
+   "sk": "Stena čreva je miestami tuhá a inde pružná.",
+   "action": "xray",
+   "prop": "🧱"
+  },
+  {
+   "en": "The stretchy parts squeeze the poop into corners.",
+   "sk": "Pružné časti stláčajú trus do rohov.",
+   "action": "think",
+   "prop": "🧩",
+   "bg": "outback"
+  },
+  {
+   "en": "Corners form, and the cubes are pushed out one by one.",
+   "sk": "Vzniknú rohy a kocky sa vytláčajú jedna po druhej.",
+   "action": "happy",
+   "prop": "🎲",
+   "bg": "outback"
+  },
+  {
+   "en": "Why cubes? Wombats leave them on rocks and logs.",
+   "sk": "Prečo kocky? Vombaty ich zanechávajú na skalách a kmeňoch.",
+   "action": "think",
+   "prop": "🪨",
+   "bg": "outback",
+   "draw": "a mossy rock"
+  },
+  {
+   "en": "Cubes do not roll away, so the message stays.",
+   "sk": "Kocky sa neskotúľajú, takže odkaz zostane na mieste.",
+   "action": "happy",
+   "prop": "📍",
+   "bg": "outback"
+  },
+  {
+   "en": "It's a smelly sign: this is my territory.",
+   "sk": "Je to smradľavá ceduľa: toto je moje územie.",
+   "action": "think",
+   "prop": "🌿",
+   "bg": "outback",
+   "draw": "a wooden sign"
+  },
+  {
+   "en": "Nature solved a very weird puzzle.",
+   "sk": "Príroda vyriešila veľmi čudnú hádanku.",
+   "action": "happy",
+   "prop": "🏆",
+   "bg": "outback"
+  },
+  {
+   "en": "Follow for more crazy what ifs!",
+   "sk": "Sleduj ma pre ďalšie šialené čo-keby!",
+   "action": "outro",
+   "prop": "🐾",
+   "bg": "outback"
+  }
+ ]
+}

@@ -1,0 +1,118 @@
+{
+ "topic": "What If a Train Ran Away With No Driver?",
+ "slug": "runaway_train_2001",
+ "title_en": "What If a Train Ran Away With No Driver? 🚂",
+ "title_sk": "Čo ak vlak ujde bez rušňovodiča? 🚂",
+ "hook_en": "TRAIN WITHOUT A DRIVER",
+ "hook_sk": "VLAK BEZ RUŠŇOVODIČA",
+ "thumb_en": "No driver!",
+ "thumb_sk": "Bez rušňovodiča!",
+ "desc_en": "A freight train rolled away without a driver for almost two hours. Here is how a worker finally stopped it.",
+ "desc_sk": "Nákladný vlak išiel takmer dve hodiny bez rušňovodiča. Takto ho nakoniec zastavil jeden železničiar.",
+ "story": true,
+ "main_draw": "a freight train locomotive",
+ "hashtags_en": "#whatif #stickman #shorts #funny #science #animation",
+ "hashtags_sk": "#cobybolo #panacik #shorts #vtipne #veda #animacia",
+ "beats": [
+  {
+   "en": "What happens if a freight train drives itself for two hours?",
+   "sk": "Čo sa stane, keď nákladný vlak ide dve hodiny sám?",
+   "action": "intro",
+   "prop": "🚂",
+   "bg": "tracks"
+  },
+  {
+   "en": "Ohio, 2001. A driver climbs out to fix a track switch.",
+   "sk": "Ohio, 2001. Rušňovodič vystúpi opraviť výhybku.",
+   "action": "think",
+   "prop": "📍",
+   "bg": "tracks",
+   "card": "place",
+   "city": "Ohio",
+   "country": "USA",
+   "flag": "🇺🇸",
+   "year": 2001
+  },
+  {
+   "en": "The train starts rolling with no one on board.",
+   "sk": "Vlak sa rozbehne a nikto nie je vo vnútri.",
+   "action": "shock",
+   "prop": "🛑",
+   "bg": "tracks"
+  },
+  {
+   "en": "It speeds up past 80 kilometres an hour.",
+   "sk": "Zrýchli na vyše 80 kilometrov za hodinu.",
+   "action": "run",
+   "prop": "💨",
+   "bg": "tracks",
+   "draw": "a speedometer"
+  },
+  {
+   "en": "Some cars carry dangerous chemicals.",
+   "sk": "Niektoré vagóny vezú nebezpečné chemikálie.",
+   "action": "hot",
+   "prop": "☣️",
+   "bg": "tracks",
+   "draw": "a barrel with a hazard symbol"
+  },
+  {
+   "en": "Dispatchers clear the tracks and call for help.",
+   "sk": "Dispečeri uvoľnia trate a volajú o pomoc.",
+   "action": "shock",
+   "prop": "📞",
+   "bg": "tracks"
+  },
+  {
+   "en": "Police and railway workers chase it.",
+   "sk": "Policajti a železničiari ho naháňajú.",
+   "action": "run",
+   "prop": "🚓",
+   "bg": "tracks"
+  },
+  {
+   "en": "It races through towns and road crossings.",
+   "sk": "Uháňa cez mestá a železničné priecestia.",
+   "action": "think",
+   "prop": "🚉",
+   "bg": "tracks",
+   "draw": "a railroad crossing sign"
+  },
+  {
+   "en": "A second locomotive catches up with it.",
+   "sk": "Druhá lokomotíva ho dobehne.",
+   "action": "run",
+   "prop": "🚆",
+   "bg": "tracks",
+   "draw": "a red locomotive"
+  },
+  {
+   "en": "A worker jumps aboard and hits the brakes.",
+   "sk": "Železničiar naskočí a zabrzdí.",
+   "action": "happy",
+   "prop": "🤝",
+   "bg": "tracks"
+  },
+  {
+   "en": "After about two hours it finally stops.",
+   "sk": "Po zhruba dvoch hodinách sa konečne zastaví.",
+   "action": "happy",
+   "prop": "✅",
+   "bg": "tracks"
+  },
+  {
+   "en": "One small mistake can start a huge chase.",
+   "sk": "Jedna malá chyba môže spustiť obrovskú naháňačku.",
+   "action": "think",
+   "prop": "⚠️",
+   "bg": "tracks"
+  },
+  {
+   "en": "Follow for more crazy what ifs!",
+   "sk": "Sleduj ma pre ďalšie šialené čo-keby!",
+   "action": "outro",
+   "prop": "🚂",
+   "bg": "tracks"
+  }
+ ]
+}

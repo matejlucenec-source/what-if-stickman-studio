@@ -1,0 +1,90 @@
+{
+ "topic": "What If a Healthy Juice Hurt Your Kidneys?",
+ "slug": "star_fruit_kidney_juice",
+ "title_en": "What If a Healthy Juice Hurt Your Kidneys? ⭐",
+ "title_sk": "Čo ak ti zdravá šťava poškodí obličky? ⭐",
+ "hook_en": "STAR FRUIT DANGER",
+ "hook_sk": "NEBEZPEČNÁ KARAMBOLA",
+ "thumb_en": "Healthy? Not always",
+ "thumb_sk": "Zdravé? Nie vždy",
+ "desc_en": "Star fruit looks healthy, but it can harm weak kidneys. A real case from Taiwan.",
+ "desc_sk": "Karambola vyzerá zdravo, no môže poškodiť slabé obličky. Skutočný prípad z Taiwanu.",
+ "story": true,
+ "main_draw": "a star fruit",
+ "hashtags_en": "#whatif #stickman #shorts #funny #science #animation",
+ "hashtags_sk": "#cobybolo #panacik #shorts #vtipne #veda #animacia",
+ "beats": [
+  {
+   "en": "What if a healthy fruit juice hurt your kidneys?",
+   "sk": "Čo ak ti zdravá ovocná šťava poškodí obličky?",
+   "action": "intro",
+   "prop": "⭐"
+  },
+  {
+   "en": "Taiwan, 2001. A person drinks star fruit juice.",
+   "sk": "Taiwan, 2001. Jeden človek vypije šťavu z karamboly.",
+   "action": "think",
+   "prop": "📍",
+   "card": "place",
+   "city": "Taiwan",
+   "country": "Taiwan",
+   "flag": "🇹🇼",
+   "year": 2001
+  },
+  {
+   "en": "It's sweet and fresh.",
+   "sk": "Je sladká a svieža.",
+   "action": "gulp",
+   "prop": "🥤"
+  },
+  {
+   "en": "Star fruit has a lot of oxalate.",
+   "sk": "Karambola obsahuje veľa oxalátov.",
+   "action": "xray",
+   "prop": "⭐"
+  },
+  {
+   "en": "Oxalate can form tiny crystals.",
+   "sk": "Oxaláty môžu vytvárať drobné kryštáliky.",
+   "action": "think",
+   "prop": "🧂",
+   "draw": "sharp crystals"
+  },
+  {
+   "en": "The crystals clog the kidneys.",
+   "sk": "Kryštáliky upchajú obličky.",
+   "action": "shock",
+   "prop": "💎"
+  },
+  {
+   "en": "The person feels sick and tired.",
+   "sk": "Človeku je zle a je unavený.",
+   "action": "sick",
+   "prop": "🤢"
+  },
+  {
+   "en": "Tests show acute kidney trouble.",
+   "sk": "Testy ukážu akútne problémy s obličkami.",
+   "action": "hospital",
+   "prop": "🏥"
+  },
+  {
+   "en": "Doctors treat the problem.",
+   "sk": "Lekári problém liečia.",
+   "action": "doctor",
+   "prop": "🩺"
+  },
+  {
+   "en": "People with kidney problems should avoid star fruit.",
+   "sk": "Ľudia s ochorením obličiek by sa karambole mali vyhnúť.",
+   "action": "warning",
+   "prop": "⚠️"
+  },
+  {
+   "en": "Follow for more crazy what ifs!",
+   "sk": "Sleduj ma pre ďalšie šialené čo-keby!",
+   "action": "outro",
+   "prop": "⭐"
+  }
+ ]
+}
