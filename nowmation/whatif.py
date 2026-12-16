@@ -350,7 +350,8 @@ def render(ep, lang, out_dir, preview=False, stills=None):
         elif t < ends[-1]:
             cur = [w for w in words if w[0] <= t <= w[1] + .2]
             if cur:
-                w = cur[-1]; caption(cr, w[2], w[2].startswith('*') or re.sub(r'\W', '', w[2]).lower() in emph, ease((t - w[0]) / .06))
+                w = cur[-1]; cy_ = b['shot'].get('cap_y', 780 if b['shot'].get('kind') in ('drive', 'window_radio') else 1400)
+                caption(cr, w[2], w[2].startswith('*') or re.sub(r'\W', '', w[2]).lower() in emph, ease((t - w[0]) / .06), cy_)
         if t < ends[-1]: B.tag(cr, B.BRANDS[BRAND][lang], B.BRANDS[BRAND]['accent'], .9)
         if t >= ends[-1] - .05:
             B.end_card(cr, ep['ending'][lang], BRAND, lang, t - ends[-1], ease((t - ends[-1] + .1) / .4), cta_start - ends[-1] + .5)
