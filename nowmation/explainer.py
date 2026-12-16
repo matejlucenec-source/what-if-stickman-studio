@@ -7,6 +7,7 @@ import argparse, json, math, os, re, subprocess
 import numpy as np
 import cairocffi as cairo
 import engine as E
+import brand as B
 import icons as I
 from music import music, SR
 
@@ -137,11 +138,13 @@ def render(script, lang, out_dir, preview=False):
     ends = starts[1:] + [t]
     epcm, ewb = E.voice(T(script['ending'], lang), lang, os.path.join(tmp, 'vend.mp3'), preview)
     end_start = t + 0.25; edur = len(epcm) / SR if not preview else (ewb[-1][1] if ewb else 2)
-    total = end_start + edur + 1.1
+    cpcm, cwb = E.voice(B.CTA['gni'][lang], lang, os.path.join(tmp, 'vcta.mp3'), preview)
+    cta_start = end_start + edur + 0.35
+    total = cta_start + (len(cpcm) / SR if not preview else 2.2) + 1.0
     print(f'{lang}: {len(scenes)} scenes, {total:.1f}s', flush=True)
-    emph = set(re.sub(r'\W', '', w).lower() for sc in scenes for w in sc.get('emph', []))
+    emph = set(re.sub(r'\W', '', w).lower() for sc in scenes for e in sc.get('emph', []) for w in e.split())
     vt = np.zeros(int(total * SR) + SR, np.float32)
-    for st, pcm in zip(starts + [end_start], pcms + [epcm]):
+    for st, pcm in zip(starts + [end_start, cta_start], pcms + [epcm, cpcm]):
         a = int(st * SR); vt[a:a + len(pcm)] += pcm[:max(0, len(vt) - a)]
     vt = vt[:int(total * SR)]
     env = np.convolve(np.abs(vt), np.ones(int(0.25 * SR)) / int(0.25 * SR), 'same'); env = np.clip(env / max(1e-6, env.max()) * 4, 0, 1)
@@ -165,9 +168,11 @@ def render(script, lang, out_dir, preview=False):
         while wi + 1 < len(words) and words[wi + 1][0] <= t: wi += 1
         if words and words[wi][0] <= t <= words[wi][1] + 0.25 and t < ends[-1]:
             w = words[wi][2]; E.caption(cr, w, E.ease((t - words[wi][0]) / 0.07), re.sub(r'\W', '', w).lower() in emph, y=CAP_Y, size=104)
-        if t >= ends[-1] - 0.1:
-            a = E.ease((t - ends[-1] + 0.1) / 0.5); cr.set_source_rgba(0, 0, 0, 0.6 * a); cr.paint()
-            E.block_text(cr, T(script['ending'], lang), 760, 76, a)
+        if t < ends[-1] - 0.1:
+            if not scenes[0].get('stat'): B.hook(cr, T(script['thumb_text'], lang), t)
+            B.tag(cr, B.BRANDS['gni'][lang], B.BRANDS['gni']['accent'], 0.8)
+        else:
+            B.end_card(cr, T(script['ending'], lang), 'gni', lang, t - ends[-1], E.ease((t - ends[-1] + 0.1) / 0.5), cta_start - ends[-1] + 0.5)
         E.progress(cr, t / total)
         surf.flush(); ff.stdin.write(bytes(surf.get_data()))
     ff.stdin.close()
@@ -180,12 +185,13 @@ def thumb(script, lang, path, seed):
     sc = script['scenes'][script.get('thumb_scene', 0)]
     surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H); cr = cairo.Context(surf)
     sc2 = dict(sc); sc2.pop('stat', None); sc2.pop('chip', None)
-    draw_scene(cr, sc2, 3.0, 4.0, seed, lang)
-    g = cairo.LinearGradient(0, 0, 0, H * 0.45); g.add_color_stop_rgba(0, 0, 0, 0, 0.8); g.add_color_stop_rgba(1, 0, 0, 0, 0)
-    cr.set_source(g); cr.paint()
-    E.block_text(cr, T(script['thumb_text'], lang).upper(), 300, 108, 1.0, E.D.rgb('#ffc83d'))
+    background(cr, sc.get('bg', 'navy'), 3.0, seed)
+    # picture pushed down and enlarged so the text has its own space at the top
+    cr.save(); cr.translate(0, H * 0.24)
+    draw_scene(cr, sc2, 3.0, 4.0, seed, lang); cr.restore()
+    B.thumb_overlay(cr, T(script['thumb_text'], lang), 'gni', lang, (W * 0.5, H * 0.68))
     png = path[:-4] + '.png'; surf.write_to_png(png)
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', png, '-q:v', '2', path], check=True); os.remove(png)
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', png, '-vf', 'eq=saturation=1.35:contrast=1.08:brightness=0.03', '-q:v', '2', path], check=True); os.remove(png)
 
 
 def main():
@@ -194,7 +200,7 @@ def main():
     script = json.load(open(a.script, encoding='utf-8')); os.makedirs(a.out, exist_ok=True)
     res = {}
     for lang in a.langs.split(','):
-        mp4, dur = render(script, lang, a.out, a.preview); E.post_files(script, lang, a.out); res[lang] = {'video': mp4, 'duration': dur}
+        mp4, dur = render(script, lang, a.out, a.preview); E.post_files(script, lang, a.out, 'gni'); res[lang] = {'video': mp4, 'duration': dur}
     json.dump(res, open(os.path.join(a.out, 'result.json'), 'w'), indent=1)
 
 
