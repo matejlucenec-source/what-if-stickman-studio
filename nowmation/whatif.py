@@ -133,6 +133,15 @@ def car_interior(cr, t, lid=0.0, face='neutral', drift=0.0, night=True, window_o
     """camera on the dashboard looking at the driver; the road runs away behind the car (rear window)"""
     cr.save(); cr.translate(drift * 60 * math.sin(t * 1.7), 0)
     P.highway_night(cr) if night else None
+    if night:   # the road keeps rushing away behind the car + lights of other cars
+        for i in range(7):
+            u = ((t * 1.6 + i / 7) % 1); y = 880 + (H - 880) * u ** 2; w_ = 4 + 30 * u ** 2; h_ = 20 + 160 * u ** 2
+            P.poly(cr, [(W / 2 - w_, y), (W / 2 + w_, y), (W / 2 + w_ * 1.1, y + h_), (W / 2 - w_ * 1.1, y + h_)]); cr.set_source_rgba(1, .85, .3, .95); cr.fill()
+        for i in range(2):
+            u = ((t * .45 + i * .5) % 1); x = W / 2 + 40 + 420 * u ** 1.5; y = 905 + 250 * u ** 1.5; r = 4 + 18 * u
+            for dx in (-r * 1.6, r * 1.6):
+                g = cairo.RadialGradient(x + dx, y, 0, x + dx, y, r * 3); g.add_color_stop_rgba(0, 1, 1, .85, .9); g.add_color_stop_rgba(1, 1, 1, .85, 0)
+                cr.set_source(g); cr.arc(x + dx, y, r * 3, 0, 2 * math.pi); cr.fill()
     # roof, pillars, rear window frame
     cr.set_source_rgba(*P.hexc('#202228')); cr.rectangle(-200, 0, W + 400, 330); cr.fill()
     P.poly(cr, [(-200, 330), (170, 330), (40, 1300), (-200, 1300)]); cr.set_source_rgba(*P.hexc('#2a2d35')); cr.fill()
@@ -266,7 +275,8 @@ SHOTS = {}
 def shot(cr, sh, lt, dur, lang):
     k = sh.get('kind')
     if k == 'drive':
-        lids = sh.get('lid', [0, 0]); lid = lerp(lids[0], lids[-1], ease(lt / max(.1, dur * .8)))
+        lids = sh.get('lid', [0, 0]); span = sh.get('lid_secs', dur * .8); u = min(1, lt / max(.1, span)) * (len(lids) - 1)
+        i0 = int(min(len(lids) - 2, u)) if len(lids) > 1 else 0; lid = lerp(lids[i0], lids[min(len(lids) - 1, i0 + 1)], ease(u - i0)) if len(lids) > 1 else lids[0]
         car_interior(cr, lt, lid=lid, face=sh.get('face', 'neutral'), drift=sh.get('drift', 0), sweat=sh.get('sweat', False), look=sh.get('look', 0))
         if sh.get('speedo'): speedometer(cr, 220, 1080, 150, sh['speedo'] * ease(lt / .8))
     elif k == 'road_top': road_top(cr, lt, dur, sh, lang)
