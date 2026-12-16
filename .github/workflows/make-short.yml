@@ -83,15 +83,6 @@ jobs:
         if: env.TG_TOKEN != ''
         continue-on-error: true
         run: python3 studio/telegram.py script.json out
-      - name: Upload artifact (optional, small)
-        continue-on-error: true
-        uses: actions/upload-artifact@v4
-        with:
-          name: short-${{ env.SLUG }}
-          path: |
-            out/*.mp4
-            out/*.jpg
-          retention-days: 1
       - name: Remember topic
         run: |
           python3 -c "import json;print(json.load(open('script.json'))['topic'])" >> topics_done.txt
