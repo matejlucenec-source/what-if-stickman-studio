@@ -6,6 +6,7 @@ import argparse, asyncio, json, math, os, re, subprocess, sys, time
 import numpy as np
 import cairocffi as cairo
 import draw as D
+import brand as B
 from music import music, SR
 
 W, H, FPS = D.W, D.H, 30
@@ -13,6 +14,7 @@ GY = 1360                         # ground line
 VOICES = {'en': os.environ.get('VOICE_EN', 'en-US-AndrewNeural'), 'sk': os.environ.get('VOICE_SK', 'sk-SK-LukasNeural')}
 RATE = {'en': '+8%', 'sk': '+8%'}
 FONT = os.environ.get('CAPTION_FONT', 'Montserrat')
+BRAND = 'story'
 
 
 # ----------------------------------------------------------------------------- voice
@@ -186,14 +188,19 @@ def caption(cr, word, alpha, emph, y=770, size=118):
     cr.select_font_face(FONT, cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD)
     cr.set_font_size(size)
     ext = te(cr, w)
-    if ext.width > W * 0.86: size *= W * 0.86 / ext.width; cr.set_font_size(size); ext = te(cr, w)
+    if ext.width > W * 0.82: size *= W * 0.82 / ext.width; cr.set_font_size(size); ext = te(cr, w)
     x = (W - ext.width) / 2 - ext.x_bearing
-    pop = 1 + 0.08 * (1 - alpha)
+    pop = 1 + 0.1 * (1 - alpha)
     cr.save(); cr.translate(W / 2, y); cr.scale(pop, pop); cr.translate(-W / 2, -y)
-    cr.move_to(x, y); cr.text_path(w)
-    cr.set_source_rgba(0, 0, 0, 0.55 * alpha); cr.set_line_width(14); cr.set_line_join(cairo.LINE_JOIN_ROUND); cr.stroke_preserve()
-    r, g, b = (0.92, 0.27, 0.23) if emph else (1, 1, 1)
-    cr.set_source_rgba(r, g, b, alpha); cr.fill()
+    if emph:
+        cr.save(); cr.translate(W / 2, y - size * 0.36); cr.rotate(-0.03)
+        B.rrect(cr, -ext.width / 2 - 26, -size * 0.66, ext.width + 52, size * 1.12, 18)
+        cr.set_source_rgba(*B.YELLOW, alpha); cr.fill(); cr.restore()
+        cr.move_to(x, y); cr.set_source_rgba(0.05, 0.05, 0.08, alpha); cr.show_text(w)
+    else:
+        cr.move_to(x, y); cr.text_path(w)
+        cr.set_source_rgba(0, 0, 0, 0.85 * alpha); cr.set_line_width(16); cr.set_line_join(cairo.LINE_JOIN_ROUND); cr.stroke_preserve()
+        cr.set_source_rgba(1, 1, 1, alpha); cr.fill()
     cr.restore()
 
 
@@ -325,10 +332,12 @@ def render(story, lang, out_dir, preview=False):
     epcm, ewb = voice(story['ending'][lang], lang, os.path.join(tmp, 'vend.mp3'), preview)
     end_start = t + 0.25
     edur = len(epcm) / SR if not preview else (ewb[-1][1] if ewb else 2)
-    total = end_start + edur + 1.1
-    starts_all = starts + [end_start]; pcms_all = pcms + [epcm]
+    cpcm, cwb = voice(B.CTA[BRAND][lang], lang, os.path.join(tmp, 'vcta.mp3'), preview)
+    cta_start = end_start + edur + 0.35
+    total = cta_start + (len(cpcm) / SR if not preview else 2.2) + 1.0
+    starts_all = starts + [end_start, cta_start]; pcms_all = pcms + [epcm, cpcm]
     print(f'{lang}: {len(scenes)} scenes, {total:.1f}s', flush=True)
-    emph = set(w.lower() for sc in scenes for w in sc.get('emph', []))
+    emph = set(re.sub(r'\W', '', w).lower() for sc in scenes for x in sc.get('emph', []) for w in x.split())
     # 2) audio
     vtrack = np.zeros(int(total * SR) + SR, np.float32)
     for st, pcm in zip(starts_all, pcms_all):
@@ -370,10 +379,11 @@ def render(story, lang, out_dir, preview=False):
         if words and words[wi][0] <= t <= words[wi][1] + 0.25 and t < ends[-1]:
             w = words[wi][2]; a = ease((t - words[wi][0]) / 0.07)
             caption(cr, w, a, w.startswith('*') or re.sub(r'\W', '', w).lower() in emph)
-        if t >= ends[-1] - 0.1:
-            a = ease((t - ends[-1] + 0.1) / 0.5)
-            cr.set_source_rgba(0, 0, 0, 0.55 * a); cr.paint()
-            block_text(cr, story['ending'][lang], 760, 78, a)
+        if t < ends[-1] - 0.1:
+            B.hook(cr, story['thumb_text'][lang], t)
+            B.tag(cr, B.BRANDS[BRAND][lang], B.BRANDS[BRAND]['accent'], 0.8)
+        else:
+            B.end_card(cr, story['ending'][lang], BRAND, lang, t - ends[-1], ease((t - ends[-1] + 0.1) / 0.5), cta_start - ends[-1] + 0.5)
         progress(cr, t / total)
         surf.flush(); ff.stdin.write(bytes(surf.get_data()))
     ff.stdin.close()
@@ -386,19 +396,19 @@ def render(story, lang, out_dir, preview=False):
 def thumb(story, lang, path, seed):
     sc = story['scenes'][story.get('thumb_scene', 0)]
     surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H); cr = cairo.Context(surf)
-    z, fx, fy = frame_of(sc); z *= 1.05
-    cr.save(); cr.translate(W / 2, H * 0.62); cr.scale(z, z); cr.translate(-fx, -fy)
+    z, fx, fy = frame_of(sc); z *= 1.3
+    cr.save(); cr.translate(W / 2, H * 0.68); cr.scale(z, z); cr.translate(-fx, -fy)
     draw_world(cr, sc, 1.2, 4, seed); cr.restore()
-    g = cairo.LinearGradient(0, 0, 0, H * 0.5); g.add_color_stop_rgba(0, 0, 0, 0, 0.75); g.add_color_stop_rgba(1, 0, 0, 0, 0)
-    cr.set_source(g); cr.paint()
-    block_text(cr, story['thumb_text'][lang].upper(), 330, 104, 1.0, (1, 1, 1))
+    B.thumb_overlay(cr, story['thumb_text'][lang], BRAND, lang, (W * 0.5, H * 0.66))
     png = path[:-4] + '.png'; surf.write_to_png(png)
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', png, '-q:v', '2', path], check=True); os.remove(png)
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', png, '-vf', 'eq=saturation=1.35:contrast=1.08:brightness=0.03', '-q:v', '2', path], check=True); os.remove(png)
 
 
-def post_files(story, lang, out_dir):
-    p = story['post'][lang]; slug = story['slug']
-    for k in ('title', 'description', 'hashtags'):
+def post_files(story, lang, out_dir, brand=None):
+    p = dict(story['post'][lang]); slug = story['slug']
+    e = story.get('ending', {}); p['question'] = e.get(lang, '') if isinstance(e, dict) else str(e)
+    p['cta'] = B.CTA[brand or BRAND][lang]
+    for k in ('title', 'description', 'hashtags', 'question', 'cta'):
         open(os.path.join(out_dir, f'{slug}_{lang}_{k}.txt'), 'w', encoding='utf-8').write(p[k].strip())
 
 
