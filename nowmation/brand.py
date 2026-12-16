@@ -100,7 +100,17 @@ def thumb_overlay(cr, text, brand, lang, target=(W * 0.5, H * 0.6)):
 
 
 def tag(cr, name, acc, a):
-    """small brand pill in the top-left corner (watermark)"""
+    """small round channel logo in the top-left corner (falls back to a name pill)"""
+    try:
+        import logos; img = logos.surface(name)
+    except Exception:
+        img = None
+    if img is not None:
+        x, y, d = 40, 44, 112
+        cr.arc(x + d / 2, y + d / 2, d / 2 + 4, 0, 2 * math.pi); cr.set_source_rgba(1, 1, 1, 0.85 * a); cr.fill()
+        cr.save(); cr.translate(x, y); cr.scale(d / img.get_width(), d / img.get_height())
+        cr.set_source_surface(img, 0, 0); cr.paint_with_alpha(a); cr.restore()
+        return
     _font(cr, 34); e = cr.text_extents(name)
     rrect(cr, 36, 48, e[4] + 52, 62, 31); cr.set_source_rgba(0, 0, 0, 0.45 * a); cr.fill()
     cr.arc(66, 79, 9, 0, 2 * math.pi); cr.set_source_rgba(*acc, a); cr.fill()
