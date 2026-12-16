@@ -49,7 +49,7 @@ def match(toks, heard, dur):
                 prev = max([x[1] for x in times[:i] if x] or [0])
                 if heard[best][0] >= prev - 0.05: times[i] = (heard[best][0], heard[best][1])
     good = sum(1 for t in times if t)
-    if good < max(2, 0.5 * len([x for x in a if x])): return None
+    if good < max(2, 0.4 * len([x for x in a if x])): return None
     # fill gaps between known neighbours, proportional to word length
     out, i, n = [], 0, len(toks)
     while i < n:

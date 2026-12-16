@@ -7,7 +7,7 @@ on:
         required: true
         default: "nowmation/wbank/001_microsleep.json"
 permissions:
-  contents: read
+  contents: write
 concurrency: whatif
 jobs:
   make:
@@ -38,3 +38,10 @@ jobs:
           echo "SLUG=$(python3 -c "import json;print(json.load(open('../${{ inputs.episode }}'))['slug'])")" >> $GITHUB_ENV
       - name: Send to Telegram
         run: python3 telegram_send.py out "$SLUG" "nowMation" "Príbehobox"
+      - name: Review stills on the 'preview' branch (small JPGs, replaced every run)
+        run: |
+          mkdir -p /tmp/pv
+          for f in out/*.mp4; do b=$(basename "$f" .mp4); for t in 0.5 2 5 9 13 17 21 25 29 33; do ffmpeg -v error -y -ss $t -i "$f" -frames:v 1 -vf scale=360:-1 -q:v 5 "/tmp/pv/${b}_$t.jpg" || true; done; done
+          cp out/*_thumb.jpg /tmp/pv/ 2>/dev/null || true
+          cd /tmp/pv && git init -q && git checkout -q -b preview && git add . && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm stills
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" preview
