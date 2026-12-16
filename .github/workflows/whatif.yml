@@ -6,6 +6,10 @@ on:
         description: "Episode file, e.g. nowmation/wbank/001_microsleep.json"
         required: true
         default: "nowmation/wbank/001_microsleep.json"
+      send:
+        description: "Send to Telegram (yes/no)"
+        required: false
+        default: "yes"
 permissions:
   contents: write
 concurrency: whatif
@@ -37,6 +41,7 @@ jobs:
           python3 whatif.py "../${{ inputs.episode }}" out
           echo "SLUG=$(python3 -c "import json;print(json.load(open('../${{ inputs.episode }}'))['slug'])")" >> $GITHUB_ENV
       - name: Send to Telegram
+        if: inputs.send != 'no'
         run: python3 telegram_send.py out "$SLUG" "nowMation" "Príbehobox"
       - name: Review stills on the 'preview' branch (small JPGs, replaced every run)
         run: |
