@@ -157,9 +157,9 @@ def car_interior(cr, t, lid=0.0, face='neutral', drift=0.0, night=True, window_o
     cr.restore()
 
 
-def road_top(cr, t, dur, p):
+def road_top(cr, t, dur, p, lang='sk'):
     """top-down highway: the car drives up, a ruler counts the metres it covers with the eyes closed"""
-    meters = p.get('meters', 144); cam = ease(t / max(.1, dur * .85))
+    meters = p.get('meters_' + lang, p.get('meters', 144)); unit = p.get('unit_' + lang, 'm'); cam = ease(t / max(.1, dur * .85))
     cr.set_source_rgba(*P.hexc('#2f5d3a')); cr.paint()
     for i in range(40):  # trees / grass texture
         x = (i * 263) % W; y = ((i * 517) + cam * 900) % (H + 200) - 100
@@ -183,7 +183,7 @@ def road_top(cr, t, dur, p):
     # ruler counter
     m = int(meters * cam)
     P.rrect(cr, 60, 700, 220, 150, 26); P.fill_stroke(cr, P.hexc('#111522', .85), 5)
-    outlined(cr, f'{m} m', 170, 800, 70, col=P.hexc('#ffd23f'), lw=8)
+    outlined(cr, f'{m} {unit}', 170, 800, 70, col=P.hexc('#ffd23f'), lw=8)
     outlined(cr, f'{t:.1f} s' if t < 4 else '4.0 s', 170, 920, 54, lw=8)
 
 
@@ -269,7 +269,7 @@ def shot(cr, sh, lt, dur, lang):
         lids = sh.get('lid', [0, 0]); lid = lerp(lids[0], lids[-1], ease(lt / max(.1, dur * .8)))
         car_interior(cr, lt, lid=lid, face=sh.get('face', 'neutral'), drift=sh.get('drift', 0), sweat=sh.get('sweat', False), look=sh.get('look', 0))
         if sh.get('speedo'): speedometer(cr, 220, 1080, 150, sh['speedo'] * ease(lt / .8))
-    elif k == 'road_top': road_top(cr, lt, dur, sh)
+    elif k == 'road_top': road_top(cr, lt, dur, sh, lang)
     elif k == 'stat': stat_card(cr, lt, sh, lang)
     elif k == 'parked': parked(cr, lt, sh)
     elif k == 'window_radio': window_radio(cr, lt, sh)

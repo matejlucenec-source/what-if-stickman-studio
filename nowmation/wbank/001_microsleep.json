@@ -93,7 +93,9 @@
    ],
    "shot": {
     "kind": "road_top",
-    "meters": 144
+    "meters": 144,
+    "meters_en": 470,
+    "unit_en": "ft"
    }
   },
   {
