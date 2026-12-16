@@ -30,7 +30,12 @@ jobs:
       - name: Install
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-montserrat libcairo2 >/dev/null
-          pip install -q cairocffi numpy scipy edge-tts
+          pip install -q cairocffi numpy scipy edge-tts faster-whisper
+      - name: Cache speech recogniser (caption timing)
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: whisper-small-v1
       - name: Pick script
         env:
           SCRIPT: ${{ github.event.inputs.script }}
