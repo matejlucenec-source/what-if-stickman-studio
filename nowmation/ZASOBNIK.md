@@ -2,7 +2,7 @@
 
 Pravidlá (majiteľ, 16. 12. 2026): kanály slúžia na monetizáciu. Každý kanál má krátke AJ dlhé videá.
 Slovenské kanály (Príbehobox, Naučíme sa) môžu mať aj čisto slovenské témy. Hlavné je, aby to bolo zaujímavé.
-Quietly Legendary môže byť o čomkoľvek legendárnom (ľudia, stavby, veci, miesta, udalosti).
+Quietly Legendary je len po anglicky: svetové témy o čomkoľvek legendárnom (ľudia, stavby, veci, miesta, udalosti).
 
 ## nowMation + Príbehobox (každý deň)
 Hotové príbehy v `bank/`: 17 (vystačia do 2. 1. 2027).
@@ -59,10 +59,10 @@ Len pre Naučíme sa (slovenské témy, krátke aj dlhé):
 10. Witold Pilecki – dobrovoľne išiel do Osvienčimu
 11. Desmond Doss – zdravotník, ktorý nevzal zbraň
 12. Shackleton a loď Endurance – všetci prežili
-13. Milan Rastislav Štefánik – astronóm, generál, diplomat
+13. Hedy Lamarr – herečka, ktorá vymyslela základ Wi-Fi
 14. Hačikó – pes, ktorý čakal 10 rokov
 15. Voyager 1 – najvzdialenejšia vec, ktorú človek vyrobil
-16. Hrad Spiš – jeden z najväčších hradov v strednej Európe
+16. Veľký čínsky múr – čo je pravda a čo mýtus
 17. Eiffelova veža – stavba, ktorú Paríž chcel zbúrať
 18. Titanic – 160 minút od nárazu po potopenie
 
