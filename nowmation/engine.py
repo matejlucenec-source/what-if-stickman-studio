@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """nowMation / Príbehobox video engine: story JSON -> vertical 1080x1920 Short in EN and SK.
     python3 engine.py stories/<slug>.json out [--langs en,sk] [--preview]
-Voices: Microsoft Edge neural voices (free, word-exact timing). --preview renders without voice (estimated timing)."""
-import argparse, asyncio, json, math, os, re, subprocess, sys
+Voices: Google Chirp 3 HD (GOOGLE_TTS_KEY, 1M free characters/month), Microsoft Edge voices as fallback. --preview renders without voice (estimated timing)."""
+import argparse, asyncio, json, math, os, re, subprocess, sys, time
 import numpy as np
 import cairocffi as cairo
 import draw as D
@@ -13,8 +13,6 @@ GY = 1360                         # ground line
 VOICES = {'en': os.environ.get('VOICE_EN', 'en-US-AndrewNeural'), 'sk': os.environ.get('VOICE_SK', 'sk-SK-LukasNeural')}
 RATE = {'en': '-4%', 'sk': '-2%'}
 FONT = os.environ.get('CAPTION_FONT', 'Montserrat')
-GAP = 0.30                        # silence between scenes
-TAIL = 2.6                        # end card after the last line
 
 
 # ----------------------------------------------------------------------------- voice
@@ -35,6 +33,90 @@ def decode(path):
     return np.frombuffer(raw, np.float32).copy()
 
 
+GOOGLE_VOICES = {'en': os.environ.get('GVOICE_EN', 'en-US-Chirp3-HD-Charon'), 'sk': os.environ.get('GVOICE_SK', 'sk-SK-Chirp3-HD-Charon')}
+GRATE = {'en': 0.98, 'sk': 1.0}
+
+
+def google_tts(text, lang, path):
+    """Google Chirp 3 HD (natural, emotional voice). Key goes in a header, never in the URL."""
+    import base64, urllib.request
+    key = os.environ.get('GOOGLE_TTS_KEY', '').strip()
+    if not key: return None
+    name = GOOGLE_VOICES[lang]
+    body = {'input': {'text': text}, 'voice': {'languageCode': name[:5], 'name': name},
+            'audioConfig': {'audioEncoding': 'LINEAR16', 'sampleRateHertz': SR, 'speakingRate': GRATE[lang]}}
+    for attempt in range(3):
+        try:
+            req = urllib.request.Request('https://texttospeech.googleapis.com/v1/text:synthesize', data=json.dumps(body).encode(),
+                                         headers={'Content-Type': 'application/json', 'x-goog-api-key': key})
+            open(path, 'wb').write(base64.b64decode(json.load(urllib.request.urlopen(req, timeout=60))['audioContent']))
+            return decode(path)
+        except Exception as e:
+            code = getattr(e, 'code', '')
+            print('google tts retry', attempt + 1, type(e).__name__, code, flush=True)
+            if code in (400, 403): return None
+            time.sleep(3 * (attempt + 1))
+    return None
+
+
+def trim(pcm, thr=0.012):
+    """cut silence at both ends, keep a tiny natural edge"""
+    a = np.abs(pcm); idx = np.where(a > thr * max(1e-6, a.max()) * 4)[0]
+    if not len(idx): return pcm
+    return pcm[max(0, idx[0] - int(0.04 * SR)): idx[-1] + int(0.10 * SR)]
+
+
+def syl(w):
+    w = re.sub(r'[^\w]', '', w.lower())
+    return max(1, len(re.findall(r'[aeiouyáäéíóôúýěůaeiou]+', w))) + len(w) * 0.04
+
+
+def estimate_words(pcm, toks):
+    """No word timings from Google: split the audio into phrases at its pauses and spread the words of each phrase over it."""
+    n = len(pcm); hop = int(0.01 * SR)
+    e = np.array([np.sqrt(np.mean(pcm[i:i + hop] ** 2)) for i in range(0, max(hop, n - hop), hop)])
+    loud = e > max(1e-6, e.max()) * 0.06
+    # speech segments separated by >= 160 ms of quiet
+    segs, i, m = [], 0, len(loud)
+    while i < m:
+        if loud[i]:
+            j = i
+            while j < m:
+                if not loud[j]:
+                    k = j
+                    while k < m and not loud[k]: k += 1
+                    if k - j >= 16 or k >= m: break
+                    j = k
+                else: j += 1
+            segs.append((i * 0.01, j * 0.01)); i = j
+        else: i += 1
+    # phrases of the script split at punctuation
+    phrases, cur = [], []
+    for t in toks:
+        cur.append(t)
+        if re.search(r'[.,!?;:…—–-]["”“»]?$', t): phrases.append(cur); cur = []
+    if cur: phrases.append(cur)
+    dur = n / SR
+    if not segs: segs = [(0.0, dur)]
+    if len(segs) != len(phrases):  # can not match: spread words over the speaking time only (skip the pauses)
+        speech = sum(b - a for a, b in segs); tot = sum(syl(w) for w in toks); out, acc = [], 0.0
+
+        def real(x):
+            for a, b in segs:
+                if x <= b - a: return a + x
+                x -= b - a
+            return segs[-1][1]
+        for w in toks:
+            d = speech * syl(w) / tot; out.append((real(acc), real(acc + d * 0.98), w)); acc += d
+        return out
+    out = []
+    for (a, b), ph in zip(segs, phrases):
+        tot = sum(syl(w) for w in ph); t = a
+        for w in ph:
+            d = (b - a) * syl(w) / tot; out.append((t, t + d, w)); t += d
+    return out
+
+
 def voice(text, lang, path, preview=False):
     """Returns (pcm float32, [(start, end, word)])."""
     toks = text.split()
@@ -44,26 +126,44 @@ def voice(text, lang, path, preview=False):
             d = 0.16 + 0.055 * len(re.sub(r'\W', '', w)) + (0.25 if w[-1] in '.,!?…:' else 0)
             words.append((t, t + d * 0.9, w)); t += d
         return np.zeros(int(t * SR), np.float32), words
-    for attempt in range(4):
+    pcm = google_tts(text, lang, path + '.wav')
+    if pcm is not None and len(pcm) > SR * 0.3:
+        print('voice: google', GOOGLE_VOICES[lang], flush=True) if not getattr(voice, 'said', 0) else None; voice.said = 1
+        pcm = trim(pcm); return pcm, estimate_words(pcm, toks)
+    print('voice: microsoft (fallback)', flush=True) if not getattr(voice, 'saidm', 0) else None; voice.saidm = 1
+    for attempt in range(5):
         try:
             wb = asyncio.run(_tts(text, VOICES[lang], RATE[lang], path)); pcm = decode(path)
             if len(pcm) > SR * 0.3: break
         except Exception as e:
-            print('tts retry', attempt + 1, e, flush=True)
+            print('edge tts retry', attempt + 1, str(e)[:80], flush=True); time.sleep(2 + 3 * attempt)
     else:
         raise SystemExit('voice failed: ' + text[:60])
+    a = np.abs(pcm); idx = np.where(a > 0.012 * max(1e-6, a.max()) * 4)[0]
+    cut = max(0, idx[0] - int(0.04 * SR)) if len(idx) else 0
+    pcm = trim(pcm); off = cut / SR
     # map boundaries back onto the original tokens (keeps punctuation and *emphasis* marks)
     words, j = [], 0
     for tok in toks:
         core = re.sub(r'\W', '', tok).lower()
         while j < len(wb) and re.sub(r'\W', '', wb[j][2]).lower() == '': j += 1
         if j < len(wb):
-            s, e = wb[j][0], wb[j][1]
+            s_, e_ = wb[j][0] - off, wb[j][1] - off
             if re.sub(r'\W', '', wb[j][2]).lower() == core or not core: j += 1
-            words.append((s, e, tok))
+            words.append((max(0, s_), max(0, e_), tok))
         else:
             last = words[-1][1] if words else 0; words.append((last, last + 0.3, tok))
     return pcm, words
+
+
+def gap_after(text, last=False):
+    """natural pause after a scene: longer after '...', '?' or a dramatic line"""
+    t = text.strip()
+    if last: return 0.7
+    if t.endswith(('...', '…')): return 0.75
+    if t.endswith('?'): return 0.55
+    if t.endswith('!'): return 0.45
+    return 0.38
 
 
 # ----------------------------------------------------------------------------- helpers
@@ -208,24 +308,28 @@ def render(story, lang, out_dir, preview=False):
     tmp = os.path.join(out_dir, f'tmp_{lang}'); os.makedirs(tmp, exist_ok=True)
     # 1) voice per scene -> timeline
     pcms, words, starts = [], [], []
-    t = 0.6
+    t = 0.25
     for i, sc in enumerate(scenes):
         text = sc['text'][lang]
         pcm, wb = voice(text.replace('*', ''), lang, os.path.join(tmp, f'v{i}.mp3'), preview)
-        # keep emphasis marks from the script: tokens of the original text
         orig = text.split()
-        if len(orig) == len(wb): wb = [(s, e, o) for (s, e, _), o in zip(wb, orig)]
+        if len(orig) == len(wb): wb = [(s_, e_, o) for (s_, e_, _), o in zip(wb, orig)]
         starts.append(t); pcms.append(pcm)
-        words += [(t + s, t + e, w) for s, e, w in wb]
-        t += len(pcm) / SR + GAP if not preview else (wb[-1][1] if wb else 1) + GAP
+        words += [(t + s_, t + e_, w) for s_, e_, w in wb]
+        t += (len(pcm) / SR if not preview else (wb[-1][1] if wb else 1)) + gap_after(text, i == len(scenes) - 1)
     ends = starts[1:] + [t]
-    total = t + TAIL
+    # the ending question is spoken too (shown as a text card, no word captions)
+    epcm, ewb = voice(story['ending'][lang], lang, os.path.join(tmp, 'vend.mp3'), preview)
+    end_start = t + 0.35
+    edur = len(epcm) / SR if not preview else (ewb[-1][1] if ewb else 2)
+    total = end_start + edur + 1.4
+    starts_all = starts + [end_start]; pcms_all = pcms + [epcm]
     print(f'{lang}: {len(scenes)} scenes, {total:.1f}s', flush=True)
     emph = set(w.lower() for sc in scenes for w in sc.get('emph', []))
     # 2) audio
     vtrack = np.zeros(int(total * SR) + SR, np.float32)
-    for st, pcm in zip(starts, pcms):
-        a = int(st * SR); vtrack[a:a + len(pcm)] += pcm
+    for st, pcm in zip(starts_all, pcms_all):
+        a = int(st * SR); vtrack[a:a + len(pcm)] += pcm[:max(0, len(vtrack) - a)]
     vtrack = vtrack[:int(total * SR)]
     env = np.convolve(np.abs(vtrack), np.ones(int(0.25 * SR)) / int(0.25 * SR), 'same')
     env = np.clip(env / max(1e-6, env.max()) * 4, 0, 1)
