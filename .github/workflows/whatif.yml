@@ -1,0 +1,40 @@
+name: What happens if (EN + SK)
+on:
+  workflow_dispatch:
+    inputs:
+      episode:
+        description: "Episode file, e.g. nowmation/wbank/001_microsleep.json"
+        required: true
+        default: "nowmation/wbank/001_microsleep.json"
+permissions:
+  contents: read
+concurrency: whatif
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      GOOGLE_TTS_KEY: ${{ secrets.GOOGLE_TTS_KEY }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+    defaults:
+      run:
+        working-directory: nowmation
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Install
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-montserrat libcairo2 >/dev/null
+          pip install -q cairocffi numpy scipy edge-tts faster-whisper
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: whisper-small-v1
+      - name: Render EN + SK
+        run: |
+          python3 whatif.py "../${{ inputs.episode }}" out
+          echo "SLUG=$(python3 -c "import json;print(json.load(open('../${{ inputs.episode }}'))['slug'])")" >> $GITHUB_ENV
+      - name: Send to Telegram
+        run: python3 telegram_send.py out "$SLUG" "nowMation" "Príbehobox"

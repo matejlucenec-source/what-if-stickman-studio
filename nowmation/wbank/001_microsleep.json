@@ -1,0 +1,242 @@
+{
+ "slug": "microsleep",
+ "mood": "tension",
+ "hook": {
+  "en": [
+   "EYES CLOSED",
+   "4 SECONDS"
+  ],
+  "sk": [
+   "ZAVRETÉ OČI",
+   "4 SEKUNDY"
+  ]
+ },
+ "thumb_text": {
+  "en": "4 SECONDS BLIND",
+  "sk": "4 SEKUNDY NASLEPO"
+ },
+ "beats": [
+  {
+   "text": {
+    "en": "You close your eyes for four seconds. At the wheel.",
+    "sk": "Zavrieš oči na štyri sekundy. Za volantom."
+   },
+   "emph": [
+    "four",
+    "štyri"
+   ],
+   "shot": {
+    "kind": "drive",
+    "lid": [
+     0,
+     1
+    ],
+    "face": "neutral",
+    "drift": 0.6
+   }
+  },
+  {
+   "text": {
+    "en": "You're doing 80 miles an hour on the highway.",
+    "sk": "Na diaľnici ideš 130 kilometrov za hodinu."
+   },
+   "emph": [
+    "80",
+    "130"
+   ],
+   "sfx": [
+    "tick"
+   ],
+   "shot": {
+    "kind": "stat",
+    "pic": "speedo",
+    "value_to": 130,
+    "unit_small": "km/h",
+    "en": "80 mph",
+    "sk": "130 km/h",
+    "count": false,
+    "value_to_en": 80,
+    "unit_en": "mph",
+    "vmax_en": 120
+   }
+  },
+  {
+   "text": {
+    "en": "That's almost 120 feet every single second.",
+    "sk": "To je 36 metrov každú jednu sekundu."
+   },
+   "emph": [
+    "120",
+    "36"
+   ],
+   "sfx": [
+    "pop"
+   ],
+   "shot": {
+    "kind": "stat",
+    "pic": "field",
+    "en": "117 ft/s",
+    "sk": "36 m/s",
+    "bg": "#1d3557"
+   }
+  },
+  {
+   "text": {
+    "en": "In four seconds you travel 470 feet. Blind.",
+    "sk": "Za štyri sekundy prejdeš 144 metrov. Naslepo."
+   },
+   "emph": [
+    "470",
+    "144",
+    "Blind.",
+    "Naslepo."
+   ],
+   "shot": {
+    "kind": "road_top",
+    "meters": 144
+   }
+  },
+  {
+   "text": {
+    "en": "That's longer than a football field.",
+    "sk": "To je dlhšie ako futbalové ihrisko."
+   },
+   "emph": [
+    "longer",
+    "dlhšie"
+   ],
+   "sfx": [
+    "ding"
+   ],
+   "shot": {
+    "kind": "stat",
+    "pic": "field",
+    "en": "470 ft",
+    "sk": "144 m",
+    "sub_en": "longer than the field",
+    "sub_sk": "dlhšie ako ihrisko",
+    "count": false,
+    "bg": "#264653"
+   }
+  },
+  {
+   "text": {
+    "en": "And the worst part? You won't even know you fell asleep.",
+    "sk": "A najhoršie? Ani nevieš, že si zaspal."
+   },
+   "emph": [
+    "worst",
+    "najhoršie?"
+   ],
+   "sfx": [
+    "heart"
+   ],
+   "shot": {
+    "kind": "drive",
+    "lid": [
+     0.2,
+     0.2
+    ],
+    "face": "neutral",
+    "drift": 1.0,
+    "shake": true
+   }
+  },
+  {
+   "text": {
+    "en": "Your brain switches off for a few seconds. Even with your eyes open.",
+    "sk": "Mozog sa na pár sekúnd vypne. Aj s otvorenými očami."
+   },
+   "emph": [
+    "off",
+    "vypne."
+   ],
+   "sfx": [
+    "buzz"
+   ],
+   "shot": {
+    "kind": "stat",
+    "pic": "eye",
+    "en": "",
+    "sk": "",
+    "bg": "#3d0e1e"
+   }
+  },
+  {
+   "text": {
+    "en": "After 24 hours awake, your brain works like you're over the legal alcohol limit.",
+    "sk": "Po 24 hodinách bez spánku funguje mozog, ako keby si mal v krvi jedno promile."
+   },
+   "emph": [
+    "24",
+    "promile.",
+    "alcohol"
+   ],
+   "sfx": [
+    "thud"
+   ],
+   "shot": {
+    "kind": "stat",
+    "pic": "beer",
+    "en": "0.10 %",
+    "sk": "1 ‰",
+    "count": false,
+    "bg": "#5a189a"
+   }
+  },
+  {
+   "text": {
+    "en": "An open window or loud music won't fix it.",
+    "sk": "Otvorené okno ani hlasné rádio nepomôžu."
+   },
+   "emph": [
+    "won't",
+    "nepomôžu."
+   ],
+   "shot": {
+    "kind": "window_radio"
+   }
+  },
+  {
+   "text": {
+    "en": "Only one thing works: pull over and sleep for twenty minutes.",
+    "sk": "Pomôže len jedno: zastav a dvadsať minút spi."
+   },
+   "emph": [
+    "sleep",
+    "spi."
+   ],
+   "sfx": [
+    "ding"
+   ],
+   "shot": {
+    "kind": "parked",
+    "clock": "20 min"
+   }
+  }
+ ],
+ "thumb_shot": {
+  "kind": "drive",
+  "lid": [
+   0.85,
+   0.85
+  ],
+  "face": "sleep"
+ },
+ "ending": {
+  "en": "Have you ever nodded off at the wheel? Tell me in the comments.",
+  "sk": "Zaspal si už niekedy za volantom? Napíš to do komentárov."
+ },
+ "post": {
+  "en": {
+   "title": "What happens if you fall asleep at the wheel for 4 seconds?",
+   "description": "At 80 mph, 4 seconds of microsleep means 470 feet with nobody driving. Sources: CDC – Drowsy Driving (cdc.gov/sleep); NHTSA – Drowsy Driving (nhtsa.gov).",
+   "hashtags": "#drowsydriving #roadsafety #sleep #whatif #shorts"
+  },
+  "sk": {
+   "title": "Čo sa stane, keď za volantom na 4 sekundy zaspíš?",
+   "description": "Pri 130 km/h sú 4 sekundy mikrospánku 144 metrov bez vodiča. Zdroje: CDC – Drowsy Driving (cdc.gov/sleep); NHTSA – Drowsy Driving (nhtsa.gov).",
+   "hashtags": "#bezpecnost #sofer #spanok #zaujimavosti #shorts"
+  }
+ }
+}

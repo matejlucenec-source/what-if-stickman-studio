@@ -34,9 +34,9 @@ def grad_v(cr, y0, y1, c0, c1):
 
 # ------------------------------------------------------------------ people
 def person(cr, x, y, s=1.0, face='neutral', skin='#f6d9bf', hair='short', hair_col='#2a1d16', top='#3d7be0',
-           pants='#3a2a22', look=0, arm='down', sweat=False, glasses=False, sitting=False, blush=True, legs=True):
+           pants='#3a2a22', look=0, arm='down', sweat=False, glasses=False, sitting=False, blush=True, legs=True, lid=0.0, breath=0.0):
     """x, y = feet point. Big round head, expressive brows, simple body, stick limbs (like the owner's reference)."""
-    cr.save(); cr.translate(x, y); cr.scale(s, s)
+    cr.save(); cr.translate(x, y); cr.scale(s, s * (1 + 0.012 * breath))
     hr = 78; body_h = 150 if not sitting else 120; head_cy = -(body_h + (0 if sitting else 170) + hr - 10)
     hip = -(0 if sitting else 170)
     # legs
@@ -90,6 +90,11 @@ def person(cr, x, y, s=1.0, face='neutral', skin='#f6d9bf', hair='short', hair_c
             r = 15 if face == 'shock' else 12
             cr.arc(cx, ey, r, 0, 2 * math.pi); fill_stroke(cr, (1, 1, 1, 1), 4)
             cr.arc(cx + look * 4, ey + 2, 6, 0, 2 * math.pi); cr.set_source_rgb(*INK); cr.fill()
+            if lid > 0.02:   # eyelid closing from the top
+                cr.save(); cr.arc(cx, ey, r + 1, 0, 2 * math.pi); cr.clip()
+                cr.rectangle(cx - r - 2, ey - r - 2, 2 * r + 4, (2 * r + 4) * min(1, lid)); cr.set_source_rgba(*hexc(skin)); cr.fill(); cr.restore()
+                cr.set_line_width(5); cr.set_source_rgb(*INK); ly = ey - r + 2 * r * min(1, lid)
+                w_ = math.sqrt(max(0, r * r - (ly - ey) ** 2)); cr.move_to(cx - w_, ly); cr.line_to(cx + w_, ly); cr.stroke()
         # eyebrows
         cr.set_line_width(7); cr.set_source_rgb(*INK)
         y_in = ey - 26 + brow * 7; y_out = ey - 26 - brow * 7
