@@ -1,0 +1,59 @@
+name: Get New Infos + Naučíme sa (every 2nd day, EN + SK)
+on:
+  schedule:
+    - cron: "17 15 */2 * *"     # 16:17 Zurich (winter), every second day
+  workflow_dispatch:
+    inputs:
+      script:
+        description: "Optional script file, e.g. nowmation/scripts/vesuvius_today.json (empty = next one from nowmation/xbank)"
+        required: false
+        default: ""
+permissions:
+  contents: write
+concurrency: gni
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      GOOGLE_TTS_KEY: ${{ secrets.GOOGLE_TTS_KEY }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+    defaults:
+      run:
+        working-directory: nowmation
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Install
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-montserrat libcairo2 >/dev/null
+          pip install -q cairocffi numpy scipy edge-tts
+      - name: Pick script
+        env:
+          SCRIPT: ${{ github.event.inputs.script }}
+        run: |
+          if [ -n "$SCRIPT" ]; then cp "../$SCRIPT" script.json
+          else python3 -c "
+          import os, json, shutil, sys
+          done = set(open('xdone.txt').read().split()) if os.path.exists('xdone.txt') else set()
+          left = [f for f in sorted(os.listdir('xbank')) if f.endswith('.json') and f not in done] if os.path.isdir('xbank') else []
+          if not left: sys.exit('xbank is empty - send new scripts')
+          shutil.copy('xbank/' + left[0], 'script.json'); open('pick.txt', 'w').write(left[0]); print('script:', left[0])
+          "; fi
+          echo "SLUG=$(python3 -c "import json;print(json.load(open('script.json'))['slug'])")" >> $GITHUB_ENV
+      - name: Render EN + SK
+        run: python3 explainer.py script.json out
+      - name: Send to Telegram
+        run: python3 telegram_send.py out "$SLUG" "Get New Infos" "Naučíme sa"
+      - name: Remember script
+        run: |
+          if [ -f pick.txt ]; then cat pick.txt >> xdone.txt; echo >> xdone.txt; fi
+          git config user.name "gni-bot" && git config user.email "bot@users.noreply.github.com"
+          touch xdone.txt && git add xdone.txt && git commit -qm "GNI: $SLUG" && (git push -q || (git pull -q --rebase && git push -q)) || true
+      - name: Telegram alert on failure
+        if: failure()
+        run: |
+          python3 telegram_send.py --text "❌ Get New Infos dnes zlyhal - $RUN_URL" || true
