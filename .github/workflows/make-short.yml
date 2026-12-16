@@ -2,11 +2,14 @@ name: Make What-If Short (EN + SK)
 on:
   push:
     branches: [main]
-    paths: ["requests/**.json", "requests/**.txt"]      # ChatGPT (or you) adds requests/<name>.json -> one Short
+    paths: ["requests/**.json", "requests/**.txt"]
+  schedule:
+    - cron: "0 10 * * *"
+      timezone: "Europe/Zurich"
   workflow_dispatch:
     inputs:
       topic:
-        description: "Optional topic, e.g. What if you ate 1 kg of ketchup? (empty = AI picks)"
+        description: "Optional topic (empty = next topic from the requests/ queue)"
         required: false
         default: ""
 permissions:
@@ -54,7 +57,10 @@ jobs:
           REQ=""
           if [ "${{ github.event_name }}" = "push" ]; then
             B="${{ github.event.before }}"; git cat-file -e "$B" 2>/dev/null || B=HEAD~1
-            REQ=$(git diff --name-only --diff-filter=AM "$B" HEAD -- requests | grep -E '\.(json|txt)$' | tail -1 || true)
+            REQ=$(git diff --name-only --diff-filter=AM "$B" HEAD -- requests | grep -E '\.(json|txt)$' | grep -v README | tail -1 || true)
+          elif [ -z "$TOPIC" ]; then
+            REQ=$(python3 studio/next_request.py)
+            [ -n "$REQ" ] || { echo "Queue empty - add more files to requests/"; exit 1; }
           fi
           if [ -n "$REQ" ]; then
             echo "request: $REQ"
@@ -73,21 +79,24 @@ jobs:
           echo "SLUG=$SLUG" >> $GITHUB_ENV
           python3 studio/make_short.py script.json out
           cp script.json out/${SLUG}_script.json
-      - name: Upload artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: short-${{ env.SLUG }}
-          path: out/*.*
-          retention-days: 14
       - name: Send to Telegram
         if: env.TG_TOKEN != ''
         continue-on-error: true
         run: python3 studio/telegram.py script.json out
+      - name: Upload artifact (optional, small)
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: short-${{ env.SLUG }}
+          path: |
+            out/*.mp4
+            out/*.jpg
+          retention-days: 1
       - name: Remember topic
         run: |
           python3 -c "import json;print(json.load(open('script.json'))['topic'])" >> topics_done.txt
           git config user.name "stickman-bot" && git config user.email "bot@users.noreply.github.com"
-          git add topics_done.txt && git commit -qm "topic done: ${{ env.SLUG }}" && git push -q
+          git add topics_done.txt && git commit -qm "topic done: ${{ env.SLUG }}" && git pull -q --rebase && git push -q
       - name: Telegram alert on failure
         if: failure() && env.TG_TOKEN != ''
         run: |
