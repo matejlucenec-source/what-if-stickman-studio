@@ -1,0 +1,494 @@
+{
+ "slug": "rocket60",
+ "seconds": 60,
+ "scene": "rocket",
+ "mood": "tension",
+ "hook": {
+  "en": "You launch to space",
+  "sk": "Letíš do vesmíru"
+ },
+ "series": {
+  "en": "11 MINUTES TO SPACE",
+  "sk": "11 MINÚT DO VESMÍRU"
+ },
+ "title": {
+  "en": "What your body goes through on an 11-minute trip to space",
+  "sk": "Čo zažije tvoje telo počas 11 minút letu do vesmíru"
+ },
+ "thumb_text": {
+  "en": "5 G ON THE WAY DOWN",
+  "sk": "5 G PRI NÁVRATE"
+ },
+ "description": {
+  "en": "A suborbital flight like Blue Origin's New Shepard (the company Jeff Bezos founded), squeezed into one minute: 3 g on the way up, the sound barrier after about a minute, engine cutoff at 2,233 mph, a few minutes of weightlessness above 100 km (62 miles), up to 5 g on the way down, three parachutes and a rocket-cushioned landing. The clock shows the real 11 minutes.\n\nSources: Spaceflight Now, 'Bezos flies to space on Blue Origin's first crew launch' (20 July 2021); CBS News, 'What to expect when Jeff Bezos launches into space'; Space.com – New Shepard; NASA – fluid shift in microgravity",
+  "sk": "Suborbitálny let ako New Shepard od firmy Blue Origin (založil ju Jeff Bezos) stlačený do jednej minúty: 3 g pri štarte, rýchlosť zvuku asi po minúte, motor zhasne pri 3 600 km/h, pár minút bez tiaže nad hranicou 100 km, až 5 g pri návrate, tri padáky a pristátie s malými raketami. Hodiny ukazujú skutočných 11 minút.\n\nZdroje: Spaceflight Now (20. 7. 2021), CBS News, Space.com – New Shepard, NASA"
+ },
+ "hashtags": {
+  "en": "#space #blueorigin #humanbody #science #shorts",
+  "sk": "#vesmir #raketa #ludsketelo #zaujimavosti #shorts"
+ },
+ "ending": {
+  "en": "Would you pay for eleven minutes in space? Tell me in the comments.",
+  "sk": "Zaplatil by si za jedenásť minút vo vesmíre? Napíš to do komentárov."
+ },
+ "clock": [
+  [
+   0,
+   0
+  ],
+  [
+   10,
+   60
+  ],
+  [
+   15,
+   140
+  ],
+  [
+   20,
+   165
+  ],
+  [
+   29,
+   215
+  ],
+  [
+   34,
+   240
+  ],
+  [
+   40,
+   400
+  ],
+  [
+   44,
+   450
+  ],
+  [
+   50,
+   520
+  ],
+  [
+   55,
+   640
+  ],
+  [
+   60,
+   660
+  ]
+ ],
+ "pos": [
+  [
+   0,
+   0
+  ],
+  [
+   10,
+   12
+  ],
+  [
+   15,
+   57
+  ],
+  [
+   20,
+   75
+  ],
+  [
+   29,
+   100
+  ],
+  [
+   34,
+   107
+  ],
+  [
+   40,
+   95
+  ],
+  [
+   44,
+   45
+  ],
+  [
+   50,
+   6
+  ],
+  [
+   55,
+   0
+  ],
+  [
+   60,
+   0
+  ]
+ ],
+ "flail": [
+  [
+   0,
+   0
+  ],
+  [
+   20,
+   0
+  ],
+  [
+   20.5,
+   1
+  ],
+  [
+   40,
+   1
+  ],
+  [
+   40.5,
+   0
+  ]
+ ],
+ "dark": [
+  [
+   0,
+   0
+  ],
+  [
+   50,
+   0
+  ],
+  [
+   50.5,
+   1
+  ],
+  [
+   60,
+   1
+  ]
+ ],
+ "strain": [
+  [
+   0,
+   0.7
+  ],
+  [
+   15,
+   1
+  ],
+  [
+   15.5,
+   0
+  ],
+  [
+   43,
+   0
+  ],
+  [
+   45,
+   1
+  ],
+  [
+   49,
+   0.3
+  ],
+  [
+   55,
+   0
+  ]
+ ],
+ "face": [
+  [
+   0,
+   "shock"
+  ],
+  [
+   4,
+   "angry"
+  ],
+  [
+   16,
+   "neutral"
+  ],
+  [
+   20,
+   "happy"
+  ],
+  [
+   44,
+   "angry"
+  ],
+  [
+   50,
+   "neutral"
+  ],
+  [
+   55,
+   "happy"
+  ]
+ ],
+ "sfx_at": [
+  [
+   "thud",
+   15
+  ],
+  [
+   "thud",
+   55
+  ]
+ ],
+ "gauges": [
+  {
+   "key": "alt",
+   "label": {
+    "en": "ALTITUDE",
+    "sk": "VÝŠKA"
+   },
+   "unit": {
+    "en": " mi",
+    "sk": " km"
+   },
+   "max": 110,
+   "color": "#6fd3ff",
+   "kf": [
+    [
+     0,
+     0
+    ],
+    [
+     10,
+     12
+    ],
+    [
+     15,
+     57
+    ],
+    [
+     20,
+     75
+    ],
+    [
+     29,
+     100
+    ],
+    [
+     34,
+     107
+    ],
+    [
+     40,
+     95
+    ],
+    [
+     44,
+     45
+    ],
+    [
+     50,
+     6
+    ],
+    [
+     55,
+     0
+    ],
+    [
+     60,
+     0
+    ]
+   ],
+   "mul": {
+    "en": 0.6214
+   }
+  },
+  {
+   "key": "g",
+   "label": {
+    "en": "G-FORCE",
+    "sk": "PREŤAŽENIE"
+   },
+   "unit": " g",
+   "max": 5,
+   "color": "#ff5a5a",
+   "kf": [
+    [
+     0,
+     1
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     14,
+     3
+    ],
+    [
+     15.5,
+     0
+    ],
+    [
+     40,
+     0
+    ],
+    [
+     42,
+     2
+    ],
+    [
+     45,
+     5
+    ],
+    [
+     48,
+     2
+    ],
+    [
+     52,
+     1.2
+    ],
+    [
+     55,
+     1
+    ],
+    [
+     60,
+     1
+    ]
+   ]
+  }
+ ],
+ "beats": [
+  {
+   "at": 0,
+   "text": {
+    "en": "Ignition. You're strapped to a rocket. Space in four minutes.",
+    "sk": "Zážih. Si pripútaný na rakete. Vesmír o štyri minúty."
+   },
+   "sfx": [
+    "whoosh"
+   ]
+  },
+  {
+   "at": 4,
+   "text": {
+    "en": "Three g. Your body weighs three times more. Your arms feel like lead.",
+    "sk": "Tri g. Tvoje telo váži trikrát viac. Ruky máš ťažké ako olovo."
+   },
+   "tag": {
+    "en": "3 g",
+    "sk": "3 g"
+   },
+   "emph": [
+    "three",
+    "trikrát"
+   ]
+  },
+  {
+   "at": 10,
+   "text": {
+    "en": "About one minute in, you pass the speed of sound.",
+    "sk": "Asi po minúte letíš rýchlejšie ako zvuk."
+   },
+   "tag": {
+    "en": "Mach 1",
+    "sk": "rýchlosť zvuku"
+   }
+  },
+  {
+   "at": 15,
+   "text": {
+    "en": "The engine shuts off. You're doing over two thousand miles an hour.",
+    "sk": "Motor zhasne. Letíš rýchlosťou 3 600 kilometrov za hodinu."
+   },
+   "tag": {
+    "en": "2,233 mph",
+    "sk": "3 600 km/h"
+   },
+   "sfx": [
+    "thud"
+   ]
+  },
+  {
+   "at": 20,
+   "text": {
+    "en": "The capsule separates. And you float.",
+    "sk": "Kapsula sa oddelí. A ty sa vznášaš."
+   },
+   "tag": {
+    "en": "weightless",
+    "sk": "bez tiaže"
+   },
+   "sfx": [
+    "ding"
+   ]
+  },
+  {
+   "at": 24,
+   "text": {
+    "en": "Blood shifts toward your head. Your face gets puffy.",
+    "sk": "Krv sa ti nahrnie do hlavy. Tvár ti opuchne."
+   }
+  },
+  {
+   "at": 29,
+   "text": {
+    "en": "You pass one hundred kilometres. Officially, you're in space.",
+    "sk": "Prekročíš 100 kilometrov. Oficiálne si vo vesmíre."
+   },
+   "tag": {
+    "en": "100 km",
+    "sk": "100 km"
+   },
+   "emph": [
+    "space",
+    "vesmíre"
+   ]
+  },
+  {
+   "at": 34,
+   "text": {
+    "en": "The top: about sixty-six miles up. The sky is black. Earth is curved.",
+    "sk": "Vrchol: 107 kilometrov. Obloha je čierna, Zem je zaoblená."
+   }
+  },
+  {
+   "at": 40,
+   "text": {
+    "en": "After about three minutes of floating, you fall back.",
+    "sk": "Asi po troch minútach vznášania padáš späť."
+   }
+  },
+  {
+   "at": 44,
+   "text": {
+    "en": "Five g. Your chest is pressed into the seat. Every breath is work.",
+    "sk": "Päť g. Hruď ti tlačí do sedadla. Každý nádych je drina."
+   },
+   "tag": {
+    "en": "5 g",
+    "sk": "5 g"
+   },
+   "sfx": [
+    "buzz"
+   ],
+   "emph": [
+    "Five",
+    "Päť"
+   ]
+  },
+  {
+   "at": 50,
+   "text": {
+    "en": "Three parachutes open. Small rockets fire just before touchdown.",
+    "sk": "Otvoria sa tri padáky. Tesne pred dopadom zapália malé rakety."
+   }
+  },
+  {
+   "at": 55,
+   "text": {
+    "en": "Landing. The whole trip took eleven minutes.",
+    "sk": "Pristátie. Celá cesta trvala jedenásť minút."
+   },
+   "emph": [
+    "eleven",
+    "jedenásť"
+   ]
+  }
+ ]
+}

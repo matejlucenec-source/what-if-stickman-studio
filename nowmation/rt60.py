@@ -2,8 +2,9 @@
 """'60 SEKÚND / 60 SECONDS' (owner 2026-12-17: replaces Stickman): the video runs in REAL TIME with a huge clock.
 Every sentence lands on the second it describes; gauges (heart rate, CO2, O2...) move live; the last second loops to the first.
     python3 rt60.py rbank/<slug>.json out [--langs en,sk] [--preview] [--still 1,20,45]
-Episode JSON: slug, seconds, scene, mood, title/hook/thumb_text/ending {en,sk},
-  gauges: [{"key","label":{en,sk},"unit","kf":[[t,v],...],"max","color"}], face: [[t,face],...],
+Episode JSON: slug, seconds, scene (underwater, drowning, icewater, decompression, skydive, rocket, avalanche, treefire), mood, title/hook/thumb_text/ending {en,sk},
+  gauges: [{"key","label":{en,sk},"unit" (str or {en,sk}),"mul":{en: factor} (optional unit change),"kf":[[t,v],...],"max","color"}],
+  optional clock/pos/flail/dark keyframes (clock = the time shown, for compressed timelines; pos/flail/dark meaning per scene), face: [[t,face],...],
   beats: [{"at": s, "text": {en,sk}, "tag": {en,sk}, "sfx": [...], "emph": [...]}]"""
 import argparse, json, math, os, random, re, subprocess, sys
 import numpy as np
@@ -156,6 +157,202 @@ def drowning(cr, t, p):
 SCENES = {'underwater': underwater, 'drowning': drowning, 'icewater': icewater}
 
 
+def _cloud(cr, x, y, s, a=.9):
+    for dx, dy, r in ((-60, 10, 50), (0, -20, 70), (70, 5, 55), (20, 25, 55)):
+        cr.arc(x + dx * s, y + dy * s, r * s, 0, 2 * math.pi); cr.set_source_rgba(1, 1, 1, a); cr.fill()
+
+
+def _vignette(cr, d):
+    if d <= 0: return
+    g = cairo.RadialGradient(W / 2, H * .6, H * max(.05, .5 - .42 * d), W / 2, H * .6, H * .95)
+    g.add_color_stop_rgba(0, 0, 0, 0, 0); g.add_color_stop_rgba(1, 0, 0, 0, min(.97, .35 + d))
+    cr.set_source(g); cr.paint()
+
+
+def decompression(cr, t, p):
+    """airliner cabin at 35,000 ft: frame 0 = the bang and the white fog; masks drop and swing; you sit in the front row;
+    the picture narrows (tunnel vision) until the mask is on (p['flail'] > .5 = mask on the face)"""
+    P.plane_cabin(cr)
+    sh = 10 * max(0, 1 - t / 2.5) * math.sin(t * 60)
+    cr.save(); cr.translate(sh, 0)
+    for k, (mx, my) in enumerate(((240, 380), (840, 380), (420, 560), (660, 560))):   # oxygen masks on cords
+        drop = ease((t - 1.2 - k * .15) / .5); L = 60 + 260 * drop; sw = 18 * math.sin(t * 3 + k) * drop
+        cr.move_to(mx, my - 40); cr.line_to(mx + sw, my - 40 + L); cr.set_source_rgb(.3, .3, .3); cr.set_line_width(3); cr.stroke()
+        cr.arc(mx + sw, my - 40 + L + 22, 26 * (1 if k < 2 else .7), 0, 2 * math.pi); cr.set_source_rgb(1, .82, .1); cr.fill_preserve()
+        cr.set_source_rgb(*P.INK); cr.set_line_width(4); cr.stroke()
+    on = p.get('flail', 0) > .5
+    x, y = W / 2, 1560
+    P.seat(cr, x, y + 30, 1.25, col='#2f6fd6')
+    P.person(cr, x, y, 1.25, face=p['face'], top='#e0453a', pants='#1f2b3a', hair='short', sitting=True, legs=False,
+             arm='up' if (not on and 1.5 < t < 4) else 'down', breath=p.get('strain', 0) * math.sin(t * 10) * 4)
+    hy = y - 1.25 * (120 + 78 - 10 + 78)                           # head centre
+    if on:                                                          # the yellow mask on the face + its cord
+        cr.move_to(x, hy + 40); cr.line_to(x + 40, hy - 520); cr.set_source_rgb(.3, .3, .3); cr.set_line_width(4); cr.stroke()
+        cr.save(); cr.translate(x, hy + 52); cr.scale(1.2, 1); cr.arc(0, 0, 40, 0, 2 * math.pi); cr.restore()
+        cr.set_source_rgb(1, .82, .1); cr.fill_preserve(); cr.set_source_rgb(*P.INK); cr.set_line_width(5); cr.stroke()
+    cr.restore()
+    fog = max(0, 1 - t / 4)                                         # the condensation fog after the bang
+    if fog: cr.set_source_rgba(.95, .97, 1, .85 * fog); cr.paint()
+    _vignette(cr, p.get('dark', 0))
+
+
+def skydive(cr, t, p):
+    """free fall from 4,000 m: sky, clouds rushing up past you (speed from p['y'] = altitude), the ground grows; canopy after 50 s"""
+    alt = p.get('y', 4000)
+    g = cairo.LinearGradient(0, 0, 0, H); g.add_color_stop_rgb(0, .20, .45, .85); g.add_color_stop_rgb(1, .62, .82, .98)
+    cr.set_source(g); cr.paint()
+    gy = H - 260 + 900 * (alt - 1300) / 2700                          # horizon/ground comes up as you fall
+    cr.rectangle(0, gy, W, H); cr.set_source_rgb(.36, .62, .32); cr.fill()
+    rnd = random.Random(11)
+    for i in range(int(max(0, H - gy) / 60)):                       # fields
+        cr.rectangle(rnd.uniform(0, W), gy + rnd.uniform(0, H - gy), rnd.uniform(60, 220), rnd.uniform(20, 60))
+        cr.set_source_rgba(*rnd.choice(((.55, .7, .3), (.8, .72, .4), (.3, .5, .25))), .9); cr.fill()
+    speed = (4000 - alt) / max(1, t) if t > 1 else 0
+    canopy = t > 50
+    rise = (4000 - alt) * 1.6
+    for i in range(9):                                              # clouds stream upward = you fall
+        cx = rnd.uniform(-50, W + 50); cy = (rnd.uniform(0, 3000) - rise) % 3200 - 300
+        _cloud(cr, cx, cy, rnd.uniform(.8, 1.8), .85)
+    if not canopy:
+        for k in range(14):                                         # wind streaks
+            u = (t * 2.2 + k * .37) % 1; sx = 80 + (k * 137) % (W - 160)
+            cr.move_to(sx, 1500 - u * 1300); cr.line_to(sx, 1500 - u * 1300 - 90); cr.set_source_rgba(1, 1, 1, .35 * min(1, t / 6)); cr.set_line_width(4); cr.stroke()
+    x, y = W / 2 + 15 * math.sin(t * 1.3), 1150
+    cr.save()
+    if not canopy:                                                  # belly to earth: body horizontal, arms and legs spread
+        cr.translate(x, y); cr.rotate(-math.pi / 2 + .08 * math.sin(t * 5)); cr.translate(-x, -y)
+        P.person(cr, x + 180, y, 1.0, face=p['face'], top='#ff7a1a', pants='#1f2b3a', hair='short', arm='up', breath=p.get('strain', 0) * math.sin(t * 14) * 4)
+    else:
+        u = ease((t - 50) / 1.2); cy = 420
+        cr.move_to(x - 330, cy + 60); cr.curve_to(x - 250, cy - 120 * u, x + 250, cy - 120 * u, x + 330, cy + 60); cr.close_path()
+        cr.set_source_rgb(.95, .2, .25); cr.fill_preserve(); cr.set_source_rgb(*P.INK); cr.set_line_width(6); cr.stroke()
+        for sx in (-330, -110, 110, 330): cr.move_to(x + sx, cy + 60); cr.line_to(x, y - 560); cr.set_line_width(2); cr.stroke()
+        P.person(cr, x, y + 100, 1.0, face=p['face'], top='#ff7a1a', pants='#1f2b3a', hair='short', arm='up')
+    cr.restore()
+
+
+def rocket(cr, t, p):
+    """inside a suborbital capsule: a big window (blue sky -> black space -> Earth), you strapped in; shaking under g,
+    floating while weightless (p['flail'] > .5), parachutes seen through the window at the end"""
+    alt = p.get('y', 0)                                             # km
+    cr.set_source_rgb(.86, .88, .92); cr.paint()
+    for k in range(6):
+        cr.rectangle(0, k * 330, W, 4); cr.set_source_rgba(0, 0, 0, .06); cr.fill()
+    wx, wy, wr = W / 2, 640, 330                                    # window
+    cr.save(); cr.arc(wx, wy, wr, 0, 2 * math.pi); cr.clip()
+    sky = min(1, alt / 60)
+    cr.set_source_rgb(.35 * (1 - sky) + .01, .6 * (1 - sky) + .01, .95 * (1 - sky) + .05); cr.paint()
+    if alt > 40:
+        rnd = random.Random(2)
+        for i in range(50): cr.arc(rnd.uniform(wx - wr, wx + wr), rnd.uniform(wy - wr, wy + wr), 2.5, 0, 2 * math.pi); cr.set_source_rgba(1, 1, 1, min(1, (alt - 40) / 30)); cr.fill()
+        er = 1500; cr.arc(wx, wy + wr + er - 140 * min(1, (alt - 40) / 40), er, 0, 2 * math.pi)
+        g = cairo.LinearGradient(0, wy, 0, wy + wr); g.add_color_stop_rgb(0, .25, .55, .95); g.add_color_stop_rgb(1, .1, .3, .6); cr.set_source(g); cr.fill()
+    elif alt < 3 and p.get('dark', 0) < .5:
+        cr.rectangle(wx - wr, wy + wr - 160 + alt * 120, 2 * wr, 400); cr.set_source_rgb(.85, .72, .5); cr.fill()      # desert ground
+    if p.get('dark', 0) > .5:                                       # parachutes through the window
+        for dx in (-170, 0, 170):
+            cr.arc(wx + dx, wy - 60, 110, math.pi, 2 * math.pi); cr.close_path(); cr.set_source_rgb(.95, .45, .2); cr.fill()
+    cr.restore()
+    cr.arc(wx, wy, wr, 0, 2 * math.pi); cr.set_source_rgb(*P.INK); cr.set_line_width(26); cr.stroke()
+    g_ = p.get('strain', 0); fl = p.get('flail', 0) > .5
+    shake = g_ * 6 * math.sin(t * 50)
+    x, y = W / 2 + shake, 1370 - (90 + 30 * math.sin(t * 1.5) if fl else 0)
+    P.seat(cr, W / 2, 1400, 1.1, col='#e8e8ee')
+    P.person(cr, x, y, 1.1, face=p['face'], top='#1d3557', pants='#1d3557', hair='short', sitting=True, legs=False,
+             arm='up' if fl else 'down', breath=g_ * 2)
+    if not fl:                                                      # straps
+        for sx in (-1, 1): cr.move_to(x + sx * 55, y - 150); cr.line_to(x - sx * 35, y - 15); cr.set_source_rgb(.2, .2, .2); cr.set_line_width(10); cr.stroke()
+    else:                                                           # floating things
+        for k, col in enumerate(((1, .3, .3), (.2, .7, 1), (1, .8, .1))):
+            cr.arc(W / 2 + 330 * math.cos(t * .7 + k * 2), 1050 + 90 * math.sin(t * .9 + k), 26, 0, 2 * math.pi); cr.set_source_rgb(*col); cr.fill()
+    if g_ > .6:                                                     # pressed into the seat: motion lines
+        for k in range(5):
+            cr.move_to(x - 200 + k * 100, y - 480); cr.line_to(x - 200 + k * 100, y - 410); cr.set_source_rgba(0, 0, 0, .25); cr.set_line_width(5); cr.stroke()
+
+
+def avalanche(cr, t, p):
+    """frame 0 = the snow slab breaks and takes you (tumbling white chaos); from ~5 s a cross-section: you lie under 1 m of
+    packed snow, a tiny air pocket in front of the mouth; the picture darkens with the CO2 (p['dark'])"""
+    if t < 5.5:
+        cr.set_source_rgb(.80, .86, .93); cr.paint()
+        rnd = random.Random(int(t * 12))
+        for i in range(60):
+            cr.arc(rnd.uniform(0, W), rnd.uniform(0, H), rnd.uniform(20, 90), 0, 2 * math.pi); cr.set_source_rgba(1, 1, 1, .7); cr.fill()
+        x, y = W / 2 + 120 * math.sin(t * 2.3), 1300 + 80 * math.cos(t * 1.7)
+        cr.save(); cr.translate(x, y - 250); cr.rotate(t * 3.2); cr.translate(-x, -(y - 250))
+        P.person(cr, x, y, 1.0, face=p['face'], top='#2a9d8f', pants='#1f2b3a', hair='short', arm='up' if int(t * 4) % 2 else 'point')
+        cr.restore()
+        for i in range(40):
+            cr.arc(rnd.uniform(0, W), rnd.uniform(0, H), rnd.uniform(15, 60), 0, 2 * math.pi); cr.set_source_rgba(1, 1, 1, .8); cr.fill()
+        return
+    g = cairo.LinearGradient(0, 0, 0, 700); g.add_color_stop_rgb(0, .45, .58, .78); g.add_color_stop_rgb(1, .78, .85, .93)
+    cr.set_source(g); cr.rectangle(0, 0, W, 700); cr.fill()
+    cr.move_to(0, 380); cr.line_to(300, 180); cr.line_to(520, 330); cr.line_to(760, 120); cr.line_to(W, 300); cr.line_to(W, 700); cr.line_to(0, 700); cr.close_path()
+    cr.set_source_rgb(.93, .95, .98); cr.fill()
+    cr.rectangle(0, 700, W, H - 700); cr.set_source_rgb(.86, .9, .95); cr.fill()      # the snow you are under
+    rnd = random.Random(5)
+    for i in range(90):
+        cr.arc(rnd.uniform(0, W), rnd.uniform(720, H), rnd.uniform(6, 30), 0, 2 * math.pi); cr.set_source_rgba(.7, .78, .88, .5); cr.fill()
+    cr.move_to(0, 700); cr.line_to(W, 700); cr.set_source_rgb(.55, .62, .72); cr.set_line_width(6); cr.stroke()
+    cr.set_source_rgb(.2, .25, .3); cr.set_line_width(4); cr.move_to(70, 720); cr.line_to(70, 1260); cr.stroke()
+    font(cr, 40); cr.move_to(90, 1000); cr.set_source_rgb(.2, .25, .3); cr.show_text('1 m')
+    x, y = W / 2 + 40, 1500
+    cr.save(); cr.translate(x, y - 250); cr.rotate(.9); cr.translate(-x, -(y - 250))
+    P.person(cr, x, y, 1.0, face=p['face'], top='#2a9d8f', pants='#1f2b3a', hair='short', arm='up', breath=p.get('strain', 0) * math.sin(t * 8) * 4)
+    cr.restore()
+    hx, hy = x + 1.0 * 0.78 * 430, y - 250 - 0.62 * 430 + 40      # roughly in front of the face
+    cr.arc(hx - 170, hy - 30, 85, 0, 2 * math.pi); cr.set_source_rgba(.25, .3, .38, .35); cr.fill()   # the air pocket
+    co2 = p.get('strain', 0)
+    if co2 > .2:
+        for k in range(6):
+            cr.arc(hx - 170 + 50 * math.sin(t + k * 1.1), hy - 30 + 40 * math.cos(t * 1.3 + k), 10, 0, 2 * math.pi); cr.set_source_rgba(.7, .2, .2, .5 * co2); cr.fill()
+    _vignette(cr, p.get('dark', 0))
+
+
+def treefire(cr, t, p):
+    """living room side view: frame 0 = a dry Christmas tree already catching fire; flames reach the ceiling in seconds; a black
+    smoke layer comes down from the ceiling; the room goes dark (p['dark']); you get down low (p['y'] = how low, 0..1)"""
+    ceil, floor = 420, 1520
+    cr.set_source_rgb(.93, .86, .74); cr.rectangle(0, ceil, W, floor - ceil); cr.fill()
+    cr.set_source_rgb(.55, .36, .22); cr.rectangle(0, floor, W, H - floor); cr.fill()
+    cr.set_source_rgb(.30, .30, .34); cr.rectangle(0, 0, W, ceil); cr.fill()
+    cr.rectangle(700, 760, 300, 760); cr.set_source_rgb(.62, .42, .25); cr.fill_preserve(); cr.set_source_rgb(*P.INK); cr.set_line_width(6); cr.stroke()  # door
+    cr.arc(730, 1150, 12, 0, 2 * math.pi); cr.set_source_rgb(.9, .8, .3); cr.fill()
+    tx, ty = 250, floor                                             # the tree
+    burnt = min(1, t / 62)
+    for k in range(4):
+        w_ = 230 - k * 50; y0 = ty - 120 - k * 190
+        cr.move_to(tx - w_, y0); cr.line_to(tx, y0 - 280); cr.line_to(tx + w_, y0); cr.close_path()
+        c = (.12 + .2 * burnt, .45 - .35 * burnt, .2 - .12 * burnt); cr.set_source_rgb(*c); cr.fill()
+    cr.rectangle(tx - 25, ty - 120, 50, 120); cr.set_source_rgb(.35, .2, .1); cr.fill()
+    fire = min(1, .25 + t / 7) * (1 - .6 * max(0, (t - 55) / 8))
+    rnd = random.Random(int(t * 15))
+    for i in range(int(40 * fire)):                                 # flames
+        fx = tx + rnd.uniform(-200, 200) * fire; fy = ty - 120 - rnd.uniform(0, 1000) * fire
+        r = rnd.uniform(30, 90) * fire
+        cr.move_to(fx - r * .6, fy); cr.curve_to(fx - r * .6, fy - r, fx, fy - r * 1.8, fx, fy - r * 2.2); cr.curve_to(fx, fy - r * 1.8, fx + r * .6, fy - r, fx + r * .6, fy)
+        cr.set_source_rgba(1, rnd.uniform(.35, .8), .1, .8); cr.fill()
+    if fire > .8:                                                   # flames rolling along the ceiling
+        for i in range(10):
+            cr.arc(tx + i * 70 * fire, ceil + 30 + 20 * math.sin(t * 6 + i), 45, 0, 2 * math.pi); cr.set_source_rgba(1, .5, .1, .7); cr.fill()
+    smoke = min(1, max(0, (t - 8) / 40))                            # black layer coming down from the ceiling
+    sb = ceil + smoke * (floor - ceil - 250)
+    g = cairo.LinearGradient(0, 0, 0, sb + 80); g.add_color_stop_rgba(0, .05, .05, .06, .97); g.add_color_stop_rgba(.85, .1, .1, .12, .92); g.add_color_stop_rgba(1, .1, .1, .12, 0)
+    cr.set_source(g); cr.rectangle(0, 0, W, sb + 80); cr.fill()
+    low = p.get('y', 0)                                             # 0 = standing, 1 = crawling
+    x = 560 + 140 * low
+    if low < .5:
+        P.person(cr, x, floor, 1.0, face=p['face'], top='#c1121f', pants='#1f2b3a', hair='short', arm='up' if t < 6 else 'down', look=-1)
+    else:
+        cr.save(); cr.translate(x, floor - 60); cr.rotate(-math.pi / 2.3); cr.translate(-x, -(floor - 60))
+        P.person(cr, x, floor - 60, .85, face=p['face'], top='#c1121f', pants='#1f2b3a', hair='short', arm='point')
+        cr.restore()
+    _vignette(cr, p.get('dark', 0))
+
+
+SCENES.update({'decompression': decompression, 'skydive': skydive, 'rocket': rocket, 'avalanche': avalanche, 'treefire': treefire})
+
+
 # ------------------------------------------------------------------ overlays
 def clock_hud(cr, sec, total, lang, a=1.0, shown=None, series=None):
     sv = shown if shown is not None else sec; s = int(sv); m = s // 60; txt = f'{m}:{s % 60:02d}'
@@ -178,9 +375,11 @@ def gauge(cr, g, val, x, y, lang, a=1.0):
     w = 300; col = P.hexc(g.get('color', '#ffd24a'))[:3]
     P.rrect(cr, x, y, w, 150, 22); cr.set_source_rgba(0, 0, 0, .5 * a); cr.fill()
     font(cr, 30); cr.move_to(x + 22, y + 44); cr.set_source_rgba(1, 1, 1, .85 * a); cr.show_text(g['label'][lang])
-    shown = f"{val:.0f}{g.get('unit', '')}" if g.get('fmt') != 'pct' else f'{val * 100:.0f} %'
+    unit = g.get('unit', ''); unit = unit.get(lang, '') if isinstance(unit, dict) else unit
+    val = val * (g.get('mul') or {}).get(lang, 1)                # e.g. metres -> feet for EN
+    shown = f"{val:,.0f}{unit}".replace(',', ' ' if lang == 'sk' else ',') if g.get('fmt') != 'pct' else f'{val * 100:.0f} %'
     font(cr, 58); cr.move_to(x + 22, y + 105); cr.set_source_rgba(*col, a); cr.show_text(shown)
-    fr = min(1, max(0, val / g.get('max', 1)))
+    fr = min(1, max(0, val / (g.get('max', 1) * (g.get('mul') or {}).get(lang, 1))))
     P.rrect(cr, x + 22, y + 120, w - 44, 14, 7); cr.set_source_rgba(1, 1, 1, .18 * a); cr.fill()
     P.rrect(cr, x + 22, y + 120, max(14, (w - 44) * fr), 14, 7); cr.set_source_rgba(*col, a); cr.fill()
 

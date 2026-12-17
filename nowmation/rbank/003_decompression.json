@@ -1,0 +1,328 @@
+{
+ "slug": "decompression60",
+ "seconds": 60,
+ "scene": "decompression",
+ "mood": "tension",
+ "hook": {
+  "en": "The cabin loses pressure",
+  "sk": "Lietadlo stratí tlak"
+ },
+ "title": {
+  "en": "Your plane loses cabin pressure at 35,000 feet: your 60 seconds",
+  "sk": "Lietadlo vo výške 11 km stratí tlak: tvojich 60 sekúnd"
+ },
+ "thumb_text": {
+  "en": "15 SECONDS TO THINK",
+  "sk": "15 SEKÚND NA MASKU"
+ },
+ "description": {
+  "en": "Rapid decompression at 35,000 feet, second by second: the fog, the air leaving your lungs, a quarter of the normal pressure, and why at this height you have only 15 to 30 seconds of useful consciousness. Hypoxia doesn't hurt: it feels fine, even happy, while your vision narrows and your fingers stop obeying.\n\nSources: FAA Advisory Circular 61-107B (time of useful consciousness: 15-30 s after rapid decompression at FL350); FAA Aerospace Medicine – Hypoxia; Flight Safety Foundation, 'For Lack of a Mask'; ICAO Standard Atmosphere (about -54 °C at 35,000 ft)",
+  "sk": "Rýchla strata tlaku vo výške 11 kilometrov, sekunda po sekunde: hmla v kabíne, vzduch, ktorý ti sám uniká z pľúc, štvrtina bežného tlaku a prečo máš v tejto výške len 15 až 30 sekúnd jasnej hlavy. Nedostatok kyslíka nebolí: cítiš sa dobre, až veselo, kým sa ti zužuje zrak a prsty ťa prestávajú poslúchať.\n\nZdroje: FAA Advisory Circular 61-107B (time of useful consciousness), FAA – Hypoxia, Flight Safety Foundation, ICAO Standard Atmosphere"
+ },
+ "hashtags": {
+  "en": "#aviation #humanbody #hypoxia #science #shorts",
+  "sk": "#lietadlo #ludsketelo #zaujimavosti #veda #shorts"
+ },
+ "ending": {
+  "en": "Would you have put your mask on in time? Tell me in the comments.",
+  "sk": "Stihol by si si nasadiť masku? Napíš to do komentárov."
+ },
+ "sfx_at": [
+  [
+   "thud",
+   0.1
+  ],
+  [
+   "whoosh",
+   1.3
+  ]
+ ],
+ "face": [
+  [
+   0,
+   "shock"
+  ],
+  [
+   10,
+   "worried"
+  ],
+  [
+   33,
+   "happy"
+  ],
+  [
+   39,
+   "worried"
+  ],
+  [
+   45,
+   "neutral"
+  ]
+ ],
+ "strain": [
+  [
+   0,
+   1
+  ],
+  [
+   12,
+   0.5
+  ],
+  [
+   21,
+   0.7
+  ],
+  [
+   45,
+   0.9
+  ],
+  [
+   55,
+   0.3
+  ]
+ ],
+ "flail": [
+  [
+   0,
+   0
+  ],
+  [
+   45,
+   0
+  ],
+  [
+   45.5,
+   1
+  ],
+  [
+   60,
+   1
+  ]
+ ],
+ "dark": [
+  [
+   0,
+   0
+  ],
+  [
+   24,
+   0
+  ],
+  [
+   28,
+   0.3
+  ],
+  [
+   39,
+   0.6
+  ],
+  [
+   45,
+   0.65
+  ],
+  [
+   50,
+   0.1
+  ],
+  [
+   60,
+   0
+  ]
+ ],
+ "gauges": [
+  {
+   "key": "cabin",
+   "label": {
+    "en": "CABIN ALTITUDE",
+    "sk": "VÝŠKA V KABÍNE"
+   },
+   "unit": {
+    "en": " ft",
+    "sk": " m"
+   },
+   "max": 11000,
+   "color": "#ffd24a",
+   "kf": [
+    [
+     0,
+     2400
+    ],
+    [
+     2,
+     10700
+    ],
+    [
+     51,
+     10700
+    ],
+    [
+     60,
+     10200
+    ]
+   ],
+   "mul": {
+    "en": 3.281
+   }
+  },
+  {
+   "key": "press",
+   "label": {
+    "en": "AIR PRESSURE",
+    "sk": "TLAK VZDUCHU"
+   },
+   "unit": " %",
+   "max": 100,
+   "color": "#6fd3ff",
+   "kf": [
+    [
+     0,
+     75
+    ],
+    [
+     2,
+     24
+    ],
+    [
+     51,
+     24
+    ],
+    [
+     60,
+     26
+    ]
+   ]
+  }
+ ],
+ "beats": [
+  {
+   "at": 0,
+   "text": {
+    "en": "Bang. At thirty-five thousand feet, the cabin loses its pressure.",
+    "sk": "Rana. Vo výške jedenásť kilometrov lietadlo stratí tlak."
+   },
+   "sfx": [
+    "whoosh"
+   ]
+  },
+  {
+   "at": 5,
+   "text": {
+    "en": "The air in the cabin turns to fog. Outside it's minus fifty-four.",
+    "sk": "Vzduch v kabíne sa zmení na hmlu. Vonku je mínus 54 stupňov."
+   },
+   "tag": {
+    "en": "fog",
+    "sk": "hmla"
+   }
+  },
+  {
+   "at": 10,
+   "text": {
+    "en": "Your lungs push the air out on their own. Your ears pop.",
+    "sk": "Pľúca samy vypustia vzduch. V ušiach ti praskne."
+   },
+   "emph": [
+    "lungs",
+    "pľúca"
+   ]
+  },
+  {
+   "at": 15,
+   "text": {
+    "en": "The pressure drops to a quarter. Every breath brings a quarter of the oxygen.",
+    "sk": "Tlak klesne na štvrtinu. Každý nádych má len štvrtinu kyslíka."
+   },
+   "tag": {
+    "en": "a quarter",
+    "sk": "štvrtina"
+   },
+   "emph": [
+    "quarter",
+    "štvrtinu"
+   ]
+  },
+  {
+   "at": 21,
+   "text": {
+    "en": "The clock runs. Here you have fifteen to thirty seconds of clear thinking.",
+    "sk": "Teraz beží čas. V tejto výške máš 15 až 30 sekúnd jasnej hlavy."
+   },
+   "tag": {
+    "en": "15-30 s",
+    "sk": "15-30 s"
+   },
+   "sfx": [
+    "tick"
+   ]
+  },
+  {
+   "at": 27,
+   "text": {
+    "en": "Your brain uses oxygen fastest. Your vision narrows to a tunnel.",
+    "sk": "Mozog míňa kyslík najrýchlejšie. Vidíš ako cez tunel."
+   },
+   "tag": {
+    "en": "tunnel vision",
+    "sk": "tunel"
+   }
+  },
+  {
+   "at": 33,
+   "text": {
+    "en": "You feel fine. Even happy. That's the trap: no oxygen doesn't hurt.",
+    "sk": "Cítiš sa dobre. Až veselo. A to je pasca: nedostatok kyslíka nebolí."
+   },
+   "tag": {
+    "en": "no pain",
+    "sk": "nebolí"
+   },
+   "emph": [
+    "trap",
+    "pasca"
+   ]
+  },
+  {
+   "at": 39,
+   "text": {
+    "en": "Your fingers get clumsy. Your lips turn blue.",
+    "sk": "Prsty ťa neposlúchajú. Pery ti modrejú."
+   },
+   "tag": {
+    "en": "blue lips",
+    "sk": "modré pery"
+   }
+  },
+  {
+   "at": 45,
+   "text": {
+    "en": "You pull the mask to your face. Oxygen flows. Your head starts to clear.",
+    "sk": "Pritiahneš si masku k tvári. Ide kyslík. Začneš znova jasne myslieť."
+   },
+   "tag": {
+    "en": "oxygen",
+    "sk": "kyslík"
+   },
+   "sfx": [
+    "ding"
+   ]
+  },
+  {
+   "at": 51,
+   "text": {
+    "en": "The pilots dive to ten thousand feet, where you can breathe again.",
+    "sk": "Piloti klesajú do troch kilometrov, kde sa dá dýchať bez masky."
+   }
+  },
+  {
+   "at": 56,
+   "text": {
+    "en": "That's why the crew says: your own mask first.",
+    "sk": "Preto posádka hovorí: masku si nasaď najprv sebe."
+   },
+   "emph": [
+    "first",
+    "najprv"
+   ]
+  }
+ ]
+}

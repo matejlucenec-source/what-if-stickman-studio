@@ -1,0 +1,294 @@
+{
+ "slug": "skydive60",
+ "seconds": 60,
+ "scene": "skydive",
+ "mood": "tension",
+ "hook": {
+  "en": "You jump",
+  "sk": "Skočíš"
+ },
+ "title": {
+  "en": "You jump from 13,000 feet: your 60 seconds of free fall",
+  "sk": "Skočíš zo 4 000 metrov: tvojich 60 sekúnd voľného pádu"
+ },
+ "thumb_text": {
+  "en": "120 MPH IN 10 SECONDS",
+  "sk": "200 KM/H ZA 10 SEKÚND"
+ },
+ "description": {
+  "en": "One skydive in real time: the first second of acceleration, terminal velocity of about 120 mph, air about 45 °F colder than on the ground, your heart rate, 180 feet every second, and the canopy that turns 120 mph into bicycle speed.\n\nSources: USPA Skydiver's Information Manual, ch. 5 (from 13,000 ft a belly-to-earth free fall lasts about 60 s); Smithsonian Science Education Center – The Science of Skydiving (about 120 mph); Cavalade et al., Eur J Appl Physiol 2015 (heart rate of experienced skydivers 94 -> 122 bpm at the jump); NOAA standard atmosphere lapse rate (6.5 °C per km)",
+  "sk": "Jeden zoskok v reálnom čase: prvá sekunda zrýchlenia, konečná rýchlosť asi 200 km/h, vzduch o 25 stupňov chladnejší ako dole, tvoje srdce, 55 metrov každú sekundu a padák, ktorý ťa z 200 km/h spomalí na rýchlosť bicykla.\n\nZdroje: USPA Skydiver's Information Manual, kap. 5; Smithsonian Science Education Center – The Science of Skydiving; Cavalade a kol., Eur J Appl Physiol 2015; NOAA štandardná atmosféra"
+ },
+ "hashtags": {
+  "en": "#skydiving #physics #humanbody #science #shorts",
+  "sk": "#zoskok #fyzika #zaujimavosti #veda #shorts"
+ },
+ "ending": {
+  "en": "Would you jump? Tell me in the comments.",
+  "sk": "Skočil by si? Napíš to do komentárov."
+ },
+ "pos": [
+  [
+   0,
+   4000
+  ],
+  [
+   12,
+   3650
+  ],
+  [
+   52,
+   1500
+  ],
+  [
+   56,
+   1450
+  ],
+  [
+   60,
+   1430
+  ]
+ ],
+ "face": [
+  [
+   0,
+   "shock"
+  ],
+  [
+   13,
+   "worried"
+  ],
+  [
+   38,
+   "neutral"
+  ],
+  [
+   55,
+   "happy"
+  ]
+ ],
+ "strain": [
+  [
+   0,
+   1
+  ],
+  [
+   20,
+   0.8
+  ],
+  [
+   52,
+   0.6
+  ],
+  [
+   55,
+   0
+  ]
+ ],
+ "gauges": [
+  {
+   "key": "alt",
+   "label": {
+    "en": "ALTITUDE",
+    "sk": "VÝŠKA"
+   },
+   "unit": {
+    "en": " ft",
+    "sk": " m"
+   },
+   "max": 4000,
+   "color": "#ffd24a",
+   "kf": [
+    [
+     0,
+     4000
+    ],
+    [
+     12,
+     3650
+    ],
+    [
+     52,
+     1500
+    ],
+    [
+     56,
+     1450
+    ],
+    [
+     60,
+     1430
+    ]
+   ],
+   "mul": {
+    "en": 3.281
+   }
+  },
+  {
+   "key": "speed",
+   "label": {
+    "en": "SPEED",
+    "sk": "RÝCHLOSŤ"
+   },
+   "unit": {
+    "en": " mph",
+    "sk": " km/h"
+   },
+   "max": 200,
+   "color": "#ff5a5a",
+   "kf": [
+    [
+     0,
+     0
+    ],
+    [
+     4,
+     115
+    ],
+    [
+     12,
+     195
+    ],
+    [
+     52,
+     200
+    ],
+    [
+     55,
+     20
+    ],
+    [
+     60,
+     18
+    ]
+   ],
+   "mul": {
+    "en": 0.6214
+   }
+  }
+ ],
+ "beats": [
+  {
+   "at": 0,
+   "text": {
+    "en": "You jump from a plane at thirteen thousand feet. Free fall starts.",
+    "sk": "Vyskočíš z lietadla vo výške 4 000 metrov. Voľný pád začína."
+   },
+   "sfx": [
+    "whoosh"
+   ]
+  },
+  {
+   "at": 5,
+   "text": {
+    "en": "First second: you gain about twenty miles an hour.",
+    "sk": "V prvej sekunde zrýchliš asi o 35 kilometrov za hodinu."
+   },
+   "tag": {
+    "en": "+22 mph",
+    "sk": "+35 km/h"
+   }
+  },
+  {
+   "at": 9,
+   "text": {
+    "en": "The air pushes back harder. After about ten seconds, you stop speeding up.",
+    "sk": "Vzduch ťa brzdí čoraz viac. Asi po desiatich sekundách už nezrýchľuješ."
+   }
+  },
+  {
+   "at": 14,
+   "text": {
+    "en": "Terminal velocity: about a hundred and twenty miles an hour. The wind roars.",
+    "sk": "Konečná rýchlosť: asi 200 kilometrov za hodinu. Vietor ti reve do tváre."
+   },
+   "tag": {
+    "en": "terminal velocity",
+    "sk": "konečná rýchlosť"
+   },
+   "emph": [
+    "hundred",
+    "200"
+   ]
+  },
+  {
+   "at": 20,
+   "text": {
+    "en": "Up here the air is about forty-five degrees colder than on the ground.",
+    "sk": "Vzduch je tu asi o 25 stupňov chladnejší ako dole."
+   },
+   "tag": {
+    "en": "-45 °F",
+    "sk": "-25 °C"
+   }
+  },
+  {
+   "at": 26,
+   "text": {
+    "en": "Your heart pounds. Even pros with three hundred jumps go from ninety-four to a hundred and twenty-two beats.",
+    "sk": "Srdce búši. Aj parašutistom s 300 skokmi stúpne tep z 94 na 122 úderov za minútu."
+   },
+   "tag": {
+    "en": "heart rate",
+    "sk": "tep"
+   },
+   "sfx": [
+    "heart"
+   ]
+  },
+  {
+   "at": 34,
+   "text": {
+    "en": "You drop about a hundred and eighty feet every single second.",
+    "sk": "Každú sekundu padneš asi 55 metrov."
+   },
+   "tag": {
+    "en": "180 ft/s",
+    "sk": "55 m/s"
+   },
+   "emph": [
+    "second",
+    "sekundu"
+   ]
+  },
+  {
+   "at": 40,
+   "text": {
+    "en": "The ground grows. Fields turn into roads and roofs.",
+    "sk": "Zem rastie. Z polí sú cesty a strechy."
+   }
+  },
+  {
+   "at": 46,
+   "text": {
+    "en": "Five thousand feet. Your hand goes back to the handle.",
+    "sk": "Zostáva 1 500 metrov. Ruka ide k rúčke padáka."
+   }
+  },
+  {
+   "at": 52,
+   "text": {
+    "en": "You pull. The canopy opens.",
+    "sk": "Potiahneš. Padák sa otvorí."
+   },
+   "tag": {
+    "en": "canopy",
+    "sk": "padák"
+   },
+   "sfx": [
+    "thud"
+   ]
+  },
+  {
+   "at": 55,
+   "text": {
+    "en": "In seconds you slow from a hundred and twenty to bicycle speed.",
+    "sk": "Za pár sekúnd spomalíš z 200 kilometrov za hodinu na rýchlosť bicykla."
+   },
+   "emph": [
+    "bicycle",
+    "bicykla"
+   ]
+  }
+ ]
+}

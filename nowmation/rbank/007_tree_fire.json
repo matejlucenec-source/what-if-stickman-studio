@@ -1,0 +1,273 @@
+{
+ "slug": "treefire60",
+ "seconds": 60,
+ "scene": "treefire",
+ "mood": "tension",
+ "hook": {
+  "en": "Your Christmas tree is on fire",
+  "sk": "Horí ti vianočný stromček"
+ },
+ "title": {
+  "en": "A dry Christmas tree catches fire: your 60 seconds",
+  "sk": "Suchý vianočný stromček chytí oheň: tvojich 60 sekúnd"
+ },
+ "thumb_text": {
+  "en": "DARK IN 46 SECONDS",
+  "sk": "TMA ZA 46 SEKÚND"
+ },
+ "description": {
+  "en": "In NIST's fire tests a dry tree burst into flames in under 7 seconds, and a room with a burning dry tree went completely dark in 46 seconds. What the heat and the smoke do to you in that minute, and why the air near the floor is your way out.\n\nSources: NIST, 'Fiery Video Shows Moisture Main Ingredient for Safe Christmas Tree' (2010); PBS NewsHour, 'How fast a Christmas tree will burn, explained by science' (peak 1.6-5.2 MW); Ready.gov – Home Fires (about 100 °F at the floor, up to 600 °F at eye level; deadly in two minutes)",
+  "sk": "V požiarnych testoch NIST suchý stromček vzbĺkol za menej ako 7 sekúnd a izba s horiacim suchým stromčekom bola úplne tmavá za 46 sekúnd. Čo ti v tej minúte robí teplo a dym a prečo je tvoja cesta von dole pri zemi.\n\nZdroje: NIST (2010), PBS NewsHour, Ready.gov – Home Fires"
+ },
+ "hashtags": {
+  "en": "#christmastree #firesafety #christmas #science #shorts",
+  "sk": "#vianoce #pozar #bezpecnost #zaujimavosti #shorts"
+ },
+ "ending": {
+  "en": "Do you water your Christmas tree every day? Tell me in the comments.",
+  "sk": "Dolievaš stromčeku vodu každý deň? Napíš to do komentárov."
+ },
+ "pos": [
+  [
+   0,
+   0
+  ],
+  [
+   50,
+   0
+  ],
+  [
+   51.5,
+   1
+  ],
+  [
+   60,
+   1
+  ]
+ ],
+ "dark": [
+  [
+   0,
+   0
+  ],
+  [
+   20,
+   0.1
+  ],
+  [
+   46,
+   0.72
+  ],
+  [
+   60,
+   0.75
+  ]
+ ],
+ "face": [
+  [
+   0,
+   "shock"
+  ],
+  [
+   9,
+   "worried"
+  ],
+  [
+   46,
+   "shock"
+  ],
+  [
+   51,
+   "worried"
+  ]
+ ],
+ "sfx_at": [
+  [
+   "whoosh",
+   0.2
+  ],
+  [
+   "thud",
+   9
+  ]
+ ],
+ "gauges": [
+  {
+   "key": "tree",
+   "label": {
+    "en": "TREE BURNED",
+    "sk": "STROMČEK ZHOREL"
+   },
+   "unit": " %",
+   "max": 100,
+   "color": "#ff8a3a",
+   "kf": [
+    [
+     0,
+     0
+    ],
+    [
+     7,
+     30
+    ],
+    [
+     60,
+     95
+    ]
+   ]
+  },
+  {
+   "key": "light",
+   "label": {
+    "en": "LIGHT IN ROOM",
+    "sk": "SVETLO V IZBE"
+   },
+   "unit": " %",
+   "max": 100,
+   "color": "#ffd24a",
+   "kf": [
+    [
+     0,
+     100
+    ],
+    [
+     8,
+     100
+    ],
+    [
+     46,
+     0
+    ],
+    [
+     60,
+     0
+    ]
+   ]
+  }
+ ],
+ "beats": [
+  {
+   "at": 0,
+   "text": {
+    "en": "A dry Christmas tree catches fire. You have one minute.",
+    "sk": "Suchý vianočný stromček chytí oheň. Máš minútu."
+   },
+   "sfx": [
+    "whoosh"
+   ]
+  },
+  {
+   "at": 4,
+   "text": {
+    "en": "In under seven seconds, the whole tree is in flames.",
+    "sk": "Za menej ako sedem sekúnd horí celý stromček."
+   },
+   "tag": {
+    "en": "7 seconds",
+    "sk": "7 sekúnd"
+   },
+   "emph": [
+    "seven",
+    "sedem"
+   ]
+  },
+  {
+   "at": 9,
+   "text": {
+    "en": "Flames hit the ceiling. Up to five megawatts of heat: like two and a half thousand hair dryers.",
+    "sk": "Plamene narazia do stropu. Až päť megawattov tepla. Ako 2 500 fénov naraz."
+   },
+   "tag": {
+    "en": "5 MW",
+    "sk": "5 MW"
+   }
+  },
+  {
+   "at": 16,
+   "text": {
+    "en": "Black smoke rolls along the ceiling and starts coming down.",
+    "sk": "Čierny dym sa valí po strope a klesá nižšie."
+   }
+  },
+  {
+   "at": 21,
+   "text": {
+    "en": "By the floor it's about a hundred degrees. At eye level, up to six hundred.",
+    "sk": "Pri zemi je asi 40 stupňov. Vo výške očí až 300."
+   },
+   "tag": {
+    "en": "600 °F",
+    "sk": "300 °C"
+   },
+   "emph": [
+    "six",
+    "300"
+   ]
+  },
+  {
+   "at": 28,
+   "text": {
+    "en": "One breath of that air can burn your airways.",
+    "sk": "Jeden nádych takého vzduchu ti môže popáliť dýchacie cesty."
+   },
+   "tag": {
+    "en": "airways",
+    "sk": "dýchacie cesty"
+   }
+  },
+  {
+   "at": 33,
+   "text": {
+    "en": "The smoke is full of carbon monoxide. It makes you confused and sleepy.",
+    "sk": "V dyme je oxid uhoľnatý. Si z neho zmätený a ospalý."
+   },
+   "tag": {
+    "en": "CO",
+    "sk": "CO"
+   }
+  },
+  {
+   "at": 39,
+   "text": {
+    "en": "That's why smoke and gases kill more people than the flames.",
+    "sk": "Preto dym a plyny zabijú viac ľudí ako samotný oheň."
+   },
+   "emph": [
+    "smoke",
+    "dym"
+   ]
+  },
+  {
+   "at": 46,
+   "text": {
+    "en": "Second forty-six. The room is completely dark.",
+    "sk": "Štyridsiata šiesta sekunda. V izbe je úplná tma."
+   },
+   "tag": {
+    "en": "total darkness",
+    "sk": "úplná tma"
+   },
+   "sfx": [
+    "thud"
+   ]
+  },
+  {
+   "at": 50,
+   "text": {
+    "en": "Down low, the air is cooler and cleaner. That's your way out.",
+    "sk": "Dole pri zemi je vzduch chladnejší a čistejší. Tadiaľ vedie cesta von."
+   }
+  },
+  {
+   "at": 55,
+   "text": {
+    "en": "A house fire can kill in two minutes. This one began with a tree.",
+    "sk": "Požiar v byte môže zabiť už za dve minúty. Tento začal jedným stromčekom."
+   },
+   "emph": [
+    "two",
+    "dvoch"
+   ]
+  }
+ ]
+}

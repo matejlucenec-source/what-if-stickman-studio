@@ -1,0 +1,306 @@
+{
+ "slug": "avalanche60",
+ "seconds": 60,
+ "scene": "avalanche",
+ "mood": "tension",
+ "hook": {
+  "en": "The avalanche takes you",
+  "sk": "Strhne ťa lavína"
+ },
+ "series": {
+  "en": "BURIED, MINUTE BY MINUTE",
+  "sk": "POD SNEHOM MINÚTU PO MINÚTE"
+ },
+ "title": {
+  "en": "Buried by an avalanche: what happens to you, minute by minute",
+  "sk": "Zasypala ťa lavína: čo sa s tebou deje, minútu po minúte"
+ },
+ "thumb_text": {
+  "en": "15 MINUTES UNDER SNOW",
+  "sk": "15 MINÚT POD SNEHOM"
+ },
+ "description": {
+  "en": "A dry slab avalanche reaches 60-80 mph within about five seconds, then sets like concrete. Most buried people die not from the cold but from their own breath: carbon dioxide builds up around the mouth. Dug out within 15 minutes, about 93 % survive; in Swiss data survival falls to 34 % by 35 minutes. The clock shows the real 45 minutes.\n\nSources: Utah Avalanche Center – FAQ; Haegeli et al., 'Comparison of avalanche survival patterns in Canada and Switzerland', CMAJ 2011 (PMC3080528); Brugger et al., Resuscitation 2001",
+  "sk": "Suchá doskovitá lavína dosiahne do piatich sekúnd 100 až 130 km/h a potom stvrdne ako betón. Väčšina zasypaných nezomrie od zimy, ale od vlastného dychu: okolo úst pribúda oxid uhličitý. Keď ťa vykopú do 15 minút, prežije asi 93 %; podľa údajov zo Švajčiarska po 35 minútach už len 34 %. Hodiny ukazujú skutočných 45 minút.\n\nZdroje: Utah Avalanche Center, Haegeli a kol., CMAJ 2011, Brugger a kol., Resuscitation 2001"
+ },
+ "hashtags": {
+  "en": "#avalanche #snow #humanbody #survival #shorts",
+  "sk": "#lavina #hory #tatry #zaujimavosti #shorts"
+ },
+ "ending": {
+  "en": "Would you know how to find someone under the snow? Tell me in the comments.",
+  "sk": "Vedel by si nájsť človeka pod snehom? Napíš to do komentárov."
+ },
+ "clock": [
+  [
+   0,
+   0
+  ],
+  [
+   5,
+   5
+  ],
+  [
+   11,
+   30
+  ],
+  [
+   17,
+   120
+  ],
+  [
+   23,
+   300
+  ],
+  [
+   29,
+   540
+  ],
+  [
+   35,
+   900
+  ],
+  [
+   41,
+   1320
+  ],
+  [
+   47,
+   2100
+  ],
+  [
+   53,
+   2400
+  ],
+  [
+   60,
+   2700
+  ]
+ ],
+ "face": [
+  [
+   0,
+   "shock"
+  ],
+  [
+   5,
+   "worried"
+  ],
+  [
+   29,
+   "neutral"
+  ],
+  [
+   41,
+   "sleep"
+  ]
+ ],
+ "strain": [
+  [
+   0,
+   0
+  ],
+  [
+   17,
+   0
+  ],
+  [
+   23,
+   0.8
+  ],
+  [
+   41,
+   1
+  ]
+ ],
+ "dark": [
+  [
+   0,
+   0
+  ],
+  [
+   29,
+   0.2
+  ],
+  [
+   41,
+   0.6
+  ],
+  [
+   47,
+   0.8
+  ],
+  [
+   60,
+   0.85
+  ]
+ ],
+ "sfx_at": [
+  [
+   "thud",
+   5
+  ]
+ ],
+ "gauges": [
+  {
+   "key": "chance",
+   "label": {
+    "en": "CHANCE TO SURVIVE",
+    "sk": "ŠANCA PREŽIŤ"
+   },
+   "unit": " %",
+   "max": 100,
+   "color": "#ffd24a",
+   "kf": [
+    [
+     0,
+     100
+    ],
+    [
+     5,
+     100
+    ],
+    [
+     35,
+     93
+    ],
+    [
+     41,
+     70
+    ],
+    [
+     47,
+     34
+    ],
+    [
+     60,
+     25
+    ]
+   ]
+  }
+ ],
+ "beats": [
+  {
+   "at": 0,
+   "text": {
+    "en": "The snow breaks. In five seconds it's doing eighty miles an hour.",
+    "sk": "Sneh sa utrhne. Za päť sekúnd letí rýchlosťou 130 kilometrov za hodinu."
+   },
+   "sfx": [
+    "whoosh"
+   ],
+   "emph": [
+    "eighty",
+    "130"
+   ]
+  },
+  {
+   "at": 5,
+   "text": {
+    "en": "It stops. And instantly sets like concrete. You can't move a finger.",
+    "sk": "Zastaví sa. A hneď stvrdne ako betón. Nepohneš ani prstom."
+   },
+   "tag": {
+    "en": "concrete",
+    "sk": "betón"
+   },
+   "sfx": [
+    "thud"
+   ]
+  },
+  {
+   "at": 11,
+   "text": {
+    "en": "You're under three feet of snow. You can't tell which way is up.",
+    "sk": "Si pod metrom snehu. Nevieš, kde je hore."
+   }
+  },
+  {
+   "at": 17,
+   "text": {
+    "en": "There's air in the snow. But you keep breathing your own breath back in.",
+    "sk": "Aj v snehu je vzduch. Ale znova dýchaš to, čo si vydýchol."
+   },
+   "emph": [
+    "own",
+    "vydýchol"
+   ]
+  },
+  {
+   "at": 23,
+   "text": {
+    "en": "Carbon dioxide builds up around your mouth. You breathe faster and deeper.",
+    "sk": "Okolo úst pribúda oxid uhličitý. Dýchaš rýchlejšie a hlbšie."
+   },
+   "tag": {
+    "en": "CO2",
+    "sk": "CO2"
+   }
+  },
+  {
+   "at": 29,
+   "text": {
+    "en": "Your head aches. You get drowsy.",
+    "sk": "Bolí ťa hlava. Začneš byť ospalý."
+   }
+  },
+  {
+   "at": 35,
+   "text": {
+    "en": "Fifteen minutes. Dug out now, about nine in ten people survive.",
+    "sk": "Pätnásť minút. Keby ťa vykopali teraz, prežije asi deväť ľudí z desiatich."
+   },
+   "tag": {
+    "en": "15 min",
+    "sk": "15 min"
+   },
+   "sfx": [
+    "tick"
+   ],
+   "emph": [
+    "nine",
+    "deväť"
+   ]
+  },
+  {
+   "at": 41,
+   "text": {
+    "en": "Less oxygen, more carbon dioxide. You pass out.",
+    "sk": "Kyslíka ubúda, oxidu uhličitého pribúda. Stratíš vedomie."
+   },
+   "tag": {
+    "en": "unconscious",
+    "sk": "bezvedomie"
+   }
+  },
+  {
+   "at": 47,
+   "text": {
+    "en": "Thirty-five minutes. In Swiss data, only about one in three is still alive.",
+    "sk": "Tridsaťpäť minút. Podľa údajov zo Švajčiarska žije už len asi tretina ľudí."
+   },
+   "tag": {
+    "en": "35 min",
+    "sk": "35 min"
+   },
+   "sfx": [
+    "heart"
+   ],
+   "emph": [
+    "three",
+    "tretina"
+   ]
+  },
+  {
+   "at": 53,
+   "text": {
+    "en": "That's why your best chance is the person next to you, with a beacon and a shovel.",
+    "sk": "Preto je tvoja najväčšia šanca človek vedľa teba, s lavínovým vyhľadávačom a lopatou."
+   },
+   "emph": [
+    "shovel",
+    "lopatou"
+   ]
+  }
+ ]
+}
