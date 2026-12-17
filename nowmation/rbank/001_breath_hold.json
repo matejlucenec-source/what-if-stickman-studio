@@ -1,0 +1,28 @@
+{
+ "slug": "breath60",
+ "seconds": 60,
+ "scene": "underwater",
+ "mood": "tension",
+ "title": {"en": "What happens to your body in 60 seconds underwater?", "sk": "Čo robí tvoje telo 60 sekúnd pod vodou?"},
+ "thumb_text": {"en": "60 SECONDS UNDERWATER", "sk": "60 SEKÚND POD VODOU"},
+ "description": {"en": "One minute without air, second by second: your heart slows, blood moves to your core and the burning comes from carbon dioxide, not from missing oxygen. Never practise breath holding alone in water.\n\nSources: Scientific American (How the Dive Reflex Extends Breath-Holding), Healthline (Holding your breath), McCulloch et al. 2021 (PMC8511405)", "sk": "Jedna minúta bez vzduchu, sekunda po sekunde: srdce spomalí, krv ide k srdcu a pálenie robí oxid uhličitý, nie chýbajúci kyslík. Zadržiavanie dychu nikdy neskúšaj sám vo vode.\n\nZdroje: Scientific American, Healthline, McCulloch a kol. 2021 (PMC8511405)"},
+ "hashtags": {"en": "#humanbody #breathhold #freediving #science #shorts", "sk": "#ludsketelo #zaujimavosti #veda #fakty #shorts"},
+ "ending": {"en": "How long can you hold it? Tell me in the comments.", "sk": "Koľko vydržíš ty? Napíš to do komentárov."},
+ "face": [[0, "neutral"], [28, "worried"], [42, "angry"], [55, "worried"]],
+ "strain": [[0, 0], [27, 0], [50, 1]],
+ "gauges": [
+  {"key": "hr", "label": {"en": "HEART", "sk": "SRDCE"}, "unit": " bpm", "max": 100, "color": "#ff5a5a", "kf": [[0, 80], [5, 80], [12, 70], [60, 68]]},
+  {"key": "urge", "label": {"en": "URGE TO BREATHE", "sk": "POTREBA DÝCHAŤ"}, "fmt": "pct", "max": 1, "color": "#ffd24a", "kf": [[0, 0.02], [25, 0.2], [45, 0.75], [60, 0.95]]}
+ ],
+ "beats": [
+  {"at": 0, "text": {"en": "Sixty seconds underwater. Here's what your body does.", "sk": "Šesťdesiat sekúnd pod vodou. Toto robí tvoje telo."}, "sfx": ["whoosh"]},
+  {"at": 5, "text": {"en": "Cold water on your face slows your heart down.", "sk": "Studená voda na tvári spomalí tvoje srdce."}, "tag": {"en": "heart slows", "sk": "srdce spomalí"}, "sfx": ["heart"], "emph": ["heart", "srdce"]},
+  {"at": 12, "text": {"en": "Your body pulls blood away from your hands and feet.", "sk": "Telo stiahne krv z rúk a nôh."}, "tag": {"en": "blood to the core", "sk": "krv ide k srdcu"}},
+  {"at": 19, "text": {"en": "It saves the oxygen for your heart and brain.", "sk": "Kyslík si šetrí pre srdce a mozog."}, "emph": ["oxygen", "kyslík"]},
+  {"at": 27, "text": {"en": "Now it starts to burn. But not because oxygen runs out.", "sk": "Teraz to začne páliť. Ale nie preto, že chýba kyslík."}, "tag": {"en": "the burn", "sk": "pálenie"}, "sfx": ["buzz"]},
+  {"at": 35, "text": {"en": "It's carbon dioxide. It builds up and has nowhere to go.", "sk": "Je to oxid uhličitý. Hromadí sa a nemá kam ísť."}, "tag": {"en": "CO2 rising", "sk": "CO2 stúpa"}, "emph": ["carbon", "uhličitý"]},
+  {"at": 43, "text": {"en": "Your brain reads it as an alarm. Breathe!", "sk": "Mozog to berie ako poplach. Dýchaj!"}, "tag": {"en": "alarm", "sk": "poplach"}, "sfx": ["buzz"]},
+  {"at": 49, "text": {"en": "Most people give up between thirty seconds and two minutes.", "sk": "Väčšina ľudí to vzdá medzi tridsiatimi sekundami a dvoma minútami."}},
+  {"at": 56, "text": {"en": "Never try this alone in water.", "sk": "Nikdy to neskúšaj sám vo vode."}, "tag": {"en": "never alone", "sk": "nikdy sám"}}
+ ]
+}
