@@ -1,0 +1,315 @@
+{
+ "slug": "the_lion_and_the_mouse",
+ "mood": "wonder",
+ "thumb_scene": 7,
+ "thumb_text": {
+  "en": "The Lion Needed a Mouse",
+  "sk": "Lev potreboval myš"
+ },
+ "scenes": [
+  {
+   "bg": "night",
+   "props": [
+    {
+     "kind": "tree",
+     "x": 0.8
+    },
+    {
+     "kind": "moon",
+     "x": 0.15
+    }
+   ],
+   "actors": [
+    {
+     "kind": "lion",
+     "x": 0.6,
+     "face": -1,
+     "pose": "lie",
+     "scale": 1.0
+    },
+    {
+     "kind": "mouse",
+     "x": 0.3,
+     "face": 1,
+     "pose": "stand",
+     "scale": 1.0
+    }
+   ],
+   "text": {
+    "en": "A tiny mouse accidentally woke the most feared creature in the forest.",
+    "sk": "Malá myš omylom zobudila najobávanejšieho tvora v celom lese."
+   },
+   "emph": [
+    "feared",
+    "najobávanejšieho"
+   ],
+   "cam": {}
+  },
+  {
+   "bg": "night",
+   "props": [
+    {
+     "kind": "tree",
+     "x": 0.8
+    }
+   ],
+   "actors": [
+    {
+     "kind": "lion",
+     "x": 0.6,
+     "face": -1,
+     "pose": "point",
+     "scale": 1.0
+    },
+    {
+     "kind": "mouse",
+     "x": 0.3,
+     "face": 1,
+     "pose": "sad",
+     "scale": 1.0
+    }
+   ],
+   "text": {
+    "en": "The lion caught her beneath his enormous paw and prepared to punish her.",
+    "sk": "Lev ju chytil pod svojou obrovskou labou a chystal sa ju potrestať."
+   },
+   "emph": [
+    "caught",
+    "chytil"
+   ],
+   "cam": {}
+  },
+  {
+   "bg": "night",
+   "actors": [
+    {
+     "kind": "mouse",
+     "x": 0.3,
+     "face": 1,
+     "pose": "point",
+     "scale": 1.0
+    },
+    {
+     "kind": "lion",
+     "x": 0.65,
+     "face": -1,
+     "pose": "think",
+     "scale": 1.0
+    }
+   ],
+   "text": {
+    "en": "The mouse begged for freedom, promising that one day she might repay him.",
+    "sk": "Myš prosila o slobodu a sľúbila, že mu to jedného dňa oplatí."
+   },
+   "emph": [
+    "repay",
+    "oplatí."
+   ],
+   "props": [],
+   "cam": {}
+  },
+  {
+   "bg": "night",
+   "actors": [
+    {
+     "kind": "lion",
+     "x": 0.6,
+     "face": -1,
+     "pose": "joy",
+     "scale": 1.0
+    },
+    {
+     "kind": "mouse",
+     "x": 0.3,
+     "face": 1,
+     "pose": "run",
+     "scale": 1.0
+    }
+   ],
+   "text": {
+    "en": "The lion laughed at the ridiculous promise, but released her anyway.",
+    "sk": "Lev sa nad tým smiešnym sľubom zasmial, ale predsa ju pustil."
+   },
+   "emph": [
+    "released",
+    "pustil."
+   ],
+   "props": [],
+   "cam": {}
+  },
+  {
+   "bg": "dusk",
+   "props": [
+    {
+     "kind": "tree",
+     "x": 0.8
+    },
+    {
+     "kind": "stake_rope",
+     "x": 0.5
+    }
+   ],
+   "actors": [
+    {
+     "kind": "lion",
+     "x": 0.6,
+     "face": 1,
+     "pose": "walk",
+     "scale": 1.0
+    }
+   ],
+   "text": {
+    "en": "Several days later, hunters caught the lion in a heavy net.",
+    "sk": "O niekoľko dní neskôr chytili poľovníci leva do veľkej siete."
+   },
+   "emph": [
+    "caught",
+    "chytili"
+   ],
+   "cam": {}
+  },
+  {
+   "bg": "night",
+   "props": [
+    {
+     "kind": "stake_rope",
+     "x": 0.5
+    }
+   ],
+   "actors": [
+    {
+     "kind": "lion",
+     "x": 0.6,
+     "face": -1,
+     "pose": "sad",
+     "scale": 1.0
+    }
+   ],
+   "text": {
+    "en": "He struggled desperately, but every movement only tightened the ropes around him.",
+    "sk": "Zúfalo sa snažil vyslobodiť, no každým pohybom sa povrazy ešte viac napínali."
+   },
+   "emph": [
+    "tightened",
+    "napínali."
+   ],
+   "cam": {}
+  },
+  {
+   "bg": "night",
+   "props": [
+    {
+     "kind": "stake_rope",
+     "x": 0.5
+    }
+   ],
+   "actors": [
+    {
+     "kind": "mouse",
+     "x": 0.3,
+     "face": 1,
+     "pose": "run",
+     "scale": 1.0
+    },
+    {
+     "kind": "lion",
+     "x": 0.65,
+     "face": -1,
+     "pose": "sad",
+     "scale": 1.0
+    }
+   ],
+   "cam": {
+    "close": "mouse"
+   },
+   "text": {
+    "en": "Then the mouse appeared. With her tiny teeth, she began freeing the trapped king.",
+    "sk": "Vtom sa objavila myš. Svojimi malými zúbkami začala vyslobodzovať uväzneného kráľa zvierat."
+   },
+   "emph": [
+    "mouse",
+    "myš."
+   ]
+  },
+  {
+   "bg": "night",
+   "actors": [
+    {
+     "kind": "lion",
+     "x": 0.65,
+     "face": -1,
+     "pose": "think",
+     "scale": 1.0
+    },
+    {
+     "kind": "mouse",
+     "x": 0.3,
+     "face": 1,
+     "pose": "joy",
+     "scale": 1.0
+    }
+   ],
+   "text": {
+    "en": "People today ignore those with less money, power, or influence, forgetting who might help tomorrow.",
+    "sk": "Dnes mnohí prehliadajú ľudí s menším majetkom či vplyvom a zabúdajú, kto im raz môže pomôcť."
+   },
+   "emph": [
+    "tomorrow.",
+    "pomôcť."
+   ],
+   "props": [],
+   "cam": {}
+  },
+  {
+   "bg": "night",
+   "props": [
+    {
+     "kind": "moon",
+     "x": 0.8
+    }
+   ],
+   "actors": [
+    {
+     "kind": "lion",
+     "x": 0.6,
+     "face": -1,
+     "pose": "joy",
+     "scale": 1.0
+    },
+    {
+     "kind": "mouse",
+     "x": 0.3,
+     "face": 1,
+     "pose": "joy",
+     "scale": 1.0
+    }
+   ],
+   "text": {
+    "en": "The greatest creature in the forest finally understood that strength comes in unexpected sizes.",
+    "sk": "Najsilnejší tvor lesa konečne pochopil, že pomoc môže prísť aj v tej najmenšej podobe."
+   },
+   "emph": [
+    "unexpected",
+    "najmenšej"
+   ],
+   "cam": {}
+  }
+ ],
+ "ending": {
+  "en": "Who helped you when nobody expected them to? Tell me in the comments.",
+  "sk": "Kto ti pomohol vtedy, keď by to od neho nikto nečakal? Napíš to do komentárov."
+ },
+ "post": {
+  "en": {
+   "title": "The Lion Laughed at the Tiny Mouse",
+   "description": "A classic fable about power, kindness, and an unexpected rescue. Have you ever underestimated someone who later changed your life?",
+   "hashtags": "#lionandmouse #aesopsfables #kindness #wisdom #shorts"
+  },
+  "sk": {
+   "title": "Lev sa vysmial malej myši. Potom ju potreboval",
+   "description": "Známa bájka o sile, láskavosti a nečakanej pomoci. Podcenil si niekedy niekoho, kto ti neskôr zmenil život?",
+   "hashtags": "#levamys #bajky #laskavost #mudrost #shorts"
+  }
+ },
+ "topic_id": "bank:the_lion_and_the_mouse"
+}
