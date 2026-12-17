@@ -18,6 +18,8 @@ PALETTE = ['#ffe8a3', '#c8e7ff', '#ffd6e0', '#d8f3dc', '#e9d5ff', '#ffdcc2', '#c
 
 # ------------------------------------------------------------------ voice
 def tts(text, lang, path):
+    if lang == 'sk':
+        import sys as _s; _s.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'nowmation')); import sknum; text = sknum.say(text)
     key = os.environ.get('GOOGLE_TTS_KEY', '').strip()
     if key:
         body = {'input': {'text': text}, 'voice': {'languageCode': VOICES[lang][0][:5], 'name': VOICES[lang][0]},

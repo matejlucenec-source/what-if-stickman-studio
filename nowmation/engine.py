@@ -47,6 +47,8 @@ def google_tts(text, lang, path):
     key = os.environ.get('GOOGLE_TTS_KEY', '').strip()
     if not key: return None
     name = GOOGLE_VOICES[lang]
+    if lang == 'sk':
+        import sknum; text = sknum.say(text)   # numbers as separate Slovak words
     body = {'input': {'text': text}, 'voice': {'languageCode': name[:5], 'name': name},
             'audioConfig': {'audioEncoding': 'LINEAR16', 'sampleRateHertz': SR, 'speakingRate': GRATE[lang]}}
     for attempt in range(3):
