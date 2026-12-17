@@ -85,9 +85,12 @@ def load_track(path, total):
 
 CREDIT = '/tmp/music_credit.txt'
 IC = 'https://incompetech.com/music/royalty-free/'
-MOOD_FEEL = {'tension': ('Suspenseful', 'Dark', 'Mysterious', 'Somber'), 'mystery': ('Mysterious', 'Dark', 'Suspenseful'),
+MOOD_FEEL = {'tension': ('Suspenseful', 'Intense', 'Driving', 'Action', 'Dark'), 'mystery': ('Mysterious', 'Dark', 'Suspenseful'),
              'sad': ('Somber', 'Calming'), 'warm': ('Calming', 'Relaxed'), 'wonder': ('Mystical', 'Calming', 'Mysterious')}
-BAD = ('Grooving', 'Humorous', 'Bouncy', 'Silly', 'Action', 'Driving', 'Epic', 'Intense', 'Aggressive')
+BAD_CALM = ('Grooving', 'Humorous', 'Bouncy', 'Silly', 'Action', 'Driving', 'Epic', 'Intense', 'Aggressive')
+BAD_TENSE = ('Grooving', 'Humorous', 'Bouncy', 'Silly', 'Calming', 'Relaxed', 'Bright', 'Uplifting', 'Peaceful', 'Romantic')
+CLASSICAL = ('waltz', 'canon', 'gymnop', 'sonata', 'nocturne', 'beethoven', 'bach', 'mozart', 'chopin', 'satie', 'grieg', 'tchaik',
+             'vivaldi', 'handel', 'brahms', 'liszt', 'schubert', 'debussy', 'adeste', 'minuet', 'prelude', 'fugue', 'symphony', 'christmas', 'jingle')
 
 
 def incompetech(total, mood, seed):
@@ -99,15 +102,23 @@ def incompetech(total, mood, seed):
     if not os.path.exists(cache):
         open(cache, 'wb').write(urllib.request.urlopen(IC + 'pieces.json', timeout=40).read())
     P = json.load(open(cache))
-    want = MOOD_FEEL.get(mood, MOOD_FEEL['sad'])
+    want = MOOD_FEEL.get(mood, MOOD_FEEL['sad']); tense = mood in ('tension', 'mystery')
+    bad = BAD_TENSE if tense else BAD_CALM
     def ok(p):
-        f = str(p.get('feel', '')); ins = str(p.get('instruments', ''))
+        f = str(p.get('feel', '')); ttl = (str(p.get('title', '')) + ' ' + str(p.get('filename', ''))).lower()
         try: bpm = float(p.get('bpm') or 0)
         except ValueError: bpm = 0
-        return any(w in f for w in want) and not any(b in f for b in BAD) and (bpm == 0 or bpm <= 110) and 'Christmas' not in str(p.get('title'))
+        if any(c in ttl for c in CLASSICAL): return False      # owner 2026-12-17: "nie Beethoven"
+        if tense: return any(w in f for w in want) and not any(b in f for b in bad)
+        return any(w in f for w in want) and not any(b in f for b in bad) and (bpm == 0 or bpm <= 110)
     pool = [p for p in P if ok(p)]
-    piano = [p for p in pool if 'Piano' in str(p.get('instruments', '')) or 'Strings' in str(p.get('instruments', ''))]
-    pool = piano if len(piano) >= 5 else pool
+    ins = lambda p: str(p.get('instruments', ''))
+    if tense:   # modern tension: synths, pulses, percussion, low strings (thriller / documentary suspense), not a solo piano or orchestra piece
+        modern = [p for p in pool if any(k in ins(p) for k in ('Synth', 'Percussion', 'Drum', 'Bass', 'Electronic', 'Pad'))]
+        pool = modern if len(modern) >= 5 else pool
+    else:
+        piano = [p for p in pool if 'Piano' in ins(p) or 'Strings' in ins(p)]
+        pool = piano if len(piano) >= 5 else pool
     if not pool: raise RuntimeError('no track')
     rnd = random.Random(seed)
     for _ in range(4):

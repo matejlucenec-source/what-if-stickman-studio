@@ -384,7 +384,7 @@ def render(story, lang, out_dir, preview=False):
     vtrack = vtrack[:int(total * SR)]
     env = np.convolve(np.abs(vtrack), np.ones(int(0.25 * SR)) / int(0.25 * SR), 'same')
     env = np.clip(env / max(1e-6, env.max()) * 4, 0, 1)
-    mus = music(total, story.get('mood', 'sad'), seed)
+    mus = music(total, 'mystery' if story.get('mood') == 'mystery' else 'tension', seed)   # owner 2026-12-17: tense music on nowMation/Príbehobox
     gain = 0.30 - 0.20 * env
     mix = vtrack * 1.0 + mus[:len(vtrack)] * gain[:len(mus)]
     wav = os.path.join(tmp, 'mix.f32')
