@@ -1,0 +1,57 @@
+name: Remotion prototype (60 SEKUND, AI pictures) -> Telegram
+on:
+  workflow_dispatch:
+    inputs:
+      episode: {description: "episode JSON", required: true, default: nowmation/rbank/001_ice_water.json}
+      send: {description: "yes = send to Telegram", required: false, default: "yes"}
+concurrency: remotion
+permissions:
+  contents: write
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      GOOGLE_TTS_KEY: ${{ secrets.GOOGLE_TTS_KEY }}
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      CLOUDFLARE_ACCOUNT_ID_2: ${{ secrets.CLOUDFLARE_ACCOUNT_ID_2 }}
+      CLOUDFLARE_API_TOKEN_2: ${{ secrets.CLOUDFLARE_API_TOKEN_2 }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - name: Install
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-montserrat libcairo2 >/dev/null
+          pip install -q cairocffi numpy scipy edge-tts faster-whisper pillow
+          cd remotion && npm install --no-audit --no-fund --loglevel=error && npx remotion browser ensure
+      - uses: actions/cache@v4
+        with: {path: ~/.cache/huggingface, key: whisper-small-v1}
+      - name: Pictures, voice, music
+        run: |
+          mkdir -p /tmp/rmout; cd nowmation
+          python3 ../remotion/prep.py "../${{ inputs.episode }}" en,sk
+          echo "SLUG=$(python3 -c "import json;print(json.load(open('../${{ inputs.episode }}'))['slug'])")" >> $GITHUB_ENV
+      - name: Render (Remotion)
+        run: |
+          cd remotion
+          for L in en sk; do npx remotion render src/index.ts Main /tmp/rmout/${SLUG}_$L.mp4 --props=public/$L/data.json --log=error --concurrency=2 --crf=20
+            ffmpeg -v error -y -ss 1.2 -i /tmp/rmout/${SLUG}_$L.mp4 -frames:v 1 -q:v 3 /tmp/rmout/${SLUG}_${L}_thumb.jpg; done
+      - name: Telegram
+        if: inputs.send == 'yes'
+        run: |
+          cd nowmation && python3 thumbai.py dir /tmp/rmout || true
+          python3 telegram_send.py /tmp/rmout "$SLUG" "60 SECONDS (Remotion prototyp)" "60 SEKÚND (Remotion prototyp)"
+      - name: Review stills
+        if: always()
+        run: |
+          mkdir -p /tmp/pv && cp remotion/public/img_*.jpg /tmp/pv/ 2>/dev/null || true
+          for f in /tmp/rmout/*.mp4; do b=$(basename "$f" .mp4); for t in 0.5 6 15 30 45 58; do ffmpeg -v error -y -ss $t -i "$f" -frames:v 1 -vf scale=360:-1 -q:v 5 "/tmp/pv/${b}_$t.jpg" || true; done; done
+          cd /tmp/pv && git init -q && git checkout -q -b preview-remotion && git add . && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm s || exit 0
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" preview-remotion
