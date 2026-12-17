@@ -83,7 +83,54 @@ def load_track(path, total):
     return x / max(1e-6, np.abs(x).max()) * 0.5
 
 
+CREDIT = '/tmp/music_credit.txt'
+IC = 'https://incompetech.com/music/royalty-free/'
+MOOD_FEEL = {'tension': ('Suspenseful', 'Dark', 'Mysterious', 'Somber'), 'mystery': ('Mysterious', 'Dark', 'Suspenseful'),
+             'sad': ('Somber', 'Calming'), 'warm': ('Calming', 'Relaxed'), 'wonder': ('Mystical', 'Calming', 'Mysterious')}
+BAD = ('Grooving', 'Humorous', 'Bouncy', 'Silly', 'Action', 'Driving', 'Epic', 'Intense', 'Aggressive')
+
+
+def incompetech(total, mood, seed):
+    """Owner 2026-12-17: real library music instead of our synth. Kevin MacLeod / incompetech.com, CC BY 4.0
+    (free for monetized videos with the credit line in the description: telegram_send.py appends /tmp/music_credit.txt).
+    Downloaded fresh on the GitHub runner every run, nothing stored. Calm, slow, piano/ambient first (Kernwerte-like)."""
+    import json, urllib.request, urllib.parse
+    cache = '/tmp/ic_pieces.json'
+    if not os.path.exists(cache):
+        open(cache, 'wb').write(urllib.request.urlopen(IC + 'pieces.json', timeout=40).read())
+    P = json.load(open(cache))
+    want = MOOD_FEEL.get(mood, MOOD_FEEL['sad'])
+    def ok(p):
+        f = str(p.get('feel', '')); ins = str(p.get('instruments', ''))
+        try: bpm = float(p.get('bpm') or 0)
+        except ValueError: bpm = 0
+        return any(w in f for w in want) and not any(b in f for b in BAD) and (bpm == 0 or bpm <= 110) and 'Christmas' not in str(p.get('title'))
+    pool = [p for p in P if ok(p)]
+    piano = [p for p in pool if 'Piano' in str(p.get('instruments', '')) or 'Strings' in str(p.get('instruments', ''))]
+    pool = piano if len(piano) >= 5 else pool
+    if not pool: raise RuntimeError('no track')
+    rnd = random.Random(seed)
+    for _ in range(4):
+        p = rnd.choice(pool)
+        try:
+            path = f'/tmp/ic_{seed}.mp3'
+            if not os.path.exists(path):
+                url = IC + 'mp3-royaltyfree/' + urllib.parse.quote(urllib.parse.unquote(p['filename']))
+                open(path, 'wb').write(urllib.request.urlopen(url, timeout=60).read())
+            x = load_track(path, total)
+            open(CREDIT, 'w').write(f'Music: "{p["title"]}" Kevin MacLeod (incompetech.com), licensed under Creative Commons: By Attribution 4.0 License, http://creativecommons.org/licenses/by/4.0/')
+            print('music: incompetech', p['title'], flush=True)
+            return x * 0.8
+        except Exception as e:
+            print('music track failed', p.get('title'), str(e)[:120], flush=True)
+            if os.path.exists(f'/tmp/ic_{seed}.mp3'): os.remove(f'/tmp/ic_{seed}.mp3')
+    raise RuntimeError('downloads failed')
+
+
 def music(total, mood, seed, root='music'):
     files = sorted(glob.glob(os.path.join(root, mood, '*.mp3')) + glob.glob(os.path.join(root, mood, '*.wav')))
     if files: return load_track(random.Random(seed).choice(files), total)
+    if os.environ.get('MUSIC', 'library') == 'library':
+        try: return incompetech(total, mood, seed)
+        except Exception as e: print('music: library failed, own piano instead:', str(e)[:150], flush=True)
     return synth(total, mood, seed)

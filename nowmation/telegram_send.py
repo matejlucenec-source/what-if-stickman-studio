@@ -56,7 +56,8 @@ def send_video(od, slug, lang, channel):
         subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', v, '-vf', 'scale=720:1280', '-crf', '27', '-c:a', 'copy', small], check=True); v = small
     title, desc, tags, q, cta = rd('title'), rd('description'), rd('hashtags'), rd('question'), rd('cta')
     if '#shorts' not in tags.lower(): tags = (tags + ' #shorts').strip()
-    youtube = '\n\n'.join(x for x in (desc, q, cta, tags) if x)
+    credit = open('/tmp/music_credit.txt').read().strip() if os.path.exists('/tmp/music_credit.txt') else ''
+    youtube = '\n\n'.join(x for x in (desc, q, cta, credit, tags) if x)
     social = '\n\n'.join(x for x in (title, q + (' 👇' if q else ''), FOLLOW[lang], tags_social(tags)) if x.strip())
     post('sendPhoto', {'caption': f'{flag} {channel}'}, [('photo', th)])
     post('sendVideo', {'width': 1080, 'height': 1920, 'supports_streaming': 'true'}, [('video', v), ('thumbnail', th)])
@@ -88,8 +89,11 @@ def send_long(od, slug, lang, channel):
     v = shrink(os.path.join(od, f'{slug}_{lang}.mp4'))
     post('sendPhoto', {'caption': f'{flag} {channel} – DLHÉ VIDEO (miniatúra na YouTube)'}, [('photo', os.path.join(od, f'{slug}_{lang}_thumb.jpg'))])
     post('sendVideo', {'width': 1280, 'height': 720, 'supports_streaming': 'true'}, [('video', v)])
+    credit = open('/tmp/music_credit.txt').read().strip() if os.path.exists('/tmp/music_credit.txt') else ''
     for k in ('title', 'description', 'social'):
-        text(rd(k), code=True)
+        t_ = rd(k)
+        if k == 'description' and credit: t_ = t_ + '\n\n' + credit
+        text(t_, code=True)
     from yt_tags import yt_tags
     text(yt_tags(rd('title'), rd('description')), code=True)   # YouTube tags alone
 
