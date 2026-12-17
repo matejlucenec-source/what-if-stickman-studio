@@ -1,0 +1,38 @@
+{
+ "slug": "drowning60",
+ "seconds": 60,
+ "scene": "drowning",
+ "mood": "tension",
+ "hook": {"en": "You're drowning", "sk": "Topíš sa"},
+ "series": {"en": "DROWNING, STEP BY STEP", "sk": "TOPENIE KROK ZA KROKOM"},
+ "title": {"en": "What happens to your body when you drown, minute by minute", "sk": "Čo sa deje s telom, keď sa topíš, minútu po minúte"},
+ "thumb_text": {"en": "6 MINUTES UNDER", "sk": "6 MINÚT POD VODOU"},
+ "description": {"en": "The six stages of drowning, from the struggle at the surface to cardiac arrest: breath-hold, the involuntary breath, the larynx spasm, loss of consciousness and the heart stopping. The clock shows the real timeline (a few minutes) in one minute.\n\nSources: Tipton & Montgomery, The experience of drowning (Medico-Legal Journal 2022, PMC8928428); MSD Manual Professional, Drowning; Cleveland Clinic, Drowning; StatPearls, Drowning (NBK430833)", "sk": "Šesť fáz topenia, od boja na hladine po zástavu srdca: zadržanie dychu, nádych, ktorý neovládaš, kŕč hrtana, strata vedomia a zastavenie srdca. Hodiny ukazujú skutočný priebeh (niekoľko minút) za jednu minútu.\n\nZdroje: Tipton a Montgomery, The experience of drowning (2022, PMC8928428); MSD Manual Professional; Cleveland Clinic; StatPearls (NBK430833)"},
+ "hashtags": {"en": "#humanbody #drowning #science #watersafety #shorts", "sk": "#ludsketelo #zaujimavosti #veda #fakty #shorts"},
+ "ending": {"en": "Did you know a drowning person almost never screams? Tell me in the comments.", "sk": "Vedel si, že topiaci sa človek takmer nikdy nekričí? Napíš to do komentárov."},
+ "clock": [[0, 0], [4, 8], [11, 50], [17, 75], [22, 100], [27, 102], [32, 115], [37, 125], [42, 150], [47, 250], [52, 380], [56, 390], [60, 395]],
+ "pos": [[0, 1250], [10, 1270], [12, 1420], [60, 1520]],
+ "flail": [[0, 1], [10, 1], [11, 0]],
+ "dark": [[0, 0], [30, 0], [37, 0.55], [47, 0.7], [52, 0.85], [60, 0.9]],
+ "face": [[0, "shock"], [11, "worried"], [17, "angry"], [22, "shock"], [37, "sleep"]],
+ "strain": [[0, 0.3], [12, 0.2], [17, 1], [36, 1], [37, 0]],
+ "sfx_at": [["thud", 22.2], ["heart", 47], ["heart", 49], ["thud", 52.3]],
+ "gauges": [
+  {"key": "under", "label": {"en": "UNDER WATER", "sk": "POD VODOU"}, "unit": " s", "max": 360, "color": "#6fd3ff", "kf": [[0, 0], [11, 0], [17, 30], [22, 55], [27, 57], [32, 70], [37, 80], [42, 105], [47, 205], [52, 335], [60, 350]]},
+  {"key": "heart", "label": {"en": "HEART", "sk": "SRDCE"}, "fmt": "pct", "max": 1, "color": "#ff5a5a", "kf": [[0, 1], [42, 1], [47, 0.45], [52, 0], [60, 0]]}
+ ],
+ "beats": [
+  {"at": 0, "text": {"en": "You're drowning. This is what happens to your body, minute by minute.", "sk": "Topíš sa. Toto sa deje s tvojím telom, minútu po minúte."}, "sfx": ["whoosh"]},
+  {"at": 4, "text": {"en": "For twenty to sixty seconds you fight at the surface. You don't scream. Every breath goes to breathing.", "sk": "Dvadsať až šesťdesiat sekúnd bojuješ na hladine. Nekričíš. Každý nádych potrebuješ na dýchanie."}, "tag": {"en": "no scream", "sk": "žiadny krik"}},
+  {"at": 11, "text": {"en": "Your head goes under. You hold your breath. In warm water, at most about a minute.", "sk": "Hlava ide pod vodu. Zadržíš dych. V teplej vode vydržíš najviac asi minútu."}, "tag": {"en": "breath held", "sk": "zadržaný dych"}, "sfx": ["whoosh"]},
+  {"at": 17, "text": {"en": "Carbon dioxide builds up in your blood. Your brain forces you to breathe.", "sk": "Oxid uhličitý v krvi stúpa. Mozog ťa núti nadýchnuť sa."}, "emph": ["forces", "núti"]},
+  {"at": 22, "text": {"en": "The breaking point. Your body breathes on its own. Water rushes into your mouth and throat.", "sk": "Bod zlomu. Telo sa nadýchne samo. Do úst a hrdla vtečie voda."}, "tag": {"en": "breaking point", "sk": "bod zlomu"}, "sfx": ["buzz"], "emph": ["water", "voda"]},
+  {"at": 28, "text": {"en": "Your larynx clamps shut for a moment. Often you swallow water.", "sk": "Hrtan sa na chvíľu kŕčovito zavrie. Často pritom prehltneš vodu."}, "tag": {"en": "larynx spasm", "sk": "kŕč hrtana"}},
+  {"at": 33, "text": {"en": "The oxygen in your blood drops. Your brain gets less and less.", "sk": "Kyslíka v krvi ubúda. Mozog ho dostáva čoraz menej."}, "emph": ["oxygen", "kyslíka"]},
+  {"at": 37, "text": {"en": "After about seventy-five seconds under water, you pass out.", "sk": "Asi po sedemdesiatich piatich sekundách pod vodou strácaš vedomie."}, "tag": {"en": "unconscious", "sk": "bezvedomie"}},
+  {"at": 42, "text": {"en": "Without oxygen the larynx relaxes. Water flows into your lungs.", "sk": "Bez kyslíka kŕč hrtana povolí. Voda ide do pľúc."}, "emph": ["lungs", "pľúc"]},
+  {"at": 47, "text": {"en": "Your heart slows down. The beats get weak and irregular.", "sk": "Srdce spomalí. Bije slabo a nepravidelne."}, "tag": {"en": "heart slows", "sk": "srdce spomaľuje"}, "sfx": ["heart"]},
+  {"at": 52, "text": {"en": "Blood pressure falls to zero. Your heart stops.", "sk": "Tlak krvi klesne na nulu. Srdce sa zastaví."}, "tag": {"en": "cardiac arrest", "sk": "zástava srdca"}, "emph": ["stops", "zastaví"]},
+  {"at": 56, "text": {"en": "Most people who recovered well were under water for less than six minutes.", "sk": "Väčšina ľudí, ktorí to prežili bez následkov, bola pod vodou menej ako šesť minút."}}
+ ]
+}

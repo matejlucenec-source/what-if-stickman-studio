@@ -56,9 +56,9 @@ def underwater(cr, t, p):
         cr.arc(bx + 10 * math.sin(t * 2 + i), by, r, 0, 2 * math.pi); cr.set_source_rgba(.9, .98, 1, .35); cr.set_line_width(3); cr.stroke()
     # the diver: floats, cheeks hold air; a few bubbles leave the nose when it gets hard
     strain = p.get('strain', 0)
-    x, y = W / 2 + 18 * math.sin(t * .5), 1330 + 14 * math.sin(t * .8)
+    y0 = p.get('y', 1330); x, y = W / 2 + 18 * math.sin(t * .5), y0 + 14 * math.sin(t * .8)
     cr.save(); cr.translate(x, y); cr.rotate(.06 * math.sin(t * .5)); cr.translate(-x, -y)
-    P.person(cr, x, y, 1.12, face=p['face'], top='#e0453a', pants='#1f2b3a', hair='short', arm='up' if int(t * .8) % 2 else 'down', breath=strain * math.sin(t * 9) * 3,
+    P.person(cr, x, y, 1.0, face=p['face'], top='#e0453a', pants='#1f2b3a', hair='short', arm=('up' if int(t * 4) % 2 else 'down') if p.get('flail', 0) > .5 else ('up' if int(t * .8) % 2 and p['face'] != 'sleep' else 'down'), breath=strain * math.sin(t * 9) * 3,
              sweat=False, lid=.0 if p['face'] != 'sleep' else 1)
     cr.restore()
     if strain > .4:
@@ -112,13 +112,54 @@ def icewater(cr, t, p):
             cr.arc(x + 30 * math.sin(k * 2.1), y - 330 - u * 200 - k * 25, 10 + k % 3 * 5, 0, 2 * math.pi); cr.set_source_rgba(1, 1, 1, .7 * (1 - u)); cr.set_line_width(4); cr.stroke()
 
 
-SCENES = {'underwater': underwater, 'icewater': icewater}
+def drowning(cr, t, p):
+    """side view of a lake: grey sky, the surface at y=ws; the person struggles with the head above water, then sinks;
+    the picture goes dark as the brain loses oxygen"""
+    ws = 960
+    g = cairo.LinearGradient(0, 0, 0, ws); g.add_color_stop_rgb(0, .32, .38, .46); g.add_color_stop_rgb(1, .55, .62, .68)
+    cr.set_source(g); cr.rectangle(0, 0, W, ws); cr.fill()
+    g = cairo.LinearGradient(0, ws, 0, H); g.add_color_stop_rgb(0, .12, .38, .48); g.add_color_stop_rgb(.5, .04, .18, .28); g.add_color_stop_rgb(1, .01, .04, .08)
+    cr.set_source(g); cr.rectangle(0, ws, W, H - ws); cr.fill()
+    for i in range(5):
+        x = 120 + i * 220 + 30 * math.sin(t * .4 + i); cr.move_to(x - 30, ws); cr.line_to(x + 30, ws); cr.line_to(x + 140, H * .8); cr.line_to(x + 50, H * .8); cr.close_path()
+        cr.set_source_rgba(.8, .95, 1, .05); cr.fill()
+    rnd = random.Random(4)
+    for i in range(14):
+        bx = rnd.uniform(60, W - 60); sp = rnd.uniform(60, 130); r = rnd.uniform(4, 11)
+        by = H - ((t * sp + rnd.uniform(0, 1500)) % (H - ws - 40))
+        cr.arc(bx, by, r, 0, 2 * math.pi); cr.set_source_rgba(.9, .98, 1, .3); cr.set_line_width(3); cr.stroke()
+    y = p.get('y', 1330); fl = p.get('flail', 0)
+    x = W / 2 + 18 * math.sin(t * .5) + fl * 25 * math.sin(t * 7)
+    y += 14 * math.sin(t * .8) + fl * 30 * math.sin(t * 5)
+    cr.save(); cr.translate(x, y); cr.rotate(.05 * math.sin(t * .6) + (.5 if p['face'] == 'sleep' else 0) * min(1, p.get('dark', 0) * 2)); cr.translate(-x, -y)
+    P.person(cr, x, y, .95, face=p['face'], top='#e0453a', pants='#1f2b3a', hair='short',
+             arm=('up' if int(t * 4) % 2 else 'down') if fl > .5 else 'down', breath=p.get('strain', 0) * math.sin(t * 9) * 3, sweat=False)
+    cr.restore()
+    # the water surface drawn over the body: what is above it stays visible
+    cr.move_to(0, ws)
+    for xx in range(0, W + 40, 40): cr.line_to(xx, ws + 10 * math.sin(xx * .02 + t * 3))
+    cr.line_to(W, ws + 30); cr.line_to(0, ws + 30); cr.close_path(); cr.set_source_rgba(.75, .9, .95, .55); cr.fill()
+    if fl > .5:                                                # splashes while the head is at the surface
+        for k in range(8):
+            a_ = t * 6 + k; cr.arc(x + 160 * math.cos(a_), ws - 20 - 40 * abs(math.sin(a_ * 1.7)), 10, 0, 2 * math.pi); cr.set_source_rgba(1, 1, 1, .8); cr.fill()
+    if p.get('strain', 0) > .4 and p['face'] != 'sleep':
+        for k in range(3):
+            u = (t * 1.3 + k * .33) % 1
+            cr.arc(x + 15, y - 430 - u * 200, 6 + 6 * u, 0, 2 * math.pi); cr.set_source_rgba(1, 1, 1, .6 * (1 - u)); cr.set_line_width(3); cr.stroke()
+    d = p.get('dark', 0)
+    if d > 0:
+        g = cairo.RadialGradient(W / 2, H * .6, H * max(.05, .5 - .42 * d), W / 2, H * .6, H * .95)
+        g.add_color_stop_rgba(0, 0, 0, 0, 0); g.add_color_stop_rgba(1, 0, 0, 0, min(.97, .35 + d))
+        cr.set_source(g); cr.paint()
+
+
+SCENES = {'underwater': underwater, 'drowning': drowning, 'icewater': icewater}
 
 
 # ------------------------------------------------------------------ overlays
-def clock_hud(cr, sec, total, lang, a=1.0):
-    s = int(sec); m = s // 60; txt = f'{m}:{s % 60:02d}'
-    pulse = 1 + .05 * max(0, 1 - (sec - s) * 5)            # a small tick on every new second
+def clock_hud(cr, sec, total, lang, a=1.0, shown=None, series=None):
+    sv = shown if shown is not None else sec; s = int(sv); m = s // 60; txt = f'{m}:{s % 60:02d}'
+    pulse = 1 + .05 * max(0, 1 - (sv - s) * 5)            # a small tick on every new second
     cx, cy = W / 2, 330
     cr.save(); cr.translate(cx, cy); cr.scale(pulse, pulse); cr.translate(-cx, -cy)
     r = 175; cr.arc(cx, cy, r, 0, 2 * math.pi); cr.set_source_rgba(0, 0, 0, .55 * a); cr.fill()
@@ -127,7 +168,7 @@ def clock_hud(cr, sec, total, lang, a=1.0):
     cr.arc(cx, cy, r - 14, -math.pi / 2, -math.pi / 2 + 2 * math.pi * fr); cr.set_source_rgba(*B.YELLOW, a); cr.stroke()
     outlined(cr, txt, cx, cy + 38, 120, col=(1, 1, 1, a), lw=10, a=a)
     cr.restore()
-    font(cr, 34); lab = SERIES[lang]; e = cr.text_extents(lab)
+    font(cr, 34); lab = series or SERIES[lang]; e = cr.text_extents(lab)
     P.rrect(cr, cx - e[4] / 2 - 22, 548, e[4] + 44, 56, 14); cr.set_source_rgba(*B.YELLOW, a); cr.fill()
     cr.move_to(cx - e[4] / 2, 588); cr.set_source_rgba(.05, .05, .08, a); cr.show_text(lab)
 
@@ -194,11 +235,12 @@ def render(ep, lang, out_dir, preview=False, stills=None):
     def frame(t):
         sec = min(t, secs)
         face = kfs(ep.get('face', [[0, 'neutral']]), sec); strain = kf(ep.get('strain', [[0, 0]]), sec)
-        scene(cr, t, {'face': face, 'strain': strain})
+        scene(cr, t, {'face': face, 'strain': strain, 'y': kf(ep['pos'], sec) if ep.get('pos') else 1330,
+                      'flail': kf(ep['flail'], sec) if ep.get('flail') else 0, 'dark': kf(ep['dark'], sec) if ep.get('dark') else 0})
         if t > secs:                                      # the 60th second: freeze-flash then the question
             u = t - secs; cr.set_source_rgba(1, 1, 1, max(0, .6 - u * 2)); cr.paint()
             cr.set_source_rgba(0, 0, 0, min(.55, u * .8)); cr.paint()
-        clock_hud(cr, sec, secs, lang)
+        clock_hud(cr, sec, secs, lang, shown=kf(ep['clock'], sec) if ep.get('clock') else None, series=(ep.get('series') or {}).get(lang))
         for k, g in enumerate(ep.get('gauges', [])[:3]):
             xs = [40, W - 340, 40][k]; ys = [1500 - 0, 1500, 1665][k] if len(ep['gauges']) > 2 else [1500, 1500][k]
             gauge(cr, g, kf(g['kf'], sec), xs, 1380 + (175 if k == 2 else 0), lang)
