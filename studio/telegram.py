@@ -44,8 +44,8 @@ for l, flag, lt, ld in (('en', '🇬🇧', 'Názov videa (EN)', 'Popis a hashtag
         subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', v, '-vf', 'scale=720:1280', '-crf', '28', '-c:a', 'copy', small], check=True); v = small
     post('sendPhoto', {'chat_id': chat, 'caption': f'{flag} Náhľadová fotka'}, [('photo', th)])
     post('sendVideo', {'chat_id': chat, 'caption': f'{flag} {s.get("hook_" + l, "")}'.strip(), 'width': 1080, 'height': 1920, 'duration': dur, 'supports_streaming': 'true'}, [('video', v), ('thumbnail', th)])
-    say(f'{flag} <b>{lt}</b>\n<code>{html.escape(s.get("title_" + l, ""))}</code>')
-    say(f'{flag} <b>{ld}</b>\n<code>{html.escape(s.get("desc_" + l, "").strip())}\n\n{html.escape(s.get("hashtags_" + l, "").strip())}</code>')
+    say(f'<code>{html.escape(s.get("title_" + l, ""))}</code>')
+    say(f'<code>{html.escape(s.get("desc_" + l, "").strip())}\n\n{html.escape(s.get("hashtags_" + l, "").strip())}</code>')
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'nowmation')); from yt_tags import yt_tags
-    say(f'{flag} <b>Tagy</b>\n<code>{html.escape(yt_tags(s.get("title_" + l, ""), s.get("hashtags_" + l, "")))}</code>')
+    say(f'<code>{html.escape(yt_tags(s.get("title_" + l, ""), s.get("hashtags_" + l, "")))}</code>')
 print('telegram: done')
