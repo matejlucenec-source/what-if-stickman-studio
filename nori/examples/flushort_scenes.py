@@ -45,7 +45,7 @@ def build(lang='en'):
                PU('HEATING', y=0.08, size=0.07), M(pose='shrug', expr='sad')], '#9d0208', transition=C,
         cam={'z': [(S(4), 1.05), (F(4, 1.0), 1.2)], 'x': [(S(4), 0.0), (F(4, 1.0), -0.04)]})
     # 5: twice: the virus survives better (2x + glowing virus)
-    add(S(5), [PU('2x', y=0.1, size=0.11, box='#e63946', color='#ffffff', sound='boom'), VIR(0.5, 0.27, 0.2, sound='pop'),
+    add(S(5), [PU('2x', y=0.1, size=0.11, box='#e63946', color='#ffffff', sound='thud'), VIR(0.5, 0.27, 0.2, sound='pop'),
                dict(type='halo', x=0.5, y=0.27, s=0.3), M(pose='hips', expr='angry')], '#3a0ca3', transition='zoom', pattern='rays')
     # 6: the tiny hairs that sweep germs out (a broom) ... slow down in dry air
     add(S(6), [dict(type='broom', x=0.42, y=0.27, s=0.62, kf={'sweep': [(S(6), 0), (F(6, 0.45), 1)]}),

@@ -5,6 +5,8 @@ on:
       slug: {description: "video slug in nori/videos (<slug>_en, <slug>_sk)", required: true, default: flushort}
       send: {description: "yes = send to Telegram", required: false, default: "yes"}
 concurrency: nori
+permissions:
+  contents: write
 jobs:
   make:
     runs-on: ubuntu-latest
