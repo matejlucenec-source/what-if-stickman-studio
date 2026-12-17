@@ -1,0 +1,212 @@
+{
+ "slug": "seawater",
+ "mood": "mystery",
+ "hook": {
+  "en": [
+   "DRINK",
+   "SEAWATER?"
+  ],
+  "sk": [
+   "PIŤ",
+   "MORSKÚ VODU?"
+  ]
+ },
+ "thumb_text": {
+  "en": "DON'T DRINK IT",
+  "sk": "NEPI TO"
+ },
+ "beats": [
+  {
+   "text": {
+    "en": "You're stranded at sea. Water everywhere. And you're dying of thirst.",
+    "sk": "Uviazol si na mori. Všade voda. A ty umieraš od smädu."
+   },
+   "emph": [
+    "thirst.",
+    "smädu."
+   ],
+   "shot": {
+    "kind": "sea",
+    "face": "worried",
+    "hot": 0.5
+   },
+   "sfx": [
+    "heart"
+   ]
+  },
+  {
+   "text": {
+    "en": "So you drink the seawater. Big mistake.",
+    "sk": "Tak sa napiješ morskej vody. Veľká chyba."
+   },
+   "emph": [
+    "mistake.",
+    "chyba."
+   ],
+   "shot": {
+    "kind": "sea",
+    "drink": true,
+    "face": "neutral",
+    "x": true
+   },
+   "sfx": [
+    "buzz"
+   ]
+  },
+  {
+   "text": {
+    "en": "About 3.5% of seawater is salt.",
+    "sk": "Morská voda má asi 3,5 percenta soli."
+   },
+   "emph": [
+    "3.5%",
+    "3,5"
+   ],
+   "shot": {
+    "kind": "stat",
+    "pic": "salt",
+    "en": "3.5 %",
+    "sk": "3,5 %",
+    "bg": "#1d3557"
+   },
+   "sfx": [
+    "pop"
+   ]
+  },
+  {
+   "text": {
+    "en": "That's more than three times saltier than your blood.",
+    "sk": "To je viac ako trikrát slanšie ako tvoja krv."
+   },
+   "emph": [
+    "three",
+    "trikrát"
+   ],
+   "shot": {
+    "kind": "stat",
+    "pic": "salt",
+    "blood": true,
+    "en": "",
+    "sk": "",
+    "bg": "#3d0e1e"
+   },
+   "sfx": [
+    "thud"
+   ]
+  },
+  {
+   "text": {
+    "en": "Your kidneys must flush that salt out in urine.",
+    "sk": "Obličky musia tú soľ vyplaviť močom."
+   },
+   "emph": [
+    "kidneys",
+    "Obličky"
+   ],
+   "shot": {
+    "kind": "stat",
+    "pic": "kidney",
+    "out": 3,
+    "en": "",
+    "sk": "",
+    "bg": "#264653"
+   }
+  },
+  {
+   "text": {
+    "en": "But they can't make urine as salty as seawater.",
+    "sk": "Lenže moč nevedia urobiť taký slaný ako morská voda."
+   },
+   "emph": [
+    "can't",
+    "nevedia"
+   ],
+   "shot": {
+    "kind": "stat",
+    "pic": "kidney",
+    "out": 4,
+    "en": "",
+    "sk": "",
+    "bg": "#264653"
+   }
+  },
+  {
+   "text": {
+    "en": "So you pee out more water than you drank.",
+    "sk": "Takže vymočíš viac vody, ako si vypil."
+   },
+   "emph": [
+    "more",
+    "viac"
+   ],
+   "shot": {
+    "kind": "stat",
+    "pic": "kidney",
+    "out": 8,
+    "en": "",
+    "sk": "",
+    "bg": "#5a189a"
+   },
+   "sfx": [
+    "buzz"
+   ]
+  },
+  {
+   "text": {
+    "en": "You get thirstier and thirstier, and your body dries out.",
+    "sk": "Si stále smädnejší a telo vysychá."
+   },
+   "emph": [
+    "thirstier",
+    "smädnejší"
+   ],
+   "shot": {
+    "kind": "sea",
+    "face": "sad",
+    "hot": 1,
+    "drops": true
+   }
+  },
+  {
+   "text": {
+    "en": "Surrounded by water, you can die of thirst.",
+    "sk": "Uprostred vody tak môžeš zomrieť od smädu."
+   },
+   "emph": [
+    "die",
+    "zomrieť"
+   ],
+   "shot": {
+    "kind": "sea",
+    "face": "sleep",
+    "hot": 1,
+    "sweat": false
+   },
+   "sfx": [
+    "heart"
+   ]
+  }
+ ],
+ "thumb_shot": {
+  "kind": "sea",
+  "drink": true,
+  "face": "neutral",
+  "hot": 0.5
+ },
+ "ending": {
+  "en": "Would you have drunk it too? Tell me in the comments.",
+  "sk": "Napil by si sa aj ty? Napíš to do komentárov."
+ },
+ "post": {
+  "en": {
+   "title": "What happens if you drink seawater?",
+   "description": "Seawater is about 3.5% salt, more than three times saltier than blood. Your kidneys can only make urine less salty than seawater, so you lose more water than you drank. Sources: NOAA Ocean Service – Can people drink seawater?; USGS – Why can't people drink seawater?; Live Science – Why can't we drink saltwater?",
+   "hashtags": "#ocean #humanbody #survival #whatif #shorts"
+  },
+  "sk": {
+   "title": "Čo sa stane, keď piješ morskú vodu?",
+   "description": "Morská voda má asi 3,5 % soli, viac ako trikrát toľko ako krv. Obličky vedia urobiť len moč menej slaný ako morská voda, takže stratíš viac vody, ako si vypil. Zdroje: NOAA Ocean Service – Can people drink seawater?; USGS – Why can't people drink seawater?; Live Science – Why can't we drink saltwater?",
+   "hashtags": "#more #telo #zaujimavosti #fakty #shorts"
+  }
+ }
+}

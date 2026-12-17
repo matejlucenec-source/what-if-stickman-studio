@@ -1,0 +1,206 @@
+{
+ "slug": "through_ice",
+ "mood": "tension",
+ "hook": {
+  "en": [
+   "THE ICE",
+   "JUST BROKE"
+  ],
+  "sk": [
+   "ĽAD",
+   "SA PRELOMIL"
+  ]
+ },
+ "thumb_text": {
+  "en": "1 - 10 - 1",
+  "sk": "1 - 10 - 1"
+ },
+ "beats": [
+  {
+   "text": {
+    "en": "The ice cracks. You're up to your neck in freezing water.",
+    "sk": "Ľad praskne. Si po krk v ľadovej vode."
+   },
+   "emph": [
+    "cracks.",
+    "praskne."
+   ],
+   "shot": {
+    "kind": "ice",
+    "face": "shock"
+   },
+   "sfx": [
+    "thud"
+   ]
+  },
+  {
+   "text": {
+    "en": "Your body gasps on its own. You can't stop it.",
+    "sk": "Telo samo lapá po dychu. Nedá sa to zastaviť."
+   },
+   "emph": [
+    "gasps",
+    "lapá"
+   ],
+   "shot": {
+    "kind": "ice",
+    "face": "shock",
+    "wave": true
+   },
+   "sfx": [
+    "heart"
+   ]
+  },
+  {
+   "text": {
+    "en": "Don't panic. Remember: one, ten, one.",
+    "sk": "Nepanikár. Zapamätaj si: jedna, desať, jedna."
+   },
+   "emph": [
+    "one,",
+    "jedna,"
+   ],
+   "shot": {
+    "kind": "stat",
+    "pic": "thermo",
+    "en": "1 - 10 - 1",
+    "sk": "1 - 10 - 1",
+    "count": false,
+    "bg": "#14213d"
+   },
+   "sfx": [
+    "ding"
+   ]
+  },
+  {
+   "text": {
+    "en": "One minute: get your breathing under control.",
+    "sk": "Jedna minúta: upokoj dych."
+   },
+   "emph": [
+    "breathing",
+    "dych."
+   ],
+   "shot": {
+    "kind": "ice",
+    "face": "worried",
+    "timer_en": "1 min",
+    "timer_sk": "1 min",
+    "frac": 0.1
+   }
+  },
+  {
+   "text": {
+    "en": "Ten minutes: that's how long your arms and legs still work.",
+    "sk": "Desať minút: tak dlho ti ešte slúžia ruky a nohy."
+   },
+   "emph": [
+    "Ten",
+    "Desať"
+   ],
+   "shot": {
+    "kind": "ice",
+    "face": "worried",
+    "arms": true,
+    "timer_en": "10 min",
+    "timer_sk": "10 min",
+    "frac": 0.4
+   },
+   "sfx": [
+    "tick"
+   ]
+  },
+  {
+   "text": {
+    "en": "Turn back the way you came. That ice held you.",
+    "sk": "Otoč sa tam, odkiaľ si prišiel. Ten ľad ťa uniesol."
+   },
+   "emph": [
+    "back",
+    "Otoč"
+   ],
+   "shot": {
+    "kind": "ice",
+    "face": "neutral",
+    "dir": true
+   },
+   "sfx": [
+    "whoosh"
+   ]
+  },
+  {
+   "text": {
+    "en": "Arms on the ice. Kick hard and slide out.",
+    "sk": "Ruky na ľad. Silno kopaj a vysúvaj sa von."
+   },
+   "emph": [
+    "Kick",
+    "kopaj"
+   ],
+   "shot": {
+    "kind": "ice",
+    "face": "angry",
+    "kick": true
+   }
+  },
+  {
+   "text": {
+    "en": "Don't stand up. Roll away from the hole.",
+    "sk": "Nevstávaj. Odkotúľaj sa od diery."
+   },
+   "emph": [
+    "Roll",
+    "Odkotúľaj"
+   ],
+   "shot": {
+    "kind": "ice",
+    "roll": true
+   },
+   "sfx": [
+    "pop"
+   ]
+  },
+  {
+   "text": {
+    "en": "And the last one? Up to an hour before the cold knocks you out.",
+    "sk": "A posledná? Až hodina, kým ťa chlad pripraví o vedomie."
+   },
+   "emph": [
+    "hour",
+    "hodina,"
+   ],
+   "shot": {
+    "kind": "stat",
+    "pic": "timer",
+    "en": "1 h",
+    "sk": "1 h",
+    "sub_en": "so you have time",
+    "sub_sk": "máš teda čas",
+    "bg": "#264653"
+   },
+   "sfx": [
+    "ding"
+   ]
+  }
+ ],
+ "thumb_shot": {
+  "kind": "ice",
+  "face": "shock"
+ },
+ "ending": {
+  "en": "Would you know what to do on thin ice? Tell me in the comments.",
+  "sk": "Vedel by si, čo robiť na tenkom ľade? Napíš to do komentárov."
+ },
+ "post": {
+  "en": {
+   "title": "What happens if you fall through ice?",
+   "description": "The 1-10-1 rule: about 1 minute to control your breathing, about 10 minutes of useful movement, up to 1 hour before the cold makes you pass out. Sources: Minnesota DNR – Cold water dangers and 'What if you fall in?'; Cold Water Boot Camp / Prof. Gordon Giesbrecht (1-10-1 principle).",
+   "hashtags": "#icesafety #winter #survivaltips #whatif #shorts"
+  },
+  "sk": {
+   "title": "Čo sa stane, keď sa pod tebou prelomí ľad?",
+   "description": "Pravidlo 1-10-1: asi 1 minúta na upokojenie dychu, asi 10 minút, keď sa ešte vieš hýbať, až 1 hodina, kým ťa chlad pripraví o vedomie. Zdroje: Minnesota DNR – Cold water dangers a 'What if you fall in?'; Cold Water Boot Camp / prof. Gordon Giesbrecht (princíp 1-10-1).",
+   "hashtags": "#zima #lad #bezpecnost #zaujimavosti #shorts"
+  }
+ }
+}

@@ -6,6 +6,10 @@ Quietly Legendary je len po anglicky: svetové témy o čomkoľvek legendárnom 
 
 ## nowMation + Príbehobox (každý deň)
 Hotové príbehy v `bank/`: 17 (vystačia do 2. 1. 2027).
+Hotové epizódy „Čo sa stane, keď…" v `wbank/` (17. 12. 2026, fakty overené, 2+ zdroje v popise): 002 dvere lietadla počas letu,
+003 lietadlu zhasne motor, 004 blesk udrie do auta, 005 auto spadne do vody, 006 prelomí sa pod tebou ľad, 007 pretrhne sa lano
+výťahu, 008 piješ morskú vodu. Nové zábery vo whatif.py: plane_ext, plane_top, cabin (dvere / okno s motorom / kokpit), car_side,
+ice, elevator, otis, sea + obrázky na kartách tons, plug, bolt, salt, kidney, people, timer, thermo.
 Nový typ „Čo sa stane, keď…" (2D, výrazné postavy, podrobné prostredie) sa bude striedať s príbehmi, keď schváliš ukážku vzhľadu:
 1. Čo sa stane, keď za volantom na 4 sekundy zaspíš? / What happens if you fall asleep at the wheel for 4 seconds?
 2. Čo sa stane, keď sa ti neotvorí padák? / What happens if your parachute doesn't open?

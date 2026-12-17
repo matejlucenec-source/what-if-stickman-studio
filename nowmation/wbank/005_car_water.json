@@ -1,0 +1,254 @@
+{
+ "slug": "car_water",
+ "mood": "tension",
+ "hook": {
+  "en": [
+   "YOUR CAR",
+   "IS SINKING"
+  ],
+  "sk": [
+   "AUTO",
+   "SA POTÁPA"
+  ]
+ },
+ "thumb_text": {
+  "en": "60 SECONDS",
+  "sk": "60 SEKÚND"
+ },
+ "beats": [
+  {
+   "text": {
+    "en": "Your car skids off the road. Straight into a lake.",
+    "sk": "Auto dostane šmyk. A rovno do jazera."
+   },
+   "emph": [
+    "lake.",
+    "jazera."
+   ],
+   "shot": {
+    "kind": "car_side",
+    "bg": "lake",
+    "water": [
+     0.0,
+     0.35
+    ],
+    "tilt": 0.12,
+    "face": "shock",
+    "kid": true
+   },
+   "sfx": [
+    "thud"
+   ]
+  },
+  {
+   "text": {
+    "en": "In North America, about 400 people die like this every year.",
+    "sk": "V Severnej Amerike takto zomrie asi 400 ľudí ročne."
+   },
+   "emph": [
+    "400"
+   ],
+   "shot": {
+    "kind": "stat",
+    "pic": "people",
+    "en": "400",
+    "sk": "400",
+    "sub_en": "every year",
+    "sub_sk": "každý rok",
+    "bg": "#1d3557"
+   },
+   "sfx": [
+    "heart"
+   ]
+  },
+  {
+   "text": {
+    "en": "You have about one minute. Maybe less.",
+    "sk": "Máš asi jednu minútu. Možno menej."
+   },
+   "emph": [
+    "one",
+    "jednu"
+   ],
+   "shot": {
+    "kind": "stat",
+    "pic": "timer",
+    "en": "60 s",
+    "sk": "60 s",
+    "bg": "#3d0e1e"
+   },
+   "sfx": [
+    "tick"
+   ]
+  },
+  {
+   "text": {
+    "en": "Forget the door. Once water presses on it, it won't open.",
+    "sk": "Na dvere zabudni. Keď sa do nich oprie voda, neotvoríš ich."
+   },
+   "emph": [
+    "door.",
+    "dvere"
+   ],
+   "shot": {
+    "kind": "car_side",
+    "bg": "lake",
+    "water": [
+     0.35,
+     0.45
+    ],
+    "tilt": 0.1,
+    "face": "worried",
+    "kid": true,
+    "push": true,
+    "x": true
+   },
+   "sfx": [
+    "buzz"
+   ]
+  },
+  {
+   "text": {
+    "en": "Step one: seatbelt off.",
+    "sk": "Prvý krok: odopni si pás."
+   },
+   "emph": [
+    "seatbelt",
+    "pás."
+   ],
+   "shot": {
+    "kind": "car_side",
+    "bg": "lake",
+    "water": [
+     0.45,
+     0.5
+    ],
+    "tilt": 0.1,
+    "face": "worried",
+    "kid": true,
+    "belt": true
+   },
+   "sfx": [
+    "pop"
+   ]
+  },
+  {
+   "text": {
+    "en": "Two: open the window, or smash it.",
+    "sk": "Druhý: otvor okno, alebo ho rozbi."
+   },
+   "emph": [
+    "window,",
+    "okno,"
+   ],
+   "shot": {
+    "kind": "car_side",
+    "bg": "lake",
+    "water": [
+     0.5,
+     0.55
+    ],
+    "tilt": 0.1,
+    "face": "angry",
+    "kid": true,
+    "smash": true
+   },
+   "sfx": [
+    "pop"
+   ]
+  },
+  {
+   "text": {
+    "en": "Three: children out first.",
+    "sk": "Tretí: najprv von deti."
+   },
+   "emph": [
+    "children",
+    "deti."
+   ],
+   "shot": {
+    "kind": "car_side",
+    "bg": "lake",
+    "water": [
+     0.55,
+     0.6
+    ],
+    "tilt": 0.1,
+    "escape": "kid"
+   }
+  },
+  {
+   "text": {
+    "en": "Four: you're out. Through the window, and swim.",
+    "sk": "Štvrtý: ty von. Oknom a plávaj."
+   },
+   "emph": [
+    "out.",
+    "von."
+   ],
+   "shot": {
+    "kind": "car_side",
+    "bg": "lake",
+    "water": [
+     0.6,
+     0.7
+    ],
+    "tilt": 0.1,
+    "escape": "adult"
+   },
+   "sfx": [
+    "whoosh"
+   ]
+  },
+  {
+   "text": {
+    "en": "Belt, window, kids, out. Four steps that save lives.",
+    "sk": "Pás, okno, deti, von. Štyri kroky, ktoré zachraňujú životy."
+   },
+   "emph": [
+    "Four",
+    "Štyri"
+   ],
+   "shot": {
+    "kind": "car_side",
+    "bg": "lake",
+    "water": [
+     0.9,
+     0.9
+    ],
+    "driver": false,
+    "check": true
+   },
+   "sfx": [
+    "ding"
+   ]
+  }
+ ],
+ "thumb_shot": {
+  "kind": "car_side",
+  "bg": "lake",
+  "water": [
+   0.5,
+   0.5
+  ],
+  "tilt": 0.12,
+  "face": "shock",
+  "kid": true
+ },
+ "ending": {
+  "en": "Would you remember these four steps? Tell me in the comments.",
+  "sk": "Zapamätáš si tieto štyri kroky? Napíš to do komentárov."
+ },
+ "post": {
+  "en": {
+   "title": "What happens if your car goes into water?",
+   "description": "You have about one minute: seatbelt off, window open, children out, then you. About 400 people die in submerged vehicles in North America every year. Sources: NPR – What to do if your vehicle is submerged in water (2024, Gordon Giesbrecht, University of Manitoba); KUOW – You Have Seconds To Escape A Sinking Car.",
+   "hashtags": "#carsafety #survivaltips #drivingtips #whatif #shorts"
+  },
+  "sk": {
+   "title": "Čo sa stane, keď s autom spadneš do vody?",
+   "description": "Máš asi minútu: odopni pás, otvor okno, deti von, potom ty. V Severnej Amerike takto zomrie asi 400 ľudí ročne. Zdroje: NPR – What to do if your vehicle is submerged in water (2024, prof. Gordon Giesbrecht, University of Manitoba); KUOW – You Have Seconds To Escape A Sinking Car.",
+   "hashtags": "#auto #bezpecnost #sofer #zaujimavosti #shorts"
+  }
+ }
+}

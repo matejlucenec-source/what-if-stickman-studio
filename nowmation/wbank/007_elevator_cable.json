@@ -1,0 +1,215 @@
+{
+ "slug": "elevator_cable",
+ "mood": "tension",
+ "hook": {
+  "en": [
+   "THE CABLE",
+   "JUST SNAPPED"
+  ],
+  "sk": [
+   "LANO",
+   "SA PRETRHLO"
+  ]
+ },
+ "thumb_text": {
+  "en": "WILL YOU FALL?",
+  "sk": "SPADNEŠ?"
+ },
+ "beats": [
+  {
+   "text": {
+    "en": "The elevator cable snaps. You're on the thirtieth floor.",
+    "sk": "Lano výťahu praskne. Si na tridsiatom poschodí."
+   },
+   "emph": [
+    "snaps.",
+    "praskne."
+   ],
+   "shot": {
+    "kind": "elevator",
+    "snap": 1,
+    "snap_at": 0,
+    "floor": 30
+   },
+   "sfx": [
+    "thud"
+   ]
+  },
+  {
+   "text": {
+    "en": "Will you fall? Almost certainly not.",
+    "sk": "Spadneš? Takmer určite nie."
+   },
+   "emph": [
+    "not.",
+    "nie."
+   ],
+   "shot": {
+    "kind": "elevator",
+    "snap": 1,
+    "snap_at": -1,
+    "face": "worried",
+    "floor": 30
+   }
+  },
+  {
+   "text": {
+    "en": "An elevator doesn't hang on one rope, but on four to eight.",
+    "sk": "Výťah nevisí na jednom lane, ale na štyroch až ôsmich."
+   },
+   "emph": [
+    "eight.",
+    "ôsmich."
+   ],
+   "shot": {
+    "kind": "elevator",
+    "cables": 6,
+    "face": "neutral",
+    "label_en": "4 – 8",
+    "label_sk": "4 – 8"
+   },
+   "sfx": [
+    "pop"
+   ]
+  },
+  {
+   "text": {
+    "en": "Even one of them can usually hold the whole car.",
+    "sk": "Aj jedno z nich zvyčajne udrží celú kabínu."
+   },
+   "emph": [
+    "one",
+    "jedno"
+   ],
+   "shot": {
+    "kind": "elevator",
+    "cables": 6,
+    "keep": 2,
+    "snap_at": 0.2,
+    "face": "neutral"
+   },
+   "sfx": [
+    "ding"
+   ]
+  },
+  {
+   "text": {
+    "en": "And if every rope breaks? Then the car starts to fall.",
+    "sk": "A keď prasknú všetky? Kabína začne padať."
+   },
+   "emph": [
+    "every",
+    "všetky?"
+   ],
+   "shot": {
+    "kind": "elevator",
+    "cables": 6,
+    "snap": 6,
+    "snap_at": 0.1,
+    "fall_at": 0.5,
+    "face": "shock",
+    "arms_up": true
+   },
+   "sfx": [
+    "whoosh"
+   ]
+  },
+  {
+   "text": {
+    "en": "Too fast? Brakes clamp onto the steel rails and stop it.",
+    "sk": "Ide príliš rýchlo? Brzdy sa zovrú na koľajnice a zastavia ju."
+   },
+   "emph": [
+    "Brakes",
+    "Brzdy"
+   ],
+   "shot": {
+    "kind": "elevator",
+    "cables": 6,
+    "snap": 6,
+    "snap_at": -1,
+    "fall_at": 0,
+    "brake_at": 0.45,
+    "face": "shock"
+   },
+   "sfx": [
+    "thud"
+   ]
+  },
+  {
+   "text": {
+    "en": "Elisha Otis showed this brake in New York in 1854.",
+    "sk": "Takú brzdu ukázal Elisha Otis v New Yorku už v roku 1854."
+   },
+   "emph": [
+    "1854."
+   ],
+   "shot": {
+    "kind": "otis",
+    "cut_at": 9
+   },
+   "sfx": [
+    "tick"
+   ]
+  },
+  {
+   "text": {
+    "en": "His rope was cut in front of a crowd. The platform didn't fall.",
+    "sk": "Pred davom ľudí mu preťali lano. Plošina nespadla."
+   },
+   "emph": [
+    "didn't",
+    "nespadla."
+   ],
+   "shot": {
+    "kind": "otis",
+    "cut_at": 0.5
+   },
+   "sfx": [
+    "thud"
+   ]
+  },
+  {
+   "text": {
+    "en": "That's why you ride elevators without a second thought.",
+    "sk": "Preto dnes jazdíš výťahom bez strachu."
+   },
+   "emph": [
+    "without",
+    "strachu."
+   ],
+   "shot": {
+    "kind": "elevator",
+    "cables": 6,
+    "face": "happy"
+   },
+   "sfx": [
+    "ding"
+   ]
+  }
+ ],
+ "thumb_shot": {
+  "kind": "elevator",
+  "cables": 6,
+  "snap": 6,
+  "snap_at": 0,
+  "face": "shock",
+  "arms_up": true
+ },
+ "ending": {
+  "en": "Have you ever been stuck in an elevator? Tell me in the comments.",
+  "sk": "Zasekol si sa už niekedy vo výťahu? Napíš to do komentárov."
+ },
+ "post": {
+  "en": {
+   "title": "What happens if an elevator cable snaps?",
+   "description": "Elevators hang on four to eight steel ropes, and one is usually enough to hold the car; if it falls too fast, safety brakes clamp onto the rails. Elisha Otis demonstrated the safety brake in New York in 1854. Sources: HowStuffWorks – What if You Were on an Elevator and the Cable Broke?; Otis – High-rise safety systems; Scientific American – How Otis's Early Systems Worked.",
+   "hashtags": "#elevator #engineering #howitworks #whatif #shorts"
+  },
+  "sk": {
+   "title": "Čo sa stane, keď sa vo výťahu pretrhne lano?",
+   "description": "Výťah visí na štyroch až ôsmich oceľových lanách a aj jedno zvyčajne udrží kabínu; keď padá príliš rýchlo, brzdy sa zovrú na koľajnice. Bezpečnostnú brzdu predviedol Elisha Otis v New Yorku v roku 1854. Zdroje: HowStuffWorks – What if You Were on an Elevator and the Cable Broke?; Otis – High-rise safety systems; Scientific American – How Otis's Early Systems Worked.",
+   "hashtags": "#vytah #technika #zaujimavosti #fakty #shorts"
+  }
+ }
+}

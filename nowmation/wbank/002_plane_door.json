@@ -1,0 +1,204 @@
+{
+ "slug": "plane_door",
+ "mood": "tension",
+ "hook": {
+  "en": [
+   "OPEN THE DOOR",
+   "AT 36,000 FT"
+  ],
+  "sk": [
+   "OTVORÍŠ DVERE",
+   "V 11 KM VÝŠKE"
+  ]
+ },
+ "thumb_text": {
+  "en": "CAN IT OPEN?",
+  "sk": "OTVORIA SA?"
+ },
+ "beats": [
+  {
+   "text": {
+    "en": "Someone grabs the plane's door handle. At 36,000 feet.",
+    "sk": "Niekto chytí kľučku dverí lietadla. Vo výške jedenásť kilometrov."
+   },
+   "emph": [
+    "36,000",
+    "jedenásť"
+   ],
+   "shot": {
+    "kind": "cabin",
+    "pull": 1
+   }
+  },
+  {
+   "text": {
+    "en": "Will it open? No. Not even if three people pull.",
+    "sk": "Otvoria sa? Nie. Ani keby ťahali traja."
+   },
+   "emph": [
+    "No.",
+    "Nie."
+   ],
+   "shot": {
+    "kind": "cabin",
+    "pull": 3,
+    "x": true
+   },
+   "sfx": [
+    "buzz"
+   ]
+  },
+  {
+   "text": {
+    "en": "The air inside pushes out far harder than the thin air outside.",
+    "sk": "Vzduch vnútri tlačí von oveľa silnejšie ako riedky vzduch vonku."
+   },
+   "emph": [
+    "harder",
+    "silnejšie"
+   ],
+   "shot": {
+    "kind": "plane_ext",
+    "arrows": true
+   }
+  },
+  {
+   "text": {
+    "en": "On one door, that's over 24,000 pounds. Like six cars.",
+    "sk": "Na jedny dvere je to viac ako 10 ton. Ako šesť áut."
+   },
+   "emph": [
+    "24,000",
+    "10",
+    "six",
+    "šesť"
+   ],
+   "shot": {
+    "kind": "stat",
+    "pic": "tons",
+    "en": "24,000 lb",
+    "sk": "10 t",
+    "count": false,
+    "bg": "#1d3557"
+   },
+   "sfx": [
+    "thud"
+   ]
+  },
+  {
+   "text": {
+    "en": "And the door is a plug. It's bigger than its hole.",
+    "sk": "A dvere sú ako zátka. Sú väčšie ako otvor."
+   },
+   "emph": [
+    "plug.",
+    "zátka."
+   ],
+   "shot": {
+    "kind": "stat",
+    "pic": "plug",
+    "en": "",
+    "sk": "",
+    "in_en": "INSIDE",
+    "out_en": "OUTSIDE",
+    "in_sk": "VNÚTRI",
+    "out_sk": "VONKU",
+    "bg": "#264653"
+   }
+  },
+  {
+   "text": {
+    "en": "To open, it must first move inward. Against all that pressure.",
+    "sk": "Aby sa otvorili, musia sa najprv pohnúť dovnútra. Proti celému tomu tlaku."
+   },
+   "emph": [
+    "inward.",
+    "dovnútra."
+   ],
+   "shot": {
+    "kind": "stat",
+    "pic": "plug",
+    "try": true,
+    "en": "",
+    "sk": "",
+    "in_en": "INSIDE",
+    "out_en": "OUTSIDE",
+    "in_sk": "VNÚTRI",
+    "out_sk": "VONKU",
+    "bg": "#3d0e1e"
+   },
+   "sfx": [
+    "buzz"
+   ]
+  },
+  {
+   "text": {
+    "en": "So the person pulling only looks silly. Until the crew stops them.",
+    "sk": "Kto ťahá, len sa strapní. Kým ho posádka nezastaví."
+   },
+   "emph": [
+    "crew",
+    "posádka"
+   ],
+   "shot": {
+    "kind": "cabin",
+    "pull": 1,
+    "crew": true
+   }
+  },
+  {
+   "text": {
+    "en": "Low over the runway, that pressure is almost gone.",
+    "sk": "Tesne nad pristávacou dráhou je ten tlak skoro preč."
+   },
+   "emph": [
+    "gone.",
+    "preč."
+   ],
+   "shot": {
+    "kind": "plane_ext",
+    "low": true
+   },
+   "sfx": [
+    "whoosh"
+   ]
+  },
+  {
+   "text": {
+    "en": "That's why doors also have locks, controlled from the cockpit.",
+    "sk": "Preto majú dvere aj zámky, ktoré ovládajú piloti."
+   },
+   "emph": [
+    "locks,",
+    "zámky,"
+   ],
+   "shot": {
+    "kind": "cabin",
+    "bolts": true
+   },
+   "sfx": [
+    "ding"
+   ]
+  }
+ ],
+ "thumb_shot": {
+  "kind": "cabin",
+  "pull": 3
+ },
+ "ending": {
+  "en": "Would you sit next to the emergency exit? Tell me in the comments.",
+  "sk": "Sadol by si si k núdzovému východu? Napíš to do komentárov."
+ },
+ "post": {
+  "en": {
+   "title": "What happens if someone opens a plane door mid-flight?",
+   "description": "At cruise the cabin air presses on a plug door with over 24,000 pounds, about six cars. Sources: Live Science – Can You Open a Plane Door Midflight? (John-Paul Clarke, Georgia Tech); Fortune – Can Airplane Doors Open Mid-Flight? (2017).",
+   "hashtags": "#aviation #planefacts #flying #whatif #shorts"
+  },
+  "sk": {
+   "title": "Čo sa stane, keď niekto otvorí dvere lietadla počas letu?",
+   "description": "Vo výške letu tlačí vzduch v kabíne na dvere silou viac ako 10 ton, ako šesť áut. Zdroje: Live Science – Can You Open a Plane Door Midflight? (prof. John-Paul Clarke, Georgia Tech); Fortune – Can Airplane Doors Open Mid-Flight? (2017).",
+   "hashtags": "#lietadlo #lietanie #zaujimavosti #fakty #shorts"
+  }
+ }
+}

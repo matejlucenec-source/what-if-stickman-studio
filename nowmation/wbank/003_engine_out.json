@@ -1,0 +1,206 @@
+{
+ "slug": "engine_out",
+ "mood": "tension",
+ "hook": {
+  "en": [
+   "ONE ENGINE",
+   "JUST DIED"
+  ],
+  "sk": [
+   "MOTOR",
+   "PRÁVE ZHASOL"
+  ]
+ },
+ "thumb_text": {
+  "en": "ENGINE DEAD",
+  "sk": "MOTOR ZHASOL"
+ },
+ "beats": [
+  {
+   "text": {
+    "en": "One of your plane's two engines just stopped. Over the ocean.",
+    "sk": "Jeden z dvoch motorov lietadla práve zhasol. Nad oceánom."
+   },
+   "emph": [
+    "stopped.",
+    "zhasol."
+   ],
+   "shot": {
+    "kind": "plane_top",
+    "dead": "left"
+   }
+  },
+  {
+   "text": {
+    "en": "Out of the window, you see the fan barely turning.",
+    "sk": "Cez okno vidíš, že sa motor skoro netočí."
+   },
+   "emph": [
+    "barely",
+    "netočí."
+   ],
+   "shot": {
+    "kind": "cabin",
+    "window": true,
+    "face": "shock"
+   },
+   "sfx": [
+    "heart"
+   ]
+  },
+  {
+   "text": {
+    "en": "Panic? Not the pilots. They train for exactly this.",
+    "sk": "Panika? Piloti nie. Presne toto trénujú."
+   },
+   "emph": [
+    "train",
+    "trénujú."
+   ],
+   "shot": {
+    "kind": "cabin",
+    "cockpit": true
+   }
+  },
+  {
+   "text": {
+    "en": "A twin jet is built to fly on just one engine.",
+    "sk": "Dvojmotorové lietadlo je postavené tak, aby letelo aj na jednom motore."
+   },
+   "emph": [
+    "one",
+    "jednom"
+   ],
+   "shot": {
+    "kind": "plane_top",
+    "dead": "left",
+    "glow": true
+   },
+   "sfx": [
+    "ding"
+   ]
+  },
+  {
+   "text": {
+    "en": "It slowly drops lower, where the air is thicker.",
+    "sk": "Pomaly klesne nižšie, kde je hustejší vzduch."
+   },
+   "emph": [
+    "lower,",
+    "nižšie,"
+   ],
+   "shot": {
+    "kind": "plane_ext",
+    "descend": true,
+    "dead": true,
+    "alt_en": [
+     36000,
+     25000
+    ],
+    "alt_sk": [
+     11000,
+     7600
+    ]
+   }
+  },
+  {
+   "text": {
+    "en": "Then it heads for the nearest airport.",
+    "sk": "A potom letí na najbližšie letisko."
+   },
+   "emph": [
+    "airport.",
+    "letisko."
+   ],
+   "shot": {
+    "kind": "plane_top",
+    "dead": "left",
+    "route": true
+   },
+   "sfx": [
+    "whoosh"
+   ]
+  },
+  {
+   "text": {
+    "en": "Some jets may fly up to five and a half hours from one. On a single engine.",
+    "sk": "Niektoré lietadlá smú byť až päť a pol hodiny od letiska. Na jednom motore."
+   },
+   "emph": [
+    "five",
+    "päť"
+   ],
+   "shot": {
+    "kind": "stat",
+    "pic": "timer",
+    "en": "330 min",
+    "sk": "330 min",
+    "sub_en": "on one engine",
+    "sub_sk": "na jednom motore",
+    "bg": "#14213d"
+   },
+   "sfx": [
+    "tick"
+   ]
+  },
+  {
+   "text": {
+    "en": "The Airbus A350 even more than six hours.",
+    "sk": "Airbus A350 dokonca viac ako šesť hodín."
+   },
+   "emph": [
+    "six",
+    "šesť"
+   ],
+   "shot": {
+    "kind": "stat",
+    "pic": "timer",
+    "en": "370 min",
+    "sk": "370 min",
+    "sub_en": "Airbus A350",
+    "sub_sk": "Airbus A350",
+    "bg": "#264653"
+   },
+   "sfx": [
+    "pop"
+   ]
+  },
+  {
+   "text": {
+    "en": "So one dead engine isn't a crash. It's a landing somewhere else.",
+    "sk": "Takže zhasnutý motor neznamená pád. Len pristátie inde."
+   },
+   "emph": [
+    "isn't",
+    "neznamená"
+   ],
+   "shot": {
+    "kind": "plane_ext",
+    "low": true
+   },
+   "sfx": [
+    "ding"
+   ]
+  }
+ ],
+ "thumb_shot": {
+  "kind": "plane_top",
+  "dead": "left"
+ },
+ "ending": {
+  "en": "Would you stay calm if you saw it from your window? Tell me in the comments.",
+  "sk": "Zostal by si pokojný, keby si to videl z okna? Napíš to do komentárov."
+ },
+ "post": {
+  "en": {
+   "title": "What happens if a plane loses an engine mid-flight?",
+   "description": "Twin jets are certified to keep flying on one engine; under ETOPS rules some may be 330 minutes from an airport on one engine (A350: 370). Sources: FAA – 14 CFR Part 25 Appendix K (ETOPS); FAA Advisory Circular 120-42B; ETOPS-330 approvals for the Boeing 777 (2011) and 787 (2014).",
+   "hashtags": "#aviation #pilotlife #planefacts #whatif #shorts"
+  },
+  "sk": {
+   "title": "Čo sa stane, keď lietadlu počas letu zhasne motor?",
+   "description": "Dvojmotorové lietadlá musia vedieť letieť ďalej na jednom motore; podľa pravidiel ETOPS smú niektoré byť až 330 minút od letiska na jednom motore (A350: 370). Zdroje: FAA – 14 CFR Part 25, Appendix K (ETOPS); FAA Advisory Circular 120-42B; schválenia ETOPS-330 pre Boeing 777 (2011) a 787 (2014).",
+   "hashtags": "#lietadlo #pilot #zaujimavosti #fakty #shorts"
+  }
+ }
+}

@@ -1,0 +1,193 @@
+{
+ "slug": "lightning_car",
+ "mood": "tension",
+ "hook": {
+  "en": [
+   "LIGHTNING",
+   "HITS YOUR CAR"
+  ],
+  "sk": [
+   "BLESK",
+   "UDRIE DO AUTA"
+  ]
+ },
+ "thumb_text": {
+  "en": "STRUCK!",
+  "sk": "ZÁSAH!"
+ },
+ "beats": [
+  {
+   "text": {
+    "en": "Lightning hits your car. You're sitting inside.",
+    "sk": "Do tvojho auta udrie blesk. Sedíš vnútri."
+   },
+   "emph": [
+    "Lightning",
+    "blesk."
+   ],
+   "shot": {
+    "kind": "car_side",
+    "bg": "storm",
+    "bolt": true,
+    "bolt_at": 0,
+    "face": "shock"
+   },
+   "sfx": [
+    "thud"
+   ]
+  },
+  {
+   "text": {
+    "en": "The air around the bolt gets five times hotter than the surface of the Sun.",
+    "sk": "Vzduch okolo blesku je päťkrát teplejší ako povrch Slnka."
+   },
+   "emph": [
+    "five",
+    "päťkrát"
+   ],
+   "shot": {
+    "kind": "stat",
+    "pic": "bolt",
+    "en": "50,000 °F",
+    "sk": "27 700 °C",
+    "count": false,
+    "bg": "#1d1b3a"
+   },
+   "sfx": [
+    "buzz"
+   ]
+  },
+  {
+   "text": {
+    "en": "And you? You're most likely fine.",
+    "sk": "A ty? Najskôr si v poriadku."
+   },
+   "emph": [
+    "fine.",
+    "poriadku."
+   ],
+   "shot": {
+    "kind": "car_side",
+    "bg": "storm",
+    "face": "worried"
+   }
+  },
+  {
+   "text": {
+    "en": "But not because of the rubber tires. That's a myth.",
+    "sk": "Ale nie vďaka gumeným pneumatikám. To je mýtus."
+   },
+   "emph": [
+    "myth.",
+    "mýtus."
+   ],
+   "shot": {
+    "kind": "car_side",
+    "bg": "storm",
+    "face": "neutral",
+    "tires_x": true
+   },
+   "sfx": [
+    "buzz"
+   ]
+  },
+  {
+   "text": {
+    "en": "The current runs over the metal body, around you, into the ground.",
+    "sk": "Prúd ide po plechu auta, okolo teba, až do zeme."
+   },
+   "emph": [
+    "around",
+    "okolo"
+   ],
+   "shot": {
+    "kind": "car_side",
+    "bg": "storm",
+    "face": "shock",
+    "current": true
+   }
+  },
+  {
+   "text": {
+    "en": "It can melt the antenna, fry the electronics, or blow out a tire.",
+    "sk": "Môže roztaviť anténu, zničiť elektroniku alebo roztrhnúť pneumatiku."
+   },
+   "emph": [
+    "melt",
+    "roztaviť"
+   ],
+   "shot": {
+    "kind": "car_side",
+    "bg": "storm",
+    "face": "worried",
+    "damage": true
+   },
+   "sfx": [
+    "pop"
+   ]
+  },
+  {
+   "text": {
+    "en": "So keep the windows closed and stay in the car.",
+    "sk": "Takže zavri okná a zostaň v aute."
+   },
+   "emph": [
+    "stay",
+    "zostaň"
+   ],
+   "shot": {
+    "kind": "car_side",
+    "bg": "storm",
+    "face": "neutral",
+    "check": true
+   },
+   "sfx": [
+    "ding"
+   ]
+  },
+  {
+   "text": {
+    "en": "But only a hard metal roof protects you. Not a soft top.",
+    "sk": "Chráni ťa ale len pevná plechová strecha. Nie látková."
+   },
+   "emph": [
+    "metal",
+    "plechová"
+   ],
+   "shot": {
+    "kind": "car_side",
+    "bg": "storm",
+    "roof": false,
+    "face": "shock",
+    "x": true
+   },
+   "sfx": [
+    "buzz"
+   ]
+  }
+ ],
+ "thumb_shot": {
+  "kind": "car_side",
+  "bg": "storm",
+  "bolt": true,
+  "bolt_at": 0,
+  "face": "shock",
+  "current": true
+ },
+ "ending": {
+  "en": "Have you ever been in a car during a big storm? Tell me in the comments.",
+  "sk": "Zažil si už v aute poriadnu búrku? Napíš to do komentárov."
+ },
+ "post": {
+  "en": {
+   "title": "What happens if lightning hits your car?",
+   "description": "The metal shell carries the current around you into the ground; rubber tires don't protect you. Lightning heats the air to 50,000 °F. Sources: National Weather Service – Lightning and Cars (weather.gov/safety/lightning-cars); NWS – How Hot Is Lightning?; Texas Department of Insurance – Will your car tires keep you safe from a lightning strike?",
+   "hashtags": "#lightning #carsafety #thunderstorm #whatif #shorts"
+  },
+  "sk": {
+   "title": "Čo sa stane, keď do tvojho auta udrie blesk?",
+   "description": "Plech auta vedie prúd okolo teba do zeme, gumené pneumatiky ťa nechránia. Blesk zohreje vzduch asi na 27 700 °C. Zdroje: National Weather Service – Lightning and Cars (weather.gov/safety/lightning-cars); NWS – How Hot Is Lightning?; Texas Department of Insurance – Will your car tires keep you safe from a lightning strike?",
+   "hashtags": "#blesk #burka #auto #zaujimavosti #shorts"
+  }
+ }
+}
