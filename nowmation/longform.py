@@ -116,7 +116,7 @@ def segments(sc):
 
 def build_timeline(script, lang, tmp, preview):
     brand = script.get('brand', 'gni')
-    segs = segments(script); t = 0.15; words = []; voice = []; fx = []; last_scene = None
+    segs = segments(script); t = 0.0; words = []; voice = []; fx = []; last_scene = None
     for i, sg in enumerate(segs):
         sg['start'] = t
         if sg['type'] == 'card':
@@ -196,7 +196,7 @@ def caption(cr, words, t):
 
 def hook_overlay(cr, text, t, dur=2.6):
     if t > dur + 0.4 or not text: return
-    a = ease(t / 0.15) * (1 - ease((t - dur) / 0.4)); k = 0.9 + 0.1 * ease(t / 0.25)
+    a = 1 - ease((t - dur) / 0.4); k = 1.0
     lines = wrap(cr, text.upper(), 104, W * 0.8)
     g = cairo.LinearGradient(0, 0, 0, 200 + 118 * len(lines)); g.add_color_stop_rgba(0, 0, 0, 0, 0.75 * a); g.add_color_stop_rgba(1, 0, 0, 0, 0)
     cr.set_source(g); cr.paint()
@@ -277,6 +277,8 @@ def frame_at(cr, script, segs, words, lang, t, seed, vig, total):
     cr.set_source_surface(vig); cr.paint()
     if sg['type'] == 'scene':
         if i > 0 and u < 0.12: cr.set_source_rgba(0, 0, 0, 0.7 * (1 - u / 0.12)); cr.paint()
+        if sg['sc'].get('counter'):
+            c = sg['sc']['counter']; E.counter(cr, T(c, lang) if (lang in c or 'en' in c) else '', c.get('value', ''), ease(u / 0.4))
         caption(cr, words, t)
         if sg['ch'] < 0: hook_overlay(cr, T(script.get('hook_text') or script['thumb_text'], lang), t)
         chapter_label(cr, script, sg['ch'], lang, 1.0)
