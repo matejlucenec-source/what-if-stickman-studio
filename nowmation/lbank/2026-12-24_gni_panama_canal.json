@@ -1,0 +1,3580 @@
+{
+ "slug": "panama_canal",
+ "kind": "long",
+ "engine": "explainer",
+ "brand": "gni",
+ "date": "2026-12-24",
+ "mood": "wonder",
+ "hook_text": {
+  "en": "Ships climb 26 meters",
+  "sk": "Lode stúpajú 26 metrov"
+ },
+ "thumb_text": {
+  "en": "85 FEET UP?",
+  "sk": "LOĎ NA KOPEC?"
+ },
+ "thumb_scene": [
+  -1,
+  0
+ ],
+ "intro": [
+  {
+   "bg": "ocean",
+   "items": [
+    {
+     "icon": "mountain",
+     "x": 0.5,
+     "y": 0.6,
+     "size": 0.3,
+     "move": "float",
+     "at": -0.1,
+     "color": "green"
+    },
+    {
+     "icon": "water",
+     "x": 0.5,
+     "y": 0.72,
+     "size": 0.5,
+     "move": "float",
+     "at": -0.1,
+     "value": 0.2
+    },
+    {
+     "icon": "ship",
+     "x": 0.5,
+     "y": 0.7,
+     "size": 0.2,
+     "move": "rise",
+     "at": -0.1
+    }
+   ],
+   "text": {
+    "en": "This cargo ship is about to climb over a mountain range.",
+    "sk": "Táto nákladná loď sa chystá prejsť cez hory."
+   },
+   "emph": [
+    "climb",
+    "hory."
+   ]
+  },
+  {
+   "bg": "sky",
+   "items": [
+    {
+     "icon": "lock",
+     "x": 0.27,
+     "y": 0.7,
+     "size": 0.15,
+     "move": "fade_in",
+     "value": 0.0,
+     "value_to": 1.0
+    },
+    {
+     "icon": "lock",
+     "x": 0.5,
+     "y": 0.62,
+     "size": 0.15,
+     "move": "fade_in",
+     "value": 0.1
+    },
+    {
+     "icon": "lock",
+     "x": 0.73,
+     "y": 0.54,
+     "size": 0.15,
+     "move": "fade_in",
+     "value": 0.1
+    },
+    {
+     "icon": "ship",
+     "x": 0.27,
+     "y": 0.6759999999999999,
+     "size": 0.15,
+     "move": "rise"
+    }
+   ],
+   "text": {
+    "en": "It gets lifted twenty-six meters, as high as an eight-story building.",
+    "sk": "Zdvihnú ju o 26 metrov, do výšky osemposchodového domu."
+   },
+   "stat": {
+    "en": "26 m",
+    "sk": "26 m"
+   },
+   "emph": [
+    "twenty-six",
+    "26"
+   ]
+  },
+  {
+   "bg": "navy",
+   "items": [
+    {
+     "icon": "gear",
+     "x": 0.3,
+     "y": 0.45,
+     "size": 0.16,
+     "move": "pop"
+    },
+    {
+     "icon": "cross",
+     "x": 0.3,
+     "y": 0.45,
+     "size": 0.1,
+     "move": "pop",
+     "at": 0.25
+    },
+    {
+     "icon": "water",
+     "x": 0.62,
+     "y": 0.66,
+     "size": 0.24,
+     "move": "grow",
+     "at": 0.45,
+     "value": 0.5
+    },
+    {
+     "icon": "check",
+     "x": 0.62,
+     "y": 0.38,
+     "size": 0.1,
+     "move": "pop",
+     "at": 0.6
+    }
+   ],
+   "text": {
+    "en": "No pumps. No cranes. Just water and gravity.",
+    "sk": "Bez čerpadiel. Bez žeriavov. Len voda a gravitácia."
+   },
+   "emph": [
+    "gravity.",
+    "gravitácia."
+   ]
+  },
+  {
+   "bg": "ocean",
+   "items": [
+    {
+     "icon": "lock",
+     "x": 0.32,
+     "y": 0.6,
+     "size": 0.2,
+     "move": "pop",
+     "value": 1.0,
+     "value_to": 0.0
+    },
+    {
+     "icon": "wave",
+     "x": 0.72,
+     "y": 0.68,
+     "size": 0.18,
+     "move": "grow",
+     "at": 0.3
+    }
+   ],
+   "text": {
+    "en": "And every crossing pours about two hundred million liters of fresh water into the sea.",
+    "sk": "A každý prejazd vyleje do mora asi 200 miliónov litrov sladkej vody."
+   },
+   "arrows": [
+    {
+     "x1": 0.42,
+     "y1": 0.52,
+     "x2": 0.64,
+     "y2": 0.6,
+     "color": "sky",
+     "flow": true,
+     "bend": -0.15,
+     "at": 0.2
+    }
+   ],
+   "stat": {
+    "en": "200,000,000 L",
+    "sk": "200 000 000 l"
+   },
+   "emph": [
+    "two",
+    "hundred",
+    "million",
+    "200"
+   ]
+  },
+  {
+   "bg": "lava",
+   "items": [
+    {
+     "icon": "sun",
+     "x": 0.3,
+     "y": 0.35,
+     "size": 0.2,
+     "move": "pop"
+    },
+    {
+     "icon": "ship",
+     "x": 0.55,
+     "y": 0.62,
+     "size": 0.16,
+     "move": "shake",
+     "at": 0.2
+    },
+    {
+     "icon": "ship",
+     "x": 0.78,
+     "y": 0.62,
+     "size": 0.12,
+     "move": "shake",
+     "at": 0.3
+    },
+    {
+     "icon": "warning",
+     "x": 0.55,
+     "y": 0.38,
+     "size": 0.12,
+     "move": "pop",
+     "at": 0.55
+    }
+   ],
+   "text": {
+    "en": "In 2023 that almost brought the whole canal to a stop. In a minute you'll see how.",
+    "sk": "V roku 2023 to takmer zastavilo celý prieplav. O chvíľu uvidíš, ako."
+   },
+   "emph": [
+    "2023"
+   ]
+  },
+  {
+   "bg": "night",
+   "items": [
+    {
+     "icon": "globe",
+     "x": 0.5,
+     "y": 0.5,
+     "size": 0.3,
+     "move": "grow"
+    },
+    {
+     "icon": "pin",
+     "x": 0.47,
+     "y": 0.48,
+     "size": 0.08,
+     "move": "pop",
+     "at": 0.4,
+     "color": "yellow"
+    }
+   ],
+   "text": {
+    "en": "This is how the Panama Canal really works.",
+    "sk": "Takto naozaj funguje Panamský prieplav."
+   },
+   "emph": [
+    "Panama",
+    "Panamský"
+   ]
+  }
+ ],
+ "intro_title": {
+  "en": "Ships that climb a mountain",
+  "sk": "Lode, ktoré idú cez hory"
+ },
+ "chapters": [
+  {
+   "title": {
+    "en": "Why ships need a shortcut",
+    "sk": "Prečo lode potrebujú skratku"
+   },
+   "scenes": [
+    {
+     "bg": "night",
+     "items": [
+      {
+       "icon": "water",
+       "x": 0.2,
+       "y": 0.68,
+       "size": 0.14,
+       "move": "fade_in",
+       "value": 1.4
+      },
+      {
+       "icon": "tree",
+       "x": 0.47,
+       "y": 0.64,
+       "size": 0.12,
+       "move": "pop"
+      },
+      {
+       "icon": "tree",
+       "x": 0.54,
+       "y": 0.62,
+       "size": 0.1,
+       "move": "pop",
+       "at": 0.1
+      },
+      {
+       "icon": "water",
+       "x": 0.8,
+       "y": 0.68,
+       "size": 0.14,
+       "move": "fade_in",
+       "value": 1.4
+      }
+     ],
+     "text": {
+      "en": "Panama is a thin strip of land between two oceans.",
+      "sk": "Panama je úzky pás zeme medzi dvoma oceánmi."
+     },
+     "ground": 0.66,
+     "ground_color": "#2f5a34",
+     "emph": [
+      "thin",
+      "úzky"
+     ]
+    },
+    {
+     "bg": "ocean",
+     "items": [
+      {
+       "icon": "pin",
+       "x": 0.72,
+       "y": 0.36,
+       "size": 0.07,
+       "move": "pop",
+       "color": "red",
+       "label": {
+        "en": "New York",
+        "sk": "New York"
+       }
+      },
+      {
+       "icon": "pin",
+       "x": 0.28,
+       "y": 0.36,
+       "size": 0.07,
+       "move": "pop",
+       "at": 0.1,
+       "color": "green",
+       "label": {
+        "en": "San Francisco",
+        "sk": "San Francisco"
+       }
+      }
+     ],
+     "text": {
+      "en": "Without a canal, a ship from New York to San Francisco has to sail all the way around South America.",
+      "sk": "Bez prieplavu musí loď z New Yorku do San Francisca oboplávať celú Južnú Ameriku."
+     },
+     "arrows": [
+      {
+       "x1": 0.72,
+       "y1": 0.4,
+       "x2": 0.28,
+       "y2": 0.4,
+       "color": "orange",
+       "flow": true,
+       "bend": -0.55,
+       "at": 0.2
+      }
+     ],
+     "emph": [
+      "around",
+      "oboplávať"
+     ]
+    },
+    {
+     "bg": "sky",
+     "items": [
+      {
+       "icon": "rain",
+       "x": 0.32,
+       "y": 0.48,
+       "size": 0.16,
+       "move": "pop"
+      },
+      {
+       "icon": "ship",
+       "x": 0.55,
+       "y": 0.63,
+       "size": 0.15,
+       "move": "shake",
+       "at": 0.15
+      },
+      {
+       "icon": "wave",
+       "x": 0.78,
+       "y": 0.68,
+       "size": 0.14,
+       "move": "grow",
+       "at": 0.35
+      }
+     ],
+     "text": {
+      "en": "That's about fourteen thousand miles, past stormy Cape Horn.",
+      "sk": "To je vyše 22 000 kilometrov, okolo búrlivého mysu Horn."
+     },
+     "stat": {
+      "en": "14,000 MILES",
+      "sk": "22 000 KM"
+     },
+     "emph": [
+      "fourteen",
+      "22"
+     ]
+    },
+    {
+     "bg": "green",
+     "items": [
+      {
+       "icon": "pin",
+       "x": 0.72,
+       "y": 0.55,
+       "size": 0.07,
+       "move": "pop",
+       "color": "red"
+      },
+      {
+       "icon": "pin",
+       "x": 0.28,
+       "y": 0.55,
+       "size": 0.07,
+       "move": "pop",
+       "color": "green"
+      },
+      {
+       "icon": "ship",
+       "x": 0.5,
+       "y": 0.66,
+       "size": 0.12,
+       "move": "right_to_left",
+       "at": 0.2
+      }
+     ],
+     "text": {
+      "en": "Through Panama, the same trip is about six thousand miles.",
+      "sk": "Cez Panamu je tá istá cesta dlhá asi 9 700 kilometrov."
+     },
+     "arrows": [
+      {
+       "x1": 0.7,
+       "y1": 0.5,
+       "x2": 0.3,
+       "y2": 0.5,
+       "color": "green",
+       "flow": true,
+       "bend": 0.08,
+       "at": 0.1
+      }
+     ],
+     "stat": {
+      "en": "6,000 MILES",
+      "sk": "9 700 KM"
+     },
+     "emph": [
+      "six",
+      "9"
+     ]
+    },
+    {
+     "bg": "navy",
+     "items": [
+      {
+       "icon": "calendar",
+       "x": 0.32,
+       "y": 0.5,
+       "size": 0.18,
+       "move": "pop"
+      },
+      {
+       "icon": "fire",
+       "x": 0.68,
+       "y": 0.6,
+       "size": 0.16,
+       "move": "pop",
+       "at": 0.4
+      }
+     ],
+     "text": {
+      "en": "That saves about eight thousand miles. Weeks of sailing, and a lot of fuel.",
+      "sk": "Ušetrí to zhruba 13 000 kilometrov. Týždne plavby a veľa paliva."
+     },
+     "stat": {
+      "en": "−8,000 MILES",
+      "sk": "−13 000 KM"
+     },
+     "emph": [
+      "saves",
+      "Ušetrí"
+     ]
+    },
+    {
+     "bg": "green",
+     "items": [
+      {
+       "icon": "mountain",
+       "x": 0.5,
+       "y": 0.66,
+       "size": 0.3,
+       "move": "grow",
+       "color": "green"
+      },
+      {
+       "icon": "ship",
+       "x": 0.2,
+       "y": 0.66,
+       "size": 0.11,
+       "move": "left_to_right"
+      },
+      {
+       "icon": "question",
+       "x": 0.5,
+       "y": 0.3,
+       "size": 0.09,
+       "move": "pop",
+       "at": 0.55
+      }
+     ],
+     "text": {
+      "en": "But there's a problem. Panama isn't flat.",
+      "sk": "Lenže je tu problém. Panama nie je rovina."
+     },
+     "emph": [
+      "flat.",
+      "rovina."
+     ]
+    },
+    {
+     "bg": "sand",
+     "items": [
+      {
+       "icon": "mountain",
+       "x": 0.3,
+       "y": 0.66,
+       "size": 0.2,
+       "move": "rise",
+       "color": "green"
+      },
+      {
+       "icon": "mountain",
+       "x": 0.55,
+       "y": 0.66,
+       "size": 0.24,
+       "move": "rise",
+       "at": 0.15,
+       "color": "#3a7d44"
+      },
+      {
+       "icon": "mountain",
+       "x": 0.78,
+       "y": 0.66,
+       "size": 0.18,
+       "move": "rise",
+       "at": 0.3,
+       "color": "green"
+      }
+     ],
+     "text": {
+      "en": "Hills run right through the middle of the country.",
+      "sk": "Stredom krajiny sa tiahnu kopce."
+     },
+     "ground": 0.66,
+     "ground_color": "#4a3a22",
+     "emph": [
+      "Hills",
+      "kopce."
+     ]
+    },
+    {
+     "bg": "lava",
+     "items": [
+      {
+       "icon": "people",
+       "x": 0.5,
+       "y": 0.66,
+       "size": 0.16,
+       "move": "fade_in",
+       "value": 5
+      },
+      {
+       "icon": "mountain",
+       "x": 0.82,
+       "y": 0.66,
+       "size": 0.14,
+       "move": "pop",
+       "color": "brown"
+      }
+     ],
+     "text": {
+      "en": "France tried to dig a canal here in the eighteen eighties.",
+      "sk": "Francúzi sa tu pokúsili vykopať prieplav už v osemdesiatych rokoch devätnásteho storočia."
+     },
+     "chip": {
+      "en": "1880s",
+      "sk": "1880 – 1889"
+     },
+     "ground": 0.66,
+     "ground_color": "#3a2414",
+     "emph": [
+      "France",
+      "Francúzi"
+     ]
+    },
+    {
+     "bg": "purple",
+     "items": [
+      {
+       "icon": "virus",
+       "x": 0.32,
+       "y": 0.45,
+       "size": 0.16,
+       "move": "pop"
+      },
+      {
+       "icon": "bacteria",
+       "x": 0.66,
+       "y": 0.5,
+       "size": 0.2,
+       "move": "pop",
+       "at": 0.25,
+       "color": "yellow"
+      },
+      {
+       "icon": "virus",
+       "x": 0.5,
+       "y": 0.32,
+       "size": 0.09,
+       "move": "pop",
+       "at": 0.45,
+       "color": "red"
+      }
+     ],
+     "text": {
+      "en": "Malaria and yellow fever swept through the work camps.",
+      "sk": "Tábory robotníkov zasiahla malária a žltá zimnica."
+     },
+     "emph": [
+      "Malaria",
+      "malária"
+     ]
+    },
+    {
+     "bg": "night",
+     "items": [
+      {
+       "icon": "people",
+       "x": 0.5,
+       "y": 0.66,
+       "size": 0.16,
+       "move": "fade_out",
+       "value": 7
+      },
+      {
+       "icon": "cross",
+       "x": 0.5,
+       "y": 0.45,
+       "size": 0.12,
+       "move": "pop",
+       "at": 0.6
+      }
+     ],
+     "text": {
+      "en": "More than twenty thousand workers died, and the project collapsed.",
+      "sk": "Zomrelo vyše 20 000 robotníkov a projekt skrachoval."
+     },
+     "stat": {
+      "en": "20,000+",
+      "sk": "20 000+"
+     },
+     "emph": [
+      "twenty",
+      "20"
+     ]
+    },
+    {
+     "bg": "sky",
+     "items": [
+      {
+       "icon": "calendar",
+       "x": 0.25,
+       "y": 0.48,
+       "size": 0.16,
+       "move": "pop"
+      },
+      {
+       "icon": "ship",
+       "x": 0.62,
+       "y": 0.66,
+       "size": 0.16,
+       "move": "left_to_right",
+       "at": 0.3
+      },
+      {
+       "icon": "check",
+       "x": 0.8,
+       "y": 0.36,
+       "size": 0.09,
+       "move": "pop",
+       "at": 0.75
+      }
+     ],
+     "text": {
+      "en": "The United States took over, and on August fifteenth, nineteen fourteen, the first ship sailed through.",
+      "sk": "Potom stavbu prevzali Spojené štáty a 15. augusta 1914 prieplavom preplávala prvá loď."
+     },
+     "chip": {
+      "en": "August 15, 1914",
+      "sk": "15. 8. 1914"
+     },
+     "emph": [
+      "1914",
+      "nineteen"
+     ]
+    },
+    {
+     "bg": "ocean",
+     "items": [
+      {
+       "icon": "mountain",
+       "x": 0.5,
+       "y": 0.7,
+       "size": 0.2,
+       "move": "fade_in",
+       "color": "green"
+      },
+      {
+       "icon": "ship",
+       "x": 0.5,
+       "y": 0.55,
+       "size": 0.13,
+       "move": "rise",
+       "at": 0.3
+      }
+     ],
+     "text": {
+      "en": "Their trick was not to dig through the hills, but to lift the ships over them.",
+      "sk": "Ich trik: neprekopať sa cez kopce, ale zdvihnúť lode ponad ne."
+     },
+     "arrows": [
+      {
+       "x1": 0.3,
+       "y1": 0.62,
+       "x2": 0.45,
+       "y2": 0.36,
+       "color": "yellow",
+       "flow": true,
+       "bend": -0.2,
+       "at": 0.25
+      },
+      {
+       "x1": 0.55,
+       "y1": 0.36,
+       "x2": 0.7,
+       "y2": 0.62,
+       "color": "yellow",
+       "flow": true,
+       "bend": -0.2,
+       "at": 0.55
+      }
+     ],
+     "emph": [
+      "lift",
+      "zdvihnúť."
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "A staircase made of water",
+    "sk": "Schodisko z vody"
+   },
+   "scenes": [
+    {
+     "bg": "green",
+     "items": [
+      {
+       "icon": "dam",
+       "x": 0.55,
+       "y": 0.68,
+       "size": 0.3,
+       "move": "grow"
+      },
+      {
+       "icon": "gear",
+       "x": 0.82,
+       "y": 0.38,
+       "size": 0.1,
+       "move": "pop",
+       "at": 0.4
+      }
+     ],
+     "text": {
+      "en": "First, engineers built a huge dam across the Chagres River.",
+      "sk": "Najprv inžinieri postavili cez rieku Chagres obrovskú priehradu."
+     },
+     "ground": 0.68,
+     "ground_color": "#2f4a2a",
+     "emph": [
+      "dam",
+      "priehradu."
+     ]
+    },
+    {
+     "bg": "ocean",
+     "items": [
+      {
+       "icon": "tree",
+       "x": 0.25,
+       "y": 0.62,
+       "size": 0.12,
+       "move": "sink",
+       "at": 0.3
+      },
+      {
+       "icon": "tree",
+       "x": 0.7,
+       "y": 0.6,
+       "size": 0.12,
+       "move": "sink",
+       "at": 0.4
+      },
+      {
+       "icon": "water",
+       "x": 0.5,
+       "y": 0.74,
+       "size": 0.4,
+       "move": "pop",
+       "value": 0.05,
+       "value_to": 0.75
+      }
+     ],
+     "text": {
+      "en": "The river backed up and flooded a whole valley. That's how Gatun Lake was born.",
+      "sk": "Rieka sa vzdula a zaplavila celé údolie. Tak vzniklo jazero Gatún."
+     },
+     "emph": [
+      "Gatun",
+      "Gatún."
+     ]
+    },
+    {
+     "bg": "sky",
+     "items": [
+      {
+       "icon": "water",
+       "x": 0.5,
+       "y": 0.72,
+       "size": 0.42,
+       "move": "fade_in",
+       "value": 0.35
+      },
+      {
+       "icon": "boat",
+       "x": 0.35,
+       "y": 0.62,
+       "size": 0.07,
+       "move": "left_to_right"
+      },
+      {
+       "icon": "tree",
+       "x": 0.85,
+       "y": 0.66,
+       "size": 0.1,
+       "move": "pop"
+      }
+     ],
+     "text": {
+      "en": "It covers about one hundred sixty-three square miles.",
+      "sk": "Má rozlohu asi 422 štvorcových kilometrov."
+     },
+     "stat": {
+      "en": "163 SQ MI",
+      "sk": "422 KM²"
+     },
+     "emph": [
+      "square",
+      "štvorcových"
+     ]
+    },
+    {
+     "bg": "navy",
+     "items": [
+      {
+       "icon": "water",
+       "x": 0.66,
+       "y": 0.52,
+       "size": 0.2,
+       "move": "fade_in",
+       "value": 0.5
+      },
+      {
+       "icon": "wave",
+       "x": 0.25,
+       "y": 0.74,
+       "size": 0.12,
+       "move": "pop"
+      }
+     ],
+     "text": {
+      "en": "Its surface sits about twenty-six meters, or eighty-five feet, above the sea.",
+      "sk": "Hladina jazera je asi 26 metrov nad morom."
+     },
+     "arrows": [
+      {
+       "x1": 0.4,
+       "y1": 0.72,
+       "x2": 0.4,
+       "y2": 0.46,
+       "color": "yellow",
+       "flow": false,
+       "bend": 0.0,
+       "label": {
+        "en": "85 ft",
+        "sk": "26 m"
+       }
+      }
+     ],
+     "stat": {
+      "en": "+26 m",
+      "sk": "+26 m"
+     },
+     "emph": [
+      "twenty-six",
+      "26"
+     ]
+    },
+    {
+     "bg": "green",
+     "items": [
+      {
+       "icon": "water",
+       "x": 0.5,
+       "y": 0.6,
+       "size": 0.38,
+       "move": "fade_in",
+       "value": 0.25
+      },
+      {
+       "icon": "ship",
+       "x": 0.5,
+       "y": 0.51,
+       "size": 0.13,
+       "move": "left_to_right"
+      },
+      {
+       "icon": "wave",
+       "x": 0.15,
+       "y": 0.74,
+       "size": 0.08,
+       "move": "pop"
+      }
+     ],
+     "text": {
+      "en": "So for most of the trip, ships sail at lake level, high above the ocean.",
+      "sk": "Väčšinu cesty tak lode plávajú vo výške jazera, vysoko nad oceánom."
+     },
+     "emph": [
+      "lake",
+      "jazera,"
+     ]
+    },
+    {
+     "bg": "sand",
+     "items": [
+      {
+       "icon": "mountain",
+       "x": 0.27,
+       "y": 0.68,
+       "size": 0.2,
+       "move": "fade_in",
+       "color": "brown"
+      },
+      {
+       "icon": "mountain",
+       "x": 0.73,
+       "y": 0.68,
+       "size": 0.2,
+       "move": "fade_in",
+       "color": "brown"
+      },
+      {
+       "icon": "ship",
+       "x": 0.5,
+       "y": 0.66,
+       "size": 0.12,
+       "move": "pop",
+       "at": 0.5
+      }
+     ],
+     "text": {
+      "en": "Where the hills were too high, workers cut a deep trench through them: the Culebra Cut.",
+      "sk": "Kde boli kopce príliš vysoké, vykopali cez ne hlboký zárez. Volá sa Culebra."
+     },
+     "arrows": [
+      {
+       "x1": 0.5,
+       "y1": 0.36,
+       "x2": 0.5,
+       "y2": 0.56,
+       "color": "yellow",
+       "flow": true,
+       "bend": 0.0,
+       "at": 0.2
+      }
+     ],
+     "ground": 0.68,
+     "ground_color": "#4a3a22",
+     "emph": [
+      "Culebra"
+     ]
+    },
+    {
+     "bg": "navy",
+     "items": [
+      {
+       "icon": "lock",
+       "x": 0.5,
+       "y": 0.66,
+       "size": 0.22,
+       "move": "grow",
+       "value": 0.4
+      },
+      {
+       "icon": "question",
+       "x": 0.5,
+       "y": 0.32,
+       "size": 0.1,
+       "move": "pop",
+       "at": 0.2
+      }
+     ],
+     "text": {
+      "en": "But how does a ship get up to the lake, and back down again? With locks.",
+      "sk": "Ako sa však loď dostane hore na jazero a potom zase dole? Pomocou plavebných komôr."
+     },
+     "emph": [
+      "locks.",
+      "komôr."
+     ]
+    },
+    {
+     "bg": "sky",
+     "items": [
+      {
+       "icon": "lock",
+       "x": 0.27,
+       "y": 0.7,
+       "size": 0.15,
+       "move": "fade_in",
+       "value": 0.1
+      },
+      {
+       "icon": "lock",
+       "x": 0.5,
+       "y": 0.62,
+       "size": 0.15,
+       "move": "fade_in",
+       "value": 0.1
+      },
+      {
+       "icon": "lock",
+       "x": 0.73,
+       "y": 0.54,
+       "size": 0.15,
+       "move": "fade_in",
+       "value": 0.1
+      },
+      {
+       "icon": "ship",
+       "x": 0.27,
+       "y": 0.6759999999999999,
+       "size": 0.15,
+       "move": "float"
+      },
+      {
+       "icon": "check",
+       "x": 0.27,
+       "y": 0.38,
+       "size": 0.06,
+       "move": "pop",
+       "at": 0.3
+      },
+      {
+       "icon": "check",
+       "x": 0.5,
+       "y": 0.3,
+       "size": 0.06,
+       "move": "pop",
+       "at": 0.45
+      },
+      {
+       "icon": "check",
+       "x": 0.73,
+       "y": 0.22,
+       "size": 0.06,
+       "move": "pop",
+       "at": 0.6
+      }
+     ],
+     "text": {
+      "en": "On the Atlantic side, the Gatun Locks are three steps, like a staircase made of water.",
+      "sk": "Na atlantickej strane sú komory Gatún. Tri schody, ako schodisko z vody."
+     },
+     "emph": [
+      "three",
+      "Tri"
+     ]
+    },
+    {
+     "bg": "purple",
+     "items": [
+      {
+       "icon": "lock",
+       "x": 0.27,
+       "y": 0.54,
+       "size": 0.15,
+       "move": "pop",
+       "value": 0.9,
+       "label": {
+        "en": "Pedro Miguel",
+        "sk": "Pedro Miguel"
+       }
+      },
+      {
+       "icon": "lock",
+       "x": 0.5,
+       "y": 0.62,
+       "size": 0.15,
+       "move": "pop",
+       "at": 0.3,
+       "value": 0.5
+      },
+      {
+       "icon": "lock",
+       "x": 0.73,
+       "y": 0.7,
+       "size": 0.15,
+       "move": "pop",
+       "at": 0.45,
+       "value": 0.1
+      }
+     ],
+     "text": {
+      "en": "On the Pacific side there are three more: one at Pedro Miguel and two at Miraflores.",
+      "sk": "Na tichomorskej strane sú ďalšie tri schody: jeden v Pedro Miguel a dva v Miraflores."
+     },
+     "emph": [
+      "Pacific",
+      "tichomorskej"
+     ]
+    },
+    {
+     "bg": "ocean",
+     "items": [
+      {
+       "icon": "lock",
+       "x": 0.5,
+       "y": 0.68,
+       "size": 0.3,
+       "move": "grow",
+       "value": 0.6
+      }
+     ],
+     "text": {
+      "en": "Each original chamber is about three hundred twenty meters long and thirty-three and a half meters wide.",
+      "sk": "Každá pôvodná komora je dlhá asi 320 metrov a široká 33,5 metra."
+     },
+     "arrows": [
+      {
+       "x1": 0.17,
+       "y1": 0.42,
+       "x2": 0.83,
+       "y2": 0.42,
+       "color": "yellow",
+       "flow": false,
+       "bend": 0.0,
+       "label": {
+        "en": "320 m",
+        "sk": "320 m"
+       }
+      }
+     ],
+     "emph": [
+      "three",
+      "320"
+     ]
+    },
+    {
+     "bg": "navy",
+     "items": [
+      {
+       "icon": "lock",
+       "x": 0.5,
+       "y": 0.48,
+       "size": 0.18,
+       "move": "pop",
+       "value": 0.9
+      },
+      {
+       "icon": "lock",
+       "x": 0.5,
+       "y": 0.72,
+       "size": 0.18,
+       "move": "pop",
+       "at": 0.15,
+       "value": 0.2
+      },
+      {
+       "icon": "ship",
+       "x": 0.5,
+       "y": 0.455,
+       "size": 0.14,
+       "move": "float",
+       "at": 0.3
+      },
+      {
+       "icon": "ship",
+       "x": 0.5,
+       "y": 0.71,
+       "size": 0.14,
+       "move": "float",
+       "at": 0.4
+      }
+     ],
+     "text": {
+      "en": "And every step has two lanes, so ships can go up and down at the same time.",
+      "sk": "A každý schod má dva pruhy, takže lode môžu ísť hore aj dole naraz."
+     },
+     "emph": [
+      "two",
+      "dva"
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "How a ship climbs",
+    "sk": "Ako loď vystúpi hore"
+   },
+   "scenes": [
+    {
+     "bg": "sky",
+     "items": [
+      {
+       "icon": "lock",
+       "x": 0.6,
+       "y": 0.66,
+       "size": 0.16,
+       "move": "fade_in",
+       "value": 0.0
+      },
+      {
+       "icon": "ship",
+       "x": 0.6,
+       "y": 0.637,
+       "size": 0.16,
+       "move": "pop",
+       "at": 0.35
+      }
+     ],
+     "text": {
+      "en": "A ship sails into the lowest chamber.",
+      "sk": "Loď vpláva do najnižšej komory."
+     },
+     "arrows": [
+      {
+       "x1": 0.2,
+       "y1": 0.6,
+       "x2": 0.45,
+       "y2": 0.6,
+       "color": "yellow",
+       "flow": true,
+       "bend": 0.0,
+       "at": 0.05
+      }
+     ],
+     "emph": [
+      "lowest",
+      "najnižšej"
+     ]
+    },
+    {
+     "bg": "navy",
+     "items": [
+      {
+       "icon": "lock",
+       "x": 0.5,
+       "y": 0.66,
+       "size": 0.2,
+       "move": "fade_in",
+       "value": 0.0
+      },
+      {
+       "icon": "ship",
+       "x": 0.5,
+       "y": 0.637,
+       "size": 0.16,
+       "move": "float"
+      },
+      {
+       "icon": "shield",
+       "x": 0.3,
+       "y": 0.58,
+       "size": 0.12,
+       "move": "pop",
+       "at": 0.3,
+       "color": "grey"
+      }
+     ],
+     "text": {
+      "en": "Behind it, giant steel gates swing shut.",
+      "sk": "Za ňou sa zavrú obrovské oceľové vráta."
+     },
+     "emph": [
+      "gates",
+      "vráta."
+     ]
+    },
+    {
+     "bg": "purple",
+     "items": [
+      {
+       "icon": "shield",
+       "x": 0.3,
+       "y": 0.5,
+       "size": 0.14,
+       "move": "pop",
+       "color": "grey"
+      },
+      {
+       "icon": "shield",
+       "x": 0.5,
+       "y": 0.5,
+       "size": 0.14,
+       "move": "pop",
+       "at": 0.1,
+       "color": "grey"
+      },
+      {
+       "icon": "shield",
+       "x": 0.7,
+       "y": 0.5,
+       "size": 0.14,
+       "move": "pop",
+       "at": 0.2,
+       "color": "grey"
+      }
+     ],
+     "text": {
+      "en": "The old locks have forty-six of these gates.",
+      "sk": "Pôvodné komory majú spolu 46 takýchto vrát."
+     },
+     "stat": {
+      "en": "46",
+      "sk": "46"
+     },
+     "emph": [
+      "forty-six",
+      "46"
+     ]
+    },
+    {
+     "bg": "ocean",
+     "items": [
+      {
+       "icon": "water",
+       "x": 0.8,
+       "y": 0.5,
+       "size": 0.14,
+       "move": "fade_in",
+       "value": 1.2
+      },
+      {
+       "icon": "lock",
+       "x": 0.42,
+       "y": 0.68,
+       "size": 0.2,
+       "move": "fade_in",
+       "value": 0.0,
+       "value_to": 0.5
+      }
+     ],
+     "text": {
+      "en": "Then valves open, and water from the higher level pours in.",
+      "sk": "Potom sa otvoria ventily a dnu sa začne valiť voda z vyššieho schodu."
+     },
+     "arrows": [
+      {
+       "x1": 0.74,
+       "y1": 0.45,
+       "x2": 0.5,
+       "y2": 0.62,
+       "color": "sky",
+       "flow": true,
+       "bend": 0.15,
+       "at": 0.15
+      }
+     ],
+     "emph": [
+      "pours",
+      "valí"
+     ]
+    },
+    {
+     "bg": "night",
+     "items": [
+      {
+       "icon": "pipe",
+       "x": 0.5,
+       "y": 0.5,
+       "size": 0.3,
+       "move": "grow"
+      },
+      {
+       "icon": "magnifier",
+       "x": 0.8,
+       "y": 0.32,
+       "size": 0.1,
+       "move": "pop",
+       "at": 0.4
+      }
+     ],
+     "text": {
+      "en": "It runs through tunnels inside the walls, about eighteen feet wide.",
+      "sk": "Tečie tunelmi v stenách, ktoré sú široké asi 5,5 metra."
+     },
+     "stat": {
+      "en": "18 ft",
+      "sk": "5,5 m"
+     },
+     "emph": [
+      "tunnels",
+      "tunelmi"
+     ]
+    },
+    {
+     "bg": "ocean",
+     "items": [
+      {
+       "icon": "lock",
+       "x": 0.5,
+       "y": 0.66,
+       "size": 0.16,
+       "move": "pop",
+       "at": 0.1,
+       "value": 0.0,
+       "value_to": 1.0
+      },
+      {
+       "icon": "ship",
+       "x": 0.5,
+       "y": 0.637,
+       "size": 0.16,
+       "move": "rise",
+       "at": 0.1
+      },
+      {
+       "icon": "water",
+       "x": 0.5,
+       "y": 0.74,
+       "size": 0.12,
+       "move": "pop",
+       "value": 0.08
+      }
+     ],
+     "text": {
+      "en": "It comes up through holes in the floor, so the ship rises smoothly instead of being tossed around.",
+      "sk": "Do komory prúdi cez otvory v dne, takže loď stúpa pokojne a voda ňou nehádže."
+     },
+     "arrows": [
+      {
+       "x1": 0.38,
+       "y1": 0.74,
+       "x2": 0.38,
+       "y2": 0.62,
+       "color": "sky",
+       "flow": true,
+       "bend": 0.0,
+       "at": 0.1
+      },
+      {
+       "x1": 0.62,
+       "y1": 0.74,
+       "x2": 0.62,
+       "y2": 0.62,
+       "color": "sky",
+       "flow": true,
+       "bend": 0.0,
+       "at": 0.2
+      }
+     ],
+     "emph": [
+      "smoothly",
+      "pokojne"
+     ]
+    },
+    {
+     "bg": "green",
+     "items": [
+      {
+       "icon": "water",
+       "x": 0.25,
+       "y": 0.48,
+       "size": 0.12,
+       "move": "fade_in",
+       "value": 1.0
+      },
+      {
+       "icon": "lock",
+       "x": 0.62,
+       "y": 0.66,
+       "size": 0.16,
+       "move": "pop",
+       "at": 0.15,
+       "value": 0.2,
+       "value_to": 1.0
+      },
+      {
+       "icon": "ship",
+       "x": 0.62,
+       "y": 0.637,
+       "size": 0.16,
+       "move": "rise",
+       "at": 0.15
+      }
+     ],
+     "text": {
+      "en": "No pumps at all. Gravity does the work.",
+      "sk": "Žiadne čerpadlá. Všetku prácu robí gravitácia."
+     },
+     "arrows": [
+      {
+       "x1": 0.3,
+       "y1": 0.42,
+       "x2": 0.52,
+       "y2": 0.58,
+       "color": "yellow",
+       "flow": true,
+       "bend": 0.2,
+       "at": 0.1,
+       "label": {
+        "en": "gravity",
+        "sk": "gravitácia"
+       }
+      }
+     ],
+     "emph": [
+      "Gravity",
+      "gravitácia."
+     ]
+    },
+    {
+     "bg": "navy",
+     "items": [
+      {
+       "icon": "clock",
+       "x": 0.3,
+       "y": 0.5,
+       "size": 0.18,
+       "move": "pop"
+      },
+      {
+       "icon": "lock",
+       "x": 0.65,
+       "y": 0.66,
+       "size": 0.18,
+       "move": "fade_in",
+       "value": 0.0,
+       "value_to": 1.0
+      }
+     ],
+     "text": {
+      "en": "A chamber can fill in about eight to ten minutes.",
+      "sk": "Komora sa dokáže naplniť asi za 8 až 10 minút."
+     },
+     "stat": {
+      "en": "8–10 MIN",
+      "sk": "8 – 10 MIN"
+     },
+     "emph": [
+      "eight",
+      "8"
+     ]
+    },
+    {
+     "bg": "sky",
+     "items": [
+      {
+       "icon": "lock",
+       "x": 0.27,
+       "y": 0.7,
+       "size": 0.15,
+       "move": "fade_in",
+       "value": 0.9
+      },
+      {
+       "icon": "lock",
+       "x": 0.5,
+       "y": 0.62,
+       "size": 0.15,
+       "move": "fade_in",
+       "value": 0.1
+      },
+      {
+       "icon": "lock",
+       "x": 0.73,
+       "y": 0.54,
+       "size": 0.15,
+       "move": "fade_in",
+       "value": 0.1
+      },
+      {
+       "icon": "ship",
+       "x": 0.5,
+       "y": 0.596,
+       "size": 0.15,
+       "move": "float"
+      },
+      {
+       "icon": "check",
+       "x": 0.5,
+       "y": 0.33,
+       "size": 0.06,
+       "move": "pop",
+       "at": 0.6
+      }
+     ],
+     "text": {
+      "en": "When the water is level with the next chamber, the gates open, and the ship moves up one step.",
+      "sk": "Keď je voda v rovnakej výške ako v ďalšej komore, vráta sa otvoria a loď sa posunie o schod vyššie."
+     },
+     "emph": [
+      "step.",
+      "schod"
+     ],
+     "arrows": [
+      {
+       "x1": 0.32,
+       "y1": 0.6,
+       "x2": 0.45,
+       "y2": 0.55,
+       "color": "yellow",
+       "flow": true,
+       "bend": 0.0,
+       "at": 0.5
+      }
+     ]
+    },
+    {
+     "bg": "green",
+     "items": [
+      {
+       "icon": "water",
+       "x": 0.62,
+       "y": 0.5,
+       "size": 0.25,
+       "move": "fade_in",
+       "value": 0.3
+      },
+      {
+       "icon": "ship",
+       "x": 0.62,
+       "y": 0.455,
+       "size": 0.13,
+       "move": "float"
+      },
+      {
+       "icon": "wave",
+       "x": 0.2,
+       "y": 0.76,
+       "size": 0.1,
+       "move": "pop",
+       "at": 0.3
+      }
+     ],
+     "text": {
+      "en": "Three steps later, it's floating on a lake, twenty-six meters above the ocean it just left.",
+      "sk": "O tri schody neskôr pláva po jazere, 26 metrov nad oceánom, z ktorého práve vyplávala."
+     },
+     "arrows": [
+      {
+       "x1": 0.25,
+       "y1": 0.7,
+       "x2": 0.25,
+       "y2": 0.45,
+       "color": "yellow",
+       "flow": false,
+       "bend": 0.0,
+       "at": 0.3
+      }
+     ],
+     "stat": {
+      "en": "+26 m",
+      "sk": "+26 m"
+     },
+     "emph": [
+      "floating",
+      "pláva"
+     ]
+    },
+    {
+     "bg": "ocean",
+     "items": [
+      {
+       "icon": "lock",
+       "x": 0.42,
+       "y": 0.62,
+       "size": 0.16,
+       "move": "pop",
+       "value": 1.0,
+       "value_to": 0.0
+      },
+      {
+       "icon": "ship",
+       "x": 0.42,
+       "y": 0.474,
+       "size": 0.16,
+       "move": "sink"
+      },
+      {
+       "icon": "wave",
+       "x": 0.78,
+       "y": 0.7,
+       "size": 0.12,
+       "move": "pop",
+       "at": 0.4
+      }
+     ],
+     "text": {
+      "en": "On the other side it all runs in reverse. Water drains out, and the ship sinks back down to the sea.",
+      "sk": "Na druhej strane to ide naopak. Voda vytečie a loď klesne späť k moru."
+     },
+     "arrows": [
+      {
+       "x1": 0.52,
+       "y1": 0.6,
+       "x2": 0.7,
+       "y2": 0.66,
+       "color": "sky",
+       "flow": true,
+       "bend": 0.0,
+       "at": 0.3
+      }
+     ],
+     "emph": [
+      "reverse.",
+      "naopak."
+     ]
+    },
+    {
+     "bg": "night",
+     "items": [
+      {
+       "icon": "clock",
+       "x": 0.3,
+       "y": 0.52,
+       "size": 0.18,
+       "move": "pop"
+      },
+      {
+       "icon": "ship",
+       "x": 0.65,
+       "y": 0.64,
+       "size": 0.14,
+       "move": "left_to_right",
+       "at": 0.1
+      }
+     ],
+     "text": {
+      "en": "The whole crossing, about fifty miles, takes eight to ten hours.",
+      "sk": "Celá cesta, asi 80 kilometrov, trvá 8 až 10 hodín."
+     },
+     "stat": {
+      "en": "8–10 HOURS",
+      "sk": "8 – 10 HODÍN"
+     },
+     "emph": [
+      "hours.",
+      "hodín."
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Mules, money and a swimmer",
+    "sk": "Mulice, peniaze a plavec"
+   },
+   "scenes": [
+    {
+     "bg": "sand",
+     "items": [
+      {
+       "icon": "train",
+       "x": 0.5,
+       "y": 0.66,
+       "size": 0.16,
+       "move": "pop"
+      },
+      {
+       "icon": "bulb",
+       "x": 0.78,
+       "y": 0.4,
+       "size": 0.1,
+       "move": "pop",
+       "at": 0.4
+      }
+     ],
+     "text": {
+      "en": "In the old locks, the ship gets help from small electric locomotives on tracks.",
+      "sk": "V starých komorách lodi pomáhajú malé elektrické lokomotívy na koľajniciach."
+     },
+     "ground": 0.67,
+     "ground_color": "#3a3a3a",
+     "emph": [
+      "locomotives",
+      "lokomotívy"
+     ]
+    },
+    {
+     "bg": "green",
+     "items": [
+      {
+       "icon": "train",
+       "x": 0.5,
+       "y": 0.6,
+       "size": 0.2,
+       "move": "pop",
+       "color": "grey"
+      },
+      {
+       "icon": "question",
+       "x": 0.5,
+       "y": 0.32,
+       "size": 0.08,
+       "move": "pop",
+       "at": 0.3
+      }
+     ],
+     "text": {
+      "en": "Everyone calls them mules.",
+      "sk": "Prezývajú ich mulice."
+     },
+     "ground": 0.62,
+     "ground_color": "#2b3a2a",
+     "emph": [
+      "mules.",
+      "mulice."
+     ]
+    },
+    {
+     "bg": "ocean",
+     "items": [
+      {
+       "icon": "lock",
+       "x": 0.5,
+       "y": 0.66,
+       "size": 0.2,
+       "move": "fade_in",
+       "value": 0.5
+      },
+      {
+       "icon": "ship",
+       "x": 0.5,
+       "y": 0.6,
+       "size": 0.16,
+       "move": "float"
+      },
+      {
+       "icon": "train",
+       "x": 0.15,
+       "y": 0.5,
+       "size": 0.07,
+       "move": "pop",
+       "at": 0.2,
+       "color": "grey"
+      },
+      {
+       "icon": "train",
+       "x": 0.85,
+       "y": 0.5,
+       "size": 0.07,
+       "move": "pop",
+       "at": 0.3,
+       "color": "grey"
+      }
+     ],
+     "text": {
+      "en": "The ship moves on its own engines. The mules hold it with steel cables, keep it centered and help it brake.",
+      "sk": "Loď ide na vlastné motory. Mulice ju držia oceľovými lanami v strede komory a pomáhajú jej brzdiť."
+     },
+     "arrows": [
+      {
+       "x1": 0.2,
+       "y1": 0.48,
+       "x2": 0.4,
+       "y2": 0.56,
+       "color": "white",
+       "flow": false,
+       "bend": 0.0,
+       "at": 0.4
+      },
+      {
+       "x1": 0.8,
+       "y1": 0.48,
+       "x2": 0.6,
+       "y2": 0.56,
+       "color": "white",
+       "flow": false,
+       "bend": 0.0,
+       "at": 0.45
+      }
+     ],
+     "emph": [
+      "centered",
+      "strede"
+     ]
+    },
+    {
+     "bg": "navy",
+     "items": [
+      {
+       "icon": "ship",
+       "x": 0.5,
+       "y": 0.56,
+       "size": 0.2,
+       "move": "pop"
+      },
+      {
+       "icon": "train",
+       "x": 0.2,
+       "y": 0.42,
+       "size": 0.05,
+       "move": "pop",
+       "at": 0.1,
+       "color": "grey"
+      },
+      {
+       "icon": "train",
+       "x": 0.36,
+       "y": 0.42,
+       "size": 0.05,
+       "move": "pop",
+       "at": 0.15000000000000002,
+       "color": "grey"
+      },
+      {
+       "icon": "train",
+       "x": 0.64,
+       "y": 0.42,
+       "size": 0.05,
+       "move": "pop",
+       "at": 0.2,
+       "color": "grey"
+      },
+      {
+       "icon": "train",
+       "x": 0.8,
+       "y": 0.42,
+       "size": 0.05,
+       "move": "pop",
+       "at": 0.25,
+       "color": "grey"
+      },
+      {
+       "icon": "train",
+       "x": 0.2,
+       "y": 0.72,
+       "size": 0.05,
+       "move": "pop",
+       "at": 0.30000000000000004,
+       "color": "grey"
+      },
+      {
+       "icon": "train",
+       "x": 0.36,
+       "y": 0.72,
+       "size": 0.05,
+       "move": "pop",
+       "at": 0.35,
+       "color": "grey"
+      },
+      {
+       "icon": "train",
+       "x": 0.64,
+       "y": 0.72,
+       "size": 0.05,
+       "move": "pop",
+       "at": 0.4,
+       "color": "grey"
+      },
+      {
+       "icon": "train",
+       "x": 0.8,
+       "y": 0.72,
+       "size": 0.05,
+       "move": "pop",
+       "at": 0.45000000000000007,
+       "color": "grey"
+      }
+     ],
+     "text": {
+      "en": "A big ship gets eight of them, four on each side.",
+      "sk": "Veľká loď ich dostane osem, štyri z každej strany."
+     },
+     "stat": {
+      "en": "8",
+      "sk": "8"
+     },
+     "emph": [
+      "eight",
+      "osem,"
+     ]
+    },
+    {
+     "bg": "purple",
+     "items": [
+      {
+       "icon": "train",
+       "x": 0.3,
+       "y": 0.62,
+       "size": 0.15,
+       "move": "pop",
+       "color": "grey"
+      },
+      {
+       "icon": "money",
+       "x": 0.72,
+       "y": 0.6,
+       "size": 0.16,
+       "move": "pop",
+       "at": 0.3,
+       "value": 6
+      }
+     ],
+     "text": {
+      "en": "The newer ones cost over two million dollars each and can pull with about seventy thousand pounds of force.",
+      "sk": "Novšie lokomotívy stoja vyše dvoch miliónov dolárov a ťahajú silou vyše 30 ton."
+     },
+     "stat": {
+      "en": "$2,000,000+",
+      "sk": "2 000 000+ $"
+     },
+     "emph": [
+      "two",
+      "dvoch"
+     ]
+    },
+    {
+     "bg": "sky",
+     "items": [
+      {
+       "icon": "ship",
+       "x": 0.35,
+       "y": 0.64,
+       "size": 0.16,
+       "move": "left_to_right"
+      },
+      {
+       "icon": "coin",
+       "x": 0.72,
+       "y": 0.45,
+       "size": 0.12,
+       "move": "pop",
+       "at": 0.4
+      }
+     ],
+     "text": {
+      "en": "Of course, none of this is free. Every ship pays a toll.",
+      "sk": "Samozrejme, nič z toho nie je zadarmo. Každá loď platí poplatok za prejazd."
+     },
+     "emph": [
+      "toll.",
+      "poplatok"
+     ]
+    },
+    {
+     "bg": "lava",
+     "items": [
+      {
+       "icon": "ship",
+       "x": 0.3,
+       "y": 0.64,
+       "size": 0.2,
+       "move": "pop"
+      },
+      {
+       "icon": "money",
+       "x": 0.72,
+       "y": 0.64,
+       "size": 0.18,
+       "move": "grow",
+       "at": 0.2,
+       "value": 9
+      }
+     ],
+     "text": {
+      "en": "For the biggest ships, it can run to about four hundred fifty thousand dollars.",
+      "sk": "Pri najväčších lodiach to môže byť okolo 450 000 dolárov."
+     },
+     "stat": {
+      "en": "$450,000",
+      "sk": "450 000 $"
+     },
+     "emph": [
+      "four",
+      "450"
+     ]
+    },
+    {
+     "bg": "ocean",
+     "items": [
+      {
+       "icon": "coin",
+       "x": 0.5,
+       "y": 0.5,
+       "size": 0.18,
+       "move": "pop"
+      },
+      {
+       "icon": "question",
+       "x": 0.75,
+       "y": 0.38,
+       "size": 0.08,
+       "move": "pop",
+       "at": 0.2
+      }
+     ],
+     "text": {
+      "en": "The cheapest toll ever? Thirty-six cents.",
+      "sk": "Najlacnejší poplatok v histórii? 36 centov."
+     },
+     "stat": {
+      "en": "$0.36",
+      "sk": "0,36 $"
+     },
+     "emph": [
+      "Thirty-six",
+      "36"
+     ]
+    },
+    {
+     "bg": "sky",
+     "items": [
+      {
+       "icon": "person",
+       "x": 0.5,
+       "y": 0.72,
+       "size": 0.18,
+       "move": "float",
+       "value": "young_man"
+      },
+      {
+       "icon": "water",
+       "x": 0.5,
+       "y": 0.74,
+       "size": 0.5,
+       "move": "fade_in",
+       "value": 0.36
+      },
+      {
+       "icon": "pin",
+       "x": 0.82,
+       "y": 0.5,
+       "size": 0.07,
+       "move": "pop",
+       "at": 0.4,
+       "color": "green"
+      }
+     ],
+     "text": {
+      "en": "In nineteen twenty-eight, the travel writer Richard Halliburton swam through the canal.",
+      "sk": "V roku 1928 prieplav preplával cestovateľ a spisovateľ Richard Halliburton."
+     },
+     "chip": {
+      "en": "1928",
+      "sk": "1928"
+     },
+     "emph": [
+      "swam",
+      "preplával"
+     ]
+    },
+    {
+     "bg": "green",
+     "items": [
+      {
+       "icon": "person",
+       "x": 0.35,
+       "y": 0.68,
+       "size": 0.18,
+       "move": "pop",
+       "value": "young_man"
+      },
+      {
+       "icon": "coin",
+       "x": 0.68,
+       "y": 0.45,
+       "size": 0.1,
+       "move": "pop",
+       "at": 0.3
+      }
+     ],
+     "text": {
+      "en": "He was charged like a ship, and paid thirty-six cents.",
+      "sk": "Zaplatil ako loď. Vyšlo ho to na 36 centov."
+     },
+     "emph": [
+      "charged",
+      "Zaplatil"
+     ]
+    },
+    {
+     "bg": "navy",
+     "items": [
+      {
+       "icon": "ship",
+       "x": 0.25,
+       "y": 0.62,
+       "size": 0.1,
+       "move": "pop"
+      },
+      {
+       "icon": "ship",
+       "x": 0.5,
+       "y": 0.5,
+       "size": 0.1,
+       "move": "pop",
+       "at": 0.1
+      },
+      {
+       "icon": "ship",
+       "x": 0.75,
+       "y": 0.66,
+       "size": 0.1,
+       "move": "pop",
+       "at": 0.2
+      }
+     ],
+     "text": {
+      "en": "Since nineteen fourteen, ships have crossed more than one point one million times.",
+      "sk": "Od roku 1914 tu bolo už vyše 1,1 milióna prejazdov."
+     },
+     "stat": {
+      "en": "1,100,000+",
+      "sk": "1 100 000+"
+     },
+     "emph": [
+      "million",
+      "milióna"
+     ]
+    },
+    {
+     "bg": "ocean",
+     "items": [
+      {
+       "icon": "calendar",
+       "x": 0.22,
+       "y": 0.48,
+       "size": 0.13,
+       "move": "pop"
+      },
+      {
+       "icon": "ship",
+       "x": 0.45,
+       "y": 0.5,
+       "size": 0.08,
+       "move": "pop",
+       "at": 0.1
+      },
+      {
+       "icon": "ship",
+       "x": 0.62,
+       "y": 0.5,
+       "size": 0.08,
+       "move": "pop",
+       "at": 0.18
+      },
+      {
+       "icon": "ship",
+       "x": 0.79,
+       "y": 0.5,
+       "size": 0.08,
+       "move": "pop",
+       "at": 0.26
+      },
+      {
+       "icon": "ship",
+       "x": 0.45,
+       "y": 0.67,
+       "size": 0.08,
+       "move": "pop",
+       "at": 0.33999999999999997
+      },
+      {
+       "icon": "ship",
+       "x": 0.62,
+       "y": 0.67,
+       "size": 0.08,
+       "move": "pop",
+       "at": 0.42000000000000004
+      },
+      {
+       "icon": "ship",
+       "x": 0.79,
+       "y": 0.67,
+       "size": 0.08,
+       "move": "pop",
+       "at": 0.5
+      }
+     ],
+     "text": {
+      "en": "In a normal year, about thirty-six ships cross every day.",
+      "sk": "V bežnom roku tu prejde asi 36 lodí denne."
+     },
+     "stat": {
+      "en": "36 / DAY",
+      "sk": "36 DENNE"
+     },
+     "emph": [
+      "thirty-six",
+      "36"
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "The year the water ran low",
+    "sk": "Rok, keď chýbala voda"
+   },
+   "scenes": [
+    {
+     "bg": "ocean",
+     "items": [
+      {
+       "icon": "water",
+       "x": 0.5,
+       "y": 0.68,
+       "size": 0.35,
+       "move": "grow",
+       "value": 0.4
+      },
+      {
+       "icon": "magnifier",
+       "x": 0.5,
+       "y": 0.35,
+       "size": 0.12,
+       "move": "pop",
+       "at": 0.3
+      }
+     ],
+     "text": {
+      "en": "Now remember the water.",
+      "sk": "A teraz späť k tej vode."
+     },
+     "emph": [
+      "water.",
+      "vode."
+     ]
+    },
+    {
+     "bg": "sky",
+     "items": [
+      {
+       "icon": "lock",
+       "x": 0.3,
+       "y": 0.62,
+       "size": 0.18,
+       "move": "pop",
+       "value": 1.0,
+       "value_to": 0.0
+      },
+      {
+       "icon": "wave",
+       "x": 0.75,
+       "y": 0.7,
+       "size": 0.16,
+       "move": "grow",
+       "at": 0.3
+      }
+     ],
+     "text": {
+      "en": "Every time a chamber empties, its fresh water runs out into the ocean.",
+      "sk": "Vždy, keď sa komora vyprázdni, sladká voda z nej odtečie do oceánu."
+     },
+     "arrows": [
+      {
+       "x1": 0.42,
+       "y1": 0.6,
+       "x2": 0.65,
+       "y2": 0.64,
+       "color": "sky",
+       "flow": true,
+       "bend": -0.1,
+       "at": 0.15
+      }
+     ],
+     "emph": [
+      "ocean.",
+      "oceánu."
+     ]
+    },
+    {
+     "bg": "navy",
+     "items": [
+      {
+       "icon": "ship",
+       "x": 0.3,
+       "y": 0.64,
+       "size": 0.16,
+       "move": "pop"
+      },
+      {
+       "icon": "water",
+       "x": 0.7,
+       "y": 0.7,
+       "size": 0.2,
+       "move": "grow",
+       "at": 0.25,
+       "value": 1.0
+      }
+     ],
+     "text": {
+      "en": "About two hundred million liters, roughly fifty-two million gallons, for every single ship.",
+      "sk": "Asi 200 miliónov litrov za každú jednu loď."
+     },
+     "stat": {
+      "en": "200,000,000 L",
+      "sk": "200 000 000 l"
+     },
+     "emph": [
+      "every",
+      "každú"
+     ]
+    },
+    {
+     "bg": "ocean",
+     "items": [
+      {
+       "icon": "water",
+       "x": 0.2,
+       "y": 0.6,
+       "size": 0.07,
+       "move": "pop",
+       "value": 0.6
+      },
+      {
+       "icon": "water",
+       "x": 0.4,
+       "y": 0.6,
+       "size": 0.07,
+       "move": "pop",
+       "at": 0.06,
+       "value": 0.6
+      },
+      {
+       "icon": "water",
+       "x": 0.6000000000000001,
+       "y": 0.6,
+       "size": 0.07,
+       "move": "pop",
+       "at": 0.12,
+       "value": 0.6
+      },
+      {
+       "icon": "water",
+       "x": 0.8,
+       "y": 0.6,
+       "size": 0.07,
+       "move": "pop",
+       "at": 0.18,
+       "value": 0.6
+      },
+      {
+       "icon": "water",
+       "x": 0.2,
+       "y": 0.75,
+       "size": 0.07,
+       "move": "pop",
+       "at": 0.3,
+       "value": 0.6
+      },
+      {
+       "icon": "water",
+       "x": 0.4,
+       "y": 0.75,
+       "size": 0.07,
+       "move": "pop",
+       "at": 0.36,
+       "value": 0.6
+      },
+      {
+       "icon": "water",
+       "x": 0.6000000000000001,
+       "y": 0.75,
+       "size": 0.07,
+       "move": "pop",
+       "at": 0.42,
+       "value": 0.6
+      },
+      {
+       "icon": "water",
+       "x": 0.8,
+       "y": 0.75,
+       "size": 0.07,
+       "move": "pop",
+       "at": 0.48,
+       "value": 0.6
+      }
+     ],
+     "text": {
+      "en": "That's like draining about eighty Olympic swimming pools per crossing.",
+      "sk": "To je, akoby si pri každom prejazde vypustil asi 80 olympijských bazénov."
+     },
+     "stat": {
+      "en": "≈ 80 POOLS",
+      "sk": "≈ 80 BAZÉNOV"
+     },
+     "emph": [
+      "eighty",
+      "80"
+     ]
+    },
+    {
+     "bg": "green",
+     "items": [
+      {
+       "icon": "rain",
+       "x": 0.32,
+       "y": 0.42,
+       "size": 0.2,
+       "move": "pop"
+      },
+      {
+       "icon": "tree",
+       "x": 0.62,
+       "y": 0.66,
+       "size": 0.14,
+       "move": "pop",
+       "at": 0.1
+      },
+      {
+       "icon": "tree",
+       "x": 0.72,
+       "y": 0.66,
+       "size": 0.12,
+       "move": "pop",
+       "at": 0.15
+      },
+      {
+       "icon": "water",
+       "x": 0.5,
+       "y": 0.76,
+       "size": 0.4,
+       "move": "fade_in",
+       "at": 0.2,
+       "value": 0.1,
+       "value_to": 0.25
+      }
+     ],
+     "text": {
+      "en": "All of it comes from rain that falls on the jungle and fills the lakes.",
+      "sk": "Všetka tá voda pochádza z dažďa, ktorý padá na prales a plní jazerá."
+     },
+     "emph": [
+      "rain",
+      "dažďa,"
+     ]
+    },
+    {
+     "bg": "sand",
+     "items": [
+      {
+       "icon": "people",
+       "x": 0.38,
+       "y": 0.68,
+       "size": 0.14,
+       "move": "pop",
+       "value": 5
+      },
+      {
+       "icon": "house",
+       "x": 0.78,
+       "y": 0.68,
+       "size": 0.14,
+       "move": "pop",
+       "at": 0.2
+      },
+      {
+       "icon": "pipe",
+       "x": 0.58,
+       "y": 0.42,
+       "size": 0.1,
+       "move": "pop",
+       "at": 0.4
+      }
+     ],
+     "text": {
+      "en": "And the same lake system gives drinking water to more than half of Panama's people.",
+      "sk": "A z tých istých jazier pije vodu viac ako polovica ľudí v Paname."
+     },
+     "stat": {
+      "en": "50%+",
+      "sk": "50 %+"
+     },
+     "emph": [
+      "drinking",
+      "pije"
+     ]
+    },
+    {
+     "bg": "lava",
+     "items": [
+      {
+       "icon": "sun",
+       "x": 0.5,
+       "y": 0.42,
+       "size": 0.26,
+       "move": "grow"
+      },
+      {
+       "icon": "thermometer",
+       "x": 0.82,
+       "y": 0.62,
+       "size": 0.16,
+       "move": "pop",
+       "at": 0.3,
+       "value": 0.5,
+       "value_to": 0.95
+      }
+     ],
+     "text": {
+      "en": "Then came twenty twenty-three, the second driest year ever recorded there.",
+      "sk": "Potom prišiel rok 2023. Bol to druhý najsuchší rok, aký tam kedy namerali."
+     },
+     "chip": {
+      "en": "2023",
+      "sk": "2023"
+     },
+     "emph": [
+      "driest",
+      "najsuchší"
+     ]
+    },
+    {
+     "bg": "sand",
+     "items": [
+      {
+       "icon": "cloud",
+       "x": 0.35,
+       "y": 0.45,
+       "size": 0.2,
+       "move": "pop",
+       "color": "grey"
+      },
+      {
+       "icon": "cross",
+       "x": 0.35,
+       "y": 0.62,
+       "size": 0.08,
+       "move": "pop",
+       "at": 0.35
+      },
+      {
+       "icon": "calendar",
+       "x": 0.72,
+       "y": 0.52,
+       "size": 0.14,
+       "move": "pop",
+       "at": 0.2
+      }
+     ],
+     "text": {
+      "en": "October rain was forty-one percent below normal, the driest October on record.",
+      "sk": "V októbri napršalo o 41 percent menej ako zvyčajne. Taký suchý október tam ešte nezažili."
+     },
+     "stat": {
+      "en": "−41%",
+      "sk": "−41 %"
+     },
+     "emph": [
+      "forty-one",
+      "41"
+     ]
+    },
+    {
+     "bg": "ocean",
+     "items": [
+      {
+       "icon": "water",
+       "x": 0.5,
+       "y": 0.74,
+       "size": 0.38,
+       "move": "pop",
+       "value": 0.6,
+       "value_to": 0.2
+      },
+      {
+       "icon": "ship",
+       "x": 0.5,
+       "y": 0.62,
+       "size": 0.16,
+       "move": "sink",
+       "at": 0.1
+      }
+     ],
+     "text": {
+      "en": "The lake level dropped, so big ships couldn't sit as deep in the water.",
+      "sk": "Hladina jazera klesla, a tak sa veľké lode nemohli ponoriť tak hlboko ako predtým."
+     },
+     "emph": [
+      "dropped,",
+      "klesla,"
+     ]
+    },
+    {
+     "bg": "navy",
+     "items": [
+      {
+       "icon": "water",
+       "x": 0.42,
+       "y": 0.76,
+       "size": 0.3,
+       "move": "fade_in",
+       "value": 0.15
+      },
+      {
+       "icon": "ship",
+       "x": 0.42,
+       "y": 0.72,
+       "size": 0.18,
+       "move": "rise"
+      },
+      {
+       "icon": "money",
+       "x": 0.8,
+       "y": 0.62,
+       "size": 0.15,
+       "move": "fade_out",
+       "value": 4
+      }
+     ],
+     "text": {
+      "en": "They had to carry less cargo to float higher.",
+      "sk": "Lode preto museli vziať menej nákladu, aby boli ľahšie."
+     },
+     "emph": [
+      "less",
+      "menej"
+     ]
+    },
+    {
+     "bg": "lava",
+     "items": [
+      {
+       "icon": "ship",
+       "x": 0.2,
+       "y": 0.62,
+       "size": 0.08,
+       "move": "pop"
+      },
+      {
+       "icon": "ship",
+       "x": 0.35,
+       "y": 0.62,
+       "size": 0.08,
+       "move": "pop",
+       "at": 0.05
+      },
+      {
+       "icon": "ship",
+       "x": 0.5,
+       "y": 0.62,
+       "size": 0.08,
+       "move": "pop",
+       "at": 0.1
+      },
+      {
+       "icon": "ship",
+       "x": 0.6499999999999999,
+       "y": 0.62,
+       "size": 0.08,
+       "move": "fade_out",
+       "at": 0.15000000000000002
+      },
+      {
+       "icon": "ship",
+       "x": 0.8,
+       "y": 0.62,
+       "size": 0.08,
+       "move": "fade_out",
+       "at": 0.2
+      }
+     ],
+     "text": {
+      "en": "Then the canal cut traffic, from thirty-six ships a day down to twenty-two.",
+      "sk": "Potom prieplav obmedzil dopravu z 36 lodí denne na 22."
+     },
+     "stat": {
+      "en": "36 → 22",
+      "sk": "36 → 22"
+     },
+     "emph": [
+      "twenty-two.",
+      "22."
+     ]
+    },
+    {
+     "bg": "ocean",
+     "items": [
+      {
+       "icon": "ship",
+       "x": 0.2,
+       "y": 0.48,
+       "size": 0.07,
+       "move": "pop"
+      },
+      {
+       "icon": "ship",
+       "x": 0.32,
+       "y": 0.58,
+       "size": 0.07,
+       "move": "pop",
+       "at": 0.04
+      },
+      {
+       "icon": "ship",
+       "x": 0.44,
+       "y": 0.48,
+       "size": 0.07,
+       "move": "pop",
+       "at": 0.08
+      },
+      {
+       "icon": "ship",
+       "x": 0.56,
+       "y": 0.58,
+       "size": 0.07,
+       "move": "pop",
+       "at": 0.12
+      },
+      {
+       "icon": "ship",
+       "x": 0.6799999999999999,
+       "y": 0.48,
+       "size": 0.07,
+       "move": "pop",
+       "at": 0.16
+      },
+      {
+       "icon": "ship",
+       "x": 0.8,
+       "y": 0.58,
+       "size": 0.07,
+       "move": "pop",
+       "at": 0.2
+      },
+      {
+       "icon": "ship",
+       "x": 0.26,
+       "y": 0.68,
+       "size": 0.07,
+       "move": "pop",
+       "at": 0.3
+      },
+      {
+       "icon": "ship",
+       "x": 0.38,
+       "y": 0.64,
+       "size": 0.07,
+       "move": "pop",
+       "at": 0.33999999999999997
+      },
+      {
+       "icon": "ship",
+       "x": 0.5,
+       "y": 0.68,
+       "size": 0.07,
+       "move": "pop",
+       "at": 0.38
+      },
+      {
+       "icon": "ship",
+       "x": 0.62,
+       "y": 0.64,
+       "size": 0.07,
+       "move": "pop",
+       "at": 0.42
+      },
+      {
+       "icon": "ship",
+       "x": 0.74,
+       "y": 0.68,
+       "size": 0.07,
+       "move": "pop",
+       "at": 0.45999999999999996
+      }
+     ],
+     "text": {
+      "en": "In August, more than two hundred ships were waiting in line.",
+      "sk": "V auguste čakalo v rade vyše 200 lodí."
+     },
+     "stat": {
+      "en": "200+",
+      "sk": "200+"
+     },
+     "emph": [
+      "waiting",
+      "čakalo"
+     ]
+    },
+    {
+     "bg": "purple",
+     "items": [
+      {
+       "icon": "money",
+       "x": 0.3,
+       "y": 0.64,
+       "size": 0.18,
+       "move": "grow",
+       "value": 10
+      },
+      {
+       "icon": "ship",
+       "x": 0.7,
+       "y": 0.62,
+       "size": 0.14,
+       "move": "left_to_right",
+       "at": 0.3
+      }
+     ],
+     "text": {
+      "en": "In November, one company paid nearly four million dollars at an auction, just to skip the line.",
+      "sk": "V novembri jedna firma zaplatila na aukcii takmer 4 milióny dolárov, len aby nemusela čakať."
+     },
+     "stat": {
+      "en": "$3,975,000",
+      "sk": "3 975 000 $"
+     },
+     "emph": [
+      "four",
+      "4"
+     ]
+    },
+    {
+     "bg": "green",
+     "items": [
+      {
+       "icon": "rain",
+       "x": 0.3,
+       "y": 0.42,
+       "size": 0.2,
+       "move": "pop"
+      },
+      {
+       "icon": "water",
+       "x": 0.65,
+       "y": 0.74,
+       "size": 0.3,
+       "move": "pop",
+       "value": 0.15,
+       "value_to": 0.5
+      },
+      {
+       "icon": "check",
+       "x": 0.82,
+       "y": 0.38,
+       "size": 0.08,
+       "move": "pop",
+       "at": 0.6
+      }
+     ],
+     "text": {
+      "en": "The rains came back in twenty twenty-four, and traffic slowly recovered.",
+      "sk": "V roku 2024 sa dažde vrátili a doprava sa postupne obnovila."
+     },
+     "emph": [
+      "rains",
+      "dažde"
+     ]
+    },
+    {
+     "bg": "night",
+     "items": [
+      {
+       "icon": "lock",
+       "x": 0.62,
+       "y": 0.68,
+       "size": 0.22,
+       "move": "pop",
+       "value": 0.4,
+       "value_to": 0.8
+      },
+      {
+       "icon": "rain",
+       "x": 0.62,
+       "y": 0.3,
+       "size": 0.16,
+       "move": "pop",
+       "at": 0.4
+      }
+     ],
+     "text": {
+      "en": "But it proved something surprising: this giant machine of steel and concrete runs on rain.",
+      "sk": "Ukázalo sa však niečo prekvapivé: tento obrovský stroj z ocele a betónu poháňa dážď."
+     },
+     "emph": [
+      "rain.",
+      "dážď."
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "The new giant locks",
+    "sk": "Nové obrie komory"
+   },
+   "scenes": [
+    {
+     "bg": "ocean",
+     "items": [
+      {
+       "icon": "lock",
+       "x": 0.5,
+       "y": 0.68,
+       "size": 0.2,
+       "move": "pop",
+       "value": 0.5
+      },
+      {
+       "icon": "ship",
+       "x": 0.5,
+       "y": 0.6,
+       "size": 0.26,
+       "move": "grow",
+       "at": 0.2
+      },
+      {
+       "icon": "cross",
+       "x": 0.82,
+       "y": 0.36,
+       "size": 0.08,
+       "move": "pop",
+       "at": 0.6
+      }
+     ],
+     "text": {
+      "en": "Meanwhile, ships kept growing until they no longer fit the nineteen fourteen locks.",
+      "sk": "Lode medzitým narástli natoľko, že sa do komôr z roku 1914 nezmestili."
+     },
+     "emph": [
+      "growing",
+      "narástli"
+     ]
+    },
+    {
+     "bg": "sky",
+     "items": [
+      {
+       "icon": "calendar",
+       "x": 0.25,
+       "y": 0.5,
+       "size": 0.15,
+       "move": "pop"
+      },
+      {
+       "icon": "lock",
+       "x": 0.62,
+       "y": 0.7,
+       "size": 0.28,
+       "move": "grow",
+       "at": 0.25,
+       "value": 0.7
+      }
+     ],
+     "text": {
+      "en": "So on June twenty-sixth, twenty sixteen, Panama opened a third lane with giant new locks.",
+      "sk": "Preto Panama 26. júna 2016 otvorila tretí pruh s novými obrovskými komorami."
+     },
+     "chip": {
+      "en": "June 26, 2016",
+      "sk": "26. 6. 2016"
+     },
+     "emph": [
+      "third",
+      "tretí"
+     ]
+    },
+    {
+     "bg": "navy",
+     "items": [
+      {
+       "icon": "lock",
+       "x": 0.5,
+       "y": 0.72,
+       "size": 0.32,
+       "move": "fade_in",
+       "value": 0.6
+      }
+     ],
+     "text": {
+      "en": "Each new chamber is four hundred twenty-seven meters long and fifty-five meters wide.",
+      "sk": "Každá nová komora je dlhá 427 metrov a široká 55 metrov."
+     },
+     "arrows": [
+      {
+       "x1": 0.18,
+       "y1": 0.42,
+       "x2": 0.82,
+       "y2": 0.42,
+       "color": "yellow",
+       "flow": false,
+       "bend": 0.0,
+       "label": {
+        "en": "427 m",
+        "sk": "427 m"
+       }
+      }
+     ],
+     "emph": [
+      "fifty-five",
+      "55"
+     ]
+    },
+    {
+     "bg": "ocean",
+     "items": [
+      {
+       "icon": "ship",
+       "x": 0.27,
+       "y": 0.62,
+       "size": 0.12,
+       "move": "pop"
+      },
+      {
+       "icon": "ship",
+       "x": 0.66,
+       "y": 0.64,
+       "size": 0.26,
+       "move": "grow",
+       "at": 0.4
+      }
+     ],
+     "text": {
+      "en": "The old locks take ships with about five thousand containers. The new ones take more than fourteen thousand.",
+      "sk": "Staré komory zvládnu lode s asi 5 000 kontajnermi. Nové zvládnu aj lode s vyše 14 000."
+     },
+     "stat": {
+      "en": "5,000 → 14,000+",
+      "sk": "5 000 → 14 000+"
+     },
+     "emph": [
+      "fourteen",
+      "14"
+     ]
+    },
+    {
+     "bg": "green",
+     "items": [
+      {
+       "icon": "ship",
+       "x": 0.5,
+       "y": 0.6,
+       "size": 0.24,
+       "move": "pop"
+      },
+      {
+       "icon": "boat",
+       "x": 0.15,
+       "y": 0.66,
+       "size": 0.08,
+       "move": "left_to_right",
+       "at": 0.2,
+       "color": "red"
+      },
+      {
+       "icon": "boat",
+       "x": 0.85,
+       "y": 0.66,
+       "size": 0.08,
+       "move": "right_to_left",
+       "at": 0.3,
+       "color": "red"
+      }
+     ],
+     "text": {
+      "en": "No mules here. Tugboats hold and steer the giant ships instead.",
+      "sk": "Mulice tu nie sú. Obrie lode namiesto nich držia remorkéry."
+     },
+     "emph": [
+      "Tugboats",
+      "remorkéry."
+     ]
+    },
+    {
+     "bg": "purple",
+     "items": [
+      {
+       "icon": "bulb",
+       "x": 0.5,
+       "y": 0.5,
+       "size": 0.22,
+       "move": "pop"
+      }
+     ],
+     "text": {
+      "en": "And here's the clever part.",
+      "sk": "A teraz príde ten najlepší trik."
+     },
+     "emph": [
+      "clever",
+      "najmúdrejšie."
+     ]
+    },
+    {
+     "bg": "navy",
+     "items": [
+      {
+       "icon": "lock",
+       "x": 0.5,
+       "y": 0.72,
+       "size": 0.18,
+       "move": "pop",
+       "value": 0.8
+      },
+      {
+       "icon": "water",
+       "x": 0.2,
+       "y": 0.48,
+       "size": 0.07,
+       "move": "pop",
+       "at": 0.25,
+       "value": 0.8
+      },
+      {
+       "icon": "water",
+       "x": 0.5,
+       "y": 0.48,
+       "size": 0.07,
+       "move": "pop",
+       "at": 0.37,
+       "value": 0.8
+      },
+      {
+       "icon": "water",
+       "x": 0.8,
+       "y": 0.48,
+       "size": 0.07,
+       "move": "pop",
+       "at": 0.49,
+       "value": 0.8
+      }
+     ],
+     "text": {
+      "en": "Next to every new chamber sit three water-saving basins, like giant side tanks.",
+      "sk": "Vedľa každej novej komory sú tri nádrže na šetrenie vody."
+     },
+     "emph": [
+      "three",
+      "tri"
+     ]
+    },
+    {
+     "bg": "ocean",
+     "items": [
+      {
+       "icon": "lock",
+       "x": 0.3,
+       "y": 0.7,
+       "size": 0.18,
+       "move": "pop",
+       "value": 1.0,
+       "value_to": 0.3
+      },
+      {
+       "icon": "water",
+       "x": 0.72,
+       "y": 0.46,
+       "size": 0.1,
+       "move": "pop",
+       "value": 0.1,
+       "value_to": 1.0
+      }
+     ],
+     "text": {
+      "en": "When a chamber empties, the water flows into the basins instead of the sea, and is used again for the next ship.",
+      "sk": "Keď sa komora vyprázdňuje, voda netečie do mora, ale do nádrží. A použije sa pre ďalšiu loď."
+     },
+     "arrows": [
+      {
+       "x1": 0.38,
+       "y1": 0.6,
+       "x2": 0.64,
+       "y2": 0.48,
+       "color": "green",
+       "flow": true,
+       "bend": -0.15,
+       "at": 0.1
+      },
+      {
+       "x1": 0.72,
+       "y1": 0.56,
+       "x2": 0.42,
+       "y2": 0.7,
+       "color": "sky",
+       "flow": true,
+       "bend": -0.2,
+       "at": 0.55
+      }
+     ],
+     "emph": [
+      "again",
+      "použije"
+     ]
+    },
+    {
+     "bg": "green",
+     "items": [
+      {
+       "icon": "water",
+       "x": 0.5,
+       "y": 0.72,
+       "size": 0.3,
+       "move": "grow",
+       "value": 0.6
+      },
+      {
+       "icon": "check",
+       "x": 0.5,
+       "y": 0.42,
+       "size": 0.1,
+       "move": "pop",
+       "at": 0.4
+      }
+     ],
+     "text": {
+      "en": "Up to sixty percent of the water gets reused.",
+      "sk": "Znova sa tak použije až 60 percent vody."
+     },
+     "stat": {
+      "en": "60%",
+      "sk": "60 %"
+     },
+     "emph": [
+      "sixty",
+      "60"
+     ]
+    },
+    {
+     "bg": "sky",
+     "items": [
+      {
+       "icon": "lock",
+       "x": 0.27,
+       "y": 0.66,
+       "size": 0.12,
+       "move": "pop",
+       "value": 0.5
+      },
+      {
+       "icon": "lock",
+       "x": 0.66,
+       "y": 0.7,
+       "size": 0.28,
+       "move": "grow",
+       "at": 0.2,
+       "value": 0.5
+      }
+     ],
+     "text": {
+      "en": "The new locks are more than three times bigger, yet they use seven percent less water than the old ones.",
+      "sk": "Nové komory sú vyše trikrát väčšie, a predsa minú o 7 percent menej vody ako staré."
+     },
+     "stat": {
+      "en": "−7% WATER",
+      "sk": "−7 % VODY"
+     },
+     "emph": [
+      "less",
+      "menej"
+     ]
+    },
+    {
+     "bg": "night",
+     "items": [
+      {
+       "icon": "lock",
+       "x": 0.27,
+       "y": 0.7,
+       "size": 0.15,
+       "move": "fade_in",
+       "value": 0.9
+      },
+      {
+       "icon": "lock",
+       "x": 0.5,
+       "y": 0.62,
+       "size": 0.15,
+       "move": "fade_in",
+       "value": 0.9
+      },
+      {
+       "icon": "lock",
+       "x": 0.73,
+       "y": 0.54,
+       "size": 0.15,
+       "move": "fade_in",
+       "value": 0.1
+      },
+      {
+       "icon": "ship",
+       "x": 0.73,
+       "y": 0.516,
+       "size": 0.15,
+       "move": "float"
+      }
+     ],
+     "text": {
+      "en": "So that's the secret of the ships that climb a mountain.",
+      "sk": "Takže toto je tajomstvo lodí, ktoré prechádzajú cez hory."
+     },
+     "emph": [
+      "secret",
+      "tajomstvo"
+     ]
+    },
+    {
+     "bg": "navy",
+     "items": [
+      {
+       "icon": "water",
+       "x": 0.25,
+       "y": 0.66,
+       "size": 0.14,
+       "move": "pop",
+       "value": 0.6
+      },
+      {
+       "icon": "lock",
+       "x": 0.5,
+       "y": 0.66,
+       "size": 0.14,
+       "move": "pop",
+       "at": 0.2,
+       "value": 0.5
+      },
+      {
+       "icon": "rain",
+       "x": 0.75,
+       "y": 0.48,
+       "size": 0.14,
+       "move": "pop",
+       "at": 0.4
+      }
+     ],
+     "text": {
+      "en": "No pumps or cranes. Just a lake, gravity and rain.",
+      "sk": "Žiadne čerpadlá ani žeriavy. Len jazero, gravitácia a dážď."
+     },
+     "emph": [
+      "rain.",
+      "dážď."
+     ]
+    },
+    {
+     "bg": "green",
+     "items": [
+      {
+       "icon": "rain",
+       "x": 0.5,
+       "y": 0.3,
+       "size": 0.18,
+       "move": "pop"
+      },
+      {
+       "icon": "tree",
+       "x": 0.2,
+       "y": 0.7,
+       "size": 0.12,
+       "move": "pop"
+      },
+      {
+       "icon": "tree",
+       "x": 0.82,
+       "y": 0.7,
+       "size": 0.12,
+       "move": "pop"
+      },
+      {
+       "icon": "lock",
+       "x": 0.5,
+       "y": 0.66,
+       "size": 0.16,
+       "move": "pop",
+       "at": 0.25,
+       "value": 0.0,
+       "value_to": 1.0
+      },
+      {
+       "icon": "ship",
+       "x": 0.5,
+       "y": 0.637,
+       "size": 0.16,
+       "move": "rise",
+       "at": 0.25
+      }
+     ],
+     "text": {
+      "en": "Every ship that crosses Panama is lifted by rain that fell on the jungle.",
+      "sk": "Každú loď, ktorá prejde Panamou, v skutočnosti zdvihne dážď z pralesa."
+     },
+     "emph": [
+      "rain",
+      "dážď,"
+     ]
+    }
+   ]
+  }
+ ],
+ "subscribe": {
+  "en": "Quick thing: if you like finding out how giant machines really work, hit subscribe. A new one comes every week, and it would be a shame to miss it.",
+  "sk": "Rýchlo jedna vec: ak ťa baví zisťovať, ako naozaj fungujú obrovské stroje, daj odber. Každý týždeň pribudne nové video a bola by škoda, keby ti ušlo."
+ },
+ "ending": {
+  "en": "Have you ever been through a lock on a river or a canal? What did it feel like?",
+  "sk": "Bol si už niekedy v plavebnej komore, napríklad na Gabčíkove? Aké to bolo?"
+ },
+ "post": {
+  "en": {
+   "title": "How Ships Climb a Mountain: The Panama Canal Explained",
+   "description": "Every ship that crosses Panama gets lifted 26 meters (85 feet) over the hills, with no pumps at all. Here is how the locks, Gatun Lake and the little 'mule' locomotives really work, why each crossing pours about 200 million liters of fresh water into the sea, and how the 2023 drought nearly brought the canal to a stop.",
+   "sources": [
+    "Panama Canal Authority – The expanded canal – https://pancanal.com/en/discover-the-expanded-canal/",
+    "Panama Canal Authority – Daily transits to 24 (Dec 2023) – https://pancanal.com/en/panama-canal-to-increase-daily-transits-to-24-starting-in-january/",
+    "Panama Canal Authority – Addressing the issue of water – https://pancanal.com/en/how-the-panama-canal-is-addressing-the-issue-of-water-head-on/",
+    "Linda Hall Library – The locks – https://www.lindahall.org/experience/digital-exhibitions/the-land-divided-the-world-united/08-locks",
+    "University of Florida, Panama Canal Museum – Interesting facts – https://www.uflib.ufl.edu/spec/pcm/InterestingFacts.pdf",
+    "Guinness World Records – Lowest toll, Panama Canal – https://www.guinnessworldrecords.com/world-records/lowest-toll-panama-canal",
+    "gCaptain – Record $4 million slot auction (Nov 2023) – https://gcaptain.com/lpg-tanker-pays-record-4-million-for-panama-canal-slot/",
+    "The Conversation – How the expansion will transform shipping – https://theconversation.com/explainer-how-panama-canal-expansion-will-transform-shipping-once-again-61490"
+   ],
+   "hashtags": "#panamacanal #engineering #ships #howitworks",
+   "social": "Ships cross Panama by climbing a 26-meter staircase made of water, and every crossing pours 200 million liters of fresh water into the sea."
+  },
+  "sk": {
+   "title": "Ako lode prejdú cez hory: Panamský prieplav",
+   "description": "Každú loď, ktorá prechádza Panamou, zdvihnú o 26 metrov nad more, a to úplne bez čerpadiel. Pozri sa, ako naozaj fungujú plavebné komory, jazero Gatún a malé lokomotívy, ktorým hovoria mulice, prečo každý prejazd vyleje do mora asi 200 miliónov litrov sladkej vody a ako sucho v roku 2023 takmer zastavilo celý prieplav.",
+   "sources": [
+    "Panamský prieplav (ACP) – rozšírený prieplav – https://pancanal.com/en/discover-the-expanded-canal/",
+    "Panamský prieplav (ACP) – počet prejazdov, december 2023 – https://pancanal.com/en/panama-canal-to-increase-daily-transits-to-24-starting-in-january/",
+    "Panamský prieplav (ACP) – voda a sucho 2023 – https://pancanal.com/en/how-the-panama-canal-is-addressing-the-issue-of-water-head-on/",
+    "Linda Hall Library – plavebné komory – https://www.lindahall.org/experience/digital-exhibitions/the-land-divided-the-world-united/08-locks",
+    "University of Florida, Panama Canal Museum – fakty – https://www.uflib.ufl.edu/spec/pcm/InterestingFacts.pdf",
+    "Guinness World Records – najnižší poplatok – https://www.guinnessworldrecords.com/world-records/lowest-toll-panama-canal",
+    "gCaptain – aukcia za 4 milióny dolárov (nov. 2023) – https://gcaptain.com/lpg-tanker-pays-record-4-million-for-panama-canal-slot/"
+   ],
+   "hashtags": "#panamskyprieplav #zaujimavosti #veda #lode",
+   "social": "Lode prejdú cez Panamu po 26 metrov vysokom schodisku z vody. A každý prejazd vyleje do mora 200 miliónov litrov sladkej vody."
+  }
+ }
+}

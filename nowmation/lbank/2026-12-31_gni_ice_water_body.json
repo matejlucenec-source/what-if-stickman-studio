@@ -1,0 +1,3159 @@
+{
+ "slug": "ice_water_body",
+ "kind": "long",
+ "engine": "explainer",
+ "brand": "gni",
+ "date": "2026-12-31",
+ "mood": "tension",
+ "hook_text": {
+  "en": "The cold isn't what kills first",
+  "sk": "Prvá nezabíja zima"
+ },
+ "thumb_text": {
+  "en": "THE FIRST MINUTE",
+  "sk": "PRVÁ MINÚTA"
+ },
+ "thumb_scene": [
+  -1,
+  0
+ ],
+ "intro": [
+  {
+   "bg": "night",
+   "items": [
+    {
+     "icon": "person",
+     "x": 0.5,
+     "y": 0.72,
+     "size": 0.2,
+     "move": "float",
+     "at": -0.1,
+     "value": "young_man"
+    },
+    {
+     "icon": "water",
+     "x": 0.5,
+     "y": 0.76,
+     "size": 0.45,
+     "move": "float",
+     "at": -0.1,
+     "value": 0.58,
+     "color": "#7fb8e6"
+    },
+    {
+     "icon": "water",
+     "x": 0.34,
+     "y": 0.5314933333333334,
+     "size": 0.12,
+     "move": "float",
+     "at": -0.1,
+     "value": 0.2,
+     "color": "#eef4fa"
+    },
+    {
+     "icon": "water",
+     "x": 0.66,
+     "y": 0.5314933333333334,
+     "size": 0.12,
+     "move": "float",
+     "at": -0.1,
+     "value": 0.2,
+     "color": "#eef4fa"
+    },
+    {
+     "icon": "thermometer",
+     "x": 0.84,
+     "y": 0.6,
+     "size": 0.216,
+     "move": "float",
+     "at": -0.1,
+     "value": 0.1
+    }
+   ],
+   "text": {
+    "en": "If you fall through the ice, the first thing that can kill you is not the cold.",
+    "sk": "Keď prepadneš cez ľad, prvá vec, ktorá ťa môže zabiť, nie je zima."
+   },
+   "emph": [
+    "not",
+    "nie"
+   ]
+  },
+  {
+   "bg": "navy",
+   "items": [
+    {
+     "icon": "person",
+     "x": 0.42,
+     "y": 0.72,
+     "size": 0.2,
+     "move": "float",
+     "value": "young_man"
+    },
+    {
+     "icon": "water",
+     "x": 0.42,
+     "y": 0.76,
+     "size": 0.45,
+     "move": "fade_in",
+     "value": 0.58,
+     "color": "#7fb8e6"
+    },
+    {
+     "icon": "water",
+     "x": 0.26,
+     "y": 0.5314933333333334,
+     "size": 0.12,
+     "move": "fade_in",
+     "value": 0.2,
+     "color": "#eef4fa"
+    },
+    {
+     "icon": "water",
+     "x": 0.5800000000000001,
+     "y": 0.5314933333333334,
+     "size": 0.12,
+     "move": "fade_in",
+     "value": 0.2,
+     "color": "#eef4fa"
+    },
+    {
+     "icon": "cloud",
+     "x": 0.6,
+     "y": 0.38,
+     "size": 0.135,
+     "move": "grow",
+     "at": 0.3
+    },
+    {
+     "icon": "warning",
+     "x": 0.78,
+     "y": 0.4,
+     "size": 0.135,
+     "move": "pop",
+     "at": 0.6
+    }
+   ],
+   "text": {
+    "en": "It's your own first breath.",
+    "sk": "Je to tvoj vlastný prvý nádych."
+   },
+   "emph": [
+    "breath.",
+    "nádych."
+   ]
+  },
+  {
+   "bg": "ocean",
+   "items": [
+    {
+     "icon": "clock",
+     "x": 0.25,
+     "y": 0.5,
+     "size": 0.189,
+     "move": "pop",
+     "label": {
+      "en": "1 min",
+      "sk": "1 min"
+     }
+    },
+    {
+     "icon": "clock",
+     "x": 0.5,
+     "y": 0.5,
+     "size": 0.189,
+     "move": "pop",
+     "at": 0.3,
+     "label": {
+      "en": "10 min",
+      "sk": "10 min"
+     }
+    },
+    {
+     "icon": "clock",
+     "x": 0.75,
+     "y": 0.5,
+     "size": 0.189,
+     "move": "pop",
+     "at": 0.6,
+     "label": {
+      "en": "1 hour",
+      "sk": "1 hodina"
+     }
+    }
+   ],
+   "text": {
+    "en": "In ice water, your body does three things to you: one in the first minute, one within ten minutes, and one within an hour.",
+    "sk": "V ľadovej vode sa s tvojím telom stanú tri veci: jedna v prvej minúte, druhá do desiatich minút a tretia do hodiny."
+   },
+   "emph": [
+    "three",
+    "tri"
+   ]
+  },
+  {
+   "bg": "night",
+   "items": [
+    {
+     "icon": "person",
+     "x": 0.38,
+     "y": 0.7,
+     "size": 0.2,
+     "move": "pop",
+     "value": "woman"
+    },
+    {
+     "icon": "thermometer",
+     "x": 0.66,
+     "y": 0.62,
+     "size": 0.243,
+     "move": "pop",
+     "at": 0.2,
+     "value": 0.6,
+     "value_to": 0.08
+    },
+    {
+     "icon": "question",
+     "x": 0.38,
+     "y": 0.3,
+     "size": 0.095,
+     "move": "pop",
+     "at": 0.7
+    }
+   ],
+   "text": {
+    "en": "And at the end, you'll meet a woman whose body cooled down to thirteen point seven degrees Celsius... and who survived.",
+    "sk": "A na konci spoznáš ženu, ktorej telo vychladlo na 13,7 stupňa Celzia... a ktorá to prežila."
+   },
+   "stat": {
+    "en": "13.7 °C",
+    "sk": "13,7 °C"
+   },
+   "emph": [
+    "survived.",
+    "prežila."
+   ]
+  },
+  {
+   "bg": "ocean",
+   "items": [
+    {
+     "icon": "person",
+     "x": 0.5,
+     "y": 0.72,
+     "size": 0.2,
+     "move": "shake",
+     "value": "man"
+    },
+    {
+     "icon": "water",
+     "x": 0.5,
+     "y": 0.76,
+     "size": 0.45,
+     "move": "fade_in",
+     "value": 0.58,
+     "color": "#7fb8e6"
+    },
+    {
+     "icon": "water",
+     "x": 0.33999999999999997,
+     "y": 0.5314933333333334,
+     "size": 0.12,
+     "move": "fade_in",
+     "value": 0.2,
+     "color": "#eef4fa"
+    },
+    {
+     "icon": "water",
+     "x": 0.66,
+     "y": 0.5314933333333334,
+     "size": 0.12,
+     "move": "fade_in",
+     "value": 0.2,
+     "color": "#eef4fa"
+    },
+    {
+     "icon": "thermometer",
+     "x": 0.2,
+     "y": 0.58,
+     "size": 0.162,
+     "move": "pop",
+     "at": 0.3,
+     "value": 0.1
+    }
+   ],
+   "text": {
+    "en": "This is what ice-cold water does to your body.",
+    "sk": "Toto robí ľadová voda s tvojím telom."
+   },
+   "emph": [
+    "ice-cold",
+    "ľadová"
+   ]
+  }
+ ],
+ "intro_title": {
+  "en": "Through the ice",
+  "sk": "Cez ľad"
+ },
+ "chapters": [
+  {
+   "title": {
+    "en": "Your 37-degree engine",
+    "sk": "Tvoj motor na 37 stupňov"
+   },
+   "scenes": [
+    {
+     "bg": "lava",
+     "items": [
+      {
+       "icon": "person",
+       "x": 0.38,
+       "y": 0.72,
+       "size": 0.22,
+       "move": "pop",
+       "value": "man"
+      },
+      {
+       "icon": "thermometer",
+       "x": 0.66,
+       "y": 0.64,
+       "size": 0.243,
+       "move": "pop",
+       "at": 0.2,
+       "value": 0.2,
+       "value_to": 0.7
+      }
+     ],
+     "text": {
+      "en": "Inside, your body runs at about thirty-seven degrees Celsius, ninety-eight point six Fahrenheit.",
+      "sk": "Vo vnútri má tvoje telo asi 37 stupňov Celzia."
+     },
+     "stat": {
+      "en": "37 °C",
+      "sk": "37 °C"
+     },
+     "emph": [
+      "thirty-seven",
+      "37"
+     ]
+    },
+    {
+     "bg": "purple",
+     "items": [
+      {
+       "icon": "heart",
+       "x": 0.3,
+       "y": 0.5,
+       "size": 0.243,
+       "move": "pop"
+      },
+      {
+       "icon": "brain",
+       "x": 0.55,
+       "y": 0.48,
+       "size": 0.243,
+       "move": "pop",
+       "at": 0.2
+      },
+      {
+       "icon": "stomach",
+       "x": 0.78,
+       "y": 0.5,
+       "size": 0.216,
+       "move": "pop",
+       "at": 0.4
+      }
+     ],
+     "text": {
+      "en": "Your heart, your brain and all your organs work best right there.",
+      "sk": "Srdce, mozog a všetky orgány fungujú najlepšie práve pri tejto teplote."
+     },
+     "emph": [
+      "best",
+      "najlepšie"
+     ]
+    },
+    {
+     "bg": "sand",
+     "items": [
+      {
+       "icon": "food",
+       "x": 0.25,
+       "y": 0.56,
+       "size": 0.189,
+       "move": "pop",
+       "value": "pasta"
+      },
+      {
+       "icon": "stove",
+       "x": 0.55,
+       "y": 0.68,
+       "size": 0.27,
+       "move": "pop",
+       "at": 0.25
+      },
+      {
+       "icon": "fire",
+       "x": 0.8,
+       "y": 0.62,
+       "size": 0.162,
+       "move": "pop",
+       "at": 0.5
+      }
+     ],
+     "text": {
+      "en": "To stay that warm, your body burns fuel all day, like a small furnace.",
+      "sk": "Aby si zostal takto teplý, telo celý deň spaľuje palivo, ako malá pec."
+     },
+     "arrows": [
+      {
+       "x1": 0.33,
+       "y1": 0.55,
+       "x2": 0.45,
+       "y2": 0.58,
+       "color": "orange",
+       "flow": true,
+       "bend": 0.0,
+       "at": 0.2
+      }
+     ],
+     "emph": [
+      "furnace.",
+      "pec."
+     ]
+    },
+    {
+     "bg": "sky",
+     "items": [
+      {
+       "icon": "person",
+       "x": 0.45,
+       "y": 0.72,
+       "size": 0.2,
+       "move": "float",
+       "value": "young_man"
+      },
+      {
+       "icon": "cloud",
+       "x": 0.75,
+       "y": 0.4,
+       "size": 0.162,
+       "move": "pop",
+       "at": 0.2
+      }
+     ],
+     "text": {
+      "en": "In cold air, that heat leaks away slowly.",
+      "sk": "V studenom vzduchu z teba teplo uniká pomaly."
+     },
+     "arrows": [
+      {
+       "x1": 0.52,
+       "y1": 0.5,
+       "x2": 0.68,
+       "y2": 0.46,
+       "color": "orange",
+       "flow": true,
+       "bend": 0.0,
+       "at": 0.3
+      }
+     ],
+     "emph": [
+      "slowly.",
+      "pomaly."
+     ]
+    },
+    {
+     "bg": "ocean",
+     "items": [
+      {
+       "icon": "person",
+       "x": 0.4,
+       "y": 0.72,
+       "size": 0.2,
+       "move": "float",
+       "value": "young_man"
+      },
+      {
+       "icon": "water",
+       "x": 0.4,
+       "y": 0.76,
+       "size": 0.45,
+       "move": "fade_in",
+       "value": 0.58,
+       "color": "#7fb8e6"
+      },
+      {
+       "icon": "fire",
+       "x": 0.76,
+       "y": 0.58,
+       "size": 0.135,
+       "move": "fade_out",
+       "at": 0.2
+      }
+     ],
+     "text": {
+      "en": "Water is different. It pulls heat away about twenty-five times faster than air.",
+      "sk": "Voda je iná. Odvádza teplo asi 25-krát rýchlejšie ako vzduch."
+     },
+     "arrows": [
+      {
+       "x1": 0.46,
+       "y1": 0.55,
+       "x2": 0.64,
+       "y2": 0.48,
+       "color": "orange",
+       "flow": true,
+       "bend": 0.0,
+       "at": 0.1
+      },
+      {
+       "x1": 0.46,
+       "y1": 0.64,
+       "x2": 0.68,
+       "y2": 0.64,
+       "color": "orange",
+       "flow": true,
+       "bend": 0.0,
+       "at": 0.2
+      },
+      {
+       "x1": 0.34,
+       "y1": 0.6,
+       "x2": 0.16,
+       "y2": 0.56,
+       "color": "orange",
+       "flow": true,
+       "bend": 0.0,
+       "at": 0.3
+      }
+     ],
+     "stat": {
+      "en": "25×",
+      "sk": "25×"
+     },
+     "emph": [
+      "twenty-five",
+      "25-krát"
+     ]
+    },
+    {
+     "bg": "navy",
+     "items": [
+      {
+       "icon": "sun",
+       "x": 0.28,
+       "y": 0.38,
+       "size": 0.162,
+       "move": "pop"
+      },
+      {
+       "icon": "thermometer",
+       "x": 0.28,
+       "y": 0.68,
+       "size": 0.189,
+       "move": "pop",
+       "value": 0.35
+      },
+      {
+       "icon": "water",
+       "x": 0.7,
+       "y": 0.66,
+       "size": 0.14,
+       "move": "pop",
+       "at": 0.3,
+       "value": 0.6,
+       "color": "#7fb8e6"
+      },
+      {
+       "icon": "thermometer",
+       "x": 0.7,
+       "y": 0.48,
+       "size": 0.162,
+       "move": "pop",
+       "at": 0.3,
+       "value": 0.35
+      }
+     ],
+     "text": {
+      "en": "That's why a ten-degree lake feels far colder than a ten-degree day.",
+      "sk": "Preto ti jazero s 10 stupňami príde oveľa studenšie ako vzduch s 10 stupňami."
+     },
+     "stat": {
+      "en": "10 °C",
+      "sk": "10 °C"
+     },
+     "emph": [
+      "colder",
+      "studenšie"
+     ]
+    },
+    {
+     "bg": "sky",
+     "items": [
+      {
+       "icon": "people",
+       "x": 0.35,
+       "y": 0.7,
+       "size": 0.189,
+       "move": "pop",
+       "value": 3
+      },
+      {
+       "icon": "thermometer",
+       "x": 0.72,
+       "y": 0.64,
+       "size": 0.243,
+       "move": "pop",
+       "at": 0.25,
+       "value": 0.5,
+       "value_to": 0.28
+      }
+     ],
+     "text": {
+      "en": "Rescue experts count anything below fifteen degrees, about fifty-nine Fahrenheit, as cold water.",
+      "sk": "Záchranári považujú za studenú vodu všetko, čo má menej ako 15 stupňov."
+     },
+     "stat": {
+      "en": "< 15 °C",
+      "sk": "< 15 °C"
+     },
+     "emph": [
+      "fifteen",
+      "15"
+     ]
+    },
+    {
+     "bg": "night",
+     "items": [
+      {
+       "icon": "water",
+       "x": 0.55,
+       "y": 0.76,
+       "size": 0.42,
+       "move": "fade_in",
+       "value": 0.5,
+       "color": "#7fb8e6"
+      },
+      {
+       "icon": "water",
+       "x": 0.55,
+       "y": 0.5784888888888888,
+       "size": 0.42,
+       "move": "fade_in",
+       "value": 0.05,
+       "color": "#eef4fa"
+      },
+      {
+       "icon": "moon",
+       "x": 0.85,
+       "y": 0.3,
+       "size": 0.135,
+       "move": "pop"
+      },
+      {
+       "icon": "thermometer",
+       "x": 0.2,
+       "y": 0.62,
+       "size": 0.189,
+       "move": "pop",
+       "at": 0.3,
+       "value": 0.05
+      }
+     ],
+     "text": {
+      "en": "And in winter, the water under the ice is close to zero.",
+      "sk": "A voda pod ľadom má v zime len kúsok nad nulou."
+     },
+     "stat": {
+      "en": "≈ 0 °C",
+      "sk": "≈ 0 °C"
+     },
+     "emph": [
+      "zero.",
+      "nuly."
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "The first minute: the gasp",
+    "sk": "Prvá minúta: nádych"
+   },
+   "scenes": [
+    {
+     "bg": "ocean",
+     "items": [
+      {
+       "icon": "person",
+       "x": 0.5,
+       "y": 0.64,
+       "size": 0.2,
+       "move": "sink",
+       "value": "young_man"
+      },
+      {
+       "icon": "water",
+       "x": 0.5,
+       "y": 0.76,
+       "size": 0.45,
+       "move": "fade_in",
+       "value": 0.58,
+       "color": "#7fb8e6"
+      },
+      {
+       "icon": "water",
+       "x": 0.33999999999999997,
+       "y": 0.5314933333333334,
+       "size": 0.12,
+       "move": "fade_in",
+       "value": 0.2,
+       "color": "#eef4fa"
+      },
+      {
+       "icon": "water",
+       "x": 0.66,
+       "y": 0.5314933333333334,
+       "size": 0.12,
+       "move": "fade_in",
+       "value": 0.2,
+       "color": "#eef4fa"
+      },
+      {
+       "icon": "cloud",
+       "x": 0.42,
+       "y": 0.42,
+       "size": 0.135,
+       "move": "pop",
+       "color": "white"
+      },
+      {
+       "icon": "cloud",
+       "x": 0.58,
+       "y": 0.42,
+       "size": 0.135,
+       "move": "pop",
+       "at": 0.05,
+       "color": "white"
+      }
+     ],
+     "text": {
+      "en": "You hit the water.",
+      "sk": "Padneš do vody."
+     },
+     "emph": [
+      "hit",
+      "Padneš"
+     ]
+    },
+    {
+     "bg": "navy",
+     "items": [
+      {
+       "icon": "person",
+       "x": 0.4,
+       "y": 0.72,
+       "size": 0.2,
+       "move": "float",
+       "value": "young_man"
+      },
+      {
+       "icon": "water",
+       "x": 0.4,
+       "y": 0.76,
+       "size": 0.45,
+       "move": "fade_in",
+       "value": 0.58,
+       "color": "#7fb8e6"
+      },
+      {
+       "icon": "thermometer",
+       "x": 0.72,
+       "y": 0.62,
+       "size": 0.216,
+       "move": "pop",
+       "value": 0.7,
+       "value_to": 0.1
+      }
+     ],
+     "text": {
+      "en": "Your skin cools down in an instant.",
+      "sk": "Koža sa v okamihu ochladí."
+     },
+     "emph": [
+      "instant.",
+      "okamihu"
+     ]
+    },
+    {
+     "bg": "purple",
+     "items": [
+      {
+       "icon": "person",
+       "x": 0.42,
+       "y": 0.72,
+       "size": 0.2,
+       "move": "shake",
+       "value": "young_man"
+      },
+      {
+       "icon": "water",
+       "x": 0.42,
+       "y": 0.76,
+       "size": 0.45,
+       "move": "fade_in",
+       "value": 0.58,
+       "color": "#7fb8e6"
+      },
+      {
+       "icon": "cloud",
+       "x": 0.6,
+       "y": 0.38,
+       "size": 0.162,
+       "move": "grow",
+       "at": 0.15
+      },
+      {
+       "icon": "warning",
+       "x": 0.8,
+       "y": 0.42,
+       "size": 0.135,
+       "move": "pop",
+       "at": 0.6
+      }
+     ],
+     "text": {
+      "en": "And your body forces you to take a huge gasp. You can't stop it.",
+      "sk": "A telo ťa prinúti prudko sa nadýchnuť. Nedá sa to zastaviť."
+     },
+     "emph": [
+      "gasp.",
+      "nadýchnuť."
+     ]
+    },
+    {
+     "bg": "ocean",
+     "items": [
+      {
+       "icon": "person",
+       "x": 0.5,
+       "y": 0.66,
+       "size": 0.2,
+       "move": "sink",
+       "value": "young_man"
+      },
+      {
+       "icon": "water",
+       "x": 0.5,
+       "y": 0.76,
+       "size": 0.45,
+       "move": "fade_in",
+       "value": 0.8,
+       "color": "#7fb8e6"
+      },
+      {
+       "icon": "cross",
+       "x": 0.78,
+       "y": 0.4,
+       "size": 0.135,
+       "move": "pop",
+       "at": 0.5
+      }
+     ],
+     "text": {
+      "en": "If your head is underwater at that moment, you breathe in water.",
+      "sk": "Ak máš v tej chvíli hlavu pod vodou, vdýchneš vodu."
+     },
+     "emph": [
+      "underwater",
+      "pod"
+     ]
+    },
+    {
+     "bg": "night",
+     "items": [
+      {
+       "icon": "person",
+       "x": 0.35,
+       "y": 0.72,
+       "size": 0.2,
+       "move": "float",
+       "value": "young_man"
+      },
+      {
+       "icon": "water",
+       "x": 0.35,
+       "y": 0.76,
+       "size": 0.45,
+       "move": "fade_in",
+       "value": 0.58,
+       "color": "#7fb8e6"
+      },
+      {
+       "icon": "clock",
+       "x": 0.72,
+       "y": 0.48,
+       "size": 0.216,
+       "move": "shake",
+       "value": 6
+      }
+     ],
+     "text": {
+      "en": "Then your breathing speeds up, and you can't slow it down.",
+      "sk": "Potom sa ti zrýchli dych a nevieš ho spomaliť."
+     },
+     "emph": [
+      "speeds",
+      "zrýchli"
+     ]
+    },
+    {
+     "bg": "sky",
+     "items": [
+      {
+       "icon": "cloud",
+       "x": 0.25,
+       "y": 0.5,
+       "size": 0.081,
+       "move": "pop"
+      },
+      {
+       "icon": "cloud",
+       "x": 0.35,
+       "y": 0.58,
+       "size": 0.081,
+       "move": "pop",
+       "at": 0.06
+      },
+      {
+       "icon": "cloud",
+       "x": 0.45,
+       "y": 0.5,
+       "size": 0.081,
+       "move": "pop",
+       "at": 0.12
+      },
+      {
+       "icon": "cloud",
+       "x": 0.55,
+       "y": 0.58,
+       "size": 0.081,
+       "move": "pop",
+       "at": 0.18
+      },
+      {
+       "icon": "cloud",
+       "x": 0.65,
+       "y": 0.5,
+       "size": 0.081,
+       "move": "pop",
+       "at": 0.24
+      },
+      {
+       "icon": "cloud",
+       "x": 0.75,
+       "y": 0.58,
+       "size": 0.081,
+       "move": "pop",
+       "at": 0.3
+      }
+     ],
+     "text": {
+      "en": "Rescuers say it can get up to ten times faster than normal.",
+      "sk": "Podľa záchranárov môže byť až desaťkrát rýchlejší ako zvyčajne."
+     },
+     "stat": {
+      "en": "UP TO 10×",
+      "sk": "AŽ 10×"
+     },
+     "emph": [
+      "ten",
+      "desaťkrát"
+     ]
+    },
+    {
+     "bg": "lava",
+     "items": [
+      {
+       "icon": "heart",
+       "x": 0.38,
+       "y": 0.5,
+       "size": 0.324,
+       "move": "shake"
+      },
+      {
+       "icon": "thermometer",
+       "x": 0.7,
+       "y": 0.62,
+       "size": 0.216,
+       "move": "pop",
+       "at": 0.3,
+       "value": 0.3,
+       "value_to": 0.9,
+       "color": "red"
+      }
+     ],
+     "text": {
+      "en": "Your heart races, and your blood pressure jumps.",
+      "sk": "Srdce sa rozbúši a stúpne ti krvný tlak."
+     },
+     "emph": [
+      "races,",
+      "rozbúši"
+     ]
+    },
+    {
+     "bg": "navy",
+     "items": [
+      {
+       "icon": "pipe",
+       "x": 0.5,
+       "y": 0.42,
+       "size": 0.297,
+       "move": "pop",
+       "color": "red"
+      },
+      {
+       "icon": "pipe",
+       "x": 0.5,
+       "y": 0.62,
+       "size": 0.162,
+       "move": "pop",
+       "at": 0.35,
+       "color": "red"
+      }
+     ],
+     "text": {
+      "en": "The blood vessels in your skin squeeze shut.",
+      "sk": "Cievy v koži sa stiahnu."
+     },
+     "arrows": [
+      {
+       "x1": 0.5,
+       "y1": 0.48,
+       "x2": 0.5,
+       "y2": 0.58,
+       "color": "white",
+       "flow": false,
+       "bend": 0.0,
+       "at": 0.3
+      }
+     ],
+     "emph": [
+      "squeeze",
+      "stiahnu."
+     ]
+    },
+    {
+     "bg": "ocean",
+     "items": [
+      {
+       "icon": "person",
+       "x": 0.6,
+       "y": 0.72,
+       "size": 0.2,
+       "move": "shake",
+       "value": "young_man"
+      },
+      {
+       "icon": "water",
+       "x": 0.6,
+       "y": 0.76,
+       "size": 0.45,
+       "move": "fade_in",
+       "value": 0.58,
+       "color": "#7fb8e6"
+      },
+      {
+       "icon": "warning",
+       "x": 0.25,
+       "y": 0.5,
+       "size": 0.243,
+       "move": "pop"
+      }
+     ],
+     "text": {
+      "en": "This is called cold shock, and it is the first big danger.",
+      "sk": "Volá sa to šok z chladu a je to prvé veľké nebezpečenstvo."
+     },
+     "emph": [
+      "shock,",
+      "šok"
+     ]
+    },
+    {
+     "bg": "green",
+     "items": [
+      {
+       "icon": "clock",
+       "x": 0.38,
+       "y": 0.5,
+       "size": 0.27,
+       "move": "pop"
+      },
+      {
+       "icon": "check",
+       "x": 0.7,
+       "y": 0.5,
+       "size": 0.189,
+       "move": "pop",
+       "at": 0.4
+      }
+     ],
+     "text": {
+      "en": "The good news: the worst of it passes in less than a minute.",
+      "sk": "Dobrá správa: najhoršie prejde za menej ako minútu."
+     },
+     "stat": {
+      "en": "< 1 MIN",
+      "sk": "< 1 MIN"
+     },
+     "emph": [
+      "minute.",
+      "minútu."
+     ]
+    },
+    {
+     "bg": "sky",
+     "items": [
+      {
+       "icon": "people",
+       "x": 0.3,
+       "y": 0.7,
+       "size": 0.176,
+       "move": "pop",
+       "value": 2
+      },
+      {
+       "icon": "water",
+       "x": 0.66,
+       "y": 0.74,
+       "size": 0.28,
+       "move": "fade_in",
+       "value": 0.2,
+       "color": "#7fb8e6"
+      },
+      {
+       "icon": "shield",
+       "x": 0.66,
+       "y": 0.42,
+       "size": 0.162,
+       "move": "pop",
+       "at": 0.4,
+       "color": "green"
+      }
+     ],
+     "text": {
+      "en": "That's why rescuers teach one simple rule: don't fight the water, float.",
+      "sk": "Preto záchranári učia jedno jednoduché pravidlo: nebojuj s vodou, ľahni si na chrbát."
+     },
+     "chip": {
+      "en": "FLOAT",
+      "sk": "NA CHRBÁT"
+     },
+     "emph": [
+      "float.",
+      "chrbát."
+     ]
+    },
+    {
+     "bg": "ocean",
+     "items": [
+      {
+       "icon": "person",
+       "x": 0.5,
+       "y": 0.72,
+       "size": 0.2,
+       "move": "float",
+       "value": "young_man"
+      },
+      {
+       "icon": "water",
+       "x": 0.5,
+       "y": 0.76,
+       "size": 0.45,
+       "move": "fade_in",
+       "value": 0.62,
+       "color": "#7fb8e6"
+      },
+      {
+       "icon": "cloud",
+       "x": 0.74,
+       "y": 0.4,
+       "size": 0.135,
+       "move": "fade_out",
+       "at": 0.2
+      },
+      {
+       "icon": "check",
+       "x": 0.26,
+       "y": 0.42,
+       "size": 0.135,
+       "move": "pop",
+       "at": 0.6
+      }
+     ],
+     "text": {
+      "en": "Lean back, spread your arms and legs, and let your breathing calm down.",
+      "sk": "Zakloň sa, roztiahni ruky aj nohy a počkaj, kým sa ti upokojí dych."
+     },
+     "emph": [
+      "calm",
+      "upokojí"
+     ]
+    },
+    {
+     "bg": "night",
+     "items": [
+      {
+       "icon": "clock",
+       "x": 0.3,
+       "y": 0.5,
+       "size": 0.189,
+       "move": "pop",
+       "label": {
+        "en": "1 min",
+        "sk": "1 min"
+       }
+      },
+      {
+       "icon": "clock",
+       "x": 0.68,
+       "y": 0.5,
+       "size": 0.243,
+       "move": "grow",
+       "at": 0.35,
+       "label": {
+        "en": "10 min",
+        "sk": "10 min"
+       }
+      }
+     ],
+     "text": {
+      "en": "Make it through that minute, and the next stage begins.",
+      "sk": "Keď zvládneš túto minútu, príde ďalšia fáza."
+     },
+     "arrows": [
+      {
+       "x1": 0.38,
+       "y1": 0.5,
+       "x2": 0.56,
+       "y2": 0.5,
+       "color": "yellow",
+       "flow": true,
+       "bend": 0.0,
+       "at": 0.2
+      }
+     ],
+     "emph": [
+      "next",
+      "ďalšia"
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Ten minutes: your arms quit",
+    "sk": "Desať minút: ruky vypovedia"
+   },
+   "scenes": [
+    {
+     "bg": "purple",
+     "items": [
+      {
+       "icon": "brain",
+       "x": 0.5,
+       "y": 0.48,
+       "size": 0.324,
+       "move": "pop"
+      },
+      {
+       "icon": "question",
+       "x": 0.75,
+       "y": 0.34,
+       "size": 0.108,
+       "move": "pop",
+       "at": 0.4
+      }
+     ],
+     "text": {
+      "en": "Now your body makes a hard choice.",
+      "sk": "Teraz telo urobí ťažké rozhodnutie."
+     },
+     "emph": [
+      "choice.",
+      "rozhodnutie."
+     ]
+    },
+    {
+     "bg": "navy",
+     "items": [
+      {
+       "icon": "heart",
+       "x": 0.5,
+       "y": 0.48,
+       "size": 0.243,
+       "move": "pop"
+      },
+      {
+       "icon": "brain",
+       "x": 0.5,
+       "y": 0.28,
+       "size": 0.135,
+       "move": "pop",
+       "at": 0.1
+      }
+     ],
+     "text": {
+      "en": "It pulls warm blood away from your skin, arms and legs, toward your heart and brain.",
+      "sk": "Teplú krv stiahne z kože, rúk a nôh k srdcu a mozgu."
+     },
+     "arrows": [
+      {
+       "x1": 0.15,
+       "y1": 0.6,
+       "x2": 0.42,
+       "y2": 0.5,
+       "color": "red",
+       "flow": true,
+       "bend": 0.0,
+       "at": 0.15
+      },
+      {
+       "x1": 0.85,
+       "y1": 0.6,
+       "x2": 0.58,
+       "y2": 0.5,
+       "color": "red",
+       "flow": true,
+       "bend": 0.0,
+       "at": 0.25
+      },
+      {
+       "x1": 0.3,
+       "y1": 0.75,
+       "x2": 0.45,
+       "y2": 0.56,
+       "color": "red",
+       "flow": true,
+       "bend": 0.0,
+       "at": 0.35
+      },
+      {
+       "x1": 0.7,
+       "y1": 0.75,
+       "x2": 0.55,
+       "y2": 0.56,
+       "color": "red",
+       "flow": true,
+       "bend": 0.0,
+       "at": 0.45
+      }
+     ],
+     "emph": [
+      "heart",
+      "srdcu"
+     ]
+    },
+    {
+     "bg": "green",
+     "items": [
+      {
+       "icon": "shield",
+       "x": 0.5,
+       "y": 0.5,
+       "size": 0.405,
+       "move": "grow",
+       "color": "blue"
+      },
+      {
+       "icon": "heart",
+       "x": 0.5,
+       "y": 0.52,
+       "size": 0.162,
+       "move": "pop",
+       "at": 0.3
+      }
+     ],
+     "text": {
+      "en": "That protects the organs you need most.",
+      "sk": "Tak chráni orgány, ktoré potrebuješ najviac."
+     },
+     "emph": [
+      "protects",
+      "chráni"
+     ]
+    },
+    {
+     "bg": "ocean",
+     "items": [
+      {
+       "icon": "person",
+       "x": 0.38,
+       "y": 0.72,
+       "size": 0.2,
+       "move": "float",
+       "value": "young_man"
+      },
+      {
+       "icon": "water",
+       "x": 0.38,
+       "y": 0.76,
+       "size": 0.45,
+       "move": "fade_in",
+       "value": 0.58,
+       "color": "#7fb8e6"
+      },
+      {
+       "icon": "thermometer",
+       "x": 0.72,
+       "y": 0.62,
+       "size": 0.216,
+       "move": "pop",
+       "value": 0.6,
+       "value_to": 0.15
+      }
+     ],
+     "text": {
+      "en": "But your arms and legs cool down fast.",
+      "sk": "Ruky a nohy však rýchlo chladnú."
+     },
+     "emph": [
+      "fast.",
+      "rýchlo"
+     ]
+    },
+    {
+     "bg": "night",
+     "items": [
+      {
+       "icon": "gear",
+       "x": 0.38,
+       "y": 0.5,
+       "size": 0.27,
+       "move": "pop",
+       "value": 0.15,
+       "color": "sky"
+      },
+      {
+       "icon": "battery",
+       "x": 0.7,
+       "y": 0.5,
+       "size": 0.216,
+       "move": "pop",
+       "at": 0.25,
+       "value": 0.8,
+       "value_to": 0.2
+      }
+     ],
+     "text": {
+      "en": "Cold muscles and nerves get slow and weak.",
+      "sk": "Studené svaly a nervy sú pomalé a slabé."
+     },
+     "emph": [
+      "weak.",
+      "slabé."
+     ]
+    },
+    {
+     "bg": "sky",
+     "items": [
+      {
+       "icon": "person",
+       "x": 0.4,
+       "y": 0.72,
+       "size": 0.2,
+       "move": "shake",
+       "value": "young_man"
+      },
+      {
+       "icon": "water",
+       "x": 0.4,
+       "y": 0.76,
+       "size": 0.45,
+       "move": "fade_in",
+       "value": 0.58,
+       "color": "#7fb8e6"
+      },
+      {
+       "icon": "water",
+       "x": 0.24000000000000002,
+       "y": 0.5314933333333334,
+       "size": 0.12,
+       "move": "fade_in",
+       "value": 0.2,
+       "color": "#eef4fa"
+      },
+      {
+       "icon": "water",
+       "x": 0.56,
+       "y": 0.5314933333333334,
+       "size": 0.12,
+       "move": "fade_in",
+       "value": 0.2,
+       "color": "#eef4fa"
+      },
+      {
+       "icon": "cross",
+       "x": 0.78,
+       "y": 0.4,
+       "size": 0.135,
+       "move": "pop",
+       "at": 0.6
+      }
+     ],
+     "text": {
+      "en": "Your fingers stop obeying. It gets hard to grab a rope or hold on to the ice.",
+      "sk": "Prsty prestanú poslúchať. Je ťažké chytiť lano alebo sa udržať na ľade."
+     },
+     "emph": [
+      "grab",
+      "chytiť"
+     ]
+    },
+    {
+     "bg": "navy",
+     "items": [
+      {
+       "icon": "clock",
+       "x": 0.5,
+       "y": 0.52,
+       "size": 0.324,
+       "move": "pop"
+      }
+     ],
+     "text": {
+      "en": "Experts say you have roughly ten minutes of useful movement.",
+      "sk": "Podľa odborníkov máš zhruba 10 minút, keď sa ešte vieš poriadne hýbať."
+     },
+     "stat": {
+      "en": "≈ 10 MIN",
+      "sk": "≈ 10 MIN"
+     },
+     "emph": [
+      "ten",
+      "10"
+     ]
+    },
+    {
+     "bg": "ocean",
+     "items": [
+      {
+       "icon": "person",
+       "x": 0.5,
+       "y": 0.72,
+       "size": 0.2,
+       "move": "shake",
+       "value": "young_man"
+      },
+      {
+       "icon": "water",
+       "x": 0.5,
+       "y": 0.76,
+       "size": 0.45,
+       "move": "fade_in",
+       "value": 0.58,
+       "color": "#7fb8e6"
+      },
+      {
+       "icon": "wave",
+       "x": 0.2,
+       "y": 0.74,
+       "size": 0.08,
+       "move": "pop",
+       "at": 0.2
+      },
+      {
+       "icon": "wave",
+       "x": 0.82,
+       "y": 0.74,
+       "size": 0.08,
+       "move": "pop",
+       "at": 0.3
+      }
+     ],
+     "text": {
+      "en": "Swimming hard makes it worse. Moving stirs the water and pulls away even more heat.",
+      "sk": "Prudké plávanie to ešte zhorší. Pohybom miešaš vodu a strácaš ešte viac tepla."
+     },
+     "arrows": [
+      {
+       "x1": 0.56,
+       "y1": 0.55,
+       "x2": 0.74,
+       "y2": 0.46,
+       "color": "orange",
+       "flow": true,
+       "bend": 0.0,
+       "at": 0.3
+      }
+     ],
+     "emph": [
+      "worse.",
+      "zhorší."
+     ]
+    },
+    {
+     "bg": "purple",
+     "items": [
+      {
+       "icon": "person",
+       "x": 0.32,
+       "y": 0.72,
+       "size": 0.2,
+       "move": "pop",
+       "value": "young_man"
+      },
+      {
+       "icon": "battery",
+       "x": 0.68,
+       "y": 0.5,
+       "size": 0.243,
+       "move": "pop",
+       "at": 0.2,
+       "value": 0.9,
+       "value_to": 0.1
+      }
+     ],
+     "text": {
+      "en": "Even strong swimmers can lose the strength to swim in cold water.",
+      "sk": "Aj dobrí plavci môžu v studenej vode stratiť silu."
+     },
+     "emph": [
+      "strong",
+      "dobrí"
+     ]
+    },
+    {
+     "bg": "green",
+     "items": [
+      {
+       "icon": "person",
+       "x": 0.38,
+       "y": 0.76,
+       "size": 0.2,
+       "move": "rise",
+       "value": "young_man"
+      },
+      {
+       "icon": "water",
+       "x": 0.38,
+       "y": 0.76,
+       "size": 0.45,
+       "move": "fade_in",
+       "value": 0.58,
+       "color": "#7fb8e6"
+      },
+      {
+       "icon": "water",
+       "x": 0.22,
+       "y": 0.5314933333333334,
+       "size": 0.12,
+       "move": "fade_in",
+       "value": 0.2,
+       "color": "#eef4fa"
+      },
+      {
+       "icon": "water",
+       "x": 0.54,
+       "y": 0.5314933333333334,
+       "size": 0.12,
+       "move": "fade_in",
+       "value": 0.2,
+       "color": "#eef4fa"
+      },
+      {
+       "icon": "check",
+       "x": 0.78,
+       "y": 0.42,
+       "size": 0.162,
+       "move": "pop",
+       "at": 0.5
+      }
+     ],
+     "text": {
+      "en": "So use those minutes for one thing: getting out, or getting a solid grip on something.",
+      "sk": "Tie minúty preto využi na jedno: dostať sa von alebo sa niečoho pevne chytiť."
+     },
+     "emph": [
+      "out,",
+      "von"
+     ]
+    },
+    {
+     "bg": "sky",
+     "items": [
+      {
+       "icon": "person",
+       "x": 0.35,
+       "y": 0.72,
+       "size": 0.2,
+       "move": "float",
+       "value": "young_man"
+      },
+      {
+       "icon": "water",
+       "x": 0.35,
+       "y": 0.76,
+       "size": 0.45,
+       "move": "fade_in",
+       "value": 0.58,
+       "color": "#7fb8e6"
+      },
+      {
+       "icon": "water",
+       "x": 0.18999999999999997,
+       "y": 0.5314933333333334,
+       "size": 0.12,
+       "move": "fade_in",
+       "value": 0.2,
+       "color": "#eef4fa"
+      },
+      {
+       "icon": "water",
+       "x": 0.51,
+       "y": 0.5314933333333334,
+       "size": 0.12,
+       "move": "fade_in",
+       "value": 0.2,
+       "color": "#eef4fa"
+      },
+      {
+       "icon": "people",
+       "x": 0.74,
+       "y": 0.5,
+       "size": 0.135,
+       "move": "pop",
+       "at": 0.4,
+       "value": 2
+      }
+     ],
+     "text": {
+      "en": "And shout for help while you still can.",
+      "sk": "A volaj o pomoc, kým ešte vládzeš."
+     },
+     "emph": [
+      "help",
+      "pomoc,"
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "One hour: hypothermia",
+    "sk": "Hodina: podchladenie"
+   },
+   "scenes": [
+    {
+     "bg": "night",
+     "items": [
+      {
+       "icon": "person",
+       "x": 0.38,
+       "y": 0.72,
+       "size": 0.22,
+       "move": "pop",
+       "value": "man"
+      },
+      {
+       "icon": "thermometer",
+       "x": 0.68,
+       "y": 0.64,
+       "size": 0.27,
+       "move": "pop",
+       "at": 0.2,
+       "value": 0.7,
+       "value_to": 0.45
+      }
+     ],
+     "text": {
+      "en": "Hypothermia means your core temperature drops below thirty-five degrees, ninety-five Fahrenheit.",
+      "sk": "Podchladenie znamená, že teplota vo vnútri tela klesne pod 35 stupňov."
+     },
+     "stat": {
+      "en": "< 35 °C",
+      "sk": "< 35 °C"
+     },
+     "emph": [
+      "thirty-five",
+      "35"
+     ]
+    },
+    {
+     "bg": "navy",
+     "items": [
+      {
+       "icon": "clock",
+       "x": 0.35,
+       "y": 0.5,
+       "size": 0.27,
+       "move": "pop"
+      },
+      {
+       "icon": "water",
+       "x": 0.7,
+       "y": 0.66,
+       "size": 0.16,
+       "move": "pop",
+       "at": 0.3,
+       "value": 0.6,
+       "color": "#7fb8e6"
+      }
+     ],
+     "text": {
+      "en": "Surprisingly, that takes a while: at least half an hour, even in icy water.",
+      "sk": "Prekvapivo to chvíľu trvá: aj v ľadovej vode najmenej pol hodiny."
+     },
+     "stat": {
+      "en": "30+ MIN",
+      "sk": "30+ MIN"
+     },
+     "emph": [
+      "half",
+      "pol"
+     ]
+    },
+    {
+     "bg": "ocean",
+     "items": [
+      {
+       "icon": "cloud",
+       "x": 0.25,
+       "y": 0.48,
+       "size": 0.162,
+       "move": "pop"
+      },
+      {
+       "icon": "battery",
+       "x": 0.5,
+       "y": 0.5,
+       "size": 0.189,
+       "move": "pop",
+       "at": 0.2,
+       "value": 0.15
+      },
+      {
+       "icon": "thermometer",
+       "x": 0.76,
+       "y": 0.6,
+       "size": 0.189,
+       "move": "pop",
+       "at": 0.4,
+       "value": 0.3
+      },
+      {
+       "icon": "cross",
+       "x": 0.76,
+       "y": 0.36,
+       "size": 0.095,
+       "move": "pop",
+       "at": 0.7
+      }
+     ],
+     "text": {
+      "en": "So in cold water, the first killers are usually the gasp and the weak arms, not the cold itself.",
+      "sk": "V studenej vode ti teda ako prvé väčšinou nehrozí podchladenie, ale ten prvý nádych a slabé ruky."
+     },
+     "emph": [
+      "gasp",
+      "nádych"
+     ]
+    },
+    {
+     "bg": "sky",
+     "items": [
+      {
+       "icon": "person",
+       "x": 0.5,
+       "y": 0.72,
+       "size": 0.22,
+       "move": "shake",
+       "value": "young_man"
+      },
+      {
+       "icon": "thermometer",
+       "x": 0.8,
+       "y": 0.6,
+       "size": 0.189,
+       "move": "pop",
+       "at": 0.3,
+       "value": 0.5,
+       "value_to": 0.35
+      }
+     ],
+     "text": {
+      "en": "When your core does start to cool, you shiver hard.",
+      "sk": "Keď už začne chladnúť aj vnútro tela, začneš sa silno triasť."
+     },
+     "emph": [
+      "shiver",
+      "trasieš."
+     ]
+    },
+    {
+     "bg": "lava",
+     "items": [
+      {
+       "icon": "person",
+       "x": 0.35,
+       "y": 0.72,
+       "size": 0.2,
+       "move": "shake",
+       "value": "young_man"
+      },
+      {
+       "icon": "fire",
+       "x": 0.68,
+       "y": 0.64,
+       "size": 0.243,
+       "move": "grow",
+       "at": 0.3
+      }
+     ],
+     "text": {
+      "en": "Shivering turns your muscles into a heater. They burn energy just to make heat.",
+      "sk": "Pri triaške sa zo svalov stane kúrenie. Spaľujú energiu len preto, aby vyrobili teplo."
+     },
+     "emph": [
+      "heater.",
+      "kúrenie."
+     ]
+    },
+    {
+     "bg": "purple",
+     "items": [
+      {
+       "icon": "person",
+       "x": 0.4,
+       "y": 0.72,
+       "size": 0.24,
+       "move": "pop",
+       "value": "woman"
+      },
+      {
+       "icon": "magnifier",
+       "x": 0.42,
+       "y": 0.33,
+       "size": 0.135,
+       "move": "pop",
+       "at": 0.3
+      },
+      {
+       "icon": "fire",
+       "x": 0.72,
+       "y": 0.5,
+       "size": 0.162,
+       "move": "pop",
+       "at": 0.55,
+       "color": "brown"
+      }
+     ],
+     "text": {
+      "en": "Adults also keep a little brown fat, mostly around the neck. It burns energy to make heat too.",
+      "sk": "Dospelí majú aj trochu hnedého tuku, hlavne okolo krku. Aj ten spaľuje energiu, aby vyrobil teplo."
+     },
+     "emph": [
+      "brown",
+      "hnedého"
+     ]
+    },
+    {
+     "bg": "navy",
+     "items": [
+      {
+       "icon": "battery",
+       "x": 0.4,
+       "y": 0.5,
+       "size": 0.297,
+       "move": "pop",
+       "value": 0.8,
+       "value_to": 0.25
+      },
+      {
+       "icon": "water",
+       "x": 0.75,
+       "y": 0.66,
+       "size": 0.14,
+       "move": "pop",
+       "at": 0.2,
+       "value": 0.6,
+       "color": "#7fb8e6"
+      }
+     ],
+     "text": {
+      "en": "But in ice water, you lose heat faster than you can make it.",
+      "sk": "V ľadovej vode však teplo strácaš rýchlejšie, ako ho stihneš vyrobiť."
+     },
+     "arrows": [
+      {
+       "x1": 0.5,
+       "y1": 0.5,
+       "x2": 0.66,
+       "y2": 0.56,
+       "color": "orange",
+       "flow": true,
+       "bend": 0.0,
+       "at": 0.2
+      }
+     ],
+     "emph": [
+      "faster",
+      "rýchlejšie"
+     ]
+    },
+    {
+     "bg": "purple",
+     "items": [
+      {
+       "icon": "brain",
+       "x": 0.4,
+       "y": 0.5,
+       "size": 0.324,
+       "move": "float"
+      },
+      {
+       "icon": "question",
+       "x": 0.62,
+       "y": 0.34,
+       "size": 0.095,
+       "move": "pop",
+       "at": 0.3
+      },
+      {
+       "icon": "question",
+       "x": 0.72,
+       "y": 0.46,
+       "size": 0.081,
+       "move": "pop",
+       "at": 0.5
+      }
+     ],
+     "text": {
+      "en": "Below thirty-five degrees, your thinking gets slow and confused.",
+      "sk": "Pod 35 stupňami začneš myslieť pomaly a zmätene."
+     },
+     "emph": [
+      "confused.",
+      "zmätene."
+     ]
+    },
+    {
+     "bg": "night",
+     "items": [
+      {
+       "icon": "person",
+       "x": 0.35,
+       "y": 0.72,
+       "size": 0.2,
+       "move": "float",
+       "value": "man"
+      },
+      {
+       "icon": "cross",
+       "x": 0.64,
+       "y": 0.42,
+       "size": 0.121,
+       "move": "pop",
+       "at": 0.3
+      },
+      {
+       "icon": "cross",
+       "x": 0.78,
+       "y": 0.52,
+       "size": 0.095,
+       "move": "pop",
+       "at": 0.5
+      }
+     ],
+     "text": {
+      "en": "Your speech slurs, and you make bad decisions without noticing.",
+      "sk": "Ťažko sa ti hovorí a robíš zlé rozhodnutia, ani si to nevšimneš."
+     },
+     "emph": [
+      "bad",
+      "zlé"
+     ]
+    },
+    {
+     "bg": "sky",
+     "items": [
+      {
+       "icon": "person",
+       "x": 0.38,
+       "y": 0.72,
+       "size": 0.2,
+       "move": "float",
+       "value": "young_man"
+      },
+      {
+       "icon": "thermometer",
+       "x": 0.7,
+       "y": 0.64,
+       "size": 0.243,
+       "move": "pop",
+       "value": 0.35,
+       "value_to": 0.2
+      }
+     ],
+     "text": {
+      "en": "Below thirty-two degrees, shivering gets weaker... and then it stops.",
+      "sk": "Pod 32 stupňami je triaška slabšia... a potom prestane."
+     },
+     "stat": {
+      "en": "< 32 °C",
+      "sk": "< 32 °C"
+     },
+     "emph": [
+      "stops.",
+      "prestane."
+     ]
+    },
+    {
+     "bg": "lava",
+     "items": [
+      {
+       "icon": "warning",
+       "x": 0.5,
+       "y": 0.5,
+       "size": 0.351,
+       "move": "pop"
+      }
+     ],
+     "text": {
+      "en": "That sounds like relief. It's actually a bad sign.",
+      "sk": "Znie to ako úľava. V skutočnosti je to zlé znamenie."
+     },
+     "emph": [
+      "bad",
+      "zlé"
+     ]
+    },
+    {
+     "bg": "night",
+     "items": [
+      {
+       "icon": "clock",
+       "x": 0.22,
+       "y": 0.5,
+       "size": 0.216,
+       "move": "pop"
+      },
+      {
+       "icon": "person",
+       "x": 0.6,
+       "y": 0.72,
+       "size": 0.2,
+       "move": "float",
+       "value": "man"
+      },
+      {
+       "icon": "water",
+       "x": 0.6,
+       "y": 0.76,
+       "size": 0.45,
+       "move": "fade_in",
+       "value": 0.58,
+       "color": "#7fb8e6"
+      },
+      {
+       "icon": "moon",
+       "x": 0.74,
+       "y": 0.36,
+       "size": 0.095,
+       "move": "pop",
+       "at": 0.5
+      }
+     ],
+     "text": {
+      "en": "In icy water, after about an hour, a person can pass out.",
+      "sk": "V ľadovej vode môže človek zhruba po hodine stratiť vedomie."
+     },
+     "stat": {
+      "en": "≈ 1 HOUR",
+      "sk": "≈ 1 HODINA"
+     },
+     "emph": [
+      "hour,",
+      "hodine"
+     ]
+    },
+    {
+     "bg": "navy",
+     "items": [
+      {
+       "icon": "heart",
+       "x": 0.35,
+       "y": 0.5,
+       "size": 0.27,
+       "move": "float",
+       "color": "#c0504d"
+      },
+      {
+       "icon": "battery",
+       "x": 0.68,
+       "y": 0.5,
+       "size": 0.216,
+       "move": "pop",
+       "at": 0.3,
+       "value": 0.5,
+       "value_to": 0.15,
+       "color": "sky"
+      }
+     ],
+     "text": {
+      "en": "The heart slows down, and the cold body needs less and less oxygen.",
+      "sk": "Srdce sa spomalí a studené telo potrebuje čoraz menej kyslíka."
+     },
+     "emph": [
+      "oxygen.",
+      "kyslíka."
+     ]
+    },
+    {
+     "bg": "purple",
+     "items": [
+      {
+       "icon": "magnifier",
+       "x": 0.5,
+       "y": 0.5,
+       "size": 0.324,
+       "move": "pop"
+      },
+      {
+       "icon": "question",
+       "x": 0.7,
+       "y": 0.34,
+       "size": 0.108,
+       "move": "pop",
+       "at": 0.4
+      }
+     ],
+     "text": {
+      "en": "And that strange fact is where our last story begins.",
+      "sk": "A práve pri tejto zvláštnej veci sa začína náš posledný príbeh."
+     },
+     "emph": [
+      "story",
+      "príbeh."
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "The woman under the ice",
+    "sk": "Žena pod ľadom"
+   },
+   "scenes": [
+    {
+     "bg": "night",
+     "items": [
+      {
+       "icon": "mountain",
+       "x": 0.35,
+       "y": 0.68,
+       "size": 0.24,
+       "move": "pop",
+       "color": "#dfe8f0"
+      },
+      {
+       "icon": "mountain",
+       "x": 0.7,
+       "y": 0.68,
+       "size": 0.2,
+       "move": "pop",
+       "at": 0.15,
+       "color": "#b8c7d6"
+      },
+      {
+       "icon": "moon",
+       "x": 0.82,
+       "y": 0.3,
+       "size": 0.108,
+       "move": "pop",
+       "at": 0.3
+      }
+     ],
+     "text": {
+      "en": "May nineteen ninety-nine. The mountains of northern Norway.",
+      "sk": "Máj 1999. Hory na severe Nórska."
+     },
+     "chip": {
+      "en": "Norway, 1999",
+      "sk": "Nórsko, 1999"
+     },
+     "emph": [
+      "Norway.",
+      "Nórska."
+     ]
+    },
+    {
+     "bg": "sky",
+     "items": [
+      {
+       "icon": "mountain",
+       "x": 0.5,
+       "y": 0.74,
+       "size": 0.34,
+       "move": "fade_in",
+       "color": "#dfe8f0"
+      },
+      {
+       "icon": "person",
+       "x": 0.6,
+       "y": 0.54,
+       "size": 0.13,
+       "move": "sink",
+       "value": "woman"
+      }
+     ],
+     "text": {
+      "en": "A young doctor named Anna Bågenholm is skiing down a slope.",
+      "sk": "Mladá lekárka Anna Bågenholm lyžuje dolu svahom."
+     },
+     "emph": [
+      "Anna"
+     ]
+    },
+    {
+     "bg": "navy",
+     "items": [
+      {
+       "icon": "person",
+       "x": 0.5,
+       "y": 0.64,
+       "size": 0.2,
+       "move": "sink",
+       "value": "woman"
+      },
+      {
+       "icon": "water",
+       "x": 0.5,
+       "y": 0.76,
+       "size": 0.45,
+       "move": "fade_in",
+       "value": 0.58,
+       "color": "#7fb8e6"
+      },
+      {
+       "icon": "water",
+       "x": 0.33999999999999997,
+       "y": 0.5314933333333334,
+       "size": 0.12,
+       "move": "fade_in",
+       "value": 0.2,
+       "color": "#eef4fa"
+      },
+      {
+       "icon": "water",
+       "x": 0.66,
+       "y": 0.5314933333333334,
+       "size": 0.12,
+       "move": "fade_in",
+       "value": 0.2,
+       "color": "#eef4fa"
+      },
+      {
+       "icon": "cloud",
+       "x": 0.42,
+       "y": 0.42,
+       "size": 0.135,
+       "move": "pop",
+       "at": 0.2,
+       "color": "white"
+      },
+      {
+       "icon": "cloud",
+       "x": 0.58,
+       "y": 0.42,
+       "size": 0.135,
+       "move": "pop",
+       "at": 0.25,
+       "color": "white"
+      }
+     ],
+     "text": {
+      "en": "She falls, and slides head first through the ice of a frozen stream.",
+      "sk": "Spadne a hlavou napred prepadne cez ľad zamrznutého potoka."
+     },
+     "emph": [
+      "ice",
+      "ľad"
+     ]
+    },
+    {
+     "bg": "ocean",
+     "items": [
+      {
+       "icon": "water",
+       "x": 0.5,
+       "y": 0.76,
+       "size": 0.45,
+       "move": "fade_in",
+       "value": 0.7,
+       "color": "#7fb8e6"
+      },
+      {
+       "icon": "water",
+       "x": 0.5,
+       "y": 0.4817333333333333,
+       "size": 0.45,
+       "move": "fade_in",
+       "value": 0.06,
+       "color": "#eef4fa"
+      },
+      {
+       "icon": "warning",
+       "x": 0.5,
+       "y": 0.34,
+       "size": 0.162,
+       "move": "pop",
+       "at": 0.4
+      }
+     ],
+     "text": {
+      "en": "She's trapped upside down under the ice, with freezing water pouring over her.",
+      "sk": "Uviazne hlavou dolu pod ľadom a valí sa na ňu ľadová voda."
+     },
+     "arrows": [
+      {
+       "x1": 0.25,
+       "y1": 0.62,
+       "x2": 0.75,
+       "y2": 0.62,
+       "color": "white",
+       "flow": true,
+       "bend": 0.0,
+       "at": 0.1
+      }
+     ],
+     "emph": [
+      "trapped",
+      "Uviazne"
+     ]
+    },
+    {
+     "bg": "night",
+     "items": [
+      {
+       "icon": "cloud",
+       "x": 0.5,
+       "y": 0.5,
+       "size": 0.243,
+       "move": "grow",
+       "color": "#cfe3f5"
+      },
+      {
+       "icon": "clock",
+       "x": 0.78,
+       "y": 0.5,
+       "size": 0.162,
+       "move": "pop",
+       "at": 0.4
+      }
+     ],
+     "text": {
+      "en": "She finds a small pocket of air and fights for about forty minutes.",
+      "sk": "Nájde malú bublinu vzduchu a bojuje asi 40 minút."
+     },
+     "stat": {
+      "en": "40 MIN",
+      "sk": "40 MIN"
+     },
+     "emph": [
+      "forty",
+      "40"
+     ]
+    },
+    {
+     "bg": "navy",
+     "items": [
+      {
+       "icon": "people",
+       "x": 0.3,
+       "y": 0.6,
+       "size": 0.176,
+       "move": "pop",
+       "value": 3
+      },
+      {
+       "icon": "water",
+       "x": 0.68,
+       "y": 0.72,
+       "size": 0.22,
+       "move": "fade_in",
+       "value": 0.4,
+       "color": "#7fb8e6"
+      },
+      {
+       "icon": "clock",
+       "x": 0.68,
+       "y": 0.4,
+       "size": 0.135,
+       "move": "pop",
+       "at": 0.4
+      }
+     ],
+     "text": {
+      "en": "Then she stops moving. Rescuers cut her free after about eighty minutes in the ice water.",
+      "sk": "Potom sa prestane hýbať. Záchranári ju z ľadovej vody vyslobodia asi po 80 minútach."
+     },
+     "stat": {
+      "en": "80 MIN",
+      "sk": "80 MIN"
+     },
+     "emph": [
+      "eighty",
+      "80"
+     ]
+    },
+    {
+     "bg": "lava",
+     "items": [
+      {
+       "icon": "heart",
+       "x": 0.42,
+       "y": 0.5,
+       "size": 0.297,
+       "move": "fade_out",
+       "color": "grey"
+      },
+      {
+       "icon": "cross",
+       "x": 0.68,
+       "y": 0.42,
+       "size": 0.135,
+       "move": "pop",
+       "at": 0.5
+      }
+     ],
+     "text": {
+      "en": "Her heart has stopped, and she isn't breathing.",
+      "sk": "Srdce jej nebije a nedýcha."
+     },
+     "emph": [
+      "stopped,",
+      "nebije"
+     ]
+    },
+    {
+     "bg": "night",
+     "items": [
+      {
+       "icon": "thermometer",
+       "x": 0.5,
+       "y": 0.66,
+       "size": 0.351,
+       "move": "pop",
+       "value": 0.5,
+       "value_to": 0.06,
+       "color": "sky"
+      }
+     ],
+     "text": {
+      "en": "At the hospital, her body temperature is thirteen point seven degrees Celsius. Fifty-six point seven Fahrenheit.",
+      "sk": "V nemocnici jej namerajú teplotu 13,7 stupňa Celzia."
+     },
+     "stat": {
+      "en": "13.7 °C",
+      "sk": "13,7 °C"
+     },
+     "emph": [
+      "thirteen",
+      "13,7"
+     ]
+    },
+    {
+     "bg": "purple",
+     "items": [
+      {
+       "icon": "thermometer",
+       "x": 0.3,
+       "y": 0.64,
+       "size": 0.216,
+       "move": "pop",
+       "value": 0.06,
+       "color": "sky"
+      },
+      {
+       "icon": "check",
+       "x": 0.62,
+       "y": 0.5,
+       "size": 0.189,
+       "move": "pop",
+       "at": 0.3
+      }
+     ],
+     "text": {
+      "en": "It's one of the lowest body temperatures anyone has ever survived.",
+      "sk": "Je to jedna z najnižších telesných teplôt, aké kedy niekto prežil."
+     },
+     "emph": [
+      "lowest",
+      "najnižších"
+     ]
+    },
+    {
+     "bg": "sky",
+     "items": [
+      {
+       "icon": "gear",
+       "x": 0.3,
+       "y": 0.5,
+       "size": 0.243,
+       "move": "pop"
+      },
+      {
+       "icon": "pipe",
+       "x": 0.55,
+       "y": 0.5,
+       "size": 0.135,
+       "move": "pop",
+       "at": 0.2,
+       "color": "red"
+      },
+      {
+       "icon": "fire",
+       "x": 0.78,
+       "y": 0.58,
+       "size": 0.162,
+       "move": "pop",
+       "at": 0.4
+      }
+     ],
+     "text": {
+      "en": "Doctors connect her to a heart-lung machine that pumps her blood through a warmer.",
+      "sk": "Lekári ju napoja na prístroj, ktorý namiesto srdca a pľúc preháňa jej krv cez ohrievač."
+     },
+     "emph": [
+      "heart-lung",
+      "prístroj,"
+     ]
+    },
+    {
+     "bg": "navy",
+     "items": [
+      {
+       "icon": "thermometer",
+       "x": 0.4,
+       "y": 0.66,
+       "size": 0.324,
+       "move": "pop",
+       "value": 0.06,
+       "value_to": 0.6,
+       "color": "red"
+      },
+      {
+       "icon": "fire",
+       "x": 0.68,
+       "y": 0.6,
+       "size": 0.162,
+       "move": "float"
+      }
+     ],
+     "text": {
+      "en": "Slowly, degree by degree, they warm her up from the inside.",
+      "sk": "Pomaly, stupeň po stupni, ju zohrievajú zvnútra."
+     },
+     "emph": [
+      "warm",
+      "zohrievajú"
+     ]
+    },
+    {
+     "bg": "lava",
+     "items": [
+      {
+       "icon": "heart",
+       "x": 0.5,
+       "y": 0.5,
+       "size": 0.378,
+       "move": "pop"
+      }
+     ],
+     "text": {
+      "en": "And her heart starts beating again.",
+      "sk": "A jej srdce znova začne biť."
+     },
+     "emph": [
+      "beating",
+      "biť."
+     ]
+    },
+    {
+     "bg": "green",
+     "items": [
+      {
+       "icon": "calendar",
+       "x": 0.3,
+       "y": 0.5,
+       "size": 0.216,
+       "move": "pop"
+      },
+      {
+       "icon": "person",
+       "x": 0.65,
+       "y": 0.72,
+       "size": 0.2,
+       "move": "pop",
+       "at": 0.3,
+       "value": "woman"
+      },
+      {
+       "icon": "check",
+       "x": 0.85,
+       "y": 0.4,
+       "size": 0.108,
+       "move": "pop",
+       "at": 0.6
+      }
+     ],
+     "text": {
+      "en": "She wakes up days later. It takes a long recovery, but she gets almost completely well.",
+      "sk": "Prebudí sa až o niekoľko dní. Zotavuje sa dlho, no takmer úplne sa uzdraví."
+     },
+     "emph": [
+      "well.",
+      "uzdraví."
+     ]
+    },
+    {
+     "bg": "sky",
+     "items": [
+      {
+       "icon": "city",
+       "x": 0.36,
+       "y": 0.7,
+       "size": 0.216,
+       "move": "pop",
+       "color": "#dfe8f0"
+      },
+      {
+       "icon": "person",
+       "x": 0.7,
+       "y": 0.72,
+       "size": 0.2,
+       "move": "pop",
+       "at": 0.3,
+       "value": "woman"
+      }
+     ],
+     "text": {
+      "en": "Later, she works as a radiologist at the same hospital that saved her life.",
+      "sk": "Neskôr pracuje ako rádiologička v tej istej nemocnici, ktorá jej zachránila život."
+     },
+     "emph": [
+      "saved",
+      "zachránila"
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Why the cold saved her",
+    "sk": "Prečo ju chlad zachránil"
+   },
+   "scenes": [
+    {
+     "bg": "purple",
+     "items": [
+      {
+       "icon": "thermometer",
+       "x": 0.3,
+       "y": 0.62,
+       "size": 0.216,
+       "move": "pop",
+       "value": 0.1,
+       "color": "sky"
+      },
+      {
+       "icon": "shield",
+       "x": 0.65,
+       "y": 0.5,
+       "size": 0.27,
+       "move": "pop",
+       "at": 0.4,
+       "color": "blue"
+      }
+     ],
+     "text": {
+      "en": "How is that possible? The same cold that put her in danger also protected her.",
+      "sk": "Ako je to možné? Ten istý chlad, ktorý ju ohrozil, ju aj chránil."
+     },
+     "emph": [
+      "protected",
+      "chránil."
+     ]
+    },
+    {
+     "bg": "night",
+     "items": [
+      {
+       "icon": "brain",
+       "x": 0.4,
+       "y": 0.5,
+       "size": 0.324,
+       "move": "float",
+       "color": "#9fc6e8"
+      },
+      {
+       "icon": "battery",
+       "x": 0.75,
+       "y": 0.5,
+       "size": 0.162,
+       "move": "pop",
+       "at": 0.3,
+       "value": 0.25,
+       "color": "sky"
+      }
+     ],
+     "text": {
+      "en": "A cold brain works slowly, so it needs much less oxygen.",
+      "sk": "Studený mozog pracuje pomaly, a preto potrebuje oveľa menej kyslíka."
+     },
+     "emph": [
+      "less",
+      "menej"
+     ]
+    },
+    {
+     "bg": "navy",
+     "items": [
+      {
+       "icon": "thermometer",
+       "x": 0.3,
+       "y": 0.62,
+       "size": 0.216,
+       "move": "pop",
+       "value": 0.5,
+       "value_to": 0.08,
+       "color": "sky"
+      },
+      {
+       "icon": "brain",
+       "x": 0.68,
+       "y": 0.5,
+       "size": 0.243,
+       "move": "pop",
+       "at": 0.3,
+       "color": "#9fc6e8"
+      },
+      {
+       "icon": "check",
+       "x": 0.85,
+       "y": 0.36,
+       "size": 0.095,
+       "move": "pop",
+       "at": 0.7
+      }
+     ],
+     "text": {
+      "en": "Doctors think her body cooled down before her brain ran out of oxygen.",
+      "sk": "Lekári si myslia, že jej telo vychladlo skôr, ako mozgu došiel kyslík."
+     },
+     "emph": [
+      "before",
+      "skôr,"
+     ]
+    },
+    {
+     "bg": "sky",
+     "items": [
+      {
+       "icon": "people",
+       "x": 0.35,
+       "y": 0.7,
+       "size": 0.189,
+       "move": "pop",
+       "value": 3
+      },
+      {
+       "icon": "thermometer",
+       "x": 0.72,
+       "y": 0.62,
+       "size": 0.216,
+       "move": "pop",
+       "at": 0.4,
+       "value": 0.1,
+       "value_to": 0.7,
+       "color": "red"
+      }
+     ],
+     "text": {
+      "en": "That's why rescue doctors have a famous saying: nobody is dead until they're warm and dead.",
+      "sk": "Preto majú záchranári známe heslo: nikto nie je mŕtvy, kým nie je teplý a mŕtvy."
+     },
+     "emph": [
+      "warm",
+      "teplý"
+     ]
+    },
+    {
+     "bg": "lava",
+     "items": [
+      {
+       "icon": "people",
+       "x": 0.25,
+       "y": 0.68,
+       "size": 0.162,
+       "move": "pop",
+       "value": 2
+      },
+      {
+       "icon": "city",
+       "x": 0.52,
+       "y": 0.68,
+       "size": 0.162,
+       "move": "pop",
+       "at": 0.25
+      },
+      {
+       "icon": "clock",
+       "x": 0.78,
+       "y": 0.5,
+       "size": 0.162,
+       "move": "pop",
+       "at": 0.5
+      }
+     ],
+     "text": {
+      "en": "But her story is extremely rare. Luck, a fast rescue team and the right hospital all had to come together.",
+      "sk": "Jej príbeh je však veľmi vzácny. Muselo sa spojiť šťastie, rýchli záchranári a správna nemocnica."
+     },
+     "emph": [
+      "rare.",
+      "vzácny."
+     ]
+    },
+    {
+     "bg": "night",
+     "items": [
+      {
+       "icon": "clock",
+       "x": 0.25,
+       "y": 0.5,
+       "size": 0.162,
+       "move": "pop"
+      },
+      {
+       "icon": "clock",
+       "x": 0.5,
+       "y": 0.5,
+       "size": 0.162,
+       "move": "pop",
+       "at": 0.2
+      },
+      {
+       "icon": "clock",
+       "x": 0.75,
+       "y": 0.5,
+       "size": 0.162,
+       "move": "pop",
+       "at": 0.4
+      }
+     ],
+     "text": {
+      "en": "So remember the three stages.",
+      "sk": "Zapamätaj si teda tri fázy."
+     },
+     "emph": [
+      "three",
+      "tri"
+     ]
+    },
+    {
+     "bg": "ocean",
+     "items": [
+      {
+       "icon": "cloud",
+       "x": 0.22,
+       "y": 0.45,
+       "size": 0.189,
+       "move": "pop"
+      },
+      {
+       "icon": "person",
+       "x": 0.62,
+       "y": 0.72,
+       "size": 0.2,
+       "move": "float",
+       "at": 0.2,
+       "value": "young_man"
+      },
+      {
+       "icon": "water",
+       "x": 0.62,
+       "y": 0.76,
+       "size": 0.45,
+       "move": "fade_in",
+       "at": 0.2,
+       "value": 0.58,
+       "color": "#7fb8e6"
+      }
+     ],
+     "text": {
+      "en": "One minute: the gasp. Don't fight the water, float.",
+      "sk": "Jedna minúta: prudký nádych. Nebojuj s vodou, ľahni si na chrbát."
+     },
+     "stat": {
+      "en": "1 MIN",
+      "sk": "1 MIN"
+     },
+     "emph": [
+      "float.",
+      "chrbát."
+     ]
+    },
+    {
+     "bg": "navy",
+     "items": [
+      {
+       "icon": "battery",
+       "x": 0.32,
+       "y": 0.5,
+       "size": 0.216,
+       "move": "pop",
+       "value": 0.7,
+       "value_to": 0.2
+      },
+      {
+       "icon": "check",
+       "x": 0.7,
+       "y": 0.5,
+       "size": 0.189,
+       "move": "pop",
+       "at": 0.5
+      }
+     ],
+     "text": {
+      "en": "Ten minutes: your arms quit. Get out, or hold on.",
+      "sk": "Desať minút: ruky prestanú poslúchať. Dostaň sa von alebo sa chyť."
+     },
+     "stat": {
+      "en": "10 MIN",
+      "sk": "10 MIN"
+     },
+     "emph": [
+      "hold",
+      "chyť."
+     ]
+    },
+    {
+     "bg": "sky",
+     "items": [
+      {
+       "icon": "thermometer",
+       "x": 0.3,
+       "y": 0.62,
+       "size": 0.216,
+       "move": "pop",
+       "value": 0.3
+      },
+      {
+       "icon": "people",
+       "x": 0.68,
+       "y": 0.7,
+       "size": 0.189,
+       "move": "left_to_right",
+       "at": 0.3,
+       "value": 3
+      }
+     ],
+     "text": {
+      "en": "One hour: hypothermia. That's time for help to reach you.",
+      "sk": "Hodina: podchladenie. Za ten čas k tebe môže prísť pomoc."
+     },
+     "stat": {
+      "en": "1 HOUR",
+      "sk": "1 HODINA"
+     },
+     "emph": [
+      "help",
+      "pomoc."
+     ]
+    },
+    {
+     "bg": "night",
+     "items": [
+      {
+       "icon": "thermometer",
+       "x": 0.28,
+       "y": 0.62,
+       "size": 0.189,
+       "move": "pop",
+       "value": 0.3
+      },
+      {
+       "icon": "cloud",
+       "x": 0.58,
+       "y": 0.45,
+       "size": 0.216,
+       "move": "pop",
+       "at": 0.35
+      },
+      {
+       "icon": "check",
+       "x": 0.82,
+       "y": 0.45,
+       "size": 0.135,
+       "move": "pop",
+       "at": 0.7
+      }
+     ],
+     "text": {
+      "en": "The cold is slow. Your first breath is fast. That's the one you have to control.",
+      "sk": "Chlad je pomalý. Prvý nádych je rýchly. A práve ten musíš zvládnuť."
+     },
+     "emph": [
+      "breath",
+      "nádych"
+     ]
+    }
+   ]
+  }
+ ],
+ "subscribe": {
+  "en": "Quick thing: if you want to know what really happens inside your own body, hit subscribe. A new one comes every week, and it would be a shame to miss it.",
+  "sk": "Rýchlo jedna vec: ak chceš vedieť, čo sa naozaj deje v tvojom tele, daj odber. Každý týždeň pribudne nové video a bola by škoda, keby ti ušlo."
+ },
+ "ending": {
+  "en": "Have you ever jumped into really cold water? What did your body do in the first few seconds?",
+  "sk": "Skočil si už niekedy do naozaj studenej vody? Čo urobilo tvoje telo v prvých sekundách?"
+ },
+ "post": {
+  "en": {
+   "title": "What Ice-Cold Water Does to Your Body (Minute by Minute)",
+   "description": "Fall through the ice and the cold is not the first danger. Your own gasp is. Here is what happens to your body in the first minute, the first ten minutes and the first hour in ice-cold water, why rescuers say 'float, don't fight', and how a woman survived a body temperature of 13.7 °C. This video explains the science; it is not medical advice.",
+   "sources": [
+    "RNLI – Cold water shock – https://rnli.org/safety/know-the-risks/cold-water-shock",
+    "McGill Office for Science and Society – Professor Popsicle's physiological proof – https://www.mcgill.ca/oss/article/medical-did-you-know/professor-popsicles-physiological-proof",
+    "NHS – Hypothermia – https://www.nhs.uk/conditions/hypothermia",
+    "Cleveland Clinic – Hypothermia – https://my.clevelandclinic.org/health/diseases/21164-hypothermia-low-body-temperature",
+    "U.S. Army – Tips to survive a fall into cold water – https://www.army.mil/article/212474/tips_to_survive_a_fall_into_cold_water",
+    "ScienceAlert – This woman survived the lowest body temperature ever recorded – https://www.sciencealert.com/this-woman-survived-the-lowest-body-temperature-ever-recorded",
+    "NIH NIDDK – Insights into brown fat – https://www.niddk.nih.gov/news/archive/2013/turning-up-heat-important-new-insights-biology-brown-fat"
+   ],
+   "hashtags": "#coldwater #humanbody #hypothermia #science",
+   "social": "If you fall through the ice, the cold is not the first thing that can kill you. Your first breath is."
+  },
+  "sk": {
+   "title": "Čo urobí ľadová voda s tvojím telom (minútu po minúte)",
+   "description": "Keď prepadneš cez ľad, prvé nebezpečenstvo nie je zima, ale tvoj vlastný prvý nádych. Pozri sa, čo sa deje s telom v prvej minúte, prvých desiatich minútach a prvej hodine v ľadovej vode, prečo záchranári hovoria „nebojuj s vodou, ľahni si na chrbát“ a ako žena prežila telesnú teplotu 13,7 stupňa. Video vysvetľuje vedu, nie je to lekárska rada.",
+   "sources": [
+    "RNLI – šok zo studenej vody – https://rnli.org/safety/know-the-risks/cold-water-shock",
+    "McGill Office for Science and Society – pokusy v studenej vode – https://www.mcgill.ca/oss/article/medical-did-you-know/professor-popsicles-physiological-proof",
+    "NHS – podchladenie – https://www.nhs.uk/conditions/hypothermia",
+    "Cleveland Clinic – podchladenie – https://my.clevelandclinic.org/health/diseases/21164-hypothermia-low-body-temperature",
+    "ScienceAlert – Anna Bågenholm – https://www.sciencealert.com/this-woman-survived-the-lowest-body-temperature-ever-recorded",
+    "NIH NIDDK – hnedý tuk – https://www.niddk.nih.gov/news/archive/2013/turning-up-heat-important-new-insights-biology-brown-fat"
+   ],
+   "hashtags": "#zaujimavosti #veda #ludsketelo #zima",
+   "social": "Keď prepadneš cez ľad, prvá ťa neohrozí zima, ale tvoj vlastný prvý nádych."
+  }
+ }
+}
