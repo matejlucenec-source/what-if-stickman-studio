@@ -1,0 +1,2656 @@
+{
+ "slug": "siberian_foxes",
+ "kind": "long",
+ "engine": "story",
+ "brand": "story",
+ "date": "2026-12-29",
+ "mood": "wonder",
+ "hook_text": {
+  "en": "A wild fox that wags its tail?",
+  "sk": "Divá líška, čo vrtí chvostom?"
+ },
+ "thumb_text": {
+  "en": "THEN THE EARS CHANGED",
+  "sk": "POTOM IM OVISLI UŠI"
+ },
+ "thumb_scene": [
+  2,
+  8
+ ],
+ "intro": [
+  {
+   "bg": "day",
+   "props": [
+    {
+     "kind": "fence",
+     "x1": -0.3,
+     "x2": 1.3,
+     "scale": 0.7
+    },
+    {
+     "kind": "sun",
+     "x": 0.8,
+     "y": 0.18
+    }
+   ],
+   "actors": [
+    {
+     "kind": "fox",
+     "x": 0.4,
+     "face": 1,
+     "pose": "run"
+    },
+    {
+     "kind": "woman",
+     "x": 0.68,
+     "face": -1,
+     "pose": "joy"
+    }
+   ],
+   "cam": {
+    "zoom_mul": 0.811
+   },
+   "text": {
+    "en": "In Siberia, scientists raised foxes that ran to people and wagged their tails like puppies.",
+    "sk": "Na Sibíri vedci chovali líšky, ktoré bežali k ľuďom a vrteli chvostom ako šteniatka."
+   },
+   "emph": [
+    "puppies.",
+    "šteniatka."
+   ]
+  },
+  {
+   "bg": "indoor",
+   "props": [
+    {
+     "kind": "cage",
+     "x": 0.5,
+     "scale": 0.7
+    }
+   ],
+   "actors": [
+    {
+     "kind": "fox",
+     "x": 0.5,
+     "face": 1,
+     "pose": "stand"
+    }
+   ],
+   "cam": {
+    "zoom_mul": 0.811
+   },
+   "text": {
+    "en": "Nobody trained them. Not a single one.",
+    "sk": "Nikto ich necvičil. Ani jednu."
+   },
+   "emph": [
+    "Nobody",
+    "Nikto"
+   ]
+  },
+  {
+   "bg": "dusk",
+   "props": [
+    {
+     "kind": "cage",
+     "x": 0.22,
+     "scale": 0.6
+    },
+    {
+     "kind": "cage",
+     "x": 0.5,
+     "scale": 0.6
+    },
+    {
+     "kind": "cage",
+     "x": 0.78,
+     "scale": 0.6
+    }
+   ],
+   "actors": [
+    {
+     "kind": "man",
+     "x": 0.3,
+     "face": 1,
+     "pose": "give"
+    },
+    {
+     "kind": "fox",
+     "x": 0.6,
+     "face": -1,
+     "pose": "walk"
+    }
+   ],
+   "cam": {
+    "zoom_mul": 0.811
+   },
+   "counter": {
+    "en": "Years",
+    "sk": "Rokov",
+    "value": "~60"
+   },
+   "text": {
+    "en": "Scientists did just one thing, again and again, for about sixty years.",
+    "sk": "Vedci robili len jednu vec, stále dookola, asi šesťdesiat rokov."
+   },
+   "emph": [
+    "sixty",
+    "šesťdesiat"
+   ]
+  },
+  {
+   "bg": "day",
+   "props": [
+    {
+     "kind": "fence",
+     "x1": -0.3,
+     "x2": 1.3,
+     "scale": 0.7
+    }
+   ],
+   "actors": [
+    {
+     "kind": "fox",
+     "x": 0.5,
+     "face": -1,
+     "pose": "stand",
+     "scale": 1.7
+    }
+   ],
+   "cam": {
+    "zoom_mul": 0.811
+   },
+   "text": {
+    "en": "And the foxes changed in ways nobody had planned. Even their ears.",
+    "sk": "A líšky sa zmenili tak, ako to nikto neplánoval. Dokonca aj ich uši."
+   },
+   "emph": [
+    "ears.",
+    "uši."
+   ]
+  },
+  {
+   "bg": "night",
+   "props": [
+    {
+     "kind": "house",
+     "x": 0.88,
+     "scale": 0.8
+    }
+   ],
+   "actors": [
+    {
+     "kind": "young_man",
+     "x": 0.3,
+     "face": 1,
+     "pose": "think"
+    },
+    {
+     "kind": "teacher",
+     "x": 0.62,
+     "face": -1,
+     "pose": "point"
+    }
+   ],
+   "cam": {
+    "zoom_mul": 0.811
+   },
+   "text": {
+    "en": "But decades later, other scientists found a twist in this story.",
+    "sk": "No o desiatky rokov neskôr našli iní vedci v tomto príbehu háčik."
+   },
+   "emph": [
+    "twist",
+    "háčik."
+   ]
+  }
+ ],
+ "intro_title": {
+  "en": "Foxes like puppies",
+  "sk": "Líšky ako šteňatá"
+ },
+ "chapters": [
+  {
+   "title": {
+    "en": "A quiet plan",
+    "sk": "Tichý plán"
+   },
+   "scenes": [
+    {
+     "bg": "indoor",
+     "props": [],
+     "actors": [
+      {
+       "kind": "man",
+       "x": 0.5,
+       "face": 1,
+       "pose": "think"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "In the 1950s, a Soviet scientist named Dmitry Belyaev asked a big question.",
+      "sk": "V päťdesiatych rokoch si sovietsky vedec Dmitrij Beľajev položil veľkú otázku."
+     },
+     "emph": [
+      "question.",
+      "otázku."
+     ]
+    },
+    {
+     "bg": "night",
+     "props": [
+      {
+       "kind": "moon",
+       "x": 0.5,
+       "y": 0.15
+      }
+     ],
+     "actors": [
+      {
+       "kind": "wolf",
+       "x": 0.3,
+       "face": 1,
+       "pose": "walk"
+      },
+      {
+       "kind": "dog",
+       "x": 0.66,
+       "face": -1,
+       "pose": "stand"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.829
+     },
+     "text": {
+      "en": "How did wild wolves ever turn into our dogs?",
+      "sk": "Ako sa z divých vlkov vôbec stali naše psy?"
+     },
+     "emph": [
+      "wolves",
+      "vlkov"
+     ]
+    },
+    {
+     "bg": "day",
+     "props": [
+      {
+       "kind": "house",
+       "x": 0.15,
+       "scale": 0.8
+      }
+     ],
+     "actors": [
+      {
+       "kind": "dog",
+       "x": 0.5,
+       "face": 1,
+       "pose": "stand"
+      }
+     ],
+     "cam": {
+      "close": "dog"
+     },
+     "text": {
+      "en": "It did not only change how they behaved. It changed their looks too: floppy ears, curly tails, spotted fur.",
+      "sk": "Nezmenilo sa len ich správanie. Zmenil sa aj ich vzhľad: ovisnuté uši, stočené chvosty, fľakatá srsť."
+     },
+     "emph": [
+      "looks",
+      "vzhľad:"
+     ]
+    },
+    {
+     "bg": "indoor",
+     "props": [],
+     "actors": [
+      {
+       "kind": "man",
+       "x": 0.3,
+       "face": 1,
+       "pose": "point"
+      },
+      {
+       "kind": "wolf",
+       "x": 0.62,
+       "face": -1,
+       "pose": "lie"
+      }
+     ],
+     "text": {
+      "en": "Belyaev had an idea. Maybe people simply kept the calmest, friendliest animals.",
+      "sk": "Beľajev mal nápad. Možno si ľudia jednoducho nechávali tie najpokojnejšie a najprítulnejšie zvieratá."
+     },
+     "emph": [
+      "friendliest",
+      "najprítulnejšie"
+     ]
+    },
+    {
+     "bg": "dark",
+     "props": [
+      {
+       "kind": "wall",
+       "x1": -0.3,
+       "x2": 1.3,
+       "h": 260
+      }
+     ],
+     "actors": [
+      {
+       "kind": "soldier",
+       "x": 0.3,
+       "face": 1,
+       "pose": "stand"
+      },
+      {
+       "kind": "man",
+       "x": 0.62,
+       "face": -1,
+       "pose": "sad"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "But there was a problem. In the Soviet Union at that time, the state rejected genetics, the science of how traits pass from parents to children.",
+      "sk": "Lenže bol tu problém. V Sovietskom zväze vtedy štát odmietal genetiku, vedu o tom, ako sa vlastnosti dedia po rodičoch."
+     },
+     "emph": [
+      "problem.",
+      "problém."
+     ]
+    },
+    {
+     "bg": "dark",
+     "props": [
+      {
+       "kind": "wall",
+       "x1": -0.3,
+       "x2": 1.3,
+       "h": 260
+      }
+     ],
+     "actors": [
+      {
+       "kind": "man",
+       "x": 0.5,
+       "face": -1,
+       "pose": "think"
+      }
+     ],
+     "cam": {
+      "close": "man"
+     },
+     "text": {
+      "en": "Working on it was dangerous, so he had to keep his work quiet.",
+      "sk": "Venovať sa jej bolo nebezpečné, a tak musel svoj výskum robiť potichu."
+     },
+     "emph": [
+      "quiet.",
+      "potichu."
+     ]
+    },
+    {
+     "bg": "dusk",
+     "props": [
+      {
+       "kind": "cage",
+       "x": 0.22,
+       "scale": 0.6
+      },
+      {
+       "kind": "cage",
+       "x": 0.5,
+       "scale": 0.6
+      },
+      {
+       "kind": "cage",
+       "x": 0.78,
+       "scale": 0.6
+      }
+     ],
+     "actors": [
+      {
+       "kind": "man",
+       "x": 0.2,
+       "face": 1,
+       "pose": "walk"
+      },
+      {
+       "kind": "fox",
+       "x": 0.5,
+       "face": 1,
+       "pose": "stand"
+      },
+      {
+       "kind": "fox",
+       "x": 0.78,
+       "face": -1,
+       "pose": "stand"
+      }
+     ],
+     "text": {
+      "en": "So he hid his experiment inside ordinary fur farm work. From the outside, it was just breeding foxes with better fur.",
+      "sk": "Tak svoj pokus schoval do bežnej práce na kožušinových farmách. Navonok len chovali líšky s krajšou kožušinou."
+     },
+     "emph": [
+      "hid",
+      "schoval"
+     ]
+    },
+    {
+     "bg": "day",
+     "props": [
+      {
+       "kind": "fence",
+       "x1": -0.3,
+       "x2": 1.3,
+       "scale": 0.7
+      },
+      {
+       "kind": "house",
+       "x": 0.9,
+       "scale": 0.7
+      }
+     ],
+     "actors": [
+      {
+       "kind": "man",
+       "x": 0.3,
+       "face": 1,
+       "pose": "give"
+      },
+      {
+       "kind": "fox",
+       "x": 0.62,
+       "face": -1,
+       "pose": "walk"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "counter": {
+      "en": "Estonia",
+      "sk": "Estónsko",
+      "value": "1952"
+     },
+     "text": {
+      "en": "He made a first small start in 1952, with foxes from a fur farm in Estonia.",
+      "sk": "Prvý malý pokus urobil už v roku 1952, s líškami z kožušinovej farmy v Estónsku."
+     },
+     "emph": [
+      "1952,"
+     ]
+    },
+    {
+     "bg": "day",
+     "props": [
+      {
+       "kind": "house",
+       "x": 0.85,
+       "scale": 0.9
+      },
+      {
+       "kind": "fence",
+       "x1": 0.45,
+       "x2": 1.2,
+       "scale": 0.7
+      }
+     ],
+     "actors": [
+      {
+       "kind": "man",
+       "x": 0.3,
+       "face": 1,
+       "pose": "walk",
+       "move": "enter_left"
+      },
+      {
+       "kind": "fox",
+       "x": 0.66,
+       "face": -1,
+       "pose": "stand"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.829
+     },
+     "counter": {
+      "en": "Novosibirsk",
+      "sk": "Novosibirsk",
+      "value": "1959"
+     },
+     "text": {
+      "en": "In 1959, the big experiment began on a fox farm near Novosibirsk, in Siberia.",
+      "sk": "V roku 1959 sa veľký pokus začal na líščej farme pri Novosibirsku, na Sibíri."
+     },
+     "emph": [
+      "Siberia.",
+      "Sibíri."
+     ]
+    },
+    {
+     "bg": "day",
+     "props": [
+      {
+       "kind": "house",
+       "x": 0.15,
+       "scale": 0.8
+      }
+     ],
+     "actors": [
+      {
+       "kind": "man",
+       "x": 0.3,
+       "face": 1,
+       "pose": "joy"
+      },
+      {
+       "kind": "woman",
+       "x": 0.64,
+       "face": -1,
+       "pose": "walk",
+       "move": "enter_right"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "A young scientist joined him. Her name was Lyudmila Trut.",
+      "sk": "Pridala sa k nemu mladá vedkyňa. Volala sa Ľudmila Trutová."
+     },
+     "emph": [
+      "Trut.",
+      "Trutová."
+     ]
+    },
+    {
+     "bg": "dusk",
+     "props": [
+      {
+       "kind": "cage",
+       "x": 0.22,
+       "scale": 0.6
+      },
+      {
+       "kind": "cage",
+       "x": 0.5,
+       "scale": 0.6
+      },
+      {
+       "kind": "cage",
+       "x": 0.78,
+       "scale": 0.6
+      }
+     ],
+     "actors": [
+      {
+       "kind": "fox",
+       "x": 0.2,
+       "face": 1,
+       "pose": "walk"
+      },
+      {
+       "kind": "fox",
+       "x": 0.4,
+       "face": 1,
+       "pose": "stand"
+      },
+      {
+       "kind": "fox",
+       "x": 0.6,
+       "face": -1,
+       "pose": "stand"
+      },
+      {
+       "kind": "fox",
+       "x": 0.8,
+       "face": -1,
+       "pose": "walk"
+      }
+     ],
+     "counter": {
+      "en": "Foxes",
+      "sk": "Líšky",
+      "value": "130"
+     },
+     "text": {
+      "en": "They started with thirty male foxes and a hundred females from a fur farm.",
+      "sk": "Začali s tridsiatimi samcami a sto samicami z kožušinovej farmy."
+     },
+     "emph": [
+      "thirty",
+      "tridsiatimi"
+     ]
+    },
+    {
+     "bg": "dusk",
+     "props": [
+      {
+       "kind": "cage",
+       "x": 0.22,
+       "scale": 0.6
+      },
+      {
+       "kind": "cage",
+       "x": 0.5,
+       "scale": 0.6
+      },
+      {
+       "kind": "cage",
+       "x": 0.78,
+       "scale": 0.6
+      }
+     ],
+     "actors": [
+      {
+       "kind": "woman",
+       "x": 0.3,
+       "face": 1,
+       "pose": "stand"
+      },
+      {
+       "kind": "fox",
+       "x": 0.66,
+       "face": 1,
+       "pose": "run",
+       "move": "exit_right"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.829
+     },
+     "text": {
+      "en": "These were silver foxes, and most of them were afraid of people.",
+      "sk": "Boli to strieborné líšky a väčšina z nich sa ľudí bála."
+     },
+     "emph": [
+      "afraid",
+      "bála."
+     ]
+    },
+    {
+     "bg": "night",
+     "props": [
+      {
+       "kind": "cage",
+       "x": 0.5,
+       "scale": 0.8
+      }
+     ],
+     "actors": [
+      {
+       "kind": "fox",
+       "x": 0.5,
+       "face": 1,
+       "pose": "lie"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.914
+     },
+     "text": {
+      "en": "Some snapped and bit. Others hid in the corner of the cage.",
+      "sk": "Niektoré chňapali a hrýzli. Iné sa schovali do kúta klietky."
+     },
+     "emph": [
+      "bit.",
+      "hrýzli."
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "One simple rule",
+    "sk": "Jedno jednoduché pravidlo"
+   },
+   "scenes": [
+    {
+     "bg": "day",
+     "props": [
+      {
+       "kind": "fence",
+       "x1": -0.3,
+       "x2": 1.3,
+       "scale": 0.7
+      }
+     ],
+     "actors": [
+      {
+       "kind": "woman",
+       "x": 0.5,
+       "face": 1,
+       "pose": "point"
+      }
+     ],
+     "cam": {
+      "close": "woman"
+     },
+     "text": {
+      "en": "The rule of the experiment was simple.",
+      "sk": "Pravidlo pokusu bolo jednoduché."
+     },
+     "emph": [
+      "simple.",
+      "jednoduché."
+     ]
+    },
+    {
+     "bg": "indoor",
+     "props": [],
+     "actors": [
+      {
+       "kind": "woman",
+       "x": 0.36,
+       "face": 1,
+       "pose": "give"
+      },
+      {
+       "kind": "fox",
+       "x": 0.62,
+       "face": -1,
+       "pose": "stand",
+       "scale": 0.7
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "When a pup was one month old, a scientist held out food from their hand, and tried to stroke it.",
+      "sk": "Keď malo šteňa jeden mesiac, vedec mu podal jedlo z ruky a skúsil ho pohladkať."
+     },
+     "emph": [
+      "hand,",
+      "ruky"
+     ]
+    },
+    {
+     "bg": "indoor",
+     "props": [],
+     "actors": [
+      {
+       "kind": "fox",
+       "x": 0.25,
+       "face": -1,
+       "pose": "run",
+       "move": "exit_left",
+       "scale": 0.7
+      },
+      {
+       "kind": "man",
+       "x": 0.5,
+       "face": 1,
+       "pose": "give"
+      },
+      {
+       "kind": "fox",
+       "x": 0.75,
+       "face": -1,
+       "pose": "walk",
+       "scale": 0.7
+      }
+     ],
+     "text": {
+      "en": "Most pups ran away or snapped. A few came closer.",
+      "sk": "Väčšina šteniat utiekla alebo chňapla. Niekoľko prišlo bližšie."
+     },
+     "emph": [
+      "closer.",
+      "bližšie."
+     ]
+    },
+    {
+     "bg": "day",
+     "props": [
+      {
+       "kind": "fence",
+       "x1": -0.3,
+       "x2": 1.3,
+       "scale": 0.7
+      }
+     ],
+     "actors": [
+      {
+       "kind": "woman",
+       "x": 0.2,
+       "face": 1,
+       "pose": "point"
+      },
+      {
+       "kind": "fox",
+       "x": 0.45,
+       "face": -1,
+       "pose": "run",
+       "scale": 0.7
+      },
+      {
+       "kind": "fox",
+       "x": 0.7,
+       "face": -1,
+       "pose": "stand",
+       "scale": 0.7
+      }
+     ],
+     "text": {
+      "en": "Every pup got a grade, from 'runs away or bites', up to 'friendly, wags its tail'.",
+      "sk": "Každé šteňa dostalo známku, od „uteká alebo hryzie“ až po „priateľské, vrtí chvostom“."
+     },
+     "emph": [
+      "grade,",
+      "známku,"
+     ]
+    },
+    {
+     "bg": "day",
+     "props": [
+      {
+       "kind": "fence",
+       "x1": -0.3,
+       "x2": 1.3,
+       "scale": 0.7
+      },
+      {
+       "kind": "sun",
+       "x": 0.85,
+       "y": 0.2
+      }
+     ],
+     "actors": [
+      {
+       "kind": "woman",
+       "x": 0.3,
+       "face": 1,
+       "pose": "give"
+      },
+      {
+       "kind": "fox",
+       "x": 0.6,
+       "face": -1,
+       "pose": "stand",
+       "scale": 0.85
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "counter": {
+      "en": "Months",
+      "sk": "Mesiace",
+      "value": "1-6"
+     },
+     "text": {
+      "en": "They repeated the same test every month, until the pups were about half a year old.",
+      "sk": "Ten istý test opakovali každý mesiac, kým mali šteňatá asi pol roka."
+     },
+     "emph": [
+      "month,",
+      "mesiac"
+     ]
+    },
+    {
+     "bg": "dusk",
+     "props": [
+      {
+       "kind": "house",
+       "x": 0.1,
+       "scale": 0.7
+      }
+     ],
+     "actors": [
+      {
+       "kind": "fox",
+       "x": 0.3,
+       "face": 1,
+       "pose": "stand"
+      },
+      {
+       "kind": "fox",
+       "x": 0.5,
+       "face": -1,
+       "pose": "stand"
+      },
+      {
+       "kind": "man",
+       "x": 0.75,
+       "face": -1,
+       "pose": "point"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.957
+     },
+     "text": {
+      "en": "Then came the choice. Only the calmest, friendliest foxes were allowed to have pups.",
+      "sk": "Potom prišiel výber. Mláďatá smeli mať len tie najpokojnejšie a najprítulnejšie líšky."
+     },
+     "emph": [
+      "calmest,",
+      "najpokojnejšie"
+     ]
+    },
+    {
+     "bg": "dusk",
+     "props": [
+      {
+       "kind": "cage",
+       "x": 0.22,
+       "scale": 0.6
+      },
+      {
+       "kind": "cage",
+       "x": 0.5,
+       "scale": 0.6
+      },
+      {
+       "kind": "cage",
+       "x": 0.78,
+       "scale": 0.6
+      }
+     ],
+     "actors": [
+      {
+       "kind": "fox",
+       "x": 0.5,
+       "face": 1,
+       "pose": "stand"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "counter": {
+      "en": "Males",
+      "sk": "Samce",
+      "value": "4-5 %"
+     },
+     "text": {
+      "en": "It was a small group. In later years, only four or five males out of every hundred.",
+      "sk": "Bola to malá skupina. Neskôr len štyri až päť samcov zo sto."
+     },
+     "emph": [
+      "five",
+      "päť"
+     ]
+    },
+    {
+     "bg": "indoor",
+     "props": [
+      {
+       "kind": "cage",
+       "x": 0.3,
+       "scale": 0.7
+      }
+     ],
+     "actors": [
+      {
+       "kind": "fox",
+       "x": 0.3,
+       "face": 1,
+       "pose": "lie"
+      },
+      {
+       "kind": "man",
+       "x": 0.66,
+       "face": -1,
+       "pose": "walk"
+      }
+     ],
+     "text": {
+      "en": "Nobody trained them. They lived in their cages, with only short visits from people.",
+      "sk": "Nikto ich necvičil. Žili vo svojich klietkach a ľudia za nimi chodili len nakrátko."
+     },
+     "emph": [
+      "Nobody",
+      "Nikto"
+     ]
+    },
+    {
+     "bg": "indoor",
+     "props": [],
+     "actors": [
+      {
+       "kind": "fox",
+       "x": 0.3,
+       "face": 1,
+       "pose": "stand"
+      },
+      {
+       "kind": "fox",
+       "x": 0.5,
+       "face": 1,
+       "pose": "stand",
+       "scale": 0.6
+      },
+      {
+       "kind": "fox",
+       "x": 0.66,
+       "face": -1,
+       "pose": "stand"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.829
+     },
+     "text": {
+      "en": "So if the foxes changed, it had to come from their parents, not from training.",
+      "sk": "Takže ak sa líšky zmenia, musí to byť po rodičoch, nie z cvičenia."
+     },
+     "emph": [
+      "parents,",
+      "rodičoch,"
+     ]
+    },
+    {
+     "bg": "day",
+     "props": [
+      {
+       "kind": "fence",
+       "x1": -0.3,
+       "x2": 1.3,
+       "scale": 0.7
+      }
+     ],
+     "actors": [
+      {
+       "kind": "fox",
+       "x": 0.18,
+       "face": 1,
+       "pose": "walk",
+       "move": "enter_left"
+      },
+      {
+       "kind": "fox",
+       "x": 0.4,
+       "face": 1,
+       "pose": "walk",
+       "move": "enter_left",
+       "scale": 0.8
+      },
+      {
+       "kind": "fox",
+       "x": 0.62,
+       "face": 1,
+       "pose": "walk",
+       "move": "enter_left",
+       "scale": 0.7
+      },
+      {
+       "kind": "woman",
+       "x": 0.85,
+       "face": -1,
+       "pose": "give"
+      }
+     ],
+     "counter": {
+      "en": "Generation",
+      "sk": "Generácia",
+      "value": "1, 2, 3"
+     },
+     "text": {
+      "en": "One generation. Then the next. Then the next. The same test, the same choice, year after year.",
+      "sk": "Jedna generácia. Potom ďalšia. A ďalšia. Ten istý test, ten istý výber, rok čo rok."
+     },
+     "emph": [
+      "next.",
+      "ďalšia."
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "The foxes change",
+    "sk": "Líšky sa menia"
+   },
+   "scenes": [
+    {
+     "bg": "day",
+     "props": [
+      {
+       "kind": "fence",
+       "x1": -0.3,
+       "x2": 1.3,
+       "scale": 0.7
+      }
+     ],
+     "actors": [
+      {
+       "kind": "fox",
+       "x": 0.5,
+       "face": 1,
+       "pose": "stand",
+       "scale": 0.8
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "counter": {
+      "en": "Generation",
+      "sk": "Generácia",
+      "value": "6"
+     },
+     "text": {
+      "en": "In the sixth generation, something new appeared.",
+      "sk": "V šiestej generácii sa objavilo niečo nové."
+     },
+     "emph": [
+      "sixth",
+      "šiestej"
+     ]
+    },
+    {
+     "bg": "day",
+     "props": [
+      {
+       "kind": "fence",
+       "x1": -0.3,
+       "x2": 1.3,
+       "scale": 0.7
+      }
+     ],
+     "actors": [
+      {
+       "kind": "fox",
+       "x": 0.3,
+       "face": 1,
+       "pose": "run",
+       "move": "enter_left",
+       "scale": 0.8
+      },
+      {
+       "kind": "woman",
+       "x": 0.68,
+       "face": -1,
+       "pose": "joy"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.858
+     },
+     "text": {
+      "en": "Some pups ran to people on their own. They wagged their tails and whined for attention.",
+      "sk": "Niektoré šteňatá bežali k ľuďom samé od seba. Vrtieli chvostom a kňučali, aby si ich niekto všimol."
+     },
+     "emph": [
+      "wagged",
+      "Vrtieli"
+     ]
+    },
+    {
+     "bg": "indoor",
+     "props": [],
+     "actors": [
+      {
+       "kind": "man",
+       "x": 0.36,
+       "face": 1,
+       "pose": "give"
+      },
+      {
+       "kind": "fox",
+       "x": 0.6,
+       "face": -1,
+       "pose": "stand",
+       "scale": 0.8
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "They sniffed and licked the scientists' hands, just like dogs.",
+      "sk": "Oňuchávali a olizovali vedcom ruky, presne ako psy."
+     },
+     "emph": [
+      "licked",
+      "olizovali"
+     ]
+    },
+    {
+     "bg": "indoor",
+     "props": [],
+     "actors": [
+      {
+       "kind": "fox",
+       "x": 0.5,
+       "face": -1,
+       "pose": "stand",
+       "scale": 1.7
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "The team called these foxes the elite.",
+      "sk": "Vedci týmto líškam hovorili elita."
+     },
+     "emph": [
+      "elite.",
+      "elita."
+     ]
+    },
+    {
+     "bg": "dusk",
+     "props": [
+      {
+       "kind": "cage",
+       "x": 0.22,
+       "scale": 0.6
+      },
+      {
+       "kind": "cage",
+       "x": 0.5,
+       "scale": 0.6
+      },
+      {
+       "kind": "cage",
+       "x": 0.78,
+       "scale": 0.6
+      }
+     ],
+     "actors": [
+      {
+       "kind": "fox",
+       "x": 0.25,
+       "face": 1,
+       "pose": "stand"
+      },
+      {
+       "kind": "fox",
+       "x": 0.5,
+       "face": 1,
+       "pose": "lie"
+      },
+      {
+       "kind": "fox",
+       "x": 0.75,
+       "face": -1,
+       "pose": "stand"
+      }
+     ],
+     "counter": {
+      "en": "Elite",
+      "sk": "Elita",
+      "value": "18 %"
+     },
+     "text": {
+      "en": "By the tenth generation, eighteen out of every hundred pups were elite.",
+      "sk": "V desiatej generácii bolo elitných osemnásť šteniat zo sto."
+     },
+     "emph": [
+      "eighteen",
+      "osemnásť"
+     ]
+    },
+    {
+     "bg": "dusk",
+     "props": [
+      {
+       "kind": "fence",
+       "x1": -0.3,
+       "x2": 1.3,
+       "scale": 0.7
+      }
+     ],
+     "actors": [
+      {
+       "kind": "fox",
+       "x": 0.2,
+       "face": 1,
+       "pose": "stand"
+      },
+      {
+       "kind": "fox",
+       "x": 0.4,
+       "face": 1,
+       "pose": "walk"
+      },
+      {
+       "kind": "fox",
+       "x": 0.6,
+       "face": -1,
+       "pose": "stand"
+      },
+      {
+       "kind": "fox",
+       "x": 0.8,
+       "face": -1,
+       "pose": "walk"
+      }
+     ],
+     "counter": {
+      "en": "Elite",
+      "sk": "Elita",
+      "value": "35 %"
+     },
+     "text": {
+      "en": "By the twentieth generation, thirty five.",
+      "sk": "V dvadsiatej už tridsaťpäť."
+     },
+     "emph": [
+      "thirty",
+      "tridsaťpäť."
+     ]
+    },
+    {
+     "bg": "day",
+     "props": [
+      {
+       "kind": "fence",
+       "x1": -0.3,
+       "x2": 1.3,
+       "scale": 0.7
+      },
+      {
+       "kind": "sun",
+       "x": 0.8,
+       "y": 0.18
+      }
+     ],
+     "actors": [
+      {
+       "kind": "fox",
+       "x": 0.15,
+       "face": 1,
+       "pose": "run"
+      },
+      {
+       "kind": "fox",
+       "x": 0.35,
+       "face": 1,
+       "pose": "walk"
+      },
+      {
+       "kind": "woman",
+       "x": 0.55,
+       "face": 1,
+       "pose": "joy"
+      },
+      {
+       "kind": "fox",
+       "x": 0.75,
+       "face": -1,
+       "pose": "stand"
+      },
+      {
+       "kind": "fox",
+       "x": 0.9,
+       "face": -1,
+       "pose": "walk"
+      }
+     ],
+     "counter": {
+      "en": "Elite",
+      "sk": "Elita",
+      "value": "70-80 %"
+     },
+     "text": {
+      "en": "About forty years in, it was seventy to eighty out of a hundred.",
+      "sk": "Asi po štyridsiatich rokoch ich bolo sedemdesiat až osemdesiat zo sto."
+     },
+     "emph": [
+      "seventy",
+      "sedemdesiat"
+     ]
+    },
+    {
+     "bg": "night",
+     "props": [
+      {
+       "kind": "house",
+       "x": 0.88,
+       "scale": 0.8
+      }
+     ],
+     "actors": [
+      {
+       "kind": "man",
+       "x": 0.3,
+       "face": 1,
+       "pose": "think"
+      },
+      {
+       "kind": "fox",
+       "x": 0.64,
+       "face": -1,
+       "pose": "stand"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "But here comes the real surprise. The foxes did not only act differently.",
+      "sk": "Ale tu prichádza skutočné prekvapenie. Líšky sa nezačali len inak správať."
+     },
+     "emph": [
+      "surprise.",
+      "prekvapenie."
+     ]
+    },
+    {
+     "bg": "day",
+     "props": [
+      {
+       "kind": "fence",
+       "x1": -0.3,
+       "x2": 1.3,
+       "scale": 0.7
+      }
+     ],
+     "actors": [
+      {
+       "kind": "fox",
+       "x": 0.5,
+       "face": 1,
+       "pose": "stand",
+       "scale": 1.7
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "They started to look different.",
+      "sk": "Začali aj inak vyzerať."
+     },
+     "emph": [
+      "look",
+      "vyzerať."
+     ]
+    },
+    {
+     "bg": "day",
+     "props": [
+      {
+       "kind": "fence",
+       "x1": -0.3,
+       "x2": 1.3,
+       "scale": 0.7
+      }
+     ],
+     "actors": [
+      {
+       "kind": "fox",
+       "x": 0.3,
+       "face": 1,
+       "pose": "stand",
+       "scale": 0.8
+      },
+      {
+       "kind": "dog",
+       "x": 0.64,
+       "face": -1,
+       "pose": "stand",
+       "scale": 0.8
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "Some had floppy ears, like a puppy.",
+      "sk": "Niektoré mali ovisnuté uši, ako šteňa."
+     },
+     "emph": [
+      "floppy",
+      "ovisnuté"
+     ]
+    },
+    {
+     "bg": "dusk",
+     "props": [
+      {
+       "kind": "tree",
+       "x": 0.12,
+       "scale": 0.8
+      }
+     ],
+     "actors": [
+      {
+       "kind": "fox",
+       "x": 0.4,
+       "face": -1,
+       "pose": "walk"
+      },
+      {
+       "kind": "dog",
+       "x": 0.7,
+       "face": -1,
+       "pose": "walk"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "Some had tails that curled up, like many dogs have.",
+      "sk": "Niektoré mali stočený chvost, ako majú psy."
+     },
+     "emph": [
+      "curled",
+      "stočený"
+     ]
+    },
+    {
+     "bg": "day",
+     "props": [
+      {
+       "kind": "sun",
+       "x": 0.75,
+       "y": 0.2
+      }
+     ],
+     "actors": [
+      {
+       "kind": "fox",
+       "x": 0.5,
+       "face": -1,
+       "pose": "lie"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.914
+     },
+     "text": {
+      "en": "Some got white patches in their fur.",
+      "sk": "Niektorým narástli v srsti biele fľaky."
+     },
+     "emph": [
+      "white",
+      "biele"
+     ]
+    },
+    {
+     "bg": "indoor",
+     "props": [],
+     "actors": [
+      {
+       "kind": "fox",
+       "x": 0.5,
+       "face": 1,
+       "pose": "stand",
+       "scale": 1.7
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "Their faces stayed younger looking, with shorter, rounder snouts.",
+      "sk": "Ich tváre vyzerali mladšie, s kratším a okrúhlejším ňufákom."
+     },
+     "emph": [
+      "rounder",
+      "okrúhlejším"
+     ]
+    },
+    {
+     "bg": "dusk",
+     "props": [
+      {
+       "kind": "cage",
+       "x": 0.22,
+       "scale": 0.6
+      },
+      {
+       "kind": "cage",
+       "x": 0.5,
+       "scale": 0.6
+      },
+      {
+       "kind": "cage",
+       "x": 0.78,
+       "scale": 0.6
+      }
+     ],
+     "actors": [
+      {
+       "kind": "fox",
+       "x": 0.3,
+       "face": 1,
+       "pose": "lie"
+      },
+      {
+       "kind": "fox",
+       "x": 0.55,
+       "face": 1,
+       "pose": "lie",
+       "scale": 0.5
+      },
+      {
+       "kind": "fox",
+       "x": 0.72,
+       "face": -1,
+       "pose": "lie",
+       "scale": 0.5
+      }
+     ],
+     "text": {
+      "en": "Their pups even opened their eyes a day earlier than other foxes.",
+      "sk": "Ich šteňatá dokonca otvárali oči o deň skôr ako iné líšky."
+     },
+     "emph": [
+      "earlier",
+      "skôr"
+     ]
+    },
+    {
+     "bg": "indoor",
+     "props": [],
+     "actors": [
+      {
+       "kind": "woman",
+       "x": 0.3,
+       "face": 1,
+       "pose": "point"
+      },
+      {
+       "kind": "fox",
+       "x": 0.62,
+       "face": -1,
+       "pose": "stand"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "counter": {
+      "en": "Stress",
+      "sk": "Stres",
+      "value": "1/2"
+     },
+     "text": {
+      "en": "Even their stress hormones dropped. After twelve generations, to about half the level of ordinary farm foxes.",
+      "sk": "Klesli im aj stresové hormóny. Po dvanástich generáciách zhruba na polovicu oproti bežným farmovým líškam."
+     },
+     "emph": [
+      "half",
+      "polovicu"
+     ]
+    },
+    {
+     "bg": "night",
+     "props": [
+      {
+       "kind": "campfire",
+       "x": 0.7
+      }
+     ],
+     "actors": [
+      {
+       "kind": "man",
+       "x": 0.5,
+       "face": 1,
+       "pose": "sit"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "Nobody had chosen any of these things. They only chose friendliness.",
+      "sk": "Nič z toho si nikto nevyberal. Vyberali len prítulnosť."
+     },
+     "emph": [
+      "only",
+      "len"
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "A fox in the house",
+    "sk": "Líška v dome"
+   },
+   "scenes": [
+    {
+     "bg": "day",
+     "props": [
+      {
+       "kind": "house",
+       "x": 0.8,
+       "scale": 1.0
+      }
+     ],
+     "actors": [
+      {
+       "kind": "woman",
+       "x": 0.5,
+       "face": 1,
+       "pose": "think"
+      }
+     ],
+     "cam": {
+      "close": "woman"
+     },
+     "counter": {
+      "en": "",
+      "sk": "",
+      "value": "1974"
+     },
+     "text": {
+      "en": "In 1974, Lyudmila Trut tried something bold.",
+      "sk": "V roku 1974 skúsila Ľudmila Trutová niečo odvážne."
+     },
+     "emph": [
+      "bold.",
+      "odvážne."
+     ]
+    },
+    {
+     "bg": "day",
+     "props": [
+      {
+       "kind": "house",
+       "x": 0.8,
+       "scale": 1.0
+      }
+     ],
+     "actors": [
+      {
+       "kind": "woman",
+       "x": 0.28,
+       "face": 1,
+       "pose": "walk",
+       "move": "enter_left"
+      },
+      {
+       "kind": "fox",
+       "x": 0.46,
+       "face": 1,
+       "pose": "walk",
+       "move": "enter_left"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "She moved into a small house with one tame fox. The fox's name was Pushinka.",
+      "sk": "Nasťahovala sa do malého domu s jednou krotkou líškou. Tá líška sa volala Pušinka."
+     },
+     "emph": [
+      "Pushinka.",
+      "Pušinka."
+     ]
+    },
+    {
+     "bg": "indoor",
+     "props": [],
+     "actors": [
+      {
+       "kind": "fox",
+       "x": 0.3,
+       "face": 1,
+       "pose": "sit"
+      },
+      {
+       "kind": "woman",
+       "x": 0.62,
+       "face": -1,
+       "pose": "sit"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "She wanted to see if a fox could live with a person, like a dog.",
+      "sk": "Chcela vidieť, či líška dokáže žiť s človekom ako pes."
+     },
+     "emph": [
+      "dog.",
+      "pes."
+     ]
+    },
+    {
+     "bg": "day",
+     "props": [],
+     "actors": [
+      {
+       "kind": "fox",
+       "x": 0.3,
+       "face": 1,
+       "pose": "lie"
+      },
+      {
+       "kind": "fox",
+       "x": 0.5,
+       "face": -1,
+       "pose": "stand",
+       "scale": 0.45
+      },
+      {
+       "kind": "fox",
+       "x": 0.6,
+       "face": 1,
+       "pose": "walk",
+       "scale": 0.45
+      },
+      {
+       "kind": "woman",
+       "x": 0.82,
+       "face": -1,
+       "pose": "joy"
+      }
+     ],
+     "counter": {
+      "en": "Pups",
+      "sk": "Šteňatá",
+      "value": "6"
+     },
+     "text": {
+      "en": "Just nine days later, Pushinka gave birth to six pups, right there in the house.",
+      "sk": "O deväť dní neskôr porodila Pušinka priamo v dome šesť šteniat."
+     },
+     "emph": [
+      "six",
+      "šesť"
+     ]
+    },
+    {
+     "bg": "dusk",
+     "props": [
+      {
+       "kind": "house",
+       "x": 0.8,
+       "scale": 1.0
+      }
+     ],
+     "actors": [
+      {
+       "kind": "fox",
+       "x": 0.66,
+       "face": -1,
+       "pose": "stand"
+      },
+      {
+       "kind": "woman",
+       "x": 0.3,
+       "face": 1,
+       "pose": "walk",
+       "move": "enter_left"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.829
+     },
+     "text": {
+      "en": "Pushinka waited at the door and wagged her tail when Trut came home.",
+      "sk": "Pušinka čakala pri dverách a vrtela chvostom, keď sa Trutová vracala domov."
+     },
+     "emph": [
+      "wagged",
+      "vrtela"
+     ]
+    },
+    {
+     "bg": "day",
+     "props": [
+      {
+       "kind": "fence",
+       "x1": -0.3,
+       "x2": 1.3,
+       "scale": 0.7
+      },
+      {
+       "kind": "tree",
+       "x": 0.85,
+       "scale": 0.8
+      }
+     ],
+     "actors": [
+      {
+       "kind": "woman",
+       "x": 0.36,
+       "face": 1,
+       "pose": "walk"
+      },
+      {
+       "kind": "fox",
+       "x": 0.6,
+       "face": 1,
+       "pose": "walk"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "She loved going for walks with her.",
+      "sk": "Veľmi rada s ňou chodila na prechádzky."
+     },
+     "emph": [
+      "walks",
+      "prechádzky."
+     ]
+    },
+    {
+     "bg": "night",
+     "props": [
+      {
+       "kind": "house",
+       "x": 0.85,
+       "scale": 0.9,
+       "lit": false
+      }
+     ],
+     "actors": [
+      {
+       "kind": "neighbor",
+       "x": 0.3,
+       "face": 1,
+       "pose": "walk",
+       "move": "enter_left"
+      },
+      {
+       "kind": "fox",
+       "x": 0.66,
+       "face": -1,
+       "pose": "stand"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.829
+     },
+     "text": {
+      "en": "Then one night that summer, footsteps came past the house in the dark. It was the night guard.",
+      "sk": "Potom jednej letnej noci prešiel okolo domu v tme niekto cudzí. Bol to nočný strážnik."
+     },
+     "emph": [
+      "guard.",
+      "strážnik."
+     ]
+    },
+    {
+     "bg": "night",
+     "props": [
+      {
+       "kind": "house",
+       "x": 0.8,
+       "scale": 0.9,
+       "lit": false
+      }
+     ],
+     "actors": [
+      {
+       "kind": "fox",
+       "x": 0.5,
+       "face": -1,
+       "pose": "stand",
+       "scale": 1.7
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "And Pushinka did something nobody expected from a fox.",
+      "sk": "A Pušinka urobila niečo, čo by od líšky nikto nečakal."
+     },
+     "emph": [
+      "nobody",
+      "nikto"
+     ]
+    },
+    {
+     "bg": "night",
+     "props": [
+      {
+       "kind": "house",
+       "x": 0.12,
+       "scale": 0.9
+      }
+     ],
+     "actors": [
+      {
+       "kind": "fox",
+       "x": 0.36,
+       "face": -1,
+       "pose": "run"
+      },
+      {
+       "kind": "neighbor",
+       "x": 0.7,
+       "face": 1,
+       "pose": "run",
+       "move": "exit_right"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "Trut later wrote that she barked, sounding exactly like a guard dog.",
+      "sk": "Trutová neskôr napísala, že zaštekala presne ako strážny pes."
+     },
+     "emph": [
+      "barked,",
+      "zaštekala"
+     ]
+    },
+    {
+     "bg": "dusk",
+     "props": [
+      {
+       "kind": "house",
+       "x": 0.8,
+       "scale": 1.0
+      }
+     ],
+     "actors": [
+      {
+       "kind": "woman",
+       "x": 0.36,
+       "face": 1,
+       "pose": "joy"
+      },
+      {
+       "kind": "fox",
+       "x": 0.62,
+       "face": -1,
+       "pose": "stand"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "A fox, guarding a human, like a dog.",
+      "sk": "Líška, ktorá stráži človeka. Ako pes."
+     },
+     "emph": [
+      "guarding",
+      "stráži"
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "The twist",
+    "sk": "Háčik"
+   },
+   "scenes": [
+    {
+     "bg": "night",
+     "props": [
+      {
+       "kind": "house",
+       "x": 0.88,
+       "scale": 0.8,
+       "lit": false
+      }
+     ],
+     "actors": [
+      {
+       "kind": "woman",
+       "x": 0.36,
+       "face": 1,
+       "pose": "stand"
+      },
+      {
+       "kind": "fox",
+       "x": 0.64,
+       "face": -1,
+       "pose": "sad"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "counter": {
+      "en": "",
+      "sk": "",
+      "value": "1985"
+     },
+     "text": {
+      "en": "Belyaev died in 1985. Trut kept the experiment going.",
+      "sk": "Beľajev zomrel v roku 1985. Trutová v pokuse pokračovala."
+     },
+     "emph": [
+      "going.",
+      "pokračovala."
+     ]
+    },
+    {
+     "bg": "dark",
+     "props": [
+      {
+       "kind": "coins",
+       "x": 0.5,
+       "n": 4
+      }
+     ],
+     "actors": [
+      {
+       "kind": "woman",
+       "x": 0.25,
+       "face": 1,
+       "pose": "give"
+      },
+      {
+       "kind": "fox",
+       "x": 0.5,
+       "face": 1,
+       "pose": "walk"
+      },
+      {
+       "kind": "man",
+       "x": 0.75,
+       "face": -1,
+       "pose": "joy"
+      }
+     ],
+     "text": {
+      "en": "Money was often short, and the team even sold some of the foxes as pets.",
+      "sk": "Peňazí bolo často málo a tím dokonca predal niektoré líšky ako domácich miláčikov."
+     },
+     "emph": [
+      "pets.",
+      "miláčikov."
+     ]
+    },
+    {
+     "bg": "indoor",
+     "props": [],
+     "actors": [
+      {
+       "kind": "teacher",
+       "x": 0.3,
+       "face": 1,
+       "pose": "think"
+      },
+      {
+       "kind": "young_man",
+       "x": 0.62,
+       "face": -1,
+       "pose": "point"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "counter": {
+      "en": "",
+      "sk": "",
+      "value": "2019"
+     },
+     "text": {
+      "en": "In 2019, a team of other scientists took a closer look at where the first foxes came from.",
+      "sk": "V roku 2019 sa iný tím vedcov pozrel bližšie na to, odkiaľ prvé líšky pochádzali."
+     },
+     "emph": [
+      "came",
+      "pochádzali."
+     ]
+    },
+    {
+     "bg": "day",
+     "props": [
+      {
+       "kind": "fence",
+       "x1": 0.4,
+       "x2": 1.3,
+       "scale": 0.7
+      },
+      {
+       "kind": "sun",
+       "x": 0.8,
+       "y": 0.2
+      }
+     ],
+     "actors": [
+      {
+       "kind": "farmer",
+       "x": 0.3,
+       "face": 1,
+       "pose": "point"
+      },
+      {
+       "kind": "fox",
+       "x": 0.62,
+       "face": -1,
+       "pose": "stand"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "Their genes pointed to fur farms in eastern Canada, probably on Prince Edward Island.",
+      "sk": "Ich gény ukázali na kožušinové farmy na východe Kanady, asi na Ostrove princa Eduarda."
+     },
+     "emph": [
+      "Canada,",
+      "Kanady,"
+     ]
+    },
+    {
+     "bg": "day",
+     "props": [
+      {
+       "kind": "house",
+       "x": 0.92,
+       "scale": 0.8
+      }
+     ],
+     "actors": [
+      {
+       "kind": "farmer",
+       "x": 0.25,
+       "face": 1,
+       "pose": "give"
+      },
+      {
+       "kind": "fox",
+       "x": 0.5,
+       "face": -1,
+       "pose": "stand"
+      },
+      {
+       "kind": "fox",
+       "x": 0.75,
+       "face": -1,
+       "pose": "lie"
+      }
+     ],
+     "text": {
+      "en": "Farmers there had already bred foxes for years, and they liked unusual colours, like white spots.",
+      "sk": "Farmári tam už roky chovali líšky a páčili sa im nezvyčajné farby, napríklad biele fľaky."
+     },
+     "emph": [
+      "white",
+      "biele"
+     ]
+    },
+    {
+     "bg": "dusk",
+     "props": [
+      {
+       "kind": "cage",
+       "x": 0.22,
+       "scale": 0.6
+      },
+      {
+       "kind": "cage",
+       "x": 0.5,
+       "scale": 0.6
+      },
+      {
+       "kind": "cage",
+       "x": 0.78,
+       "scale": 0.6
+      }
+     ],
+     "actors": [
+      {
+       "kind": "fox",
+       "x": 0.5,
+       "face": -1,
+       "pose": "lie",
+       "scale": 1.7
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.914
+     },
+     "text": {
+      "en": "So some of the 'new' looks may have been there from the very start.",
+      "sk": "Takže niektoré „nové“ znaky tam možno boli už od začiatku."
+     },
+     "emph": [
+      "start.",
+      "začiatku."
+     ]
+    },
+    {
+     "bg": "indoor",
+     "props": [],
+     "actors": [
+      {
+       "kind": "teacher",
+       "x": 0.3,
+       "face": 1,
+       "pose": "stand"
+      },
+      {
+       "kind": "fox",
+       "x": 0.62,
+       "face": -1,
+       "pose": "stand"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "The critics do not doubt that Belyaev bred tamer foxes. That part is solid.",
+      "sk": "Kritici nepochybujú, že Beľajev vyšľachtil krotkejšie líšky. Tá časť platí."
+     },
+     "emph": [
+      "solid.",
+      "platí."
+     ]
+    },
+    {
+     "bg": "indoor",
+     "props": [],
+     "actors": [
+      {
+       "kind": "young_man",
+       "x": 0.3,
+       "face": 1,
+       "pose": "point"
+      },
+      {
+       "kind": "teacher",
+       "x": 0.66,
+       "face": -1,
+       "pose": "think"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.829
+     },
+     "text": {
+      "en": "What is still argued about is whether taming alone also changes ears, tails and fur.",
+      "sk": "Vedci sa však stále nevedia zhodnúť, či samotné krotenie mení aj uši, chvosty a srsť."
+     },
+     "emph": [
+      "argued",
+      "zhodnúť,"
+     ]
+    },
+    {
+     "bg": "day",
+     "props": [
+      {
+       "kind": "fence",
+       "x1": -0.3,
+       "x2": 1.3,
+       "scale": 0.7
+      }
+     ],
+     "actors": [
+      {
+       "kind": "fox",
+       "x": 0.36,
+       "face": 1,
+       "pose": "stand"
+      },
+      {
+       "kind": "teacher",
+       "x": 0.66,
+       "face": -1,
+       "pose": "joy"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "So the twist does not erase the experiment. It makes the story more honest.",
+      "sk": "Ten háčik však pokus nevymaže. Príbeh je vďaka nemu len pravdivejší."
+     },
+     "emph": [
+      "honest.",
+      "pravdivejší."
+     ]
+    },
+    {
+     "bg": "day",
+     "props": [
+      {
+       "kind": "fence",
+       "x1": -0.3,
+       "x2": 1.3,
+       "scale": 0.7
+      },
+      {
+       "kind": "house",
+       "x": 0.92,
+       "scale": 0.7
+      }
+     ],
+     "actors": [
+      {
+       "kind": "woman",
+       "x": 0.25,
+       "face": 1,
+       "pose": "give"
+      },
+      {
+       "kind": "fox",
+       "x": 0.5,
+       "face": -1,
+       "pose": "stand"
+      },
+      {
+       "kind": "fox",
+       "x": 0.75,
+       "face": -1,
+       "pose": "walk"
+      }
+     ],
+     "counter": {
+      "en": "Generations",
+      "sk": "Generácie",
+      "value": "58+"
+     },
+     "text": {
+      "en": "Meanwhile, the farm in Siberia kept going, generation after generation, for about sixty years.",
+      "sk": "Farma na Sibíri medzitým fungovala ďalej, generáciu za generáciou, asi šesťdesiat rokov."
+     },
+     "emph": [
+      "sixty",
+      "šesťdesiat"
+     ]
+    },
+    {
+     "bg": "night",
+     "props": [
+      {
+       "kind": "campfire",
+       "x": 0.5,
+       "scale": 0.7
+      }
+     ],
+     "actors": [
+      {
+       "kind": "woman",
+       "x": 0.36,
+       "face": 1,
+       "pose": "sit"
+      },
+      {
+       "kind": "fox",
+       "x": 0.62,
+       "face": -1,
+       "pose": "lie"
+      }
+     ],
+     "text": {
+      "en": "So here is the point in one sentence: if you choose only friendliness, again and again, a wild animal becomes a friend in a few generations.",
+      "sk": "Takže pointa je jednoduchá: keď stále dookola vyberáš len prítulnosť, z divého zvieraťa sa o pár generácií stane kamarát."
+     },
+     "emph": [
+      "friend",
+      "kamarát."
+     ]
+    },
+    {
+     "bg": "dusk",
+     "props": [],
+     "actors": [
+      {
+       "kind": "man",
+       "x": 0.5,
+       "face": 1,
+       "pose": "point"
+      }
+     ],
+     "cam": {
+      "close": "man"
+     },
+     "text": {
+      "en": "And this is where it becomes about you.",
+      "sk": "A tu sa to začína týkať aj teba."
+     },
+     "emph": [
+      "you.",
+      "teba."
+     ]
+    },
+    {
+     "bg": "indoor",
+     "props": [],
+     "actors": [
+      {
+       "kind": "woman",
+       "x": 0.3,
+       "face": 1,
+       "pose": "give"
+      },
+      {
+       "kind": "boy",
+       "x": 0.6,
+       "face": -1,
+       "pose": "joy"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "We do a small version of this every day. We choose what we notice and praise, in our kids, in our friends, in ourselves.",
+      "sk": "Niečo podobné robíme aj my, každý deň. Vyberáme, čo si všimneme a čo pochválime. Pri deťoch, pri kamarátoch, aj pri sebe."
+     },
+     "emph": [
+      "praise,",
+      "pochválime."
+     ]
+    },
+    {
+     "bg": "dusk",
+     "props": [
+      {
+       "kind": "tree",
+       "x": 0.85,
+       "scale": 0.8
+      }
+     ],
+     "actors": [
+      {
+       "kind": "boy",
+       "x": 0.3,
+       "face": 1,
+       "pose": "walk"
+      },
+      {
+       "kind": "young_man",
+       "x": 0.62,
+       "face": 1,
+       "pose": "walk"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "Whatever we praise again and again slowly grows.",
+      "sk": "Čo chválime stále dookola, to pomaly rastie."
+     },
+     "emph": [
+      "grows.",
+      "rastie."
+     ]
+    },
+    {
+     "bg": "day",
+     "props": [
+      {
+       "kind": "fence",
+       "x1": -0.3,
+       "x2": 1.3,
+       "scale": 0.7
+      },
+      {
+       "kind": "sun",
+       "x": 0.8,
+       "y": 0.18
+      }
+     ],
+     "actors": [
+      {
+       "kind": "fox",
+       "x": 0.32,
+       "face": 1,
+       "pose": "run"
+      },
+      {
+       "kind": "woman",
+       "x": 0.66,
+       "face": -1,
+       "pose": "joy"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "A fox in Siberia wags its tail today, because sixty years ago, someone chose one calm pup.",
+      "sk": "Líška na Sibíri dnes vrtí chvostom, lebo pred šesťdesiatimi rokmi niekto vybral jedno pokojné šteňa."
+     },
+     "emph": [
+      "one",
+      "jedno"
+     ]
+    }
+   ]
+  }
+ ],
+ "ending": {
+  "en": "What have you encouraged in yourself for so long that it became part of who you are? Tell me in the comments.",
+  "sk": "Čo si v sebe podporoval tak dlho, že sa to stalo tvojou súčasťou? Napíš mi to do komentárov."
+ },
+ "post": {
+  "en": {
+   "title": "Scientists Bred Wild Foxes for 60 Years. They Started Acting Like Dogs",
+   "description": "In 1959, Dmitry Belyaev and Lyudmila Trut began breeding silver foxes in Siberia, choosing only the friendliest ones. Within a few generations the foxes wagged their tails, licked hands and even changed how they looked. Later research added an important twist about where the first foxes came from.",
+   "sources": [
+    "Trut, Early Canid Domestication: The Farm-Fox Experiment, American Scientist 1999 – https://www.gwern.net/doc/genetics/selection/1999-trut.pdf",
+    "Dugatkin & Trut, excerpt in Scientific American 2017 – https://www.scientificamerican.com/article/wild-foxes-can-be-transformed-into-pets-in-a-few-generations/",
+    "Lord, Larson, Coppinger, Karlsson, The History of Farm Foxes Undermines the Animal Domestication Syndrome, Trends in Ecology & Evolution 2020 – https://pubmed.ncbi.nlm.nih.gov/31810775/",
+    "Dugatkin, Jump-Starting Evolution, Cerebrum 2020 – https://pmc.ncbi.nlm.nih.gov/articles/PMC7192337/"
+   ],
+   "hashtags": "#silverfox #domestication #evolution #animalbehavior #science",
+   "social": "Scientists in Siberia chose only the friendliest foxes, every year, for decades. The foxes began to wag their tails, and their ears changed too."
+  },
+  "sk": {
+   "title": "Vedci 60 rokov chovali divé líšky. Začali sa správať ako psy",
+   "description": "V roku 1959 začali Dmitrij Beľajev a Ľudmila Trutová na Sibíri chovať strieborné líšky a na ďalší chov vyberali len tie najprítulnejšie. Po pár generáciách líšky vrtieli chvostom, olizovali ruky a dokonca sa zmenil aj ich vzhľad. Neskorší výskum však pridal dôležitý háčik.",
+   "sources": [
+    "Trut, American Scientist 1999 – https://www.gwern.net/doc/genetics/selection/1999-trut.pdf",
+    "Dugatkin & Trut, Scientific American 2017 – https://www.scientificamerican.com/article/wild-foxes-can-be-transformed-into-pets-in-a-few-generations/",
+    "Lord a kol., Trends in Ecology & Evolution 2020 – https://pubmed.ncbi.nlm.nih.gov/31810775/",
+    "Dugatkin, Cerebrum 2020 – https://pmc.ncbi.nlm.nih.gov/articles/PMC7192337/"
+   ],
+   "hashtags": "#zaujimavosti #zvierata #veda #evolucia #liska",
+   "social": "Vedci na Sibíri roky vyberali len tie najprítulnejšie líšky. Líšky začali vrtieť chvostom a zmenili sa im aj uši."
+  }
+ }
+}
