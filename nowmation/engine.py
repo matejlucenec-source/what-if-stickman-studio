@@ -427,6 +427,7 @@ def render(story, lang, out_dir, preview=False):
     if ff.wait(): raise SystemExit('ffmpeg failed')
     # 4) thumbnail
     thumb(story, lang, os.path.join(out_dir, f'{slug}_{lang}_thumb.jpg'), seed)
+    open(os.path.join(out_dir, f'{slug}_{lang}_thumbtext.txt'), 'w', encoding='utf-8').write(story['thumb_text'][lang])   # hand-written words for the AI thumbnail
     return mp4, total
 
 

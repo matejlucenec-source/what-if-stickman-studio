@@ -383,6 +383,7 @@ def render(ep, lang, out_dir, preview=False, stills=None):
     ff.stdin.close()
     if ff.wait(): raise SystemExit('ffmpeg failed')
     thumb(ep, lang, os.path.join(out_dir, f'{slug}_{lang}_thumb.jpg'))
+    open(os.path.join(out_dir, f'{slug}_{lang}_thumbtext.txt'), 'w', encoding='utf-8').write(ep['thumb_text'][lang])   # hand-written words for the AI thumbnail
     return mp4, total
 
 
