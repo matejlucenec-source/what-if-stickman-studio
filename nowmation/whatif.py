@@ -358,10 +358,11 @@ def render(ep, lang, out_dir, preview=False, stills=None):
         if s and lt < .1: cr.set_source_rgba(1, 1, 1, .5 * (1 - lt / .1)); cr.paint()   # flash at every cut
         if s == 0: hook_text(cr, hook, t, hook_dur)
         elif t < ends[-1]:
-            cur = [w for w in words if w[0] <= t <= w[1] + .2]
+            if not hasattr(frame, 'phs'): frame.phs = E.phrases(words)   # stable phrases, no jumping words
+            cur = [p for p in frame.phs if p[0] <= t]
             if cur:
-                w = cur[-1]; cy_ = b['shot'].get('cap_y', 780 if b['shot'].get('kind') in ('drive', 'window_radio') else 1400)
-                caption(cr, w[2], w[2].startswith('*') or re.sub(r'\W', '', w[2]).lower() in emph, ease((t - w[0]) / .06), cy_)
+                cy_ = b['shot'].get('cap_y', 780 if b['shot'].get('kind') in ('drive', 'window_radio') else 1400)
+                E.phrase_caption(cr, words, cur[-1], t, emph, y=cy_)
         if t < ends[-1]: B.tag(cr, B.BRANDS[BRAND][lang], B.BRANDS[BRAND]['accent'], .9)
         if t >= ends[-1] - .05:
             B.end_card(cr, ep['ending'][lang], BRAND, lang, t - ends[-1], ease((t - ends[-1] + .1) / .4), cta_start - ends[-1] + .5)
