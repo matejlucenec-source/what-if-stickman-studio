@@ -99,9 +99,18 @@ def incompetech(total, mood, seed):
     Downloaded fresh on the GitHub runner every run, nothing stored. Calm, slow, piano/ambient first (Kernwerte-like)."""
     import json, urllib.request, urllib.parse
     cache = '/tmp/ic_pieces.json'
-    if not os.path.exists(cache):
-        open(cache, 'wb').write(urllib.request.urlopen(IC + 'pieces.json', timeout=40).read())
-    P = json.load(open(cache))
+    P = None
+    if os.path.exists(cache):
+        try: P = json.load(open(cache))
+        except Exception: os.remove(cache)
+    for k in range(3):                                   # the site is sometimes slow: retry, never cache a broken file
+        if P is not None: break
+        try:
+            raw = urllib.request.urlopen(urllib.request.Request(IC + 'pieces.json', headers={'User-Agent': 'Mozilla/5.0'}), timeout=60).read()
+            P = json.loads(raw); open(cache, 'wb').write(raw)
+        except Exception as e:
+            print('music list retry', k, str(e)[:80], flush=True); import time; time.sleep(5)
+    if P is None: raise RuntimeError('no track list')
     want = MOOD_FEEL.get(mood, MOOD_FEEL['sad']); tense = mood in ('tension', 'mystery')
     bad = BAD_TENSE if tense else BAD_CALM
     def ok(p):
@@ -127,7 +136,7 @@ def incompetech(total, mood, seed):
             path = f'/tmp/ic_{seed}.mp3'
             if not os.path.exists(path):
                 url = IC + 'mp3-royaltyfree/' + urllib.parse.quote(urllib.parse.unquote(p['filename']))
-                open(path, 'wb').write(urllib.request.urlopen(url, timeout=60).read())
+                open(path, 'wb').write(urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'}), timeout=90).read())
             x = load_track(path, total)
             open(CREDIT, 'w').write(f'Music: "{p["title"]}" Kevin MacLeod (incompetech.com), licensed under Creative Commons: By Attribution 4.0 License, http://creativecommons.org/licenses/by/4.0/')
             print('music: incompetech', p['title'], flush=True)
