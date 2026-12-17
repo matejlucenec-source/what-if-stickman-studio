@@ -1,0 +1,17 @@
+name: Trends (what people talk about today, writes nowmation/TRENDY.md)
+on:
+  schedule:
+    - cron: "41 3 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cd nowmation && python3 trends.py TRENDY.md && head -40 TRENDY.md
+      - run: |
+          git add nowmation/TRENDY.md
+          git -c user.name=nowmation-bot -c user.email=bot@users.noreply.github.com commit -qm "trends $(date -u +%F)" || exit 0
+          for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 5; done
