@@ -1,3 +1,4 @@
 engine/assets/
 engine/videos/
 __pycache__/
+tts_cache/

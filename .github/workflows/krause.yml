@@ -24,6 +24,8 @@ jobs:
           pip install -q pycairo cairosvg numpy scipy
           mkdir -p ~/.local/share/fonts && cp engine/fonts/*.ttf ~/.local/share/fonts/ && fc-cache -f >/dev/null
           mkdir -p engine/assets && cd engine/assets && git clone -q --depth 1 --filter=blob:none --sparse https://github.com/jdecked/twemoji && cd twemoji && git sparse-checkout set assets/svg
+      - uses: actions/cache/restore@v4
+        with: {path: krause/tts_cache, key: krause-tts-${{ github.run_id }}, restore-keys: krause-tts-}
       - name: Voices, scenes, render, Telegram
         run: |
           for L in ${{ inputs.langs }}; do
@@ -32,5 +34,8 @@ jobs:
             V=engine/videos/ep_$L/video.mp4; T=$(cat engine/videos/ep_$L/title.txt)
             curl -s -o /dev/null -F chat_id="$TELEGRAM_CHAT_ID" -F caption="$T" -F supports_streaming=true -F video=@"$V" "https://api.telegram.org/bot$TELEGRAM_BOT_TOKEN/sendVideo"
           done
+      - uses: actions/cache/save@v4
+        if: always()
+        with: {path: krause/tts_cache, key: krause-tts-${{ github.run_id }}}
       - if: failure()
         run: curl -s -o /dev/null --data-urlencode chat_id="$TELEGRAM_CHAT_ID" --data-urlencode text="❌ Familie Krause zlyhalo" "https://api.telegram.org/bot$TELEGRAM_BOT_TOKEN/sendMessage"

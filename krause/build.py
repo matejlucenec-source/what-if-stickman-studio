@@ -26,9 +26,9 @@ FX = {'oma': 'highpass=f=320,lowpass=f=3300,volume=1.3', 'durchsage': 'highpass=
 MODELS = [m for m in [os.environ.get('GEMINI_TTS_MODEL'), 'gemini-2.5-flash-preview-tts', 'gemini-2.5-pro-preview-tts'] if m]
 
 
-def gemini_tts(text, who):
+def gemini_tts(text, who, prompt=None):
     key = os.environ['GEMINI_API_KEY'].strip()
-    body = {'contents': [{'parts': [{'text': f"{STYLE[LANG][who]} {text}"}]}],
+    body = {'contents': [{'parts': [{'text': prompt or f"{STYLE[LANG][who]} {text}"}]}],
             'generationConfig': {'responseModalities': ['AUDIO'], 'speechConfig': {'voiceConfig': {'prebuiltVoiceConfig': {'voiceName': VOICE[who]}}}}}
     last = ''
     for model in MODELS:
@@ -60,16 +60,49 @@ def trim(a, th=0.012):
     return a if not len(idx) else a[max(0, idx[0] - int(.03 * SR)): idx[-1] + int(.06 * SR)]
 
 
-# ---------- voices + timeline
-clips = []
-for i, ln in enumerate(L):
-    txt = ln[LANG]
-    if FAKE: a = np.zeros(int(len(txt.split()) / 2.3 * SR) + int(.3 * SR), np.float32)
-    else:
-        a = trim(gemini_tts(txt, ln['who']))
-        if ln['who'] in FX: a = fx(a, FX[ln['who']])
-        print(f'line {i + 1}/{len(L)} {ln["who"]}: {len(a) / SR:.1f}s', flush=True)
-    clips.append(a)
+# ---------- voices: ONE request per character (all their lines, long pauses between), split at the pauses; cached
+import hashlib
+CACHE = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'tts_cache'); os.makedirs(CACHE, exist_ok=True)
+GAP = {'de': 'Lies die folgenden Sätze nacheinander vor. Mache nach jedem Satz eine lange Pause von drei Sekunden.',
+       'sk': 'Prečítaj nasledujúce vety jednu po druhej. Po každej vete urob dlhú pauzu tri sekundy.'}
+
+def ckey(who, txt): return os.path.join(CACHE, hashlib.sha1(f'{LANG}|{who}|{VOICE[who]}|{STYLE[LANG][who]}|{txt}'.encode()).hexdigest()[:20] + '.npy')
+
+def split(a, n):
+    """cut a batch recording into n lines at the n-1 longest pauses"""
+    hop = int(.02 * SR); e = np.array([np.sqrt(np.mean(a[k:k + hop] ** 2)) for k in range(0, len(a) - hop, hop)])
+    quiet = e < max(0.006, np.percentile(e, 60) * 0.12); runs, k = [], 0
+    while k < len(quiet):
+        if quiet[k]:
+            j = k
+            while j < len(quiet) and quiet[j]: j += 1
+            if (j - k) * .02 >= 0.55 and k > 0 and j < len(quiet): runs.append((j - k, k, j))
+            k = j
+        else: k += 1
+    if len(runs) < n - 1: return None
+    cuts = sorted(sorted(runs, reverse=True)[:n - 1], key=lambda r: r[1])
+    pts = [0] + [int((k + j) / 2 * hop) for _, k, j in cuts] + [len(a)]
+    return [trim(a[pts[m]:pts[m + 1]]) for m in range(n)]
+
+clips = [None] * len(L)
+for who in dict.fromkeys(ln['who'] for ln in L):
+    idx = [i for i, ln in enumerate(L) if ln['who'] == who]
+    if FAKE:
+        for i in idx: clips[i] = np.zeros(int(len(L[i][LANG].split()) / 2.3 * SR) + int(.3 * SR), np.float32)
+        continue
+    todo = [i for i in idx if not os.path.exists(ckey(who, L[i][LANG]))]
+    if todo:
+        parts = None
+        if len(todo) > 1:
+            prompt = f"{STYLE[LANG][who]} {GAP[LANG]}\n\n" + "\n\n".join(L[i][LANG] for i in todo)
+            parts = split(gemini_tts('', who, prompt), len(todo))
+            print(who, 'batch', 'ok' if parts else 'split failed -> one by one', flush=True)
+        if parts is None: parts = [trim(gemini_tts(L[i][LANG], who)) for i in todo]
+        for i, a in zip(todo, parts):
+            if who in FX: a = fx(a, FX[who])
+            np.save(ckey(who, L[i][LANG]), a.astype(np.float32))
+    for i in idx:
+        clips[i] = np.load(ckey(who, L[i][LANG])); print(f'line {i + 1} {who}: {len(clips[i]) / SR:.1f}s', flush=True)
 t = 0.35; starts, ends = [], []
 for i, (ln, a) in enumerate(zip(L, clips)):
     t += ln.get('pause', 0.28) if i else 0
