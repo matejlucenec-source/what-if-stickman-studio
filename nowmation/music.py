@@ -41,33 +41,37 @@ def reverb(x, secs=2.8, mix=0.35, seed=0):
     return (1 - mix) * x + mix * wet.astype(np.float32)
 
 
+def felt(f, dur, vel=0.5):
+    """Soft felt piano: slow-ish attack, few overtones, long gentle decay (like the calm German explainer reels)."""
+    t = np.arange(int(dur * SR)) / SR
+    env = np.exp(-t * 0.9) * (1 - np.exp(-t * 60))
+    s = sum(a * np.sin(2 * np.pi * f * k * t) * np.exp(-t * k * 1.6) for k, a in ((1, 1), (2, 0.22), (3, 0.05)))
+    return (s * env * vel).astype(np.float32)
+
+
 def synth(total, mood='sad', seed=0):
+    """Owner 2026-12-17: the old music did not fit. Now: sparse, slow solo felt piano with a faint pad, lots of air.
+    One low bass note per chord, then 2-3 quiet melody notes; never busy, never a beat."""
     rnd = random.Random(seed)
-    prog, step = MOODS.get(mood, MOODS['sad'])
-    n = int((total + 4) * SR); out = np.zeros(n, np.float32)
+    prog, step = MOODS.get(mood, MOODS['sad']); step *= 1.5
+    n = int((total + 6) * SR); out = np.zeros(n, np.float32); names = list(NOTE)
     i, t0 = 0, 0.0
+    def put(seg, at):
+        a = int(at * SR); out[a:a + len(seg)] += seg[:max(0, n - a)]
     while t0 < total + 2:
         root, minor = prog[i % len(prog)]
-        r = NOTE[root]; third = r + (3 if minor else 4); fifth = r + 7
-        names = list(NOTE)
-        chord = [names[r], names[third % 12], names[fifth % 12]]
-        # pad (low chord)
-        for k, nm in enumerate(chord):
-            seg = pad(hz(nm, 3 if k else 2), step + 1.5); a = int(t0 * SR); out[a:a + len(seg)] += seg[:max(0, n - a)]
-        # piano arpeggio, gentle and sparse
-        pattern = [0, 1, 2, 1] if mood != 'tension' else [0, 2, 0, 2]
-        for j in range(4):
-            if rnd.random() < 0.15: continue
-            nm = chord[pattern[j]]; octv = 4 + (1 if (j == 2 and rnd.random() < 0.5) else 0)
-            seg = piano(hz(nm, octv), 2.6, 0.22 + rnd.random() * 0.08)
-            a = int((t0 + j * step / 4) * SR); out[a:a + len(seg)] += seg[:max(0, n - a)]
-        if mood == 'tension':   # soft low pulse
-            for j in range(4):
-                seg = piano(hz(chord[0], 1), 0.8, 0.35); a = int((t0 + j * step / 4) * SR); out[a:a + len(seg)] += seg[:max(0, n - a)]
+        r = NOTE[root]; chord = [names[r], names[(r + (3 if minor else 4)) % 12], names[(r + 7) % 12]]
+        for k, nm in enumerate(chord[:2]): put(pad(hz(nm, 3), step + 2) * 0.35, t0)
+        put(felt(hz(chord[0], 2), step + 3, 0.30), t0)
+        put(felt(hz(chord[2], 3), step + 3, 0.16), t0 + 0.04)
+        slots = sorted(rnd.sample([0.25, 0.4, 0.55, 0.7, 0.85], 2 + (rnd.random() < 0.4)))
+        for u in slots:
+            nm = rnd.choice(chord); octv = 4 + (rnd.random() < 0.3)
+            put(felt(hz(nm, octv), 4.0, 0.13 + rnd.random() * 0.05), t0 + u * step + rnd.uniform(-0.05, 0.05))
         t0 += step; i += 1
-    out = reverb(out, seed=seed)
-    out /= max(1e-6, np.abs(out).max()); out *= 0.5
-    fade = int(2.5 * SR); out[int(total * SR) - fade:int(total * SR)] *= np.linspace(1, 0, fade); out[int(total * SR):] = 0
+    out = reverb(out, secs=3.5, mix=0.45, seed=seed)
+    out /= max(1e-6, np.abs(out).max()); out *= 0.38
+    fade = int(3 * SR); out[int(total * SR) - fade:int(total * SR)] *= np.linspace(1, 0, fade); out[int(total * SR):] = 0
     return out[:int(total * SR)]
 
 

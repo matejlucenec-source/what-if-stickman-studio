@@ -208,6 +208,39 @@ def caption(cr, word, alpha, emph, y=770, size=118):
     cr.restore()
 
 
+def phrases(words, maxw=4):
+    """Owner 2026-12-17: words popping in one by one are tiring to read. Group the words into short stable phrases
+    (max 4 words, broken at punctuation and pauses); the whole phrase stays on screen, only the colour follows the voice."""
+    out, cur = [], []
+    for i, w in enumerate(words):
+        cur.append(i); txt = w[2]
+        nxt = words[i + 1] if i + 1 < len(words) else None
+        if len(cur) >= maxw or txt.rstrip('*')[-1:] in '.,!?;:' or nxt is None or nxt[0] - w[1] > 0.35:
+            out.append((words[cur[0]][0], words[cur[-1]][1], cur)); cur = []
+    return out
+
+
+def phrase_caption(cr, words, ph, t, emph, y=770, size=92):
+    a0, a1, idx = ph
+    alpha = ease((t - a0 + 0.05) / 0.12) * (1 - ease((t - a1 - 0.25) / 0.12))
+    if alpha <= 0.01: return
+    toks = [words[i][2].strip('*') for i in idx]
+    cr.select_font_face(FONT, cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD); cr.set_font_size(size)
+    sp = te(cr, ' ').x_advance or size * 0.28
+    full = sum(te(cr, w).x_advance for w in toks) + sp * (len(toks) - 1)
+    if full > W * 0.86: size *= W * 0.86 / full; cr.set_font_size(size); sp = te(cr, ' ').x_advance or size * 0.28; full = sum(te(cr, w).x_advance for w in toks) + sp * (len(toks) - 1)
+    x = (W - full) / 2
+    for i, w in zip(idx, toks):
+        said = t >= words[i][0] - 0.02
+        key = words[i][2].startswith('*') or re.sub(r'\W', '', w).lower() in emph
+        cr.move_to(x, y); cr.text_path(w)
+        cr.set_source_rgba(0, 0, 0, 0.8 * alpha); cr.set_line_width(12); cr.set_line_join(cairo.LINE_JOIN_ROUND); cr.stroke_preserve()
+        if said and key: cr.set_source_rgba(*B.YELLOW, alpha)
+        elif said: cr.set_source_rgba(1, 1, 1, alpha)
+        else: cr.set_source_rgba(1, 1, 1, 0.55 * alpha)
+        cr.fill(); x += te(cr, w).x_advance + sp
+
+
 def wrap_text(cr, text, size, maxw):
     cr.set_font_size(size); lines, cur = [], ''
     for w in text.split():
@@ -363,7 +396,7 @@ def render(story, lang, out_dir, preview=False):
     surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H); cr = cairo.Context(surf)
     vig = vignette()
     nfr = int(total * FPS)
-    wi = 0
+    wi = 0; phs = phrases(words)
     for fi in range(nfr):
         t = fi / FPS
         s = max(0, min(len(scenes) - 1, next((i for i, e in enumerate(ends) if t < e), len(scenes) - 1)))
@@ -378,11 +411,9 @@ def render(story, lang, out_dir, preview=False):
             cr.set_source_rgba(0, 0, 0, 1 - (t - starts[s]) / 0.16); cr.paint()
         if sc.get('counter'):
             c = sc['counter']; counter(cr, c.get(lang, c.get('en', '')), c['value'], ease((t - starts[s]) / 0.4))
-        # caption: current word
-        while wi + 1 < len(words) and words[wi + 1][0] <= t: wi += 1
-        if words and words[wi][0] <= t <= words[wi][1] + 0.25 and t < ends[-1]:
-            w = words[wi][2]; a = ease((t - words[wi][0]) / 0.07)
-            caption(cr, w, a, w.startswith('*') or re.sub(r'\W', '', w).lower() in emph)
+        # caption: stable phrase, spoken words light up (no jumping)
+        while wi + 1 < len(phs) and phs[wi + 1][0] <= t: wi += 1
+        if phs and t < ends[-1]: phrase_caption(cr, words, phs[wi], t, emph)
         if t < ends[-1] - 0.1:
             B.hook(cr, story['thumb_text'][lang], t)
             B.tag(cr, B.BRANDS[BRAND][lang], B.BRANDS[BRAND]['accent'], 0.8)

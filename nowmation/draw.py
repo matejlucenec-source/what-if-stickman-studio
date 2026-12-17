@@ -286,6 +286,20 @@ ANIMAL_COL = {'horse': '#7a5236', 'donkey': '#8b8a8f', 'eagle': '#5b3e2a', 'bird
               'mouse': '#9a9aa0', 'turtle': '#5a7a3a', 'rabbit': '#cfc6b8', 'snake': '#4f7a3a', 'crow': '#1f1f24'}
 
 
+SPEC = {   # distinct silhouettes: neck height, head size, snout length, ears, tail, markings
+    'lion':   dict(ll=0.6, neck=0.32, head=0.2, snout=0.16, ear='round', tail='tuft', mane='#8a4f1e', muzzle='#e8c98a', mh=0.55, leg=0.09, belly='#e0c07a'),
+    'wolf':   dict(ll=0.62, neck=0.3, head=0.15, snout=0.3, ear='tall', tail='bushy', tip='#3c3e44', belly='#b9bcc2', muzzle='#b9bcc2', mh=0.38, eye='#c9a227'),
+    'fox':    dict(ll=0.5, neck=0.25, head=0.14, snout=0.3, ear='tall', tail='bushy', tip='#ffffff', belly='#ffffff', muzzle='#ffffff', mh=0.35, sock='#2a1d14', leg=0.055),
+    'dog':    dict(ll=0.55, neck=0.32, head=0.17, snout=0.2, ear='floppy', tail='curl', belly='#d9bf95', muzzle='#d9bf95'),
+    'horse':  dict(neck=0.7, head=0.14, snout=0.36, ear='point', tail='bushy', tip='#2a1d14', mh=0.55, sock='#2a1d14'),
+    'donkey': dict(neck=0.55, head=0.15, snout=0.3, ear='long', tail='tuft', mane='#3a3a3e', muzzle='#e9e6e0', mh=0.6, belly='#d8d5cf'),
+    'cow':    dict(neck=0.35, head=0.17, snout=0.2, ear='round', tail='tuft', mane='#2b2522', horns=True, muzzle='#e6a9a3', mh=0.65, leg=0.08),
+    'sheep':  dict(ll=0.5, neck=0.3, head=0.14, snout=0.18, ear='floppy', tail='puff', muzzle='#2b2522', mh=0.55, sock='#2b2522'),
+    'cat':    dict(ll=0.5, neck=0.35, head=0.2, snout=0.08, ear='point', tail='curl', belly='#cfcfd4', muzzle='#cfcfd4', mh=0.45, eye='#5fae3b', leg=0.06),
+    'rabbit': dict(ll=0.3, neck=0.3, head=0.22, snout=0.08, ear='long', tail='puff', muzzle='#f4efe4', mh=0.45),
+}
+
+
 def quadruped(cr, kind, x, gy, t, face=1, pose='stand', scale=1.0, alpha=1.0, phase=0.0):
     c = ANIMAL_COL.get(kind, '#7a5236')
     sz = {'horse': 1.0, 'donkey': 0.8, 'dog': 0.55, 'wolf': 0.62, 'fox': 0.5, 'lion': 0.85, 'sheep': 0.6, 'cow': 1.0,
@@ -296,7 +310,7 @@ def quadruped(cr, kind, x, gy, t, face=1, pose='stand', scale=1.0, alpha=1.0, ph
     if pose == 'lie': cr.translate(0, 0.55 * L)
     run = pose in ('walk', 'run'); spd = 9 if pose == 'run' else 5
     bob = (abs(math.sin(t * spd + phase)) * 10 * sz) if pose == 'run' else math.sin(t * 2 + phase) * 2
-    by = -1.05 * L - bob
+    ll = SPEC.get(kind, {}).get('ll', 0.75); by = -(ll + 0.3) * L - bob
     body_l, body_h = 1.25 * L, 0.42 * L
     if kind == 'elephant': body_h *= 1.5
     if kind in ('sheep',): body_h *= 1.2
@@ -304,16 +318,38 @@ def quadruped(cr, kind, x, gy, t, face=1, pose='stand', scale=1.0, alpha=1.0, ph
     for i, lx in enumerate((-0.48, -0.32, 0.38, 0.52)):
         a = math.sin(t * spd + phase + i * 1.6) * (0.55 if pose == 'run' else 0.3) if run else 0
         x1, y1 = lx * body_l, by + body_h * 0.3
-        x2, y2 = x1 + math.sin(a) * 0.75 * L, y1 + math.cos(a) * 0.75 * L
+        x2, y2 = x1 + math.sin(a) * ll * L, y1 + math.cos(a) * ll * L
         if pose == 'lie': x2, y2 = x1 + 0.35 * L, y1 + 0.2 * L
-        limb(cr, x1, y1, x2, y2, max(6, 0.11 * L if kind == 'elephant' else 0.07 * L), shade(c, 0.85 if i % 2 else 1), alpha)
-    # tail
-    tw = math.sin(t * 3 + phase) * 0.15
-    limb(cr, -0.6 * body_l, by - 0.05 * L, -0.75 * body_l, by + (0.35 + tw) * L, 0.05 * L, shade(c, 0.7), alpha)
+        lw_ = max(6, 0.11 * L if kind == 'elephant' else SPEC.get(kind, {}).get('leg', 0.07) * L)
+        limb(cr, x1, y1, x2, y2, lw_, shade(c, 0.85 if i % 2 else 1), alpha)
+        if SPEC.get(kind, {}).get('sock'): limb(cr, x1 + (x2 - x1) * .55, y1 + (y2 - y1) * .55, x2, y2, lw_ * 1.02, SPEC[kind]['sock'], alpha)
+    sp = SPEC.get(kind, {})
+    # tail (owner 2026-12-17: every animal must look different)
+    tw = math.sin(t * (6 if kind == 'dog' else 3) + phase) * 0.15
+    tt = sp.get('tail', 'thin'); tx0, ty0 = -0.6 * body_l, by - 0.05 * L
+    if tt == 'bushy':
+        tx1, ty1 = -0.95 * body_l, by + (0.15 + tw) * L
+        ellipse(cr, (tx0 + tx1) / 2, (ty0 + ty1) / 2, 0.32 * L, 0.13 * L); shape(cr, c, a=alpha)
+        cr.arc(tx1 + 0.04 * L, ty1, 0.11 * L, 0, 2 * math.pi); shape(cr, sp.get('tip', c), a=alpha)
+    elif tt == 'puff':
+        cr.arc(tx0, ty0, 0.1 * L, 0, 2 * math.pi); shape(cr, '#f4efe4', a=alpha)
+    elif tt == 'curl':
+        limb(cr, tx0, ty0, -0.72 * body_l, by - (0.45 + tw) * L, 0.05 * L, shade(c, 0.8), alpha)
+    else:
+        limb(cr, tx0, ty0, -0.75 * body_l, by + (0.35 + tw) * L, 0.045 * L, shade(c, 0.7), alpha)
+        if tt == 'tuft': cr.arc(-0.75 * body_l, by + (0.38 + tw) * L, 0.07 * L, 0, 2 * math.pi); shape(cr, sp.get('mane', '#6a3f1c'), a=alpha)
     ellipse(cr, 0, by, body_l * 0.62, body_h); shape(cr, c, a=alpha)
+    if sp.get('belly'):
+        ellipse(cr, 0.12 * body_l, by + body_h * 0.45, body_l * 0.38, body_h * 0.42); fill(cr, sp['belly'], alpha); cr.new_path()
+    if kind == 'cow':
+        for dx, dy, r in ((-0.3, -0.1, 0.17), (0.05, 0.25, 0.13), (0.25, -0.25, 0.11)):
+            ellipse(cr, dx * body_l, by + dy * body_h, r * L, r * 0.8 * L); fill(cr, '#2b2522', alpha); cr.new_path()
     if kind == 'sheep':
-        for dx in (-0.4, -0.15, 0.1, 0.35):
-            cr.arc(dx * body_l, by - body_h * 0.7, body_h * 0.45, 0, 2 * math.pi); shape(cr, c, a=alpha, w=2)
+        for dx in (-0.45, -0.22, 0.0, 0.22, 0.42):
+            for dy in (-0.75, -0.2):
+                cr.arc(dx * body_l, by + body_h * dy, body_h * 0.42, 0, 2 * math.pi); shape(cr, c, a=alpha, w=2)
+    if kind == 'dog':
+        limb(cr, 0.36 * body_l, by - body_h * 0.75, 0.48 * body_l, by - body_h * 0.1, 0.06 * L, '#d6322e', alpha)
     # neck + head
     if kind == 'elephant':
         hx, hy = 0.62 * body_l, by - 0.15 * L
@@ -321,24 +357,45 @@ def quadruped(cr, kind, x, gy, t, face=1, pose='stand', scale=1.0, alpha=1.0, ph
         ellipse(cr, hx - 0.18 * L, hy, 0.3 * L, 0.38 * L); shape(cr, shade(c, 0.85), a=alpha)
         tr = math.sin(t * 1.5 + phase) * 0.1
         limb(cr, hx + 0.3 * L, hy + 0.1 * L, hx + 0.42 * L, hy + (0.75 + tr) * L, 0.12 * L, c, alpha)
+        poly(cr, [(hx + 0.2 * L, hy + 0.22 * L), (hx + 0.42 * L, hy + 0.3 * L), (hx + 0.22 * L, hy + 0.3 * L)]); shape(cr, '#f4efe4', a=alpha, w=2)
         cr.arc(hx + 0.18 * L, hy - 0.08 * L, 0.05 * L, 0, 2 * math.pi); fill(cr, '#111', alpha); cr.new_path()
     else:
-        long_neck = kind in ('horse', 'donkey', 'cow', 'sheep')
-        nx, ny = 0.45 * body_l, by - (0.55 if long_neck else 0.25) * L
-        if pose == 'graze' or pose == 'sad': ny = by + 0.35 * L
-        poly(cr, [(0.25 * body_l, by - body_h * 0.6), (nx + 0.12 * L, ny), (nx + 0.18 * L, ny + 0.22 * L), (0.45 * body_l, by + body_h * 0.3)]); shape(cr, c, a=alpha)
-        ellipse(cr, nx + 0.28 * L, ny + 0.08 * L, 0.26 * L, 0.15 * L); shape(cr, c, a=alpha)
-        if kind in ('horse',):
-            poly(cr, [(0.22 * body_l, by - body_h * 0.7), (nx + 0.05 * L, ny - 0.08 * L), (nx + 0.12 * L, ny + 0.05 * L), (0.32 * body_l, by - body_h * 0.3)]); shape(cr, '#2a1d14', a=alpha, w=2)
-        ear = 0.28 * L if kind in ('donkey', 'rabbit') else 0.12 * L
-        poly(cr, [(nx + 0.12 * L, ny - 0.02 * L), (nx + 0.08 * L, ny - ear), (nx + 0.2 * L, ny - 0.04 * L)]); shape(cr, c, a=alpha, w=2)
-        if kind == 'lion':
-            cr.arc(nx + 0.15 * L, ny + 0.05 * L, 0.3 * L, 0, 2 * math.pi); shape(cr, '#8a5a2a', a=alpha); ellipse(cr, nx + 0.3 * L, ny + 0.08 * L, 0.22 * L, 0.15 * L); shape(cr, c, a=alpha)
-        if kind in ('cow',):
-            limb(cr, nx + 0.1 * L, ny - 0.05 * L, nx + 0.02 * L, ny - 0.2 * L, 0.04 * L, '#e8e2d6', alpha)
-        ex, ey = nx + 0.3 * L, ny + 0.02 * L
+        neck = sp.get('neck', 0.3); hr = sp.get('head', 0.17) * L * 1.35; sl = sp.get('snout', 0.2) * L * 1.2
+        nx, ny = 0.45 * body_l, by - neck * L
+        if pose in ('graze', 'sad'): ny = by + 0.35 * L
+        poly(cr, [(0.25 * body_l, by - body_h * 0.6), (nx - 0.02 * L, ny - hr * 0.5), (nx + 0.05 * L, ny + hr * 0.8), (0.45 * body_l, by + body_h * 0.3)]); shape(cr, c, a=alpha)
+        if kind == 'horse':
+            poly(cr, [(0.18 * body_l, by - body_h * 0.75), (nx - 0.04 * L, ny - hr * 1.1), (nx + 0.04 * L, ny - hr * 0.6), (0.32 * body_l, by - body_h * 0.4)]); shape(cr, '#2a1d14', a=alpha, w=2)
+        if sp.get('mane'):        # lion: big spiky mane around the head
+            n = 14; R1, R2 = hr * 2.0, hr * 1.45
+            pts = [(nx + (R1 if i % 2 == 0 else R2) * math.cos(i * math.pi / n), ny + (R1 if i % 2 == 0 else R2) * math.sin(i * math.pi / n)) for i in range(2 * n)]
+            if kind == 'lion': poly(cr, pts); shape(cr, sp['mane'], a=alpha)
+        ear = sp.get('ear', 'point')
+        if ear in ('point', 'tall'):
+            eh = (0.5 if ear == 'tall' else 0.3) * L
+            for dx in (-0.35, 0.25):
+                poly(cr, [(nx + dx * hr - 0.06 * L, ny - hr * 0.6), (nx + dx * hr, ny - hr * 0.6 - eh * 0.55), (nx + dx * hr + 0.07 * L, ny - hr * 0.5)]); shape(cr, c, a=alpha, w=2)
+        elif ear == 'long':
+            for k_ in (-0.1, 0.12):
+                ellipse(cr, nx + k_ * L * 0.5, ny - hr - 0.22 * L, 0.05 * L, 0.24 * L); shape(cr, c, a=alpha, w=2)
+        elif ear == 'round':
+            cr.arc(nx - hr * 0.4, ny - hr * 0.85, hr * 0.32, 0, 2 * math.pi); shape(cr, c, a=alpha, w=2)
+        cr.arc(nx, ny, hr, 0, 2 * math.pi); shape(cr, c, a=alpha)
+        if ear == 'floppy':
+            ellipse(cr, nx - hr * 0.55, ny + hr * 0.1, hr * 0.32, hr * 0.7); shape(cr, shade(c, 0.6), a=alpha, w=2)
+        if sp.get('horns'):
+            limb(cr, nx - hr * 0.2, ny - hr * 0.8, nx - hr * 0.5, ny - hr * 1.5, 0.03 * L, '#efe6cf', alpha)
+            limb(cr, nx + hr * 0.3, ny - hr * 0.8, nx + hr * 0.5, ny - hr * 1.5, 0.03 * L, '#efe6cf', alpha)
+        mc = sp.get('muzzle', shade(c, 1.15) if isinstance(c, tuple) else c)
+        ellipse(cr, nx + hr * 0.75 + sl * 0.4, ny + hr * 0.25, sl * 0.75, hr * sp.get('mh', 0.5)); shape(cr, mc, a=alpha)
+        cr.arc(nx + hr * 0.75 + sl * 1.1, ny + hr * 0.12, 0.035 * L, 0, 2 * math.pi); fill(cr, '#141414', alpha); cr.new_path()
+        if kind in ('cat', 'lion', 'fox', 'rabbit', 'mouse'):
+            cr.set_line_width(2); cr.set_source_rgba(0.1, 0.1, 0.1, 0.7 * alpha)
+            for dy in (-0.05, 0.05):
+                cr.move_to(nx + hr * 0.75 + sl * 0.9, ny + hr * 0.3); cr.line_to(nx + hr * 0.75 + sl * 1.7, ny + hr * 0.3 + dy * L); cr.stroke()
+        ex, ey = nx + hr * 0.35, ny - hr * 0.2
         cr.arc(ex, ey, 0.05 * L, 0, 2 * math.pi); fill(cr, '#f4efe4', alpha); cr.new_path()
-        cr.arc(ex + 0.015 * L, ey, 0.025 * L, 0, 2 * math.pi); fill(cr, '#111', alpha); cr.new_path()
+        cr.arc(ex + 0.018 * L, ey, 0.028 * L, 0, 2 * math.pi); fill(cr, sp.get('eye', '#111'), alpha); cr.new_path()
     cr.restore()
 
 
