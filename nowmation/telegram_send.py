@@ -65,7 +65,36 @@ def send_video(od, slug, lang, channel):
         text(block, code=True)
 
 
+def shrink(v, limit=47e6):
+    """long videos: two-pass 1280x720 copy under Telegram's 50 MB (the only delivery: nothing is stored on GitHub)"""
+    if os.path.getsize(v) <= limit: return v
+    dur = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', v], capture_output=True, text=True).stdout)
+    small = v[:-4] + '_tg.mp4'; br = int(44 * 8 * 1024 / dur - 128)
+    for k in range(3):
+        for ps in (1, 2):
+            cmd = ['ffmpeg', '-v', 'error', '-y', '-i', v, '-vf', 'scale=1280:720', '-c:v', 'libx264', '-b:v', f'{br}k', '-pass', str(ps), '-passlogfile', v + '.log']
+            cmd += ['-an', '-f', 'null', '/dev/null'] if ps == 1 else ['-c:a', 'aac', '-b:a', '128k', '-movflags', '+faststart', small]
+            subprocess.run(cmd, check=True)
+        if os.path.getsize(small) <= limit: return small
+        br = int(br * 0.85)
+    sys.exit('could not shrink the video under 50 MB')
+
+
+def send_long(od, slug, lang, channel):
+    """LONG video (16:9): thumbnail, video, then title / YouTube description (chapters, sources, hashtags) / Instagram + TikTok text"""
+    flag = {'en': '🇬🇧', 'sk': '🇸🇰'}[lang]
+    rd = lambda k: open(os.path.join(od, f'{slug}_{lang}_{k}.txt'), encoding='utf-8').read().strip()
+    v = shrink(os.path.join(od, f'{slug}_{lang}.mp4'))
+    post('sendPhoto', {'caption': f'{flag} {channel} – DLHÉ VIDEO (miniatúra na YouTube)'}, [('photo', os.path.join(od, f'{slug}_{lang}_thumb.jpg'))])
+    post('sendVideo', {'width': 1280, 'height': 720, 'supports_streaming': 'true'}, [('video', v)])
+    for k in ('title', 'description', 'social'):
+        text(rd(k), code=True)
+
+
 if __name__ == '__main__':
+    if sys.argv[1] == '--long':
+        od, slug, ch_en, ch_sk = sys.argv[2:6]
+        send_long(od, slug, 'en', ch_en); send_long(od, slug, 'sk', ch_sk); print('telegram: done'); sys.exit(0)
     if sys.argv[1] == '--text':
         text(sys.argv[2]); sys.exit(0)
     od, slug, ch_en, ch_sk = sys.argv[1:5]

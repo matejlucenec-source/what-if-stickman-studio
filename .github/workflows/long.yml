@@ -1,0 +1,108 @@
+name: LONG videos (16:9, EN + SK) - nowMation/Príbehobox Tue, Get New Infos/Naučíme sa Thu
+# Owner, 2026-12-17: 1-2 long videos (5-10 min) a week on every channel, made automatically from reviewed items in
+# nowmation/lbank/<YYYY-MM-DD>_<brand>_<slug>.json (written + fact-checked by Claude). An item is due when its date <= today.
+# Nothing is stored on GitHub: the Telegram copy (shrunk under 50 MB when needed) is the delivery.
+on:
+  schedule:
+    - cron: "23 12 * * 2"     # Tuesday 13:23 Zurich (winter): nowMation + Príbehobox long
+    - cron: "23 12 * * 4"     # Thursday 13:23 Zurich (winter): Get New Infos + Naučíme sa long
+  workflow_dispatch:
+    inputs:
+      file:
+        description: "Item file, e.g. nowmation/lbank/2026-12-22_story_x.json (empty = next due item of the brand)"
+        required: false
+        default: ""
+      brand:
+        description: "story (nowMation + Príbehobox) or gni (Get New Infos + Naučíme sa); used when file is empty"
+        required: false
+        default: "gni"
+      send:
+        description: "Send to Telegram and mark done (yes/no)"
+        required: false
+        default: "yes"
+      langs:
+        description: "Languages"
+        required: false
+        default: "en,sk"
+permissions:
+  contents: write
+concurrency: long
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      GOOGLE_TTS_KEY: ${{ secrets.GOOGLE_TTS_KEY }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+      SEND: ${{ github.event.inputs.send || 'yes' }}
+    defaults:
+      run:
+        working-directory: nowmation
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pick item
+        env:
+          FILE: ${{ github.event.inputs.file }}
+          BRAND_IN: ${{ github.event.inputs.brand }}
+        run: |
+          if [ -n "$FILE" ]; then F="../$FILE"
+          else
+            if [ "${{ github.event_name }}" = "schedule" ]; then
+              [ "$(date -u +%u)" = "2" ] && BRAND=story || BRAND=gni
+            else BRAND="${BRAND_IN:-gni}"; fi
+            F=$(python3 - "$BRAND" <<'PY'
+          import datetime, json, os, sys
+          brand = sys.argv[1]; today = (datetime.datetime.utcnow() + datetime.timedelta(hours=1)).date().isoformat()
+          done = set(open('ldone.txt').read().split()) if os.path.exists('ldone.txt') else set()
+          for f in sorted(os.listdir('lbank')):
+              if not f.endswith('.json'): continue
+              d = json.load(open('lbank/' + f, encoding='utf-8'))
+              if d.get('brand') == brand and d['slug'] not in done and d.get('date', '0') <= today: print('lbank/' + f); break
+          PY
+          )
+          fi
+          echo "FILE=$F" >> $GITHUB_ENV; echo "item: $F"
+      - name: Nothing due
+        if: env.FILE == ''
+        run: |
+          echo "no long item due"
+          if [ -n "$TELEGRAM_BOT_TOKEN" ] && [ "${{ github.event_name }}" = "schedule" ]; then
+            python3 telegram_send.py --text "⏸ Dlhé video: v zásobníku (nowmation/lbank) dnes nie je žiadne skontrolované dlhé video. Napíš Claudovi: doplň dlhé videá." || true
+          fi
+      - uses: actions/setup-python@v5
+        if: env.FILE != ''
+        with: { python-version: "3.12" }
+      - name: Install
+        if: env.FILE != ''
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-montserrat libcairo2 >/dev/null
+          pip install -q cairocffi numpy scipy edge-tts faster-whisper
+      - name: Cache speech recogniser (caption timing)
+        if: env.FILE != ''
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: whisper-small-v1
+      - name: Render (16:9, chapters, thumbnails, texts)
+        if: env.FILE != ''
+        run: |
+          python3 longform.py "$FILE" out --langs "${{ github.event.inputs.langs || 'en,sk' }}"
+          echo "SLUG=$(python3 -c "import json;print(json.load(open('$FILE'))['slug'])")" >> $GITHUB_ENV
+          echo "BRAND=$(python3 -c "import json;print(json.load(open('$FILE')).get('brand','gni'))")" >> $GITHUB_ENV
+          cat out/result.json; ls -la out
+      - name: Send to Telegram
+        if: env.FILE != '' && env.SEND != 'no'
+        run: |
+          if [ "$BRAND" = "story" ]; then python3 telegram_send.py --long out "$SLUG" "nowMation" "Príbehobox"
+          else python3 telegram_send.py --long out "$SLUG" "Get New Infos" "Naučíme sa"; fi
+      - name: Mark done
+        if: env.FILE != '' && env.SEND != 'no'
+        run: |
+          echo "$SLUG" >> ldone.txt
+          git config user.name "nowmation-bot" && git config user.email "bot@users.noreply.github.com"
+          git add ldone.txt && git commit -qm "long: $SLUG" && (git push -q || (git pull -q --rebase && git push -q)) || true
+      - name: Telegram alert on failure
+        if: failure()
+        run: python3 telegram_send.py --text "❌ Dlhé video zlyhalo - $RUN_URL" || true
