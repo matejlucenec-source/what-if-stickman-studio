@@ -61,7 +61,8 @@ def send_video(od, slug, lang, channel):
     post('sendPhoto', {'caption': f'{flag} {channel}'}, [('photo', th)])
     post('sendVideo', {'width': 1080, 'height': 1920, 'supports_streaming': 'true'}, [('video', v), ('thumbnail', th)])
     # three messages, each one tap-to-copy and ready to paste: title / YouTube / Instagram + TikTok
-    for block in (title, youtube, social):
+    from yt_tags import yt_tags
+    for block in (title, youtube, social, yt_tags(title, tags)):   # last: YouTube tags alone
         text(block, code=True)
 
 
@@ -89,6 +90,8 @@ def send_long(od, slug, lang, channel):
     post('sendVideo', {'width': 1280, 'height': 720, 'supports_streaming': 'true'}, [('video', v)])
     for k in ('title', 'description', 'social'):
         text(rd(k), code=True)
+    from yt_tags import yt_tags
+    text(yt_tags(rd('title'), rd('description')), code=True)   # YouTube tags alone
 
 
 if __name__ == '__main__':
