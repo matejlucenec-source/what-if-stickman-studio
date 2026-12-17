@@ -32,6 +32,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 180
     env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
       GOOGLE_TTS_KEY: ${{ secrets.GOOGLE_TTS_KEY }}
       TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
       TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
@@ -78,7 +81,7 @@ jobs:
         if: env.FILE != ''
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-montserrat libcairo2 >/dev/null
-          pip install -q cairocffi numpy scipy edge-tts faster-whisper
+          pip install -q cairocffi numpy scipy edge-tts faster-whisper pillow
       - name: Cache speech recogniser (caption timing)
         if: env.FILE != ''
         uses: actions/cache@v4
@@ -95,6 +98,7 @@ jobs:
       - name: Send to Telegram
         if: env.FILE != '' && env.SEND != 'no'
         run: |
+          python3 thumbai.py dir out || true   # AI thumbnails (owner 2026-12-17)
           if [ "$BRAND" = "story" ]; then python3 telegram_send.py --long out "$SLUG" "nowMation" "Príbehobox"
           else python3 telegram_send.py --long out "$SLUG" "Get New Infos" "Naučíme sa"; fi
       - name: Mark done

@@ -1,6 +1,0 @@
-[
- {"name": "panama_en", "fmt": "16x9", "l1": "SHIPS CLIMB", "l2": "26 METERS", "prompt": "a giant container ship inside a huge concrete canal lock chamber, water rushing in, seen from above at an angle, Panama Canal, tropical jungle"},
- {"name": "hans_en", "fmt": "16x9", "l1": "THE HORSE", "l2": "THAT COUNTED?", "accent": "#35d0ff", "prompt": "a white horse standing in a 1900s Berlin courtyard in front of a blackboard with chalk numbers, crowd of men in hats watching, warm evening light, painterly"},
- {"name": "microsleep_cover", "fmt": "9x16", "l1": "4 SECONDS", "l2": "ASLEEP", "prompt": "a tired driver with closed eyes behind the steering wheel at night, highway lights streaking through the windshield, glowing dashboard, tense, photorealistic"},
- {"name": "icewater_en", "fmt": "16x9", "l1": "60 SECONDS", "l2": "TO LIVE?", "accent": "#35d0ff", "prompt": "a man falling through cracked ice into freezing dark blue water, bubbles, sunlight from the hole above, underwater view, dramatic"}
-]

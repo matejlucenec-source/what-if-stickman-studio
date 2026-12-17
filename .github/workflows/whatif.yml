@@ -18,6 +18,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 40
     env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
       GOOGLE_TTS_KEY: ${{ secrets.GOOGLE_TTS_KEY }}
       TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
       TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
@@ -31,7 +34,7 @@ jobs:
       - name: Install
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-montserrat libcairo2 >/dev/null
-          pip install -q cairocffi numpy scipy edge-tts faster-whisper
+          pip install -q cairocffi numpy scipy edge-tts faster-whisper pillow
       - uses: actions/cache@v4
         with:
           path: ~/.cache/huggingface
@@ -42,7 +45,9 @@ jobs:
           echo "SLUG=$(python3 -c "import json;print(json.load(open('../${{ inputs.episode }}'))['slug'])")" >> $GITHUB_ENV
       - name: Send to Telegram
         if: inputs.send != 'no'
-        run: python3 telegram_send.py out "$SLUG" "nowMation" "Príbehobox"
+        run: |
+          python3 thumbai.py dir out || true   # AI thumbnails (owner 2026-12-17)
+          python3 telegram_send.py out "$SLUG" "nowMation" "Príbehobox"
       - name: Review stills on the 'preview' branch (small JPGs, replaced every run)
         run: |
           mkdir -p /tmp/pv
