@@ -1,0 +1,29 @@
+{
+ "slug": "krause_ep01",
+ "title": {"de": "Familie Krause fährt zu Oma · Folge 1: Pünktlich", "sk": "Rodina Kováčovcov ide k babke · 1. diel: Načas"},
+ "board": {
+  "de": {"time": "14:32", "train_no": "ICE 571", "dest": "München Hbf", "late10": "ca. 10 Min. später", "late40": "ca. 40 Min. später", "cancel": "Zug fällt aus", "fix": "fährt", "bus": "SEV", "end": "Fortsetzung folgt …"},
+  "sk": {"time": "14:32", "train_no": "R 611", "dest": "Košice", "late10": "meškanie cca 10 min", "late40": "meškanie cca 40 min", "cancel": "Vlak je zrušený", "fix": "ide", "bus": "NAD", "end": "Pokračovanie nabudúce …"}
+ },
+ "lines": [
+  {"who": "jens", "scene": "A", "de": "Zwanzig Minuten zu früh.", "sk": "Dvadsať minút skôr."},
+  {"who": "jens", "scene": "A", "de": "Ich hab's euch gesagt. Diesmal klappt alles.", "sk": "Hovoril som vám. Tento rok všetko klapne."},
+  {"who": "lea", "scene": "A", "de": "Das hast du letztes Jahr auch gesagt.", "sk": "To si hovoril aj minulý rok."},
+  {"who": "jens", "scene": "A", "pause": 0.5, "de": "Letztes Jahr hatte ich kein Panzertape.", "sk": "Minulý rok som nemal izolepu."},
+  {"who": "durchsage", "scene": "B", "pause": 1.0, "de": "Information zu ICE 571 nach München. Heute circa zehn Minuten später.", "sk": "Rýchlik do Košíc bude meškať približne desať minút."},
+  {"who": "jens", "scene": "B", "de": "Zehn Minuten. Das ist praktisch pünktlich.", "sk": "Desať minút. To je skoro načas."},
+  {"who": "oma", "scene": "C", "pause": 1.3, "de": "Seid ihr schon im Zug? Die Gans ist im Ofen!", "sk": "Už ste vo vlaku? Kapor už pláva vo vani!"},
+  {"who": "sabine", "scene": "C", "de": "Fast, Mama.", "sk": "Skoro, mami."},
+  {"who": "durchsage", "scene": "D", "pause": 1.0, "de": "Grund dafür ist eine Kuh im Gleis.", "sk": "Dôvodom je krava na trati."},
+  {"who": "durchsage", "scene": "D", "pause": 0.9, "de": "Die Kuh hat ebenfalls Verspätung.", "sk": "Krava má tiež meškanie."},
+  {"who": "lea", "scene": "D2", "pause": 0.4, "de": "Tag eins. Wir leben noch. Die Kuh auch.", "sk": "Deň prvý. Ešte žijeme. Krava tiež."},
+  {"who": "sabine", "scene": "E", "pause": 0.4, "de": "Kein Problem. Ich hab Plan B.", "sk": "Žiadny problém. Mám plán B."},
+  {"who": "lea", "scene": "E", "de": "Ist der laminiert?", "sk": "Je zalaminovaný?"},
+  {"who": "sabine", "scene": "E", "pause": 0.4, "de": "Alle sind laminiert.", "sk": "Všetky sú zalaminované."},
+  {"who": "jens", "scene": "F", "pause": 1.6, "de": "Okay.", "sk": "Dobre."},
+  {"who": "jens", "scene": "G", "pause": 1.4, "de": "Problem gelöst.", "sk": "Problém vyriešený."},
+  {"who": "oma", "scene": "H", "pause": 1.6, "de": "Die Gans ist fertig!", "sk": "Kapor už nepláva!"},
+  {"who": "durchsage", "scene": "H", "pause": 0.6, "de": "Bitte nutzen Sie den Ersatzverkehr mit Bussen.", "sk": "Využite, prosím, náhradnú autobusovú dopravu."},
+  {"who": "lea", "scene": "H2", "pause": 1.4, "de": "Tag eins. Es wird schlimmer.", "sk": "Deň prvý. Bude to horšie."}
+ ]
+}

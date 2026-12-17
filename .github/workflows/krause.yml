@@ -1,0 +1,36 @@
+name: Familie Krause (DE + SK comedy episode -> Telegram)
+on:
+  workflow_dispatch:
+    inputs:
+      episode: {description: 'episode file', default: 'krause/ep01.json'}
+      langs: {description: 'languages', default: 'de sk'}
+permissions: {contents: read}
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+    defaults: {run: {working-directory: krause}}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Install
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core libcairo2-dev >/dev/null
+          pip install -q pycairo cairosvg numpy scipy
+          mkdir -p ~/.local/share/fonts && cp engine/fonts/*.ttf ~/.local/share/fonts/ && fc-cache -f >/dev/null
+          mkdir -p engine/assets && cd engine/assets && git clone -q --depth 1 --filter=blob:none --sparse https://github.com/jdecked/twemoji && cd twemoji && git sparse-checkout set assets/svg
+      - name: Voices, scenes, render, Telegram
+        run: |
+          for L in ${{ inputs.langs }}; do
+            python3 build.py "../${{ inputs.episode }}" $L engine/videos/ep_$L
+            (cd engine && python3 render.py videos/ep_$L --out video.mp4)
+            V=engine/videos/ep_$L/video.mp4; T=$(cat engine/videos/ep_$L/title.txt)
+            curl -s -o /dev/null -F chat_id="$TELEGRAM_CHAT_ID" -F caption="$T" -F supports_streaming=true -F video=@"$V" "https://api.telegram.org/bot$TELEGRAM_BOT_TOKEN/sendVideo"
+          done
+      - if: failure()
+        run: curl -s -o /dev/null --data-urlencode chat_id="$TELEGRAM_CHAT_ID" --data-urlencode text="❌ Familie Krause zlyhalo" "https://api.telegram.org/bot$TELEGRAM_BOT_TOKEN/sendMessage"
