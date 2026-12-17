@@ -167,19 +167,21 @@ def landscape_scene(sc):
 LANG = ['en']
 
 
+_PH = {}
+
+
 def caption(cr, words, t):
     """phrase captions at the bottom: up to 6 words, the spoken word in yellow"""
     if not words: return
-    i = next((k for k, w in enumerate(words) if w[0] <= t <= w[1] + 0.3 and (k + 1 == len(words) or t < words[k + 1][0])), None)
-    if i is None: return
-    a0 = i
-    while a0 > 0 and i - a0 < 5 and not re.search(r'[.!?…:]["“”»]?$', words[a0 - 1][2]) and (i - a0) < 5: a0 -= 1
-    a0 = i - ((i - a0) % 6) if False else a0
-    grp = [words[k] for k in range(a0, min(len(words), a0 + 6))]
-    # end the group at a sentence end
-    for j, w in enumerate(grp):
-        if re.search(r'[.!?…]["“”»]?$', w[2]): grp = grp[:j + 1]; break
-    if words[i] not in grp: grp = [words[i]]
+    # owner 2026-12-17: fixed phrases (no sliding window), the phrase stays until it is fully said
+    key = id(words)
+    if _PH.get('k') != key:
+        import engine as _E
+        _PH.update(k=key, ph=_E.phrases(words, maxw=6))
+    cur = [p for p in _PH['ph'] if p[0] - 0.05 <= t <= p[1] + 0.3]
+    if not cur: return
+    grp = [words[k] for k in cur[-1][2]]
+    i = max([k for k in cur[-1][2] if words[k][0] <= t] or [cur[-1][2][0]])
     size = 62; font(cr, size)
     txt = [w[2].strip('*') for w in grp]
     widths = [cr.text_extents(s + ' ')[4] for s in txt]
