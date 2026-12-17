@@ -1,0 +1,32 @@
+{
+ "slug": "icewater60",
+ "seconds": 60,
+ "scene": "icewater",
+ "mood": "tension",
+ "hook": {"en": "You fall through the ice", "sk": "Prepadneš sa cez ľad"},
+ "title": {"en": "You fall through the ice: your first 60 seconds", "sk": "Prepadneš sa cez ľad: tvojich prvých 60 sekúnd"},
+ "thumb_text": {"en": "60 SECONDS UNDER ICE", "sk": "60 SEKÚND POD ĽADOM"},
+ "description": {"en": "The first minute in ice water, second by second: the gasp, the racing heart, the breathing you can't control, and why most cold-water deaths happen in that first minute, not from hypothermia. The 1-10-1 rule: 1 minute to control your breathing, about 10 minutes of useful movement, about 1 hour before hypothermia.\n\nSources: US National Weather Service (cold water safety, 1-10-1), Canadian Safe Boating Council (Cold Water Boot Camp), RNLI 'Float to Live', MAST Tasmania cold water immersion guide", "sk": "Prvá minúta v ľadovej vode, sekunda po sekunde: nádych, ktorý neovládaš, splašené srdce a prečo väčšina ľudí v studenej vode zomrie práve v prvej minúte, nie na podchladenie. Pravidlo 1-10-1: 1 minúta na upokojenie dychu, asi 10 minút, kým ťa poslúchajú svaly, asi 1 hodina do podchladenia.\n\nZdroje: US National Weather Service, Canadian Safe Boating Council, RNLI Float to Live, MAST Tasmania"},
+ "hashtags": {"en": "#coldwater #icesafety #humanbody #survival #shorts", "sk": "#bezpecnost #zima #ludsketelo #zaujimavosti #shorts"},
+ "ending": {"en": "Would you have known what to do? Tell me in the comments.", "sk": "Vedel by si, čo robiť? Napíš to do komentárov."},
+ "sfx_at": [["thud", 0.95]],
+ "face": [[0, "shock"], [12, "worried"], [30, "angry"], [44, "shock"], [51, "worried"], [57, "neutral"]],
+ "strain": [[0, 0.3], [5, 1], [45, 1], [55, 0.2]],
+ "gauges": [
+  {"key": "hr", "label": {"en": "HEART", "sk": "SRDCE"}, "unit": " bpm", "max": 140, "color": "#ff5a5a", "kf": [[0, 75], [2, 75], [12, 102], [30, 102], [34, 80], [37, 110], [41, 84], [44, 104], [60, 92]]},
+  {"key": "br", "label": {"en": "BREATHING", "sk": "DÝCHANIE"}, "unit": " %", "max": 700, "color": "#6fd3ff", "kf": [[0, 100], [3, 100], [24, 650], [50, 600], [60, 350]]}
+ ],
+ "beats": [
+  {"at": 0, "text": {"en": "You fall through the ice. From now on you have exactly one minute.", "sk": "Prepadneš sa cez ľad. Odteraz máš presne jednu minútu."}, "sfx": ["whoosh"]},
+  {"at": 4, "text": {"en": "First, your body gasps on its own. If your head is under, you breathe in water.", "sk": "Najprv sa telo samo prudko nadýchne. Ak máš hlavu pod vodou, nadýchneš sa vody."}, "tag": {"en": "the gasp", "sk": "nádych"}, "sfx": ["buzz"], "emph": ["water", "vody"]},
+  {"at": 10, "text": {"en": "That one gasp can pull in two to three litres.", "sk": "Ten jeden nádych môže mať dva až tri litre."}, "emph": ["three", "tri"]},
+  {"at": 14, "text": {"en": "Your heart jumps fifteen to thirty beats a minute, in seconds.", "sk": "Srdce vyskočí o pätnásť až tridsať úderov za minútu. Za pár sekúnd."}, "tag": {"en": "heart races", "sk": "srdce sa splaší"}, "sfx": ["heart"]},
+  {"at": 20, "text": {"en": "Vessels in your skin clamp shut and your blood pressure shoots up.", "sk": "Cievy v koži sa stiahnu a tlak krvi letí hore."}},
+  {"at": 25, "text": {"en": "You breathe six times more air than normal, and you can't stop it.", "sk": "Dýchaš šesťkrát viac vzduchu ako normálne. A nedá sa to zastaviť."}, "tag": {"en": "can't stop", "sk": "nedá sa zastaviť"}},
+  {"at": 31, "text": {"en": "Now the worst part. Cold water on your face tries to slow your heart. The shock speeds it up.", "sk": "A teraz to najhoršie. Voda na tvári chce srdce spomaliť. Šok ho zrýchľuje."}, "emph": ["worst", "najhoršie"]},
+  {"at": 38, "text": {"en": "Two orders at once. Your heart can lose its rhythm, even in healthy people.", "sk": "Dva príkazy naraz. Srdce môže vypadnúť z rytmu. Aj u zdravých ľudí."}, "tag": {"en": "heart rhythm", "sk": "srdce mimo rytmu"}, "sfx": ["heart"]},
+  {"at": 44, "text": {"en": "That's why most people don't die of cold. They drown in this first minute.", "sk": "Preto väčšina ľudí neumrie na zimu. Utopí sa v tejto prvej minúte."}, "tag": {"en": "the first minute", "sk": "prvá minúta"}, "emph": ["drown", "utopí"]},
+  {"at": 51, "text": {"en": "So don't fight. Float on your back and just breathe.", "sk": "Preto nebojuj. Ľahni si na chrbát a len dýchaj."}, "tag": {"en": "float", "sk": "ľahni si"}},
+  {"at": 56, "text": {"en": "After a minute your breathing calms down.", "sk": "Po minúte sa dych upokojí."}}
+ ]
+}

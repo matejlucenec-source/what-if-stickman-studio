@@ -67,7 +67,52 @@ def underwater(cr, t, p):
             cr.arc(x + 20 + 8 * math.sin(u * 9), y - 470 - u * 260, 6 + 6 * u, 0, 2 * math.pi); cr.set_source_rgba(1, 1, 1, .6 * (1 - u)); cr.set_line_width(3); cr.stroke()
 
 
-SCENES = {'underwater': underwater}
+def icewater(cr, t, p):
+    """side view: winter sky, an ice sheet with a hole; frame 0 = you are already breaking through (mid-action), then cold dark water"""
+    ice_y = 960
+    g = cairo.LinearGradient(0, 0, 0, ice_y); g.add_color_stop_rgb(0, .30, .36, .45); g.add_color_stop_rgb(1, .62, .70, .78)
+    cr.set_source(g); cr.rectangle(0, 0, W, ice_y); cr.fill()
+    rnd = random.Random(9)
+    for i in range(40):                                        # snow
+        sx = (rnd.uniform(0, W) + 30 * math.sin(t + i)) % W; sy = (rnd.uniform(0, ice_y) + t * rnd.uniform(40, 90)) % ice_y
+        cr.arc(sx, sy, rnd.uniform(2, 5), 0, 2 * math.pi); cr.set_source_rgba(1, 1, 1, .8); cr.fill()
+    g = cairo.LinearGradient(0, ice_y, 0, H); g.add_color_stop_rgb(0, .10, .30, .42); g.add_color_stop_rgb(1, .01, .05, .10)
+    cr.set_source(g); cr.rectangle(0, ice_y, W, H - ice_y); cr.fill()
+    hx, hw = W / 2, 150
+    for x0, x1 in ((0, hx - hw), (hx + hw, W)):               # ice slab with the hole in the middle
+        cr.rectangle(x0, ice_y - 26, x1 - x0, 60); cr.set_source_rgb(.88, .95, .99); cr.fill()
+        cr.rectangle(x0, ice_y + 34, x1 - x0, 6); cr.set_source_rgba(.5, .7, .8, .8); cr.fill()
+    for k in range(6):                                         # cracks spreading from the hole
+        sgn = -1 if k % 2 else 1; x0 = hx + sgn * hw; L = 80 + 60 * (k // 2)
+        cr.move_to(x0, ice_y - 10 + k * 6); cr.line_to(x0 + sgn * L * .6, ice_y - 20 + k * 4); cr.line_to(x0 + sgn * L, ice_y + k * 5)
+        cr.set_source_rgba(.45, .6, .7, .9); cr.set_line_width(3); cr.stroke()
+    for i in range(14):
+        bx = rnd.uniform(60, W - 60); sp = rnd.uniform(80, 160); r = rnd.uniform(4, 12)
+        by = H - ((t * sp + rnd.uniform(0, 1500)) % (H - ice_y - 60))
+        cr.arc(bx, by, r, 0, 2 * math.pi); cr.set_source_rgba(.9, .98, 1, .3); cr.set_line_width(3); cr.stroke()
+    floatback = ease((t - 51) / 2.5) if t > 51 else 0
+    if t < .8: y = ice_y + 150 + (t / .8) ** 2 * 270           # frame 0: already waist-deep through the ice
+    else: y = ice_y + 420 + 20 * math.sin(t * 1.7) - floatback * 220
+    x = hx + 20 * math.sin(t * .9) * (1 - floatback) * (t > .8)
+    if t < 2.2:                                                # splash above the hole
+        u = t / 2.2
+        for k in range(18):
+            a_ = math.pi + k / 17 * math.pi; rr = 40 + u * 330
+            cr.arc(hx + math.cos(a_) * rr * 1.2, ice_y - 30 + math.sin(a_) * rr * (1 - u * .5), 16 * (1 - u) + 4, 0, 2 * math.pi)
+            cr.set_source_rgba(.95, .99, 1, .9 * (1 - u)); cr.fill()
+    cr.save(); cr.rectangle(0, ice_y + 34 if t > .3 else 0, W, H); cr.clip()
+    cr.translate(x, y); rot = (.35 * math.sin(t * 6) * max(0, 1 - t / 12)) + floatback * (-math.pi / 2); cr.rotate(rot); cr.translate(-x, -y)
+    flail = (int(t * 3) % 2) if 1 < t < 30 else (int(t) % 2 if t < 51 else 0)
+    P.person(cr, x, y, .75, face=p['face'], top='#e0453a', pants='#1f2b3a', hair='short', arm='up' if (flail or t < 1) else 'down',
+             breath=p.get('strain', 0) * math.sin(t * 12) * 4, sweat=False)
+    cr.restore()
+    if 3.5 < t < 7:                                            # the gasp under water: a burst of bubbles
+        u = (t - 3.5) / 3.5
+        for k in range(8):
+            cr.arc(x + 30 * math.sin(k * 2.1), y - 330 - u * 200 - k * 25, 10 + k % 3 * 5, 0, 2 * math.pi); cr.set_source_rgba(1, 1, 1, .7 * (1 - u)); cr.set_line_width(4); cr.stroke()
+
+
+SCENES = {'underwater': underwater, 'icewater': icewater}
 
 
 # ------------------------------------------------------------------ overlays
@@ -138,6 +183,7 @@ def render(ep, lang, out_dir, preview=False, stills=None):
     for i, b in enumerate(beats):
         for name in b.get('sfx', []) or ['whoosh']: add(name, b['at'], .7)
     add('thud', secs, 1.0)
+    for name, at in ep.get('sfx_at', []): add(name, at, 1.0)
     env = np.convolve(np.abs(vt), np.ones(int(.25 * SR)) / int(.25 * SR), 'same'); env = np.clip(env / max(1e-6, env.max()) * 4, 0, 1)
     mus = music(total + 1, ep.get('mood', 'tension'), seed)[:n]; mus = np.pad(mus, (0, n - len(mus)))
     mix = (vt + mus * (0.22 - 0.15 * env) + fx * 0.8)[:int(total * SR)]
@@ -156,6 +202,10 @@ def render(ep, lang, out_dir, preview=False, stills=None):
         for k, g in enumerate(ep.get('gauges', [])[:3]):
             xs = [40, W - 340, 40][k]; ys = [1500 - 0, 1500, 1665][k] if len(ep['gauges']) > 2 else [1500, 1500][k]
             gauge(cr, g, kf(g['kf'], sec), xs, 1380 + (175 if k == 2 else 0), lang)
+        if t < 2.6 and ep.get('hook'):                       # hook text on frame 0 (picture + words + sound)
+            hk = ep['hook'][lang].upper(); a_ = 1 - ease((t - 2.2) / .4)
+            font(cr, 84); e_ = cr.text_extents(hk); sz = 84 * min(1, (W - 100) / max(1, e_[4]))
+            outlined(cr, hk, W / 2, 690, sz, col=(*B.YELLOW, a_), lw=12, a=a_)
         cur = [i for i, b in enumerate(beats) if b.get('tag') and starts[i] <= t < starts[i] + 2.6]
         if cur: i = cur[-1]; tag_pop(cr, beats[i]['tag'][lang].upper(), t - starts[i], 1 - ease((t - starts[i] - 2.3) / .3))
         cp = [p for p in phs if p[0] - .05 <= t <= p[1] + .3]
