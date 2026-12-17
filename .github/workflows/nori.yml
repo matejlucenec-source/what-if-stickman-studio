@@ -1,0 +1,54 @@
+name: Nori Short (Get New Infos EN + Naučíme sa SK) -> Telegram
+on:
+  workflow_dispatch:
+    inputs:
+      slug: {description: "video slug in nori/videos (<slug>_en, <slug>_sk)", required: true, default: flushort}
+      send: {description: "yes = send to Telegram", required: false, default: "yes"}
+concurrency: nori
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      GOOGLE_TTS_KEY: ${{ secrets.GOOGLE_TTS_KEY }}
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      CLOUDFLARE_ACCOUNT_ID_2: ${{ secrets.CLOUDFLARE_ACCOUNT_ID_2 }}
+      CLOUDFLARE_API_TOKEN_2: ${{ secrets.CLOUDFLARE_API_TOKEN_2 }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with: {path: ~/.cache/whisper, key: whisper-small-base}
+      - name: Setup
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libcairo2-dev fonts-montserrat >/dev/null
+          pip install -q pycairo cairosvg openai-whisper numpy scipy pillow
+          mkdir -p ~/.local/share/fonts && cp nori/fonts/*.ttf ~/.local/share/fonts/ && fc-cache -f >/dev/null
+          cd nori/assets && git clone -q --depth 1 --filter=blob:none --sparse https://github.com/jdecked/twemoji.git && cd twemoji && git sparse-checkout set assets/svg
+          mkdir -p ~/.config/kreslene && printf '%s' "$GOOGLE_TTS_KEY" > ~/.config/kreslene/google_tts_key && printf '%s' "$GEMINI_API_KEY" > ~/.config/kreslene/gemini_api_key
+      - name: Voice + render
+        run: |
+          cd nori; S=${{ inputs.slug }}; mkdir -p ../out
+          for L in en sk; do
+            P=videos/${S}_$L
+            python3 voice.py $P --lang $L
+            python3 examples/${S}_scenes.py $L
+            python3 render.py $P --still 0.2,5,12,20,28 --sheet ../out/${S}_${L}_sheet.jpg
+            python3 render.py $P --out final.mp4
+            cp $P/final.mp4 ../out/${S}_$L.mp4
+            ffmpeg -v error -y -ss 0.3 -i ../out/${S}_$L.mp4 -frames:v 1 -q:v 3 ../out/${S}_${L}_thumb.jpg
+            python3 -c "import json,sys;m=json.load(open('$P/meta.json'));[open(f'../out/${S}_${L}_{k}.txt','w').write(m[k]) for k in ('title','description','hashtags','question','thumbtext')]"
+          done
+          cd ../nowmation && python3 thumbai.py dir ../out || true
+      - name: Telegram
+        if: inputs.send == 'yes'
+        run: cd nowmation && python3 telegram_send.py ../out ${{ inputs.slug }} "Get New Infos" "Naučíme sa"
+      - name: Review stills to the preview branch
+        if: always()
+        run: |
+          mkdir -p /tmp/pv && cp out/*_sheet.jpg out/*_thumb.jpg /tmp/pv/ 2>/dev/null || true
+          cd /tmp/pv && git init -q && git checkout -q -b preview-nori && git add . && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm r || exit 0
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" preview-nori
