@@ -7,7 +7,7 @@
  "mood": "tension",
  "hook_text": {
   "en": "The cold isn't what kills first",
-  "sk": "Prvá nezabíja zima"
+  "sk": "Zima nezabíja ako prvá"
  },
  "thumb_text": {
   "en": "THE FIRST MINUTE",
@@ -578,7 +578,7 @@
      ],
      "text": {
       "en": "That's why a ten-degree lake feels far colder than a ten-degree day.",
-      "sk": "Preto ti jazero s 10 stupňami príde oveľa studenšie ako vzduch s 10 stupňami."
+      "sk": "Preto ti jazero, ktoré má 10 stupňov, príde oveľa studenšie ako vzduch, ktorý má 10 stupňov."
      },
      "stat": {
       "en": "10 °C",
@@ -672,7 +672,7 @@
      },
      "emph": [
       "zero.",
-      "nuly."
+      "nulou."
      ]
     }
    ]
@@ -1076,7 +1076,7 @@
      ],
      "text": {
       "en": "This is called cold shock, and it is the first big danger.",
-      "sk": "Volá sa to šok z chladu a je to prvé veľké nebezpečenstvo."
+      "sk": "Volá sa to šok zo studenej vody a je to prvé veľké nebezpečenstvo."
      },
      "emph": [
       "shock,",
@@ -1257,7 +1257,7 @@
   {
    "title": {
     "en": "Ten minutes: your arms quit",
-    "sk": "Desať minút: ruky vypovedia"
+    "sk": "Desať minút: ruky prestanú poslúchať"
    },
    "scenes": [
     {
@@ -1577,7 +1577,7 @@
      ],
      "text": {
       "en": "Swimming hard makes it worse. Moving stirs the water and pulls away even more heat.",
-      "sk": "Prudké plávanie to ešte zhorší. Pohybom miešaš vodu a strácaš ešte viac tepla."
+      "sk": "Prudké plávanie všetko zhorší. Pohybom miešaš vodu a strácaš ešte viac tepla."
      },
      "arrows": [
       {
@@ -1891,7 +1891,7 @@
      },
      "emph": [
       "shiver",
-      "trasieš."
+      "triasť."
      ]
     },
     {
@@ -1916,11 +1916,11 @@
      ],
      "text": {
       "en": "Shivering turns your muscles into a heater. They burn energy just to make heat.",
-      "sk": "Pri triaške sa zo svalov stane kúrenie. Spaľujú energiu len preto, aby vyrobili teplo."
+      "sk": "Pri triaške sa z tvojich svalov stane ohrievač. Spaľujú energiu len preto, aby vyrobili teplo."
      },
      "emph": [
       "heater.",
-      "kúrenie."
+      "ohrievač."
      ]
     },
     {
@@ -2034,7 +2034,7 @@
      ],
      "text": {
       "en": "Below thirty-five degrees, your thinking gets slow and confused.",
-      "sk": "Pod 35 stupňami začneš myslieť pomaly a zmätene."
+      "sk": "Keď ti teplota klesne pod 35 stupňov, myslíš pomaly a zmätene."
      },
      "emph": [
       "confused.",
@@ -2071,7 +2071,7 @@
      ],
      "text": {
       "en": "Your speech slurs, and you make bad decisions without noticing.",
-      "sk": "Ťažko sa ti hovorí a robíš zlé rozhodnutia, ani si to nevšimneš."
+      "sk": "Ťažko sa ti hovorí a ani si nevšimneš, že robíš zlé rozhodnutia."
      },
      "emph": [
       "bad",
@@ -2101,7 +2101,7 @@
      ],
      "text": {
       "en": "Below thirty-two degrees, shivering gets weaker... and then it stops.",
-      "sk": "Pod 32 stupňami je triaška slabšia... a potom prestane."
+      "sk": "Keď teplota klesne pod 32 stupňov, triaška slabne... a potom prestane."
      },
      "stat": {
       "en": "< 32 °C",
@@ -2234,7 +2234,7 @@
      ],
      "text": {
       "en": "And that strange fact is where our last story begins.",
-      "sk": "A práve pri tejto zvláštnej veci sa začína náš posledný príbeh."
+      "sk": "A práve tu sa začína náš posledný príbeh."
      },
      "emph": [
       "story",
@@ -2500,7 +2500,7 @@
      ],
      "text": {
       "en": "Then she stops moving. Rescuers cut her free after about eighty minutes in the ice water.",
-      "sk": "Potom sa prestane hýbať. Záchranári ju z ľadovej vody vyslobodia asi po 80 minútach."
+      "sk": "Potom sa prestane hýbať. Záchranári ju z ľadovej vody vyslobodia asi po osemdesiatich minútach."
      },
      "stat": {
       "en": "80 MIN",
@@ -2508,7 +2508,7 @@
      },
      "emph": [
       "eighty",
-      "80"
+      "osemdesiatich"
      ]
     },
     {

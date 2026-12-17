@@ -174,7 +174,7 @@
    ],
    "text": {
     "en": "And every crossing pours about two hundred million liters of fresh water into the sea.",
-    "sk": "A každý prejazd vyleje do mora asi 200 miliónov litrov sladkej vody."
+    "sk": "A pri každom prejazde odtečie do mora asi 200 miliónov litrov sladkej vody."
    },
    "arrows": [
     {
@@ -716,7 +716,7 @@
      ],
      "text": {
       "en": "The United States took over, and on August fifteenth, nineteen fourteen, the first ship sailed through.",
-      "sk": "Potom stavbu prevzali Spojené štáty a 15. augusta 1914 prieplavom preplávala prvá loď."
+      "sk": "Potom stavbu prevzali Spojené štáty a pätnásteho augusta 1914 prieplavom preplávala prvá loď."
      },
      "chip": {
       "en": "August 15, 1914",
@@ -847,7 +847,7 @@
      ],
      "text": {
       "en": "The river backed up and flooded a whole valley. That's how Gatun Lake was born.",
-      "sk": "Rieka sa vzdula a zaplavila celé údolie. Tak vzniklo jazero Gatún."
+      "sk": "Voda v rieke stúpla a zaplavila celé údolie. Tak vzniklo jazero Gatún."
      },
      "emph": [
       "Gatun",
@@ -1179,7 +1179,7 @@
      ],
      "text": {
       "en": "Each original chamber is about three hundred twenty meters long and thirty-three and a half meters wide.",
-      "sk": "Každá pôvodná komora je dlhá asi 320 metrov a široká 33,5 metra."
+      "sk": "Každá pôvodná komora je dlhá asi 320 metrov a široká tridsaťtri a pol metra."
      },
      "arrows": [
       {
@@ -1415,7 +1415,7 @@
      ],
      "emph": [
       "pours",
-      "valí"
+      "valiť"
      ]
     },
     {
@@ -1439,7 +1439,7 @@
      ],
      "text": {
       "en": "It runs through tunnels inside the walls, about eighteen feet wide.",
-      "sk": "Tečie tunelmi v stenách, ktoré sú široké asi 5,5 metra."
+      "sk": "Tečie tunelmi ukrytými v stenách. Každý tunel je široký asi päť a pol metra."
      },
      "stat": {
       "en": "18 ft",
@@ -2052,7 +2052,7 @@
      ],
      "text": {
       "en": "The newer ones cost over two million dollars each and can pull with about seventy thousand pounds of force.",
-      "sk": "Novšie lokomotívy stoja vyše dvoch miliónov dolárov a ťahajú silou vyše 30 ton."
+      "sk": "Každá novšia lokomotíva stojí vyše dvoch miliónov dolárov a ťahá silou vyše 30 ton."
      },
      "stat": {
       "en": "$2,000,000+",
@@ -2220,7 +2220,7 @@
      ],
      "text": {
       "en": "He was charged like a ship, and paid thirty-six cents.",
-      "sk": "Zaplatil ako loď. Vyšlo ho to na 36 centov."
+      "sk": "Poplatok mu vyrátali ako lodi. Zaplatil 36 centov."
      },
      "emph": [
       "charged",
@@ -2256,7 +2256,7 @@
      ],
      "text": {
       "en": "Since nineteen fourteen, ships have crossed more than one point one million times.",
-      "sk": "Od roku 1914 tu bolo už vyše 1,1 milióna prejazdov."
+      "sk": "Od roku 1914 tu bolo už vyše milión sto tisíc prejazdov."
      },
      "stat": {
       "en": "1,100,000+",
@@ -2264,7 +2264,7 @@
      },
      "emph": [
       "million",
-      "milióna"
+      "milión"
      ]
     },
     {
@@ -2812,7 +2812,7 @@
      ],
      "text": {
       "en": "Then the canal cut traffic, from thirty-six ships a day down to twenty-two.",
-      "sk": "Potom prieplav obmedzil dopravu z 36 lodí denne na 22."
+      "sk": "Prieplav potom obmedzil dopravu. Namiesto 36 lodí denne ich prešlo len 22."
      },
      "stat": {
       "en": "36 → 22",
@@ -3020,11 +3020,11 @@
      ],
      "text": {
       "en": "But it proved something surprising: this giant machine of steel and concrete runs on rain.",
-      "sk": "Ukázalo sa však niečo prekvapivé: tento obrovský stroj z ocele a betónu poháňa dážď."
+      "sk": "Ukázalo sa však niečo prekvapivé: tento obrovský stroj z ocele a betónu funguje vďaka dažďu."
      },
      "emph": [
       "rain.",
-      "dážď."
+      "dažďu."
      ]
     }
    ]
@@ -3094,7 +3094,7 @@
      ],
      "text": {
       "en": "So on June twenty-sixth, twenty sixteen, Panama opened a third lane with giant new locks.",
-      "sk": "Preto Panama 26. júna 2016 otvorila tretí pruh s novými obrovskými komorami."
+      "sk": "Preto Panama dvadsiateho šiesteho júna 2016 otvorila tretí pruh s novými obrovskými komorami."
      },
      "chip": {
       "en": "June 26, 2016",
@@ -3162,7 +3162,7 @@
      ],
      "text": {
       "en": "The old locks take ships with about five thousand containers. The new ones take more than fourteen thousand.",
-      "sk": "Staré komory zvládnu lode s asi 5 000 kontajnermi. Nové zvládnu aj lode s vyše 14 000."
+      "sk": "Staré komory zvládnu lode, ktoré vezú asi 5 000 kontajnerov. Nové zvládnu aj lode, ktoré ich vezú vyše 14 000."
      },
      "stat": {
       "en": "5,000 → 14,000+",
@@ -3204,7 +3204,7 @@
      ],
      "text": {
       "en": "No mules here. Tugboats hold and steer the giant ships instead.",
-      "sk": "Mulice tu nie sú. Obrie lode namiesto nich držia remorkéry."
+      "sk": "Mulice tu nie sú. Namiesto nich obrím lodiam pomáhajú remorkéry."
      },
      "emph": [
       "Tugboats",
@@ -3228,7 +3228,7 @@
      },
      "emph": [
       "clever",
-      "najmúdrejšie."
+      "najlepší"
      ]
     },
     {
@@ -3478,7 +3478,7 @@
      },
      "emph": [
       "rain.",
-      "dážď."
+      "dažďu."
      ]
     },
     {
@@ -3542,7 +3542,7 @@
  },
  "ending": {
   "en": "Have you ever been through a lock on a river or a canal? What did it feel like?",
-  "sk": "Bol si už niekedy v plavebnej komore, napríklad na Gabčíkove? Aké to bolo?"
+  "sk": "Bol si už niekedy v plavebnej komore, napríklad na Gabčíkove? Aké to bolo? Napíš mi to do komentárov."
  },
  "post": {
   "en": {
@@ -3573,7 +3573,7 @@
     "Guinness World Records – najnižší poplatok – https://www.guinnessworldrecords.com/world-records/lowest-toll-panama-canal",
     "gCaptain – aukcia za 4 milióny dolárov (nov. 2023) – https://gcaptain.com/lpg-tanker-pays-record-4-million-for-panama-canal-slot/"
    ],
-   "hashtags": "#panamskyprieplav #zaujimavosti #veda #lode",
+   "hashtags": "#zaujimavosti #veda #lode #panama #fakty",
    "social": "Lode prejdú cez Panamu po 26 metrov vysokom schodisku z vody. A každý prejazd vyleje do mora 200 miliónov litrov sladkej vody."
   }
  }
