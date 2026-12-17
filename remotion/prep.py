@@ -3,6 +3,7 @@
 tense library music + sound hits, data.json per language.   cd nowmation && python3 ../remotion/prep.py rbank/<ep>.json en,sk"""
 import json, os, sys
 import numpy as np
+sys.path.insert(0, os.getcwd())   # run from nowmation/
 import engine as E
 import whatif as WF
 import thumbai as TA
