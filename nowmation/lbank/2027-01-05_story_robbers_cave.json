@@ -1,0 +1,3326 @@
+{
+ "slug": "robbers_cave",
+ "kind": "long",
+ "engine": "story",
+ "brand": "story",
+ "date": "2027-01-05",
+ "mood": "mystery",
+ "hook_text": {
+  "en": "The adults planned their war",
+  "sk": "Ich vojnu naplánovali dospelí"
+ },
+ "thumb_text": {
+  "en": "THE ADULTS PLANNED IT",
+  "sk": "NAPLÁNOVALI TO DOSPELÍ"
+ },
+ "thumb_scene": [
+  2,
+  5
+ ],
+ "intro": [
+  {
+   "bg": "day",
+   "props": [
+    {
+     "kind": "fence",
+     "x1": -0.3,
+     "x2": 1.3,
+     "scale": 0.7
+    },
+    {
+     "kind": "campfire",
+     "x": 0.5
+    }
+   ],
+   "actors": [
+    {
+     "kind": "boy",
+     "x": 0.3,
+     "face": 1,
+     "pose": "joy"
+    },
+    {
+     "kind": "boy",
+     "x": 0.4,
+     "face": 1,
+     "pose": "point"
+    },
+    {
+     "kind": "boy",
+     "x": 0.62,
+     "face": -1,
+     "pose": "run"
+    },
+    {
+     "kind": "boy",
+     "x": 0.72,
+     "face": -1,
+     "pose": "point"
+    }
+   ],
+   "cam": {
+    "zoom_mul": 0.858
+   },
+   "text": {
+    "en": "Just over a week into summer camp, boys of eleven and twelve were burning the other team's flag.",
+    "sk": "Len o niečo viac ako týždeň po začiatku letného tábora už chlapci pálili vlajku druhého tímu."
+   },
+   "emph": [
+    "burning",
+    "pálili"
+   ]
+  },
+  {
+   "bg": "night",
+   "props": [
+    {
+     "kind": "house",
+     "x": 0.15,
+     "scale": 0.9
+    },
+    {
+     "kind": "tree",
+     "x": 0.9,
+     "scale": 0.9
+    }
+   ],
+   "actors": [
+    {
+     "kind": "boy",
+     "x": 0.4,
+     "face": 1,
+     "pose": "run",
+     "move": "enter_left"
+    },
+    {
+     "kind": "boy",
+     "x": 0.55,
+     "face": 1,
+     "pose": "run",
+     "move": "enter_left"
+    },
+    {
+     "kind": "boy",
+     "x": 0.78,
+     "face": -1,
+     "pose": "sad"
+    }
+   ],
+   "cam": {
+    "zoom_mul": 0.811
+   },
+   "text": {
+    "en": "They raided each other's cabins at night. Some filled their socks with stones.",
+    "sk": "V noci si navzájom prepadávali chatky. Niektorí si naplnili ponožky kameňmi."
+   },
+   "emph": [
+    "stones.",
+    "kameňmi."
+   ]
+  },
+  {
+   "bg": "dusk",
+   "props": [
+    {
+     "kind": "tree",
+     "x": 0.1,
+     "scale": 0.9
+    },
+    {
+     "kind": "tree",
+     "x": 0.9,
+     "scale": 1.0
+    }
+   ],
+   "actors": [
+    {
+     "kind": "man",
+     "x": 0.3,
+     "face": 1,
+     "pose": "think"
+    },
+    {
+     "kind": "teacher",
+     "x": 0.55,
+     "face": 1,
+     "pose": "point"
+    },
+    {
+     "kind": "boy",
+     "x": 0.8,
+     "face": -1,
+     "pose": "stand",
+     "scale": 0.9
+    }
+   ],
+   "cam": {
+    "zoom_mul": 0.811
+   },
+   "text": {
+    "en": "The grown-ups at the camp were not ordinary counsellors. They were scientists, and they had planned the conflict.",
+    "sk": "Dospelí v tábore neboli obyčajní vedúci. Boli to vedci a ten konflikt naplánovali."
+   },
+   "emph": [
+    "planned",
+    "naplánovali."
+   ]
+  },
+  {
+   "bg": "day",
+   "props": [
+    {
+     "kind": "hills"
+    },
+    {
+     "kind": "sun",
+     "x": 0.82,
+     "y": 0.2
+    },
+    {
+     "kind": "tree",
+     "x": 0.2
+    }
+   ],
+   "actors": [
+    {
+     "kind": "boy",
+     "x": 0.4,
+     "face": 1,
+     "pose": "walk"
+    },
+    {
+     "kind": "boy",
+     "x": 0.55,
+     "face": 1,
+     "pose": "walk"
+    },
+    {
+     "kind": "boy",
+     "x": 0.7,
+     "face": -1,
+     "pose": "stand"
+    }
+   ],
+   "cam": {
+    "zoom_mul": 0.811
+   },
+   "counter": {
+    "en": "Oklahoma",
+    "sk": "Oklahoma",
+    "value": "1954"
+   },
+   "text": {
+    "en": "It became one of the most famous experiments in psychology: the Robbers Cave experiment.",
+    "sk": "Stal sa z toho jeden z najslávnejších pokusov v psychológii: pokus Robbers Cave, po slovensky Zbojnícka jaskyňa."
+   },
+   "emph": [
+    "famous",
+    "najslávnejších"
+   ]
+  },
+  {
+   "bg": "night",
+   "props": [
+    {
+     "kind": "moon",
+     "x": 0.8,
+     "y": 0.18
+    },
+    {
+     "kind": "tree",
+     "x": 0.15
+    }
+   ],
+   "actors": [
+    {
+     "kind": "teacher",
+     "x": 0.35,
+     "face": 1,
+     "pose": "sad"
+    },
+    {
+     "kind": "boy",
+     "x": 0.6,
+     "face": -1,
+     "pose": "stand"
+    },
+    {
+     "kind": "boy",
+     "x": 0.72,
+     "face": -1,
+     "pose": "stand"
+    }
+   ],
+   "cam": {
+    "zoom_mul": 0.811
+   },
+   "text": {
+    "en": "But a year earlier, the same scientist had already tried it once. And there, the boys did something nobody expected.",
+    "sk": "No o rok skôr to ten istý vedec už raz skúšal. A tam chlapci urobili niečo, s čím nikto nerátal."
+   },
+   "emph": [
+    "expected.",
+    "nerátal."
+   ]
+  }
+ ],
+ "intro_title": {
+  "en": "Boys at war",
+  "sk": "Chlapci vo vojne"
+ },
+ "chapters": [
+  {
+   "title": {
+    "en": "The perfect camp",
+    "sk": "Dokonalý tábor"
+   },
+   "scenes": [
+    {
+     "bg": "indoor",
+     "props": [],
+     "actors": [
+      {
+       "kind": "teacher",
+       "x": 0.5,
+       "face": 1,
+       "pose": "think"
+      }
+     ],
+     "cam": {
+      "close": "teacher"
+     },
+     "text": {
+      "en": "The man behind it was the psychologist Muzafer Sherif.",
+      "sk": "Za všetkým stál psychológ Muzafer Šerif."
+     },
+     "emph": [
+      "Sherif.",
+      "Šerif."
+     ]
+    },
+    {
+     "bg": "dark",
+     "props": [
+      {
+       "kind": "wall",
+       "x1": -0.3,
+       "x2": 1.3,
+       "h": 200
+      }
+     ],
+     "actors": [
+      {
+       "kind": "man",
+       "x": 0.3,
+       "face": 1,
+       "pose": "point"
+      },
+      {
+       "kind": "man",
+       "x": 0.7,
+       "face": -1,
+       "pose": "point"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "He wanted to know where hatred between groups comes from.",
+      "sk": "Chcel zistiť, odkiaľ sa berie nenávisť medzi skupinami."
+     },
+     "emph": [
+      "hatred",
+      "nenávisť"
+     ]
+    },
+    {
+     "bg": "indoor",
+     "props": [
+      {
+       "kind": "coins",
+       "x": 0.5,
+       "n": 6
+      }
+     ],
+     "actors": [
+      {
+       "kind": "man",
+       "x": 0.3,
+       "face": 1,
+       "pose": "give"
+      },
+      {
+       "kind": "man",
+       "x": 0.7,
+       "face": -1,
+       "pose": "give"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "His idea: groups turn on each other when they fight over something only one of them can win.",
+      "sk": "Myslel si, že skupiny sa obrátia proti sebe, keď bojujú o niečo, čo môže vyhrať len jedna z nich."
+     },
+     "emph": [
+      "one",
+      "jedna"
+     ]
+    },
+    {
+     "bg": "day",
+     "props": [
+      {
+       "kind": "fence",
+       "x1": -0.3,
+       "x2": 1.3,
+       "scale": 0.7
+      }
+     ],
+     "actors": [
+      {
+       "kind": "boy",
+       "x": 0.15,
+       "face": 1,
+       "pose": "stand"
+      },
+      {
+       "kind": "boy",
+       "x": 0.27,
+       "face": 1,
+       "pose": "stand"
+      },
+      {
+       "kind": "boy",
+       "x": 0.39,
+       "face": 1,
+       "pose": "stand"
+      },
+      {
+       "kind": "boy",
+       "x": 0.51,
+       "face": -1,
+       "pose": "stand"
+      },
+      {
+       "kind": "boy",
+       "x": 0.63,
+       "face": -1,
+       "pose": "stand"
+      },
+      {
+       "kind": "boy",
+       "x": 0.75,
+       "face": -1,
+       "pose": "stand"
+      },
+      {
+       "kind": "boy",
+       "x": 0.87,
+       "face": -1,
+       "pose": "stand"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "counter": {
+      "en": "Boys",
+      "sk": "Chlapci",
+      "value": "22"
+     },
+     "text": {
+      "en": "To test it, he picked twenty-two boys, eleven and twelve years old.",
+      "sk": "Aby to overil, vybral 22 chlapcov vo veku jedenásť a dvanásť rokov."
+     },
+     "emph": [
+      "twenty-two",
+      "22"
+     ]
+    },
+    {
+     "bg": "day",
+     "props": [
+      {
+       "kind": "house",
+       "x": 0.2,
+       "scale": 0.8
+      },
+      {
+       "kind": "house",
+       "x": 0.8,
+       "scale": 0.8
+      }
+     ],
+     "actors": [
+      {
+       "kind": "boy",
+       "x": 0.42,
+       "face": 1,
+       "pose": "stand"
+      },
+      {
+       "kind": "boy",
+       "x": 0.58,
+       "face": -1,
+       "pose": "stand"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "They were very alike: similar families, good at school. And none of them knew each other.",
+      "sk": "Boli si veľmi podobní: z podobných rodín, dobrí v škole. A nikto z nich sa nepoznal."
+     },
+     "emph": [
+      "alike:",
+      "podobní:"
+     ]
+    },
+    {
+     "bg": "indoor",
+     "props": [],
+     "actors": [
+      {
+       "kind": "teacher",
+       "x": 0.35,
+       "face": 1,
+       "pose": "point"
+      },
+      {
+       "kind": "boy",
+       "x": 0.62,
+       "face": -1,
+       "pose": "stand",
+       "scale": 0.9
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "Sherif wanted to be sure: if a fight broke out, it would not be because the boys were different.",
+      "sk": "Šerif si chcel byť istý: ak sa pobijú, nebude to preto, že sa od seba líšia."
+     },
+     "emph": [
+      "different.",
+      "iní."
+     ]
+    },
+    {
+     "bg": "day",
+     "props": [
+      {
+       "kind": "tree",
+       "x": 0.1,
+       "scale": 0.9
+      },
+      {
+       "kind": "tree",
+       "x": 0.9,
+       "scale": 1.0
+      },
+      {
+       "kind": "house",
+       "x": 0.65,
+       "scale": 0.8
+      }
+     ],
+     "actors": [
+      {
+       "kind": "boy",
+       "x": 0.35,
+       "face": 1,
+       "pose": "walk",
+       "move": "enter_left"
+      },
+      {
+       "kind": "boy",
+       "x": 0.5,
+       "face": 1,
+       "pose": "walk",
+       "move": "enter_left"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "counter": {
+      "en": "Summer",
+      "sk": "Leto",
+      "value": "1954"
+     },
+     "text": {
+      "en": "The place was a Boy Scout camp in Robbers Cave State Park, in Oklahoma.",
+      "sk": "Všetko sa dialo v skautskom tábore v parku Robbers Cave v americkej Oklahome."
+     },
+     "emph": [
+      "Oklahoma.",
+      "Oklahome."
+     ]
+    },
+    {
+     "bg": "day",
+     "props": [
+      {
+       "kind": "sun",
+       "x": 0.8,
+       "y": 0.18
+      },
+      {
+       "kind": "tree",
+       "x": 0.15
+      }
+     ],
+     "actors": [
+      {
+       "kind": "boy",
+       "x": 0.4,
+       "face": 1,
+       "pose": "joy"
+      },
+      {
+       "kind": "boy",
+       "x": 0.6,
+       "face": -1,
+       "pose": "joy"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "The boys thought it was a normal summer camp.",
+      "sk": "Chlapci si mysleli, že sú na obyčajnom letnom tábore."
+     },
+     "emph": [
+      "normal",
+      "obyčajnom"
+     ]
+    },
+    {
+     "bg": "day",
+     "props": [
+      {
+       "kind": "house",
+       "x": 0.15,
+       "scale": 0.9
+      },
+      {
+       "kind": "tree",
+       "x": 0.9,
+       "scale": 0.9
+      }
+     ],
+     "actors": [
+      {
+       "kind": "young_man",
+       "x": 0.4,
+       "face": 1,
+       "pose": "think"
+      },
+      {
+       "kind": "boy",
+       "x": 0.62,
+       "face": -1,
+       "pose": "joy"
+      },
+      {
+       "kind": "teacher",
+       "x": 0.82,
+       "face": -1,
+       "pose": "stand"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "The counsellors were researchers who wrote everything down. Sherif himself played the camp caretaker.",
+      "sk": "Vedúci boli v skutočnosti vedci, ktorí si všetko zapisovali. Sám Šerif hral táborového správcu."
+     },
+     "emph": [
+      "caretaker.",
+      "správcu."
+     ]
+    },
+    {
+     "bg": "dusk",
+     "props": [
+      {
+       "kind": "tree",
+       "x": 0.5
+      }
+     ],
+     "actors": [
+      {
+       "kind": "boy",
+       "x": 0.15,
+       "face": 1,
+       "pose": "walk",
+       "move": "enter_left"
+      },
+      {
+       "kind": "boy",
+       "x": 0.27,
+       "face": 1,
+       "pose": "walk",
+       "move": "enter_left"
+      },
+      {
+       "kind": "boy",
+       "x": 0.73,
+       "face": -1,
+       "pose": "walk",
+       "move": "enter_right"
+      },
+      {
+       "kind": "boy",
+       "x": 0.85,
+       "face": -1,
+       "pose": "walk",
+       "move": "enter_right"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "The boys were split into two groups of eleven. They arrived on different days.",
+      "sk": "Chlapcov rozdelili do dvoch skupín po jedenástich. Prišli v rôzne dni."
+     },
+     "emph": [
+      "two",
+      "dvoch"
+     ]
+    },
+    {
+     "bg": "night",
+     "props": [
+      {
+       "kind": "wall",
+       "x1": 0.45,
+       "x2": 0.55,
+       "h": 300
+      }
+     ],
+     "actors": [
+      {
+       "kind": "boy",
+       "x": 0.25,
+       "face": 1,
+       "pose": "stand"
+      },
+      {
+       "kind": "boy",
+       "x": 0.75,
+       "face": -1,
+       "pose": "stand"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "And neither group knew that the other one existed.",
+      "sk": "A ani jedna skupina netušila, že tá druhá existuje."
+     },
+     "emph": [
+      "existed.",
+      "existuje."
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Us",
+    "sk": "My"
+   },
+   "scenes": [
+    {
+     "bg": "day",
+     "props": [
+      {
+       "kind": "house",
+       "x": 0.2,
+       "scale": 0.8
+      },
+      {
+       "kind": "tree",
+       "x": 0.85
+      }
+     ],
+     "actors": [
+      {
+       "kind": "boy",
+       "x": 0.38,
+       "face": 1,
+       "pose": "walk"
+      },
+      {
+       "kind": "boy",
+       "x": 0.52,
+       "face": 1,
+       "pose": "walk"
+      },
+      {
+       "kind": "boy",
+       "x": 0.66,
+       "face": -1,
+       "pose": "stand"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "For the first week, each group lived on its own side of the camp.",
+      "sk": "Prvý týždeň žila každá skupina na svojej strane tábora."
+     },
+     "emph": [
+      "own",
+      "svojej"
+     ]
+    },
+    {
+     "bg": "day",
+     "props": [
+      {
+       "kind": "tree",
+       "x": 0.2
+      },
+      {
+       "kind": "coins",
+       "x": 0.62,
+       "n": 4
+      }
+     ],
+     "actors": [
+      {
+       "kind": "boy",
+       "x": 0.4,
+       "face": 1,
+       "pose": "point"
+      },
+      {
+       "kind": "boy",
+       "x": 0.8,
+       "face": -1,
+       "pose": "run"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "They played games, camped out, and even went on a treasure hunt.",
+      "sk": "Hrali hry, spali vonku a dokonca hľadali poklad."
+     },
+     "emph": [
+      "treasure",
+      "poklad."
+     ]
+    },
+    {
+     "bg": "dusk",
+     "props": [
+      {
+       "kind": "campfire",
+       "x": 0.5
+      }
+     ],
+     "actors": [
+      {
+       "kind": "boy",
+       "x": 0.32,
+       "face": 1,
+       "pose": "point"
+      },
+      {
+       "kind": "boy",
+       "x": 0.44,
+       "face": 1,
+       "pose": "stand"
+      },
+      {
+       "kind": "boy",
+       "x": 0.62,
+       "face": -1,
+       "pose": "sit"
+      },
+      {
+       "kind": "boy",
+       "x": 0.72,
+       "face": -1,
+       "pose": "sit"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "Each group soon had its own leaders and its own rules.",
+      "sk": "Každá skupina mala čoskoro svojich vodcov a svoje pravidlá."
+     },
+     "emph": [
+      "leaders",
+      "vodcov"
+     ]
+    },
+    {
+     "bg": "day",
+     "props": [
+      {
+       "kind": "tree",
+       "x": 0.85
+      }
+     ],
+     "actors": [
+      {
+       "kind": "boy",
+       "x": 0.4,
+       "face": 1,
+       "pose": "think"
+      },
+      {
+       "kind": "boy",
+       "x": 0.58,
+       "face": -1,
+       "pose": "think"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "Then they gave themselves names.",
+      "sk": "Potom si dali mená."
+     },
+     "emph": [
+      "names.",
+      "mená."
+     ]
+    },
+    {
+     "bg": "day",
+     "props": [
+      {
+       "kind": "sun",
+       "x": 0.85,
+       "y": 0.2
+      },
+      {
+       "kind": "tree",
+       "x": 0.15
+      }
+     ],
+     "actors": [
+      {
+       "kind": "eagle",
+       "x": 0.62,
+       "face": 1,
+       "pose": "fly"
+      },
+      {
+       "kind": "boy",
+       "x": 0.3,
+       "face": 1,
+       "pose": "joy"
+      },
+      {
+       "kind": "boy",
+       "x": 0.42,
+       "face": 1,
+       "pose": "point"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.62
+     },
+     "text": {
+      "en": "One group became the Eagles.",
+      "sk": "Jedna skupina sa volala Orly."
+     },
+     "emph": [
+      "Eagles.",
+      "Orly."
+     ]
+    },
+    {
+     "bg": "dusk",
+     "props": [
+      {
+       "kind": "tree",
+       "x": 0.85
+      }
+     ],
+     "actors": [
+      {
+       "kind": "snake",
+       "x": 0.5,
+       "face": 1,
+       "pose": "walk",
+       "scale": 1.4
+      },
+      {
+       "kind": "boy",
+       "x": 0.3,
+       "face": 1,
+       "pose": "joy"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "The other became the Rattlers, like the rattlesnake.",
+      "sk": "Tá druhá sa volala Štrkáče, ako jedovaté hady."
+     },
+     "emph": [
+      "Rattlers,",
+      "Štrkáče,"
+     ]
+    },
+    {
+     "bg": "day",
+     "props": [
+      {
+       "kind": "fence",
+       "x1": -0.3,
+       "x2": 1.3,
+       "scale": 0.7
+      }
+     ],
+     "actors": [
+      {
+       "kind": "boy",
+       "x": 0.35,
+       "face": 1,
+       "pose": "give"
+      },
+      {
+       "kind": "boy",
+       "x": 0.55,
+       "face": -1,
+       "pose": "joy"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "They painted their names on their shirts and on flags.",
+      "sk": "Svoje mená si namaľovali na tričká a na vlajky."
+     },
+     "emph": [
+      "flags.",
+      "vlajky."
+     ]
+    },
+    {
+     "bg": "dusk",
+     "props": [
+      {
+       "kind": "tree",
+       "x": 0.5,
+       "scale": 1.2
+      }
+     ],
+     "actors": [
+      {
+       "kind": "boy",
+       "x": 0.25,
+       "face": 1,
+       "pose": "think"
+      },
+      {
+       "kind": "boy",
+       "x": 0.35,
+       "face": 1,
+       "pose": "stand"
+      },
+      {
+       "kind": "boy",
+       "x": 0.85,
+       "face": -1,
+       "pose": "walk",
+       "move": "exit_right"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "Near the end of the week, they found out they were not alone. Another group was in the camp.",
+      "sk": "Na konci týždňa zistili, že nie sú sami. V tábore bola ešte jedna skupina."
+     },
+     "emph": [
+      "alone.",
+      "sami."
+     ]
+    },
+    {
+     "bg": "dusk",
+     "props": [
+      {
+       "kind": "tree",
+       "x": 0.5,
+       "scale": 1.2
+      }
+     ],
+     "actors": [
+      {
+       "kind": "boy",
+       "x": 0.3,
+       "face": 1,
+       "pose": "point"
+      },
+      {
+       "kind": "boy",
+       "x": 0.42,
+       "face": 1,
+       "pose": "point"
+      }
+     ],
+     "cam": {
+      "close": "boy"
+     },
+     "text": {
+      "en": "They had not even met them yet. And they already wanted to beat them.",
+      "sk": "Ešte sa ani nestretli. A už ich chceli poraziť."
+     },
+     "emph": [
+      "beat",
+      "poraziť."
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Them",
+    "sk": "Oni"
+   },
+   "scenes": [
+    {
+     "bg": "day",
+     "props": [
+      {
+       "kind": "fence",
+       "x1": -0.3,
+       "x2": 1.3,
+       "scale": 0.7
+      },
+      {
+       "kind": "coins",
+       "x": 0.5,
+       "n": 7
+      }
+     ],
+     "actors": [
+      {
+       "kind": "teacher",
+       "x": 0.3,
+       "face": 1,
+       "pose": "point"
+      },
+      {
+       "kind": "boy",
+       "x": 0.7,
+       "face": -1,
+       "pose": "joy"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "Now the scientists started part two: a tournament.",
+      "sk": "Teraz vedci spustili druhú časť: turnaj."
+     },
+     "emph": [
+      "tournament.",
+      "turnaj."
+     ]
+    },
+    {
+     "bg": "day",
+     "props": [
+      {
+       "kind": "fence",
+       "x1": -0.3,
+       "x2": 1.3,
+       "scale": 0.7
+      }
+     ],
+     "actors": [
+      {
+       "kind": "boy",
+       "x": 0.2,
+       "face": 1,
+       "pose": "run"
+      },
+      {
+       "kind": "boy",
+       "x": 0.42,
+       "face": 1,
+       "pose": "walk"
+      },
+      {
+       "kind": "boy",
+       "x": 0.6,
+       "face": -1,
+       "pose": "run"
+      },
+      {
+       "kind": "boy",
+       "x": 0.8,
+       "face": -1,
+       "pose": "walk"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "Baseball, tug of war, pitching tents, a treasure hunt.",
+      "sk": "Bejzbal, preťahovanie lanom, stavanie stanov, hľadanie pokladu."
+     },
+     "emph": [
+      "tug",
+      "preťahovanie"
+     ]
+    },
+    {
+     "bg": "indoor",
+     "props": [
+      {
+       "kind": "coins",
+       "x": 0.5,
+       "n": 9
+      }
+     ],
+     "actors": [
+      {
+       "kind": "young_man",
+       "x": 0.25,
+       "face": 1,
+       "pose": "give"
+      },
+      {
+       "kind": "boy",
+       "x": 0.75,
+       "face": -1,
+       "pose": "joy"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "counter": {
+      "en": "Knives",
+      "sk": "Nožíky",
+      "value": "11"
+     },
+     "text": {
+      "en": "The winners would get a trophy, medals, and a pocket knife for every boy. The losers would get nothing.",
+      "sk": "Víťazi mali dostať pohár, medaily a každý z nich vreckový nožík. Porazení nič."
+     },
+     "emph": [
+      "nothing.",
+      "nič."
+     ]
+    },
+    {
+     "bg": "day",
+     "props": [
+      {
+       "kind": "fence",
+       "x1": -0.3,
+       "x2": 1.3,
+       "scale": 0.7
+      }
+     ],
+     "actors": [
+      {
+       "kind": "boy",
+       "x": 0.3,
+       "face": 1,
+       "pose": "point"
+      },
+      {
+       "kind": "boy",
+       "x": 0.7,
+       "face": -1,
+       "pose": "point"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "At the very first game, the name-calling began. 'Dirty shirt!' one boy shouted.",
+      "sk": "Hneď pri prvom zápase si začali nadávať. „Špinavé tričko!“ kričal jeden chlapec."
+     },
+     "emph": [
+      "shirt!",
+      "tričko!"
+     ]
+    },
+    {
+     "bg": "day",
+     "props": [
+      {
+       "kind": "fence",
+       "x1": -0.3,
+       "x2": 1.3,
+       "scale": 0.7
+      }
+     ],
+     "actors": [
+      {
+       "kind": "boy",
+       "x": 0.2,
+       "face": 1,
+       "pose": "walk"
+      },
+      {
+       "kind": "boy",
+       "x": 0.32,
+       "face": 1,
+       "pose": "walk"
+      },
+      {
+       "kind": "boy",
+       "x": 0.68,
+       "face": 1,
+       "pose": "walk"
+      },
+      {
+       "kind": "boy",
+       "x": 0.8,
+       "face": 1,
+       "pose": "joy"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "The Rattlers won the first game and the first tug of war.",
+      "sk": "Štrkáče vyhrali prvý zápas aj prvé preťahovanie lanom."
+     },
+     "emph": [
+      "won",
+      "vyhrali"
+     ]
+    },
+    {
+     "bg": "night",
+     "props": [
+      {
+       "kind": "fence",
+       "x1": -0.3,
+       "x2": 1.3,
+       "scale": 0.7
+      },
+      {
+       "kind": "campfire",
+       "x": 0.5,
+       "scale": 1.3
+      }
+     ],
+     "actors": [
+      {
+       "kind": "boy",
+       "x": 0.3,
+       "face": 1,
+       "pose": "joy"
+      },
+      {
+       "kind": "boy",
+       "x": 0.4,
+       "face": 1,
+       "pose": "point"
+      },
+      {
+       "kind": "boy",
+       "x": 0.68,
+       "face": -1,
+       "pose": "stand"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "That evening, the Eagles found the Rattlers' flag on the ball field. And they burned it.",
+      "sk": "V ten večer našli Orly na ihrisku vlajku Štrkáčov. A spálili ju."
+     },
+     "emph": [
+      "burned",
+      "spálili"
+     ]
+    },
+    {
+     "bg": "day",
+     "props": [
+      {
+       "kind": "fence",
+       "x1": -0.3,
+       "x2": 1.3,
+       "scale": 0.7
+      },
+      {
+       "kind": "campfire",
+       "x": 0.5,
+       "scale": 0.5
+      }
+     ],
+     "actors": [
+      {
+       "kind": "boy",
+       "x": 0.38,
+       "face": 1,
+       "pose": "run"
+      },
+      {
+       "kind": "boy",
+       "x": 0.6,
+       "face": -1,
+       "pose": "run"
+      },
+      {
+       "kind": "man",
+       "x": 0.84,
+       "face": -1,
+       "pose": "walk",
+       "move": "enter_right"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "Next morning, the Rattlers found the burnt flag. A fight broke out, and the adults had to pull the boys apart.",
+      "sk": "Ráno našli Štrkáče spálenú vlajku. Strhla sa bitka a dospelí museli chlapcov od seba odtiahnuť."
+     },
+     "emph": [
+      "fight",
+      "bitka"
+     ]
+    },
+    {
+     "bg": "night",
+     "props": [
+      {
+       "kind": "house",
+       "x": 0.15,
+       "scale": 0.9
+      },
+      {
+       "kind": "tree",
+       "x": 0.9,
+       "scale": 0.9
+      }
+     ],
+     "actors": [
+      {
+       "kind": "boy",
+       "x": 0.4,
+       "face": 1,
+       "pose": "run",
+       "move": "enter_left"
+      },
+      {
+       "kind": "boy",
+       "x": 0.52,
+       "face": 1,
+       "pose": "run",
+       "move": "enter_left"
+      },
+      {
+       "kind": "boy",
+       "x": 0.64,
+       "face": 1,
+       "pose": "run",
+       "move": "enter_left"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "That night, the Rattlers raided the Eagles' cabin.",
+      "sk": "V noci vtrhli Štrkáče do chatky Orlov."
+     },
+     "emph": [
+      "raided",
+      "vtrhli"
+     ]
+    },
+    {
+     "bg": "indoor",
+     "props": [],
+     "actors": [
+      {
+       "kind": "boy",
+       "x": 0.3,
+       "face": 1,
+       "pose": "point"
+      },
+      {
+       "kind": "boy",
+       "x": 0.5,
+       "face": 1,
+       "pose": "carry"
+      },
+      {
+       "kind": "boy",
+       "x": 0.75,
+       "face": -1,
+       "pose": "lie"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "They flipped beds, ripped the mosquito nets, and stole a pair of jeans.",
+      "sk": "Prevrátili postele, roztrhali siete proti komárom a ukradli jedny džínsy."
+     },
+     "emph": [
+      "jeans.",
+      "džínsy."
+     ]
+    },
+    {
+     "bg": "day",
+     "props": [
+      {
+       "kind": "tree",
+       "x": 0.85
+      }
+     ],
+     "actors": [
+      {
+       "kind": "boy",
+       "x": 0.4,
+       "face": 1,
+       "pose": "joy"
+      },
+      {
+       "kind": "boy",
+       "x": 0.55,
+       "face": -1,
+       "pose": "carry"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "They painted the jeans orange and wrote on them: 'The Last of the Eagles'.",
+      "sk": "Džínsy natreli na oranžovo a napísali na ne: „Posledný z Orlov“."
+     },
+     "emph": [
+      "Last",
+      "Posledný"
+     ]
+    },
+    {
+     "bg": "day",
+     "props": [
+      {
+       "kind": "house",
+       "x": 0.15,
+       "scale": 0.9
+      },
+      {
+       "kind": "tree",
+       "x": 0.9,
+       "scale": 0.9
+      }
+     ],
+     "actors": [
+      {
+       "kind": "boy",
+       "x": 0.35,
+       "face": 1,
+       "pose": "run"
+      },
+      {
+       "kind": "boy",
+       "x": 0.48,
+       "face": 1,
+       "pose": "run"
+      },
+      {
+       "kind": "boy",
+       "x": 0.61,
+       "face": 1,
+       "pose": "run"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "The Eagles struck back, with sticks and baseball bats.",
+      "sk": "Orly sa pomstili. Prišli k Štrkáčom s palicami a bejzbalovými pálkami."
+     },
+     "emph": [
+      "bats.",
+      "pálkami."
+     ]
+    },
+    {
+     "bg": "indoor",
+     "props": [
+      {
+       "kind": "bucket",
+       "x": 0.5
+      }
+     ],
+     "actors": [
+      {
+       "kind": "boy",
+       "x": 0.35,
+       "face": 1,
+       "pose": "give"
+      },
+      {
+       "kind": "boy",
+       "x": 0.65,
+       "face": -1,
+       "pose": "think"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "Then they filled socks with stones, just in case. Luckily, they never used them.",
+      "sk": "Potom si pre istotu naplnili ponožky kameňmi. Našťastie ich nikdy nepoužili."
+     },
+     "emph": [
+      "never",
+      "nikdy"
+     ]
+    },
+    {
+     "bg": "day",
+     "props": [
+      {
+       "kind": "fence",
+       "x1": -0.3,
+       "x2": 1.3,
+       "scale": 0.7
+      },
+      {
+       "kind": "coins",
+       "x": 0.5,
+       "n": 7
+      }
+     ],
+     "actors": [
+      {
+       "kind": "boy",
+       "x": 0.3,
+       "face": 1,
+       "pose": "joy"
+      },
+      {
+       "kind": "boy",
+       "x": 0.42,
+       "face": 1,
+       "pose": "joy"
+      },
+      {
+       "kind": "boy",
+       "x": 0.75,
+       "face": -1,
+       "pose": "sad"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "In the end, the Eagles won the tournament.",
+      "sk": "Turnaj nakoniec vyhrali Orly."
+     },
+     "emph": [
+      "won",
+      "vyhrali"
+     ]
+    },
+    {
+     "bg": "indoor",
+     "props": [],
+     "actors": [
+      {
+       "kind": "teacher",
+       "x": 0.4,
+       "face": 1,
+       "pose": "think"
+      },
+      {
+       "kind": "young_man",
+       "x": 0.62,
+       "face": -1,
+       "pose": "point"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "But not by pure chance. Sherif's own report admits the staff steered some contests, like the treasure hunt, to keep the score close.",
+      "sk": "Lenže nebola to celkom náhoda. Aj Šerif vo svojej správe priznal, že dospelí niektoré súťaže, napríklad hľadanie pokladu, upravili, aby bol výsledok tesný."
+     },
+     "emph": [
+      "steered",
+      "upravili,"
+     ]
+    },
+    {
+     "bg": "night",
+     "props": [
+      {
+       "kind": "house",
+       "x": 0.15,
+       "scale": 0.9
+      },
+      {
+       "kind": "tree",
+       "x": 0.9,
+       "scale": 0.9
+      }
+     ],
+     "actors": [
+      {
+       "kind": "boy",
+       "x": 0.45,
+       "face": 1,
+       "pose": "carry",
+       "move": "exit_right"
+      },
+      {
+       "kind": "boy",
+       "x": 0.6,
+       "face": 1,
+       "pose": "run",
+       "move": "exit_right"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "While the Eagles were away, the Rattlers raided again and stole the knives and medals.",
+      "sk": "Kým boli Orly preč, Štrkáče znova vtrhli do ich chatky a ukradli nožíky aj medaily."
+     },
+     "emph": [
+      "stole",
+      "ukradli"
+     ]
+    },
+    {
+     "bg": "day",
+     "props": [
+      {
+       "kind": "fence",
+       "x1": -0.3,
+       "x2": 1.3,
+       "scale": 0.7
+      }
+     ],
+     "actors": [
+      {
+       "kind": "boy",
+       "x": 0.3,
+       "face": 1,
+       "pose": "run"
+      },
+      {
+       "kind": "boy",
+       "x": 0.45,
+       "face": 1,
+       "pose": "point"
+      },
+      {
+       "kind": "man",
+       "x": 0.6,
+       "face": -1,
+       "pose": "point"
+      },
+      {
+       "kind": "boy",
+       "x": 0.78,
+       "face": -1,
+       "pose": "run"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "Another fight. Once again, the adults stepped in.",
+      "sk": "Ďalšia bitka. Dospelí znova zasiahli."
+     },
+     "emph": [
+      "Another",
+      "Ďalšia"
+     ]
+    },
+    {
+     "bg": "dusk",
+     "props": [
+      {
+       "kind": "wall",
+       "x1": 0.47,
+       "x2": 0.53,
+       "h": 260
+      }
+     ],
+     "actors": [
+      {
+       "kind": "boy",
+       "x": 0.2,
+       "face": 1,
+       "pose": "point"
+      },
+      {
+       "kind": "boy",
+       "x": 0.32,
+       "face": 1,
+       "pose": "stand"
+      },
+      {
+       "kind": "boy",
+       "x": 0.68,
+       "face": -1,
+       "pose": "stand"
+      },
+      {
+       "kind": "boy",
+       "x": 0.8,
+       "face": -1,
+       "pose": "point"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "In just a few days, ordinary boys had turned into two enemy tribes.",
+      "sk": "Za pár dní sa z obyčajných chlapcov stali dva nepriateľské kmene."
+     },
+     "emph": [
+      "enemy",
+      "nepriateľské"
+     ]
+    },
+    {
+     "bg": "indoor",
+     "props": [],
+     "actors": [
+      {
+       "kind": "young_man",
+       "x": 0.3,
+       "face": 1,
+       "pose": "think"
+      },
+      {
+       "kind": "boy",
+       "x": 0.6,
+       "face": -1,
+       "pose": "point"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "When asked to describe both groups, the boys praised their own and ran down the other one.",
+      "sk": "Keď mali chlapci opísať obe skupiny, tú svoju chválili a tú druhú zhadzovali."
+     },
+     "emph": [
+      "praised",
+      "chválili"
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Making peace",
+    "sk": "Ako ich zmieriť"
+   },
+   "scenes": [
+    {
+     "bg": "dusk",
+     "props": [
+      {
+       "kind": "tree",
+       "x": 0.5
+      }
+     ],
+     "actors": [
+      {
+       "kind": "teacher",
+       "x": 0.5,
+       "face": 1,
+       "pose": "think"
+      }
+     ],
+     "cam": {
+      "close": "teacher"
+     },
+     "text": {
+      "en": "Now came the hard part. Could the scientists make peace?",
+      "sk": "Teraz prišlo to ťažšie. Dokážu vedci chlapcov zmieriť?"
+     },
+     "emph": [
+      "peace?",
+      "zmieriť?"
+     ]
+    },
+    {
+     "bg": "night",
+     "props": [
+      {
+       "kind": "moon",
+       "x": 0.8,
+       "y": 0.18
+      }
+     ],
+     "actors": [
+      {
+       "kind": "boy",
+       "x": 0.3,
+       "face": 1,
+       "pose": "sit"
+      },
+      {
+       "kind": "boy",
+       "x": 0.45,
+       "face": 1,
+       "pose": "sit"
+      },
+      {
+       "kind": "boy",
+       "x": 0.6,
+       "face": -1,
+       "pose": "sit"
+      },
+      {
+       "kind": "boy",
+       "x": 0.75,
+       "face": -1,
+       "pose": "sit"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "First, they just put the groups together: shared meals, a movie, fireworks on the Fourth of July.",
+      "sk": "Najprv dali skupiny jednoducho dokopy: spoločné jedlo, film, ohňostroj na Deň nezávislosti."
+     },
+     "emph": [
+      "together:",
+      "dokopy:"
+     ]
+    },
+    {
+     "bg": "indoor",
+     "props": [],
+     "actors": [
+      {
+       "kind": "boy",
+       "x": 0.3,
+       "face": 1,
+       "pose": "point"
+      },
+      {
+       "kind": "boy",
+       "x": 0.45,
+       "face": 1,
+       "pose": "run"
+      },
+      {
+       "kind": "boy",
+       "x": 0.65,
+       "face": -1,
+       "pose": "point"
+      },
+      {
+       "kind": "boy",
+       "x": 0.8,
+       "face": -1,
+       "pose": "sad"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "It failed. In the dining hall, the boys threw food and paper at each other.",
+      "sk": "Nevyšlo to. V jedálni po sebe chlapci hádzali jedlo aj papiere."
+     },
+     "emph": [
+      "failed.",
+      "Nevyšlo"
+     ]
+    },
+    {
+     "bg": "indoor",
+     "props": [],
+     "actors": [
+      {
+       "kind": "boy",
+       "x": 0.38,
+       "face": 1,
+       "pose": "sad"
+      },
+      {
+       "kind": "boy",
+       "x": 0.62,
+       "face": -1,
+       "pose": "sad"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "Just being together was not enough.",
+      "sk": "Byť spolu nestačilo."
+     },
+     "emph": [
+      "enough.",
+      "nestačilo."
+     ]
+    },
+    {
+     "bg": "day",
+     "props": [
+      {
+       "kind": "well",
+       "x": 0.65
+      }
+     ],
+     "actors": [
+      {
+       "kind": "teacher",
+       "x": 0.35,
+       "face": 1,
+       "pose": "point"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "So Sherif tried something else: problems that neither group could solve alone.",
+      "sk": "Šerif preto skúsil niečo iné: problémy, ktoré nedokázala vyriešiť ani jedna skupina sama."
+     },
+     "emph": [
+      "alone.",
+      "sama."
+     ]
+    },
+    {
+     "bg": "day",
+     "props": [
+      {
+       "kind": "well",
+       "x": 0.5
+      },
+      {
+       "kind": "sun",
+       "x": 0.85,
+       "y": 0.18
+      }
+     ],
+     "actors": [
+      {
+       "kind": "boy",
+       "x": 0.3,
+       "face": 1,
+       "pose": "sad"
+      },
+      {
+       "kind": "boy",
+       "x": 0.7,
+       "face": -1,
+       "pose": "sad"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "One afternoon, the camp's water stopped.",
+      "sk": "Jedného popoludnia v tábore prestala tiecť voda."
+     },
+     "emph": [
+      "water",
+      "voda."
+     ]
+    },
+    {
+     "bg": "day",
+     "props": [
+      {
+       "kind": "well",
+       "x": 0.7
+      },
+      {
+       "kind": "bucket",
+       "x": 0.82
+      }
+     ],
+     "actors": [
+      {
+       "kind": "man",
+       "x": 0.35,
+       "face": 1,
+       "pose": "carry"
+      },
+      {
+       "kind": "young_man",
+       "x": 0.52,
+       "face": 1,
+       "pose": "walk"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "The boys were told vandals might have caused it. In truth, the staff had shut the valve and stuffed the tap with a sack.",
+      "sk": "Chlapcom povedali, že to možno spôsobili nejakí výtržníci. V skutočnosti dospelí zavreli ventil a kohútik upchali vrecom."
+     },
+     "emph": [
+      "staff",
+      "dospelí"
+     ]
+    },
+    {
+     "bg": "day",
+     "props": [
+      {
+       "kind": "well",
+       "x": 0.85
+      },
+      {
+       "kind": "tree",
+       "x": 0.1
+      }
+     ],
+     "actors": [
+      {
+       "kind": "boy",
+       "x": 0.3,
+       "face": 1,
+       "pose": "walk"
+      },
+      {
+       "kind": "boy",
+       "x": 0.42,
+       "face": 1,
+       "pose": "walk"
+      },
+      {
+       "kind": "boy",
+       "x": 0.54,
+       "face": 1,
+       "pose": "walk"
+      },
+      {
+       "kind": "boy",
+       "x": 0.66,
+       "face": 1,
+       "pose": "walk"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "Thirsty boys from both groups followed the pipe all the way to the water tank.",
+      "sk": "Smädní chlapci z oboch skupín išli popri potrubí až k nádrži s vodou."
+     },
+     "emph": [
+      "both",
+      "oboch"
+     ]
+    },
+    {
+     "bg": "day",
+     "props": [
+      {
+       "kind": "well",
+       "x": 0.5
+      }
+     ],
+     "actors": [
+      {
+       "kind": "boy",
+       "x": 0.3,
+       "face": 1,
+       "pose": "carry"
+      },
+      {
+       "kind": "boy",
+       "x": 0.4,
+       "face": 1,
+       "pose": "carry"
+      },
+      {
+       "kind": "boy",
+       "x": 0.6,
+       "face": -1,
+       "pose": "carry"
+      },
+      {
+       "kind": "boy",
+       "x": 0.7,
+       "face": -1,
+       "pose": "carry"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "counter": {
+      "en": "Minutes",
+      "sk": "Minúty",
+      "value": "45+"
+     },
+     "text": {
+      "en": "For more than forty-five minutes, they worked together to pull the sack out.",
+      "sk": "Viac ako tri štvrte hodiny spolu ťahali to vrece von."
+     },
+     "emph": [
+      "together",
+      "spolu"
+     ]
+    },
+    {
+     "bg": "day",
+     "props": [
+      {
+       "kind": "well",
+       "x": 0.5
+      },
+      {
+       "kind": "bucket",
+       "x": 0.62
+      }
+     ],
+     "actors": [
+      {
+       "kind": "boy",
+       "x": 0.35,
+       "face": 1,
+       "pose": "joy"
+      },
+      {
+       "kind": "boy",
+       "x": 0.7,
+       "face": -1,
+       "pose": "stand"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "When the water finally came, the Eagles drank first. And nobody complained.",
+      "sk": "Keď voda konečne pritiekla, ako prví pili Orly. A nikto sa nesťažoval."
+     },
+     "emph": [
+      "nobody",
+      "nikto"
+     ]
+    },
+    {
+     "bg": "indoor",
+     "props": [],
+     "actors": [
+      {
+       "kind": "boy",
+       "x": 0.3,
+       "face": 1,
+       "pose": "point"
+      },
+      {
+       "kind": "boy",
+       "x": 0.7,
+       "face": -1,
+       "pose": "run"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "That evening, there was another food fight. Peace takes more than one afternoon.",
+      "sk": "V ten večer však po sebe znova hádzali jedlo. Na mier jedno popoludnie nestačilo."
+     },
+     "emph": [
+      "afternoon.",
+      "popoludnie"
+     ]
+    },
+    {
+     "bg": "night",
+     "props": [
+      {
+       "kind": "house",
+       "x": 0.8,
+       "scale": 0.8
+      }
+     ],
+     "actors": [
+      {
+       "kind": "boy",
+       "x": 0.3,
+       "face": 1,
+       "pose": "joy"
+      },
+      {
+       "kind": "boy",
+       "x": 0.45,
+       "face": -1,
+       "pose": "think"
+      },
+      {
+       "kind": "teacher",
+       "x": 0.62,
+       "face": -1,
+       "pose": "point"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "counter": {
+      "en": "Movie",
+      "sk": "Film",
+      "value": "$15"
+     },
+     "text": {
+      "en": "Next problem: the boys wanted to watch the movie Treasure Island. It cost fifteen dollars, and the camp said it could not pay it all.",
+      "sk": "Ďalší problém: chlapci chceli vidieť film Ostrov pokladov. Stál pätnásť dolárov a tábor vraj nemohol zaplatiť všetko."
+     },
+     "emph": [
+      "fifteen",
+      "pätnásť"
+     ]
+    },
+    {
+     "bg": "indoor",
+     "props": [
+      {
+       "kind": "coins",
+       "x": 0.5,
+       "n": 8
+      }
+     ],
+     "actors": [
+      {
+       "kind": "boy",
+       "x": 0.3,
+       "face": 1,
+       "pose": "give"
+      },
+      {
+       "kind": "boy",
+       "x": 0.7,
+       "face": -1,
+       "pose": "give"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "So both groups agreed to chip in the same amount.",
+      "sk": "Obe skupiny sa teda dohodli, že sa poskladajú napoly."
+     },
+     "emph": [
+      "same",
+      "rovnakým"
+     ]
+    },
+    {
+     "bg": "day",
+     "props": [
+      {
+       "kind": "hills"
+      },
+      {
+       "kind": "tree",
+       "x": 0.85
+      }
+     ],
+     "actors": [
+      {
+       "kind": "boy",
+       "x": 0.3,
+       "face": 1,
+       "pose": "sad"
+      },
+      {
+       "kind": "boy",
+       "x": 0.45,
+       "face": 1,
+       "pose": "think"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "On a camping trip, the truck bringing their food would not start.",
+      "sk": "Na výlete nechcel naštartovať nákladiak, ktorý im viezol jedlo."
+     },
+     "emph": [
+      "start.",
+      "naštartovať"
+     ]
+    },
+    {
+     "bg": "day",
+     "props": [
+      {
+       "kind": "stake_rope",
+       "x": 0.7,
+       "to_x": 0.95
+      }
+     ],
+     "actors": [
+      {
+       "kind": "boy",
+       "x": 0.3,
+       "face": 1,
+       "pose": "carry"
+      },
+      {
+       "kind": "boy",
+       "x": 0.5,
+       "face": 1,
+       "pose": "think"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "The boys tied a rope to it. The same rope they had used to pull against each other in the tug of war.",
+      "sk": "Chlapci k nemu priviazali lano. To isté lano, za ktoré sa predtým preťahovali proti sebe."
+     },
+     "emph": [
+      "same",
+      "isté"
+     ]
+    },
+    {
+     "bg": "day",
+     "props": [
+      {
+       "kind": "hills"
+      }
+     ],
+     "actors": [
+      {
+       "kind": "boy",
+       "x": 0.2,
+       "face": 1,
+       "pose": "walk"
+      },
+      {
+       "kind": "boy",
+       "x": 0.32,
+       "face": 1,
+       "pose": "walk"
+      },
+      {
+       "kind": "boy",
+       "x": 0.44,
+       "face": 1,
+       "pose": "walk"
+      },
+      {
+       "kind": "boy",
+       "x": 0.56,
+       "face": 1,
+       "pose": "walk"
+      },
+      {
+       "kind": "boy",
+       "x": 0.68,
+       "face": 1,
+       "pose": "walk"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "Eagles and Rattlers, mixed together, pulled on one rope. And the truck started.",
+      "sk": "Orly a Štrkáče ťahali spolu, pomiešaní, za jedno lano. A nákladiak naštartoval."
+     },
+     "emph": [
+      "started.",
+      "naštartovalo."
+     ]
+    },
+    {
+     "bg": "dusk",
+     "props": [
+      {
+       "kind": "wall",
+       "x1": 0.47,
+       "x2": 0.53,
+       "h": 120
+      }
+     ],
+     "actors": [
+      {
+       "kind": "boy",
+       "x": 0.38,
+       "face": 1,
+       "pose": "joy"
+      },
+      {
+       "kind": "boy",
+       "x": 0.62,
+       "face": -1,
+       "pose": "joy"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "Every shared problem tore down a little more of the wall between them.",
+      "sk": "Každý spoločný problém zbúral kúsok múru medzi nimi."
+     },
+     "emph": [
+      "wall",
+      "múru"
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "One bus home",
+    "sk": "Jedným autobusom domov"
+   },
+   "scenes": [
+    {
+     "bg": "day",
+     "props": [
+      {
+       "kind": "sun",
+       "x": 0.85,
+       "y": 0.2
+      }
+     ],
+     "actors": [
+      {
+       "kind": "boy",
+       "x": 0.2,
+       "face": 1,
+       "pose": "walk",
+       "move": "enter_left"
+      },
+      {
+       "kind": "boy",
+       "x": 0.32,
+       "face": 1,
+       "pose": "walk",
+       "move": "enter_left"
+      },
+      {
+       "kind": "boy",
+       "x": 0.44,
+       "face": 1,
+       "pose": "walk",
+       "move": "enter_left"
+      },
+      {
+       "kind": "boy",
+       "x": 0.56,
+       "face": 1,
+       "pose": "walk",
+       "move": "enter_left"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "On the last day, the boys asked to go home together, on one bus.",
+      "sk": "Posledný deň chlapci chceli ísť domov spolu, jedným autobusom."
+     },
+     "emph": [
+      "one",
+      "jedným"
+     ]
+    },
+    {
+     "bg": "day",
+     "props": [],
+     "actors": [
+      {
+       "kind": "boy",
+       "x": 0.3,
+       "face": 1,
+       "pose": "sit"
+      },
+      {
+       "kind": "boy",
+       "x": 0.42,
+       "face": -1,
+       "pose": "sit"
+      },
+      {
+       "kind": "boy",
+       "x": 0.58,
+       "face": 1,
+       "pose": "sit"
+      },
+      {
+       "kind": "boy",
+       "x": 0.7,
+       "face": -1,
+       "pose": "sit"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "They no longer sat by group.",
+      "sk": "Už nesedeli podľa skupín."
+     },
+     "emph": [
+      "no",
+      "nesedeli"
+     ]
+    },
+    {
+     "bg": "day",
+     "props": [
+      {
+       "kind": "house",
+       "x": 0.8,
+       "scale": 0.8
+      },
+      {
+       "kind": "coins",
+       "x": 0.45,
+       "n": 5
+      }
+     ],
+     "actors": [
+      {
+       "kind": "boy",
+       "x": 0.3,
+       "face": 1,
+       "pose": "give"
+      },
+      {
+       "kind": "boy",
+       "x": 0.6,
+       "face": -1,
+       "pose": "think"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "counter": {
+      "en": "Prize",
+      "sk": "Výhra",
+      "value": "$5"
+     },
+     "text": {
+      "en": "At a stop on the way, the Rattlers still had five dollars they had won in a game.",
+      "sk": "Cestou sa zastavili na občerstvenie. Štrkáče mali ešte päť dolárov, ktoré vyhrali v jednej hre."
+     },
+     "emph": [
+      "five",
+      "päť"
+     ]
+    },
+    {
+     "bg": "day",
+     "props": [
+      {
+       "kind": "house",
+       "x": 0.8,
+       "scale": 0.8
+      }
+     ],
+     "actors": [
+      {
+       "kind": "boy",
+       "x": 0.25,
+       "face": 1,
+       "pose": "give"
+      },
+      {
+       "kind": "boy",
+       "x": 0.4,
+       "face": -1,
+       "pose": "joy"
+      },
+      {
+       "kind": "boy",
+       "x": 0.55,
+       "face": -1,
+       "pose": "joy"
+      },
+      {
+       "kind": "boy",
+       "x": 0.68,
+       "face": -1,
+       "pose": "joy"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "counter": {
+      "en": "Boys",
+      "sk": "Chlapci",
+      "value": "20"
+     },
+     "text": {
+      "en": "They spent it on malted milkshakes for all twenty boys. Eagles included.",
+      "sk": "Kúpili za ne mliečne koktaily všetkým dvadsiatim chlapcom. Aj Orlom."
+     },
+     "emph": [
+      "Eagles",
+      "Orly."
+     ]
+    },
+    {
+     "bg": "dusk",
+     "props": [
+      {
+       "kind": "tree",
+       "x": 0.15
+      }
+     ],
+     "actors": [
+      {
+       "kind": "boy",
+       "x": 0.45,
+       "face": 1,
+       "pose": "sad"
+      },
+      {
+       "kind": "woman",
+       "x": 0.65,
+       "face": -1,
+       "pose": "give"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "Twenty, not twenty-two: two homesick Eagles had already gone home.",
+      "sk": "Dvadsať, nie 22: dvaja chlapci z Orlov už predtým odišli domov, lebo sa im cnelo."
+     },
+     "emph": [
+      "homesick",
+      "cnelo."
+     ]
+    },
+    {
+     "bg": "day",
+     "props": [
+      {
+       "kind": "sun",
+       "x": 0.8,
+       "y": 0.2
+      }
+     ],
+     "actors": [
+      {
+       "kind": "boy",
+       "x": 0.35,
+       "face": 1,
+       "pose": "joy"
+      },
+      {
+       "kind": "boy",
+       "x": 0.5,
+       "face": -1,
+       "pose": "joy"
+      },
+      {
+       "kind": "boy",
+       "x": 0.65,
+       "face": -1,
+       "pose": "joy"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "A few weeks earlier they had been strangers. Then enemies. Now they shared their prize.",
+      "sk": "Pred pár týždňami si boli cudzí. Potom boli nepriatelia. Teraz sa delili o výhru."
+     },
+     "emph": [
+      "shared",
+      "delili"
+     ]
+    },
+    {
+     "bg": "indoor",
+     "props": [],
+     "actors": [
+      {
+       "kind": "teacher",
+       "x": 0.5,
+       "face": 1,
+       "pose": "joy"
+      }
+     ],
+     "cam": {
+      "close": "teacher"
+     },
+     "text": {
+      "en": "For Sherif, this was the proof: competition makes enemies, and shared goals can bring them back together.",
+      "sk": "Pre Šerifa to bol dôkaz: súťaženie robí z ľudí nepriateľov a spoločný cieľ ich môže znova zblížiť."
+     },
+     "emph": [
+      "shared",
+      "spoločný"
+     ]
+    },
+    {
+     "bg": "indoor",
+     "props": [],
+     "actors": [
+      {
+       "kind": "teacher",
+       "x": 0.3,
+       "face": 1,
+       "pose": "point"
+      },
+      {
+       "kind": "young_man",
+       "x": 0.6,
+       "face": -1,
+       "pose": "stand"
+      },
+      {
+       "kind": "woman",
+       "x": 0.75,
+       "face": -1,
+       "pose": "stand"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "The study went into psychology textbooks all over the world.",
+      "sk": "Pokus sa dostal do učebníc psychológie po celom svete."
+     },
+     "emph": [
+      "textbooks",
+      "učebníc"
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "The camp that failed",
+    "sk": "Tábor, ktorý nevyšiel"
+   },
+   "scenes": [
+    {
+     "bg": "night",
+     "props": [
+      {
+       "kind": "moon",
+       "x": 0.8,
+       "y": 0.18
+      },
+      {
+       "kind": "tree",
+       "x": 0.15
+      }
+     ],
+     "actors": [
+      {
+       "kind": "teacher",
+       "x": 0.5,
+       "face": 1,
+       "pose": "think"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "counter": {
+      "en": "New York",
+      "sk": "New York",
+      "value": "1953"
+     },
+     "text": {
+      "en": "But remember the year before? In 1953, Sherif ran a similar camp in New York State.",
+      "sk": "Ale pamätáš si na ten tábor o rok skôr? V roku 1953 robil Šerif podobný tábor v štáte New York."
+     },
+     "emph": [
+      "1953,"
+     ]
+    },
+    {
+     "bg": "night",
+     "props": [
+      {
+       "kind": "tree",
+       "x": 0.5
+      }
+     ],
+     "actors": [
+      {
+       "kind": "young_man",
+       "x": 0.35,
+       "face": 1,
+       "pose": "carry"
+      },
+      {
+       "kind": "boy",
+       "x": 0.75,
+       "face": -1,
+       "pose": "sad"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "There too, the staff secretly made trouble. One of them pulled down a group's tent, hoping the boys would blame the other team.",
+      "sk": "Aj tam dospelí potajomky robili zlú krv. Jeden z nich zhodil jednej skupine stan, aby si chlapci mysleli, že to urobil druhý tím."
+     },
+     "emph": [
+      "tent,",
+      "stan,"
+     ]
+    },
+    {
+     "bg": "day",
+     "props": [
+      {
+       "kind": "tree",
+       "x": 0.15
+      }
+     ],
+     "actors": [
+      {
+       "kind": "boy",
+       "x": 0.3,
+       "face": 1,
+       "pose": "think"
+      },
+      {
+       "kind": "boy",
+       "x": 0.45,
+       "face": 1,
+       "pose": "point"
+      },
+      {
+       "kind": "young_man",
+       "x": 0.75,
+       "face": -1,
+       "pose": "stand"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "But the boys started to see what was going on. They realised the tension was being made by the adults.",
+      "sk": "Lenže chlapci začali chápať, čo sa deje. Prišli na to, že za tým sú dospelí."
+     },
+     "emph": [
+      "adults.",
+      "dospelí."
+     ]
+    },
+    {
+     "bg": "day",
+     "props": [
+      {
+       "kind": "tree",
+       "x": 0.85
+      }
+     ],
+     "actors": [
+      {
+       "kind": "boy",
+       "x": 0.35,
+       "face": 1,
+       "pose": "stand"
+      },
+      {
+       "kind": "boy",
+       "x": 0.5,
+       "face": -1,
+       "pose": "stand"
+      },
+      {
+       "kind": "boy",
+       "x": 0.65,
+       "face": -1,
+       "pose": "stand"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "And they refused to turn on each other.",
+      "sk": "A nechceli sa pobiť medzi sebou."
+     },
+     "emph": [
+      "refused",
+      "odmietli"
+     ]
+    },
+    {
+     "bg": "night",
+     "props": [
+      {
+       "kind": "campfire",
+       "x": 0.75
+      }
+     ],
+     "actors": [
+      {
+       "kind": "teacher",
+       "x": 0.4,
+       "face": 1,
+       "pose": "sad"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "The experiment fell apart, and Sherif called it off.",
+      "sk": "Pokus sa rozpadol a Šerif ho ukončil."
+     },
+     "emph": [
+      "apart,",
+      "rozpadol"
+     ]
+    },
+    {
+     "bg": "indoor",
+     "props": [],
+     "actors": [
+      {
+       "kind": "woman",
+       "x": 0.4,
+       "face": 1,
+       "pose": "think"
+      },
+      {
+       "kind": "old_man",
+       "x": 0.66,
+       "face": -1,
+       "pose": "point"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "Decades later, psychologist Gina Perry went through Sherif's papers and talked to men who had been boys at the camps.",
+      "sk": "O desiatky rokov neskôr si psychologička Gina Perryová prečítala Šerifove staré záznamy a hovorila s mužmi, ktorí boli v táboroch ako chlapci."
+     },
+     "emph": [
+      "papers",
+      "archívy"
+     ]
+    },
+    {
+     "bg": "indoor",
+     "props": [],
+     "actors": [
+      {
+       "kind": "old_man",
+       "x": 0.45,
+       "face": 1,
+       "pose": "point"
+      },
+      {
+       "kind": "woman",
+       "x": 0.7,
+       "face": -1,
+       "pose": "stand"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "One researcher told her the staff had 'engineered events' so that one group would get angry with the other.",
+      "sk": "Jeden z výskumníkov jej priznal, že dospelí naschvál chystali situácie, aby sa jedna skupina na druhú nahnevala."
+     },
+     "emph": [
+      "engineered",
+      "naschvál"
+     ]
+    },
+    {
+     "bg": "indoor",
+     "props": [],
+     "actors": [
+      {
+       "kind": "woman",
+       "x": 0.5,
+       "face": 1,
+       "pose": "point"
+      }
+     ],
+     "cam": {
+      "close": "woman"
+     },
+     "text": {
+      "en": "Perry argues the adults pushed the conflict much harder than the famous report admits.",
+      "sk": "Podľa Perryovej dospelí spor rozdúchavali oveľa viac, než sa píše v slávnej správe."
+     },
+     "emph": [
+      "harder",
+      "oveľa"
+     ]
+    },
+    {
+     "bg": "dusk",
+     "props": [
+      {
+       "kind": "tree",
+       "x": 0.5
+      }
+     ],
+     "actors": [
+      {
+       "kind": "boy",
+       "x": 0.4,
+       "face": 1,
+       "pose": "think"
+      },
+      {
+       "kind": "boy",
+       "x": 0.6,
+       "face": -1,
+       "pose": "think"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "So what does the experiment really show?",
+      "sk": "Čo teda ten pokus naozaj ukazuje?"
+     },
+     "emph": [
+      "really",
+      "naozaj"
+     ]
+    },
+    {
+     "bg": "day",
+     "props": [
+      {
+       "kind": "tree",
+       "x": 0.85
+      }
+     ],
+     "actors": [
+      {
+       "kind": "boy",
+       "x": 0.35,
+       "face": 1,
+       "pose": "stand"
+      },
+      {
+       "kind": "boy",
+       "x": 0.55,
+       "face": -1,
+       "pose": "stand"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "Not that kids are born to hate. In 1953, they said no.",
+      "sk": "Nie to, že deti sa rodia s nenávisťou. V roku 1953 chlapci predsa povedali nie."
+     },
+     "emph": [
+      "no.",
+      "nie."
+     ]
+    },
+    {
+     "bg": "dusk",
+     "props": [
+      {
+       "kind": "fence",
+       "x1": -0.3,
+       "x2": 1.3,
+       "scale": 0.7
+      },
+      {
+       "kind": "coins",
+       "x": 0.5,
+       "n": 6
+      }
+     ],
+     "actors": [
+      {
+       "kind": "man",
+       "x": 0.5,
+       "face": 1,
+       "pose": "point"
+      },
+      {
+       "kind": "boy",
+       "x": 0.25,
+       "face": 1,
+       "pose": "stand"
+      },
+      {
+       "kind": "boy",
+       "x": 0.75,
+       "face": -1,
+       "pose": "stand"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "It shows how easily adults, rules and prizes can turn people against each other.",
+      "sk": "Ukazuje, ako ľahko môžu dospelí, pravidlá a výhry poštvať ľudí proti sebe."
+     },
+     "emph": [
+      "easily",
+      "ľahko"
+     ]
+    },
+    {
+     "bg": "day",
+     "props": [
+      {
+       "kind": "hills"
+      }
+     ],
+     "actors": [
+      {
+       "kind": "boy",
+       "x": 0.25,
+       "face": 1,
+       "pose": "walk"
+      },
+      {
+       "kind": "boy",
+       "x": 0.37,
+       "face": 1,
+       "pose": "walk"
+      },
+      {
+       "kind": "boy",
+       "x": 0.49,
+       "face": 1,
+       "pose": "walk"
+      },
+      {
+       "kind": "boy",
+       "x": 0.61,
+       "face": 1,
+       "pose": "walk"
+      },
+      {
+       "kind": "boy",
+       "x": 0.73,
+       "face": 1,
+       "pose": "walk"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "And at that camp, peace did not come from sitting together. It came from pulling on the same rope.",
+      "sk": "A v tom tábore mier neprišiel z toho, že sedeli pri jednom stole. Prišiel, keď ťahali za to isté lano."
+     },
+     "emph": [
+      "rope.",
+      "lano."
+     ]
+    }
+   ]
+  }
+ ],
+ "ending": {
+  "en": "Who is the 'other team' in your life, and what problem could you solve together? Tell me in the comments.",
+  "sk": "Kto je v tvojom živote ten „druhý tím“ a aký problém by ste mohli vyriešiť spolu? Napíš to do komentárov."
+ },
+ "post": {
+  "en": {
+   "title": "The Robbers Cave Experiment: How Scientists Turned Boys Into Enemies",
+   "description": "In 1954, 22 boys arrived at a summer camp in Oklahoma. Within days they were burning flags and raiding cabins. The counsellors were scientists, and the war was part of the plan. Then the same scientists tried to make peace. Plus the part most textbooks leave out: the camp of 1953, where the boys refused to fight, and what later research found in the archives.",
+   "sources": [
+    "Sherif et al., Intergroup Conflict and Cooperation: The Robbers Cave Experiment (1954/1961), full text, Classics in the History of Psychology – https://psychclassics.yorku.ca/Sherif/chap5.htm and https://psychclassics.yorku.ca/Sherif/chap7.htm",
+    "Scientific American – Revisiting Robbers Cave – https://www.scientificamerican.com/blog/literally-psyched/revisiting-the-robbers-cave-the-easy-spontaneity-of-intergroup-conflict/",
+    "Simply Psychology – Robbers Cave Experiment – https://www.simplypsychology.org/robbers-cave.html",
+    "Nature – review of Gina Perry, The Lost Boys (2018) – https://www.nature.com/articles/d41586-018-04582-7",
+    "Kirkus Reviews – The Lost Boys – https://www.kirkusreviews.com/book-reviews/gina-perry/the-lost-boys/print/",
+    "The Psychologist (BPS) – A view from the boys – https://bps.org.uk/psychologist/view-boys",
+    "APA – Interview with Gina Perry – https://www.apa.org/ed/precollege/psychology-teacher-network/activities-books/lost-boys"
+   ],
+   "hashtags": "#psychology #robberscave #experiment #history",
+   "social": "In 1954, scientists ran a summer camp to see how fast boys would turn into enemies. A year earlier, the boys had refused."
+  },
+  "sk": {
+   "title": "Pokus Robbers Cave: ako vedci urobili z chlapcov nepriateľov",
+   "description": "V roku 1954 prišlo 22 chlapcov na letný tábor v Oklahome. Za pár dní pálili vlajky a prepadávali si chatky. Vedúci boli vedci a táto vojna bola súčasťou plánu. Potom sa ich tí istí vedci snažili zmieriť. A navyše to, čo v učebniciach často chýba: tábor z roku 1953, kde sa chlapci odmietli biť, a čo neskôr našli v archívoch.",
+   "sources": [
+    "Sherif a kol., Intergroup Conflict and Cooperation: The Robbers Cave Experiment (1954/1961) – https://psychclassics.yorku.ca/Sherif/chap5.htm",
+    "Scientific American – Revisiting Robbers Cave – https://www.scientificamerican.com/blog/literally-psyched/revisiting-the-robbers-cave-the-easy-spontaneity-of-intergroup-conflict/",
+    "Simply Psychology – Robbers Cave Experiment – https://www.simplypsychology.org/robbers-cave.html",
+    "Nature – recenzia knihy Giny Perryovej The Lost Boys (2018) – https://www.nature.com/articles/d41586-018-04582-7",
+    "Kirkus Reviews – The Lost Boys – https://www.kirkusreviews.com/book-reviews/gina-perry/the-lost-boys/print/",
+    "The Psychologist (BPS) – A view from the boys – https://bps.org.uk/psychologist/view-boys"
+   ],
+   "hashtags": "#psychologia #zaujimavosti #pokus #historia",
+   "social": "V roku 1954 vedci zorganizovali letný tábor, aby zistili, ako rýchlo sa z chlapcov stanú nepriatelia. O rok skôr sa chlapci odmietli biť."
+  }
+ }
+}

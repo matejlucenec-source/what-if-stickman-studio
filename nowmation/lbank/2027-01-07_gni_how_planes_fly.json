@@ -1,0 +1,2227 @@
+{
+ "slug": "how_planes_fly",
+ "kind": "long",
+ "engine": "explainer",
+ "brand": "gni",
+ "date": "2027-01-07",
+ "mood": "wonder",
+ "hook_text": {
+  "en": "575 tonnes. What holds it up?",
+  "sk": "575 ton. Čo ho drží hore?"
+ },
+ "thumb_text": {
+  "en": "NOT THE ENGINES",
+  "sk": "NIE MOTORY"
+ },
+ "thumb_scene": [
+  -1,
+  0
+ ],
+ "intro": [
+  {
+   "bg": "sky",
+   "items": [
+    {
+     "icon": "plane",
+     "x": 0.5,
+     "y": 0.5,
+     "size": 0.34,
+     "move": "float",
+     "at": -0.1
+    },
+    {
+     "icon": "cloud",
+     "x": 0.2,
+     "y": 0.3,
+     "size": 0.14,
+     "move": "float",
+     "at": -0.1
+    },
+    {
+     "icon": "cloud",
+     "x": 0.82,
+     "y": 0.66,
+     "size": 0.12,
+     "move": "float",
+     "at": -0.1
+    }
+   ],
+   "text": {
+    "en": "This plane can weigh five hundred seventy five tonnes at takeoff.",
+    "sk": "Toto lietadlo môže pri štarte vážiť 575 ton."
+   },
+   "emph": [
+    "tonnes",
+    "ton."
+   ]
+  },
+  {
+   "bg": "navy",
+   "items": [
+    {
+     "icon": "plane",
+     "x": 0.5,
+     "y": 0.52,
+     "size": 0.32,
+     "move": "pop"
+    },
+    {
+     "icon": "fire",
+     "x": 0.28,
+     "y": 0.6,
+     "size": 0.06,
+     "move": "pop",
+     "at": 0.3
+    },
+    {
+     "icon": "fire",
+     "x": 0.24,
+     "y": 0.6,
+     "size": 0.06,
+     "move": "pop",
+     "at": 0.35
+    }
+   ],
+   "text": {
+    "en": "Its four engines push with less than a quarter of that.",
+    "sk": "Jeho štyri motory tlačia silou, ktorá nie je ani štvrtinou tejto váhy."
+   },
+   "emph": [
+    "quarter",
+    "štvrtiny"
+   ],
+   "stat": {
+    "en": "< 1/4",
+    "sk": "< 1/4"
+   },
+   "arrows": [
+    {
+     "x1": 0.8,
+     "y1": 0.5,
+     "x2": 0.95,
+     "y2": 0.5,
+     "color": "orange",
+     "flow": true,
+     "bend": 0.0
+    }
+   ]
+  },
+  {
+   "bg": "sky",
+   "items": [
+    {
+     "icon": "plane",
+     "x": 0.5,
+     "y": 0.52,
+     "size": 0.3,
+     "move": "float"
+    },
+    {
+     "icon": "question",
+     "x": 0.5,
+     "y": 0.26,
+     "size": 0.14,
+     "move": "pop",
+     "at": 0.4
+    }
+   ],
+   "text": {
+    "en": "So what really holds it up in the air?",
+    "sk": "Čo ho teda vo vzduchu naozaj drží?"
+   },
+   "emph": [
+    "holds",
+    "drží?"
+   ]
+  },
+  {
+   "bg": "purple",
+   "items": [
+    {
+     "icon": "brain",
+     "x": 0.38,
+     "y": 0.5,
+     "size": 0.24,
+     "move": "pop"
+    },
+    {
+     "icon": "cross",
+     "x": 0.68,
+     "y": 0.46,
+     "size": 0.18,
+     "move": "pop",
+     "at": 0.4
+    }
+   ],
+   "text": {
+    "en": "The answer many of us learned at school is actually wrong.",
+    "sk": "Odpoveď, ktorú sa mnohí z nás učili v škole, je v skutočnosti zlá."
+   },
+   "emph": [
+    "wrong.",
+    "zlá."
+   ]
+  },
+  {
+   "bg": "night",
+   "items": [
+    {
+     "icon": "volcano",
+     "x": 0.3,
+     "y": 0.68,
+     "size": 0.3,
+     "move": "pop"
+    },
+    {
+     "icon": "smoke",
+     "x": 0.3,
+     "y": 0.42,
+     "size": 0.26,
+     "move": "rise",
+     "at": 0.1
+    },
+    {
+     "icon": "plane",
+     "x": 0.68,
+     "y": 0.3,
+     "size": 0.22,
+     "move": "left_to_right",
+     "at": 0.2
+    }
+   ],
+   "text": {
+    "en": "And later: the night a jumbo jet lost all four engines, eleven kilometres up.",
+    "sk": "A neskôr príbeh noci, keď jumbo jet prišiel vo výške 11 kilometrov o všetky štyri motory."
+   },
+   "emph": [
+    "four",
+    "štyri"
+   ]
+  }
+ ],
+ "intro_title": {
+  "en": "A 575-tonne question",
+  "sk": "Otázka za 575 ton"
+ },
+ "chapters": [
+  {
+   "title": {
+    "en": "A flying giant",
+    "sk": "Lietajúci obor"
+   },
+   "scenes": [
+    {
+     "bg": "sky",
+     "items": [
+      {
+       "icon": "plane",
+       "x": 0.5,
+       "y": 0.5,
+       "size": 0.36,
+       "move": "grow"
+      }
+     ],
+     "text": {
+      "en": "Meet the Airbus A380, the biggest passenger plane ever built.",
+      "sk": "Toto je Airbus A380, najväčšie dopravné lietadlo, aké kedy postavili."
+     },
+     "emph": [
+      "biggest",
+      "najväčšie"
+     ],
+     "chip": {
+      "en": "Airbus A380",
+      "sk": "Airbus A380"
+     }
+    },
+    {
+     "bg": "navy",
+     "items": [
+      {
+       "icon": "plane",
+       "x": 0.5,
+       "y": 0.52,
+       "size": 0.34,
+       "move": "pop"
+      }
+     ],
+     "text": {
+      "en": "Its wings measure almost eighty metres from tip to tip.",
+      "sk": "Krídla má od špičky po špičku takmer 80 metrov."
+     },
+     "emph": [
+      "eighty",
+      "80"
+     ],
+     "stat": {
+      "en": "79.8 m",
+      "sk": "79,8 m"
+     },
+     "arrows": [
+      {
+       "x1": 0.2,
+       "y1": 0.72,
+       "x2": 0.8,
+       "y2": 0.72,
+       "color": "yellow",
+       "flow": false,
+       "bend": 0.0
+      },
+      {
+       "x1": 0.8,
+       "y1": 0.72,
+       "x2": 0.2,
+       "y2": 0.72,
+       "color": "yellow",
+       "flow": false,
+       "bend": 0.0
+      }
+     ]
+    },
+    {
+     "bg": "green",
+     "items": [
+      {
+       "icon": "house",
+       "x": 0.3,
+       "y": 0.6,
+       "size": 0.2,
+       "move": "pop"
+      },
+      {
+       "icon": "house",
+       "x": 0.5,
+       "y": 0.6,
+       "size": 0.2,
+       "move": "pop",
+       "at": 0.2
+      },
+      {
+       "icon": "house",
+       "x": 0.7,
+       "y": 0.6,
+       "size": 0.2,
+       "move": "pop",
+       "at": 0.4
+      }
+     ],
+     "text": {
+      "en": "Together they cover eight hundred forty five square metres. More than three tennis courts.",
+      "sk": "Spolu majú plochu 845 štvorcových metrov. To je viac ako tri tenisové kurty."
+     },
+     "emph": [
+      "three",
+      "tri"
+     ],
+     "stat": {
+      "en": "845 m²",
+      "sk": "845 m²"
+     },
+     "ground": 0.7,
+     "ground_color": "#2b5a3a"
+    },
+    {
+     "bg": "navy",
+     "items": [
+      {
+       "icon": "house",
+       "x": 0.3,
+       "y": 0.62,
+       "size": 0.3,
+       "move": "pop"
+      },
+      {
+       "icon": "plane",
+       "x": 0.66,
+       "y": 0.48,
+       "size": 0.22,
+       "move": "pop",
+       "at": 0.3
+      }
+     ],
+     "text": {
+      "en": "Its tail stands twenty four metres tall. About as tall as an eight storey building.",
+      "sk": "Jeho chvost meria 24 metrov. To je asi ako osemposchodový dom."
+     },
+     "emph": [
+      "tall.",
+      "dom."
+     ],
+     "stat": {
+      "en": "24.1 m",
+      "sk": "24,1 m"
+     },
+     "ground": 0.72,
+     "ground_color": "#2a3346"
+    },
+    {
+     "bg": "sky",
+     "items": [
+      {
+       "icon": "people",
+       "x": 0.36,
+       "y": 0.66,
+       "size": 0.24,
+       "move": "pop",
+       "value": 7
+      },
+      {
+       "icon": "water",
+       "x": 0.74,
+       "y": 0.64,
+       "size": 0.14,
+       "move": "pop",
+       "at": 0.3,
+       "value": 0.8,
+       "color": "orange"
+      }
+     ],
+     "text": {
+      "en": "It can carry more than five hundred passengers, plus three hundred twenty thousand litres of fuel.",
+      "sk": "Odvezie vyše 500 cestujúcich a k tomu 320 000 litrov paliva."
+     },
+     "emph": [
+      "fuel.",
+      "paliva."
+     ],
+     "stat": {
+      "en": "320 000 l",
+      "sk": "320 000 l"
+     }
+    },
+    {
+     "bg": "sand",
+     "items": [
+      {
+       "icon": "plane",
+       "x": 0.5,
+       "y": 0.5,
+       "size": 0.3,
+       "move": "pop"
+      },
+      {
+       "icon": "globe",
+       "x": 0.82,
+       "y": 0.32,
+       "size": 0.14,
+       "move": "pop",
+       "at": 0.4
+      }
+     ],
+     "text": {
+      "en": "And it can fly fifteen thousand kilometres without stopping.",
+      "sk": "A dokáže preletieť 15 000 kilometrov bez zastávky."
+     },
+     "emph": [
+      "fifteen",
+      "15"
+     ],
+     "stat": {
+      "en": "15 000 km",
+      "sk": "15 000 km"
+     }
+    },
+    {
+     "bg": "navy",
+     "items": [
+      {
+       "icon": "plane",
+       "x": 0.5,
+       "y": 0.5,
+       "size": 0.3,
+       "move": "pop"
+      },
+      {
+       "icon": "fire",
+       "x": 0.27,
+       "y": 0.56,
+       "size": 0.07,
+       "move": "pop",
+       "at": 0.2
+      }
+     ],
+     "text": {
+      "en": "Its four engines together push with about one hundred twenty seven tonnes of force.",
+      "sk": "Štyri motory spolu tlačia silou asi 127 ton."
+     },
+     "emph": [
+      "push",
+      "tlačia"
+     ],
+     "stat": {
+      "en": "~127 t",
+      "sk": "~127 t"
+     },
+     "arrows": [
+      {
+       "x1": 0.2,
+       "y1": 0.5,
+       "x2": 0.05,
+       "y2": 0.5,
+       "color": "orange",
+       "flow": true,
+       "bend": 0.0,
+       "at": 0.3
+      }
+     ]
+    },
+    {
+     "bg": "lava",
+     "items": [
+      {
+       "icon": "plane",
+       "x": 0.5,
+       "y": 0.52,
+       "size": 0.3,
+       "move": "pop"
+      },
+      {
+       "icon": "cross",
+       "x": 0.5,
+       "y": 0.24,
+       "size": 0.13,
+       "move": "pop",
+       "at": 0.5
+      }
+     ],
+     "text": {
+      "en": "Forward, not up. And a lot less than the plane weighs.",
+      "sk": "Dopredu, nie hore. A oveľa menej, ako lietadlo váži."
+     },
+     "emph": [
+      "Forward,",
+      "Dopredu,"
+     ],
+     "arrows": [
+      {
+       "x1": 0.5,
+       "y1": 0.42,
+       "x2": 0.5,
+       "y2": 0.3,
+       "color": "red",
+       "flow": true,
+       "bend": 0.0,
+       "at": 0.2
+      }
+     ]
+    },
+    {
+     "bg": "sky",
+     "items": [
+      {
+       "icon": "plane",
+       "x": 0.5,
+       "y": 0.52,
+       "size": 0.34,
+       "move": "float"
+      },
+      {
+       "icon": "check",
+       "x": 0.5,
+       "y": 0.24,
+       "size": 0.13,
+       "move": "pop",
+       "at": 0.5
+      }
+     ],
+     "text": {
+      "en": "The lifting is done by the wings.",
+      "sk": "Hore ho dvíhajú krídla."
+     },
+     "emph": [
+      "wings.",
+      "krídla."
+     ],
+     "arrows": [
+      {
+       "x1": 0.35,
+       "y1": 0.66,
+       "x2": 0.35,
+       "y2": 0.46,
+       "color": "green",
+       "flow": true,
+       "bend": 0.0,
+       "at": 0.2
+      },
+      {
+       "x1": 0.65,
+       "y1": 0.66,
+       "x2": 0.65,
+       "y2": 0.46,
+       "color": "green",
+       "flow": true,
+       "bend": 0.0,
+       "at": 0.3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "The wrong answer",
+    "sk": "Zlá odpoveď"
+   },
+   "scenes": [
+    {
+     "bg": "purple",
+     "items": [
+      {
+       "icon": "brain",
+       "x": 0.5,
+       "y": 0.48,
+       "size": 0.26,
+       "move": "pop"
+      }
+     ],
+     "text": {
+      "en": "Here is the explanation many books give.",
+      "sk": "Takto to vysvetľuje veľa kníh."
+     },
+     "emph": [
+      "books",
+      "kníh."
+     ]
+    },
+    {
+     "bg": "ocean",
+     "items": [
+      {
+       "icon": "pipe",
+       "x": 0.5,
+       "y": 0.52,
+       "size": 0.24,
+       "move": "pop",
+       "color": "white"
+      }
+     ],
+     "text": {
+      "en": "The top of the wing is curved and longer. Air over the top has to hurry, to meet the air from below at the back edge.",
+      "sk": "Horná strana krídla je zaoblená a dlhšia. Vzduch nad krídlom sa vraj musí poponáhľať, aby sa vzadu stretol so vzduchom zospodu."
+     },
+     "emph": [
+      "hurry,",
+      "poponáhľať,"
+     ],
+     "arrows": [
+      {
+       "x1": 0.15,
+       "y1": 0.5,
+       "x2": 0.85,
+       "y2": 0.5,
+       "color": "yellow",
+       "flow": true,
+       "bend": -0.25
+      },
+      {
+       "x1": 0.15,
+       "y1": 0.55,
+       "x2": 0.85,
+       "y2": 0.55,
+       "color": "sky",
+       "flow": true,
+       "bend": 0.05,
+       "at": 0.2
+      }
+     ]
+    },
+    {
+     "bg": "ocean",
+     "items": [
+      {
+       "icon": "pipe",
+       "x": 0.5,
+       "y": 0.52,
+       "size": 0.24,
+       "move": "pop",
+       "color": "white"
+      },
+      {
+       "icon": "check",
+       "x": 0.8,
+       "y": 0.3,
+       "size": 0.12,
+       "move": "pop",
+       "at": 0.5
+      }
+     ],
+     "text": {
+      "en": "Faster air, lower pressure, lift. Sounds neat.",
+      "sk": "Rýchlejší vzduch, nižší tlak, vztlak. Znie to pekne."
+     },
+     "emph": [
+      "neat.",
+      "pekne."
+     ]
+    },
+    {
+     "bg": "lava",
+     "items": [
+      {
+       "icon": "pipe",
+       "x": 0.5,
+       "y": 0.52,
+       "size": 0.24,
+       "move": "pop",
+       "color": "white"
+      },
+      {
+       "icon": "cross",
+       "x": 0.5,
+       "y": 0.3,
+       "size": 0.16,
+       "move": "pop",
+       "at": 0.3
+      }
+     ],
+     "text": {
+      "en": "NASA calls this the 'equal transit' theory. And it says it's wrong.",
+      "sk": "NASA tomu hovorí teória rovnakého času. A tvrdí, že je zlá."
+     },
+     "emph": [
+      "wrong.",
+      "zlá."
+     ],
+     "chip": {
+      "en": "NASA",
+      "sk": "NASA"
+     }
+    },
+    {
+     "bg": "ocean",
+     "items": [
+      {
+       "icon": "pipe",
+       "x": 0.5,
+       "y": 0.52,
+       "size": 0.24,
+       "move": "pop",
+       "color": "white"
+      },
+      {
+       "icon": "clock",
+       "x": 0.82,
+       "y": 0.32,
+       "size": 0.12,
+       "move": "pop",
+       "at": 0.4
+      }
+     ],
+     "text": {
+      "en": "Air over the top doesn't wait for its partner. It gets to the back edge first.",
+      "sk": "Vzduch nad krídlom na nikoho nečaká. Na zadný okraj dorazí skôr."
+     },
+     "emph": [
+      "first.",
+      "skôr."
+     ],
+     "arrows": [
+      {
+       "x1": 0.15,
+       "y1": 0.48,
+       "x2": 0.92,
+       "y2": 0.48,
+       "color": "yellow",
+       "flow": true,
+       "bend": -0.25
+      },
+      {
+       "x1": 0.15,
+       "y1": 0.56,
+       "x2": 0.62,
+       "y2": 0.56,
+       "color": "sky",
+       "flow": true,
+       "bend": 0.05,
+       "at": 0.25
+      }
+     ]
+    },
+    {
+     "bg": "sky",
+     "items": [
+      {
+       "icon": "plane",
+       "x": 0.5,
+       "y": 0.5,
+       "size": 0.3,
+       "move": "float",
+       "color": "red"
+      },
+      {
+       "icon": "question",
+       "x": 0.8,
+       "y": 0.3,
+       "size": 0.12,
+       "move": "pop",
+       "at": 0.5
+      }
+     ],
+     "text": {
+      "en": "And if the curved top did the trick, how could stunt planes fly upside down?",
+      "sk": "A keby to robila zaoblená horná strana, ako by mohli akrobatické lietadlá lietať hore nohami?"
+     },
+     "emph": [
+      "upside",
+      "nohami?"
+     ]
+    },
+    {
+     "bg": "navy",
+     "items": [
+      {
+       "icon": "plane",
+       "x": 0.5,
+       "y": 0.5,
+       "size": 0.22,
+       "move": "left_to_right",
+       "color": "white"
+      },
+      {
+       "icon": "check",
+       "x": 0.8,
+       "y": 0.3,
+       "size": 0.12,
+       "move": "pop",
+       "at": 0.6
+      }
+     ],
+     "text": {
+      "en": "Even a paper plane flies, and its wings are completely flat.",
+      "sk": "Aj papierové lietadielko letí, hoci má krídla úplne ploché."
+     },
+     "emph": [
+      "flat.",
+      "ploché."
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Pushing air down",
+    "sk": "Vzduch tlačený dole"
+   },
+   "scenes": [
+    {
+     "bg": "sky",
+     "items": [
+      {
+       "icon": "pipe",
+       "x": 0.5,
+       "y": 0.5,
+       "size": 0.26,
+       "move": "pop",
+       "color": "white"
+      },
+      {
+       "icon": "magnifier",
+       "x": 0.8,
+       "y": 0.3,
+       "size": 0.13,
+       "move": "pop",
+       "at": 0.3
+      }
+     ],
+     "text": {
+      "en": "So what really happens?",
+      "sk": "Čo sa teda deje naozaj?"
+     },
+     "emph": [
+      "really",
+      "naozaj?"
+     ]
+    },
+    {
+     "bg": "ocean",
+     "items": [
+      {
+       "icon": "pipe",
+       "x": 0.45,
+       "y": 0.48,
+       "size": 0.24,
+       "move": "pop",
+       "color": "white"
+      }
+     ],
+     "text": {
+      "en": "A wing meets the air at a slight angle, and bends the flow of air downward.",
+      "sk": "Krídlo je voči vzduchu mierne naklonené, a tak ohýba prúd vzduchu smerom dole."
+     },
+     "emph": [
+      "downward.",
+      "dole."
+     ],
+     "arrows": [
+      {
+       "x1": 0.1,
+       "y1": 0.42,
+       "x2": 0.85,
+       "y2": 0.66,
+       "color": "sky",
+       "flow": true,
+       "bend": -0.2
+      },
+      {
+       "x1": 0.1,
+       "y1": 0.5,
+       "x2": 0.85,
+       "y2": 0.74,
+       "color": "sky",
+       "flow": true,
+       "bend": -0.15,
+       "at": 0.2
+      }
+     ]
+    },
+    {
+     "bg": "ocean",
+     "items": [
+      {
+       "icon": "pipe",
+       "x": 0.5,
+       "y": 0.42,
+       "size": 0.24,
+       "move": "pop",
+       "color": "white"
+      }
+     ],
+     "text": {
+      "en": "Push air down, and the air pushes the wing up. That's Newton's third law.",
+      "sk": "Keď tlačíš vzduch dole, vzduch tlačí krídlo hore. To je tretí Newtonov zákon."
+     },
+     "emph": [
+      "Newton's",
+      "Newtonov"
+     ],
+     "arrows": [
+      {
+       "x1": 0.5,
+       "y1": 0.48,
+       "x2": 0.5,
+       "y2": 0.75,
+       "color": "sky",
+       "flow": true,
+       "bend": 0.0
+      },
+      {
+       "x1": 0.5,
+       "y1": 0.38,
+       "x2": 0.5,
+       "y2": 0.2,
+       "color": "green",
+       "flow": true,
+       "bend": 0.0,
+       "at": 0.4
+      }
+     ]
+    },
+    {
+     "bg": "navy",
+     "items": [
+      {
+       "icon": "pipe",
+       "x": 0.5,
+       "y": 0.52,
+       "size": 0.24,
+       "move": "pop",
+       "color": "white"
+      }
+     ],
+     "text": {
+      "en": "At the same time, the air over the top really does speed up, and the pressure there drops.",
+      "sk": "Zároveň vzduch nad krídlom naozaj zrýchľuje a tlak tam klesá."
+     },
+     "emph": [
+      "drops.",
+      "klesne."
+     ],
+     "arrows": [
+      {
+       "x1": 0.12,
+       "y1": 0.44,
+       "x2": 0.88,
+       "y2": 0.44,
+       "color": "yellow",
+       "flow": true,
+       "bend": -0.12,
+       "label": {
+        "en": "low pressure",
+        "sk": "nízky tlak"
+       }
+      }
+     ]
+    },
+    {
+     "bg": "navy",
+     "items": [
+      {
+       "icon": "pipe",
+       "x": 0.5,
+       "y": 0.5,
+       "size": 0.24,
+       "move": "pop",
+       "color": "white"
+      }
+     ],
+     "text": {
+      "en": "Higher pressure below, lower pressure above. The wing gets pushed up.",
+      "sk": "Pod krídlom je vyšší tlak, nad ním nižší. Tento rozdiel tlačí krídlo hore."
+     },
+     "emph": [
+      "up.",
+      "hore."
+     ],
+     "arrows": [
+      {
+       "x1": 0.35,
+       "y1": 0.72,
+       "x2": 0.35,
+       "y2": 0.54,
+       "color": "green",
+       "flow": true,
+       "bend": 0.0
+      },
+      {
+       "x1": 0.5,
+       "y1": 0.74,
+       "x2": 0.5,
+       "y2": 0.54,
+       "color": "green",
+       "flow": true,
+       "bend": 0.0,
+       "at": 0.15
+      },
+      {
+       "x1": 0.65,
+       "y1": 0.72,
+       "x2": 0.65,
+       "y2": 0.54,
+       "color": "green",
+       "flow": true,
+       "bend": 0.0,
+       "at": 0.3
+      }
+     ]
+    },
+    {
+     "bg": "purple",
+     "items": [
+      {
+       "icon": "check",
+       "x": 0.36,
+       "y": 0.48,
+       "size": 0.2,
+       "move": "pop"
+      },
+      {
+       "icon": "check",
+       "x": 0.64,
+       "y": 0.48,
+       "size": 0.2,
+       "move": "pop",
+       "at": 0.3
+      }
+     ],
+     "text": {
+      "en": "NASA says both explanations are correct. They are two ways of describing the same thing.",
+      "sk": "Podľa NASA platia obe vysvetlenia. Sú to dva pohľady na tú istú vec."
+     },
+     "emph": [
+      "both",
+      "obe"
+     ],
+     "chip": {
+      "en": "NASA",
+      "sk": "NASA"
+     }
+    },
+    {
+     "bg": "sky",
+     "items": [
+      {
+       "icon": "plane",
+       "x": 0.5,
+       "y": 0.48,
+       "size": 0.32,
+       "move": "float"
+      }
+     ],
+     "text": {
+      "en": "For the A380, every square metre of wing holds up about six hundred eighty kilograms.",
+      "sk": "Pri A380 drží každý štvorcový meter krídla vo vzduchu asi 680 kilogramov."
+     },
+     "emph": [
+      "six",
+      "680"
+     ],
+     "stat": {
+      "en": "680 kg / m²",
+      "sk": "680 kg / m²"
+     },
+     "arrows": [
+      {
+       "x1": 0.5,
+       "y1": 0.7,
+       "x2": 0.5,
+       "y2": 0.56,
+       "color": "green",
+       "flow": true,
+       "bend": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Speed is everything",
+    "sk": "Rýchlosť je všetko"
+   },
+   "scenes": [
+    {
+     "bg": "navy",
+     "items": [
+      {
+       "icon": "pipe",
+       "x": 0.5,
+       "y": 0.5,
+       "size": 0.24,
+       "move": "pop",
+       "color": "white"
+      },
+      {
+       "icon": "cross",
+       "x": 0.8,
+       "y": 0.3,
+       "size": 0.12,
+       "move": "pop",
+       "at": 0.5
+      }
+     ],
+     "text": {
+      "en": "But a wing only lifts when air is rushing past it. No speed, no lift.",
+      "sk": "Lenže krídlo dvíha, len keď okolo neho prúdi vzduch. Bez rýchlosti nie je vztlak."
+     },
+     "emph": [
+      "speed,",
+      "rýchlosti"
+     ],
+     "chip": {
+      "en": "LIFT",
+      "sk": "VZTLAK"
+     }
+    },
+    {
+     "bg": "purple",
+     "items": [
+      {
+       "icon": "gear",
+       "x": 0.5,
+       "y": 0.5,
+       "size": 0.24,
+       "move": "pop",
+       "value": 0.6
+      }
+     ],
+     "text": {
+      "en": "And speed matters a lot. Lift grows with the square of the speed.",
+      "sk": "A na rýchlosti veľmi záleží. Vztlak rastie s druhou mocninou rýchlosti."
+     },
+     "emph": [
+      "square",
+      "mocninou"
+     ],
+     "stat": {
+      "en": "v²",
+      "sk": "v²"
+     }
+    },
+    {
+     "bg": "sky",
+     "items": [
+      {
+       "icon": "plane",
+       "x": 0.32,
+       "y": 0.6,
+       "size": 0.2,
+       "move": "left_to_right"
+      },
+      {
+       "icon": "check",
+       "x": 0.75,
+       "y": 0.32,
+       "size": 0.12,
+       "move": "pop",
+       "at": 0.5
+      }
+     ],
+     "text": {
+      "en": "Fly twice as fast, and you get four times the lift.",
+      "sk": "Keď letíš dvakrát rýchlejšie, máš štyrikrát väčší vztlak."
+     },
+     "emph": [
+      "four",
+      "štyrikrát"
+     ],
+     "stat": {
+      "en": "2× → 4×",
+      "sk": "2× → 4×"
+     }
+    },
+    {
+     "bg": "sand",
+     "items": [
+      {
+       "icon": "plane",
+       "x": 0.5,
+       "y": 0.66,
+       "size": 0.26,
+       "move": "left_to_right"
+      },
+      {
+       "icon": "clock",
+       "x": 0.82,
+       "y": 0.3,
+       "size": 0.12,
+       "move": "pop",
+       "at": 0.3
+      }
+     ],
+     "text": {
+      "en": "That is why heavy jets race down the runway. A loaded jumbo jet lifts off at around two hundred ninety kilometres an hour.",
+      "sk": "Preto sa ťažké lietadlá tak dlho rozbiehajú po dráhe. Naložený jumbo jet sa odlepí od zeme pri rýchlosti asi 290 kilometrov za hodinu."
+     },
+     "emph": [
+      "ninety",
+      "290"
+     ],
+     "stat": {
+      "en": "~290 km/h",
+      "sk": "~290 km/h"
+     },
+     "ground": 0.74,
+     "ground_color": "#3a3a3a"
+    },
+    {
+     "bg": "ocean",
+     "items": [
+      {
+       "icon": "pipe",
+       "x": 0.5,
+       "y": 0.5,
+       "size": 0.2,
+       "move": "grow",
+       "color": "white"
+      }
+     ],
+     "text": {
+      "en": "Lift also grows with the size of the wing. So for takeoff, the wing makes itself bigger.",
+      "sk": "Vztlak rastie aj s veľkosťou krídla. Pri štarte sa preto krídlo samo zväčší."
+     },
+     "emph": [
+      "bigger.",
+      "zväčší."
+     ]
+    },
+    {
+     "bg": "ocean",
+     "items": [
+      {
+       "icon": "pipe",
+       "x": 0.5,
+       "y": 0.5,
+       "size": 0.22,
+       "move": "pop",
+       "color": "white"
+      },
+      {
+       "icon": "gear",
+       "x": 0.2,
+       "y": 0.36,
+       "size": 0.1,
+       "move": "pop",
+       "at": 0.2
+      },
+      {
+       "icon": "gear",
+       "x": 0.8,
+       "y": 0.36,
+       "size": 0.1,
+       "move": "pop",
+       "at": 0.4
+      }
+     ],
+     "text": {
+      "en": "Flaps slide out at the back, slats at the front. The wing gets larger and more curved.",
+      "sk": "Vzadu sa vysunú klapky a vpredu ďalšie diely. Krídlo je zrazu väčšie a viac zakrivené."
+     },
+     "emph": [
+      "Flaps",
+      "klapky,"
+     ],
+     "arrows": [
+      {
+       "x1": 0.72,
+       "y1": 0.5,
+       "x2": 0.86,
+       "y2": 0.6,
+       "color": "yellow",
+       "flow": true,
+       "bend": 0.0
+      },
+      {
+       "x1": 0.28,
+       "y1": 0.5,
+       "x2": 0.16,
+       "y2": 0.58,
+       "color": "yellow",
+       "flow": true,
+       "bend": 0.0,
+       "at": 0.3
+      }
+     ]
+    },
+    {
+     "bg": "sky",
+     "items": [
+      {
+       "icon": "plane",
+       "x": 0.5,
+       "y": 0.5,
+       "size": 0.3,
+       "move": "float"
+      },
+      {
+       "icon": "person",
+       "x": 0.8,
+       "y": 0.62,
+       "size": 0.16,
+       "move": "pop",
+       "at": 0.3
+      }
+     ],
+     "text": {
+      "en": "From a window seat you can watch them move during takeoff.",
+      "sk": "Zo sedadla pri okne to pri štarte uvidíš na vlastné oči."
+     },
+     "emph": [
+      "window",
+      "okne"
+     ]
+    },
+    {
+     "bg": "lava",
+     "items": [
+      {
+       "icon": "pipe",
+       "x": 0.5,
+       "y": 0.5,
+       "size": 0.22,
+       "move": "pop",
+       "color": "white"
+      },
+      {
+       "icon": "warning",
+       "x": 0.8,
+       "y": 0.32,
+       "size": 0.12,
+       "move": "pop",
+       "at": 0.4
+      }
+     ],
+     "text": {
+      "en": "More lift at low speed. The price is more drag. So they fold back in after takeoff.",
+      "sk": "Viac vztlaku pri nízkej rýchlosti. Lenže aj väčší odpor vzduchu. Preto sa klapky po štarte zasunú."
+     },
+     "emph": [
+      "drag.",
+      "odpor"
+     ],
+     "arrows": [
+      {
+       "x1": 0.9,
+       "y1": 0.5,
+       "x2": 0.7,
+       "y2": 0.5,
+       "color": "red",
+       "flow": true,
+       "bend": 0.0
+      }
+     ]
+    },
+    {
+     "bg": "purple",
+     "items": [
+      {
+       "icon": "cloud",
+       "x": 0.5,
+       "y": 0.46,
+       "size": 0.26,
+       "move": "pop"
+      }
+     ],
+     "text": {
+      "en": "And there is a third thing in the lift formula: how thick the air is.",
+      "sk": "A vztlak závisí ešte od tretej veci: od toho, aký hustý je vzduch."
+     },
+     "emph": [
+      "thick",
+      "hustý"
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Up where the air is thin",
+    "sk": "Hore, kde je riedky vzduch"
+   },
+   "scenes": [
+    {
+     "bg": "night",
+     "items": [
+      {
+       "icon": "plane",
+       "x": 0.5,
+       "y": 0.52,
+       "size": 0.24,
+       "move": "float"
+      },
+      {
+       "icon": "mountain",
+       "x": 0.3,
+       "y": 0.84,
+       "size": 0.18,
+       "move": "pop"
+      },
+      {
+       "icon": "cloud",
+       "x": 0.74,
+       "y": 0.74,
+       "size": 0.12,
+       "move": "pop"
+      }
+     ],
+     "text": {
+      "en": "At eleven kilometres up, where big jets cruise, the air is thin.",
+      "sk": "Vo výške 11 kilometrov, kde lietajú veľké lietadlá, je vzduch riedky."
+     },
+     "emph": [
+      "thin.",
+      "riedky."
+     ],
+     "stat": {
+      "en": "11 km",
+      "sk": "11 km"
+     }
+    },
+    {
+     "bg": "navy",
+     "items": [
+      {
+       "icon": "cloud",
+       "x": 0.32,
+       "y": 0.5,
+       "size": 0.24,
+       "move": "pop"
+      },
+      {
+       "icon": "cloud",
+       "x": 0.7,
+       "y": 0.5,
+       "size": 0.12,
+       "move": "pop",
+       "at": 0.3,
+       "color": "grey"
+      }
+     ],
+     "text": {
+      "en": "It has less than a third of the density of air at sea level.",
+      "sk": "Má menej ako tretinu hustoty vzduchu pri hladine mora."
+     },
+     "emph": [
+      "third",
+      "tretinu"
+     ],
+     "stat": {
+      "en": "< 1/3",
+      "sk": "< 1/3"
+     }
+    },
+    {
+     "bg": "sky",
+     "items": [
+      {
+       "icon": "thermometer",
+       "x": 0.5,
+       "y": 0.5,
+       "size": 0.3,
+       "move": "pop",
+       "value": 0.5,
+       "value_to": 0.05,
+       "color": "blue"
+      }
+     ],
+     "text": {
+      "en": "And it is cold out there: about minus fifty six degrees Celsius.",
+      "sk": "A je tam zima: asi mínus 56 stupňov Celzia."
+     },
+     "emph": [
+      "cold",
+      "zima:"
+     ],
+     "stat": {
+      "en": "−56 °C",
+      "sk": "−56 °C"
+     }
+    },
+    {
+     "bg": "sky",
+     "items": [
+      {
+       "icon": "plane",
+       "x": 0.4,
+       "y": 0.5,
+       "size": 0.28,
+       "move": "left_to_right"
+      },
+      {
+       "icon": "water",
+       "x": 0.78,
+       "y": 0.66,
+       "size": 0.1,
+       "move": "pop",
+       "at": 0.4,
+       "value": 0.5,
+       "color": "orange"
+      }
+     ],
+     "text": {
+      "en": "Thin air pushes back less, so the plane can fly faster and burn less fuel.",
+      "sk": "V riedkom vzduchu je menší odpor, takže lietadlo letí rýchlejšie a spáli menej paliva."
+     },
+     "emph": [
+      "less",
+      "menej"
+     ],
+     "arrows": [
+      {
+       "x1": 0.9,
+       "y1": 0.42,
+       "x2": 0.72,
+       "y2": 0.42,
+       "color": "grey",
+       "flow": true,
+       "bend": 0.0,
+       "at": 0.2
+      }
+     ]
+    },
+    {
+     "bg": "navy",
+     "items": [
+      {
+       "icon": "plane",
+       "x": 0.5,
+       "y": 0.5,
+       "size": 0.3,
+       "move": "left_to_right"
+      }
+     ],
+     "text": {
+      "en": "But thin air also gives less lift. The fix is speed. The A380 cruises at about nine hundred kilometres an hour.",
+      "sk": "Lenže riedky vzduch dáva aj menší vztlak. Riešením je rýchlosť. A380 letí asi 900 kilometrov za hodinu."
+     },
+     "emph": [
+      "speed.",
+      "rýchlosť."
+     ],
+     "stat": {
+      "en": "~900 km/h",
+      "sk": "~900 km/h"
+     }
+    },
+    {
+     "bg": "sky",
+     "items": [
+      {
+       "icon": "plane",
+       "x": 0.5,
+       "y": 0.56,
+       "size": 0.26,
+       "move": "rise"
+      },
+      {
+       "icon": "water",
+       "x": 0.2,
+       "y": 0.7,
+       "size": 0.1,
+       "move": "pop",
+       "value": 0.9,
+       "value_to": 0.3,
+       "color": "orange"
+      }
+     ],
+     "text": {
+      "en": "Every hour, it burns fuel and gets lighter. So on long flights, pilots often climb higher along the way.",
+      "sk": "Každú hodinu spáli kopu paliva a je ľahšie. Pri dlhých letoch preto piloti cestou často vyletia vyššie."
+     },
+     "emph": [
+      "lighter.",
+      "ľahšie."
+     ]
+    },
+    {
+     "bg": "green",
+     "items": [
+      {
+       "icon": "pipe",
+       "x": 0.3,
+       "y": 0.5,
+       "size": 0.14,
+       "move": "pop",
+       "color": "white"
+      },
+      {
+       "icon": "clock",
+       "x": 0.5,
+       "y": 0.5,
+       "size": 0.14,
+       "move": "pop",
+       "at": 0.2
+      },
+      {
+       "icon": "cloud",
+       "x": 0.72,
+       "y": 0.5,
+       "size": 0.14,
+       "move": "pop",
+       "at": 0.4
+      }
+     ],
+     "text": {
+      "en": "Wing, speed and air. As long as all three are there, a machine of five hundred seventy five tonnes stays up.",
+      "sk": "Krídlo, rýchlosť a vzduch. Kým sú tam všetky tri, aj stroj s hmotnosťou 575 ton zostane vo vzduchu."
+     },
+     "emph": [
+      "three",
+      "tri,"
+     ]
+    },
+    {
+     "bg": "lava",
+     "items": [
+      {
+       "icon": "plane",
+       "x": 0.5,
+       "y": 0.5,
+       "size": 0.3,
+       "move": "shake"
+      },
+      {
+       "icon": "question",
+       "x": 0.8,
+       "y": 0.28,
+       "size": 0.13,
+       "move": "pop",
+       "at": 0.4
+      }
+     ],
+     "text": {
+      "en": "So what happens if the engines stop?",
+      "sk": "Čo sa teda stane, keď motory zhasnú?"
+     },
+     "emph": [
+      "stop?",
+      "zhasnú?"
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "The night all four engines stopped",
+    "sk": "Noc, keď zhasli všetky motory"
+   },
+   "scenes": [
+    {
+     "bg": "night",
+     "items": [
+      {
+       "icon": "plane",
+       "x": 0.5,
+       "y": 0.45,
+       "size": 0.28,
+       "move": "left_to_right"
+      },
+      {
+       "icon": "moon",
+       "x": 0.82,
+       "y": 0.22,
+       "size": 0.1,
+       "move": "pop"
+      }
+     ],
+     "text": {
+      "en": "June the twenty fourth, 1982. A British Airways Boeing 747 was flying through the night over Indonesia.",
+      "sk": "Dvadsiateho štvrtého júna 1982 letel v noci nad Indonéziou Boeing 747 spoločnosti British Airways."
+     },
+     "emph": [
+      "Indonesia.",
+      "Indonéziou"
+     ],
+     "stat": {
+      "en": "24. 6. 1982",
+      "sk": "24. 6. 1982"
+     }
+    },
+    {
+     "bg": "night",
+     "items": [
+      {
+       "icon": "people",
+       "x": 0.5,
+       "y": 0.72,
+       "size": 0.18,
+       "move": "pop",
+       "value": 7
+      }
+     ],
+     "text": {
+      "en": "On board: two hundred sixty three people, eleven kilometres up.",
+      "sk": "Letel vo výške 11 kilometrov a na palube mal 263 ľudí."
+     },
+     "emph": [
+      "sixty",
+      "263"
+     ],
+     "stat": {
+      "en": "263",
+      "sk": "263"
+     }
+    },
+    {
+     "bg": "purple",
+     "items": [
+      {
+       "icon": "bulb",
+       "x": 0.5,
+       "y": 0.44,
+       "size": 0.24,
+       "move": "pop",
+       "color": "sky"
+      }
+     ],
+     "text": {
+      "en": "Then strange things began. A glowing light danced across the windscreen.",
+      "sk": "Potom sa začali diať čudné veci. Po prednom skle tancovalo žiarivé svetlo."
+     },
+     "emph": [
+      "glowing",
+      "žiarivé"
+     ]
+    },
+    {
+     "bg": "night",
+     "items": [
+      {
+       "icon": "smoke",
+       "x": 0.5,
+       "y": 0.6,
+       "size": 0.3,
+       "move": "rise"
+      },
+      {
+       "icon": "people",
+       "x": 0.5,
+       "y": 0.72,
+       "size": 0.2,
+       "move": "pop",
+       "value": 5
+      }
+     ],
+     "text": {
+      "en": "Smoke drifted into the cabin. It smelled of sulphur.",
+      "sk": "Do kabíny sa dostal dym. Páchol po síre."
+     },
+     "emph": [
+      "sulphur.",
+      "síre."
+     ]
+    },
+    {
+     "bg": "lava",
+     "items": [
+      {
+       "icon": "plane",
+       "x": 0.5,
+       "y": 0.48,
+       "size": 0.3,
+       "move": "shake"
+      },
+      {
+       "icon": "cross",
+       "x": 0.78,
+       "y": 0.6,
+       "size": 0.11,
+       "move": "pop",
+       "at": 0.6
+      }
+     ],
+     "text": {
+      "en": "Then, one after another, all four engines stopped.",
+      "sk": "A potom jeden po druhom zhasli všetky štyri motory."
+     },
+     "emph": [
+      "four",
+      "štyri"
+     ],
+     "stat": {
+      "en": "0 / 4",
+      "sk": "0 / 4"
+     }
+    },
+    {
+     "bg": "night",
+     "items": [
+      {
+       "icon": "person",
+       "x": 0.5,
+       "y": 0.64,
+       "size": 0.32,
+       "move": "pop",
+       "value": "man"
+      }
+     ],
+     "text": {
+      "en": "The captain, Eric Moody, told the passengers: 'We have a small problem. All four engines have stopped.'",
+      "sk": "Kapitán Eric Moody to oznámil cestujúcim: „Máme malý problém. Všetky štyri motory sa zastavili.“"
+     },
+     "emph": [
+      "small",
+      "malý"
+     ]
+    },
+    {
+     "bg": "sky",
+     "items": [
+      {
+       "icon": "plane",
+       "x": 0.5,
+       "y": 0.4,
+       "size": 0.26,
+       "move": "sink"
+      }
+     ],
+     "text": {
+      "en": "But the plane did not drop like a stone. It glided.",
+      "sk": "Lietadlo však nepadalo ako kameň. Plachtilo."
+     },
+     "emph": [
+      "glided.",
+      "Plachtilo."
+     ],
+     "arrows": [
+      {
+       "x1": 0.25,
+       "y1": 0.3,
+       "x2": 0.8,
+       "y2": 0.65,
+       "color": "sky",
+       "flow": false,
+       "bend": 0.05
+      }
+     ]
+    },
+    {
+     "bg": "ocean",
+     "items": [
+      {
+       "icon": "plane",
+       "x": 0.5,
+       "y": 0.45,
+       "size": 0.26,
+       "move": "sink"
+      }
+     ],
+     "text": {
+      "en": "Remember: lift needs speed, not engines. Nose slightly down, the jet traded height for speed.",
+      "sk": "Pamätáš? Vztlak potrebuje rýchlosť, nie motory. Piloti sklonili nos mierne dole a lietadlo menilo výšku na rýchlosť."
+     },
+     "emph": [
+      "height",
+      "výšku"
+     ]
+    },
+    {
+     "bg": "navy",
+     "items": [
+      {
+       "icon": "plane",
+       "x": 0.3,
+       "y": 0.32,
+       "size": 0.18,
+       "move": "pop"
+      },
+      {
+       "icon": "clock",
+       "x": 0.75,
+       "y": 0.34,
+       "size": 0.14,
+       "move": "pop",
+       "at": 0.3
+      }
+     ],
+     "text": {
+      "en": "The crew worked out they could glide for about twenty three minutes. About one hundred sixty nine kilometres.",
+      "sk": "Posádka vyrátala, že lietadlo dokáže plachtiť asi 23 minút a preletieť asi 169 kilometrov."
+     },
+     "emph": [
+      "twenty",
+      "23"
+     ],
+     "stat": {
+      "en": "169 km",
+      "sk": "169 km"
+     },
+     "arrows": [
+      {
+       "x1": 0.38,
+       "y1": 0.36,
+       "x2": 0.9,
+       "y2": 0.72,
+       "color": "yellow",
+       "flow": false,
+       "bend": 0.0,
+       "at": 0.4
+      }
+     ]
+    },
+    {
+     "bg": "sky",
+     "items": [
+      {
+       "icon": "plane",
+       "x": 0.25,
+       "y": 0.32,
+       "size": 0.16,
+       "move": "pop"
+      }
+     ],
+     "text": {
+      "en": "That is about fifteen kilometres forward for every kilometre down.",
+      "sk": "To je asi 15 kilometrov dopredu na každý kilometer dole."
+     },
+     "emph": [
+      "fifteen",
+      "15"
+     ],
+     "stat": {
+      "en": "15 : 1",
+      "sk": "15 : 1"
+     },
+     "arrows": [
+      {
+       "x1": 0.32,
+       "y1": 0.36,
+       "x2": 0.88,
+       "y2": 0.62,
+       "color": "green",
+       "flow": false,
+       "bend": 0.0
+      }
+     ]
+    },
+    {
+     "bg": "night",
+     "items": [
+      {
+       "icon": "volcano",
+       "x": 0.36,
+       "y": 0.7,
+       "size": 0.32,
+       "move": "pop"
+      },
+      {
+       "icon": "smoke",
+       "x": 0.36,
+       "y": 0.42,
+       "size": 0.3,
+       "move": "rise"
+      },
+      {
+       "icon": "plane",
+       "x": 0.72,
+       "y": 0.3,
+       "size": 0.16,
+       "move": "pop",
+       "at": 0.4
+      }
+     ],
+     "text": {
+      "en": "The cause was a volcano. Mount Galunggung on Java was erupting, and the plane had flown into its ash cloud.",
+      "sk": "Na vine bola sopka Galunggung na ostrove Jáva. Lietadlo vletelo do oblaku popola, ktorý chrlila."
+     },
+     "emph": [
+      "volcano.",
+      "sopka."
+     ],
+     "chip": {
+      "en": "Galunggung",
+      "sk": "Galunggung"
+     }
+    },
+    {
+     "bg": "lava",
+     "items": [
+      {
+       "icon": "fire",
+       "x": 0.5,
+       "y": 0.58,
+       "size": 0.3,
+       "move": "pop"
+      },
+      {
+       "icon": "smoke",
+       "x": 0.5,
+       "y": 0.4,
+       "size": 0.2,
+       "move": "rise",
+       "at": 0.3
+      }
+     ],
+     "text": {
+      "en": "Inside the hot engines, the ash melted and choked them.",
+      "sk": "Popol sa v horúcich motoroch roztopil a zastavil ich."
+     },
+     "emph": [
+      "melted",
+      "roztopil"
+     ]
+    },
+    {
+     "bg": "sky",
+     "items": [
+      {
+       "icon": "plane",
+       "x": 0.5,
+       "y": 0.5,
+       "size": 0.26,
+       "move": "float"
+      },
+      {
+       "icon": "fire",
+       "x": 0.28,
+       "y": 0.58,
+       "size": 0.06,
+       "move": "pop",
+       "at": 0.4
+      }
+     ],
+     "text": {
+      "en": "After about thirteen minutes of gliding, around four kilometres up, engine number four started again.",
+      "sk": "Asi po trinástich minútach plachtenia, vo výške okolo štyroch kilometrov, znova naskočil motor číslo štyri."
+     },
+     "emph": [
+      "again.",
+      "znova"
+     ],
+     "stat": {
+      "en": "~4 km",
+      "sk": "~4 km"
+     }
+    },
+    {
+     "bg": "sky",
+     "items": [
+      {
+       "icon": "plane",
+       "x": 0.5,
+       "y": 0.5,
+       "size": 0.28,
+       "move": "float"
+      },
+      {
+       "icon": "check",
+       "x": 0.5,
+       "y": 0.22,
+       "size": 0.12,
+       "move": "pop",
+       "at": 0.5
+      }
+     ],
+     "text": {
+      "en": "Then the others followed.",
+      "sk": "Potom naskočili aj ostatné."
+     },
+     "emph": [
+      "others",
+      "ostatné."
+     ]
+    },
+    {
+     "bg": "night",
+     "items": [
+      {
+       "icon": "city",
+       "x": 0.5,
+       "y": 0.68,
+       "size": 0.3,
+       "move": "pop"
+      },
+      {
+       "icon": "plane",
+       "x": 0.4,
+       "y": 0.4,
+       "size": 0.2,
+       "move": "sink"
+      }
+     ],
+     "text": {
+      "en": "The ash had scratched the windscreen so badly that the pilots could barely see out as they landed in Jakarta.",
+      "sk": "Popol predné sklo tak poškriabal, že piloti pri pristávaní v Jakarte takmer nevideli von."
+     },
+     "emph": [
+      "barely",
+      "takmer"
+     ],
+     "chip": {
+      "en": "Jakarta",
+      "sk": "Jakarta"
+     }
+    },
+    {
+     "bg": "green",
+     "items": [
+      {
+       "icon": "people",
+       "x": 0.5,
+       "y": 0.72,
+       "size": 0.18,
+       "move": "pop",
+       "value": 7
+      },
+      {
+       "icon": "check",
+       "x": 0.76,
+       "y": 0.52,
+       "size": 0.11,
+       "move": "pop",
+       "at": 0.4
+      }
+     ],
+     "text": {
+      "en": "Everyone on board survived.",
+      "sk": "Všetci na palube prežili."
+     },
+     "emph": [
+      "survived.",
+      "prežili."
+     ],
+     "stat": {
+      "en": "263 / 263",
+      "sk": "263 / 263"
+     }
+    },
+    {
+     "bg": "sky",
+     "items": [
+      {
+       "icon": "plane",
+       "x": 0.5,
+       "y": 0.5,
+       "size": 0.32,
+       "move": "float"
+      }
+     ],
+     "text": {
+      "en": "With no engines, the 747 still had wings, speed and air. That was enough to glide.",
+      "sk": "Aj bez motorov mal Boeing stále krídla, rýchlosť a vzduch. To stačilo na plachtenie."
+     },
+     "emph": [
+      "enough",
+      "stačilo"
+     ]
+    },
+    {
+     "bg": "sky",
+     "items": [
+      {
+       "icon": "plane",
+       "x": 0.5,
+       "y": 0.48,
+       "size": 0.34,
+       "move": "float"
+      },
+      {
+       "icon": "cloud",
+       "x": 0.2,
+       "y": 0.3,
+       "size": 0.12,
+       "move": "float"
+      },
+      {
+       "icon": "cloud",
+       "x": 0.82,
+       "y": 0.68,
+       "size": 0.1,
+       "move": "float"
+      }
+     ],
+     "text": {
+      "en": "So the engines don't hold a plane up. They just keep it moving fast enough for the wings to do it.",
+      "sk": "Motory teda lietadlo vo vzduchu nedržia. Len ho ženú dopredu dosť rýchlo, aby ho udržali krídla."
+     },
+     "emph": [
+      "wings",
+      "krídla."
+     ]
+    }
+   ]
+  }
+ ],
+ "subscribe": {
+  "en": "Quick thing: if you like finding out how giant machines really work, hit subscribe. A new one comes every week, and it would be a shame to miss it.",
+  "sk": "Rýchlo jedna vec: ak ťa baví zisťovať, ako naozaj fungujú obrovské stroje, daj odber. Každý týždeň pribudne nové video a bola by škoda, keby ti ušlo."
+ },
+ "ending": {
+  "en": "Have you ever watched the wing during takeoff? What did you notice?",
+  "sk": "Pozeral si sa už niekedy pri štarte z okna na krídlo? Čo si si všimol?"
+ },
+ "post": {
+  "en": {
+   "title": "How a 575-Tonne Plane Stays in the Air (Not the Engines)",
+   "description": "The Airbus A380 can weigh 575 tonnes, and its engines push with less than a quarter of that. So what holds it up? Why the 'equal transit' explanation from school is wrong, what wings really do to the air, why speed and thin air matter, and the night in 1982 when a Boeing 747 lost all four engines over Indonesia and glided.",
+   "sources": [
+    "Airbus – A380 Facts and Figures (2022) – https://www.airbus.com/sites/g/files/jlcbta136/files/2022-01/EN-Airbus-A380-Facts-and-Figures-January-2022.pdf",
+    "NASA Glenn – Bernoulli and Newton – https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/bernoulli-and-newton",
+    "NASA Glenn – Incorrect Lift Theory (equal transit) – https://www.grc.nasa.gov/WWW/K-12/VirtualAero/BottleRocket/airplane/wrong1.html",
+    "NASA Glenn – The Lift Equation – https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/lift-equation",
+    "NASA Glenn – Flaps and Slats – https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/flaps-and-slats",
+    "Embry-Riddle – International Standard Atmosphere – https://eaglepubs.erau.edu/introductiontoaerospaceflightvehicles/chapter/international-standard-atmosphere-isa/",
+    "Military & Aerospace Electronics – Why commercial aircraft cruise around 35,000 feet – https://www.militaryaerospace.com/commercial-aerospace/article/55399427/why-commercial-aircraft-cruise-around-35000-feet",
+    "Guinness World Records – Longest glide by a jumbo jet caused by volcanic ash – https://www.guinnessworldrecords.com/world-records/106678-longest-glide-by-a-jumbo-jet-caused-by-volcanic-ash",
+    "Geological Society – Flight 9 – https://geolsoc.org.uk/flight9",
+    "British Airways Flight 009 – https://en.wikipedia.org/wiki/British_Airways_Flight_009"
+   ],
+   "hashtags": "#aviation #airbusa380 #physics #howitworks",
+   "social": "A 575-tonne plane, and its engines push with less than a quarter of that. So what holds it up? Not what you learned at school."
+  },
+  "sk": {
+   "title": "Ako sa 575-tonové lietadlo udrží vo vzduchu (nie motormi)",
+   "description": "Airbus A380 môže vážiť 575 ton a jeho motory tlačia silou, ktorá nie je ani štvrtina tejto váhy. Čo ho teda drží hore? Prečo je školské vysvetlenie o „rovnakom čase“ zlé, čo krídla naozaj robia so vzduchom, prečo záleží na rýchlosti a riedkom vzduchu, a noc v roku 1982, keď Boeing 747 nad Indonéziou stratil všetky štyri motory a plachtil.",
+   "sources": [
+    "Airbus – A380 Facts and Figures (2022) – https://www.airbus.com/sites/g/files/jlcbta136/files/2022-01/EN-Airbus-A380-Facts-and-Figures-January-2022.pdf",
+    "NASA Glenn – Bernoulli a Newton – https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/bernoulli-and-newton",
+    "NASA Glenn – chybná teória vztlaku – https://www.grc.nasa.gov/WWW/K-12/VirtualAero/BottleRocket/airplane/wrong1.html",
+    "NASA Glenn – vzorec pre vztlak – https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/lift-equation",
+    "NASA Glenn – klapky a sloty – https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/flaps-and-slats",
+    "Guinness World Records – najdlhšie plachtenie jumbo jetu – https://www.guinnessworldrecords.com/world-records/106678-longest-glide-by-a-jumbo-jet-caused-by-volcanic-ash",
+    "Geological Society – Flight 9 – https://geolsoc.org.uk/flight9"
+   ],
+   "hashtags": "#lietadla #zaujimavosti #fyzika #akotofunguje",
+   "social": "Lietadlo s hmotnosťou 575 ton a jeho motory tlačia silou, ktorá nie je ani štvrtina tejto váhy. Čo ho drží hore? Nie to, čo si sa učil v škole."
+  }
+ }
+}
