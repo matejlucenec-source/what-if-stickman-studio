@@ -1,8 +1,10 @@
 name: Nori Short (Get New Infos EN + Naučíme sa SK) -> Telegram
 on:
+  schedule:
+    - cron: "23 14 * * *"   # 15:23 Bratislava, only when an unused episode exists
   workflow_dispatch:
     inputs:
-      slug: {description: "video slug in nori/videos (<slug>_en, <slug>_sk)", required: true, default: flushort}
+      slug: {description: "video slug in nori/videos (<slug>_en, <slug>_sk); empty = next unused", required: false, default: ""}
       send: {description: "yes = send to Telegram", required: false, default: "yes"}
 concurrency: nori
 permissions:
@@ -22,6 +24,11 @@ jobs:
       TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
     steps:
       - uses: actions/checkout@v4
+      - name: Pick the episode
+        run: |
+          S="${{ inputs.slug }}"
+          if [ -z "$S" ]; then touch nori/done.txt; S=$(ls nori/videos | sed -n 's/_en$//p' | sort | while read x; do grep -qx "$x" nori/done.txt || { echo $x; break; }; done); fi
+          if [ -z "$S" ]; then echo "no unused Nori episode"; echo "SLUG=" >> $GITHUB_ENV; else echo "SLUG=$S" >> $GITHUB_ENV; fi
       - uses: actions/cache@v4
         with: {path: ~/.cache/whisper, key: whisper-small-base}
       - name: Setup
@@ -33,7 +40,7 @@ jobs:
           mkdir -p ~/.config/kreslene && printf '%s' "$GOOGLE_TTS_KEY" > ~/.config/kreslene/google_tts_key && printf '%s' "$GEMINI_API_KEY" > ~/.config/kreslene/gemini_api_key
       - name: Voice + render
         run: |
-          cd nori; S=${{ inputs.slug }}; mkdir -p ../out
+          [ -n "$SLUG" ] || exit 0; cd nori; S=$SLUG; mkdir -p ../out
           for L in en sk; do
             P=videos/${S}_$L
             python3 voice.py $P --lang $L
@@ -46,8 +53,10 @@ jobs:
           done
           cd ../nowmation && python3 thumbai.py dir ../out || true
       - name: Telegram
-        if: inputs.send == 'yes'
-        run: cd nowmation && python3 telegram_send.py ../out ${{ inputs.slug }} "Get New Infos" "Naučíme sa"
+        if: env.SLUG != '' && (github.event_name == 'schedule' || inputs.send == 'yes')
+        run: |
+          cd nowmation && python3 telegram_send.py ../out $SLUG "Get New Infos" "Naučíme sa"
+          cd .. && echo $SLUG >> nori/done.txt && git add nori/done.txt && git -c user.name=nowmation-bot -c user.email=bot@users.noreply.github.com commit -qm "nori: $SLUG sent" && for i in 1 2 3; do git pull -q --rebase && git push -q && break; done
       - name: Review stills to the preview branch
         if: always()
         run: |
