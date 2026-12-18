@@ -2,6 +2,8 @@ name: nowMation + Príbehobox (daily, EN + SK)
 on:
   schedule:
     - cron: "7 6 * * *"        # 7:07 Zurich (winter)
+    - cron: "15 8 * * *"     # backup: GitHub sometimes drops/delays cron runs
+    - cron: "15 11 * * *"     # backup: GitHub sometimes drops/delays cron runs
   workflow_dispatch:
     inputs:
       story:
@@ -16,7 +18,20 @@ permissions:
   contents: write
 concurrency: nowmation
 jobs:
+  gate:
+    runs-on: ubuntu-latest
+    outputs: {run: "${{ steps.g.outputs.run }}"}
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 60}
+      - id: g
+        run: |
+          TODAY=$(TZ=Europe/Zurich date +%F)
+          MADE=$(git log --since="$TODAY 00:00 +0100" --grep="nowMation:" --format=%h | head -1)
+          if [ "${{ github.event_name }}" = "schedule" ] && [ -n "$MADE" ]; then echo "run=no" >> "$GITHUB_OUTPUT"; echo "already made today ($MADE)"; else echo "run=yes" >> "$GITHUB_OUTPUT"; fi
   make:
+    needs: gate
+    if: needs.gate.outputs.run == 'yes'
     runs-on: ubuntu-latest
     timeout-minutes: 40
     env:
