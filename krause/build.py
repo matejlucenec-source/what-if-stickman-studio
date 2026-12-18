@@ -76,7 +76,7 @@ def split(a, n):
         if quiet[k]:
             j = k
             while j < len(quiet) and quiet[j]: j += 1
-            if (j - k) * .02 >= 0.55 and k > 0 and j < len(quiet): runs.append((j - k, k, j))
+            if (j - k) * .02 >= 0.3 and k > 0 and j < len(quiet): runs.append((j - k, k, j))
             k = j
         else: k += 1
     if len(runs) < n - 1: return None
