@@ -1,0 +1,293 @@
+{
+ "slug": "the_cracked_pot",
+ "mood": "warm",
+ "thumb_scene": 6,
+ "thumb_text": {
+  "en": "The Broken Pot Had a Secret",
+  "sk": "Rozbitý hrniec mal tajomstvo"
+ },
+ "scenes": [
+  {
+   "bg": "dusk",
+   "props": [
+    {
+     "kind": "well",
+     "x": 0.8
+    },
+    {
+     "kind": "bucket",
+     "x": 0.2
+    }
+   ],
+   "actors": [
+    {
+     "kind": "farmer",
+     "x": 0.5,
+     "face": 1,
+     "pose": "stand",
+     "scale": 1.0
+    }
+   ],
+   "text": {
+    "en": "An old farmer carried water every morning with two heavy pots.",
+    "sk": "Starý roľník každé ráno nosil vodu pomocou dvoch veľkých nádob."
+   },
+   "emph": [
+    "two",
+    "dvoch"
+   ],
+   "cam": {}
+  },
+  {
+   "bg": "day",
+   "props": [
+    {
+     "kind": "well",
+     "x": 0.8
+    },
+    {
+     "kind": "bucket",
+     "x": 0.2
+    }
+   ],
+   "actors": [
+    {
+     "kind": "farmer",
+     "x": 0.5,
+     "face": 1,
+     "pose": "carry",
+     "scale": 1.0
+    }
+   ],
+   "text": {
+    "en": "One pot was perfect. The other had a crack and leaked along the path.",
+    "sk": "Jedna nádoba bola dokonalá. Druhá mala prasklinu a cestou z nej unikala voda."
+   },
+   "emph": [
+    "crack",
+    "prasklinu"
+   ],
+   "cam": {}
+  },
+  {
+   "bg": "day",
+   "props": [
+    {
+     "kind": "tree",
+     "x": 0.75
+    }
+   ],
+   "actors": [
+    {
+     "kind": "farmer",
+     "x": 0.5,
+     "face": 1,
+     "pose": "carry",
+     "scale": 1.0
+    }
+   ],
+   "text": {
+    "en": "Every evening, the perfect pot delivered a full load. The cracked one delivered half.",
+    "sk": "Večer priniesla dokonalá nádoba plné vedro. Tá prasknutá iba polovicu."
+   },
+   "emph": [
+    "half.",
+    "polovicu."
+   ],
+   "cam": {}
+  },
+  {
+   "bg": "dusk",
+   "actors": [
+    {
+     "kind": "farmer",
+     "x": 0.5,
+     "face": -1,
+     "pose": "think",
+     "scale": 1.0
+    }
+   ],
+   "text": {
+    "en": "The cracked pot became ashamed and finally apologized for its uselessness.",
+    "sk": "Prasknutá nádoba sa začala hanbiť a napokon sa ospravedlnila za svoju neschopnosť."
+   },
+   "emph": [
+    "ashamed",
+    "hanbiť"
+   ],
+   "props": [],
+   "cam": {}
+  },
+  {
+   "bg": "day",
+   "props": [
+    {
+     "kind": "tree",
+     "x": 0.3
+    },
+    {
+     "kind": "tree",
+     "x": 0.7
+    }
+   ],
+   "actors": [
+    {
+     "kind": "farmer",
+     "x": 0.5,
+     "face": 1,
+     "pose": "point",
+     "scale": 1.0
+    }
+   ],
+   "text": {
+    "en": "The farmer asked it to look carefully at the path on their next journey.",
+    "sk": "Roľník ju požiadal, aby si počas ďalšej cesty pozorne všímala cestu."
+   },
+   "emph": [
+    "carefully",
+    "pozorne"
+   ],
+   "cam": {}
+  },
+  {
+   "bg": "day",
+   "props": [
+    {
+     "kind": "tree",
+     "x": 0.2
+    },
+    {
+     "kind": "tree",
+     "x": 0.4
+    },
+    {
+     "kind": "tree",
+     "x": 0.7
+    }
+   ],
+   "actors": [
+    {
+     "kind": "farmer",
+     "x": 0.5,
+     "face": 1,
+     "pose": "carry",
+     "scale": 1.0
+    }
+   ],
+   "cam": {
+    "close": "farmer"
+   },
+   "text": {
+    "en": "Along its side of the road, beautiful flowers had grown from every drop.",
+    "sk": "Na jej strane cesty vyrástli z každej kvapky nádherné kvety."
+   },
+   "emph": [
+    "flowers",
+    "kvety."
+   ]
+  },
+  {
+   "bg": "dusk",
+   "props": [
+    {
+     "kind": "tree",
+     "x": 0.2
+    },
+    {
+     "kind": "tree",
+     "x": 0.4
+    },
+    {
+     "kind": "tree",
+     "x": 0.7
+    }
+   ],
+   "actors": [
+    {
+     "kind": "farmer",
+     "x": 0.5,
+     "face": 1,
+     "pose": "joy",
+     "scale": 1.0
+    }
+   ],
+   "text": {
+    "en": "The farmer explained that he had planted seeds there because he knew about the crack.",
+    "sk": "Roľník vysvetlil, že tam zasadil semienka, pretože o praskline vedel."
+   },
+   "emph": [
+    "seeds",
+    "semienka,"
+   ],
+   "cam": {}
+  },
+  {
+   "bg": "night",
+   "actors": [
+    {
+     "kind": "man",
+     "x": 0.35,
+     "face": 1,
+     "pose": "sad",
+     "scale": 1.0
+    },
+    {
+     "kind": "woman",
+     "x": 0.7,
+     "face": -1,
+     "pose": "think",
+     "scale": 1.0
+    }
+   ],
+   "text": {
+    "en": "Today, people hide every imperfection online, believing that only flawless lives deserve admiration.",
+    "sk": "Dnes ľudia na internete skrývajú každú nedokonalosť, akoby obdivovali iba bezchybné životy."
+   },
+   "emph": [
+    "flawless",
+    "bezchybné"
+   ],
+   "props": [],
+   "cam": {}
+  },
+  {
+   "bg": "night",
+   "actors": [
+    {
+     "kind": "farmer",
+     "x": 0.5,
+     "face": 1,
+     "pose": "joy",
+     "scale": 1.0
+    }
+   ],
+   "text": {
+    "en": "The cracked pot stopped apologizing. Its weakness had quietly made the road beautiful.",
+    "sk": "Prasknutá nádoba sa prestala ospravedlňovať. Práve jej slabosť potichu skrášlila celú cestu."
+   },
+   "emph": [
+    "beautiful.",
+    "skrášlila"
+   ],
+   "props": [],
+   "cam": {}
+  }
+ ],
+ "ending": {
+  "en": "What weakness of yours has unexpectedly helped someone else? Tell me in the comments.",
+  "sk": "Ktorá tvoja slabosť nakoniec nečakane niekomu pomohla? Napíš to do komentárov."
+ },
+ "post": {
+  "en": {
+   "title": "The Broken Pot Was Never Useless",
+   "description": "A touching traditional Indian story about imperfection and hidden purpose. What part of yourself have you been trying to hide?",
+   "hashtags": "#crackedpot #indianfolktale #selfworth #wisdom #shorts"
+  },
+  "sk": {
+   "title": "Prasknutý hrniec nebol nikdy zbytočný",
+   "description": "Príbeh o nedokonalosti, ktorá mala svoj vlastný zmysel. Čo na sebe sa snažíš pred ostatnými skrývať?",
+   "hashtags": "#prasknutyhrniec #indickybaj #sebahodnota #mudrost #shorts"
+  }
+ },
+ "topic_id": "bank:the_cracked_pot"
+}
