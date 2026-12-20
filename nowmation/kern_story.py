@@ -63,7 +63,10 @@ def buckley(total, seed, SR, want=None):
         p = '/tmp/' + url.rsplit('/', 1)[1]
         try:
             if not os.path.exists(p):
-                open(p, 'wb').write(urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'}), timeout=90).read())
+                hd = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/124.0 Safari/537.36',
+                      'Accept': '*/*', 'Referer': 'https://www.scottbuckley.com.au/library/'}
+                data = urllib.request.urlopen(urllib.request.Request(url, headers=hd), timeout=90).read()
+                open(p + '.part', 'wb').write(data); os.replace(p + '.part', p)
             raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', p, '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout
             a = np.frombuffer(raw, np.float32).copy(); a /= max(1e-6, np.abs(a).max())
             n = int(total * SR)
