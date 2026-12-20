@@ -28,7 +28,7 @@ SOURCES_EN = """Sources: SME / The Slovak Spectator (life sentence 10 Nov 2009, 
 Scenes marked WHAT IF are imagined; FACT scenes come from court rulings and the press. Characters are cartoons, not likenesses of real people."""
 
 # ------------------------------------------------------------------ SHORT (9:16, SK + EN)
-short = dict(slug='cernak_bufet', langs=['sk', 'en'], music='Uprising', cover_scene=5, cover_u=0.5,
+short = dict(slug='cernak_bufet', thumb='short_a', langs=['sk', 'en'], music='Uprising', cover_scene=5, cover_u=0.5,
   cover={'sk': '„pred nami.“|zaplatíš?', 'en': '"from us."|do you pay?'},
   cover_frame=dict(sk='', en='', set='bufet', actors=[thug(0.42, face=1, s=1.25, sunglasses=True, chain=True, talk=0.4, hold='envelope', arms='out'), ty(0.82, face=-1, apron=True, mood='scared')]),
   scenes=[
@@ -147,7 +147,7 @@ A('Keby ho pustili, bol by prvý doživotne odsúdený na Slovensku, ktorý by s
 A('Tento mesiac oslávil šesťdesiatku. Vo väzení.', tag=F, set='cell', actors=[boss(0.45, face=1, hair_col='#b0b0b0', top='#5b6770', tie=None, mood='sad')], props=[dict(type='bars', x=0, y=0, front=True)], tone='quiet')
 A('A ty? Ty máš dnes vyše päťdesiat. Bufet už dávno nemáš.', tag=H_, set='square', actors=[ty(0.5, face=1, hair_col='#9a9a9a', mood='normal', look=(0.2, -0.3))], tone='personal, nostalgic')
 A('Ale na tú prvú obálku nezabudneš nikdy.', tag=H_, set='square', actors=[ty(0.5, face=1, hair_col='#9a9a9a', mood='sad', hold='envelope', arms='out')], tone='slow, emotional')
-long = dict(slug='cernak_dlhe', langs=['sk'], fmt='long', music='Uprising', cover_scene=17, cover_u=0.5, scenes=L,
+long = dict(slug='cernak_dlhe', thumb='long_b', langs=['sk'], fmt='long', music='Uprising', cover_scene=17, cover_u=0.5, scenes=L,
   cover={'sk': '14 vrážd|a teraz|chce von'},
   cover_frame=dict(sk='', set='square', set_args={'night': 1.0}, actors=[thug(0.62, face=-1, sunglasses=True, s=0.95), thug(0.92, face=-1, sunglasses=True, s=0.95), boss(0.77, face=-1, s=1.05, mood='evil', sunglasses=True, y=0.9)], props=[dict(type='car', x=0.45, y=0.88, s=1.3)], cam=[0.5, 0.665, 1.0]),
   reflection=[{'sk': 'Mafia nikdy nepredávala ochranu. Predávala strach.'}, {'sk': 'A platili zaň obyčajní ľudia.'}],

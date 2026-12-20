@@ -352,6 +352,9 @@ def main(story_path, out):
         Image.frombuffer('RGBA', (OW, OH), bytes(surf.get_data()), 'raw', 'BGRA', 0, 1).convert('RGB').save(os.path.join(out, f'{slug}_{lang}_thumb.jpg'), quality=92)
         chap = '\n'.join('%d:%02d %s' % (int(a) // 60, int(a) % 60, st['scenes'][sc_i]['chapter'][lang]) for sc_i, a, b in win if st['scenes'][sc_i].get('chapter'))
         if chap and not chap.startswith('0:00'): chap = '0:00 Úvod\n' + chap if lang == 'sk' else '0:00 Intro\n' + chap
+        if st.get('thumb'):                                  # hand-composed thumbnail (mbank/thumbs.py)
+            sys.path.insert(0, os.path.join(HERE, 'mbank')); import thumbs
+            thumbs.MAKE[st['thumb']](os.path.join(out, f'{slug}_{lang}_thumb.jpg'), lang)
         for key in ('title', 'description', 'hashtags', 'question', 'social'):
             if key in st: open(os.path.join(out, f'{slug}_{lang}_{key}.txt'), 'w', encoding='utf-8').write(st[key][lang].replace('{CHAPTERS}', chap))
         open(os.path.join(out, f'{slug}_{lang}_cta.txt'), 'w', encoding='utf-8').write(st.get('cta', {}).get(lang, ''))
