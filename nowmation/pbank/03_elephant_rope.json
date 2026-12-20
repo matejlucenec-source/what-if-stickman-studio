@@ -1,0 +1,66 @@
+{
+ "slug": "elephant_rope",
+ "cover": {
+  "en": "a thin rope|held a giant",
+  "sk": "tenké lano|držalo obra"
+ },
+ "scenes": [
+  {
+   "shot": "a huge grey adult elephant standing calmly in a dusty circus yard, tied to a small wooden stake with a thin rope around one leg",
+   "en": "A huge elephant stood tied to a tiny stake. With a thin rope.",
+   "sk": "Obrovský slon stál uviazaný k malému kolíku. Tenkým lanom."
+  },
+  {
+   "shot": "a man looking puzzled at a huge elephant tied with a thin rope to a tiny wooden stake, circus tents behind",
+   "en": "A man asked the trainer: \"Why doesn't it just walk away?\"",
+   "sk": "Muž sa spýtal krotiteľa: „Prečo jednoducho neodíde?“"
+  },
+  {
+   "shot": "a small baby elephant pulling hard against a thin rope tied to a wooden stake, dust flying, circus yard",
+   "en": "\"When it was a baby, we tied it with this same rope.\"",
+   "sk": "„Keď bol malý, uviazali sme ho tým istým lanom.“"
+  },
+  {
+   "shot": "a tired small baby elephant lying down next to a wooden stake with a thin rope on its leg, evening",
+   "en": "\"It pulled for days. Then it gave up.\"",
+   "sk": "„Ťahal celé dni. Potom to vzdal.“"
+  },
+  {
+   "shot": "the huge adult elephant looking down at the thin rope on its leg, the small stake in the ground, quiet mood",
+   "en": "\"Now it could tear the rope in a second. But it doesn't know.\"",
+   "sk": "„Teraz by to lano roztrhol za sekundu. Ale nevie o tom.“",
+   "twist": true
+  }
+ ],
+ "reflection": [
+  {
+   "en": "Most of what holds you back was tied when you were small.",
+   "sk": "Väčšinu toho, čo ťa drží, ti uviazali, keď si bol malý."
+  },
+  {
+   "en": "You are not that small anymore.",
+   "sk": "Už nie si taký malý."
+  }
+ ],
+ "question": {
+  "en": "What rope are you still pulling on? Tell me in the comments.",
+  "sk": "Aké lano ťa ešte stále drží? Napíš to do komentárov."
+ },
+ "title": {
+  "en": "Why this giant elephant never escapes",
+  "sk": "Prečo tento obrovský slon nikdy neutečie"
+ },
+ "description": {
+  "en": "A thin rope holds a giant elephant. The reason is not the rope.",
+  "sk": "Tenké lano drží obrovského slona. Dôvodom nie je lano."
+ },
+ "hashtags": {
+  "en": "#lifelessons #mindset #motivation #storytime",
+  "sk": "#zivotnamudrost #pribeh #motivacia #slovensko"
+ },
+ "cta": {
+  "en": "Send this to someone who can do more than they think.",
+  "sk": "Pošli to niekomu, kto zvládne viac, než si myslí."
+ },
+ "mood": "reflect"
+}

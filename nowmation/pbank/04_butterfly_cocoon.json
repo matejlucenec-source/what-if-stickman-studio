@@ -1,0 +1,71 @@
+{
+ "slug": "butterfly_cocoon",
+ "cover": {
+  "en": "he helped it|and ruined it",
+  "sk": "pomohol mu|a zničil ho"
+ },
+ "scenes": [
+  {
+   "shot": "a man in a garden watching a small green cocoon hanging on a twig with a tiny opening, a butterfly struggling inside, morning light",
+   "en": "A man saw a butterfly fighting to get out of its cocoon.",
+   "sk": "Muž videl motýľa, ako sa snaží dostať z kukly."
+  },
+  {
+   "shot": "close view of a butterfly pushing hard through a tiny hole in a green cocoon on a twig",
+   "en": "For hours, it pushed through a tiny hole.",
+   "sk": "Celé hodiny sa tlačil cez malú dierku."
+  },
+  {
+   "shot": "a man's hand carefully cutting a green cocoon open with small scissors, a butterfly inside, garden",
+   "en": "He felt sorry for it. So he cut the cocoon open.",
+   "sk": "Bolo mu ho ľúto. Tak kuklu rozstrihol."
+  },
+  {
+   "shot": "a butterfly with a swollen body and small crumpled wings sitting on a leaf, unable to open its wings, garden",
+   "en": "The butterfly came out easily. But its wings were small and weak.",
+   "sk": "Motýľ vyšiel ľahko. Ale krídla mal malé a slabé."
+  },
+  {
+   "shot": "a butterfly with crumpled wings crawling on the ground below a twig, it cannot fly, a man watching sadly",
+   "en": "It never flew. Not once.",
+   "sk": "Nikdy nevzlietol. Ani raz.",
+   "twist": true
+  },
+  {
+   "shot": "a healthy colourful butterfly flying up from a broken cocoon into the morning sky, hopeful light",
+   "en": "The fight through the hole was what makes the wings strong.",
+   "sk": "Práve to tlačenie cez dierku robí krídla silnými."
+  }
+ ],
+ "reflection": [
+  {
+   "en": "Not every struggle needs to be taken away.",
+   "sk": "Nie každý boj treba niekomu zobrať."
+  },
+  {
+   "en": "Some of them are the only way to grow wings.",
+   "sk": "Niektoré sú jediná cesta, ako narastú krídla."
+  }
+ ],
+ "question": {
+  "en": "Which struggle made you stronger? Tell me in the comments.",
+  "sk": "Ktorý boj z teba spravil silnejšieho človeka? Napíš to do komentárov."
+ },
+ "title": {
+  "en": "He helped the butterfly. It never flew.",
+  "sk": "Pomohol motýľovi. Ten nikdy nevzlietol."
+ },
+ "description": {
+  "en": "A man tries to help a butterfly out of its cocoon. Why that was the worst thing he could do.",
+  "sk": "Muž chce pomôcť motýľovi z kukly. Prečo to bolo to najhoršie, čo mohol urobiť."
+ },
+ "hashtags": {
+  "en": "#lifelessons #growth #motivation #storytime",
+  "sk": "#zivotnamudrost #pribeh #motivacia #slovensko"
+ },
+ "cta": {
+  "en": "Send this to a parent who wants to make everything easy.",
+  "sk": "Pošli to rodičovi, ktorý chce deťom všetko uľahčiť."
+ },
+ "mood": "reflect"
+}

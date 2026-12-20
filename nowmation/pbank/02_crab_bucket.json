@@ -1,0 +1,66 @@
+{
+ "slug": "crab_bucket",
+ "cover": {
+  "en": "one crab almost|escaped",
+  "sk": "jeden krab|takmer ušiel"
+ },
+ "scenes": [
+  {
+   "shot": "a metal bucket full of red crabs on a wooden fishing pier at sunset, no lid on the bucket",
+   "en": "A fisherman put crabs in a bucket. Without a lid.",
+   "sk": "Rybár dal kraby do vedra. Bez pokrievky."
+  },
+  {
+   "shot": "a curious child pointing at an open metal bucket of red crabs on a wooden pier, sunset",
+   "en": "\"Won't they escape?\" asked his son.",
+   "sk": "„Neutečú?“ spýtal sa jeho syn."
+  },
+  {
+   "shot": "one red crab climbing up the inner wall of a metal bucket toward the rim, other crabs below, close view",
+   "en": "One crab started to climb. It almost reached the top.",
+   "sk": "Jeden krab začal liezť. Skoro sa dostal až hore."
+  },
+  {
+   "shot": "red crabs at the bottom of a metal bucket grabbing the legs of one climbing crab with their claws and pulling it down, close view",
+   "en": "Then the others grabbed its legs. And pulled it back down.",
+   "sk": "Vtom ho ostatné chytili za nohy. A stiahli ho späť dole.",
+   "twist": true
+  },
+  {
+   "shot": "a fisherman smiling calmly next to a bucket of red crabs on a pier, sunset, his son looking into the bucket",
+   "en": "\"No,\" said the fisherman. \"They never let one leave.\"",
+   "sk": "„Nie,“ povedal rybár. „Nikdy nenechajú žiadneho odísť.“"
+  }
+ ],
+ "reflection": [
+  {
+   "en": "When you try to get out, some people will pull you back. Not because you are wrong.",
+   "sk": "Keď sa budeš snažiť dostať von, niektorí ťa budú sťahovať späť. Nie preto, že robíš chybu."
+  },
+  {
+   "en": "But because you remind them that they stayed.",
+   "sk": "Ale preto, že im pripomínaš, že oni zostali."
+  }
+ ],
+ "question": {
+  "en": "Who pulled you back when you tried to climb? Tell me in the comments.",
+  "sk": "Kto ťa sťahoval dole, keď si sa snažil vyliezť? Napíš to do komentárov."
+ },
+ "title": {
+  "en": "Why you never need a lid for a bucket of crabs",
+  "sk": "Prečo vedro s krabmi nepotrebuje pokrievku"
+ },
+ "description": {
+  "en": "One crab tries to climb out of the bucket. Watch what the others do.",
+  "sk": "Jeden krab sa snaží vyliezť z vedra. Pozri, čo urobia ostatné."
+ },
+ "hashtags": {
+  "en": "#lifelessons #crabmentality #motivation #storytime",
+  "sk": "#zivotnamudrost #pribeh #motivacia #slovensko"
+ },
+ "cta": {
+  "en": "Send this to someone who is trying to get out.",
+  "sk": "Pošli to niekomu, kto sa práve snaží dostať von."
+ },
+ "mood": "reflect"
+}

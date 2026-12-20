@@ -86,7 +86,8 @@ def load_track(path, total):
 CREDIT = '/tmp/music_credit.txt'
 IC = 'https://incompetech.com/music/royalty-free/'
 MOOD_FEEL = {'tension': ('Suspenseful', 'Intense', 'Driving', 'Action', 'Dark'), 'mystery': ('Mysterious', 'Dark', 'Suspenseful'),
-             'sad': ('Somber', 'Calming'), 'warm': ('Calming', 'Relaxed'), 'wonder': ('Mystical', 'Calming', 'Mysterious')}
+             'sad': ('Somber', 'Calming'), 'warm': ('Calming', 'Relaxed'), 'wonder': ('Mystical', 'Calming', 'Mysterious'),
+             'reflect': ('Somber', 'Sentimental', 'Calming', 'Mysterious')}   # Kennwerte-like parables (owner 2026-12-20)
 BAD_CALM = ('Grooving', 'Humorous', 'Bouncy', 'Silly', 'Action', 'Driving', 'Epic', 'Intense', 'Aggressive')
 BAD_TENSE = ('Grooving', 'Humorous', 'Bouncy', 'Silly', 'Calming', 'Relaxed', 'Bright', 'Uplifting', 'Peaceful', 'Romantic')
 CLASSICAL = ('waltz', 'canon', 'gymnop', 'sonata', 'nocturne', 'beethoven', 'bach', 'mozart', 'chopin', 'satie', 'grieg', 'tchaik',

@@ -1,0 +1,71 @@
+{
+ "slug": "eagle_chickens",
+ "cover": {
+  "en": "an eagle|who never flew",
+  "sk": "orol, ktorý|nikdy nevzlietol"
+ },
+ "scenes": [
+  {
+   "shot": "a farmer putting a big brown eagle egg into a nest of a farm hen in a wooden henhouse, morning",
+   "en": "A farmer found an eagle egg. He put it under a hen.",
+   "sk": "Farmár našiel orlie vajce. Dal ho pod sliepku."
+  },
+  {
+   "shot": "a young brown eagle chick walking among farm chickens in a farmyard, pecking the ground like them",
+   "en": "The eagle grew up with chickens. It pecked like them. It walked like them.",
+   "sk": "Orol vyrastal so sliepkami. Zobal ako ony. Chodil ako ony."
+  },
+  {
+   "shot": "a young eagle among farm chickens looking up at a majestic eagle soaring high in the blue sky",
+   "en": "One day, it saw a great bird high in the sky.",
+   "sk": "Jedného dňa uvidel vysoko na oblohe veľkého vtáka."
+  },
+  {
+   "shot": "a young eagle on the ground beside an old hen, both looking up at an eagle soaring in the sky, farmyard",
+   "en": "\"Who is that?\" it asked. \"The king of the sky,\" said a hen.",
+   "sk": "„Kto je to?“ spýtal sa. „Kráľ oblohy,“ povedala sliepka."
+  },
+  {
+   "shot": "a young eagle lowering its head and pecking the ground again among farm chickens, sad quiet evening",
+   "en": "\"But we are chickens. Don't even think about it.\"",
+   "sk": "„Ale my sme sliepky. Na to ani nemysli.“"
+  },
+  {
+   "shot": "an old eagle lying in a farmyard among chickens, never having flown, sunset, melancholic quiet mood",
+   "en": "And the eagle lived and died as a chicken.",
+   "sk": "A orol žil a zomrel ako sliepka.",
+   "twist": true
+  }
+ ],
+ "reflection": [
+  {
+   "en": "It had wings all its life. Nobody ever told it.",
+   "sk": "Krídla mal celý život. Len mu to nikto nepovedal."
+  },
+  {
+   "en": "Be careful who you let tell you what you are.",
+   "sk": "Dávaj si pozor, komu dovolíš hovoriť ti, kto si."
+  }
+ ],
+ "question": {
+  "en": "Who made you feel like a chicken? Tell me in the comments.",
+  "sk": "Kto ti dával pocit, že si len sliepka? Napíš to do komentárov."
+ },
+ "title": {
+  "en": "The eagle that lived as a chicken",
+  "sk": "Orol, ktorý žil ako sliepka"
+ },
+ "description": {
+  "en": "An eagle grows up among chickens. What it believes decides its whole life.",
+  "sk": "Orol vyrastá medzi sliepkami. To, čomu uverí, rozhodne o celom jeho živote."
+ },
+ "hashtags": {
+  "en": "#lifelessons #mindset #motivation #storytime",
+  "sk": "#zivotnamudrost #pribeh #motivacia #slovensko"
+ },
+ "cta": {
+  "en": "Send this to someone who doesn't know they can fly.",
+  "sk": "Pošli to niekomu, kto nevie, že vie lietať."
+ },
+ "mood": "reflect"
+}
