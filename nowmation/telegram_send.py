@@ -32,7 +32,23 @@ def post(method, fields, files=()):
     sys.exit(f'telegram {method} failed: {err}')
 
 
+
+def fit(t, n=3500):
+    """owner 2026-12-20: one copy box per text, never split; YouTube allows 5000 but Telegram only 4096.
+    Keep the first paragraphs and the last one (hashtags), drop what does not fit in between."""
+    t = t.strip()
+    if len(t) <= n: return t
+    ps = t.split('\n\n'); last = ps[-1] if ps[-1].lstrip().startswith('#') else ''
+    body = ps[:-1] if last else ps; out = []
+    for p in body:
+        if len('\n\n'.join(out + [p, last])) > n: break
+        out.append(p)
+    res = '\n\n'.join(out + ([last] if last else []))
+    return res if res else t[:n]
+
+
 def text(t, code=False):
+    t = fit(t)
     post('sendMessage', {'text': f'<code>{html.escape(t)}</code>' if code else t, 'parse_mode': 'HTML', 'disable_web_page_preview': 'true'})
 
 
