@@ -102,13 +102,13 @@ def buckley(total, seed, SR, want=None):
 
 
 # ---------- voice: ONE expressive Gemini TTS take per language (owner: "hlas vôbec nemení tón"), cut into lines; Google Chirp as fallback
-GVOICE = {'en': os.environ.get('GEMINI_VOICE_EN', 'Algenib'), 'sk': os.environ.get('GEMINI_VOICE_SK', 'Algieba')}
-HEAD = {'en': 'Tell this short animated fable as a warm, emotional storyteller. Really act it: change your tone with every line as the '
-              'notes in square brackets say (sad, tense, whispering, cold...), slow down at the dramatic moments, leave a short pause '
-              'between lines. Never read the notes in brackets aloud.',
-        'sk': 'Vyrozprávaj túto krátku animovanú bájku po slovensky ako vrúcny, emotívny rozprávač. Naozaj ju zahraj: pri každej vete zmeň '
-              'tón podľa poznámky v hranatých zátvorkách (smutne, napäto, šeptom, chladne...), pri dramatických chvíľach spomaľ, medzi '
-              'vetami urob krátku pauzu. Poznámky v zátvorkách nikdy nečítaj nahlas.'}
+GVOICE = {'en': os.environ.get('GEMINI_VOICE_EN', 'Charon'), 'sk': os.environ.get('GEMINI_VOICE_SK', 'Charon')}
+HEAD = {'en': 'You are the narrator of a serious animated fable, like a documentary voice: deep, calm, clear and steady. Follow the short '
+              'note in square brackets for the feeling of each line, but keep it subtle and natural. Never whisper, never shout, never sing. '
+              'After EVERY line make a clear pause of one full second. Never read the notes in brackets aloud.',
+        'sk': 'Si rozprávač vážnej animovanej bájky, hlas ako z dokumentu: hlboký, pokojný, zreteľný a vyrovnaný. Pri každej vete sa riaď '
+              'krátkou poznámkou v hranatých zátvorkách, ale jemne a prirodzene. Nikdy nešepkaj, nekrič a nespievaj. Po KAŽDEJ vete urob '
+              'zreteľnú pauzu jednu celú sekundu. Poznámky v zátvorkách nikdy nečítaj nahlas.'}
 
 
 def gemini_take(texts, tones, lang, SR):
@@ -137,22 +137,48 @@ def gemini_take(texts, tones, lang, SR):
     return None
 
 
+def split_pauses(pcm, n, SR):
+    """cut a take into n lines at the n-1 longest pauses (the narrator pauses one second after every line)"""
+    hop = int(0.02 * SR); e = np.array([np.sqrt(np.mean(pcm[k:k + hop] ** 2)) for k in range(0, len(pcm) - hop, hop)])
+    quiet = e < max(0.004, np.percentile(e, 70) * 0.08); runs, k = [], 0
+    while k < len(quiet):
+        if quiet[k]:
+            j = k
+            while j < len(quiet) and quiet[j]: j += 1
+            if (j - k) * 0.02 >= 0.35 and k > 0 and j < len(quiet): runs.append((j - k, k, j))
+            k = j
+        else: k += 1
+    if len(runs) < n - 1: return None
+    cuts = sorted(sorted(runs, reverse=True)[:n - 1], key=lambda r: r[1])
+    pts = [0] + [int((a + b) / 2 * hop) for _, a, b in cuts] + [len(pcm)]
+    segs = []
+    for m in range(n):
+        x = pcm[pts[m]:pts[m + 1]]; idx = np.where(np.abs(x) > 0.02)[0]
+        segs.append(x[max(0, idx[0] - int(0.05 * SR)): idx[-1] + int(0.12 * SR)] if len(idx) else x)
+    return segs
+
+
 def acted_lines(texts, tones, lang, SR):
-    """-> [(pcm, [(start, end, word)])] per line, or None (then the caller uses the per-line Chirp voice)"""
+    """-> [(pcm, [(start, end, word)])] per line, or None (then the caller uses the per-line Chirp voice).
+    The take is cut at the pauses, then every line is aligned on its own (short pieces align exactly)."""
     pcm = gemini_take(texts, tones, lang, SR)
     if pcm is None: return None
     import align
-    full = ' '.join(texts); ws = align.align(pcm, SR, lang, full)
-    if not ws or len(ws) != len(full.split()): print('voice: gemini take could not be aligned, fallback', flush=True); return None
-    out, k = [], 0
-    for i, tx in enumerate(texts):
-        n = len(tx.split()); seg = ws[k:k + n]; k += n
-        a = max(0.0, seg[0][0] - 0.06); b = seg[-1][1] + 0.12
-        if i + 1 < len(texts): b = min(b, ws[k][0] - 0.02) if k < len(ws) else b
-        part = pcm[int(a * SR):int(b * SR)]
-        out.append((part, [(s - a, e - a, w) for s, e, w in seg]))
+    segs = split_pauses(pcm, len(texts), SR)
+    if segs is None:
+        print('voice: could not cut the take into lines, fallback', flush=True); return None
+    lens = [len(x) / SR for x in segs]; wps = [len(t.split()) / max(0.3, d) for t, d in zip(texts, lens)]
+    if min(wps) < 0.8 or max(wps) > 5.5:
+        print('voice: the cut does not match the text (words/s %.1f-%.1f), fallback' % (min(wps), max(wps)), flush=True); return None
+    out = []
+    for x, tx in zip(segs, texts):
+        ws = align.align(x, SR, lang, tx)
+        if not ws or len(ws) != len(tx.split()):
+            d = len(x) / SR; toks = tx.split(); tot = sum(len(w) + 1 for w in toks); t0 = 0.0; ws = []
+            for w in toks: dd = d * (len(w) + 1) / tot; ws.append((t0, t0 + dd, w)); t0 += dd
+        out.append((x, ws))
+    print('voice: acted take cut into', len(out), 'lines', flush=True)
     return out
-
 
 def main(story_path, out):
     st = json.load(open(story_path, encoding='utf-8')); slug = st['slug']; os.makedirs(out, exist_ok=True)

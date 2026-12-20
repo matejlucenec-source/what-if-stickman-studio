@@ -27,7 +27,7 @@
      "wave": 1.0
     }
    ],
-   "tone": "calm, a little hurried, setting the scene"
+   "tone": "calm, setting the scene"
   },
   {
    "en": "The fastest way led straight through a field of cactus.",
@@ -66,7 +66,7 @@
      "front": true
     }
    ],
-   "tone": "quiet, slightly ominous"
+   "tone": "calm, a hint of danger"
   },
   {
    "en": "One spine. Then five. Then fifteen.",
@@ -162,7 +162,7 @@
      "front": true
     }
    ],
-   "tone": "rising pain: each number hurts more than the one before"
+   "tone": "growing pain in the voice"
   },
   {
    "en": "It made it through. But it could barely move.",
@@ -187,7 +187,7 @@
      "tear": true
     }
    ],
-   "tone": "weak, sad, tired"
+   "tone": "sad and tired"
   },
   {
    "en": "A hen on her way home saw it lying in the sand.",
@@ -249,7 +249,7 @@
      ]
     }
    ],
-   "tone": "gentle, soft"
+   "tone": "gentle"
   },
   {
    "en": "Every hen knows: when you see a cobra, you run.",
@@ -287,7 +287,7 @@
      "mood": "sad"
     }
    ],
-   "tone": "tense, warning, almost a whisper"
+   "tone": "serious warning"
   },
   {
    "en": "But it looked so weak. She couldn't just leave it there.",
@@ -339,7 +339,7 @@
      "mood": "normal"
     }
    ],
-   "tone": "soft, full of compassion"
+   "tone": "compassionate"
   },
   {
    "en": "She brought it home to her barn.",
@@ -499,7 +499,7 @@
      "front": true
     }
    ],
-   "tone": "tender and patient"
+   "tone": "patient"
   },
   {
    "en": "She brought it water. And at night, she covered it with her blanket.",
@@ -558,7 +558,7 @@
      "mood": "normal"
     }
    ],
-   "tone": "tender, quiet, like a lullaby"
+   "tone": "tender"
   },
   {
    "en": "Day after day.",
@@ -669,7 +669,7 @@
      ]
     }
    ],
-   "tone": "hopeful, relieved"
+   "tone": "relieved, hopeful"
   },
   {
    "en": "\"You're healthy,\" said the hen happily. \"Now you can go home.\"",
@@ -716,7 +716,7 @@
      ]
     }
    ],
-   "tone": "the hen speaks: happy, proud, innocent"
+   "tone": "the hen says it: warm and happy"
   },
   {
    "en": "And the cobra bit her.",
@@ -809,7 +809,7 @@
      ]
     }
    ],
-   "tone": "sudden, shocked, cold"
+   "tone": "sudden and cold"
   },
   {
    "en": "\"Why?\" whispered the hen. \"I saved your life.\"",
@@ -842,7 +842,7 @@
      ]
     }
    ],
-   "tone": "the hen whispers: hurt, her voice breaking"
+   "tone": "the hen asks: hurt and sad"
   },
   {
    "en": "\"I never asked you to,\" said the cobra. \"You knew what I was.\"",
@@ -874,7 +874,7 @@
      "mood": "closed"
     }
    ],
-   "tone": "the cobra speaks: cold, calm, slow and menacing"
+   "tone": "the cobra answers: cold, slow, menacing"
   },
   {
    "en": "And it slid away into the night.",
@@ -910,7 +910,7 @@
      "mood": "closed"
     }
    ],
-   "tone": "quiet, empty, heavy"
+   "tone": "quiet and heavy"
   }
  ],
  "reflection": [
