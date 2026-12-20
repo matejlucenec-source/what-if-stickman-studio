@@ -24,8 +24,31 @@ def kv(v, u):
     return v[-1][1]
 
 
+def extent(it, u):
+    """rough box (x0, y0, x1, y1) in px of a character or prop, for automatic close framing"""
+    x, y = kv(it.get('x', 0.5), u) * W, kv(it.get('y', 0.8), u) * H
+    if it['type'] == 'snake':
+        L = kv(it.get('length', 1000), u) * 0.22; f = kv(it.get('face', 1), u); r = kv(it.get('rear', 0), u)
+        return (min(x, x - f * L), y - 120 - 330 * r, max(x, x - f * L) + 60 * f, y + 40)
+    if it['type'] == 'hen':
+        s = kv(it.get('s', 1.0), u); lie = kv(it.get('lie', 0), u); f = kv(it.get('face', -1), u)
+        if lie > 0.5: return (min(x, x - f * 330 * s) - 60, y - 230 * s, max(x, x - f * 330 * s) + 60, y)
+        return (x - 175 * s, y - 380 * s, x + 175 * s, y)
+    s = kv(it.get('s', 1.0), u); return (x - 200 * s, y - 280 * s, x + 200 * s, y)
+
+
+def auto_cam(sc):
+    """frame all characters tightly (Kennwerte-like close shots), the same box for the whole scene"""
+    bs = [extent(it, u) for it in sc.get('actors', []) + [p for p in sc.get('props', []) if p['type'] in ('cactus', 'nest')] for u in (0.0, 0.5, 1.0)]
+    bs = [b for b in bs if b[2] > -100 and b[0] < W + 100] or [(0, H * 0.5, W, H * 0.85)]
+    x0, y0 = max(-50, min(b[0] for b in bs)), min(b[1] for b in bs); x1, y1 = min(W + 50, max(b[2] for b in bs)), max(b[3] for b in bs)
+    z = min(W * 1.0 / max(1, x1 - x0), H * 0.36 / max(1, y1 - y0)); z = max(1.3, min(2.6, z))
+    return [((x0 + x1) / 2) / W, ((y0 + y1) / 2 - 0.08 * H / z) / H, z]
+
+
 def draw_scene(cr, sc, u, t, flash=0.0, lang='en'):
-    cam = kv(sc.get('cam', [0.5, 0.6, 1.0]), u)
+    if 'cam' not in sc or sc['cam'] == 'auto': sc['cam'] = auto_cam(sc)
+    cam = kv(sc['cam'], u)
     cr.save()
     cx, cy, z = cam[0] * W, cam[1] * H, max(1.0, cam[2])
     cx = min(max(cx, W / 2 / z), W - W / 2 / z); cy = min(max(cy, H * 0.6 / z), H - H * 0.4 / z)   # never show outside the set
@@ -193,7 +216,7 @@ def main(story_path, out):
             tt = fi / FPS
             if tt >= refl_t:
                 sc_i, a, b = win[-1]; draw_scene(cr, st['scenes'][sc_i], 1.0, tt, 0.0, lang)
-                cr.rectangle(0, 0, W, H); cr.set_source_rgba(0.05, 0.03, 0.06, min(0.72, (tt - refl_t) / 0.6 * 0.72)); cr.fill()
+                cr.rectangle(0, 0, W, H); cr.set_source_rgba(0.05, 0.03, 0.06, min(0.5, (tt - refl_t) / 0.6 * 0.5)); cr.fill()
             else:
                 k = max(i for i, w_ in enumerate(win) if w_[1] <= tt or i == 0); sc_i, a, b = win[k]
                 fl = max(0.0, 0.7 - abs(tt - (twist_t + 0.12)) * 5) if twist_t is not None else 0.0

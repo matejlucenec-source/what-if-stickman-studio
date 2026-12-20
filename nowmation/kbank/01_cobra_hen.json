@@ -9,24 +9,6 @@
    "en": "A cobra wanted to cross the desert before nightfall.",
    "sk": "Kobra chcela prejsť púšť ešte pred nocou.",
    "set": "desert",
-   "cam": [
-    [
-     0,
-     [
-      0.5,
-      0.6,
-      1.0
-     ]
-    ],
-    [
-     1,
-     [
-      0.5,
-      0.6,
-      1.08
-     ]
-    ]
-   ],
    "actors": [
     {
      "type": "snake",
@@ -51,11 +33,6 @@
    "en": "The fastest way led straight through a field of cactus.",
    "sk": "Najrýchlejšia cesta viedla rovno cez pole kaktusov.",
    "set": "desert",
-   "cam": [
-    0.5,
-    0.62,
-    1.2
-   ],
    "props": [
     {
      "type": "cactus",
@@ -96,9 +73,9 @@
    "sk": "Jeden tŕň. Potom päť. Potom pätnásť.",
    "set": "desert",
    "cam": [
-    0.55,
-    0.68,
-    1.5
+    0.56,
+    0.76,
+    2.0
    ],
    "counter": {
     "label": {
@@ -191,11 +168,6 @@
    "en": "It made it through. But it could barely move.",
    "sk": "Prešla. Ale ledva sa hýbala.",
    "set": "desert",
-   "cam": [
-    0.47,
-    0.76,
-    2.2
-   ],
    "counter": {
     "label": {
      "en": "SPINES",
@@ -221,11 +193,6 @@
    "en": "A hen on her way home saw it lying in the sand.",
    "sk": "Sliepka, ktorá išla domov, ju uvidela ležať v piesku.",
    "set": "desert",
-   "cam": [
-    0.55,
-    0.62,
-    1.05
-   ],
    "actors": [
     {
      "type": "snake",
@@ -288,11 +255,6 @@
    "en": "Every hen knows: when you see a cobra, you run.",
    "sk": "Každá sliepka vie: keď uvidíš kobru, utekaj.",
    "set": "desert",
-   "cam": [
-    0.7,
-    0.68,
-    1.8
-   ],
    "actors": [
     {
      "type": "hen",
@@ -331,11 +293,6 @@
    "en": "But it looked so weak. She couldn't just leave it there.",
    "sk": "Ale vyzerala taká slabá. Nemohla ju tam len tak nechať.",
    "set": "desert",
-   "cam": [
-    0.5,
-    0.64,
-    1.25
-   ],
    "actors": [
     {
      "type": "snake",
@@ -391,11 +348,6 @@
    "set_args": {
     "door": 1.0
    },
-   "cam": [
-    0.5,
-    0.64,
-    1.1
-   ],
    "props": [
     {
      "type": "nest",
@@ -448,11 +400,6 @@
    "en": "She pulled out the spines, one by one.",
    "sk": "Vyťahala jej tŕne, jeden po druhom.",
    "set": "barn",
-   "cam": [
-    0.55,
-    0.74,
-    1.7
-   ],
    "counter": {
     "label": {
      "en": "SPINES",
@@ -510,7 +457,7 @@
      "type": "hen",
      "y": 0.82,
      "face": -1,
-     "x": 0.74,
+     "x": 0.69,
      "peck": [
       [
        0,
@@ -558,11 +505,6 @@
    "en": "She brought it water. And at night, she covered it with her blanket.",
    "sk": "Nosila jej vodu. A v noci ju prikrývala svojou dekou.",
    "set": "barn",
-   "cam": [
-    0.5,
-    0.66,
-    1.2
-   ],
    "props": [
     {
      "type": "nest",
@@ -622,11 +564,6 @@
    "en": "Day after day.",
    "sk": "Deň čo deň.",
    "set": "barn",
-   "cam": [
-    0.5,
-    0.66,
-    1.1
-   ],
    "counter": {
     "label": {
      "en": "DAY",
@@ -691,24 +628,6 @@
    "set_args": {
     "sun": 1.0
    },
-   "cam": [
-    [
-     0,
-     [
-      0.47,
-      0.62,
-      1.1
-     ]
-    ],
-    [
-     1,
-     [
-      0.47,
-      0.58,
-      1.25
-     ]
-    ]
-   ],
    "actors": [
     {
      "type": "snake",
@@ -756,11 +675,6 @@
    "en": "\"You're healthy,\" said the hen happily. \"Now you can go home.\"",
    "sk": "„Si zdravá,“ povedala sliepka šťastne. „Teraz môžeš ísť domov.“",
    "set": "desert",
-   "cam": [
-    0.62,
-    0.6,
-    1.35
-   ],
    "actors": [
     {
      "type": "snake",
@@ -813,11 +727,6 @@
    "set_args": {
     "night": 0.45
    },
-   "cam": [
-    0.56,
-    0.6,
-    1.35
-   ],
    "actors": [
     {
      "type": "snake",
@@ -909,11 +818,6 @@
    "set_args": {
     "night": 0.6
    },
-   "cam": [
-    0.62,
-    0.68,
-    1.6
-   ],
    "actors": [
     {
      "type": "hen",
@@ -947,11 +851,6 @@
    "set_args": {
     "night": 0.6
    },
-   "cam": [
-    0.45,
-    0.6,
-    1.5
-   ],
    "actors": [
     {
      "type": "snake",
@@ -984,11 +883,6 @@
    "set_args": {
     "night": 0.75
    },
-   "cam": [
-    0.5,
-    0.62,
-    1.05
-   ],
    "actors": [
     {
      "type": "snake",

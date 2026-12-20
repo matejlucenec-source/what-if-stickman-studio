@@ -169,7 +169,7 @@ def snake_spine(hx_, hy_, face, length, t, wave=1.0, rear=0.0, step=6.0):
     return pts
 
 
-def snake(cr, x, y, t, face=1, length=1000, w=92, wave=1.0, rear=0.0, mouth=0.0, mood='normal', look=None, tear_=False, spines=0, blink=None):
+def snake(cr, x, y, t, face=1, length=1000, w=118, wave=1.0, rear=0.0, mouth=0.0, mood='normal', look=None, tear_=False, spines=0, blink=None):
     pts = snake_spine(x, y, face, length, t, wave, rear)
     n = len(pts)
     rad = lambda i: (w / 2) * (1.0 if i < n * 0.55 else max(0.18, 1 - (i - n * 0.55) / (n * 0.45)))
