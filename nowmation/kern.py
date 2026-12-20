@@ -264,3 +264,181 @@ def counter(cr, label, value, y=120):
     cr.set_source_rgb(*OUT); cr.set_line_width(8); cr.stroke_preserve(); cr.set_source_rgb(1, 1, 1); cr.fill()
     cr.set_font_size(130); v = str(value); e = cr.text_extents(v); cr.move_to(W / 2 - e[2] / 2 - e[0], y + 130); cr.text_path(v)
     cr.set_source_rgb(*OUT); cr.set_line_width(14); cr.stroke_preserve(); cr.set_source_rgba(*hx('#ffd447')); cr.fill()
+
+
+# ================================================================== people + the 90s city (mafia stories, owner 2026-12-20)
+def person(cr, x, y, t, face=1, s=1.0, skin='#f1c7a5', hair='short', hair_col='#3b2a20', top='#3a3f4b', pants='#23262d',
+           apron=False, sunglasses=False, chain=False, mood='normal', look=None, walk=0.0, arms='down', talk=0.0, big=1.0,
+           tear_=False, blink=None, hold=None):
+    """a cartoon person in the kern style; big = body width (1 normal, 1.35 heavy thug)"""
+    cr.save(); cr.translate(x, y); cr.scale(face * s, s)
+    bob = abs(math.sin(t * 8)) * 8 * walk
+    for lx, ph in ((-28, 0), (28, math.pi)):                        # legs
+        k = math.sin(t * 8 + ph) * walk
+        cr.move_to(lx * big - 18, -300); cr.line_to(lx * big + 18, -300); cr.line_to(lx * big + 16 + 30 * k, -14); cr.line_to(lx * big - 16 + 30 * k, -14); cr.close_path(); fill_ol(cr, pants)
+        ell(cr, lx * big + 30 * k + 12, -10, 34, 15); fill_ol(cr, '#1d1b1c')
+    cr.translate(0, -bob)
+    bw = 120 * big
+    cr.move_to(-bw, -290); cr.curve_to(-bw - 10, -470, -bw * 0.7, -560, 0, -565); cr.curve_to(bw * 0.7, -560, bw + 10, -470, bw, -290); cr.close_path(); fill_ol(cr, top)
+    if apron:
+        cr.move_to(-bw * 0.6, -520); cr.line_to(bw * 0.6, -520); cr.line_to(bw * 0.75, -280); cr.line_to(-bw * 0.75, -280); cr.close_path(); fill_ol(cr, '#f4f1e8')
+    if chain:
+        cr.move_to(-35, -555); cr.curve_to(-30, -505, 30, -505, 35, -555); cr.set_source_rgba(*hx('#e9c44a')); cr.set_line_width(9); cr.stroke()
+    def arm(side, pose):                                             # side -1 back arm, +1 front arm
+        sx = side * (bw - 8)
+        cr.save(); cr.translate(sx, -530)
+        a = {'down': 0.12 * side, 'crossed': -1.15 * side, 'point': -1.45, 'up': -2.6, 'out': -0.9}.get(pose, 0.1)
+        if pose == 'point' and side < 0: a = 0.1
+        if pose == 'talk': a = -0.5 - 0.25 * abs(math.sin(t * 5))
+        cr.rotate(a if side > 0 else -a if pose not in ('point', 'up') else a)
+        cr.move_to(-26, 0); cr.line_to(26, 0); cr.line_to(22, 215); cr.line_to(-22, 215); cr.close_path(); fill_ol(cr, top)
+        cr.arc(0, 232, 28, 0, 2 * math.pi); fill_ol(cr, skin)
+        if hold == 'envelope' and side > 0:
+            cr.rectangle(-55, 235, 110, 70); fill_ol(cr, '#f3e3b5', 5); cr.move_to(-55, 235); cr.line_to(0, 275); cr.line_to(55, 235); cr.set_source_rgb(*OUT); cr.set_line_width(4); cr.stroke()
+        cr.restore()
+    arm(-1, arms)
+    cr.rectangle(-30, -600, 60, 50); fill_ol(cr, skin)                 # neck
+    hw = 95 * (1.08 if big > 1.2 else 1)
+    ell(cr, 0, -680, hw, 108); fill_ol(cr, skin)                       # head
+    ell(cr, -hw + 4, -675, 18, 26); fill_ol(cr, skin, 5)               # ear
+    if hair == 'short':
+        cr.move_to(-hw - 2, -690); cr.curve_to(-hw, -800, hw, -810, hw + 2, -700); cr.curve_to(hw * 0.5, -760, -hw * 0.4, -755, -hw - 2, -690); cr.close_path(); fill_ol(cr, hair_col)
+    elif hair == 'long':
+        cr.move_to(-hw - 10, -560); cr.curve_to(-hw - 30, -820, hw + 30, -820, hw + 12, -640); cr.curve_to(hw * 0.4, -760, -hw * 0.5, -760, -hw + 20, -600); cr.close_path(); fill_ol(cr, hair_col)
+    elif hair == 'bald':
+        cr.arc(-25, -745, 24, 3.3, 4.6); cr.set_source_rgba(1, 1, 1, 0.5); cr.set_line_width(8); cr.stroke()
+    ex, ey = hw * 0.42, -690
+    if sunglasses:
+        cr.move_to(ex - 60, ey - 22); cr.line_to(ex + 55, ey - 22); cr.line_to(ex + 48, ey + 20); cr.line_to(ex - 52, ey + 20); cr.close_path(); fill_ol(cr, '#141416', 5)
+        cr.move_to(ex - 40, ey - 14); cr.line_to(ex - 15, ey - 14); cr.set_source_rgba(1, 1, 1, 0.4); cr.set_line_width(5); cr.stroke()
+    else:
+        bl = blink if blink is not None else ((t * 0.7 + x * 0.001) % 3.9 < 0.12)
+        cr.save(); cr.translate(ex, ey); eye(cr, 0, 0, 24, look or (0.5, 0.0), mood, bl)
+        if tear_: tear(cr, 4, 40 + (t * 60) % 40, 10)
+        cr.restore()
+    cr.move_to(hw - 4, -660); cr.line_to(hw + 22, -628); cr.line_to(hw - 2, -620); cr.set_source_rgb(*OUT); cr.set_line_width(6); cr.stroke()    # nose
+    m = talk * abs(math.sin(t * 14))
+    mx, my = hw * 0.55, -605
+    if m > 0.05: ell(cr, mx, my, 22, 6 + 16 * m); fill_ol(cr, '#5a1d22', 5)
+    else:
+        cr.move_to(mx - 22, my + (6 if mood == 'sad' else 0)); cr.curve_to(mx - 5, my + (-8 if mood == 'sad' else 8), mx + 5, my + (-8 if mood == 'sad' else 8), mx + 22, my + (6 if mood == 'sad' else 0))
+        cr.set_source_rgb(*OUT); cr.set_line_width(6); cr.stroke()
+    arm(1, arms)
+    cr.restore()
+
+
+CHARS['person'] = person
+
+
+def bg_square(cr, t, night=0.0):
+    """a 1990s town square: pastel burgher houses, a clock tower, cobblestones"""
+    g = cairo.LinearGradient(0, 0, 0, H * 0.6); g.add_color_stop_rgba(0, *hx('#9fc4dd')); g.add_color_stop_rgba(1, *hx('#d9e6ea'))
+    cr.rectangle(0, 0, W, H); cr.set_source(g); cr.fill()
+    cols = ['#e7c98f', '#d99b84', '#c7d3a6', '#e3b4a3', '#b9c9d6', '#e9d6a7']
+    for i in range(6):
+        x0 = -40 + i * 200; hh = H * (0.26 + 0.05 * ((i * 3) % 4))
+        cr.move_to(x0, H * 0.72); cr.line_to(x0, H * 0.72 - hh); cr.line_to(x0 + 100, H * 0.72 - hh - 90); cr.line_to(x0 + 200, H * 0.72 - hh); cr.line_to(x0 + 200, H * 0.72); cr.close_path(); fill_ol(cr, cols[i])
+        for r in range(3):
+            for c in range(2):
+                cr.rectangle(x0 + 40 + c * 80, H * 0.72 - hh + 60 + r * 150, 45, 80); fill_ol(cr, '#5f7a8c', 5)
+    tx = W * 0.82                                                   # clock tower
+    cr.rectangle(tx - 80, H * 0.1, 160, H * 0.62); fill_ol(cr, '#d8cdb5')
+    cr.move_to(tx - 100, H * 0.1); cr.line_to(tx, H * 0.02); cr.line_to(tx + 100, H * 0.1); cr.close_path(); fill_ol(cr, '#7b4b3a')
+    cr.arc(tx, H * 0.17, 55, 0, 2 * math.pi); fill_ol(cr, '#ffffff', 6)
+    for a, L in ((t * 0.2, 38), (t * 0.02 + 1, 26)):
+        cr.move_to(tx, H * 0.17); cr.line_to(tx + L * math.sin(a), H * 0.17 - L * math.cos(a)); cr.set_source_rgb(*OUT); cr.set_line_width(6); cr.stroke()
+    cr.rectangle(0, H * 0.72, W, H); cr.set_source_rgba(*hx('#9a9188')); cr.fill()
+    for r in range(14):
+        for c in range(14):
+            ell(cr, c * 85 + (r % 2) * 40, H * 0.73 + r * 40, 36, 14); cr.set_source_rgba(0.45, 0.42, 0.4, 0.5); cr.set_line_width(3); cr.stroke()
+    cr.move_to(0, H * 0.72); cr.line_to(W, H * 0.72); cr.set_source_rgb(*OUT); cr.set_line_width(6); cr.stroke()
+    if night > 0: cr.rectangle(0, 0, W, H); cr.set_source_rgba(0.05, 0.05, 0.18, 0.6 * night); cr.fill()
+
+
+def bg_bufet(cr, t, night=0.0):
+    cr.rectangle(0, 0, W, H); cr.set_source_rgba(*hx('#e6d2a8')); cr.fill()
+    for k in range(0, W, 60):
+        cr.rectangle(k, H * 0.5, 30, H * 0.22); cr.set_source_rgba(*hx('#d7bf8e')); cr.fill()
+    cr.rectangle(W * 0.08, H * 0.12, W * 0.55, H * 0.25); fill_ol(cr, '#a9cde3', 10)                 # window to the square
+    cr.select_font_face('Poppins', cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD); cr.set_font_size(70)
+    cr.move_to(W * 0.14, H * 0.2); cr.set_source_rgba(0.75, 0.15, 0.15, 0.75); cr.show_text('BUFET')
+    cr.rectangle(W * 0.7, H * 0.18, W * 0.2, H * 0.16); fill_ol(cr, '#8a8f96')                     # coffee machine
+    cr.rectangle(W * 0.74, H * 0.22, W * 0.12, H * 0.04); fill_ol(cr, '#2d2f33', 5)
+    cr.rectangle(0, H * 0.6, W, H * 0.12); fill_ol(cr, '#9c5b35', 8)                                 # counter
+    cr.rectangle(0, H * 0.58, W, H * 0.025); fill_ol(cr, '#c98a54', 6)
+    cr.rectangle(0, H * 0.72, W, H); cr.set_source_rgba(*hx('#6d5a4c')); cr.fill()
+    for k in range(-H, W, 90):
+        cr.move_to(k, H); cr.line_to(k + H * 0.28, H * 0.72); cr.set_source_rgba(0, 0, 0, 0.12); cr.set_line_width(4); cr.stroke()
+    if night > 0: cr.rectangle(0, 0, W, H); cr.set_source_rgba(0.05, 0.05, 0.18, 0.55 * night); cr.fill()
+
+
+def bg_court(cr, t):
+    cr.rectangle(0, 0, W, H); cr.set_source_rgba(*hx('#8c5a3c')); cr.fill()
+    for k in range(7):
+        cr.rectangle(k * 160 + 20, H * 0.08, 120, H * 0.5); cr.set_source_rgba(*hx('#7a4c31')); cr.fill_preserve(); cr.set_source_rgba(*hx('#5c3822')); cr.set_line_width(6); cr.stroke()
+    cr.rectangle(W * 0.1, H * 0.45, W * 0.8, H * 0.27); fill_ol(cr, '#6b3f27', 10)                  # judges' bench
+    cr.rectangle(W * 0.08, H * 0.43, W * 0.84, H * 0.03); fill_ol(cr, '#a0673f', 6)
+    cr.rectangle(0, H * 0.72, W, H); cr.set_source_rgba(*hx('#4b3428')); cr.fill()
+
+
+def bg_cell(cr, t):
+    cr.rectangle(0, 0, W, H); cr.set_source_rgba(*hx('#8f9496')); cr.fill()
+    for r in range(12):
+        for c in range(6):
+            cr.rectangle(c * 190 + (r % 2) * 95 - 40, r * 110, 180, 100); cr.set_source_rgba(0, 0, 0, 0.06); cr.set_line_width(4); cr.stroke()
+    cr.rectangle(W * 0.6, H * 0.12, W * 0.24, H * 0.12); fill_ol(cr, '#c9dbe6', 8)
+    for k in range(5):
+        cr.move_to(W * 0.6 + k * W * 0.06, H * 0.12); cr.line_to(W * 0.6 + k * W * 0.06, H * 0.24); cr.set_source_rgb(*OUT); cr.set_line_width(9); cr.stroke()
+    cr.rectangle(0, H * 0.72, W, H); cr.set_source_rgba(*hx('#5d6163')); cr.fill()
+
+
+def bars(cr, x, y, s=1.0, **k):
+    for i in range(9):
+        cr.rectangle(i * W / 8 - 14, -10, 28, H + 20); fill_ol(cr, '#4a4d52', 6)
+    cr.rectangle(-10, H * 0.3, W + 20, 30); fill_ol(cr, '#4a4d52', 6)
+
+
+def car(cr, x, y, s=1.0, col='#1c1d22', **k):
+    """a dark 1990s sedan, side view"""
+    cr.save(); cr.translate(x, y); cr.scale(s, s)
+    cr.move_to(-330, -40); cr.line_to(-330, -150); cr.line_to(-200, -165); cr.line_to(-120, -260); cr.line_to(150, -260); cr.line_to(230, -165)
+    cr.line_to(330, -150); cr.line_to(340, -40); cr.close_path(); fill_ol(cr, col)
+    for x0, x1 in ((-105, 10), (30, 140)):
+        cr.move_to(x0, -170); cr.line_to(x0 + (15 if x0 < 0 else 0), -245); cr.line_to(x1 - (0 if x0 < 0 else 10), -245); cr.line_to(x1 + (0 if x0 < 0 else 60), -170); cr.close_path(); fill_ol(cr, '#5d6f80', 5)
+    for wx in (-200, 210):
+        cr.arc(wx, -40, 62, 0, 2 * math.pi); fill_ol(cr, '#141416'); cr.arc(wx, -40, 28, 0, 2 * math.pi); fill_ol(cr, '#9aa0a6', 5)
+    cr.rectangle(300, -130, 30, 25); fill_ol(cr, '#ffe9a6', 4)
+    cr.restore()
+
+
+def tag(cr, kind, lang='sk'):
+    """FAKT / HYPOTÉZA badge at the top: what is proven vs. what is our 'what if'"""
+    txt = {'fact': {'sk': 'FAKT', 'en': 'FACT'}, 'hyp': {'sk': 'HYPOTÉZA', 'en': 'WHAT IF'}}[kind][lang]
+    col = '#2e9e5b' if kind == 'fact' else '#d98a1f'
+    cr.select_font_face('Poppins', cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD); cr.set_font_size(46)
+    e = cr.text_extents(txt); w = e[2] + 60
+    cr.rectangle(W / 2 - w / 2, 300, w, 76); fill_ol(cr, col, 6)
+    cr.move_to(W / 2 - e[2] / 2 - e[0], 356); cr.set_source_rgb(1, 1, 1); cr.show_text(txt)
+
+
+def headline(cr, x, y, s=1.0, text='', src='', **k):
+    """a newspaper clipping with the source name"""
+    cr.save(); cr.translate(x, y); cr.rotate(-0.04); cr.scale(s, s)
+    cr.rectangle(-380, -230, 760, 330); fill_ol(cr, '#f3efe4', 6)
+    cr.select_font_face('DejaVu Serif', cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD); cr.set_font_size(46)
+    words = text.split(); lines, cur = [], ''
+    for w in words:
+        if cr.text_extents((cur + ' ' + w).strip())[2] > 680: lines.append(cur); cur = w
+        else: cur = (cur + ' ' + w).strip()
+    lines.append(cur)
+    for i, l in enumerate(lines[:3]):
+        cr.move_to(-345, -150 + i * 62); cr.set_source_rgb(*OUT); cr.show_text(l)
+    for i in range(3):
+        cr.rectangle(-345, -150 + len(lines[:3]) * 62 + i * 30, 690 - (i == 2) * 260, 12); cr.set_source_rgba(0, 0, 0, 0.18); cr.fill()
+    cr.select_font_face('Poppins', cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD); cr.set_font_size(28)
+    cr.move_to(-345, 75); cr.set_source_rgba(0.6, 0.1, 0.1, 1); cr.show_text(src.upper())
+    cr.restore()
+
+
+SETS.update({'square': bg_square, 'bufet': bg_bufet, 'court': bg_court, 'cell': bg_cell})
+PROPS.update({'car': car, 'bars': bars, 'headline': headline})
