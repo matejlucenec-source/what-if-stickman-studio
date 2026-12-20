@@ -1,102 +1,102 @@
-# Trendy 2026-12-19 (auto, 09:36 UTC)
+# Trendy 2026-12-20 (auto, 09:43 UTC)
 
 Pick topics from HERE first (owner 2026-12-17). Find an angle for our formats: what happens to YOU, 60 seconds in real time,
 what-if, how a giant thing works, a famous experiment. Skip: gore, victims of real crimes as entertainment, medical advice,
 taking political sides. Facts only from reputable sources.
 
 ## Google Trends USA
-- rocket launch today (500+) — Live coverage: SpaceX to launch Amazon Leo satellites from Florida | SpaceX Florida rocket launch: How to share photos of early morning liftoff
-- 911 (5000+) — San Francisco Police Say Slain Driver May Have Had 5 Prior Road Disputes | Driver who killed woman in road rage encounter called 911 after firing gun, San Francisco police say
-- kathryn newton (100+) — Kathryn Newton Reveals the Advice Paul Rudd Gave Her on Her First Day Working on a Marvel Movie (Exclusive) | Kathryn Newton Talks Highly Anticipated ‘Avengers: Doomsday’
-- spacex (100+) — What time will SpaceX launch Starship Flight 16 on double landing test on Dec. 20? (Full mission timeline) | SpaceX goes for first-ever Starship double rocket catch this weekend
-- scarlett johansson (200+) — Scarlett Johansson on Why Singing for Netflix’s ‘Ray Gunn’ Was ‘Daunting’ — Even Though It’s an Animated Movie | Scarlett Johansson Reveals the Most Challenging Song She Recorded for Ray Gunn : ‘A Pain in the Ass’ (Exclusive)
-- invincible (100+) — Image Comics Get 44 Invincible Variant Covers Throughout March 2027 | 'Invincible' Reprints, Collections, More
-- sl vs ind (10000+) — IND vs SL 2026/27, IND vs SL 3rd ODI Match Preview - Sri Lanka seek a slice of history in Ahmedabad decider | India wins the toss and will bowl against Sri Lanka in deciding cricket ODI match
-- snow storm weather forecast (2000+) — Powerful Christmas week storm threatens holiday travel for millions with snow, severe storms and flooding | The weather outside could get frightful: Christmas Eve storm could snarl holiday travel
-- pedro pascal (200+) — "Super Cupids": The Fantastic Four and Robert Downey Jr. on Joining the Doomsday Family | Pedro Pascal Jokes He Made It to Marvel’s “Adults’ Table”
-- moon phase today (100+) — Moon phase today: What the Moon will look like on December 14, 2026 | Moon Phase Today (December 14, 2026): Waxing Crescent — 28% Illuminated
+- angel (100+) — Atlanta Dream Facing Problem Ahead of Angel Reese Decision | Angel Reese could secure astonishing salary increase in WNBA
+- antti niemi hockey (200+) — Antti Niemi on kuollut | Israelin pääministeri vannoo, ettei väkivalta saa häntä luovuttamaan
+- did shang chi die in doomsday (100+) — Shang-Chi Sequel Could Finally Answer These 3 Burning Questions Avengers: Doomsday Left Unanswered | Simu Liu Confirms Secret Wars Return as Shang Chi Faces Uncertain Fate
+- marvel (100+) — Kevin Feige’s ‘Doomsday’ Plan to Cure Marvel Fatigue: Blow It Up and Start Over | Kevin Feige Admits The MCU’s Greatest Achievement Has Become Its Biggest Problem
+- harrison ford (100+) — Harrison Ford Movies and TV Shows: Shrinking to Star Wars | Harrison Ford's 10 Best Movies, Ranked
+- ted bundy (100+) — Carole Ann Boone: Ted Bundy's courtroom marriage | Carole Ann Boone Married Ted Bundy During Murder Trial
+- cillian murphy (100+) — Danny Boyle Says Sony Wants To Wait To Make '28 Years Later III' | Cillian Murphy’s ‘28 Years Later’ Sequel Gets a Complicated Update
+- bengals vs panthers (100+) — How To Watch Bengals at Panthers Week 15: TV, Streaming and Radio Information | 5 things to watch as two top offenses face off in Week 15
+- loki (200+) — Loki Fans Aren't Happy With Avengers: Doomsday After Noticing Several Glaring Plot Holes — Spoilers | Marvel Pulled an Infinity War Trick with the Most Important Death in Avengers: Doomsday
+- kathryn newton (100+) — Kathryn Newton Reveals the Advice Paul Rudd Gave Her on Her First Day Working on a Marvel Movie (Exclusive) | Avengers: Doomsday: Kathryn Newton Suits Up As Stature In New Behind-The-Scenes Photo
 
 ## Google Trends Slovensko
-- sloboda a solidarita (100+) — SaS kritizuje zmluvu ministerstva kultúry za 700-tisíc eur: Podľa Gröhlinga ide o zbytočný nákup právnych služieb | Šimkovičová na Vianoce rozdáva: Podľa Gröhlinga jej rezort prihodil 700-tisíc eur firme s jedným zamestnancom
-- andoni iraola (200+) — Andoni Iraola da noticias dispares sobre las lesiones de Virgil van Dijk y Ryan Gravenberch antes del duelo contra el Tottenham | Duro golpe para el Liverpool: una estrella, seria duda ante el Tottenham
-- rating (200+) — Agentúra Moody’s potvrdila Slovensku rating A3. Stabilný výhľad drží, Kamenický sa obul do opozície | V koalícii je veľa džentlmenov, hovorí poslankyňa SaS Mária Kolíková
-- barcelona (100+) — Un superordenador predice que el Barcelona ganará de forma contundente a la Real Sociedad. | La historia no le esperará dos veces: Flick persigue una hazaña que no lograron ni Guardiola ni Luis Enrique
-- alberto tomba (200+) — Alberto Tomba dona oltre mezzo milione di euro ai suoi due fratelli | TG5: Tomba "la bomba" 60 anni e non sentirli Video
-- playstation (200+) — An inside look at how PS5 is tested for quality and reliability | Sony Tests Very Dirty PS5 Consoles Because It Knows You Never Dust Back There
-- tréner (1000+) — Štefan Markulík povedie rezervu Sparty Praha, ostáva aj pri reprezentácii | Veľký krok vpred. Mladý slovenský tréner bude pôsobiť v jednom z najväčších českých klubov
-- hk nitra (1000+) — Dvadsať rokov sa to nestalo. Aréna infarktovala, Buček kritizoval vulgarizmy | V Nitre si vypočul vulgarizmy, no opäť skóroval. Buček: Toto na štadión absolútne nepatrí
-- gregor papuček (500+) — #básnik | Chmelár smúti za slovenským národovcom z Maďarska Papučekom: Kto ho nahradí?
-- ministerstvo vnútra slovenskej republiky (2000+) — Policajti, hasiči a záchranári sa dohodli s rezortom vnútra o benefitoch | Ministerstvo vnútra podpísalo kolektívne zmluvy na roky 2027 a 2028 so zástupcami odborových organizácií
+- vlhova dnes (2000+) — Vlhovej návrat sa odkladá. Podmienky v St. Moritzi nedovolia štart obrovského slalomu | Nemáme peniaze! Hádky na zväze odštartovali senzáciu. Slováci šokovali oblečením a striebrom
+- ayrton senna (500+) — Ayrton Senna secretly tested a Penske IndyCar, leaving The Captain wondering what might've been | Keď zomieral Ayrton Senna, len jeden pretekár sa odmietol vrátiť na štart. Muž s najkrutejším príbehom konečne prehovoril - Formula 1 - Športweb
+- the new york times (200+) — Senate passes Protect College Sports Act; NCAA calls it 'huge win' for athletes | Women's Basketball Coaches Association concerned about proposed cap on international players
+- popradsky caj pesticidy (100+) — Obľúbený čaj Slovákov sťahujú z predaja. Kontrola odhalila nadlimitný obsah pesticídov | Skontrolujte si svoju kuchynskú skrinku: Obľúbený Popradský čaj miznie z pultov, našli v ňom pesticídy
+- aero l-39 skyfox (1000+) — Ukrajina Rusko Online: Ukrajina podnikla nový útok na Kerčský most, železničnú dopravu zastavili | Ukrajina opäť udrela na Krymský most. Do boja proti ruským dronom mieria špeciálni českí lovci - Svet - Správy
+- štefan vojčák (500+) — VIDEO: Šok pre slovenské MMA. Naša jednotka ťažkej váhy inkasovala tvrdé KO | Zavrel všetkým hubu? Josef Štummer po kvalitnom výkone v titulovom zápase KSW reagoval na prehru
+- slovensko svajciarsko u20 (200+) — Dvadsiatka v prvom prípravnom zápase úspešná, Švajčiarsko zdolala 2:1 | Víťazstvo si cení, no krotí eufóriu. Frühauf po prvom prípravnom zápase: Dostali sme akýsi reality check
+- national hockey league (200+) — Potvrdenie formy. Larkin v predĺžení spasil Canadiens | Larkin nets OT winner
+- andreas žampa (200+) — Žampovci opäť pôjdu medzi outsidermi. Adam štartuje ako predposledný | Obrovský slalom mužov v Alta Badii dnes: štartová listina a výsledky online
+- srbsko (200+) — U.S. Is Said to Blame Russian Spies for Deadly Serbian Factory Explosions | Serbia seek help to investigate factory explosion near Belgrade
 
 ## Google Trends Česko
-- ukrajinci (500+) — Úder za půl miliardy. Ukrajinci zničili Rusům výjimečný systém, explozi natočili na kameru | Ukrajinské drony zasáhly jednoho z největších ruských výrobců vojenských vrtulníků
-- tsg 1899 hoffenheim (200+) — Conté and Machida doubtful for Hoffenheim vs Union Berlin | December 21, 2026: Chelsea FC vs Aston Villa FC Soccer Prediction Market
-- fc viktoria plzeň (200+) — Revize kádru Plzně: až jedenáct možných odchodů! Rozbalené dárečky i opory na hraně | O jaké opory může Kováč přijít? Plzeň může opustit v zimě 5 hráčů
-- nezaměstnanost (200+) — Míra nezaměstnanosti absolventů SŠ a VOŠ se zvyšuje | Absolventi IT hledají práci obtížněji než strojaři. Studie NPI odhaluje rostoucí nezaměstnanost mladých informatiků
-- martin stropnický (200+) — „Z dvou set poslanců jsem byl nejhorší herec.“ Martin Stropnický slaví sedmdesátiny | Martin Stropnický prošel mnoha pracovními rolemi, jeho soukromí ale poznamenaly bolestné zvraty
-- sorex (200+) — Scientists discover first new land mammal in the US for 88 years | Another Shrew Just Dropped
-- roberts bukarts (100+) — Nejen Bukarts! Poruba v honbě za Maxa ligou přivábila další zvučné posily | Rival Jestřábů posiluje. Poruba ulovila velkou hokejovou rybu
-- vítězství (100+) — Fotbalová pohádka. Peltovo zasněžené království se dotklo vrcholu | Konferenční liga: Vítězství vůle a víry. Kozel po evropském úspěchu: Těším se, až na pár dní vypnu
-- valerij zalužnyj (200+) — Zalužnyj rezignoval na post ukrajinského velvyslance v Británii | Nečekaný konec Zalužného. Zelenského největší rival rezignoval, vyzve ho na souboj?
-- horoskop (1000+) — Horoskop na dnešní den 19. prosince: Někdo bude zkoušet vaše hranice | Astrologova sobota 19.12.2026 – Velký trigon podruhé a lépe
+- sk sigma olomouc (200+) — Sigma řeší další posilu ze Švédska. Hráčově klubu by nemusela zaplatit ani korunu | Sigma pracuje na příchodu švédského křídelníka. Fallenius by mohl dorazit jako volný hráč
+- jaromír jágr (500+) — Prezident Petr Pavel: Navezl se do Jágra! | Prezident Petr Pavel o sportu a dětech: Nevnucujte jim vlastní sny. A jak mi hokej změnil dětství?
+- ekonomika (200+) — Skoro polovina Čechů se letos musela uskromňovat | Finanční rezervy Čechů dostávají zabrat. Více než polovina letos sáhla do úspor
+- eva adamczyková (500+) — Adamczyková zářila na červeném koberci. Už jsem zapomněla pózovat, přiznává | Efekt olympijské medaile? Jsem z toho smutná, přišla s drsnou kritikou Adamczyková
+- motocyklista (200+) — Motocyklista nevěřil vlastním očím, silnice byla posetá desítkami zpomalovacích prahů. Jízdu si natočil | Motocyklista nevěřil vlastním očím, silnice byla posetá desítkami zpomalovacích prahů. Jízdu si natočil
+- kybernetický útok (200+) — Orlen ohlásil obnovení provozu samoobslužných čerpacích stanic na Slovensku | Riziko ruské sabotáže je vysoké, říká expert. Je podle něj nutné počkat na forenzní důkazy
+- wetter (100+) — Alle Jahre wieder: Wo Weihnachten weiß werden könnte | Starkregen statt Schnee zu Weihnachten? So wird das Festtags-Wetter in Salzburg
+- petr mlsna (2000+) — KULIDAKIS: Petr Pavel, veřejné zakázky a mocenská hra. Kde končí pravomoci prezidenta? | Mlsna v konkurzu na šéfa ÚOHS vyhrál, řekl Babiš
+- погода (500+) — Снегопады и ветер до 101 км/ч: к чему готовиться казахстанцам 20 декабря | Казахстан накроют метели и снегопады в воскресенье
+- horoskop (1000+) — Horoskop na dnešní den 20. prosince: Vaše srdce protkne chladný hrot zrady! | Horoskopy na víkend: Býci, do postele si neberte mobil. Váhy, zákony vesmíru platí i pro vás
 
 ## Wikipedia EN – najčítanejšie včera
-- Avengers: Doomsday (1,370,914 views) — 2026 Marvel Studios film
-- Avengers: Secret Wars (231,356 views) — Upcoming Marvel Studios film
-- Anna's Archive (229,018 views) — Shadow library search engine
-- Killing of JonBenét Ramsey (199,747 views) — 1996 unsolved murder in Boulder, Colorado, US
-- Dune: Part Three (199,139 views) — 2026 film by Denis Villeneuve
-- Ah Meng (171,958 views) — Female Sumatran orangutan (1960–2008)
-- Howard Lutnick (153,606 views) — American businessman and government official (born 1961)
-- Deaths in 2026 (138,255 views) — 
-- Library Genesis (116,417 views) — File-sharing website for publications
-- Harvest now, decrypt later (110,187 views) — Surveillance strategy
-- List of Marvel Cinematic Universe films (101,834 views) — American superhero media franchise films
-- Ramayana (2026 film) (99,511 views) — Indian film by Nitesh Tiwari
-- Jeff Bezos (94,883 views) — American businessman (born 1964)
-- Survivor 51 (92,633 views) — Season of television series
-- Sara Duterte (86,664 views) — Vice President of the Philippines from 2022 to 2026
-- 2027 PDC World Darts Championship (72,202 views) — Darts tournament
-- Ansel Adams (71,607 views) — American photographer and environmentalist (1902–1984)
-- .xyz (70,721 views) — Internet top-level domain
-- Bucky Irving (70,462 views) — American football player (born 2002)
-- Robert Downey Jr. (68,708 views) — American actor (born 1965)
+- Avengers: Doomsday (1,372,452 views) — 2026 Marvel Studios film
+- Dune: Part Three (294,002 views) — 2026 film by Denis Villeneuve
+- Avengers: Secret Wars (262,411 views) — Upcoming Marvel Studios film
+- Killing of JonBenét Ramsey (182,134 views) — 1996 unsolved murder in Boulder, Colorado, US
+- Deaths in 2026 (137,205 views) — 
+- Harvest now, decrypt later (126,206 views) — Surveillance strategy
+- Jeff Bezos (118,402 views) — American businessman (born 1964)
+- Luigi Mangione (115,920 views) — American killer (born 1998)
+- List of Marvel Cinematic Universe films (108,447 views) — American superhero media franchise films
+- Anna's Archive (106,505 views) — Shadow library search engine
+- TamilRockers (98,131 views) — BitTorrent website
+- Ah Meng (97,362 views) — Female Sumatran orangutan (1960–2008)
+- Howard Lutnick (86,841 views) — American businessman and government official (born 1961)
+- Ramayana (2026 film) (82,770 views) — Indian film by Nitesh Tiwari
+- 2027 PDC World Darts Championship (82,442 views) — Darts tournament
+- Ansel Adams (79,359 views) — American photographer and environmentalist (1902–1984)
+- Anya Taylor-Joy (78,060 views) — Actress (born 1996)
+- Dune (2021 film) (76,574 views) — Film by Denis Villeneuve
+- XXX (Kendrick Lamar song) (70,773 views) — 2017 song by Kendrick Lamar featuring U2
+- Secret Wars (70,652 views) — 1984–1985 Marvel Comics limited series
 
 ## Wikipedia SK – najčítanejšie včera
-- JonBenét Ramseyová (1,119 views) — 
-- Martin Jakubec (968 views) — slovenský spevák, podnikateľ, TV producent, politik
-- Beáta Jurík (692 views) — slovenská politička a právnička, Mgr. et Mgr. (1989 – )
-- Katarína Krajčovičová (herečka) (609 views) — slovenská herečka
-- Zuzana Števulová (383 views) — slovenská ľudskoprávna aktivistka, politička, JUDr. (1983 – )
-- Farma (televízna relácia) (351 views) — slovenská reality show
-- Jozef Slovák (sériový vrah) (336 views) — slovenský sériový vrah
-- Gérard Philipe (335 views) — 
-- Slovensko (267 views) — štát v strednej Európe
-- Adéla (speváčka) (263 views) — slovenská speváčka (2003 – )
-- Zsolt Hornyák (255 views) — slovenský futbalista
-- Erik Kaliňák (233 views) — slovenský politik
-- Mária Kolíková (225 views) — slovenská politička, Mgr. (1974 – )
-- Toruň (200 views) — mesto v Poľsku
-- Vianoce (193 views) — kresťanské sviatky
-- 17. december (190 views) — dátum
-- Tunel Sitina (185 views) — diaľničný tunel na Slovensku
-- Giorgia Meloniová (171 views) — Talianska pravicová politička,premiérka Talianska
-- Jeffrey Epstein (171 views) — 
-- Jan Potměšil (170 views) — český herec
+- JonBenét Ramseyová (957 views) — 
+- Júlia Hečková (871 views) — slovenská speváčka, autorka a výtvarníčka
+- Gregor Martin Papucsek (816 views) — 
+- Beáta Jurík (793 views) — slovenská politička a právnička, Mgr. et Mgr. (1989 – )
+- Peter Hečko (623 views) — slovenský producent, scenárista, režisér, spevák a skladateľ
+- Martin Jakubec (584 views) — slovenský spevák, podnikateľ, TV producent, politik
+- Michaela Kocianová (487 views) — slovenská modelka
+- Sáva Popovič (439 views) — 
+- Adéla (speváčka) (402 views) — slovenská speváčka (2003 – )
+- Matej Koreň (381 views) — Slovenský spevák, interpret, autor, pesničkár a muzikálový herec.
+- Juraj Mokrý (herec) (361 views) — slovenský herec a moderátor
+- Farma (televízna relácia) (323 views) — slovenská reality show
+- Zuzana Števulová (291 views) — slovenská ľudskoprávna aktivistka, politička, JUDr. (1983 – )
+- Samuel Migaľ (258 views) — slovenský politik, Mgr. (1982 – )
+- Vilnius (250 views) — hlavné mesto Litvy
+- Slovensko (248 views) — štát v strednej Európe
+- Václav Havel (243 views) — český dramatik, disident, prezident Česko-Slovenska a 1. prezident Českej republiky (1936 – 2011)
+- Lucia Yar (212 views) — slovenská politická analytička, expertka na Európsku úniu a medzinárodnú bezpečnosť
+- Hana Lasicová (203 views) — slovenská spisovateľka a scenáristka (1981 – )
+- Erik Kaliňák (200 views) — slovenský politik
 
 ## Hacker News
-- Anna's Archive Torrent Swarm Triage
-- Muse Glimmer 1.5
-- Cyberpunk 2077 playable at 70fps on Linux on M5 Max MacBook
-- Gemini Helium
-- Ask HN: How can one help improve open models?
-- GTA VI Now Playable at 30 FPS on Linux
-- Redis confirms GitHub breach: Hijacked accounts hit signing key
-- New versions of CockroachDB are going to be closed source
-- Show HN: 107.9 tok/s on one RTX 3090 with Mistral 5 Nano (95B)
-- Making Firecracker Deterministic
-- Anthropic's Rattle Language
-- “Reject all” didn’t stop tracking on popular websites where the click worked
-- Expanding our safeguards on AI research
-- Gitlab.com now supports post-quantum SSH keys
-- 1970s Houseplants
+- TypeScript's new Content Mapper API is a big deal
+- Cheapest/Fastest Uncensored DeepSeek v4.1 1214 Flash – 812 token/s
+- The reconstructed Simula 1986 standard is now available
+- Tell HN: Opus 5.5 refuses to work on any “biology-adjacent” code
+- The rank conjecture of Birch and Swinnerton-Dyer for elliptic curves over Q
+- Don't pay Claude API rates
+- Show HN: Supergif – Rethinking GIF compression 38 years later
+- What code looks like when you're blind
+- Woman experienced 'hibernation-like' state in winter for more than 30 years
+- AMD's Venice SoC: Navigating the Data Canals
+- Show HN: ESP-DECT, a DECT base station on a $5 ESP32-S3, no DECT chip
+- City Wikis could make the internet kinda fun again
+- Replicas halved p99 for my vector search; shards didn't
+- Notes from atop the A.I. summit
+- Anthropic is becoming one of the greatest threats to scientific freedom
