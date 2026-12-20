@@ -1,0 +1,16 @@
+name: lottie probe (contact sheet -> branch preview-lottie)
+on:
+  workflow_dispatch:
+    inputs:
+      words: {description: 'search words', default: 'snake cobra chicken hen elephant frog butterfly crab eagle'}
+permissions: {contents: write}
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q rlottie-python pillow
+      - run: python3 lottie/probe.py look ${{ inputs.words }}
+      - run: |
+          cd look && git init -q && git checkout -q -b preview-lottie && git add . && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm p
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" preview-lottie
