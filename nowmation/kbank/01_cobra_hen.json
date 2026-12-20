@@ -1,0 +1,536 @@
+{
+ "slug": "cobra_hen",
+ "cover": {
+  "en": "she saved it|then it bit her",
+  "sk": "zachránila ju|potom ju uhryzla"
+ },
+ "scenes": [
+  {
+   "en": "A cobra wanted to cross the desert fast.",
+   "sk": "Kobra chcela rýchlo prejsť cez púšť.",
+   "set": "desert",
+   "cam": [
+    [
+     0,
+     [
+      0.5,
+      0.62,
+      1.0
+     ]
+    ],
+    [
+     1,
+     [
+      0.5,
+      0.62,
+      1.08
+     ]
+    ]
+   ],
+   "actors": [
+    {
+     "type": "snake",
+     "x": [
+      [
+       0,
+       0.3
+      ],
+      [
+       1,
+       0.75
+      ]
+     ],
+     "y": 0.8,
+     "face": 1,
+     "wave": 1.0
+    }
+   ]
+  },
+  {
+   "en": "So it took the shortest way. Straight through the cactus.",
+   "sk": "Tak si vybrala najkratšiu cestu. Rovno cez kaktusy.",
+   "set": "desert",
+   "cam": [
+    0.52,
+    0.66,
+    1.35
+   ],
+   "props": [
+    {
+     "type": "cactus",
+     "x": 0.6,
+     "y": 0.795,
+     "s": 1.5
+    }
+   ],
+   "counter": {
+    "label": {
+     "en": "SPINES",
+     "sk": "TŔNE"
+    },
+    "value": [
+     [
+      0.2,
+      0
+     ],
+     [
+      1,
+      5
+     ]
+    ]
+   },
+   "actors": [
+    {
+     "type": "snake",
+     "x": [
+      [
+       0,
+       0.05
+      ],
+      [
+       1,
+       0.66
+      ]
+     ],
+     "y": 0.805,
+     "face": 1,
+     "wave": 1.0,
+     "spines": [
+      [
+       0.2,
+       0
+      ],
+      [
+       1,
+       5
+      ]
+     ],
+     "mood": [
+      [
+       0,
+       "normal"
+      ],
+      [
+       0.45,
+       "sad"
+      ]
+     ],
+     "front": true
+    }
+   ]
+  },
+  {
+   "en": "The spines tore its skin. It could barely move.",
+   "sk": "Tŕne jej roztrhali kožu. Ledva sa hýbala.",
+   "set": "desert",
+   "cam": [
+    0.47,
+    0.76,
+    2.3
+   ],
+   "counter": {
+    "label": {
+     "en": "SPINES",
+     "sk": "TŔNE"
+    },
+    "value": 9
+   },
+   "actors": [
+    {
+     "type": "snake",
+     "x": 0.5,
+     "y": 0.8,
+     "face": 1,
+     "wave": 0.12,
+     "spines": 9,
+     "mood": "sad",
+     "tear": true
+    }
+   ]
+  },
+  {
+   "en": "A hen found it. She brought it water.",
+   "sk": "Našla ju sliepka. Priniesla jej vodu.",
+   "set": "desert",
+   "cam": [
+    0.52,
+    0.63,
+    1.05
+   ],
+   "actors": [
+    {
+     "type": "snake",
+     "x": 0.3,
+     "y": 0.8,
+     "face": 1,
+     "wave": 0.1,
+     "spines": 9,
+     "mood": "sad",
+     "look": [
+      0.6,
+      0.2
+     ]
+    },
+    {
+     "type": "hen",
+     "x": [
+      [
+       0,
+       1.3
+      ],
+      [
+       0.7,
+       0.74
+      ]
+     ],
+     "y": 0.8,
+     "face": -1,
+     "walk": [
+      [
+       0,
+       1
+      ],
+      [
+       0.68,
+       1
+      ],
+      [
+       0.72,
+       0
+      ]
+     ],
+     "hold": "leaf"
+    }
+   ]
+  },
+  {
+   "en": "Day after day, she cleaned its wounds.",
+   "sk": "Deň čo deň jej čistila rany.",
+   "set": "barn",
+   "cam": [
+    0.55,
+    0.66,
+    1.1
+   ],
+   "counter": {
+    "label": {
+     "en": "DAY",
+     "sk": "DEŇ"
+    },
+    "value": [
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      6
+     ]
+    ]
+   },
+   "props": [
+    {
+     "type": "nest",
+     "x": 0.4,
+     "y": 0.82,
+     "s": 1.0
+    },
+    {
+     "type": "bubble",
+     "x": 0.68,
+     "y": 0.42,
+     "s": 1.0,
+     "icon": "drop"
+    }
+   ],
+   "actors": [
+    {
+     "type": "snake",
+     "x": 0.5,
+     "y": 0.81,
+     "face": 1,
+     "length": 760,
+     "wave": 0.15,
+     "spines": [
+      [
+       0,
+       6
+      ],
+      [
+       1,
+       0
+      ]
+     ],
+     "mood": "closed"
+    },
+    {
+     "type": "hen",
+     "x": [
+      [
+       0,
+       0.8
+      ],
+      [
+       0.4,
+       0.72
+      ],
+      [
+       0.7,
+       0.77
+      ],
+      [
+       1,
+       0.73
+      ]
+     ],
+     "y": 0.82,
+     "face": -1,
+     "walk": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "front": true
+    }
+   ]
+  },
+  {
+   "en": "One morning, the cobra was strong again.",
+   "sk": "Jedného rána bola kobra znova silná.",
+   "set": "desert",
+   "set_args": {
+    "sun": 1.0
+   },
+   "cam": [
+    [
+     0,
+     [
+      0.47,
+      0.62,
+      1.1
+     ]
+    ],
+    [
+     1,
+     [
+      0.47,
+      0.58,
+      1.2
+     ]
+    ]
+   ],
+   "actors": [
+    {
+     "type": "snake",
+     "x": 0.42,
+     "y": 0.8,
+     "face": 1,
+     "wave": 0.3,
+     "rear": [
+      [
+       0,
+       0
+      ],
+      [
+       0.7,
+       1
+      ]
+     ],
+     "mood": "normal"
+    },
+    {
+     "type": "hen",
+     "x": 0.8,
+     "y": 0.8,
+     "face": -1,
+     "mood": "normal",
+     "flap": [
+      [
+       0.5,
+       0
+      ],
+      [
+       0.8,
+       1
+      ],
+      [
+       1,
+       0
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "en": "And it bit her.",
+   "sk": "A uhryzla ju.",
+   "twist": true,
+   "set": "desert",
+   "set_args": {
+    "night": 0.45
+   },
+   "cam": [
+    0.56,
+    0.6,
+    1.35
+   ],
+   "hold": 1.0,
+   "actors": [
+    {
+     "type": "snake",
+     "x": [
+      [
+       0,
+       0.4
+      ],
+      [
+       0.28,
+       0.53
+      ],
+      [
+       0.6,
+       0.45
+      ]
+     ],
+     "y": 0.8,
+     "face": 1,
+     "wave": 0.2,
+     "rear": 1.0,
+     "mouth": [
+      [
+       0,
+       0
+      ],
+      [
+       0.22,
+       1
+      ],
+      [
+       0.7,
+       1
+      ],
+      [
+       1,
+       0.3
+      ]
+     ],
+     "mood": "evil"
+    },
+    {
+     "type": "hen",
+     "x": 0.69,
+     "y": 0.8,
+     "face": -1,
+     "mood": [
+      [
+       0,
+       "normal"
+      ],
+      [
+       0.28,
+       "sad"
+      ]
+     ],
+     "flap": [
+      [
+       0.25,
+       0
+      ],
+      [
+       0.32,
+       1
+      ],
+      [
+       0.55,
+       0
+      ]
+     ],
+     "lie": [
+      [
+       0.45,
+       0
+      ],
+      [
+       0.85,
+       1
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "en": "\"Why?\" asked the hen. \"I helped you.\" The cobra said: \"I never asked you to.\"",
+   "sk": "„Prečo?“ spýtala sa sliepka. „Veď som ti pomáhala.“ Kobra povedala: „Nikdy som ťa o to neprosila.“",
+   "set": "desert",
+   "set_args": {
+    "night": 0.6
+   },
+   "cam": [
+    0.55,
+    0.63,
+    1.25
+   ],
+   "actors": [
+    {
+     "type": "hen",
+     "x": 0.68,
+     "y": 0.8,
+     "face": -1,
+     "lie": 1.0,
+     "mood": "sad",
+     "tear": true
+    },
+    {
+     "type": "snake",
+     "x": 0.4,
+     "y": 0.8,
+     "face": 1,
+     "wave": 0.15,
+     "rear": 1.0,
+     "mood": "normal",
+     "look": [
+      0.6,
+      0.5
+     ]
+    }
+   ]
+  }
+ ],
+ "reflection": [
+  {
+   "en": "Some people take everything you give. And still owe you nothing.",
+   "sk": "Niektorí ľudia si zoberú všetko, čo im dáš. A aj tak ti nič nedlhujú."
+  },
+  {
+   "en": "Helping is never the mistake. Helping the wrong one is.",
+   "sk": "Pomáhať nie je chyba. Chyba je pomáhať nesprávnemu."
+  }
+ ],
+ "question": {
+  "en": "Who was the cobra in your life? Tell me in the comments.",
+  "sk": "Kto bol kobra v tvojom živote? Napíš to do komentárov."
+ },
+ "title": {
+  "en": "She saved the cobra. Then it bit her.",
+  "sk": "Zachránila kobru. Potom ju uhryzla."
+ },
+ "description": {
+  "en": "A hen nurses a wounded cobra back to health. Its answer says a lot about some people.",
+  "sk": "Sliepka vylieči zranenú kobru. Jej odpoveď veľa hovorí o niektorých ľuďoch."
+ },
+ "hashtags": {
+  "en": "#lifelessons #storytime #motivation #animation",
+  "sk": "#zivotnamudrost #pribeh #motivacia #slovensko"
+ },
+ "cta": {
+  "en": "Send this to someone who always helps everyone.",
+  "sk": "Pošli to niekomu, kto vždy každému pomáha."
+ },
+ "cover_scene": 6,
+ "cover_u": 0.3
+}

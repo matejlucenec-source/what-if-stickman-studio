@@ -78,7 +78,7 @@ jobs:
           day = datetime.date.today().toordinal()
           manual = bool(os.environ.get('STORY') or os.environ.get('TOPIC'))
           pdone = set(open('pdone.txt').read().split()) if os.path.exists('pdone.txt') else set()
-          pleft = [f for f in sorted(glob.glob('pbank/*.json')) if json.load(open(f))['slug'] not in pdone]
+          pleft = [f for f in sorted(glob.glob('kbank/*.json')) if json.load(open(f))['slug'] not in pdone]   # vector world only (owner 2026-12-20: same look in every video)
           if os.environ.get('PARABLE'): pleft, left, manual = [os.environ['PARABLE']], [], False
           # owner 2026-12-20: Kennwerte-style parables (AI pictures, piano, reflection); what-if every second day while episodes last
           mode = 'whatif' if left and not manual and day % 2 == 0 else ('parable' if pleft and not manual else 'story')
@@ -111,7 +111,8 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID_2: ${{ secrets.CLOUDFLARE_ACCOUNT_ID_2 }}
         run: |
           pip install -q opencv-python-headless "rembg[cpu]"
-          if grep -q '"cast"' "$PFILE"; then python3 anim_parable.py "$PFILE" out; else python3 parable.py "$PFILE" out; fi
+          mkdir -p ~/.local/share/fonts && cp ../krause/engine/fonts/*.ttf ~/.local/share/fonts/ && fc-cache -f >/dev/null
+          case "$PFILE" in kbank/*) python3 kern_story.py "$PFILE" out ;; *) if grep -q '"cast"' "$PFILE"; then python3 anim_parable.py "$PFILE" out; else python3 parable.py "$PFILE" out; fi ;; esac
           SLUG=$(python3 -c "import json;print(json.load(open('$PFILE'))['slug'])")
           python3 telegram_send.py out "$SLUG" "nowMation" "Príbehobox"
           echo "$SLUG" >> pdone.txt

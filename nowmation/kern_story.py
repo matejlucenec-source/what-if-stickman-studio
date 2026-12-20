@@ -1,0 +1,138 @@
+#!/usr/bin/env python3
+"""Parables in the fixed vector cartoon world (kern.py) - nowMation (EN) + Príbehobox (SK).
+Story file: kbank/*.json. One sentence = one scene: set, camera, characters and props with keyframes, optional counter.
+Keyframes: any number param may be a value or a list [[u, v], ...] (u = 0..1 progress of the scene), eased between keys.
+    python3 kern_story.py kbank/01_cobra_hen.json out        (PREVIEW=1: no voice/music, estimated timing)"""
+import json, math, os, random, subprocess, sys, wave
+import numpy as np
+import cairocffi as cairo
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
+import kern as K
+
+W, H, FPS = K.W, K.H, 30
+
+
+def kv(v, u):
+    if not isinstance(v, list) or not v or not isinstance(v[0], list): return v
+    if u <= v[0][0]: return v[0][1]
+    for (u0, a), (u1, b) in zip(v, v[1:]):
+        if u <= u1:
+            e = K.ease((u - u0) / max(1e-6, u1 - u0))
+            if isinstance(a, (int, float)) and isinstance(b, (int, float)): return a + (b - a) * e
+            if isinstance(a, list): return [x + (y - x) * e for x, y in zip(a, b)]
+            return a if e < 0.5 else b
+    return v[-1][1]
+
+
+def draw_scene(cr, sc, u, t, flash=0.0, lang='en'):
+    cam = kv(sc.get('cam', [0.5, 0.6, 1.0]), u)
+    cr.save()
+    cx, cy, z = cam[0] * W, cam[1] * H, max(1.0, cam[2])
+    cx = min(max(cx, W / 2 / z), W - W / 2 / z); cy = min(max(cy, H * 0.6 / z), H - H * 0.4 / z)   # never show outside the set
+    cr.translate(W / 2, H * 0.6); cr.scale(z, z); cr.translate(-cx, -cy)
+    K.SETS[sc.get('set', 'desert')](cr, t, **{k: kv(v, u) for k, v in sc.get('set_args', {}).items()})
+    items = sc.get('props', []) + sc.get('actors', [])
+    for it in sorted(items, key=lambda q: kv(q.get('y', 0.8), u) + (0.5 if q.get('front') else 0)):
+        p = {k: kv(v, u) for k, v in it.items() if k not in ('type', 'front')}
+        if 'look' in p and p['look'] is not None: p['look'] = tuple(p['look'])
+        x, y = p.pop('x', 0.5) * W, p.pop('y', 0.8) * H
+        if it['type'] in K.CHARS:
+            if 'tear' in p: p['tear_'] = p.pop('tear')
+            K.CHARS[it['type']](cr, x, y, t, **p)
+        else:
+            K.PROPS[it['type']](cr, x, y, **p)
+    cr.restore()
+    if sc.get('counter'):
+        c = sc['counter']; lb = c['label'][lang] if isinstance(c['label'], dict) else c['label']; K.counter(cr, lb, int(round(kv(c['value'], u))), 170)
+    if flash > 0: cr.rectangle(0, 0, W, H); cr.set_source_rgba(1, 1, 1, flash); cr.fill()
+
+
+def main(story_path, out):
+    st = json.load(open(story_path, encoding='utf-8')); slug = st['slug']; os.makedirs(out, exist_ok=True)
+    prev = bool(os.environ.get('PREVIEW'))
+    if not prev:
+        import engine
+        from music import music, SR
+    else:
+        SR = 48000
+    for lang in st.get('langs', ['en', 'sk']):
+        lines = [(sc[lang], i, sc.get('twist', False), False, sc.get('hold', 0.5)) for i, sc in enumerate(st['scenes'])]
+        lines += [(r[lang], -1, False, True, 0) for r in st['reflection']] + [(st['question'][lang], -1, False, True, 0)]
+        t, parts, words = 0.4, [], []
+        for j, (txt, sc, twist, refl, hold) in enumerate(lines):
+            if prev:
+                toks = txt.split(); ws, d = [], 0.0
+                for w in toks: ws.append((d, d + 0.32, w)); d += 0.36
+                pcm = np.zeros(int(d * SR), np.float32)
+            else:
+                pcm, ws = engine.voice(txt, lang, os.path.join(out, f'v_{lang}_{j}'))
+            if j: t += 1.1 if twist else (1.3 if refl and not lines[j - 1][3] else (0.45 if refl else 0.3))
+            parts.append((t, pcm, sc, twist, refl, hold)); words += [(t + a, t + b, w, refl) for a, b, w in ws]
+            t += len(pcm) / SR + (hold if not refl else 0)
+        total = t + 1.6
+        win = []
+        for k, (t0, pcm, sc, twist, refl, hold) in enumerate(parts):
+            if refl: break
+            win.append([sc, (t0 - (0.9 if twist else 0.3)) if k else 0.0])
+        refl_t = next(p[0] for p in parts if p[4]) - 0.7
+        for k in range(len(win)): win[k].append(win[k + 1][1] if k + 1 < len(win) else refl_t)
+        twist_t = next((p[0] for p in parts if p[3]), None)
+        wav = os.path.join(out, f'{slug}_{lang}.wav')
+        if prev:
+            mix = np.zeros(int(total * SR), np.float32)
+        else:
+            mus = music(total, st.get('mood', 'reflect'), random.Random(slug).randint(0, 999))[:int(total * SR)]
+            mus = np.pad(mus, (0, max(0, int(total * SR) - len(mus))))
+            vo = np.zeros(int(total * SR), np.float32)
+            for t0, pcm, *_ in parts: vo[int(t0 * SR):int(t0 * SR) + len(pcm)] += pcm
+            env = np.convolve((np.abs(vo) > 0.01).astype(np.float32), np.ones(int(0.25 * SR)) / int(0.25 * SR), 'same')
+            g = 0.30 - 0.17 * np.clip(env * 3, 0, 1)
+            if twist_t is not None:
+                tp = next(p for p in parts if p[3]); a = int((tp[0] - 1.0) * SR); b = min(len(g), int((tp[0] + len(tp[1]) / SR + tp[5] + 1.2) * SR)); n = int(0.35 * SR)
+                ramp = np.zeros(b - a, np.float32); ramp[:n] = np.linspace(1, 0, n); ramp[-n:] = np.linspace(0, 1, n); g[a:b] *= ramp
+            mix = np.clip(vo + mus * g, -1, 1)
+        with wave.open(wav, 'wb') as f:
+            f.setnchannels(1); f.setsampwidth(2); f.setframerate(SR); f.writeframes((mix * 32767).astype(np.int16).tobytes())
+        surf = cairo.ImageSurface(cairo.FORMAT_RGB24, W, H); cr = cairo.Context(surf)
+        dark = None
+        mp4 = os.path.join(out, f'{slug}_{lang}.mp4')
+        stills = [float(x) for x in os.environ.get('STILLS', '').split(',') if x]
+        ff = None if stills else subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgra', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-i', wav,
+                               '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '20', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '160k', '-shortest',
+                               '-movflags', '+faststart', mp4], stdin=subprocess.PIPE)
+        frames = [int(x * FPS) for x in stills] if stills else range(int(total * FPS))
+        for fi in frames:
+            tt = fi / FPS
+            if tt >= refl_t:
+                sc_i, a, b = win[-1]; draw_scene(cr, st['scenes'][sc_i], 1.0, tt, 0.0, lang)
+                cr.rectangle(0, 0, W, H); cr.set_source_rgba(0.05, 0.03, 0.06, min(0.72, (tt - refl_t) / 0.6 * 0.72)); cr.fill()
+            else:
+                k = max(i for i, w_ in enumerate(win) if w_[1] <= tt or i == 0); sc_i, a, b = win[k]
+                fl = max(0.0, 0.7 - abs(tt - (twist_t + 0.12)) * 5) if twist_t is not None else 0.0
+                draw_scene(cr, st['scenes'][sc_i], (tt - a) / max(0.5, b - a), tt, fl, lang)
+            cur = [w for w in words if w[0] - 0.02 <= tt < w[1] + 0.12]
+            if cur:
+                a_, b_, w, refl = cur[-1]; K.caption(cr, w.strip('"„“'), 930 if refl else 640, 100 if refl else 90)
+            surf.flush()
+            if ff: ff.stdin.write(bytes(surf.get_data()))
+            else:
+                from PIL import Image
+                Image.frombuffer('RGBA', (W, H), bytes(surf.get_data()), 'raw', 'BGRA', 0, 1).convert('RGB').save(os.path.join(out, f'still_{lang}_{tt:05.1f}.jpg'), quality=85)
+        if ff: ff.stdin.close(); ff.wait()
+        # cover
+        ci = st.get('cover_scene', 0); k = next(i for i, w_ in enumerate(win) if w_[0] == ci); sc_i, a, b = win[k]
+        draw_scene(cr, st['scenes'][sc_i], st.get('cover_u', 0.6), a + 1, 0.0, lang)
+        cr.rectangle(0, 0, W, 900); cr.set_source_rgba(0, 0, 0, 0.18); cr.fill()
+        for j, ln in enumerate(st['cover'][lang].upper().split('|')):
+            K.caption(cr, ln, 470 + j * 150, 120)
+        surf.flush()
+        from PIL import Image
+        Image.frombuffer('RGBA', (W, H), bytes(surf.get_data()), 'raw', 'BGRA', 0, 1).convert('RGB').save(os.path.join(out, f'{slug}_{lang}_thumb.jpg'), quality=92)
+        for key in ('title', 'description', 'hashtags', 'question'):
+            open(os.path.join(out, f'{slug}_{lang}_{key}.txt'), 'w', encoding='utf-8').write(st[key][lang])
+        open(os.path.join(out, f'{slug}_{lang}_cta.txt'), 'w', encoding='utf-8').write(st.get('cta', {}).get(lang, ''))
+        print('ok', mp4, f'{total:.1f}s', flush=True)
+
+
+if __name__ == '__main__':
+    main(sys.argv[1], sys.argv[2])
