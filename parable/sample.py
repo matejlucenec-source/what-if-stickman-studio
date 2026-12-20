@@ -3,10 +3,10 @@ import base64, json, os, sys, urllib.request
 STYLE = (", minimalist cinematic illustration, soft painterly 2D, muted warm desert palette, gentle film grain, "
          "simple clean shapes, calm composition, plenty of empty space at the top, no text, no letters, vertical 9:16")
 SHOTS = {
- '1_cactus': 'a lone cobra slithering into a field of tall cactus in a vast desert at dusk, seen from a low angle',
- '2_wounded': 'an exhausted cobra lying on the sand among cactus spines, small scratches on its scales, a small brown hen walking toward it carrying a leaf with a drop of water',
- '3_care': 'a small brown hen gently cleaning the wounds of a resting cobra beside a little desert pool, warm morning light',
- '4_bite': 'a healthy cobra rearing up tall above a small surprised brown hen, dramatic long shadows, dusk, tension, no blood',
+ '1_cactus': 'a lone dark olive cobra with a spread hood slithering into a field of tall cactus in a vast desert at dusk, seen from a low angle',
+ '2_wounded': 'an exhausted dark olive cobra with a hood lying weakly on the sand among cactus spines, a plump brown farm chicken (a hen) walking toward it carrying a green leaf with a drop of water in her beak',
+ '3_care': 'a plump brown farm chicken (a hen) gently tending a resting dark olive cobra beside a little desert pool, warm morning light',
+ '4_bite': 'a strong dark olive cobra with a wide spread hood rearing up tall above a plump brown farm chicken (a hen) that looks up at it surprised, dramatic long shadows, dusk, tension, no blood',
 }
 out = sys.argv[1]; os.makedirs(out, exist_ok=True)
 for k in ('', '_2'):
