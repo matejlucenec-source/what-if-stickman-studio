@@ -292,10 +292,12 @@ def main(story_path, out):
             mus = buckley(total, slug, SR, st.get('music'))
             if mus is None: mus = music(total, st.get('mood', 'reflect'), random.Random(slug).randint(0, 999))[:int(total * SR)]
             mus = np.pad(mus, (0, max(0, int(total * SR) - len(mus))))
+            mus = mus / max(1e-6, float(np.sqrt(np.mean(mus[:int(min(total, 60) * SR)] ** 2)))) * 0.2   # same loudness for every track
             vo = np.zeros(int(total * SR), np.float32)
             for t0, pcm, *_ in parts: vo[int(t0 * SR):int(t0 * SR) + len(pcm)] += pcm
             env = np.convolve((np.abs(vo) > 0.01).astype(np.float32), np.ones(int(0.25 * SR)) / int(0.25 * SR), 'same')
-            g = 0.24 - 0.13 * np.clip(env * 3, 0, 1)
+            gap, under = st.get('music_level', [0.17, 0.085])   # Kennwerte: a quiet bed ~20 dB under the voice, felt more than heard
+            g = gap - (gap - under) * np.clip(env * 3, 0, 1)
             if twist_t is not None:
                 tp = next(p for p in parts if p[3]); a = int((tp[0] - 1.0) * SR); b = min(len(g), int((tp[0] + len(tp[1]) / SR + tp[5] + 1.2) * SR)); n = int(0.35 * SR)
                 ramp = np.zeros(b - a, np.float32); ramp[:n] = np.linspace(1, 0, n); ramp[-n:] = np.linspace(0, 1, n); g[a:b] *= ramp
