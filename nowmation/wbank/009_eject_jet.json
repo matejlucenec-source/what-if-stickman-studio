@@ -1,0 +1,207 @@
+{
+ "slug": "eject_jet",
+ "mood": "tension",
+ "trend": "Aero L-39 Skyfox (Google Trends SK 1000+, 2026-12-20)",
+ "hook": {
+  "en": [
+   "EJECT",
+   "AT 14 G?"
+  ],
+  "sk": [
+   "KATAPULT",
+   "14 G?"
+  ]
+ },
+ "thumb_text": {
+  "en": "14 G IN HALF A SECOND",
+  "sk": "14 G ZA POL SEKUNDY"
+ },
+ "beats": [
+  {
+   "text": {
+    "en": "Your jet is going down. You have seconds.",
+    "sk": "Tvoje lietadlo padá. Máš len pár sekúnd."
+   },
+   "emph": [
+    "seconds",
+    "sekúnd,"
+   ],
+   "shot": {
+    "kind": "jet",
+    "mode": "smoke"
+   },
+   "sfx": [
+    "rumble"
+   ]
+  },
+  {
+   "text": {
+    "en": "You pull the ejection handle.",
+    "sk": "Potiahneš žltú rukoväť katapultu."
+   },
+   "emph": [
+    "handle.",
+    "rukoväť"
+   ],
+   "shot": {
+    "kind": "jet",
+    "mode": "handle",
+    "cap_y": 380
+   },
+   "sfx": [
+    "thud"
+   ]
+  },
+  {
+   "text": {
+    "en": "The canopy blows off, and a rocket fires your seat out of the jet.",
+    "sk": "Kryt kabíny odletí a raketa vystrelí tvoje sedadlo z lietadla."
+   },
+   "emph": [
+    "rocket",
+    "raketa"
+   ],
+   "shot": {
+    "kind": "jet",
+    "mode": "eject",
+    "shake": true
+   },
+   "sfx": [
+    "whoosh"
+   ]
+  },
+  {
+   "text": {
+    "en": "All that takes about half a second.",
+    "sk": "Celé to trvá asi pol sekundy."
+   },
+   "emph": [
+    "half",
+    "pol"
+   ],
+   "shot": {
+    "kind": "stat",
+    "pic": "timer",
+    "frac": 0.5,
+    "en": "0.5 s",
+    "sk": "0,5 s",
+    "bg": "#1d3557"
+   },
+   "sfx": [
+    "tick"
+   ]
+  },
+  {
+   "text": {
+    "en": "Your body takes up to fourteen G. For a moment, you're fourteen times heavier.",
+    "sk": "Telo zasiahne preťaženie až štrnásť gé. Na chvíľu vážiš štrnásťkrát viac."
+   },
+   "emph": [
+    "fourteen",
+    "štrnásť"
+   ],
+   "shot": {
+    "kind": "jet",
+    "mode": "g",
+    "shake": true
+   },
+   "sfx": [
+    "thud"
+   ]
+  },
+  {
+   "text": {
+    "en": "That squeezes your spine. About one in four ejections injures it.",
+    "sk": "Stlačí ti to chrbticu. Asi každému štvrtému pilotovi sa pri tom poraní."
+   },
+   "emph": [
+    "spine.",
+    "chrbticu."
+   ],
+   "shot": {
+    "kind": "stat",
+    "pic": "people",
+    "n": 4,
+    "en": "1 in 4",
+    "sk": "1 zo 4",
+    "count": false,
+    "bg": "#3d0e1e"
+   },
+   "sfx": [
+    "buzz"
+   ]
+  },
+  {
+   "text": {
+    "en": "About two seconds after you pull, the parachute opens.",
+    "sk": "Asi dve sekundy potom sa otvorí padák."
+   },
+   "emph": [
+    "parachute",
+    "padák."
+   ],
+   "shot": {
+    "kind": "jet",
+    "mode": "chute"
+   },
+   "sfx": [
+    "pop"
+   ]
+  },
+  {
+   "text": {
+    "en": "Modern seats work even on the runway, standing still.",
+    "sk": "Moderné sedadlá ťa zachránia aj na zemi, keď lietadlo stojí."
+   },
+   "emph": [
+    "standing",
+    "stojí."
+   ],
+   "shot": {
+    "kind": "jet",
+    "mode": "ground"
+   },
+   "sfx": [
+    "whoosh"
+   ]
+  },
+  {
+   "text": {
+    "en": "One maker's seats alone have saved over seven thousand eight hundred lives.",
+    "sk": "Len sedadlá jednej firmy už zachránili vyše sedemtisíc osemsto ľudí."
+   },
+   "emph": [
+    "saved",
+    "zachránili"
+   ],
+   "shot": {
+    "kind": "jet",
+    "mode": "chute",
+    "count": 7800
+   },
+   "sfx": [
+    "ding"
+   ]
+  }
+ ],
+ "thumb_shot": {
+  "kind": "jet",
+  "mode": "eject"
+ },
+ "ending": {
+  "en": "Would you pull the handle, or try to land? Tell me in the comments.",
+  "sk": "Potiahol by si rukoväť, alebo by si skúsil pristáť? Napíš to do komentárov."
+ },
+ "post": {
+  "en": {
+   "title": "What happens when a pilot ejects?",
+   "description": "Pull the handle: the canopy is jettisoned, a catapult and rocket fire the seat clear of the jet in about half a second, the pilot takes roughly 12-14 G, and the parachute is open about two seconds after the pull. Spinal compression injuries happen in roughly 20-30 % of ejections. Modern 'zero-zero' seats work even at zero altitude and zero speed, and Martin-Baker seats alone have saved more than 7,800 lives. Sources: Martin-Baker (martin-baker.com, lives saved); MigFlug – How ejection seats actually work; Forces News – Can ejecting from an aircraft make a pilot shorter?; Wikipedia – Ejection seat.",
+   "hashtags": "#aviation #pilot #fighterjet #whatif #shorts"
+  },
+  "sk": {
+   "title": "Čo sa stane, keď sa pilot katapultuje?",
+   "description": "Pilot potiahne rukoväť, kryt kabíny odletí a raketa vystrelí sedadlo z lietadla asi za pol sekundy. Telo zasiahne preťaženie 12 až 14 G a padák sa otvorí asi dve sekundy po potiahnutí. Pri 20 až 30 % katapultovaní sa zraní chrbtica. Moderné sedadlá „nula-nula“ fungujú aj na zemi pri nulovej rýchlosti a len sedadlá firmy Martin-Baker zachránili vyše 7 800 životov. Zdroje: Martin-Baker (martin-baker.com); MigFlug – How ejection seats actually work; Forces News – Can ejecting from an aircraft make a pilot shorter?; Wikipedia – Ejection seat.",
+   "hashtags": "#lietadlo #pilot #zaujimavosti #fakty #shorts"
+  }
+ }
+}

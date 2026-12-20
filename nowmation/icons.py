@@ -432,10 +432,84 @@ def people(cr, x, y, s, t, c=None, v=None):
         D.person(cr, kinds[i % len(kinds)], x - s * 0.8 + i * s * 1.6 / max(1, n - 1), y, t, face=1 if i % 2 else -1, scale=s / 250, phase=i)
 
 
+
+# 2026-12-20: darts + hibernation explainers
+BOARD = [20, 1, 18, 4, 13, 6, 10, 15, 2, 17, 3, 19, 7, 16, 8, 11, 14, 9, 12, 5]
+
+
+def dartboard(cr, x, y, s, t, c=None, v=None):
+    """standard 'clock' board centred at (x, y); v = number (or list) to highlight"""
+    R = s * 0.5; hl = v if isinstance(v, list) else ([v] if v else [])
+    circ(cr, x, y, R * 1.18); shape(cr, 'ink', 4)
+    for i, n in enumerate(BOARD):
+        a0 = -math.pi / 2 + (i - .5) * math.pi / 10; a1 = a0 + math.pi / 10
+        for r0, r1, col in ((0, 1, ('ink', 'sand')), (.58, .64, ('red', 'green')), (.94, 1, ('red', 'green'))):
+            cr.move_to(x + r0 * R * math.cos(a0), y + r0 * R * math.sin(a0)); cr.arc(x, y, r1 * R, a0, a1)
+            cr.arc_negative(x, y, r0 * R, a1, a0) if r0 else cr.line_to(x, y)
+            cr.close_path(); fill(cr, col[i % 2]); cr.new_path()
+        if n in hl:
+            cr.move_to(x, y); cr.arc(x, y, R, a0, a1); cr.close_path()
+            fill(cr, 'yellow', .45 + .35 * math.sin(t * 6)); cr.new_path()
+        am = (a0 + a1) / 2; cr.select_font_face('Montserrat', 0, 1); cr.set_font_size(R * .14); e = cr.text_extents(str(n))
+        cr.move_to(x + R * 1.09 * math.cos(am) - e[2] / 2 - e[0], y + R * 1.09 * math.sin(am) + e[3] / 2)
+        r_, g_, b_ = C('yellow' if n in hl else 'white'); cr.set_source_rgb(r_, g_, b_); cr.show_text(str(n))
+    circ(cr, x, y, R * .09); shape(cr, 'green', 3); circ(cr, x, y, R * .04); shape(cr, 'red', 2)
+
+
+def dart(cr, x, y, s, t, c=None, v=None):
+    cr.save(); cr.translate(x, y); cr.rotate(-0.15)
+    cr.move_to(-s * .5, 0); cr.line_to(s * .35, 0); line(cr, s * .07, 'grey')
+    cr.move_to(s * .35, 0); cr.line_to(s * .55, 0); line(cr, s * .025, 'white')
+    poly(cr, [(-s * .5, 0), (-s * .62, -s * .16), (-s * .34, 0)]); shape(cr, c or 'red', 3)
+    poly(cr, [(-s * .5, 0), (-s * .62, s * .16), (-s * .34, 0)]); shape(cr, c or 'red', 3)
+    cr.restore()
+
+
+def zz(cr, x, y, s, t):
+    cr.select_font_face('Montserrat', 0, 1)
+    for i in range(3):
+        k = (t * .6 + i / 3) % 1; cr.set_font_size(s * (.12 + .08 * k)); cr.move_to(x + s * .2 * k, y - s * .5 * k)
+        cr.set_source_rgba(1, 1, 1, 1 - k); cr.show_text('z')
+
+
+def lemur(cr, x, y, s, t, c=None, v=None):
+    """small grey-brown lemur with a fat tail; v='sleep' = curled up, eyes shut"""
+    sleep = v == 'sleep'; br = math.sin(t * (1 if sleep else 3)) * s * .01
+    cr.save(); cr.translate(x, y); cr.scale(s / 300, s / 300)
+    cr.move_to(60, 40); cr.curve_to(220, 40, 200, -150, 110, -120); cr.curve_to(60, -110, 120, 0, 40, 10)
+    cr.set_line_width(46 if v != 'thin' else 22); r_, g_, b_ = C(c or '#8a7a68'); cr.set_source_rgb(r_, g_, b_); cr.set_line_cap(1); cr.stroke_preserve()
+    cr.set_line_width(50 if v != 'thin' else 26); cr.new_path()
+    cr.save(); cr.scale(1, .8); circ(cr, 0, 20 / .8 + br, 85); shape(cr, c or '#8a7a68', 5); cr.restore()
+    circ(cr, -60, -50, 58); shape(cr, c or '#8a7a68', 5)
+    for ex in (-85, -40):
+        circ(cr, ex, -55, 9 if sleep else 17); shape(cr, 'ink' if sleep else '#ffb347', 3)
+        if not sleep: circ(cr, ex, -55, 8); fill(cr, 'ink'); cr.new_path()
+    circ(cr, -100, -100, 16); shape(cr, c or '#8a7a68', 4); circ(cr, -25, -102, 16); shape(cr, c or '#8a7a68', 4)
+    circ(cr, -64, -30, 6); fill(cr, 'ink'); cr.new_path()
+    cr.restore()
+    if sleep: zz(cr, x + s * .05, y - s * .25, s, t)
+
+
+def bear(cr, x, y, s, t, c=None, v=None):
+    sleep = v == 'sleep'; br = 1 + .02 * math.sin(t * (1 if sleep else 3))
+    cr.save(); cr.translate(x, y); cr.scale(s / 300 * br, s / 300)
+    cr.save(); cr.scale(1.5, 1); circ(cr, 30, 40, 95); shape(cr, c or 'brown', 5); cr.restore()
+    circ(cr, -110, -20, 70); shape(cr, c or 'brown', 5)
+    circ(cr, -150, -80, 24); shape(cr, c or 'brown', 4); circ(cr, -70, -82, 24); shape(cr, c or 'brown', 4)
+    cr.save(); cr.scale(1, .75); circ(cr, -125, 10 / .75, 30); shape(cr, 'sand', 4); cr.restore()
+    circ(cr, -128, 0, 9); fill(cr, 'ink'); cr.new_path()
+    for ex in (-140, -90):
+        if sleep: cr.move_to(ex - 12, -38); cr.curve_to(ex - 4, -30, ex + 4, -30, ex + 12, -38); line(cr, 5)
+        else: circ(cr, ex, -38, 8); fill(cr, 'ink'); cr.new_path()
+    cr.restore()
+    if sleep: zz(cr, x - s * .2, y - s * .3, s, t)
+
+
 ICONS = {f.__name__: f for f in (ship, boat, water, lock, volcano, city, house, factory, car, plane, train, money, coin, bank, globe, pin,
                                   sun, cloud, rain, fire, smoke, thermometer, clock, calendar, gear, battery, bulb, phone, warning, check, cross,
                                   question, explosion, wave, mountain, tree, chimney, stove, stomach, heart, brain, bacteria, virus, food, pipe,
-                                  anchor, rocket, moon, dam, shield, magnifier, person, people)}
+                                  anchor, rocket, moon, dam, shield, magnifier, person, people,
+                                  dartboard, dart, lemur, bear)}
 
 
 def draw_icon(cr, kind, x, y, s, t, color=None, value=None):

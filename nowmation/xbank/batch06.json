@@ -1,0 +1,643 @@
+[
+ {
+  "slug": "dartboard_order",
+  "mood": "mystery",
+  "thumb_scene": 2,
+  "trend": "2027 PDC World Darts Championship (Wikipedia EN 82,442 views, 2026-12-19)",
+  "thumb_text": {
+   "en": "MISS 20 = 1 POINT",
+   "sk": "MINIEŠ 20 = 1 BOD"
+  },
+  "scenes": [
+   {
+    "bg": "navy",
+    "items": [
+     {
+      "icon": "dartboard",
+      "x": 0.5,
+      "y": 0.45,
+      "size": 0.62,
+      "move": "pop",
+      "value": [
+       20,
+       1,
+       5
+      ]
+     }
+    ],
+    "text": {
+     "en": "On a dartboard, the top number is twenty. And right next to it? One and five.",
+     "sk": "Na terči na šípky je hore dvadsiatka. A hneď vedľa nej? Jednotka a päťka."
+    },
+    "emph": [
+     "One",
+     "five.",
+     "Jednotka",
+     "päťka."
+    ]
+   },
+   {
+    "bg": "purple",
+    "items": [
+     {
+      "icon": "dartboard",
+      "x": 0.5,
+      "y": 0.45,
+      "size": 0.62,
+      "move": "pop",
+      "value": 20
+     },
+     {
+      "icon": "question",
+      "x": 0.82,
+      "y": 0.2,
+      "size": 0.14,
+      "move": "pop",
+      "at": 0.4
+     }
+    ],
+    "text": {
+     "en": "That's not random. The order punishes a bad throw.",
+     "sk": "Nie je to náhoda. Toto poradie trestá zlý hod."
+    },
+    "emph": [
+     "punishes",
+     "trestá"
+    ]
+   },
+   {
+    "bg": "lava",
+    "items": [
+     {
+      "icon": "dartboard",
+      "x": 0.5,
+      "y": 0.45,
+      "size": 0.62,
+      "move": "pop",
+      "value": [
+       1,
+       5
+      ]
+     },
+     {
+      "icon": "dart",
+      "x": 0.15,
+      "y": 0.2,
+      "size": 0.3,
+      "move": "left_to_right",
+      "at": 0.1
+     }
+    ],
+    "text": {
+     "en": "Aim for twenty, miss a little, and you score just one or five.",
+     "sk": "Mieriš na dvadsiatku, trochu minieš a máš len jeden alebo päť bodov."
+    },
+    "emph": [
+     "one",
+     "five.",
+     "jeden",
+     "päť"
+    ],
+    "stat": {
+     "en": "1 / 5",
+     "sk": "1 / 5"
+    }
+   },
+   {
+    "bg": "navy",
+    "items": [
+     {
+      "icon": "dartboard",
+      "x": 0.5,
+      "y": 0.45,
+      "size": 0.62,
+      "move": "pop",
+      "value": [
+       19,
+       3,
+       7,
+       17,
+       2,
+       15
+      ]
+     }
+    ],
+    "text": {
+     "en": "Big numbers sit between small ones all the way around the board.",
+     "sk": "Veľké čísla sú po celom terči medzi malými."
+    },
+    "emph": [
+     "between",
+     "medzi"
+    ]
+   },
+   {
+    "bg": "green",
+    "items": [
+     {
+      "icon": "dartboard",
+      "x": 0.5,
+      "y": 0.47,
+      "size": 0.58,
+      "move": "pop",
+      "value": 20
+     },
+     {
+      "icon": "dart",
+      "x": 0.42,
+      "y": 0.2,
+      "size": 0.22,
+      "move": "sink",
+      "at": 0.2
+     },
+     {
+      "icon": "dart",
+      "x": 0.5,
+      "y": 0.19,
+      "size": 0.22,
+      "move": "sink",
+      "at": 0.4
+     },
+     {
+      "icon": "dart",
+      "x": 0.58,
+      "y": 0.2,
+      "size": 0.22,
+      "move": "sink",
+      "at": 0.6
+     }
+    ],
+    "text": {
+     "en": "Treble twenty is worth sixty. Three of them make the perfect one hundred eighty.",
+     "sk": "Trojitá dvadsiatka má hodnotu šesťdesiat. Tri šípky do nej dajú najvyšších možných sto osemdesiat."
+    },
+    "emph": [
+     "sixty.",
+     "eighty.",
+     "šesťdesiat.",
+     "osemdesiat."
+    ],
+    "stat": {
+     "en": "180",
+     "sk": "180"
+    }
+   },
+   {
+    "bg": "sand",
+    "items": [
+     {
+      "icon": "person",
+      "x": 0.35,
+      "y": 0.62,
+      "size": 0.3,
+      "move": "pop",
+      "value": "old_man"
+     },
+     {
+      "icon": "calendar",
+      "x": 0.72,
+      "y": 0.36,
+      "size": 0.2,
+      "move": "pop",
+      "at": 0.3
+     }
+    ],
+    "text": {
+     "en": "Many books say a carpenter named Brian Gamlin invented it in 1896.",
+     "sk": "Mnohé knihy tvrdia, že to vymyslel tesár Brian Gamlin v roku tisíc osemsto deväťdesiat šesť."
+    },
+    "emph": [
+     "Gamlin",
+     "Gamlin"
+    ],
+    "stat": {
+     "en": "1896",
+     "sk": "1896"
+    }
+   },
+   {
+    "bg": "night",
+    "items": [
+     {
+      "icon": "person",
+      "x": 0.35,
+      "y": 0.62,
+      "size": 0.3,
+      "move": "fade_out",
+      "value": "old_man"
+     },
+     {
+      "icon": "magnifier",
+      "x": 0.68,
+      "y": 0.4,
+      "size": 0.24,
+      "move": "pop",
+      "at": 0.2
+     },
+     {
+      "icon": "cross",
+      "x": 0.68,
+      "y": 0.4,
+      "size": 0.18,
+      "move": "pop",
+      "at": 0.6
+     }
+    ],
+    "text": {
+     "en": "But a darts historian found no record that Gamlin ever lived.",
+     "sk": "Lenže historik, ktorý skúma šípky, nenašiel žiadny dôkaz, že Gamlin vôbec žil."
+    },
+    "emph": [
+     "no",
+     "dôkaz,"
+    ]
+   },
+   {
+    "bg": "sky",
+    "items": [
+     {
+      "icon": "dartboard",
+      "x": 0.5,
+      "y": 0.45,
+      "size": 0.6,
+      "move": "pop",
+      "value": 20
+     },
+     {
+      "icon": "globe",
+      "x": 0.82,
+      "y": 0.2,
+      "size": 0.16,
+      "move": "pop",
+      "at": 0.3
+     }
+    ],
+    "text": {
+     "en": "Whoever made it, the same order is used at the World Championship.",
+     "sk": "Nech to vymyslel ktokoľvek, rovnaké poradie platí aj na majstrovstvách sveta."
+    },
+    "emph": [
+     "World",
+     "sveta."
+    ]
+   },
+   {
+    "bg": "lava",
+    "items": [
+     {
+      "icon": "dartboard",
+      "x": 0.5,
+      "y": 0.45,
+      "size": 0.62,
+      "move": "shake",
+      "value": [
+       1,
+       5
+      ]
+     },
+     {
+      "icon": "dart",
+      "x": 0.62,
+      "y": 0.3,
+      "size": 0.26,
+      "move": "sink",
+      "at": 0.2
+     }
+    ],
+    "text": {
+     "en": "So if you miss the twenty, the board makes sure you pay.",
+     "sk": "Takže keď minieš dvadsiatku, terč ťa za to potrestá."
+    },
+    "emph": [
+     "pay.",
+     "potrestá."
+    ]
+   }
+  ],
+  "ending": {
+   "en": "What's your best darts score? Tell me in the comments.",
+   "sk": "Aké je tvoje najlepšie skóre v šípkach? Napíš to do komentárov."
+  },
+  "post": {
+   "en": {
+    "title": "Why is 20 next to 1 and 5 on a dartboard?",
+    "description": "The standard 'clock' dartboard puts high numbers between low ones, so a slightly missed throw scores little: miss the 20 and you hit 1 or 5. Treble 20 is 60, three of them make the maximum 180. The order is often credited to Brian Gamlin (1896), but darts historian Patrick Chaplin found no record that he existed. Sources: Patrick Chaplin – Why are the numbers on a dartboard in the order they are?; Phys.org (2016) – Dartboard layout and bad players; Wikipedia – Darts.",
+    "hashtags": "#darts #pdc #dartboard #didyouknow #shorts"
+   },
+   "sk": {
+    "title": "Prečo je na terči 20 vedľa 1 a 5?",
+    "description": "Bežný terč na šípky má veľké čísla medzi malými, takže trochu nepresný hod trestá: minieš 20 a trafíš 1 alebo 5. Trojitá 20 má 60 bodov, tri také dajú maximum 180. Poradie sa pripisuje Brianovi Gamlinovi (1896), no historik šípok Patrick Chaplin nenašiel žiadny záznam, že by vôbec žil. Zdroje: Patrick Chaplin – Numbers on the dartboard; Phys.org (2016); Wikipedia – Darts.",
+    "hashtags": "#sipky #darts #zaujimavosti #fakty #shorts"
+   }
+  }
+ },
+ {
+  "slug": "can_humans_hibernate",
+  "mood": "mystery",
+  "thumb_scene": 3,
+  "trend": "Hacker News: 'Woman experienced hibernation-like state in winter for more than 30 years' (2026-12-20)",
+  "thumb_text": {
+   "en": "8 BEATS A MINUTE",
+   "sk": "8 ÚDEROV ZA MINÚTU"
+  },
+  "scenes": [
+   {
+    "bg": "night",
+    "items": [
+     {
+      "icon": "lemur",
+      "x": 0.5,
+      "y": 0.5,
+      "size": 0.5,
+      "move": "pop",
+      "value": "sleep"
+     },
+     {
+      "icon": "moon",
+      "x": 0.8,
+      "y": 0.2,
+      "size": 0.16,
+      "move": "pop",
+      "at": 0.3
+     }
+    ],
+    "text": {
+     "en": "One of our primate relatives sleeps through up to seven months a year. Could you?",
+     "sk": "Jeden náš zvierací príbuzný prespí až sedem mesiacov v roku. Zvládol by si to aj ty?"
+    },
+    "emph": [
+     "seven",
+     "sedem"
+    ],
+    "stat": {
+     "en": "7 months",
+     "sk": "7 mesiacov"
+    }
+   },
+   {
+    "bg": "green",
+    "items": [
+     {
+      "icon": "lemur",
+      "x": 0.5,
+      "y": 0.52,
+      "size": 0.5,
+      "move": "pop"
+     },
+     {
+      "icon": "pin",
+      "x": 0.78,
+      "y": 0.25,
+      "size": 0.16,
+      "move": "pop",
+      "at": 0.3
+     }
+    ],
+    "text": {
+     "en": "Meet the fat-tailed dwarf lemur from Madagascar.",
+     "sk": "Je to malý lemur z Madagaskaru s tučným chvostom."
+    },
+    "emph": [
+     "Madagascar.",
+     "Madagaskaru"
+    ]
+   },
+   {
+    "bg": "sand",
+    "items": [
+     {
+      "icon": "lemur",
+      "x": 0.5,
+      "y": 0.52,
+      "size": 0.55,
+      "move": "grow"
+     },
+     {
+      "icon": "food",
+      "x": 0.2,
+      "y": 0.3,
+      "size": 0.16,
+      "move": "pop",
+      "at": 0.2
+     }
+    ],
+    "text": {
+     "en": "Before winter, it stores fat in its tail, then lives off it.",
+     "sk": "Pred zimou si ukladá tuk do chvosta a potom z neho žije."
+    },
+    "emph": [
+     "tail,",
+     "chvosta"
+    ]
+   },
+   {
+    "bg": "lava",
+    "items": [
+     {
+      "icon": "heart",
+      "x": 0.5,
+      "y": 0.45,
+      "size": 0.36,
+      "move": "pop",
+      "value": 8
+     }
+    ],
+    "text": {
+     "en": "Its heart can slow to just eight beats a minute.",
+     "sk": "Srdce sa mu môže spomaliť až na osem úderov za minútu."
+    },
+    "emph": [
+     "eight",
+     "osem"
+    ],
+    "stat": {
+     "en": "8 / min",
+     "sk": "8 / min"
+    }
+   },
+   {
+    "bg": "night",
+    "items": [
+     {
+      "icon": "lemur",
+      "x": 0.5,
+      "y": 0.52,
+      "size": 0.5,
+      "move": "pop",
+      "value": "sleep"
+     },
+     {
+      "icon": "calendar",
+      "x": 0.8,
+      "y": 0.25,
+      "size": 0.16,
+      "move": "pop",
+      "at": 0.3
+     }
+    ],
+    "text": {
+     "en": "For up to eleven days at a time, it barely moves or breathes.",
+     "sk": "Až jedenásť dní v kuse sa takmer nehýbe a dýcha len veľmi zriedka."
+    },
+    "emph": [
+     "eleven",
+     "jedenásť"
+    ]
+   },
+   {
+    "bg": "navy",
+    "items": [
+     {
+      "icon": "bear",
+      "x": 0.56,
+      "y": 0.55,
+      "size": 0.6,
+      "move": "pop",
+      "value": "sleep"
+     }
+    ],
+    "text": {
+     "en": "Bears do it too: eight to ten heartbeats and about one breath a minute.",
+     "sk": "Vedia to aj medvede: srdce im bije osem až desaťkrát za minútu a nadýchnu sa asi raz za minútu."
+    },
+    "emph": [
+     "one",
+     "raz"
+    ]
+   },
+   {
+    "bg": "green",
+    "items": [
+     {
+      "icon": "bear",
+      "x": 0.56,
+      "y": 0.55,
+      "size": 0.55,
+      "move": "pop"
+     },
+     {
+      "icon": "check",
+      "x": 0.8,
+      "y": 0.28,
+      "size": 0.16,
+      "move": "pop",
+      "at": 0.5
+     }
+    ],
+    "text": {
+     "en": "They can lose up to a third of their weight, yet keep their muscles and bones.",
+     "sk": "Schudnú až tretinu váhy, no svaly aj kosti im ostanú."
+    },
+    "emph": [
+     "third",
+     "tretinu"
+    ],
+    "stat": {
+     "en": "-33 %",
+     "sk": "-33 %"
+    }
+   },
+   {
+    "bg": "purple",
+    "items": [
+     {
+      "icon": "person",
+      "x": 0.5,
+      "y": 0.62,
+      "size": 0.3,
+      "move": "sink"
+     },
+     {
+      "icon": "cross",
+      "x": 0.8,
+      "y": 0.28,
+      "size": 0.16,
+      "move": "pop",
+      "at": 0.5
+     }
+    ],
+    "text": {
+     "en": "You can't. Lie in bed for months, and your muscles and bones waste away.",
+     "sk": "Ty to nedokážeš. Keby si ležal mesiace v posteli, svaly by ti zoslabli a kosti by boli krehké."
+    },
+    "emph": [
+     "can't.",
+     "nedokážeš."
+    ]
+   },
+   {
+    "bg": "sky",
+    "items": [
+     {
+      "icon": "lemur",
+      "x": 0.3,
+      "y": 0.52,
+      "size": 0.38,
+      "move": "pop",
+      "value": "sleep"
+     },
+     {
+      "icon": "rocket",
+      "x": 0.72,
+      "y": 0.42,
+      "size": 0.3,
+      "move": "rise",
+      "at": 0.3
+     }
+    ],
+    "text": {
+     "en": "That's why scientists study these lemurs: for safer surgery, and maybe long trips to space.",
+     "sk": "Vedci preto skúmajú týchto lemurov. Dúfajú, že to pomôže pri bezpečnejších operáciách a možno aj pri dlhých letoch do vesmíru."
+    },
+    "emph": [
+     "space.",
+     "vesmíru."
+    ]
+   },
+   {
+    "bg": "night",
+    "items": [
+     {
+      "icon": "person",
+      "x": 0.5,
+      "y": 0.62,
+      "size": 0.3,
+      "move": "pop"
+     },
+     {
+      "icon": "moon",
+      "x": 0.8,
+      "y": 0.2,
+      "size": 0.16,
+      "move": "pop",
+      "at": 0.3
+     }
+    ],
+    "text": {
+     "en": "Your body isn't built for it. At least, not yet.",
+     "sk": "Tvoje telo na to nie je stavané. Aspoň zatiaľ."
+    },
+    "emph": [
+     "yet.",
+     "zatiaľ."
+    ]
+   }
+  ],
+  "ending": {
+   "en": "Would you sleep through winter if you could? Tell me in the comments.",
+   "sk": "Prespal by si zimu, keby sa dalo? Napíš to do komentárov."
+  },
+  "post": {
+   "en": {
+    "title": "Can humans hibernate?",
+    "description": "Our closest hibernating relative, the fat-tailed dwarf lemur, spends up to seven months a year in torpor, living off fat in its tail, with a heart rate as low as 8 beats a minute. Hibernating bears drop to 8-10 heartbeats and about 1 breath a minute and can lose up to a third of their weight without losing muscle or bone. Sources: Duke Lemur Center – Hibernating lemur; Duke Today (2021) – Hibernating lemurs; NPS Katmai – Hibernation in bears.",
+    "hashtags": "#hibernation #lemur #bears #science #shorts"
+   },
+   "sk": {
+    "title": "Dokáže človek prespať zimu?",
+    "description": "Náš najbližší príbuzný, ktorý zimuje, lemur tučnochvostý, prespí až sedem mesiacov v roku a žije z tuku v chvoste. Srdce mu bije len 8-krát za minútu. Medvede počas zimného spánku: 8 až 10 úderov srdca a asi 1 nádych za minútu, schudnú až tretinu váhy, no svaly a kosti si zachovajú. Zdroje: Duke Lemur Center; Duke Today (2021); NPS Katmai – Hibernation in bears.",
+    "hashtags": "#zviera #medved #zaujimavosti #veda #shorts"
+   }
+  }
+ }
+]

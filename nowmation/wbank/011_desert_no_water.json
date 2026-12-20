@@ -1,0 +1,219 @@
+{
+ "slug": "desert_no_water",
+ "mood": "mystery",
+ "trend": "Dune: Part Three (Wikipedia EN 294,002 views, 2026-12-19)",
+ "hook": {
+  "en": [
+   "LOST IN THE",
+   "DESERT?"
+  ],
+  "sk": [
+   "STRATENÝ",
+   "V PÚŠTI?"
+  ]
+ },
+ "thumb_text": {
+  "en": "NO WATER LEFT",
+  "sk": "BEZ VODY"
+ },
+ "beats": [
+  {
+   "text": {
+    "en": "Lost in a desert. No water left, and the sun is burning.",
+    "sk": "Zablúdil si v púšti. Voda ti došla a slnko páli."
+   },
+   "emph": [
+    "gone,",
+    "došla"
+   ],
+   "shot": {
+    "kind": "desert",
+    "mode": "walk",
+    "empty": true
+   },
+   "sfx": [
+    "heart"
+   ]
+  },
+  {
+   "text": {
+    "en": "In this heat, a hiker can need a liter of water an hour.",
+    "sk": "V takej horúčave môže turista potrebovať liter vody za hodinu."
+   },
+   "emph": [
+    "liter",
+    "liter"
+   ],
+   "shot": {
+    "kind": "stat",
+    "pic": "timer",
+    "frac": 1,
+    "en": "1 L / h",
+    "sk": "1 l / h",
+    "bg": "#9c4a1a"
+   },
+   "sfx": [
+    "pop"
+   ]
+  },
+  {
+   "text": {
+    "en": "Sweat off a tenth of your body weight, and you get dizzy.",
+    "sk": "Keď vypotíš desať percent svojej váhy, točí sa ti hlava."
+   },
+   "emph": [
+    "dizzy.",
+    "hlava."
+   ],
+   "shot": {
+    "kind": "desert",
+    "mode": "walk",
+    "dizzy": true,
+    "face": "sleep",
+    "big_en": "10 %",
+    "big_sk": "10 %"
+   },
+   "sfx": [
+    "buzz"
+   ]
+  },
+  {
+   "text": {
+    "en": "Past fifteen percent, in this heat, it's usually deadly.",
+    "sk": "Keď v takej horúčave vypotíš vyše pätnásť percent, zvyčajne zomrieš."
+   },
+   "emph": [
+    "deadly.",
+    "zomrieš."
+   ],
+   "shot": {
+    "kind": "desert",
+    "mode": "walk",
+    "face": "sleep",
+    "big_en": "15 %",
+    "big_sk": "15 %",
+    "x": true
+   },
+   "sfx": [
+    "thud"
+   ]
+  },
+  {
+   "text": {
+    "en": "So don't walk at noon. Get into the shade.",
+    "sk": "Preto cez obed nechoď. Schovaj sa do tieňa."
+   },
+   "emph": [
+    "shade.",
+    "tieňa."
+   ],
+   "shot": {
+    "kind": "desert",
+    "mode": "shade",
+    "face": "neutral"
+   },
+   "sfx": [
+    "whoosh"
+   ]
+  },
+  {
+   "text": {
+    "en": "Sit off the ground. Sand can be thirty degrees Fahrenheit hotter than the air.",
+    "sk": "Nesadaj si na zem. Piesok môže byť o sedemnásť stupňov teplejší ako vzduch."
+   },
+   "emph": [
+    "hotter",
+    "teplejší"
+   ],
+   "shot": {
+    "kind": "desert",
+    "mode": "ground",
+    "air_en": "AIR",
+    "sand_en": "SAND",
+    "air_sk": "VZDUCH",
+    "sand_sk": "PIESOK"
+   },
+   "sfx": [
+    "pop"
+   ]
+  },
+  {
+   "text": {
+    "en": "Keep your mouth shut and breathe through your nose.",
+    "sk": "Drž ústa zatvorené a dýchaj nosom."
+   },
+   "emph": [
+    "nose.",
+    "nosom."
+   ],
+   "shot": {
+    "kind": "desert",
+    "mode": "shade",
+    "face": "neutral",
+    "mouth": true,
+    "mouth_en": "NOSE ONLY",
+    "mouth_sk": "LEN NOSOM"
+   },
+   "sfx": [
+    "tick"
+   ]
+  },
+  {
+   "text": {
+    "en": "Move only at night or early morning.",
+    "sk": "Choď len v noci alebo skoro ráno."
+   },
+   "emph": [
+    "night",
+    "noci"
+   ],
+   "shot": {
+    "kind": "desert",
+    "mode": "night",
+    "face": "neutral"
+   },
+   "sfx": [
+    "ding"
+   ]
+  },
+  {
+   "text": {
+    "en": "Came by car? Stay with it. Rescuers spot a car far sooner.",
+    "sk": "Prišiel si autom? Zostaň pri ňom. Záchranári auto uvidia oveľa skôr."
+   },
+   "emph": [
+    "Stay",
+    "Zostaň"
+   ],
+   "shot": {
+    "kind": "desert",
+    "mode": "car",
+    "heli": true
+   },
+   "sfx": [
+    "whoosh"
+   ]
+  }
+ ],
+ "thumb_shot": {
+  "kind": "desert",
+  "mode": "walk",
+  "empty": true
+ },
+ "ending": {
+  "en": "Would you walk out, or wait by the car? Tell me in the comments.",
+  "sk": "Išiel by si pešo, alebo by si čakal pri aute? Napíš to do komentárov."
+ },
+ "post": {
+  "en": {
+   "title": "What happens if you're lost in the desert with no water?",
+   "description": "Strenuous hiking in high heat can call for a liter of water or more per hour. Losing about 10 % of body weight to dehydration brings dizziness; above about 15 % in heat over 90 °F it is generally fatal. Stay in the shade, sit off the ground (it can be 30 °F hotter than the air), keep your mouth closed, move only at night or early morning, and stay with your vehicle. Sources: City of Phoenix Fire Dept. – Desert survival; U.S. Navy Aviation Survival Training manual – Desert survival; REI – How to stay hydrated on the trail.",
+   "hashtags": "#desert #survival #dune #whatif #shorts"
+  },
+  "sk": {
+   "title": "Čo sa stane, keď sa stratíš v púšti bez vody?",
+   "description": "Pri namáhavej chôdzi vo veľkej horúčave môže človek potrebovať liter vody aj viac za hodinu. Pri strate asi 10 % hmotnosti sa točí hlava, nad 15 % je to pri teplote nad 32 °C zvyčajne smrteľné. Zostaň v tieni, nesadaj si na zem (môže byť o 17 °C teplejšia ako vzduch), dýchaj nosom, choď len v noci alebo skoro ráno a zostaň pri aute. Zdroje: City of Phoenix Fire Dept. – Desert survival; U.S. Navy Aviation Survival Training manual – Desert survival; REI – How to stay hydrated on the trail.",
+   "hashtags": "#put #prezitie #zaujimavosti #fakty #shorts"
+  }
+ }
+}

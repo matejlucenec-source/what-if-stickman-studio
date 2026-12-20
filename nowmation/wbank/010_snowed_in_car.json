@@ -1,0 +1,229 @@
+{
+ "slug": "snowed_in_car",
+ "mood": "tension",
+ "trend": "winter storms / Christmas weather (Google Trends CZ 'wetter', 'погода' snowstorms, 2026-12-20)",
+ "hook": {
+  "en": [
+   "SNOWED IN",
+   "YOUR CAR?"
+  ],
+  "sk": [
+   "ZASYPANÝ",
+   "V AUTE?"
+  ]
+ },
+ "thumb_text": {
+  "en": "CHECK THE EXHAUST",
+  "sk": "POZOR NA VÝFUK"
+ },
+ "beats": [
+  {
+   "text": {
+    "en": "A snowstorm traps you in your car. You run the engine for heat.",
+    "sk": "Snehová búrka ťa uväzní v aute. Necháš bežať motor, aby ti bolo teplo."
+   },
+   "emph": [
+    "snowstorm",
+    "búrka"
+   ],
+   "shot": {
+    "kind": "snowcar",
+    "face": "worried"
+   },
+   "sfx": [
+    "rumble"
+   ]
+  },
+  {
+   "text": {
+    "en": "But snow piles up behind the car, right over the exhaust pipe.",
+    "sk": "Lenže za autom sa hromadí sneh a zasype výfuk."
+   },
+   "emph": [
+    "exhaust",
+    "výfuk."
+   ],
+   "shot": {
+    "kind": "snowcar",
+    "drift": [
+     0,
+     0.8
+    ],
+    "face": "neutral"
+   },
+   "sfx": [
+    "whoosh"
+   ]
+  },
+  {
+   "text": {
+    "en": "The fumes have nowhere to go, so they leak into the car.",
+    "sk": "Výfukové plyny nemajú kam ísť, tak idú dnu do auta."
+   },
+   "emph": [
+    "leak",
+    "dnu"
+   ],
+   "shot": {
+    "kind": "snowcar",
+    "drift": [
+     0.8,
+     0.8
+    ],
+    "fumes": 0.6,
+    "face": "neutral"
+   },
+   "sfx": [
+    "buzz"
+   ]
+  },
+  {
+   "text": {
+    "en": "It's carbon monoxide. You can't see it or smell it.",
+    "sk": "Je to oxid uhoľnatý. Nevidíš ho ani necítiš."
+   },
+   "emph": [
+    "see",
+    "smell",
+    "Nevidíš",
+    "necítiš."
+   ],
+   "shot": {
+    "kind": "snowcar",
+    "drift": [
+     0.8,
+     0.8
+    ],
+    "fumes": 0.8,
+    "nose": true,
+    "face": "neutral"
+   },
+   "sfx": [
+    "pop"
+   ]
+  },
+  {
+   "text": {
+    "en": "It can build up fast and poison everyone inside.",
+    "sk": "Rýchlo sa nahromadí a môže otráviť každého v aute."
+   },
+   "emph": [
+    "poison",
+    "otráviť"
+   ],
+   "shot": {
+    "kind": "snowcar",
+    "drift": [
+     0.8,
+     0.8
+    ],
+    "fumes": 1,
+    "face": "sleep",
+    "label": "CO"
+   },
+   "sfx": [
+    "heart"
+   ]
+  },
+  {
+   "text": {
+    "en": "So first, dig the snow away from the exhaust pipe.",
+    "sk": "Preto najprv odhrab sneh od výfuku."
+   },
+   "emph": [
+    "dig",
+    "odhrab"
+   ],
+   "shot": {
+    "kind": "snowcar",
+    "shovel": true,
+    "engine": false,
+    "face": "neutral"
+   },
+   "sfx": [
+    "whoosh"
+   ]
+  },
+  {
+   "text": {
+    "en": "Run the engine only five to ten minutes each hour.",
+    "sk": "Motor nechaj bežať len päť až desať minút za hodinu."
+   },
+   "emph": [
+    "ten",
+    "desať"
+   ],
+   "shot": {
+    "kind": "snowcar",
+    "clock": "10 min",
+    "face": "neutral"
+   },
+   "sfx": [
+    "tick"
+   ]
+  },
+  {
+   "text": {
+    "en": "Crack a window for fresh air.",
+    "sk": "Pootvor trochu okno, nech ide dnu čerstvý vzduch."
+   },
+   "emph": [
+    "window",
+    "okno,"
+   ],
+   "shot": {
+    "kind": "snowcar",
+    "window_open": true,
+    "check": true,
+    "face": "happy"
+   },
+   "sfx": [
+    "ding"
+   ]
+  },
+  {
+   "text": {
+    "en": "Turn on your hazard lights, and stay with your car.",
+    "sk": "Zapni výstražné svetlá a zostaň pri aute."
+   },
+   "emph": [
+    "stay",
+    "zostaň"
+   ],
+   "shot": {
+    "kind": "snowcar",
+    "hazard": true,
+    "face": "neutral"
+   },
+   "sfx": [
+    "pop"
+   ]
+  }
+ ],
+ "thumb_shot": {
+  "kind": "snowcar",
+  "drift": [
+   0.8,
+   0.8
+  ],
+  "fumes": 0.8,
+  "face": "sleep",
+  "label": "CO"
+ },
+ "ending": {
+  "en": "Did you know about the exhaust pipe? Tell me in the comments.",
+  "sk": "Vedel si to s tým výfukom? Napíš to do komentárov."
+ },
+ "post": {
+  "en": {
+   "title": "What happens if snow buries your car's exhaust?",
+   "description": "If snow blocks the tailpipe of a running car, carbon monoxide – an odorless, colorless gas – can build up quickly inside and poison everyone in it. Clear the exhaust, run the engine only 5-10 minutes each hour, open a window slightly, turn on the hazard lights and stay with the car. Sources: CDC – Clear snow from tailpipes; Michigan State Police – Know how to handle winter driving emergencies; Mass.gov – In case you are stranded while driving in the winter.",
+   "hashtags": "#winter #snowstorm #driving #carbonmonoxide #shorts"
+  },
+  "sk": {
+   "title": "Čo sa stane, keď ti sneh zasype výfuk?",
+   "description": "Keď sneh zasype výfuk auta so zapnutým motorom, v aute sa môže rýchlo nahromadiť oxid uhoľnatý – plyn bez farby a bez zápachu – a otráviť každého vo vnútri. Odhrab sneh od výfuku, motor nechaj bežať len 5 až 10 minút za hodinu, pootvor okno, zapni výstražné svetlá a zostaň pri aute. Zdroje: CDC – Clear snow from tailpipes; Michigan State Police – Winter driving emergencies; Mass.gov – Stranded while driving in the winter.",
+   "hashtags": "#zima #sneh #auto #zaujimavosti #shorts"
+  }
+ }
+}

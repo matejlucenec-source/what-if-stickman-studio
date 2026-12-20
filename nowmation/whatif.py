@@ -818,10 +818,14 @@ def pic_kidney(cr, t, p):
 
 
 def pic_people(cr, t, p):
-    n = p.get('n', 20)
+    n = p.get('n', 20); big = n <= 5
     for i in range(n):
         k = outback((t - i * .03) / .3)
         if k <= 0: continue
+        if big:   # a few big people, the first one hurt (red) - e.g. '1 in 4'
+            x = W / 2 + (i - (n - 1) / 2) * 210; cr.save(); cr.translate(x, 1180); cr.scale(k, k)
+            P.person(cr, 0, 0, .75, face='sad' if i == 0 else 'neutral', top='#e63946' if i == 0 else '#5c677d', hair='cap', hair_col='#e9edf2'); cr.restore()
+            continue
         x = 220 + (i % 5) * 160; y = 850 + (i // 5) * 140
         cr.save(); cr.translate(x, y); cr.scale(k * .55, k * .55); P.person(cr, 0, 160, .6, face='sad', legs=False, top='#5c677d', hair='short'); cr.restore()
 
@@ -840,6 +844,241 @@ def pic_thermo(cr, t, p):
         for r0, r1 in ((150, 260),):
             cr.move_to(x + 230 + r0 * .3 * math.cos(a), y - 150 + r0 * .3 * math.sin(a)); cr.line_to(x + 230 + r1 * .3 * math.cos(a), y - 150 + r1 * .3 * math.sin(a))
             cr.set_source_rgba(.6, .85, 1, 1); cr.set_line_width(8); cr.set_line_cap(1); cr.stroke()
+
+
+# ------------------------------------------------------------------ 2026-12-20: jet ejection, car in a snowstorm, desert
+def jet_body(cr, x, y, s=1.0, ang=0.0, canopy=True, pilot=True, t=0, face='worried', smoke_on=False):
+    """two-seat jet trainer from the side, nose to the right"""
+    cr.save(); cr.translate(x, y); cr.rotate(ang); cr.scale(s, s)
+    if smoke_on: smoke(cr, -330, 0, t, dx=-1, dy=-.2, n=9)
+    P.poly(cr, [(-300, -20), (-360, -190), (-290, -190), (-200, -30)]); P.fill_stroke(cr, P.hexc('#5f7a4e'), 6)      # tail fin
+    cr.move_to(-340, -40); cr.line_to(200, -55); cr.curve_to(330, -50, 400, -10, 420, 5); cr.curve_to(390, 30, 300, 45, 200, 45)
+    cr.line_to(-340, 30); cr.close_path(); P.fill_stroke(cr, P.hexc('#7d9a68'), 6)                                    # fuselage
+    P.poly(cr, [(-60, 20), (110, 20), (-10, 110), (-130, 110)]); P.fill_stroke(cr, P.hexc('#5f7a4e'), 5)               # wing
+    cr.arc(-345, 0, 22, 0, 2 * math.pi); cr.set_source_rgba(.2, .2, .22, 1); cr.fill()                                 # exhaust
+    if pilot:
+        cr.save(); cr.translate(140, -40); cr.scale(.42, .42)
+        P.person(cr, 0, 0, 1, face=face, sitting=True, legs=False, look=1, hair='cap', hair_col='#e9edf2', top='#55613f', breath=math.sin(t * 3))
+        cr.restore()
+    if canopy:
+        cr.move_to(40, -52); cr.curve_to(70, -150, 230, -150, 270, -55); cr.close_path()
+        cr.set_source_rgba(.62, .83, 1, .45); cr.fill_preserve(); cr.set_source_rgb(*INK); cr.set_line_width(5); cr.stroke()
+    cr.restore()
+
+
+def eject_seat(cr, x, y, s, t, face='shock', flame=True, squeeze=0.0):
+    cr.save(); cr.translate(x, y); cr.scale(s, s)
+    if flame:
+        for i in range(5):
+            k = (t * 6 + i / 5) % 1; cr.move_to(-40 + 20 * math.sin(i), 60); cr.line_to(0, 60 + 160 + 80 * k); cr.line_to(40 + 20 * math.sin(i), 60); cr.close_path()
+            cr.set_source_rgba(1, .55 + .4 * k, .1, .75); cr.fill()
+    P.rrect(cr, -70, -230, 40, 290, 14); P.fill_stroke(cr, P.hexc('#3a3f47'), 6)       # seat back
+    P.rrect(cr, -70, 20, 170, 40, 12); P.fill_stroke(cr, P.hexc('#3a3f47'), 6)          # seat pan
+    P.rrect(cr, -78, -265, 56, 40, 10); P.fill_stroke(cr, P.hexc('#ffd23f'), 5)          # head box with the yellow handle
+    cr.save(); cr.translate(20, 20); cr.scale(1, 1 - .25 * squeeze)
+    P.person(cr, 0, 0, .78, face=face, sitting=True, legs=True, look=1, hair='cap', hair_col='#e9edf2', top='#55613f', breath=math.sin(t * 4))
+    cr.restore()
+    cr.restore()
+
+
+def jet(cr, t, dur, p, lang):
+    """kinds of moment: smoke (going down), handle, eject, g, chute, ground"""
+    mode = p.get('mode', 'smoke')
+    if mode == 'ground':
+        sky(cr, '#5aa0e0', '#dff1ff', 1250); cr.set_source_rgba(*P.hexc('#6aa84f')); cr.rectangle(0, 1250, W, H - 1250); cr.fill()
+        cr.set_source_rgba(*P.hexc('#4a4f5c')); cr.rectangle(0, 1300, W, 180); cr.fill()
+        for i in range(8): cr.rectangle(i * 150 + 20, 1385, 80, 12); cr.set_source_rgba(1, 1, 1, .9); cr.fill()
+        jet_body(cr, W / 2 - 60, 1290, 1.3, 0, canopy=t < .3, pilot=False, t=t)
+        k = ease((t - .3) / 1.2) if t > .3 else 0
+        if t > .3 and t < .45: cr.set_source_rgba(1, 1, 1, .5); cr.paint()
+        eject_seat(cr, W / 2 + 120, 1230 - 900 * k, .9, t, face='shock' if k < .8 else 'neutral', flame=.05 < k < .9)
+        outlined(cr, '0 m · 0 km/h', W / 2, 420, 92, col=P.hexc('#ffd23f'), lw=12, a=ease((t - .4) / .4))
+        return
+    sky(cr, '#1f5fae', '#bfe3ff')
+    clouds(cr, t, 900 if mode in ('smoke', 'eject', 'g') else 80, 150, 1800, n=9)
+    if mode == 'smoke':
+        jet_body(cr, W / 2 + 40, 900 + 60 * math.sin(t * 1.5), 1.1, .18 + .03 * math.sin(t * 3), t=t, face='shock', smoke_on=True)
+        for i in range(6):
+            a = t * 11 + i; cr.move_to(W / 2 - 470, 880); cr.line_to(W / 2 - 470 + 70 * math.cos(a), 880 + 70 * math.sin(a))
+            cr.set_source_rgba(1, .6, .1, 1); cr.set_line_width(8); cr.stroke()
+    elif mode == 'handle':   # close-up: both hands pull the yellow-black handle between the knees
+        cr.set_source_rgba(*P.hexc('#2b2f38')); cr.paint()
+        P.person(cr, W / 2, 1180, 1.6, face='angry', sitting=True, legs=True, look=0, hair='cap', hair_col='#e9edf2', top='#55613f', breath=math.sin(t * 5))
+        k = ease(t / .5); hy = 1330 - 200 * k
+        P.rrect(cr, W / 2 - 120, hy, 240, 70, 30)
+        cr.save(); cr.clip()
+        for i in range(-4, 9): P.poly(cr, [(W / 2 - 160 + i * 40, hy - 10), (W / 2 - 140 + i * 40, hy - 10), (W / 2 - 180 + i * 40, hy + 90), (W / 2 - 200 + i * 40, hy + 90)]); cr.set_source_rgba(*P.hexc('#ffd23f' if i % 2 else '#111111')); cr.fill()
+        cr.restore(); P.rrect(cr, W / 2 - 120, hy, 240, 70, 30); cr.set_source_rgb(*INK); cr.set_line_width(7); cr.stroke()
+        cr.set_line_width(12); cr.move_to(W / 2, hy + 70); cr.line_to(W / 2, 1600); cr.stroke()
+    elif mode in ('eject', 'g'):
+        jy = 980 + (500 * ease(t / max(.1, dur)) if mode == 'eject' else 1200)
+        jet_body(cr, W / 2 - 20, jy, 1.15, .12, canopy=False, pilot=False, t=t, smoke_on=True)
+        if mode == 'eject':   # canopy tumbles away, seat rockets up
+            k = ease(t / .5); cr.save(); cr.translate(W / 2 + 200 - 380 * k, 840 - 500 * k); cr.rotate(-2.5 * k); cr.scale(1.45, 1.45)
+            cr.move_to(-115, 0); cr.curve_to(-85, -98, 75, -98, 115, 0); cr.close_path(); cr.set_source_rgba(.62, .83, 1, .6); cr.fill_preserve(); cr.set_source_rgb(*INK); cr.set_line_width(5); cr.stroke(); cr.restore()
+            ks = ease((t - .25) / .9) if t > .25 else 0
+            eject_seat(cr, W / 2 + 160, 900 - 600 * ks, 1.0, t, flame=t > .25)
+        else:   # body squeezed + G meter
+            eject_seat(cr, W / 2 + 40, 1060 + 15 * math.sin(t * 30), 1.25, t, face='shock', squeeze=.5 + .5 * math.sin(t * 20))
+            g = int(14 * ease(t / .7)); P.rrect(cr, 60, 300, 330, 170, 30); P.fill_stroke(cr, P.hexc('#111522', .88), 5)
+            outlined(cr, f'{g} G', 225, 425, 110, col=P.hexc('#ff3b30'), lw=12)
+            for i in range(5):
+                y = 560 + i * 110; cr.set_source_rgba(1, 1, 1, .95); cr.set_line_width(12); cr.set_line_cap(1)
+                cr.move_to(W - 140, y); cr.line_to(W - 140, y + 70); cr.stroke(); cr.move_to(W - 165, y + 45); cr.line_to(W - 140, y + 70); cr.line_to(W - 115, y + 45); cr.stroke()
+    elif mode == 'chute':
+        x, y = W / 2, 980 + (300 if p.get('count') else 0) + 60 * ease(t / max(.1, dur)) + 10 * math.sin(t * 2)
+        k = outback(t / .6) if p.get('open', True) else .2
+        cr.save(); cr.translate(x, y - 560); cr.scale(max(.05, k), max(.05, k))
+        for i in range(8):
+            a0 = math.pi + i * math.pi / 8; cr.move_to(0, 0); cr.arc(0, 0, 360, a0, a0 + math.pi / 8); cr.close_path()
+            cr.set_source_rgba(*P.hexc('#ff7b00' if i % 2 else '#ffffff')); cr.fill_preserve(); cr.set_source_rgb(*INK); cr.set_line_width(5); cr.stroke()
+        cr.restore()
+        cr.set_source_rgb(*INK); cr.set_line_width(3)
+        for dx in (-350, -170, 0, 170, 350): cr.move_to(x + dx * k, y - 560); cr.line_to(x, y - 230); cr.stroke()
+        P.person(cr, x, y, 1.0, face='happy' if t > .8 else 'worried', arm='up', hair='cap', hair_col='#e9edf2', top='#55613f', breath=math.sin(t * 3))
+    if p.get('count'):   # Martin-Baker style counter
+        n = int(p['count'] * ease(t / 1.2)); P.rrect(cr, 90, 290, W - 180, 190, 30); P.fill_stroke(cr, P.hexc('#111522', .88), 5)
+        outlined(cr, f'{n:,}'.replace(',', ' '), W / 2, 420, 120, col=P.hexc('#ffd23f'), lw=12)
+
+
+def snowfall(cr, t, n=90, a=.85):
+    for i in range(n):
+        x = (i * 137 + 40 * math.sin(t + i) - t * 60) % W; y = (i * 251 + t * 220 * (1 + i % 3 * .3)) % H
+        cr.arc(x, y, 4 + i % 4 * 2, 0, 2 * math.pi); cr.set_source_rgba(1, 1, 1, a); cr.fill()
+
+
+def snowcar(cr, t, dur, p, lang):
+    """car stuck in a snowstorm at night: drift over the exhaust, fumes inside, shovel, timer, window, hazard lights"""
+    sky(cr, '#0b1426', '#33415c', 1150)
+    cr.set_source_rgba(*P.hexc('#dfe8f2')); cr.rectangle(0, 1150, W, H - 1150); cr.fill()
+    cx, cy, S = W / 2 + 60, 1120, 1.35
+    face = p.get('face', 'worried'); fumes = p.get('fumes', 0)
+    car_body(cr, cx, cy, S, 0, col='#3d7be0', people=[{'x': 110, 'face': face, 'top': '#d33a2c', 'hair': 'short'}], t=t,
+             window_open=p.get('window_open', False))
+    ex, ey = cx - 335 * S, cy + 25 * S
+    cr.rectangle(ex - 40, ey - 12, 50, 24); P.fill_stroke(cr, P.hexc('#8d939e'), 5)                               # exhaust pipe
+    if p.get('engine', True) and not p.get('drift'):
+        for i in range(6):
+            k = (t * .8 + i / 6) % 1; cr.arc(ex - 60 - 260 * k, ey - 40 * k, 16 + 50 * k, 0, 2 * math.pi); cr.set_source_rgba(.75, .78, .82, .55 * (1 - k)); cr.fill()
+    if p.get('drift'):   # snow piles up behind the car
+        d0, d1 = p['drift']; h = lerp(d0, d1, ease(t / max(.1, dur * .8)))
+        cr.move_to(0, cy + 150); cr.curve_to(80, cy + 150 - 420 * h, 260, cy + 150 - 380 * h, ex + 120, cy + 150); cr.close_path()
+        P.fill_stroke(cr, P.hexc('#f4f8fc'), 5)
+        if h > .3 and p.get('engine', True):
+            for i in range(5):
+                k = (t * .7 + i / 5) % 1; cr.arc(ex + 80 + 320 * k, ey - 30 - 120 * k, 14 + 10 * k, 0, 2 * math.pi); cr.set_source_rgba(.5, .52, .56, .6 * (1 - k)); cr.fill()
+            arrow_line(cr, ex + 40, ey - 70, ex + 260, ey - 150, '#ff3b30', 14)
+    if fumes:   # grey gas fills the cabin
+        cr.save(); cr.translate(cx, cy); cr.scale(S, S)
+        P.poly(cr, [(-210, -120), (-130, -250), (170, -250), (250, -120)]); cr.clip()
+        for i in range(10):
+            k = (t * .5 + i / 10) % 1; cr.arc(-200 + 45 * i, -130 - 110 * k, 30 + 20 * k, 0, 2 * math.pi); cr.set_source_rgba(.45, .47, .5, fumes * .45 * (1 - .5 * k)); cr.fill()
+        cr.restore()
+        if p.get('label'): outlined(cr, p['label'], W / 2, 520, 120, col=P.hexc('#ff3b30'), lw=14, a=ease(t / .4))
+    if p.get('nose'):   # can't see it, can't smell it
+        for j, (x0, tx) in enumerate(((300, 'eye'), (780, 'nose'))):
+            cr.arc(x0, 560, 120, 0, 2 * math.pi); P.fill_stroke(cr, P.hexc('#ffffff'), 6)
+            if tx == 'eye':
+                cr.save(); cr.translate(x0, 560); cr.scale(1, .55); cr.arc(0, 0, 70, 0, 2 * math.pi); cr.restore(); P.fill_stroke(cr, P.hexc('#ffffff'), 6)
+                cr.arc(x0, 560, 26, 0, 2 * math.pi); cr.set_source_rgb(*INK); cr.fill()
+            else:
+                cr.move_to(x0 - 10, 480); cr.curve_to(x0 + 50, 560, x0 + 60, 610, x0 + 10, 620); cr.curve_to(x0 - 30, 622, x0 - 50, 600, x0 - 40, 590)
+                cr.set_source_rgb(*INK); cr.set_line_width(9); cr.stroke()
+            if t > .4 + .25 * j: big_x(cr, x0, 560, outback((t - .4 - .25 * j) / .35) * .8)
+    if p.get('shovel'):   # someone clears the pipe
+        k = ease(t / max(.1, dur * .6)); hx = ex - 120
+        P.person(cr, hx, 1290, .9, face='neutral', arm='up', hair='short', top='#2e9d58', breath=math.sin(t * 3))
+        a = -.6 + .5 * math.sin(t * 6); cr.save(); cr.translate(hx + 60, 1050); cr.rotate(a)
+        cr.set_source_rgb(*INK); cr.set_line_width(10); cr.move_to(0, 0); cr.line_to(150, 120); cr.stroke()
+        P.poly(cr, [(140, 100), (210, 110), (195, 175), (130, 160)]); P.fill_stroke(cr, P.hexc('#e63946'), 5); cr.restore()
+        for i in range(6):
+            q = (t * 1.5 + i / 6) % 1; cr.arc(ex + 30 - 300 * q, ey - 200 * math.sin(math.pi * q), 14, 0, 2 * math.pi); cr.set_source_rgba(1, 1, 1, 1 - q); cr.fill()
+    if p.get('clock'):
+        clock(cr, 220, 560, 130, ease(t / 1.4) * p.get('frac', 1 / 6), p['clock'])
+    if p.get('hazard'):
+        on = (t % .8) < .4
+        for hx_ in (cx - 325 * S, cx + 320 * S):
+            cr.arc(hx_, cy - 60 * S, 20, 0, 2 * math.pi); cr.set_source_rgba(1, .6, .05, 1 if on else .25); cr.fill()
+            if on:
+                g = cairo.RadialGradient(hx_, cy - 60 * S, 5, hx_, cy - 60 * S, 160); g.add_color_stop_rgba(0, 1, .6, .05, .55); g.add_color_stop_rgba(1, 1, .6, .05, 0); cr.set_source(g); cr.paint()
+    snowfall(cr, t, a=.8)
+    if p.get('x') and t > .7: big_x(cr, W / 2, 560, outback((t - .7) / .35) * 1.3)
+    if p.get('check') and t > .7: check(cr, 860, 560, outback((t - .7) / .35))
+
+
+def dune_bg(cr, t, night=False):
+    if night:
+        sky(cr, '#070b1f', '#24305e', 1150)
+        for i in range(60): cr.arc((i * 211) % W, (i * 97) % 1100, 2 + i % 3, 0, 2 * math.pi); cr.set_source_rgba(1, 1, 1, .5 + .5 * math.sin(t * 2 + i)); cr.fill()
+        cr.arc(820, 420, 80, 0, 2 * math.pi); P.fill_stroke(cr, P.hexc('#f1f3d9'), 5)
+        cols = ('#4a4060', '#3a3250', '#2c2640')
+    else:
+        sky(cr, '#f2a541', '#ffe8b0', 1150)
+        sx, sy, r = 800, 420, 130
+        for i in range(12):
+            a = i * math.pi / 6 + t * .3; cr.move_to(sx + math.cos(a) * (r + 25), sy + math.sin(a) * (r + 25)); cr.line_to(sx + math.cos(a) * (r + 85), sy + math.sin(a) * (r + 85))
+            cr.set_source_rgba(1, .95, .5, .95); cr.set_line_width(12); cr.set_line_cap(1); cr.stroke()
+        cr.arc(sx, sy, r, 0, 2 * math.pi); P.fill_stroke(cr, P.hexc('#fff3a0'), 6)
+        cols = ('#e9b872', '#d9a05b', '#c98a45')
+    for j, c in enumerate(cols):
+        y0 = 1050 + j * 170; cr.move_to(0, y0)
+        for x in range(0, W + 60, 60): cr.line_to(x, y0 - 70 * math.sin(x / 260 + j * 1.7))
+        cr.line_to(W, H); cr.line_to(0, H); cr.close_path(); cr.set_source_rgba(*P.hexc(c)); cr.fill()
+    if not night:   # heat shimmer
+        for i in range(7):
+            y = 1080 + i * 40; cr.move_to(0, y)
+            for x in range(0, W + 40, 40): cr.line_to(x, y + 8 * math.sin(x / 50 + t * 6 + i))
+            cr.set_source_rgba(1, 1, 1, .12); cr.set_line_width(4); cr.stroke()
+
+
+def desert(cr, t, dur, p, lang):
+    """modes: walk, shade, ground, night, car"""
+    mode = p.get('mode', 'walk'); night = mode == 'night'
+    dune_bg(cr, t, night)
+    face = p.get('face', 'worried'); sweat = not night
+    if mode == 'walk':
+        x = 240 + 500 * ease(t / max(.1, dur)); P.person(cr, x, 1330 + 8 * abs(math.sin(t * 5)), 1.25, face=face, hair='short', top='#f4f1e8', sweat=sweat, breath=math.sin(t * 4))
+        if p.get('empty'):   # empty bottle upside down
+            cr.save(); cr.translate(x + 120, 980); cr.rotate(math.pi + .3 * math.sin(t * 3)); P.rrect(cr, -30, -80, 60, 160, 18); P.fill_stroke(cr, P.hexc('#cfe8ff', .8), 6)
+            P.rrect(cr, -14, -110, 28, 34, 6); P.fill_stroke(cr, P.hexc('#2f6fd6'), 5); cr.restore()
+    elif mode == 'shade':   # sits on a pack under a cloth tied to a rock
+        P.poly(cr, [(560, 1350), (660, 980), (900, 960), (1000, 1350)]); P.fill_stroke(cr, P.hexc('#9c6b43'), 6)
+        cr.move_to(120, 1040); cr.curve_to(300, 1000 + 20 * math.sin(t * 2), 480, 1020, 680, 990); cr.line_to(680, 1010); cr.curve_to(480, 1050, 300, 1030, 140, 1070); cr.close_path()
+        P.fill_stroke(cr, P.hexc('#e63946'), 5); cr.set_source_rgb(*INK); cr.set_line_width(6); cr.move_to(140, 1060); cr.line_to(140, 1330); cr.stroke()
+        cr.set_source_rgba(0, 0, 0, .22); cr.save(); cr.translate(410, 1330); cr.scale(1, .2); cr.arc(0, 0, 280, 0, 2 * math.pi); cr.restore(); cr.fill()
+        P.rrect(cr, 330, 1240, 170, 80, 16); P.fill_stroke(cr, P.hexc('#5c6b3a'), 5)
+        P.person(cr, 400, 1250, 1.1, face=face, sitting=True, legs=True, look=1, hair='short', top='#f4f1e8', breath=math.sin(t * 2))
+        if p.get('mouth'): outlined(cr, p.get('mouth_' + lang, ''), W / 2, 600, 96, col=P.hexc('#ffd23f'), lw=12, a=ease(t / .4))
+    elif mode == 'ground':   # air vs. sand thermometers
+        P.person(cr, 300, 1330, 1.1, face='shock', hair='short', top='#f4f1e8', sweat=True, breath=math.sin(t * 4))
+        for j, (x0, lvl, lab) in enumerate(((640, .55, p.get('air_' + lang, 'AIR')), (880, .95, p.get('sand_' + lang, 'SAND')))):
+            y0 = 620; P.rrect(cr, x0 - 34, y0, 68, 420, 34); P.fill_stroke(cr, P.hexc('#ffffff'), 6)
+            cr.arc(x0, y0 + 450, 60, 0, 2 * math.pi); P.fill_stroke(cr, P.hexc('#e63946'), 6)
+            h = 380 * lvl * ease(t / 1.0); P.rrect(cr, x0 - 16, y0 + 410 - h, 32, h + 30, 16); cr.set_source_rgba(*P.hexc('#e63946')); cr.fill()
+            outlined(cr, lab, x0, y0 - 40, 50, lw=8)
+        for i in range(6):
+            k = (t * 1.2 + i / 6) % 1; x = 150 + i * 170; cr.move_to(x, 1500 - 200 * k)
+            cr.curve_to(x + 20, 1460 - 200 * k, x - 20, 1420 - 200 * k, x, 1380 - 200 * k); cr.set_source_rgba(1, .3, .1, .8 * (1 - k)); cr.set_line_width(8); cr.stroke()
+    elif mode == 'night':
+        x = 200 + 420 * ease(t / max(.1, dur)); P.person(cr, x, 1330 + 6 * abs(math.sin(t * 4)), 1.2, face=face, hair='short', top='#f4f1e8', breath=math.sin(t * 3))
+        if t > .7: check(cr, 860, 700, outback((t - .7) / .35))
+    elif mode == 'car':
+        car_body(cr, 600, 1240, 1.05, 0, col='#f2f2f2', t=t)
+        P.rrect(cr, 360, 980, 300, 30, 8); cr.set_source_rgba(*P.hexc('#e63946')); cr.fill()   # shade cloth on the roof
+        P.person(cr, 180, 1330, 1.1, face='neutral', arm='up', hair='short', top='#f4f1e8', breath=math.sin(t * 3))
+        if p.get('heli'):
+            hx = W + 200 - 700 * ease(t / max(.1, dur)); hy = 470
+            P.rrect(cr, hx - 120, hy - 50, 240, 100, 50); P.fill_stroke(cr, P.hexc('#e63946'), 6)
+            cr.set_source_rgb(*INK); cr.set_line_width(8); cr.move_to(hx + 120, hy); cr.line_to(hx + 280, hy - 10); cr.stroke()
+            w = 220 * abs(math.cos(t * 25)); cr.move_to(hx - w, hy - 70); cr.line_to(hx + w, hy - 70); cr.set_line_width(10); cr.stroke()
+    if p.get('dizzy'):   # stars circling the head
+        hx = 240 + 500 * ease(t / max(.1, dur)) if mode == 'walk' else W / 2
+        for i in range(4):
+            a = t * 4 + i * math.pi / 2; x, y = hx + 110 * math.cos(a), 800 + 30 * math.sin(a)
+            P.poly(cr, [(x + 26 * math.cos(j * math.pi / 5 - math.pi / 2) * (1 if j % 2 == 0 else .45), y + 26 * math.sin(j * math.pi / 5 - math.pi / 2) * (1 if j % 2 == 0 else .45)) for j in range(10)])
+            P.fill_stroke(cr, P.hexc('#ffd23f'), 4)
+    if p.get('big_' + lang): outlined(cr, p['big_' + lang], 330, 560, 170, col=P.hexc('#ffd23f'), lw=20, a=ease(t / .3))
+    if p.get('x') and t > .7: big_x(cr, W / 2 + 200, 760, outback((t - .7) / .35))
 
 
 SHOTS = {}
@@ -863,6 +1102,9 @@ def shot(cr, sh, lt, dur, lang):
     elif k == 'elevator': elevator(cr, lt, dur, sh, lang)
     elif k == 'otis': otis(cr, lt, dur, sh, lang)
     elif k == 'sea': sea(cr, lt, dur, sh, lang)
+    elif k == 'jet': jet(cr, lt, dur, sh, lang)
+    elif k == 'snowcar': snowcar(cr, lt, dur, sh, lang)
+    elif k == 'desert': desert(cr, lt, dur, sh, lang)
 
 
 # ------------------------------------------------------------------ captions + hook

@@ -10,6 +10,8 @@ Hotové epizódy „Čo sa stane, keď…" v `wbank/` (17. 12. 2026, fakty overe
 003 lietadlu zhasne motor, 004 blesk udrie do auta, 005 auto spadne do vody, 006 prelomí sa pod tebou ľad, 007 pretrhne sa lano
 výťahu, 008 piješ morskú vodu. Nové zábery vo whatif.py: plane_ext, plane_top, cabin (dvere / okno s motorom / kokpit), car_side,
 ice, elevator, otis, sea + obrázky na kartách tons, plug, bolt, salt, kidney, people, timer, thermo.
+Doplnené 20. 12. 2026 (z trendov): 009 katapultovanie z lietadla (trend Aero L-39), 010 sneh zasype výfuk auta (snehové búrky),
+011 stratený v púšti bez vody (Duna 3). Nové zábery: jet, snowcar, desert.
 Nový typ „Čo sa stane, keď…" (2D, výrazné postavy, podrobné prostredie) sa bude striedať s príbehmi, keď schváliš ukážku vzhľadu:
 1. Čo sa stane, keď za volantom na 4 sekundy zaspíš? / What happens if you fall asleep at the wheel for 4 seconds?
 2. Čo sa stane, keď sa ti neotvorí padák? / What happens if your parachute doesn't open?
@@ -36,7 +38,8 @@ Dlhé videá nowMation + Príbehobox (5–8 min, 1× týždenne):
 2. Ako prežiť 24 hodín stratený v horách / How to survive 24 hours lost in the mountains
 
 ## Get New Infos + Naučíme sa, krátke (každý druhý deň)
-Hotové skripty v `xbank/`: 7 (vystačia na 14 dní): ohriata ryža, oceľová loď, auto na slnku, komín, zmiznutý Mesiac, skleník, údiareň.
+Nepoužité skripty v `xbank/` (20. 12. 2026): 9 (auto na slnku, komín, zmiznutý Mesiac, skleník, údiareň, horiaci stromček, chrípka v zime,
++ z trendov: poradie čísel na terči na šípky (MS v šípkach), dokáže človek prespať zimu (Hacker News)). Nové ikony: dartboard, dart, lemur, bear.
 
 ## Get New Infos + Naučíme sa, dlhé (5–8 min, 1× týždenne)
 1. Ako sa lode dostanú cez hory: Panamský prieplav / How ships climb a mountain: the Panama Canal
