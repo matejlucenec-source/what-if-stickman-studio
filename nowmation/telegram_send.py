@@ -117,10 +117,12 @@ def send_long(od, slug, lang, channel):
 if __name__ == '__main__':
     if sys.argv[1] == '--long':
         od, slug, ch_en, ch_sk = sys.argv[2:6]
-        send_long(od, slug, 'en', ch_en); send_long(od, slug, 'sk', ch_sk); print('telegram: done'); sys.exit(0)
+        for L_, ch in (('en', ch_en), ('sk', ch_sk)):
+            if os.path.exists(os.path.join(od, f'{slug}_{L_}.mp4')): send_long(od, slug, L_, ch)
+        print('telegram: done'); sys.exit(0)
     if sys.argv[1] == '--text':
         text(sys.argv[2]); sys.exit(0)
     od, slug, ch_en, ch_sk = sys.argv[1:5]
-    send_video(od, slug, 'en', ch_en)
-    send_video(od, slug, 'sk', ch_sk)
+    for L_, ch in (('en', ch_en), ('sk', ch_sk)):
+        if os.path.exists(os.path.join(od, f'{slug}_{L_}.mp4')): send_video(od, slug, L_, ch)
     print('telegram: done')

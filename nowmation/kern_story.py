@@ -10,6 +10,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import kern as K
 
 W, H, FPS = K.W, K.H, 30
+OW, OH = K.OW, K.OH
 
 
 def kv(v, u):
@@ -34,14 +35,21 @@ def extent(it, u):
         s = kv(it.get('s', 1.0), u); lie = kv(it.get('lie', 0), u); f = kv(it.get('face', -1), u)
         if lie > 0.5: return (min(x, x - f * 330 * s) - 60, y - 230 * s, max(x, x - f * 330 * s) + 60, y)
         return (x - 175 * s, y - 380 * s, x + 175 * s, y)
-    s = kv(it.get('s', 1.0), u); return (x - 200 * s, y - 280 * s, x + 200 * s, y)
+    s = kv(it.get('s', 1.0), u)
+    if it['type'] == 'person': return (x - 150 * s, y - 870 * s, x + 150 * s, y + 20)
+    if it['type'] == 'car': return (x - 340 * s, y - 270 * s, x + 340 * s, y)
+    if it['type'] == 'bus': return (x - 520 * s, y - 370 * s, x + 520 * s, y)
+    return (x - 200 * s, y - 280 * s, x + 200 * s, y)
 
 
 def auto_cam(sc):
     """frame all characters tightly (Kennwerte-like close shots), the same box for the whole scene"""
-    bs = [extent(it, u) for it in sc.get('actors', []) + [p for p in sc.get('props', []) if p['type'] in ('cactus', 'nest')] for u in (0.0, 0.5, 1.0)]
+    bs = [extent(it, u) for it in sc.get('actors', []) + [p for p in sc.get('props', []) if p['type'] in ('cactus', 'nest', 'car', 'bus')] for u in (0.0, 0.5, 1.0)]
     bs = [b for b in bs if b[2] > -100 and b[0] < W + 100] or [(0, H * 0.5, W, H * 0.85)]
     x0, y0 = max(-50, min(b[0] for b in bs)), min(b[1] for b in bs); x1, y1 = min(W + 50, max(b[2] for b in bs)), max(b[3] for b in bs)
+    if K.LONG:
+        z = min(OW * 0.8 / max(1, x1 - x0), OH * 0.72 / max(1, y1 - y0)); z = max(1.0, min(2.0, z))
+        return [((x0 + x1) / 2) / W, ((y0 + y1) / 2 + 0.03 * OH / z) / H, z]
     z = min(W * 1.0 / max(1, x1 - x0), H * 0.36 / max(1, y1 - y0)); z = max(1.3, min(2.6, z))
     return [((x0 + x1) / 2) / W, ((y0 + y1) / 2 - 0.08 * H / z) / H, z]
 
@@ -51,12 +59,16 @@ def draw_scene(cr, sc, u, t, flash=0.0, lang='en'):
     cam = kv(sc['cam'], u)
     cr.save()
     cx, cy, z = cam[0] * W, cam[1] * H, max(1.0, cam[2])
-    cx = min(max(cx, W / 2 / z), W - W / 2 / z); cy = min(max(cy, H * 0.6 / z), H - H * 0.4 / z)   # never show outside the set
-    cr.translate(W / 2, H * 0.6); cr.scale(z, z); cr.translate(-cx, -cy)
+    if K.LONG:
+        cx = min(max(cx, OW / 2 / z), W - OW / 2 / z); cy = min(max(cy, OH / 2 / z), H - OH / 2 / z)
+        cr.translate(OW / 2, OH / 2); cr.scale(z, z); cr.translate(-cx, -cy)
+    else:
+        cx = min(max(cx, W / 2 / z), W - W / 2 / z); cy = min(max(cy, H * 0.6 / z), H - H * 0.4 / z)   # never show outside the set
+        cr.translate(W / 2, H * 0.6); cr.scale(z, z); cr.translate(-cx, -cy)
     K.SETS[sc.get('set', 'desert')](cr, t, **{k: kv(v, u) for k, v in sc.get('set_args', {}).items()})
     items = sc.get('props', []) + sc.get('actors', [])
     for it in sorted(items, key=lambda q: kv(q.get('y', 0.8), u) + (0.5 if q.get('front') else 0)):
-        p = {k: kv(v, u) for k, v in it.items() if k not in ('type', 'front')}
+        p = {k: kv(v[lang] if isinstance(v, dict) and lang in v else v, u) for k, v in it.items() if k not in ('type', 'front')}
         if 'look' in p and p['look'] is not None: p['look'] = tuple(p['look'])
         x, y = p.pop('x', 0.5) * W, p.pop('y', 0.8) * H
         if it['type'] in K.CHARS:
@@ -65,9 +77,14 @@ def draw_scene(cr, sc, u, t, flash=0.0, lang='en'):
         else:
             K.PROPS[it['type']](cr, x, y, **p)
     cr.restore()
+    if sc.get('tag'): K.tag(cr, sc['tag'], lang)
+    if sc.get('chapter') and u < 0.35:
+        a_ = min(1, u / 0.05) * min(1, (0.35 - u) / 0.08)
+        cr.rectangle(0, OH * 0.38, OW, OH * 0.2); cr.set_source_rgba(0, 0, 0, 0.6 * a_); cr.fill()
+        cr.push_group(); K.caption(cr, sc['chapter'][lang], OH * 0.5, 110 if K.LONG else 100); cr.pop_group_to_source(); cr.paint_with_alpha(a_)
     if sc.get('counter'):
         c = sc['counter']; lb = c['label'][lang] if isinstance(c['label'], dict) else c['label']; K.counter(cr, lb, int(round(kv(c['value'], u))), 170)
-    if flash > 0: cr.rectangle(0, 0, W, H); cr.set_source_rgba(1, 1, 1, flash); cr.fill()
+    if flash > 0: cr.rectangle(0, 0, OW, OH); cr.set_source_rgba(1, 1, 1, flash); cr.fill()
 
 
 # ---------- music: Scott Buckley, CC BY 4.0, emotional piano / strings (owner 2026-12-20: "nájdi free hudbu"; credit goes into the description)
@@ -159,6 +176,16 @@ def split_pauses(pcm, n, SR):
 
 
 def acted_lines(texts, tones, lang, SR):
+    """long scripts: several takes of <= 20 lines (a single take gets too long); a failed take -> None lines (Chirp)"""
+    if len(texts) <= 22: return acted_one(texts, tones, lang, SR)
+    n = -(-len(texts) // 20); k = -(-len(texts) // n); out = []
+    for i in range(0, len(texts), k):
+        r = acted_one(texts[i:i + k], tones[i:i + k], lang, SR)
+        out += r if r else [None] * len(texts[i:i + k])
+    return out if any(out) else None
+
+
+def acted_one(texts, tones, lang, SR):
     """-> [(pcm, [(start, end, word)])] per line, or None (then the caller uses the per-line Chirp voice).
     The take is cut at the pauses, then every line is aligned on its own (short pieces align exactly)."""
     pcm = gemini_take(texts, tones, lang, SR)
@@ -189,6 +216,42 @@ def acted_lines(texts, tones, lang, SR):
     print('voice: acted take cut into', len(out), 'lines', flush=True)
     return out
 
+def sfx(name, SR):
+    """small synthesized sound effects (no licences needed)"""
+    r = np.random.default_rng(abs(hash(name)) % 999)
+    def env(n, a, d): e = np.exp(-np.arange(n) / (d * SR)); e[:int(a * SR)] *= np.linspace(0, 1, int(a * SR)); return e
+    def noise(n, lp):
+        x = r.standard_normal(n).astype(np.float32); k = max(1, int(SR / lp)); return np.convolve(x, np.ones(k) / k, 'same') * np.sqrt(k)
+    def thud(d=0.35, f=70):
+        n = int(d * SR); t = np.arange(n) / SR; return (np.sin(2 * np.pi * f * t * (1 - 0.3 * t)) * env(n, 0.003, 0.09) + noise(n, 900) * env(n, 0.001, 0.03) * 0.5).astype(np.float32)
+    if name == 'door': return thud() * 0.9
+    if name == 'gavel': return np.concatenate([thud(0.25, 220) * 0.8, np.zeros(int(0.12 * SR)), thud(0.4, 200)]).astype(np.float32)
+    if name == 'car':
+        n = int(2.6 * SR); t = np.arange(n) / SR; f = 38 + 10 * np.clip(1 - t / 2.2, 0, 1)
+        eng = (np.sin(2 * np.pi * np.cumsum(f) / SR) + 0.5 * np.sin(4 * np.pi * np.cumsum(f) / SR)) * 0.35 + noise(n, 300) * 0.15
+        e = np.minimum(1, t / 0.4) * np.clip((2.6 - t) / 0.6, 0, 1); x = eng * e
+        x[int(1.9 * SR):int(1.9 * SR) + int(0.35 * SR)] += thud() * 0.9; return x.astype(np.float32)
+    if name == 'bell':
+        n = int(1.4 * SR); t = np.arange(n) / SR; return (sum(np.sin(2 * np.pi * f * t) * a for f, a in ((1568, 0.5), (2350, 0.3), (3136, 0.15))) * env(n, 0.002, 0.35) * 0.6).astype(np.float32)
+    if name == 'clang':
+        n = int(1.8 * SR); t = np.arange(n) / SR
+        x = sum(np.sin(2 * np.pi * f * t) * a for f, a in ((180, 0.5), (437, 0.4), (912, 0.25), (1530, 0.15))) * env(n, 0.002, 0.5)
+        return (x * 0.7 + thud(0.4, 60)[:n].tolist() + [0] * 0 if False else x * 0.7).astype(np.float32)
+    if name == 'glass':
+        n = int(1.2 * SR); t = np.arange(n) / SR; x = np.diff(noise(n + 1, 12000)) * env(n, 0.001, 0.08) * 0.8
+        for k_ in range(9):
+            i = int(r.uniform(0.02, 0.8) * SR); m = int(0.25 * SR); f = r.uniform(2500, 6000)
+            x[i:i + m] += np.sin(2 * np.pi * f * np.arange(m) / SR) * np.exp(-np.arange(m) / (0.04 * SR)) * 0.25
+        return x.astype(np.float32)
+    if name == 'paper': n = int(0.5 * SR); return (noise(n, 5000) * env(n, 0.02, 0.12) * 0.25).astype(np.float32)
+    if name == 'heart':
+        b = np.concatenate([thud(0.2, 50), np.zeros(int(0.12 * SR)), thud(0.25, 45) * 0.7, np.zeros(int(0.5 * SR))])
+        return np.tile(b, 3).astype(np.float32) * 0.9
+    if name == 'hit':
+        n = int(2.5 * SR); t = np.arange(n) / SR; return ((np.sin(2 * np.pi * 42 * t) * 0.8 + noise(n, 200) * 0.4) * env(n, 0.002, 0.7)).astype(np.float32)
+    return np.zeros(1, np.float32)
+
+
 def main(story_path, out):
     st = json.load(open(story_path, encoding='utf-8')); slug = st['slug']; os.makedirs(out, exist_ok=True)
     prev = bool(os.environ.get('PREVIEW'))
@@ -203,9 +266,9 @@ def main(story_path, out):
         acted = None if prev else acted_lines([l[0] for l in lines], [(st['scenes'][l[1]].get('tone', 'calm storyteller') if l[1] >= 0 else ('slow, warm, thoughtful' if l[3] else 'calm')) for l in lines], lang, SR)
         t, parts, words = 0.4, [], []
         for j, (txt, sc, twist, refl, hold) in enumerate(lines):
-            if acted:
+            if acted and acted[j]:
                 pcm, ws = acted[j]
-            elif prev:
+            elif prev and not acted:
                 toks = txt.split(); ws, d = [], 0.0
                 for w in toks: ws.append((d, d + 0.32, w)); d += 0.36
                 pcm = np.zeros(int(d * SR), np.float32)
@@ -236,14 +299,19 @@ def main(story_path, out):
             if twist_t is not None:
                 tp = next(p for p in parts if p[3]); a = int((tp[0] - 1.0) * SR); b = min(len(g), int((tp[0] + len(tp[1]) / SR + tp[5] + 1.2) * SR)); n = int(0.35 * SR)
                 ramp = np.zeros(b - a, np.float32); ramp[:n] = np.linspace(1, 0, n); ramp[-n:] = np.linspace(0, 1, n); g[a:b] *= ramp
-            mix = np.clip(vo + mus * g, -1, 1)
+            fx = np.zeros_like(vo)
+            for t0w, (sc_i, a, b) in [(0, w_) for w_ in win]:
+                for u_, name in st['scenes'][sc_i].get('sfx', []):
+                    snd = sfx(name, SR); i0 = int((a + u_ * (b - a)) * SR)
+                    if i0 < len(fx): fx[i0:i0 + len(snd)] += snd[:len(fx) - i0]
+            mix = np.clip(vo + mus * g + fx * 0.55, -1, 1)
         with wave.open(wav, 'wb') as f:
             f.setnchannels(1); f.setsampwidth(2); f.setframerate(SR); f.writeframes((mix * 32767).astype(np.int16).tobytes())
-        surf = cairo.ImageSurface(cairo.FORMAT_RGB24, W, H); cr = cairo.Context(surf)
+        surf = cairo.ImageSurface(cairo.FORMAT_RGB24, OW, OH); cr = cairo.Context(surf)
         dark = None
         mp4 = os.path.join(out, f'{slug}_{lang}.mp4')
         stills = [float(x) for x in os.environ.get('STILLS', '').split(',') if x]
-        ff = None if stills else subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgra', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-i', wav,
+        ff = None if stills else subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgra', '-s', f'{OW}x{OH}', '-r', str(FPS), '-i', '-', '-i', wav,
                                '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '20', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '160k', '-shortest',
                                '-movflags', '+faststart', mp4], stdin=subprocess.PIPE)
         frames = [int(x * FPS) for x in stills] if stills else range(int(total * FPS))
@@ -251,31 +319,33 @@ def main(story_path, out):
             tt = fi / FPS
             if tt >= refl_t:
                 sc_i, a, b = win[-1]; draw_scene(cr, st['scenes'][sc_i], 1.0, tt, 0.0, lang)
-                cr.rectangle(0, 0, W, H); cr.set_source_rgba(0.05, 0.03, 0.06, min(0.5, (tt - refl_t) / 0.6 * 0.5)); cr.fill()
+                cr.rectangle(0, 0, OW, OH); cr.set_source_rgba(0.05, 0.03, 0.06, min(0.5, (tt - refl_t) / 0.6 * 0.5)); cr.fill()
             else:
                 k = max(i for i, w_ in enumerate(win) if w_[1] <= tt or i == 0); sc_i, a, b = win[k]
                 fl = max(0.0, 0.7 - abs(tt - (twist_t + 0.12)) * 5) if twist_t is not None else 0.0
                 draw_scene(cr, st['scenes'][sc_i], (tt - a) / max(0.5, b - a), tt, fl, lang)
             cur = [w for w in words if w[0] - 0.02 <= tt < w[1] + 0.12]
             if cur:
-                a_, b_, w, refl = cur[-1]; K.caption(cr, w.strip('"„“'), 930 if refl else 640, 100 if refl else 90)
+                a_, b_, w, refl = cur[-1]; K.caption(cr, w.strip('"„“'), (OH * 0.55 if refl else OH * 0.88) if K.LONG else (930 if refl else 640), 100 if refl else 90)
             surf.flush()
             if ff: ff.stdin.write(bytes(surf.get_data()))
             else:
                 from PIL import Image
-                Image.frombuffer('RGBA', (W, H), bytes(surf.get_data()), 'raw', 'BGRA', 0, 1).convert('RGB').save(os.path.join(out, f'still_{lang}_{tt:05.1f}.jpg'), quality=85)
+                Image.frombuffer('RGBA', (OW, OH), bytes(surf.get_data()), 'raw', 'BGRA', 0, 1).convert('RGB').save(os.path.join(out, f'still_{lang}_{tt:05.1f}.jpg'), quality=85)
         if ff: ff.stdin.close(); ff.wait()
         # cover
         ci = st.get('cover_scene', 0); k = next(i for i, w_ in enumerate(win) if w_[0] == ci); sc_i, a, b = win[k]
         draw_scene(cr, st['scenes'][sc_i], st.get('cover_u', 0.6), a + 1, 0.0, lang)
-        cr.rectangle(0, 0, W, 900); cr.set_source_rgba(0, 0, 0, 0.18); cr.fill()
+        cr.rectangle(0, 0, OW, OH * 0.47); cr.set_source_rgba(0, 0, 0, 0.18); cr.fill()
         for j, ln in enumerate(st['cover'][lang].upper().split('|')):
-            K.caption(cr, ln, 470 + j * 150, 120)
+            K.caption(cr, ln, (190 + j * 170) if K.LONG else (470 + j * 150), 150 if K.LONG else 120)
         surf.flush()
         from PIL import Image
-        Image.frombuffer('RGBA', (W, H), bytes(surf.get_data()), 'raw', 'BGRA', 0, 1).convert('RGB').save(os.path.join(out, f'{slug}_{lang}_thumb.jpg'), quality=92)
-        for key in ('title', 'description', 'hashtags', 'question'):
-            open(os.path.join(out, f'{slug}_{lang}_{key}.txt'), 'w', encoding='utf-8').write(st[key][lang])
+        Image.frombuffer('RGBA', (OW, OH), bytes(surf.get_data()), 'raw', 'BGRA', 0, 1).convert('RGB').save(os.path.join(out, f'{slug}_{lang}_thumb.jpg'), quality=92)
+        chap = '\n'.join('%d:%02d %s' % (int(a) // 60, int(a) % 60, st['scenes'][sc_i]['chapter'][lang]) for sc_i, a, b in win if st['scenes'][sc_i].get('chapter'))
+        if chap and not chap.startswith('0:00'): chap = '0:00 Úvod\n' + chap if lang == 'sk' else '0:00 Intro\n' + chap
+        for key in ('title', 'description', 'hashtags', 'question', 'social'):
+            if key in st: open(os.path.join(out, f'{slug}_{lang}_{key}.txt'), 'w', encoding='utf-8').write(st[key][lang].replace('{CHAPTERS}', chap))
         open(os.path.join(out, f'{slug}_{lang}_cta.txt'), 'w', encoding='utf-8').write(st.get('cta', {}).get(lang, ''))
         print('ok', mp4, f'{total:.1f}s', flush=True)
 
