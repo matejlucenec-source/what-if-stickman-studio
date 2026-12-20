@@ -64,6 +64,11 @@ jobs:
         with:
           path: ~/.cache/huggingface
           key: whisper-small-v1
+      - name: Cache cut-out model (animated parables)
+        uses: actions/cache@v4
+        with:
+          path: ~/.u2net
+          key: u2net-v1
       - name: Pick today's format (what-if every second day while episodes are ready)
         run: |
           python3 - <<'PY'
@@ -105,8 +110,8 @@ jobs:
           CLOUDFLARE_API_TOKEN_2: ${{ secrets.CLOUDFLARE_API_TOKEN_2 }}
           CLOUDFLARE_ACCOUNT_ID_2: ${{ secrets.CLOUDFLARE_ACCOUNT_ID_2 }}
         run: |
-          pip install -q opencv-python-headless
-          python3 parable.py "$PFILE" out
+          pip install -q opencv-python-headless "rembg[cpu]"
+          if grep -q '"cast"' "$PFILE"; then python3 anim_parable.py "$PFILE" out; else python3 parable.py "$PFILE" out; fi
           SLUG=$(python3 -c "import json;print(json.load(open('$PFILE'))['slug'])")
           python3 telegram_send.py out "$SLUG" "nowMation" "Príbehobox"
           echo "$SLUG" >> pdone.txt
