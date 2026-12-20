@@ -48,11 +48,9 @@ def draw_scene(cr, sc, u, t, flash=0.0, lang='en'):
 
 
 # ---------- music: Scott Buckley, CC BY 4.0, emotional piano / strings (owner 2026-12-20: "nájdi free hudbu"; credit goes into the description)
-TRACKS = [('In This Moment', 'https://www.scottbuckley.com.au/library/wp-content/uploads/2026/08/InThisMoment.mp3'),
-          ('Wildflowers', 'https://www.scottbuckley.com.au/library/wp-content/uploads/2025/12/Wildflowers.mp3'),
-          ('Unraveling', 'https://www.scottbuckley.com.au/library/wp-content/uploads/2026/05/Unraveling.mp3'),
-          ('Penumbra', 'https://www.scottbuckley.com.au/library/wp-content/uploads/2025/07/Penumbra.mp3'),
-          ('Home Was You', 'https://www.scottbuckley.com.au/library/wp-content/uploads/2026/07/HomeWasYou.mp3')]
+TRACKS = [('Uprising', 'https://www.scottbuckley.com.au/library/wp-content/uploads/2024/07/Uprising.mp3'),       # dark slow cinematic build
+          ('Penumbra', 'https://www.scottbuckley.com.au/library/wp-content/uploads/2025/07/Penumbra.mp3'),       # strings, emotional
+          ('Unraveling', 'https://www.scottbuckley.com.au/library/wp-content/uploads/2026/05/Unraveling.mp3')]   # strings + synth, grief
 
 
 def buckley(total, seed, SR, want=None):

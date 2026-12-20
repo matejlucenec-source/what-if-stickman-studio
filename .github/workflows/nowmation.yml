@@ -117,6 +117,13 @@ jobs:
           python3 telegram_send.py out "$SLUG" "nowMation" "Príbehobox"
           # review copy for Claude: frames every 2 s + the audio, overwritten each time (branch review-parable)
           mkdir -p rv && for L in en sk; do ffmpeg -v error -i out/${SLUG}_$L.mp4 -vf "fps=1/2,scale=270:480" rv/${L}_%03d.jpg; ffmpeg -v error -i out/${SLUG}_$L.mp4 -vn -ac 1 -ar 16000 rv/$L.wav; done
+          python3 -c "
+          from faster_whisper import WhisperModel
+          m = WhisperModel('small', compute_type='int8')
+          for L in ('en', 'sk'):
+              segs, _ = m.transcribe('rv/%s.wav' % L, language=L, word_timestamps=False)
+              open('rv/%s.txt' % L, 'w').write(''.join('%6.1f-%6.1f %s\\n' % (x.start, x.end, x.text) for x in segs))
+          " || true
           (cd rv && git init -q && git checkout -q -b review-parable && git add . && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm rv && git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" review-parable) || true
           echo "$SLUG" >> pdone.txt
           git config user.name "nowmation-bot" && git config user.email "bot@users.noreply.github.com"
