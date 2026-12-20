@@ -253,11 +253,13 @@ def hen(cr, x, y, t, face=1, s=1.0, walk=0.0, flap=0.0, mood='normal', look=None
 CHARS = {'snake': snake, 'hen': hen}
 
 
-def caption(cr, word, y=600, size=88):
+def caption(cr, word, y=600, size=88, col=(1, 1, 1), left=None):
     cr.select_font_face('Poppins', cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD); cr.set_font_size(size)
-    xb, yb, ew, eh, *_ = cr.text_extents(word); x = W / 2 - ew / 2 - xb
+    xb, yb, ew, eh, *_ = cr.text_extents(word)
+    if left is None and ew > W * 0.92: size *= W * 0.92 / ew; cr.set_font_size(size); xb, yb, ew, eh, *_ = cr.text_extents(word)
+    x = W / 2 - ew / 2 - xb if left is None else left - xb
     cr.move_to(x, y); cr.text_path(word); cr.set_line_join(cairo.LINE_JOIN_ROUND)
-    cr.set_source_rgb(*OUT); cr.set_line_width(14); cr.stroke_preserve(); cr.set_source_rgb(1, 1, 1); cr.fill()
+    cr.set_source_rgb(*OUT); cr.set_line_width(max(14, size * 0.16)); cr.stroke_preserve(); cr.set_source_rgb(*col); cr.fill()
 
 
 def counter(cr, label, value, y=120):

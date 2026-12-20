@@ -29,7 +29,8 @@ Scenes marked WHAT IF are imagined; FACT scenes come from court rulings and the 
 
 # ------------------------------------------------------------------ SHORT (9:16, SK + EN)
 short = dict(slug='cernak_bufet', langs=['sk', 'en'], music='Uprising', cover_scene=5, cover_u=0.5,
-  cover={'sk': 'od dnes nám platíš|za ochranu', 'en': 'from today you pay|for protection'},
+  cover={'sk': '„pred nami.“|zaplatíš?', 'en': '"from us."|do you pay?'},
+  cover_frame=dict(sk='', en='', set='bufet', actors=[thug(0.42, face=1, s=1.25, sunglasses=True, chain=True, talk=0.4, hold='envelope', arms='out'), ty(0.82, face=-1, apron=True, mood='scared')]),
   scenes=[
   S('Do tvojho bufetu práve vošli štyria holohlaví chlapi.', 'Four bald men just walked into your snack bar.', H_, 'bufet',
     [ty(0.78, face=-1, apron=True, mood='scared', look=(-0.6, 0)), thug(walk(0.3, 0.45), face=1, walk=1, sunglasses=True, chain=True), thug(walk(0.08, 0.2), face=1, walk=1)],
@@ -75,7 +76,7 @@ short = dict(slug='cernak_bufet', langs=['sk', 'en'], music='Uprising', cover_sc
   reflection=[{'sk': 'Mafia nikdy nepredávala ochranu. Predávala strach.', 'en': 'The mob never sold protection. It sold fear.'},
               {'sk': 'A platili zaň obyčajní ľudia ako ty.', 'en': 'And ordinary people like you paid for it.'}],
   question={'sk': 'Zaplatil by si, alebo by si išiel na políciu? Napíš to do komentárov.', 'en': 'Would you have paid, or gone to the police? Tell me in the comments.'},
-  title={'sk': '„Pred kým nás chránite?“ „Pred nami.“ Bystrica 1995', 'en': 'Slovakia, 1995: the mob comes to your door'},
+  title={'sk': 'Mafia ti vojde do bufetu. Zaplatíš?', 'en': 'The mob walks into your shop. Do you pay?'},
   description={'sk': 'Čo keby si mal v roku 1995 bufet v Banskej Bystrici a prišli by si po teba černákovci? Hypotéza namiešaná so skutočnými faktami zo súdov.\n\n' + SOURCES_SK,
                'en': 'What if you ran a snack bar in 1995 Slovakia, and the country\'s most feared mob came for protection money? A what-if mixed with real court facts.\n\n' + SOURCES_EN},
   hashtags={'sk': '#cernak #mafia #slovensko #pribeh #90teroky', 'en': '#mafia #truecrime #slovakia #history #whatif'},
@@ -147,13 +148,14 @@ A('Tento mesiac oslávil šesťdesiatku. Vo väzení.', tag=F, set='cell', actor
 A('A ty? Ty máš dnes vyše päťdesiat. Bufet už dávno nemáš.', tag=H_, set='square', actors=[ty(0.5, face=1, hair_col='#9a9a9a', mood='normal', look=(0.2, -0.3))], tone='personal, nostalgic')
 A('Ale na tú prvú obálku nezabudneš nikdy.', tag=H_, set='square', actors=[ty(0.5, face=1, hair_col='#9a9a9a', mood='sad', hold='envelope', arms='out')], tone='slow, emotional')
 long = dict(slug='cernak_dlhe', langs=['sk'], fmt='long', music='Uprising', cover_scene=17, cover_u=0.5, scenes=L,
-  cover={'sk': 'šofér autobusu|boss podsvetia'},
+  cover={'sk': '14 vrážd|a teraz|chce von'},
+  cover_frame=dict(sk='', set='square', set_args={'night': 1.0}, actors=[thug(0.62, face=-1, sunglasses=True, s=0.95), thug(0.92, face=-1, sunglasses=True, s=0.95), boss(0.77, face=-1, s=1.05, mood='evil', sunglasses=True, y=0.9)], props=[dict(type='car', x=0.45, y=0.88, s=1.3)], cam=[0.5, 0.665, 1.0]),
   reflection=[{'sk': 'Mafia nikdy nepredávala ochranu. Predávala strach.'}, {'sk': 'A platili zaň obyčajní ľudia.'}],
   question={'sk': 'Mal by Černák dostať druhú šancu? Napíš svoj názor do komentárov.'},
-  title={'sk': 'Zo šoféra autobusu najobávanejší boss Slovenska: príbeh Mikuláša Černáka'},
+  title={'sk': 'Černák: šofér autobusu, ktorý sa priznal k 14 vraždám'},
   description={'sk': 'Ako sa šofér autobusu z Telgártu stal najobávanejším bossom 90. rokov? A čo keby si vtedy mal v Bystrici bufet ty? Fakty zo súdov a tlače, namiešané s hypotézou o tebe.\n\n'
                '{CHAPTERS}\n\n' + SOURCES_SK + '\n\n#cernak #mafia #slovensko #90teroky #pribeh'},
-  social={'sk': 'Zo šoféra autobusu najobávanejší boss Slovenska 😶 Celý príbeh Mikuláša Černáka. Mal by dostať druhú šancu? 👇\n\n#cernak #mafia #slovensko #pribeh #90teroky'},
+  social={'sk': 'Šofér autobusu, ktorý sa priznal k 14 vraždám 😶 Celý príbeh Mikuláša Černáka. Mal by dostať druhú šancu? 👇\n\n#cernak #mafia #slovensko #pribeh #90teroky'},
   hashtags={'sk': '#cernak #mafia #slovensko #90teroky #pribeh'})
 
 for name, st in (('01_cernak_short.json', short), ('02_cernak_long.json', long)):

@@ -2095,7 +2095,68 @@
   }
  ],
  "cover": {
-  "sk": "šofér autobusu|boss podsvetia"
+  "sk": "14 vrážd|a teraz|chce von"
+ },
+ "cover_frame": {
+  "sk": "",
+  "set": "square",
+  "set_args": {
+   "night": 1.0
+  },
+  "actors": [
+   {
+    "type": "person",
+    "x": 0.62,
+    "y": 0.86,
+    "hair": "bald",
+    "big": 1.35,
+    "top": "#2a2a2e",
+    "skin": "#e9b893",
+    "face": -1,
+    "sunglasses": true,
+    "s": 0.95
+   },
+   {
+    "type": "person",
+    "x": 0.92,
+    "y": 0.86,
+    "hair": "bald",
+    "big": 1.35,
+    "top": "#2a2a2e",
+    "skin": "#e9b893",
+    "face": -1,
+    "sunglasses": true,
+    "s": 0.95
+   },
+   {
+    "type": "person",
+    "x": 0.77,
+    "y": 0.9,
+    "hair": "short",
+    "hair_col": "#2b211b",
+    "big": 1.15,
+    "top": "#1f2024",
+    "tie": "#8c1c22",
+    "skin": "#eec09a",
+    "face": -1,
+    "s": 1.05,
+    "mood": "evil",
+    "sunglasses": true
+   }
+  ],
+  "props": [
+   {
+    "type": "car",
+    "x": 0.45,
+    "y": 0.88,
+    "s": 1.3
+   }
+  ],
+  "cam": [
+   0.5,
+   0.665,
+   1.0
+  ]
  },
  "reflection": [
   {
@@ -2109,13 +2170,13 @@
   "sk": "Mal by Černák dostať druhú šancu? Napíš svoj názor do komentárov."
  },
  "title": {
-  "sk": "Zo šoféra autobusu najobávanejší boss Slovenska: príbeh Mikuláša Černáka"
+  "sk": "Černák: šofér autobusu, ktorý sa priznal k 14 vraždám"
  },
  "description": {
   "sk": "Ako sa šofér autobusu z Telgártu stal najobávanejším bossom 90. rokov? A čo keby si vtedy mal v Bystrici bufet ty? Fakty zo súdov a tlače, namiešané s hypotézou o tebe.\n\n{CHAPTERS}\n\nZdroje:\n• SME / The Slovak Spectator: rozsudok 10. 11. 2009 (šesť vrážd, doživotie), potvrdený 22. 9. 2010\n• The Slovak Spectator, 11. 8. 2020: priznanie k 16 skutkom, z toho 14 vraždám\n• Startitup: svedectvo pamätníčky o výpalnom v Banskej Bystrici; životopis M. Černáka\n• Noviny.sk (TV JOJ): objednávka vraždy podnikateľa z väzenia podľa rozsudku\n• TASR / Denník N / STVR: konanie o podmienečnom prepustení (2025, 2026)\nScény označené HYPOTÉZA sú vymyslené (čo keby si tam bol ty). Scény FAKT vychádzajú zo súdnych rozhodnutí a tlače. Postavy sú kreslené, nejde o podobizne skutočných ľudí.\n\n#cernak #mafia #slovensko #90teroky #pribeh"
  },
  "social": {
-  "sk": "Zo šoféra autobusu najobávanejší boss Slovenska 😶 Celý príbeh Mikuláša Černáka. Mal by dostať druhú šancu? 👇\n\n#cernak #mafia #slovensko #pribeh #90teroky"
+  "sk": "Šofér autobusu, ktorý sa priznal k 14 vraždám 😶 Celý príbeh Mikuláša Černáka. Mal by dostať druhú šancu? 👇\n\n#cernak #mafia #slovensko #pribeh #90teroky"
  },
  "hashtags": {
   "sk": "#cernak #mafia #slovensko #90teroky #pribeh"

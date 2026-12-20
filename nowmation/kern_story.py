@@ -334,11 +334,19 @@ def main(story_path, out):
                 Image.frombuffer('RGBA', (OW, OH), bytes(surf.get_data()), 'raw', 'BGRA', 0, 1).convert('RGB').save(os.path.join(out, f'still_{lang}_{tt:05.1f}.jpg'), quality=85)
         if ff: ff.stdin.close(); ff.wait()
         # cover
-        ci = st.get('cover_scene', 0); k = next(i for i, w_ in enumerate(win) if w_[0] == ci); sc_i, a, b = win[k]
-        draw_scene(cr, st['scenes'][sc_i], st.get('cover_u', 0.6), a + 1, 0.0, lang)
-        cr.rectangle(0, 0, OW, OH * 0.47); cr.set_source_rgba(0, 0, 0, 0.18); cr.fill()
+        if st.get('cover_frame'):
+            cf = dict(st['cover_frame']); [cf.pop(k_, None) for k_ in ('tag', 'counter', 'chapter')]; draw_scene(cr, cf, 0.5, 3.0, 0.0, lang)
+        else:
+            ci = st.get('cover_scene', 0); k = next(i for i, w_ in enumerate(win) if w_[0] == ci); sc_i, a, b = win[k]
+            draw_scene(cr, st['scenes'][sc_i], st.get('cover_u', 0.6), a + 1, 0.0, lang)
+        g = cairo.LinearGradient(0, 0, 0, OH * 0.55); g.add_color_stop_rgba(0, 0, 0, 0, 0 if K.LONG else 0.55); g.add_color_stop_rgba(1, 0, 0, 0, 0)
+        cr.rectangle(0, 0, OW, OH * 0.55); cr.set_source(g); cr.fill()
+        if K.LONG:
+            g = cairo.LinearGradient(0, 0, OW * 0.6, 0); g.add_color_stop_rgba(0, 0, 0, 0, 0.7); g.add_color_stop_rgba(1, 0, 0, 0, 0)
+            cr.rectangle(0, 0, OW * 0.6, OH); cr.set_source(g); cr.fill()
         for j, ln in enumerate(st['cover'][lang].upper().split('|')):
-            K.caption(cr, ln, (190 + j * 170) if K.LONG else (470 + j * 150), 150 if K.LONG else 120)
+            if K.LONG: K.caption(cr, ln, 430 + j * 200, 210 if j == 0 else 120, (1, 0.83, 0.18) if j == 0 else (1, 1, 1), left=70)
+            else: K.caption(cr, ln, 430 + j * 190, 160 if j == 0 else 125, (1, 0.83, 0.18) if j == 0 else (1, 1, 1))
         surf.flush()
         from PIL import Image
         Image.frombuffer('RGBA', (OW, OH), bytes(surf.get_data()), 'raw', 'BGRA', 0, 1).convert('RGB').save(os.path.join(out, f'{slug}_{lang}_thumb.jpg'), quality=92)
