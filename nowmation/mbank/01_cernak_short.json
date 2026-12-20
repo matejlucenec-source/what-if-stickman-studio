@@ -264,7 +264,7 @@
    "tone": "very slow, chilling, almost smiling"
   },
   {
-   "sk": "Toto si nevymýšľam. Pamätníčka z Bystrice opísala, ako na námestí vystúpili z auta štyria holohlaví chlapi.",
+   "sk": "Toto si nevymýšľam. Jedna pani z Bystrice, ktorá to zažila, rozprávala, ako na námestí vystúpili z auta štyria holohlaví chlapi.",
    "set": "square",
    "actors": [
     {
@@ -381,7 +381,7 @@
    "tone": "serious, a little slower"
   },
   {
-   "sk": "A kto sa im nepodriadil, podľa nej dopadol zle.",
+   "sk": "A kto nezaplatil, ten podľa nej dopadol zle.",
    "set": "square",
    "actors": [
     {
@@ -474,7 +474,7 @@
    "tone": "resigned, heavy"
   },
   {
-   "sk": "Rozmýšľaš, že pôjdeš na políciu.",
+   "sk": "Rozmýšľaš, či nejdeš na políciu.",
    "set": "bufet",
    "actors": [
     {
@@ -503,7 +503,7 @@
    "tone": "quiet, thoughtful"
   },
   {
-   "sk": "Lenže ich šéf si podľa súdu objednal vraždu podnikateľa, ktorý proti nemu vypovedal. Dokonca z väzenia.",
+   "sk": "Lenže ich šéf si neskôr podľa súdu objednal vraždu podnikateľa, ktorý proti nemu vypovedal. A to priamo z väzenia.",
    "set": "cell",
    "actors": [
     {
@@ -694,7 +694,7 @@
    "en": "The mob never sold protection. It sold fear."
   },
   {
-   "sk": "A platili ho obyčajní ľudia ako ty.",
+   "sk": "A platili zaň obyčajní ľudia ako ty.",
    "en": "And ordinary people like you paid for it."
   }
  ],

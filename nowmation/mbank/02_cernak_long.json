@@ -138,7 +138,7 @@
    "tone": "epic, serious"
   },
   {
-   "sk": "A popri ňom aj tvoj príbeh. Lebo dnes si predstav, že v tých rokoch žiješ v Banskej Bystrici.",
+   "sk": "A popri ňom aj tvoj príbeh. Predstav si, že v tých rokoch žiješ v Banskej Bystrici.",
    "set": "square",
    "actors": [
     {
@@ -259,7 +259,7 @@
    "tone": "slightly ironic"
   },
   {
-   "sk": "Potom jazdil ako šofér autobusu. Neskôr pracoval s bratom ako lesný robotník v Nemecku.",
+   "sk": "Potom šoféroval autobus. Neskôr pracoval s bratom ako lesný robotník v Nemecku.",
    "set": "square",
    "actors": [
     {
@@ -288,7 +288,7 @@
    "tone": "calm storyteller"
   },
   {
-   "sk": "Prišli 90. roky. Krajina sa menila a podnikať mohol zrazu každý.",
+   "sk": "Prišli deväťdesiate roky. Krajina sa menila a podnikať mohol zrazu každý.",
    "set": "square",
    "actors": [
     {
@@ -342,7 +342,7 @@
    "tone": "hopeful, then darker"
   },
   {
-   "sk": "V roku 1993 začal podnikať. O dva roky neskôr mal v Bystrici fitnescentrum so soláriom.",
+   "sk": "V roku 1993 začal podnikať. O dva roky neskôr mal v Bystrici fitko so soláriom.",
    "set": "room",
    "actors": [
     {
@@ -379,7 +379,7 @@
    "tone": "calm storyteller"
   },
   {
-   "sk": "Potom založil bezpečnostnú agentúru. A odvtedy bolo násilie súčasťou jeho biznisu.",
+   "sk": "Potom založil bezpečnostnú agentúru. A odvtedy k jeho biznisu patrilo aj násilie.",
    "set": "square",
    "actors": [
     {
@@ -422,7 +422,7 @@
    "tone": "dark, slower"
   },
   {
-   "sk": "Vo svojej knihe sám opísal podvody s faktúrami, daňami a úvermi, aj obchod s kradnutými autami.",
+   "sk": "Neskôr napísal knihu a v nej sám opísal podvody s faktúrami, daňami a úvermi, aj obchod s kradnutými autami.",
    "set": "square",
    "actors": [
     {
@@ -717,7 +717,7 @@
    "tone": "very slow, chilling"
   },
   {
-   "sk": "Toto nie je vymyslená scéna. Pamätníčka z Bystrice opísala, ako štyria holohlaví vystúpili z auta na námestí.",
+   "sk": "Toto nie je vymyslená scéna. Jedna pani z Bystrice, ktorá to zažila, rozprávala, ako štyria holohlaví vystúpili z auta na námestí.",
    "set": "square",
    "actors": [
     {
@@ -826,7 +826,7 @@
    "tone": "serious, slower"
   },
   {
-   "sk": "A kto sa im nepodriadil, podľa nej dopadol zle.",
+   "sk": "A kto nezaplatil, ten podľa nej dopadol zle.",
    "set": "square",
    "actors": [
     {
@@ -982,7 +982,7 @@
    "tone": "resigned"
   },
   {
-   "sk": "Takto podľa svedkov fungovalo výpalné. Platil si za ochranu pred tými, ktorí ťa „chránili“.",
+   "sk": "Takto podľa svedkov fungovalo výpalné. Ľudia platili za ochranu pred tými, ktorí ich „chránili“.",
    "set": "bufet",
    "actors": [
     {
@@ -1141,7 +1141,7 @@
    "tone": "serious, careful"
   },
   {
-   "sk": "Ty už ani nerozmýšľaš, či ísť na políciu. Vieš, že tí chlapi vedia, kde bývaš.",
+   "sk": "Ty už ani nerozmýšľaš, či ísť na políciu. Vieš, že tí chlapi poznajú tvoju adresu.",
    "set": "room",
    "actors": [
     {
@@ -1326,7 +1326,7 @@
    "tone": "dramatic, firm"
   },
   {
-   "sk": "Pre teba je to najkrajší vianočný darček. Prestávaš platiť.",
+   "sk": "Pre teba je to najkrajší vianočný darček. Konečne prestaneš platiť.",
    "set": "bufet",
    "actors": [
     {
@@ -1538,7 +1538,7 @@
    "tone": "firm"
   },
   {
-   "sk": "V roku 2009 ho súd v Prešove uznal vinným zo šiestich vrážd a z plánovania ďalšej.",
+   "sk": "V roku 2009 ho súd v Prešove uznal vinným zo šiestich vrážd a z prípravy ďalšej vraždy.",
    "set": "court",
    "actors": [],
    "props": [
@@ -1776,7 +1776,7 @@
    "tone": "matter of fact"
   },
   {
-   "sk": "Cez médiá sa obetiam ospravedlnil. Hovorí, že sa zmenil.",
+   "sk": "Cez médiá sa za svoje činy ospravedlnil. Hovorí, že sa zmenil.",
    "set": "press",
    "actors": [
     {
@@ -1903,7 +1903,7 @@
    "tone": "neutral"
   },
   {
-   "sk": "Prokurátorka bola proti. Pripomenula starší test, podľa ktorého je psychopat štvrtého stupňa z piatich.",
+   "sk": "Prokurátorka bola proti. Pripomenula staršie vyšetrenie, podľa ktorého je Černák psychopat štvrtého stupňa z piatich.",
    "set": "court",
    "actors": [
     {
@@ -1924,7 +1924,7 @@
    "tone": "neutral, firm"
   },
   {
-   "sk": "V septembri 2025 súd jeho žiadosť zamietol. Podľa súdu sa nedalo čakať, že by viedol riadny život.",
+   "sk": "V septembri 2025 súd jeho žiadosť zamietol. Podľa súdu sa nedalo čakať, že by na slobode žil slušne.",
    "set": "court",
    "actors": [],
    "props": [
@@ -1988,7 +1988,7 @@
    "tone": "suspense"
   },
   {
-   "sk": "Ak by ho pustili, bol by prvým doživotne odsúdeným na Slovensku, ktorý vyjde na slobodu.",
+   "sk": "Keby ho pustili, bol by prvý doživotne odsúdený na Slovensku, ktorý by sa dostal na slobodu.",
    "set": "square",
    "actors": [
     {
@@ -2102,7 +2102,7 @@
    "sk": "Mafia nikdy nepredávala ochranu. Predávala strach."
   },
   {
-   "sk": "A platili ho obyčajní ľudia."
+   "sk": "A platili zaň obyčajní ľudia."
   }
  ],
  "question": {
