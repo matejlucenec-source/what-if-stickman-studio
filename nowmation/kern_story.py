@@ -47,6 +47,89 @@ def draw_scene(cr, sc, u, t, flash=0.0, lang='en'):
     if flash > 0: cr.rectangle(0, 0, W, H); cr.set_source_rgba(1, 1, 1, flash); cr.fill()
 
 
+# ---------- music: Scott Buckley, CC BY 4.0, emotional piano / strings (owner 2026-12-20: "nájdi free hudbu"; credit goes into the description)
+TRACKS = [('In This Moment', 'https://www.scottbuckley.com.au/library/wp-content/uploads/2026/08/InThisMoment.mp3'),
+          ('Wildflowers', 'https://www.scottbuckley.com.au/library/wp-content/uploads/2025/12/Wildflowers.mp3'),
+          ('Unraveling', 'https://www.scottbuckley.com.au/library/wp-content/uploads/2026/05/Unraveling.mp3'),
+          ('Penumbra', 'https://www.scottbuckley.com.au/library/wp-content/uploads/2025/07/Penumbra.mp3'),
+          ('Home Was You', 'https://www.scottbuckley.com.au/library/wp-content/uploads/2026/07/HomeWasYou.mp3')]
+
+
+def buckley(total, seed, SR, want=None):
+    import urllib.request
+    order = TRACKS[:] ; random.Random(seed).shuffle(order)
+    if want: order.sort(key=lambda x: x[0] != want)
+    for title, url in order:
+        p = '/tmp/' + url.rsplit('/', 1)[1]
+        try:
+            if not os.path.exists(p):
+                open(p, 'wb').write(urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'}), timeout=90).read())
+            raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', p, '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout
+            a = np.frombuffer(raw, np.float32).copy(); a /= max(1e-6, np.abs(a).max())
+            n = int(total * SR)
+            while len(a) < n: a = np.concatenate([a, a])
+            a = a[:n]; f = int(2.5 * SR); a[-f:] *= np.linspace(1, 0, f)
+            open('/tmp/music_credit.txt', 'w').write(f"Music: '{title}' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au")
+            print('music: Scott Buckley -', title, flush=True)
+            return a
+        except Exception as e:
+            print('music failed', title, str(e)[:80], flush=True)
+    return None
+
+
+# ---------- voice: ONE expressive Gemini TTS take per language (owner: "hlas vôbec nemení tón"), cut into lines; Google Chirp as fallback
+GVOICE = {'en': os.environ.get('GEMINI_VOICE_EN', 'Algenib'), 'sk': os.environ.get('GEMINI_VOICE_SK', 'Algieba')}
+HEAD = {'en': 'Tell this short animated fable as a warm, emotional storyteller. Really act it: change your tone with every line as the '
+              'notes in square brackets say (sad, tense, whispering, cold...), slow down at the dramatic moments, leave a short pause '
+              'between lines. Never read the notes in brackets aloud.',
+        'sk': 'Vyrozprávaj túto krátku animovanú bájku po slovensky ako vrúcny, emotívny rozprávač. Naozaj ju zahraj: pri každej vete zmeň '
+              'tón podľa poznámky v hranatých zátvorkách (smutne, napäto, šeptom, chladne...), pri dramatických chvíľach spomaľ, medzi '
+              'vetami urob krátku pauzu. Poznámky v zátvorkách nikdy nečítaj nahlas.'}
+
+
+def gemini_take(texts, tones, lang, SR):
+    import base64, urllib.request, urllib.error, time
+    key = os.environ.get('GEMINI_API_KEY', '').strip()
+    if not key: return None
+    prompt = HEAD[lang] + '\n\n' + '\n'.join(f'[{tn}] {tx}' for tx, tn in zip(texts, tones))
+    body = {'contents': [{'parts': [{'text': prompt}]}], 'generationConfig': {'responseModalities': ['AUDIO'],
+            'speechConfig': {'voiceConfig': {'prebuiltVoiceConfig': {'voiceName': GVOICE[lang]}}}}}
+    for model in ('gemini-2.5-flash-preview-tts', 'gemini-2.5-pro-preview-tts'):
+        for k in range(4):
+            try:
+                req = urllib.request.Request(f'https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent',
+                                             json.dumps(body).encode(), {'Content-Type': 'application/json', 'x-goog-api-key': key})
+                r = json.load(urllib.request.urlopen(req, timeout=300))
+                pcm = np.frombuffer(base64.b64decode(r['candidates'][0]['content']['parts'][0]['inlineData']['data']), np.int16).astype(np.float32) / 32768
+                from scipy.signal import resample_poly
+                print('voice: gemini', model, GVOICE[lang], flush=True)
+                return resample_poly(pcm, SR, 24000).astype(np.float32)
+            except urllib.error.HTTPError as e:
+                print('gemini tts', model, e.code, flush=True)
+                if e.code == 404: break
+                time.sleep(25 if e.code in (429, 503) else 4)
+            except Exception as e:
+                print('gemini tts', model, str(e)[:80], flush=True); time.sleep(4)
+    return None
+
+
+def acted_lines(texts, tones, lang, SR):
+    """-> [(pcm, [(start, end, word)])] per line, or None (then the caller uses the per-line Chirp voice)"""
+    pcm = gemini_take(texts, tones, lang, SR)
+    if pcm is None: return None
+    import align
+    full = ' '.join(texts); ws = align.align(pcm, SR, lang, full)
+    if not ws or len(ws) != len(full.split()): print('voice: gemini take could not be aligned, fallback', flush=True); return None
+    out, k = [], 0
+    for i, tx in enumerate(texts):
+        n = len(tx.split()); seg = ws[k:k + n]; k += n
+        a = max(0.0, seg[0][0] - 0.06); b = seg[-1][1] + 0.12
+        if i + 1 < len(texts): b = min(b, ws[k][0] - 0.02) if k < len(ws) else b
+        part = pcm[int(a * SR):int(b * SR)]
+        out.append((part, [(s - a, e - a, w) for s, e, w in seg]))
+    return out
+
+
 def main(story_path, out):
     st = json.load(open(story_path, encoding='utf-8')); slug = st['slug']; os.makedirs(out, exist_ok=True)
     prev = bool(os.environ.get('PREVIEW'))
@@ -58,9 +141,12 @@ def main(story_path, out):
     for lang in st.get('langs', ['en', 'sk']):
         lines = [(sc[lang], i, sc.get('twist', False), False, sc.get('hold', 0.5)) for i, sc in enumerate(st['scenes'])]
         lines += [(r[lang], -1, False, True, 0) for r in st['reflection']] + [(st['question'][lang], -1, False, True, 0)]
+        acted = None if prev else acted_lines([l[0] for l in lines], [(st['scenes'][l[1]].get('tone', 'calm storyteller') if l[1] >= 0 else ('slow, warm, thoughtful' if l[3] else 'calm')) for l in lines], lang, SR)
         t, parts, words = 0.4, [], []
         for j, (txt, sc, twist, refl, hold) in enumerate(lines):
-            if prev:
+            if acted:
+                pcm, ws = acted[j]
+            elif prev:
                 toks = txt.split(); ws, d = [], 0.0
                 for w in toks: ws.append((d, d + 0.32, w)); d += 0.36
                 pcm = np.zeros(int(d * SR), np.float32)
@@ -81,12 +167,13 @@ def main(story_path, out):
         if prev:
             mix = np.zeros(int(total * SR), np.float32)
         else:
-            mus = music(total, st.get('mood', 'reflect'), random.Random(slug).randint(0, 999))[:int(total * SR)]
+            mus = buckley(total, slug, SR, st.get('music'))
+            if mus is None: mus = music(total, st.get('mood', 'reflect'), random.Random(slug).randint(0, 999))[:int(total * SR)]
             mus = np.pad(mus, (0, max(0, int(total * SR) - len(mus))))
             vo = np.zeros(int(total * SR), np.float32)
             for t0, pcm, *_ in parts: vo[int(t0 * SR):int(t0 * SR) + len(pcm)] += pcm
             env = np.convolve((np.abs(vo) > 0.01).astype(np.float32), np.ones(int(0.25 * SR)) / int(0.25 * SR), 'same')
-            g = 0.30 - 0.17 * np.clip(env * 3, 0, 1)
+            g = 0.24 - 0.13 * np.clip(env * 3, 0, 1)
             if twist_t is not None:
                 tp = next(p for p in parts if p[3]); a = int((tp[0] - 1.0) * SR); b = min(len(g), int((tp[0] + len(tp[1]) / SR + tp[5] + 1.2) * SR)); n = int(0.35 * SR)
                 ramp = np.zeros(b - a, np.float32); ramp[:n] = np.linspace(1, 0, n); ramp[-n:] = np.linspace(0, 1, n); g[a:b] *= ramp
