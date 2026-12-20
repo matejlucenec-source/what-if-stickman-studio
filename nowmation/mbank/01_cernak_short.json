@@ -5,7 +5,12 @@
   "sk",
   "en"
  ],
- "music": "Penumbra",
+ "style": "crime",
+ "music": "Uprising",
+ "music_level": [
+  0.32,
+  0.15
+ ],
  "cover_scene": 5,
  "cover_u": 0.5,
  "cover": {

@@ -128,11 +128,22 @@ HEAD = {'en': 'You are the narrator of a serious animated fable, like a document
               'zreteľnú pauzu jednu celú sekundu. Poznámky v zátvorkách nikdy nečítaj nahlas.'}
 
 
+HEAD_CRIME = {'en': 'You are the narrator of a gripping true-crime documentary about the 1990s mafia: low, tense, confident, with '
+                    'suspense and dramatic weight, like a crime podcast host telling a dark story. Follow the short note in square brackets '
+                    'for each line. Lean into the dialogue lines in quotes like a scene. Never whisper, never shout, never sing. After EVERY '
+                    'line make a clear pause of one full second. Never read the notes in brackets aloud.',
+              'sk': 'Si rozprávač napínavého kriminálneho dokumentu o mafii z 90. rokov: hlboký, napätý, sebaistý hlas s dramatickou váhou, '
+                    'ako moderátor true-crime podcastu, ktorý rozpráva temný príbeh. Pri každej vete sa riaď poznámkou v hranatých zátvorkách. '
+                    'Repliky v úvodzovkách zahraj ako scénu. Nikdy nešepkaj, nekrič a nespievaj. Po KAŽDEJ vete urob zreteľnú pauzu jednu '
+                    'celú sekundu. Poznámky v zátvorkách nikdy nečítaj nahlas.'}
+STYLE = os.environ.get('KSTYLE', '')
+
+
 def gemini_take(texts, tones, lang, SR):
     import base64, urllib.request, urllib.error, time
     key = os.environ.get('GEMINI_API_KEY', '').strip()
     if not key: return None
-    prompt = HEAD[lang] + '\n\n' + '\n'.join(f'[{tn}] {tx}' for tx, tn in zip(texts, tones))
+    prompt = (HEAD_CRIME if STYLE == 'crime' else HEAD)[lang] + '\n\n' + '\n'.join(f'[{tn}] {tx}' for tx, tn in zip(texts, tones))
     body = {'contents': [{'parts': [{'text': prompt}]}], 'generationConfig': {'responseModalities': ['AUDIO'],
             'speechConfig': {'voiceConfig': {'prebuiltVoiceConfig': {'voiceName': GVOICE[lang]}}}}}
     for model in ('gemini-2.5-flash-preview-tts', 'gemini-2.5-pro-preview-tts'):
@@ -253,7 +264,9 @@ def sfx(name, SR):
 
 
 def main(story_path, out):
+    global STYLE
     st = json.load(open(story_path, encoding='utf-8')); slug = st['slug']; os.makedirs(out, exist_ok=True)
+    STYLE = st.get('style', STYLE)
     prev = bool(os.environ.get('PREVIEW'))
     if not prev:
         import engine
