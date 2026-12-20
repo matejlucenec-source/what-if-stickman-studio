@@ -1,0 +1,44 @@
+name: Comedy 3D probe (Blender + Quaternius CC0 + photo face)
+on: {workflow_dispatch: {}}
+permissions: {contents: write}
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      CLOUDFLARE_ACCOUNT_ID_2: ${{ secrets.CLOUDFLARE_ACCOUNT_ID_2 }}
+      CLOUDFLARE_API_TOKEN_2: ${{ secrets.CLOUDFLARE_API_TOKEN_2 }}
+    defaults: {run: {working-directory: comedy}}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Blender + mesa + assets
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq libegl1 libgl1-mesa-dri libxi6 libxkbcommon0 libsm6 libxrender1 xvfb >/dev/null
+          curl -sL https://download.blender.org/release/Blender4.2/blender-4.2.5-linux-x64.tar.xz | tar xJ && mv blender-4.2.5-linux-x64 bl
+          mkdir -p assets && cd assets
+          curl -sL -A "Mozilla/5.0" -o ual.zip https://opengameart.org/sites/default/files/universal_animation_librarystandard.zip && unzip -q ual.zip || echo "UAL download failed"
+          find . -maxdepth 4 | head -60
+      - name: Face (flux + rembg)
+        run: |
+          pip install -q pillow "rembg[cpu]"
+          python3 -c "
+          import sys; sys.path.insert(0,'.'); from look import flux
+          from rembg import remove
+          im = flux('passport photo, front view, grumpy 60 year old German man, grey moustache and stubble, neutral deadpan face, looking straight at camera, plain light grey background, realistic photo, sharp')
+          im = im.crop((212, 112, 812, 812)).resize((512, 600))
+          remove(im).save('face.png'); im.save('face_src.jpg')
+          " || echo "face failed"
+      - name: Render (three engines)
+        run: |
+          mkdir -p rv
+          for E in BLENDER_EEVEE_NEXT BLENDER_WORKBENCH CYCLES; do
+            ENGINE=$E OUT=$PWD/rv xvfb-run -a ./bl/blender -b -P probe3d.py > rv/log_$E.txt 2>&1 || true
+            tail -5 rv/log_$E.txt
+          done
+          cp face*.png face_src.jpg rv/ 2>/dev/null || true
+      - run: |
+          cd rv && git init -q && git checkout -q -b preview-comedy3d && git add . && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm probe && git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" preview-comedy3d
