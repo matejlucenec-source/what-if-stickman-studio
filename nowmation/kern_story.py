@@ -165,11 +165,20 @@ def acted_lines(texts, tones, lang, SR):
     if pcm is None: return None
     import align
     segs = split_pauses(pcm, len(texts), SR)
-    if segs is None:
-        print('voice: could not cut the take into lines, fallback', flush=True); return None
-    lens = [len(x) / SR for x in segs]; wps = [len(t.split()) / max(0.3, d) for t, d in zip(texts, lens)]
-    if min(wps) < 0.8 or max(wps) > 5.5:
-        print('voice: the cut does not match the text (words/s %.1f-%.1f), fallback' % (min(wps), max(wps)), flush=True); return None
+    if segs is not None:
+        lens = [len(x) / SR for x in segs]; wps = [len(t.split()) / max(0.3, d) for t, d in zip(texts, lens)]
+        if min(wps) < 0.8 or max(wps) > 5.5:
+            print('voice: the cut at the pauses does not match the text (words/s %.1f-%.1f)' % (min(wps), max(wps)), flush=True); segs = None
+    if segs is None:                                   # second way: align the whole take, cut between the lines
+        full = ' '.join(texts); ws = align.align(pcm, SR, lang, full)
+        if not ws or len(ws) != len(full.split()): print('voice: take could not be aligned, fallback', flush=True); return None
+        segs, k = [], 0
+        for i, tx in enumerate(texts):
+            n = len(tx.split()); seg = ws[k:k + n]; k += n
+            a = max(0.0, seg[0][0] - 0.06); b = seg[-1][1] + 0.12
+            if k < len(ws): b = min(b, ws[k][0] - 0.02)
+            segs.append(pcm[int(a * SR):int(b * SR)])
+        print('voice: take cut by whole-take alignment', flush=True)
     out = []
     for x, tx in zip(segs, texts):
         ws = align.align(x, SR, lang, tx)
