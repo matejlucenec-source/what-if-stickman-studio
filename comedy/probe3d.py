@@ -76,7 +76,7 @@ sc.render.fps = 24; sc.frame_start = 1; sc.frame_end = 72
 try: sc.render.engine = ENG
 except Exception as e: sc.render.engine = 'BLENDER_WORKBENCH'; info['engine_fallback'] = str(e)
 if sc.render.engine == 'CYCLES': sc.cycles.samples = 16; sc.cycles.use_denoising = True
-if sc.render.engine == 'BLENDER_WORKBENCH': sc.display.shading.light = 'STUDIO'; sc.display.shading.color_type = 'TEXTURE'; sc.display.shading.show_shadows = True
+if sc.render.engine == 'BLENDER_WORKBENCH': sc.display.shading.light = 'STUDIO'; sc.display.shading.show_cavity = True; sc.display.render_aa = 'FXAA'; sc.display.shading.color_type = 'MATERIAL'; sc.display.shading.show_shadows = True
 import time
 if os.environ.get('CLIP'):
     sc.render.image_settings.file_format = 'PNG'; sc.render.filepath = f'{OUT}/clip_{act.name}_'; t = time.time()

@@ -4,7 +4,7 @@ permissions: {contents: write}
 jobs:
   probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 50
     env:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
@@ -36,7 +36,7 @@ jobs:
         run: |
           mkdir -p rv
           for A in Sitting_Talking_Loop Driving_Loop Idle_Talking_Loop; do
-            ACTION=$A CLIP=1 ENGINE=BLENDER_EEVEE_NEXT OUT=$PWD/rv xvfb-run -a ./bl/blender -b -P probe3d.py > rv/log_$A.txt 2>&1 || true
+            ACTION=$A CLIP=1 ENGINE=BLENDER_WORKBENCH OUT=$PWD/rv xvfb-run -a ./bl/blender -b -P probe3d.py > rv/log_$A.txt 2>&1 || true
             tail -3 rv/log_$A.txt; cp rv/info.json rv/info_$A.json
             sudo apt-get install -y -qq ffmpeg >/dev/null 2>&1; ffmpeg -v error -y -framerate 24 -i "rv/clip_${A}_Rig_%04d.png" -pix_fmt yuv420p -vf scale=540:960 rv/$A.mp4 && rm rv/clip_${A}_*.png
           done
