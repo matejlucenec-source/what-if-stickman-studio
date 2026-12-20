@@ -6,35 +6,157 @@
  },
  "scenes": [
   {
-   "shot": "a farmer putting a big brown eagle egg into a nest of a farm hen in a wooden henhouse, morning",
    "en": "A farmer found an eagle egg. He put it under a hen.",
-   "sk": "Farmár našiel orlie vajce. Dal ho pod sliepku."
+   "sk": "Farmár našiel orlie vajce. Dal ho pod sliepku.",
+   "place": "farm",
+   "actors": [
+    {
+     "who": "egg",
+     "pose": "egg",
+     "x": 0.5,
+     "y": 0.78,
+     "fx": {
+      "fade_in": [
+       0,
+       0.2
+      ]
+     }
+    },
+    {
+     "who": "hen",
+     "pose": "stand",
+     "x": 0.72,
+     "y": 0.78,
+     "face": -1
+    }
+   ]
   },
   {
-   "shot": "a young brown eagle chick walking among farm chickens in a farmyard, pecking the ground like them",
    "en": "The eagle grew up with chickens. It pecked like them. It walked like them.",
-   "sk": "Orol vyrastal so sliepkami. Zobal ako ony. Chodil ako ony."
+   "sk": "Orol vyrastal so sliepkami. Zobal ako ony. Chodil ako ony.",
+   "place": "farm",
+   "actors": [
+    {
+     "who": "hen",
+     "pose": "stand",
+     "x": 0.25,
+     "y": 0.79,
+     "to": [
+      0.32,
+      0.79
+     ],
+     "move": "walk",
+     "t": [
+      0,
+      1
+     ]
+    },
+    {
+     "who": "eagle",
+     "pose": "peck",
+     "x": 0.55,
+     "y": 0.8,
+     "to": [
+      0.62,
+      0.8
+     ],
+     "move": "walk",
+     "t": [
+      0,
+      1
+     ]
+    },
+    {
+     "who": "hen",
+     "pose": "stand",
+     "x": 0.85,
+     "y": 0.78,
+     "face": -1
+    }
+   ]
   },
   {
-   "shot": "a young eagle among farm chickens looking up at a majestic eagle soaring high in the blue sky",
    "en": "One day, it saw a great bird high in the sky.",
-   "sk": "Jedného dňa uvidel vysoko na oblohe veľkého vtáka."
+   "sk": "Jedného dňa uvidel vysoko na oblohe veľkého vtáka.",
+   "place": "sky",
+   "actors": [
+    {
+     "who": "king",
+     "pose": "fly",
+     "x": -0.2,
+     "y": 0.4,
+     "to": [
+      1.2,
+      0.3
+     ],
+     "move": "fly",
+     "t": [
+      0,
+      1
+     ]
+    },
+    {
+     "who": "eagle",
+     "pose": "look",
+     "x": 0.45,
+     "y": 0.95
+    }
+   ]
   },
   {
-   "shot": "a young eagle on the ground beside an old hen, both looking up at an eagle soaring in the sky, farmyard",
    "en": "\"Who is that?\" it asked. \"The king of the sky,\" said a hen.",
-   "sk": "„Kto je to?“ spýtal sa. „Kráľ oblohy,“ povedala sliepka."
+   "sk": "„Kto je to?“ spýtal sa. „Kráľ oblohy,“ povedala sliepka.",
+   "place": "farm",
+   "actors": [
+    {
+     "who": "eagle",
+     "pose": "look",
+     "x": 0.38,
+     "y": 0.8
+    },
+    {
+     "who": "hen",
+     "pose": "stand",
+     "x": 0.68,
+     "y": 0.8,
+     "face": -1
+    }
+   ]
   },
   {
-   "shot": "a young eagle lowering its head and pecking the ground again among farm chickens, sad quiet evening",
    "en": "\"But we are chickens. Don't even think about it.\"",
-   "sk": "„Ale my sme sliepky. Na to ani nemysli.“"
+   "sk": "„Ale my sme sliepky. Na to ani nemysli.“",
+   "place": "farm",
+   "actors": [
+    {
+     "who": "eagle",
+     "pose": "peck",
+     "x": 0.42,
+     "y": 0.8
+    },
+    {
+     "who": "hen",
+     "pose": "stand",
+     "x": 0.66,
+     "y": 0.8,
+     "face": -1
+    }
+   ]
   },
   {
-   "shot": "an old eagle lying in a farmyard among chickens, never having flown, sunset, melancholic quiet mood",
    "en": "And the eagle lived and died as a chicken.",
    "sk": "A orol žil a zomrel ako sliepka.",
-   "twist": true
+   "twist": true,
+   "place": "sunset",
+   "hold": 1.0,
+   "actors": [
+    {
+     "who": "eagle",
+     "pose": "old",
+     "x": 0.5,
+     "y": 0.8
+    }
+   ]
   }
  ],
  "reflection": [
@@ -67,5 +189,43 @@
   "en": "Send this to someone who doesn't know they can fly.",
   "sk": "Pošli to niekomu, kto nevie, že vie lietať."
  },
- "mood": "reflect"
+ "mood": "reflect",
+ "cast": {
+  "eagle": {
+   "w": 300,
+   "maxh": 330,
+   "poses": {
+    "peck": "a young brown eagle with a yellow beak, standing with its head down pecking the ground like a chicken",
+    "look": "a young brown eagle with a yellow beak, standing and looking up at the sky with wonder",
+    "old": "an old tired brown eagle sitting on the ground with its wings folded, eyes half closed"
+   }
+  },
+  "hen": {
+   "w": 260,
+   "maxh": 260,
+   "poses": {
+    "stand": "a plump brown farm hen standing"
+   }
+  },
+  "king": {
+   "w": 520,
+   "maxh": 360,
+   "poses": {
+    "fly": "a majestic eagle soaring with wide open wings, seen from below"
+   }
+  },
+  "egg": {
+   "w": 150,
+   "maxh": 180,
+   "poses": {
+    "egg": "a big speckled brown eagle egg in a small straw nest"
+   }
+  }
+ },
+ "places": {
+  "farm": "a quiet farmyard with a small wooden henhouse and a fence, soft morning light, open ground in front",
+  "sky": "a wide open blue sky with a few soft clouds above a farmyard fence",
+  "sunset": "an empty farmyard at sunset with long shadows, a wooden fence, warm melancholic light"
+ },
+ "cover_scene": 2
 }

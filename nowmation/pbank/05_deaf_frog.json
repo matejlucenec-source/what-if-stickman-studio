@@ -6,35 +6,189 @@
  },
  "scenes": [
   {
-   "shot": "many small green frogs at the bottom of a very tall stone tower, a crowd of frogs watching, cartoon contest flags, daylight",
    "en": "Some frogs held a race. To the top of a very tall tower.",
-   "sk": "Žaby usporiadali preteky. Na vrchol veľmi vysokej veže."
+   "sk": "Žaby usporiadali preteky. Na vrchol veľmi vysokej veže.",
+   "place": "tower",
+   "actors": [
+    {
+     "who": "crowd",
+     "pose": "shout",
+     "x": 0.5,
+     "y": 0.97
+    },
+    {
+     "who": "frog",
+     "pose": "climb",
+     "x": 0.42,
+     "y": 0.8,
+     "to": [
+      0.42,
+      0.62
+     ],
+     "move": "hop",
+     "t": [
+      0.2,
+      1
+     ]
+    },
+    {
+     "who": "frog",
+     "pose": "climb",
+     "x": 0.58,
+     "y": 0.8,
+     "to": [
+      0.58,
+      0.66
+     ],
+     "move": "hop",
+     "t": [
+      0.3,
+      1
+     ]
+    }
+   ]
   },
   {
-   "shot": "a crowd of frogs shouting and waving at the base of a tall stone tower, small frogs climbing the wall",
    "en": "The crowd shouted: \"Too high! Nobody can do it!\"",
-   "sk": "Dav kričal: „Je to privysoko! To nikto nezvládne!“"
+   "sk": "Dav kričal: „Je to privysoko! To nikto nezvládne!“",
+   "place": "tower",
+   "actors": [
+    {
+     "who": "crowd",
+     "pose": "shout",
+     "x": 0.5,
+     "y": 0.97,
+     "fx": {
+      "shake": [
+       0,
+       1
+      ]
+     }
+    },
+    {
+     "who": "frog",
+     "pose": "climb",
+     "x": 0.42,
+     "y": 0.62,
+     "to": [
+      0.42,
+      0.5
+     ],
+     "move": "hop",
+     "t": [
+      0,
+      1
+     ]
+    },
+    {
+     "who": "frog",
+     "pose": "climb",
+     "x": 0.58,
+     "y": 0.66,
+     "to": [
+      0.58,
+      0.56
+     ],
+     "move": "hop",
+     "t": [
+      0,
+      1
+     ]
+    }
+   ]
   },
   {
-   "shot": "small green frogs giving up and sitting down on ledges of a tall stone tower, one by one",
    "en": "One by one, the frogs gave up.",
-   "sk": "Jedna žaba za druhou to vzdávala."
+   "sk": "Jedna žaba za druhou to vzdávala.",
+   "place": "tower",
+   "actors": [
+    {
+     "who": "crowd",
+     "pose": "shout",
+     "x": 0.5,
+     "y": 0.97
+    },
+    {
+     "who": "frog",
+     "pose": "tired",
+     "x": 0.58,
+     "y": 0.56,
+     "to": [
+      0.58,
+      0.8
+     ],
+     "t": [
+      0.2,
+      0.6
+     ]
+    },
+    {
+     "who": "frog",
+     "pose": "climb",
+     "x": 0.42,
+     "y": 0.5,
+     "to": [
+      0.42,
+      0.36
+     ],
+     "move": "hop",
+     "t": [
+      0,
+      1
+     ]
+    }
+   ]
   },
   {
-   "shot": "one single small green frog still climbing high up a tall stone tower alone, the crowd tiny far below",
    "en": "Only one kept climbing. And it reached the top.",
-   "sk": "Len jedna liezla ďalej. A dostala sa až hore."
+   "sk": "Len jedna liezla ďalej. A dostala sa až hore.",
+   "place": "tower",
+   "actors": [
+    {
+     "who": "frog",
+     "pose": "climb",
+     "x": 0.45,
+     "y": 0.42,
+     "to": [
+      0.45,
+      0.1
+     ],
+     "move": "hop",
+     "t": [
+      0,
+      1
+     ]
+    }
+   ]
   },
   {
-   "shot": "one small green frog sitting on the very top of a tall stone tower, the other frogs looking up amazed, golden light",
    "en": "The others asked how it did it. But it didn't answer.",
-   "sk": "Ostatné sa jej pýtali, ako to dokázala. Ale neodpovedala."
+   "sk": "Ostatné sa jej pýtali, ako to dokázala. Ale neodpovedala.",
+   "place": "top",
+   "actors": [
+    {
+     "who": "frog",
+     "pose": "sit",
+     "x": 0.5,
+     "y": 0.72
+    }
+   ]
   },
   {
-   "shot": "close view of one small calm green frog smiling peacefully on top of a stone tower, quiet golden light, the other frogs far below",
    "en": "It was deaf.",
    "sk": "Bola hluchá.",
-   "twist": true
+   "twist": true,
+   "place": "top",
+   "hold": 1.0,
+   "actors": [
+    {
+     "who": "frog",
+     "pose": "sit",
+     "x": 0.5,
+     "y": 0.78,
+     "s": 1.9
+    }
+   ]
   }
  ],
  "reflection": [
@@ -67,5 +221,28 @@
   "en": "Send this to someone everyone doubts.",
   "sk": "Pošli to niekomu, v koho nikto neverí."
  },
- "mood": "reflect"
+ "mood": "reflect",
+ "cast": {
+  "frog": {
+   "w": 180,
+   "maxh": 180,
+   "poses": {
+    "climb": "a small green frog with big eyes, climbing upward",
+    "sit": "a small green frog with big eyes, sitting calmly and smiling",
+    "tired": "a small green frog with big eyes, sitting tired with its head down"
+   }
+  },
+  "crowd": {
+   "w": 760,
+   "maxh": 300,
+   "poses": {
+    "shout": "a group of many small green frogs shouting and waving their arms, seen from behind"
+   }
+  }
+ },
+ "places": {
+  "tower": "a very tall old stone tower rising high into a blue sky, seen from the ground, grass at its base",
+  "top": "the flat top of a tall stone tower high above the clouds, golden light, wide sky"
+ },
+ "cover_scene": 5
 }

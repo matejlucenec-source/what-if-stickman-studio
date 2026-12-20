@@ -6,35 +6,132 @@
  },
  "scenes": [
   {
-   "shot": "a man in a garden watching a small green cocoon hanging on a twig with a tiny opening, a butterfly struggling inside, morning light",
    "en": "A man saw a butterfly fighting to get out of its cocoon.",
-   "sk": "Muž videl motýľa, ako sa snaží dostať z kukly."
+   "sk": "Muž videl motýľa, ako sa snaží dostať z kukly.",
+   "place": "garden",
+   "actors": [
+    {
+     "who": "cocoon",
+     "pose": "shake",
+     "x": 0.32,
+     "y": 0.55,
+     "fx": {
+      "shake": [
+       0.2,
+       0.5
+      ]
+     }
+    },
+    {
+     "who": "man",
+     "pose": "look",
+     "x": 0.75,
+     "y": 0.86,
+     "face": -1
+    }
+   ]
   },
   {
-   "shot": "close view of a butterfly pushing hard through a tiny hole in a green cocoon on a twig",
    "en": "For hours, it pushed through a tiny hole.",
-   "sk": "Celé hodiny sa tlačil cez malú dierku."
+   "sk": "Celé hodiny sa tlačil cez malú dierku.",
+   "place": "garden",
+   "actors": [
+    {
+     "who": "cocoon",
+     "pose": "shake",
+     "x": 0.5,
+     "y": 0.62,
+     "s": 1.6,
+     "fx": {
+      "shake": [
+       0.0,
+       1.0
+      ]
+     }
+    }
+   ]
   },
   {
-   "shot": "a man's hand carefully cutting a green cocoon open with small scissors, a butterfly inside, garden",
    "en": "He felt sorry for it. So he cut the cocoon open.",
-   "sk": "Bolo mu ho ľúto. Tak kuklu rozstrihol."
+   "sk": "Bolo mu ho ľúto. Tak kuklu rozstrihol.",
+   "place": "garden",
+   "actors": [
+    {
+     "who": "cocoon",
+     "pose": "shake",
+     "x": 0.32,
+     "y": 0.55
+    },
+    {
+     "who": "man",
+     "pose": "cut",
+     "x": 0.66,
+     "y": 0.86,
+     "face": -1
+    }
+   ]
   },
   {
-   "shot": "a butterfly with a swollen body and small crumpled wings sitting on a leaf, unable to open its wings, garden",
    "en": "The butterfly came out easily. But its wings were small and weak.",
-   "sk": "Motýľ vyšiel ľahko. Ale krídla mal malé a slabé."
+   "sk": "Motýľ vyšiel ľahko. Ale krídla mal malé a slabé.",
+   "place": "ground",
+   "actors": [
+    {
+     "who": "fly",
+     "pose": "weak",
+     "x": 0.5,
+     "y": 0.78,
+     "fx": {
+      "fade_in": [
+       0,
+       0.2
+      ]
+     }
+    }
+   ]
   },
   {
-   "shot": "a butterfly with crumpled wings crawling on the ground below a twig, it cannot fly, a man watching sadly",
    "en": "It never flew. Not once.",
    "sk": "Nikdy nevzlietol. Ani raz.",
-   "twist": true
+   "twist": true,
+   "place": "ground",
+   "hold": 1.0,
+   "actors": [
+    {
+     "who": "fly",
+     "pose": "weak",
+     "x": 0.5,
+     "y": 0.78,
+     "fx": {
+      "shake": [
+       0.2,
+       0.4
+      ]
+     }
+    }
+   ]
   },
   {
-   "shot": "a healthy colourful butterfly flying up from a broken cocoon into the morning sky, hopeful light",
    "en": "The fight through the hole was what makes the wings strong.",
-   "sk": "Práve to tlačenie cez dierku robí krídla silnými."
+   "sk": "Práve to tlačenie cez dierku robí krídla silnými.",
+   "place": "garden",
+   "actors": [
+    {
+     "who": "fly",
+     "pose": "free",
+     "x": 0.3,
+     "y": 0.75,
+     "to": [
+      0.7,
+      0.25
+     ],
+     "move": "fly",
+     "t": [
+      0,
+      1
+     ]
+    }
+   ]
   }
  ],
  "reflection": [
@@ -67,5 +164,35 @@
   "en": "Send this to a parent who wants to make everything easy.",
   "sk": "Pošli to rodičovi, ktorý chce deťom všetko uľahčiť."
  },
- "mood": "reflect"
+ "mood": "reflect",
+ "cast": {
+  "cocoon": {
+   "w": 180,
+   "maxh": 330,
+   "poses": {
+    "shake": "a green cocoon hanging, with a tiny opening at the bottom"
+   }
+  },
+  "man": {
+   "w": 300,
+   "maxh": 720,
+   "poses": {
+    "look": "a kind old man in a green cardigan bending forward curiously",
+    "cut": "a kind old man in a green cardigan holding small scissors carefully"
+   }
+  },
+  "fly": {
+   "w": 420,
+   "maxh": 360,
+   "poses": {
+    "weak": "a butterfly with orange and black wings, with small crumpled weak wings and a swollen body, sitting on the ground",
+    "free": "a butterfly with orange and black wings, wings wide open, flying"
+   }
+  }
+ },
+ "places": {
+  "garden": "a quiet green garden with a thin tree branch on the left side, soft morning light, flowers far away",
+  "ground": "close view of garden soil with small leaves and grass, soft light"
+ },
+ "cover_scene": 4
 }

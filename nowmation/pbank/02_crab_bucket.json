@@ -6,30 +6,184 @@
  },
  "scenes": [
   {
-   "shot": "a metal bucket full of red crabs on a wooden fishing pier at sunset, no lid on the bucket",
    "en": "A fisherman put crabs in a bucket. Without a lid.",
-   "sk": "Rybár dal kraby do vedra. Bez pokrievky."
+   "sk": "Rybár dal kraby do vedra. Bez pokrievky.",
+   "place": "pier",
+   "actors": [
+    {
+     "who": "bucket",
+     "pose": "open",
+     "x": 0.5,
+     "y": 0.8
+    },
+    {
+     "who": "crab",
+     "pose": "walk",
+     "x": 0.42,
+     "y": 0.6,
+     "move": "crawl",
+     "to": [
+      0.55,
+      0.6
+     ],
+     "t": [
+      0,
+      1
+     ]
+    },
+    {
+     "who": "man",
+     "pose": "stand",
+     "x": 0.84,
+     "y": 0.82,
+     "face": -1
+    }
+   ]
   },
   {
-   "shot": "a curious child pointing at an open metal bucket of red crabs on a wooden pier, sunset",
    "en": "\"Won't they escape?\" asked his son.",
-   "sk": "„Neutečú?“ spýtal sa jeho syn."
+   "sk": "„Neutečú?“ spýtal sa jeho syn.",
+   "place": "pier",
+   "actors": [
+    {
+     "who": "bucket",
+     "pose": "open",
+     "x": 0.45,
+     "y": 0.8
+    },
+    {
+     "who": "boy",
+     "pose": "point",
+     "x": 0.82,
+     "y": 0.82,
+     "face": -1,
+     "fx": {
+      "fade_in": [
+       0,
+       0.2
+      ]
+     }
+    }
+   ]
   },
   {
-   "shot": "one red crab climbing up the inner wall of a metal bucket toward the rim, other crabs below, close view",
    "en": "One crab started to climb. It almost reached the top.",
-   "sk": "Jeden krab začal liezť. Skoro sa dostal až hore."
+   "sk": "Jeden krab začal liezť. Skoro sa dostal až hore.",
+   "place": "inside",
+   "actors": [
+    {
+     "who": "crab",
+     "pose": "walk",
+     "x": 0.3,
+     "y": 0.9,
+     "move": "crawl",
+     "to": [
+      0.32,
+      0.9
+     ],
+     "t": [
+      0,
+      1
+     ]
+    },
+    {
+     "who": "crab",
+     "pose": "walk",
+     "x": 0.7,
+     "y": 0.92,
+     "face": -1
+    },
+    {
+     "who": "crab",
+     "pose": "climb",
+     "x": 0.5,
+     "y": 0.88,
+     "to": [
+      0.5,
+      0.42
+     ],
+     "move": "crawl",
+     "t": [
+      0,
+      1
+     ]
+    }
+   ]
   },
   {
-   "shot": "red crabs at the bottom of a metal bucket grabbing the legs of one climbing crab with their claws and pulling it down, close view",
    "en": "Then the others grabbed its legs. And pulled it back down.",
    "sk": "Vtom ho ostatné chytili za nohy. A stiahli ho späť dole.",
-   "twist": true
+   "twist": true,
+   "place": "inside",
+   "hold": 0.8,
+   "actors": [
+    {
+     "who": "crab",
+     "pose": "climb",
+     "x": 0.5,
+     "y": 0.42,
+     "to": [
+      0.5,
+      0.88
+     ],
+     "move": "crawl",
+     "t": [
+      0.25,
+      0.55
+     ],
+     "fx": {
+      "shake": [
+       0.15,
+       0.3
+      ]
+     }
+    },
+    {
+     "who": "crab",
+     "pose": "climb",
+     "x": 0.36,
+     "y": 0.9,
+     "fx": {
+      "shake": [
+       0.1,
+       0.35
+      ]
+     }
+    },
+    {
+     "who": "crab",
+     "pose": "climb",
+     "x": 0.64,
+     "y": 0.9,
+     "face": -1,
+     "fx": {
+      "shake": [
+       0.1,
+       0.35
+      ]
+     }
+    }
+   ]
   },
   {
-   "shot": "a fisherman smiling calmly next to a bucket of red crabs on a pier, sunset, his son looking into the bucket",
    "en": "\"No,\" said the fisherman. \"They never let one leave.\"",
-   "sk": "„Nie,“ povedal rybár. „Nikdy nenechajú žiadneho odísť.“"
+   "sk": "„Nie,“ povedal rybár. „Nikdy nenechajú žiadneho odísť.“",
+   "place": "pier",
+   "actors": [
+    {
+     "who": "bucket",
+     "pose": "open",
+     "x": 0.4,
+     "y": 0.8
+    },
+    {
+     "who": "man",
+     "pose": "stand",
+     "x": 0.75,
+     "y": 0.82,
+     "face": -1
+    }
+   ]
   }
  ],
  "reflection": [
@@ -62,5 +216,41 @@
   "en": "Send this to someone who is trying to get out.",
   "sk": "Pošli to niekomu, kto sa práve snaží dostať von."
  },
- "mood": "reflect"
+ "mood": "reflect",
+ "cast": {
+  "crab": {
+   "w": 200,
+   "maxh": 170,
+   "poses": {
+    "walk": "a small red crab with big claws, walking sideways",
+    "climb": "a small red crab with big claws, climbing upward with claws raised"
+   }
+  },
+  "bucket": {
+   "w": 520,
+   "maxh": 520,
+   "poses": {
+    "open": "a big grey metal bucket with no lid, front view"
+   }
+  },
+  "man": {
+   "w": 330,
+   "maxh": 760,
+   "poses": {
+    "stand": "an old calm fisherman with a grey beard, a blue cap and a yellow raincoat, standing"
+   }
+  },
+  "boy": {
+   "w": 220,
+   "maxh": 480,
+   "poses": {
+    "point": "a small curious boy in a striped sweater pointing forward"
+   }
+  }
+ },
+ "places": {
+  "pier": "an old wooden fishing pier by the calm sea at sunset, empty planks in the lower half",
+  "inside": "the inside of a big grey metal bucket seen from the front, close view, dark bottom, bright rim at the top"
+ },
+ "cover_scene": 3
 }

@@ -1,32 +1,275 @@
 {
  "slug": "cobra_hen",
- "cover": {"en": "she saved it|then it bit her", "sk": "zachránila ju|potom ju uhryzla"},
+ "cover": {
+  "en": "she saved it|then it bit her",
+  "sk": "zachránila ju|potom ju uhryzla"
+ },
  "scenes": [
-  {"shot": "a lone dark olive cobra with a spread hood slithering into a field of tall cactus in a vast desert at dusk",
-   "en": "A cobra wanted to cross the desert fast.", "sk": "Kobra chcela rýchlo prejsť cez púšť."},
-  {"shot": "a dark olive cobra squeezing between sharp cactus spines, close view, tension, dusk",
-   "en": "So it took the shortest way. Straight through the cactus.", "sk": "Tak si vybrala najkratšiu cestu. Rovno cez kaktusy."},
-  {"shot": "an exhausted dark olive cobra lying weakly on the sand among cactus spines, small scratches on its scales",
-   "en": "The spines tore its skin. It could barely move.", "sk": "Tŕne jej roztrhali kožu. Ledva sa hýbala."},
-  {"shot": "a plump brown farm chicken (a hen) walking toward a weak dark olive cobra on the sand, carrying a green leaf with a drop of water in her beak",
-   "en": "A hen found it. She brought it water.", "sk": "Našla ju sliepka. Priniesla jej vodu."},
-  {"shot": "a plump brown farm chicken (a hen) gently tending a resting dark olive cobra beside a small desert pool, warm morning light",
-   "en": "Day after day, she cleaned its wounds.", "sk": "Deň čo deň jej čistila rany."},
-  {"shot": "a healthy strong dark olive cobra with a shiny hood raised, sunrise behind it, a small brown hen watching proudly from a distance",
-   "en": "One morning, the cobra was strong again.", "sk": "Jedného rána bola kobra znova silná."},
-  {"shot": "a strong dark olive cobra with a wide spread hood striking down toward one single plump brown hen, dramatic long shadows, dusk, no blood",
-   "en": "And it bit her.", "sk": "A uhryzla ju.", "twist": true},
-  {"shot": "one plump brown hen lying weak on the sand looking up at a tall dark olive cobra, dusk, sad quiet mood, no blood",
+  {
+   "en": "A cobra wanted to cross the desert fast.",
+   "sk": "Kobra chcela rýchlo prejsť cez púšť.",
+   "place": "desert",
+   "actors": [
+    {
+     "who": "cobra",
+     "pose": "flat",
+     "x": -0.25,
+     "to": [
+      0.5,
+      0.76
+     ],
+     "y": 0.76,
+     "move": "slither",
+     "t": [
+      0,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "en": "So it took the shortest way. Straight through the cactus.",
+   "sk": "Tak si vybrala najkratšiu cestu. Rovno cez kaktusy.",
+   "place": "cactus",
+   "actors": [
+    {
+     "who": "cobra",
+     "pose": "flat",
+     "x": 0.05,
+     "to": [
+      0.62,
+      0.78
+     ],
+     "y": 0.78,
+     "move": "slither",
+     "t": [
+      0,
+      0.85
+     ],
+     "fx": {
+      "shake": [
+       0.55,
+       0.9
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "en": "The spines tore its skin. It could barely move.",
+   "sk": "Tŕne jej roztrhali kožu. Ledva sa hýbala.",
+   "place": "cactus",
+   "actors": [
+    {
+     "who": "cobra",
+     "pose": "hurt",
+     "x": 0.5,
+     "y": 0.78,
+     "fx": {
+      "shake": [
+       0.0,
+       0.15
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "en": "A hen found it. She brought it water.",
+   "sk": "Našla ju sliepka. Priniesla jej vodu.",
+   "place": "desert",
+   "actors": [
+    {
+     "who": "cobra",
+     "pose": "hurt",
+     "x": 0.32,
+     "y": 0.77
+    },
+    {
+     "who": "hen",
+     "pose": "leaf",
+     "x": 1.2,
+     "to": [
+      0.7,
+      0.77
+     ],
+     "y": 0.77,
+     "face": -1,
+     "move": "walk",
+     "t": [
+      0,
+      0.7
+     ]
+    }
+   ]
+  },
+  {
+   "en": "Day after day, she cleaned its wounds.",
+   "sk": "Deň čo deň jej čistila rany.",
+   "place": "oasis",
+   "actors": [
+    {
+     "who": "cobra",
+     "pose": "hurt",
+     "x": 0.36,
+     "y": 0.78
+    },
+    {
+     "who": "hen",
+     "pose": "stand",
+     "x": 0.72,
+     "to": [
+      0.62,
+      0.78
+     ],
+     "y": 0.78,
+     "face": -1,
+     "move": "hop",
+     "t": [
+      0.1,
+      0.5
+     ]
+    }
+   ]
+  },
+  {
+   "en": "One morning, the cobra was strong again.",
+   "sk": "Jedného rána bola kobra znova silná.",
+   "place": "dawn",
+   "actors": [
+    {
+     "who": "cobra",
+     "pose": "up",
+     "x": 0.42,
+     "y": 0.77,
+     "fx": {
+      "grow": [
+       0,
+       0.6
+      ]
+     }
+    },
+    {
+     "who": "hen",
+     "pose": "stand",
+     "x": 0.76,
+     "y": 0.77,
+     "face": -1
+    }
+   ]
+  },
+  {
+   "en": "And it bit her.",
+   "sk": "A uhryzla ju.",
+   "twist": true,
+   "place": "dusk",
+   "hold": 1.2,
+   "actors": [
+    {
+     "who": "cobra",
+     "pose": "up",
+     "x": 0.36,
+     "y": 0.77,
+     "fx": {
+      "lunge": 0.3
+     }
+    },
+    {
+     "who": "hen",
+     "pose": "stand",
+     "x": 0.66,
+     "y": 0.77,
+     "face": -1,
+     "fx": {
+      "shake": [
+       0.33,
+       0.5
+      ],
+      "fall": [
+       0.45,
+       0.75
+      ]
+     }
+    }
+   ]
+  },
+  {
    "en": "\"Why?\" asked the hen. \"I helped you.\" The cobra said: \"I never asked you to.\"",
-   "sk": "„Prečo?“ spýtala sa sliepka. „Veď som ti pomáhala.“ Kobra povedala: „Nikdy som ťa o to neprosila.“"}
+   "sk": "„Prečo?“ spýtala sa sliepka. „Veď som ti pomáhala.“ Kobra povedala: „Nikdy som ťa o to neprosila.“",
+   "place": "dusk",
+   "actors": [
+    {
+     "who": "hen",
+     "pose": "lying",
+     "x": 0.66,
+     "y": 0.78,
+     "face": -1
+    },
+    {
+     "who": "cobra",
+     "pose": "up",
+     "x": 0.36,
+     "y": 0.77
+    }
+   ]
+  }
  ],
  "reflection": [
-  {"en": "Some people take everything you give. And still owe you nothing.", "sk": "Niektorí ľudia si zoberú všetko, čo im dáš. A aj tak ti nič nedlhujú."},
-  {"en": "Helping is never the mistake. Helping the wrong one is.", "sk": "Pomáhať nie je chyba. Chyba je pomáhať nesprávnemu."}
+  {
+   "en": "Some people take everything you give. And still owe you nothing.",
+   "sk": "Niektorí ľudia si zoberú všetko, čo im dáš. A aj tak ti nič nedlhujú."
+  },
+  {
+   "en": "Helping is never the mistake. Helping the wrong one is.",
+   "sk": "Pomáhať nie je chyba. Chyba je pomáhať nesprávnemu."
+  }
  ],
- "question": {"en": "Who was the cobra in your life? Tell me in the comments.", "sk": "Kto bol kobra v tvojom živote? Napíš to do komentárov."},
- "title": {"en": "She saved the cobra. Then it bit her.", "sk": "Zachránila kobru. Potom ju uhryzla."},
- "description": {"en": "A hen nurses a wounded cobra back to health. Its answer says a lot about some people.", "sk": "Sliepka vylieči zranenú kobru. Jej odpoveď veľa hovorí o niektorých ľuďoch."},
- "hashtags": {"en": "#lifelessons #storytime #motivation #animation", "sk": "#zivotnamudrost #pribeh #motivacia #slovensko"},
- "cta": {"en": "Send this to someone who always helps everyone.", "sk": "Pošli to niekomu, kto vždy každému pomáha."}
+ "question": {
+  "en": "Who was the cobra in your life? Tell me in the comments.",
+  "sk": "Kto bol kobra v tvojom živote? Napíš to do komentárov."
+ },
+ "title": {
+  "en": "She saved the cobra. Then it bit her.",
+  "sk": "Zachránila kobru. Potom ju uhryzla."
+ },
+ "description": {
+  "en": "A hen nurses a wounded cobra back to health. Its answer says a lot about some people.",
+  "sk": "Sliepka vylieči zranenú kobru. Jej odpoveď veľa hovorí o niektorých ľuďoch."
+ },
+ "hashtags": {
+  "en": "#lifelessons #storytime #motivation #animation",
+  "sk": "#zivotnamudrost #pribeh #motivacia #slovensko"
+ },
+ "cta": {
+  "en": "Send this to someone who always helps everyone.",
+  "sk": "Pošli to niekomu, kto vždy každému pomáha."
+ },
+ "cast": {
+  "cobra": {
+   "w": 620,
+   "maxh": 560,
+   "poses": {
+    "flat": "a dark olive green cobra with a pale cream belly and a small hood, body stretched out long and low on the ground, slithering",
+    "hurt": "a dark olive green cobra with a pale cream belly and a small hood, lying limp and exhausted on the ground with small scratches on its scales, eyes half closed",
+    "up": "a dark olive green cobra with a pale cream belly and a small hood, rearing up tall with its hood spread wide, strong and proud"
+   }
+  },
+  "hen": {
+   "w": 300,
+   "maxh": 340,
+   "poses": {
+    "stand": "a plump brown farm hen with a small red comb, standing calmly",
+    "leaf": "a plump brown farm hen with a small red comb, holding a small green leaf with a drop of water in her beak",
+    "lying": "a plump brown farm hen with a small red comb, lying on her side on the ground, weak, eyes half closed"
+   }
+  }
+ },
+ "places": {
+  "desert": "a vast warm desert with soft sand dunes and a distant horizon at golden hour",
+  "cactus": "a desert field full of tall spiky saguaro and prickly cactus close together at golden hour",
+  "oasis": "a small calm desert pool with a few rocks and green grass at its edge, soft morning light",
+  "dawn": "a desert at sunrise with a bright sun low on the horizon, soft pink and orange sky",
+  "dusk": "a desert at dusk with long dark shadows and a deep red orange sky"
+ },
+ "cover_scene": 6
 }
