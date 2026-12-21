@@ -43,8 +43,8 @@ def bbox(objs):
 
 def load(path, pos=(0, 0, 0), rot=0, h=None, w=None):
     before = set(bpy.data.objects)
-    if path.endswith('.fbx'):
-        bpy.ops.import_scene.fbx(filepath=path)
+    if path.endswith('.obj'):
+        bpy.ops.wm.obj_import(filepath=path)
     else:
         bpy.ops.import_scene.gltf(filepath=path)
     new = [o for o in bpy.data.objects if o not in before]
@@ -160,9 +160,9 @@ def setup():
 
 # 1 living room: Papa tapes the TV antenna
 setup(); room(); light()
-load(KEN + '/loungeSofa.fbx', (-1.2, 1.9, 0), 180, w=2.2)
-load(KEN + '/cabinetTelevision.fbx', (1.0, 2.5, 0), 180, w=1.3)
-load(KEN + '/televisionVintage.fbx', (1.0, 2.5, 0.62), 180, w=0.8)
+load(KEN + '/loungeSofa.obj', (-1.2, 1.9, 0), 180, w=2.2)
+load(KEN + '/cabinetTelevision.obj', (1.0, 2.5, 0), 180, w=1.3)
+load(KEN + '/televisionVintage.obj', (1.0, 2.5, 0.62), 180, w=0.8)
 load(KF + '/rug_rectangle_stripes_A.gltf', (0, 0.8, 0), 0, w=2.6)
 load(KF + '/lamp_standing.gltf', (-2.5, 2.4, 0), 0, h=1.7)
 person('Male/Worker.glb', (0.4, 1.6, 0), 200, 'Interact', 12)
@@ -185,10 +185,10 @@ render('02_chair')
 
 # 3 kitchen: fridge taped shut, Mama is not amused
 setup(); room(wall=(0.85, 0.85, 0.80), floor=(0.75, 0.75, 0.78)); light()
-load(KEN + '/kitchenFridge.fbx', (-1.6, 2.5, 0), 180, h=1.85)
-load(KEN + '/kitchenCabinet.fbx', (-0.7, 2.6, 0), 180, h=0.9)
-load(KEN + '/kitchenStove.fbx', (0.2, 2.6, 0), 180, h=0.9)
-load(KEN + '/kitchenSink.fbx', (1.1, 2.6, 0), 180, h=0.9)
+load(KEN + '/kitchenFridge.obj', (-1.6, 2.5, 0), 180, h=1.85)
+load(KEN + '/kitchenCabinet.obj', (-0.7, 2.6, 0), 180, h=0.9)
+load(KEN + '/kitchenStove.obj', (0.2, 2.6, 0), 180, h=0.9)
+load(KEN + '/kitchenSink.obj', (1.1, 2.6, 0), 180, h=0.9)
 for z in (0.5, 0.9, 1.3, 1.6):
     strip((-1.6, 2.08, z), 0.9, (90, 0, 0), 0.07)
 person('Female/Casual.glb', (-0.2, 1.2, 0), 160, 'Idle', 30, h=1.68)
