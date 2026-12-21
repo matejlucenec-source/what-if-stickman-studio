@@ -71,9 +71,13 @@ def load(path, pos=(0, 0, 0), rot=0, h=None, w=None):
 
 
 def person(file, pos, rot, anim, frame=10, h=1.78):
+    old = set(bpy.data.actions)
     root, objs = load(CHAR + '/' + file, pos, rot, h=h)
     arm = [o for o in objs if o.type == 'ARMATURE'][0]
-    act = [a for a in bpy.data.actions if a.name.split('|')[-1] == anim or a.name.endswith(anim)]
+    new = [a for a in bpy.data.actions if a not in old] or list(bpy.data.actions)
+    print('ACTIONS', [a.name for a in new][:30])
+    key = lambda a: a.name.split('|')[-1].split('_Armature')[0].split('.')[0].lower()
+    act = [a for a in new if key(a) == anim.lower()] or [a for a in new if anim.lower() in a.name.lower()] or new
     if arm.animation_data is None:
         arm.animation_data_create()
     for t in list(arm.animation_data.nla_tracks):
