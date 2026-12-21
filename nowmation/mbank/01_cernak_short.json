@@ -515,7 +515,7 @@
    "tone": "resigned, heavy"
   },
   {
-   "sk": "Rozmýšľaš, či nejdeš na políciu.",
+   "sk": "Rozmýšľaš, či nemáš ísť na políciu.",
    "set": "bufet",
    "actors": [
     {
@@ -689,7 +689,7 @@
    "tone": "slow, heavy, a pause before the number"
   },
   {
-   "sk": "Teraz má šesťdesiat. Sedí v Leopoldove a súd znova rozhoduje, či ho pustí na slobodu.",
+   "sk": "Teraz má šesťdesiat rokov. Sedí v Leopoldove a súd znova rozhoduje, či ho pustí na slobodu.",
    "set": "cell",
    "actors": [
     {
@@ -740,12 +740,22 @@
   }
  ],
  "question": {
-  "sk": "Zaplatil by si, alebo by si išiel na políciu? Napíš to do komentárov.",
+  "sk": "Ak sa ti to páčilo, celý príbeh Mikuláša Černáka nájdeš v dlhom videu na našom kanáli. Zaplatil by si, alebo by si išiel na políciu? Napíš to do komentárov.",
   "en": "Would you have paid, or gone to the police? Tell me in the comments."
  },
  "title": {
-  "sk": "Mafia ti vojde do bufetu. Zaplatíš?",
+  "sk": "Mikuláš Černák: jeho mafia ti vojde do bufetu. Zaplatíš?",
   "en": "The mob walks into your shop. Do you pay?"
+ },
+ "ai_thumb": {
+  "prompt": "dramatic cinematic illustration, 1995, three bald thugs in black leather jackets and sunglasses lean over the counter of a small cheap snack bar, the scared young owner behind the counter holds an envelope with cash, dim neon light, gritty high contrast, no text",
+  "l1": {
+   "sk": "Černákovci"
+  },
+  "l2": {
+   "sk": "Zaplatíš?"
+  },
+  "accent": "#ff2a2a"
  },
  "description": {
   "sk": "Čo keby si mal v roku 1995 bufet v Banskej Bystrici a prišli by si po teba černákovci? Hypotéza namiešaná so skutočnými faktami zo súdov.\n\nZdroje:\n• SME / The Slovak Spectator: rozsudok 10. 11. 2009 (šesť vrážd, doživotie), potvrdený 22. 9. 2010\n• The Slovak Spectator, 11. 8. 2020: priznanie k 16 skutkom, z toho 14 vraždám\n• Startitup: svedectvo pamätníčky o výpalnom v Banskej Bystrici; životopis M. Černáka\n• Noviny.sk (TV JOJ): objednávka vraždy podnikateľa z väzenia podľa rozsudku\n• TASR / Denník N / STVR: konanie o podmienečnom prepustení (2025, 2026)\nScény označené HYPOTÉZA sú vymyslené (čo keby si tam bol ty). Scény FAKT vychádzajú zo súdnych rozhodnutí a tlače. Postavy sú kreslené, nejde o podobizne skutočných ľudí.",

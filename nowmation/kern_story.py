@@ -147,7 +147,10 @@ HEAD_CRIME = {'en': 'You are the narrator of a gripping true-crime documentary a
                     'for each line. Lean into the dialogue lines in quotes like a scene. Never whisper, never shout, never sing. After EVERY '
                     'line make a clear pause of one full second. Never read the notes in brackets aloud.',
               'sk': 'Si rozprávač napínavého kriminálneho dokumentu o mafii z 90. rokov: hlboký, napätý, sebaistý hlas, RÝCHLE a naliehavé tempo, '
-                    'ako moderátor true-crime podcastu, ktorý rozpráva temný príbeh. Nikdy nehovor pomaly ani rozťahane. Pri každej vete sa riaď poznámkou v hranatých zátvorkách. '
+                    'ako moderátor true-crime podcastu, ktorý rozpráva temný príbeh kamarátovi: živo, s emóciami a dôrazom na dôležité slová, '
+                    'nikdy nie odrecitované ani monotónne. Nikdy nehovor pomaly ani rozťahane. Hovor čistou spisovnou SLOVENČINOU so slovenskou '
+                    'výslovnosťou (nie česky): prevzaté slová ako deka, dekou, telefón, nervy, lekár, televízia, detail vyslovuj s tvrdým d, t, n, l. '
+                    'Čísla a roky čítaj presne tak, ako sú napísané slovami. Pri každej vete sa riaď poznámkou v hranatých zátvorkách. '
                     'Repliky v úvodzovkách zahraj ako scénu. Nikdy nešepkaj, nekrič a nespievaj. Po KAŽDEJ vete urob zreteľnú pauzu jednu '
                     'celú sekundu. Poznámky v zátvorkách nikdy nečítaj nahlas.'}
 STYLE = os.environ.get('KSTYLE', '')
@@ -202,6 +205,8 @@ def split_pauses(pcm, n, SR):
 
 def acted_lines(texts, tones, lang, SR):
     """long scripts: several takes of <= 20 lines (a single take gets too long); a failed take -> None lines (Chirp)"""
+    if lang == 'sk':                                   # numbers as Slovak words, so the voice never misreads a year
+        import sknum; texts = [sknum.say(t) for t in texts]
     if len(texts) <= 22: return acted_one(texts, tones, lang, SR)
     n = -(-len(texts) // 20); k = -(-len(texts) // n); out = []
     for i in range(0, len(texts), k):
@@ -400,6 +405,14 @@ def main(story_path, out):
         Image.frombuffer('RGBA', (OW, OH), bytes(surf.get_data()), 'raw', 'BGRA', 0, 1).convert('RGB').save(os.path.join(out, f'{slug}_{lang}_thumb.jpg'), quality=92)
         chap = '\n'.join('%d:%02d %s' % (int(a) // 60, int(a) % 60, st['scenes'][sc_i]['chapter'][lang]) for sc_i, a, b in win if st['scenes'][sc_i].get('chapter'))
         if chap and not chap.startswith('0:00'): chap = '0:00 Úvod\n' + chap if lang == 'sk' else '0:00 Intro\n' + chap
+        if st.get('ai_thumb') and not prev:                  # AI picture + punchy words (owner 2026-12-21: 'náhľadovka vygenerovaná AI, úderná')
+            try:
+                import thumbai; at = st['ai_thumb']
+                img = thumbai.make({'prompt': at['prompt'], 'l1': at['l1'][lang], 'l2': at.get('l2', {}).get(lang, ''), 'fmt': '16x9' if K.LONG else '9x16',
+                                    'accent': at.get('accent', '#ffd400'), 'arrow': at.get('arrow', False)}, seed=at.get('seed', 7))
+                img.resize((OW, OH) if K.LONG else (1080, 1920)).save(os.path.join(out, f'{slug}_{lang}_thumb.jpg'), quality=92); st = dict(st, thumb=None)
+                print('ai thumb ok', flush=True)
+            except Exception as e: print('ai thumb failed', str(e)[:200], flush=True)
         if st.get('thumb'):                                  # hand-composed thumbnail (mbank/thumbs.py)
             sys.path.insert(0, os.path.join(HERE, 'mbank')); import thumbs
             thumbs.MAKE[st['thumb']](os.path.join(out, f'{slug}_{lang}_thumb.jpg'), lang)

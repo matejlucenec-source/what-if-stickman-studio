@@ -20,6 +20,12 @@ def flux(prompt, seed=0, tall=False):
     for acc, tok in [a for a in accounts if a[0] and a[1]]:   # 2nd/3rd account when the first one's free daily limit is used up
       img = _flux1(prompt, acc, tok, err)
       if img is not None: return img
+    try:                                               # free fallback without a key (pollinations.ai, flux)
+        import urllib.request, urllib.parse, io
+        w, h = (768, 1344) if tall else (1344, 768)
+        url = 'https://image.pollinations.ai/prompt/' + urllib.parse.quote(prompt[:900]) + f'?width={w}&height={h}&model=flux&nologo=true&seed={seed or 7}'
+        return Image.open(io.BytesIO(urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'}), timeout=240).read())).convert('RGB')
+    except Exception as e: err.append(f'pollinations {e}')
     raise RuntimeError(' | '.join(err))
 
 
