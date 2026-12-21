@@ -16,7 +16,7 @@ CAST = {
 
 if __name__ == '__main__':
     from rembg import remove
-    out = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'cast')
+    out = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'cast'); os.makedirs(out, exist_ok=True)
     for name in (sys.argv[1:] or CAST):
         if os.path.exists(f'{out}/{name}.png') and not os.environ.get('FORCE'): continue
         im = flux(BASE + CAST[name])
