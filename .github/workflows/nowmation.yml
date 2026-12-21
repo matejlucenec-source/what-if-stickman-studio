@@ -44,6 +44,7 @@ jobs:
       CLOUDFLARE_ACCOUNT_ID_2: ${{ secrets.CLOUDFLARE_ACCOUNT_ID_2 }}
       CLOUDFLARE_API_TOKEN_2: ${{ secrets.CLOUDFLARE_API_TOKEN_2 }}
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      REQUIRE_ACTED: "1"
       GOOGLE_TTS_KEY: ${{ secrets.GOOGLE_TTS_KEY }}
       TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
       TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}

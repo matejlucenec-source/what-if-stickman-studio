@@ -134,11 +134,13 @@ def buckley(total, seed, SR, want=None):
 
 # ---------- voice: ONE expressive Gemini TTS take per language (owner: "hlas vôbec nemení tón"), cut into lines; Google Chirp as fallback
 GVOICE = {'en': os.environ.get('GEMINI_VOICE_EN', 'Charon'), 'sk': os.environ.get('GEMINI_VOICE_SK', 'Charon')}
-HEAD = {'en': 'You are the narrator of a serious animated fable, like a documentary voice: deep, calm, clear and steady. Follow the short '
-              'note in square brackets for the feeling of each line, but keep it subtle and natural. Never whisper, never shout, never sing. '
+HEAD = {'en': 'You are the narrator of a gripping animated story, like a great storyteller telling it to a friend: warm, clear, lively, '
+              'at a natural brisk pace, never slow or sleepy, with real emotion on the key words. Follow the short note in square brackets '
+              'for the feeling of each line. Never whisper, never shout, never sing. '
               'After EVERY line make a clear pause of one full second. Never read the notes in brackets aloud.',
-        'sk': 'Si rozprávač vážnej animovanej bájky, hlas ako z dokumentu: hlboký, pokojný, zreteľný a vyrovnaný. Pri každej vete sa riaď '
-              'krátkou poznámkou v hranatých zátvorkách, ale jemne a prirodzene. Nikdy nešepkaj, nekrič a nespievaj. Po KAŽDEJ vete urob '
+        'sk': 'Si rozprávač napínavého animovaného príbehu, ako dobrý rozprávač, ktorý ho rozpráva kamarátovi: teplý, zreteľný, živý hlas, '
+              'prirodzené svižné tempo, nikdy nie pomaly ani ospalo, so skutočnou emóciou na dôležitých slovách. Hovor čistou spisovnou '
+              'SLOVENČINOU so slovenskou výslovnosťou (nie česky). Pri každej vete sa riaď krátkou poznámkou v hranatých zátvorkách. Nikdy nešepkaj, nekrič a nespievaj. Po KAŽDEJ vete urob '
               'zreteľnú pauzu jednu celú sekundu. Poznámky v zátvorkách nikdy nečítaj nahlas.'}
 
 
@@ -226,17 +228,33 @@ def acted_one(texts, tones, lang, SR):
         lens = [len(x) / SR for x in segs]; wps = [len(t.split()) / max(0.3, d) for t, d in zip(texts, lens)]
         if min(wps) < 0.8 or max(wps) > 5.5:
             print('voice: the cut at the pauses does not match the text (words/s %.1f-%.1f)' % (min(wps), max(wps)), flush=True); segs = None
+    def sane(sg):
+        if sg is None: return False
+        for x, tx in zip(sg, texts):
+            exp = max(0.8, len(tx.split()) / 2.6); d = len(x) / SR
+            if d > exp * 2.3 + 1.5 or d < exp * 0.35: return False
+        return True
+    def prop_cut():                                    # third way: cut where the text says, snapped to the nearest quiet spot
+        k = int(0.03 * SR); e = np.convolve(np.abs(pcm), np.ones(k) / k, 'same'); tot = len(pcm)
+        w = np.array([len(t) + 8 for t in texts], float); cum = np.cumsum(w) / w.sum(); cuts = [0]
+        for c in cum[:-1]:
+            i0 = int(c * tot); lo, hi = max(cuts[-1] + int(0.4 * SR), i0 - int(1.5 * SR)), min(tot - 1, i0 + int(1.5 * SR))
+            cuts.append(lo + int(np.argmin(e[lo:hi])) if hi > lo else i0)
+        cuts.append(tot); print('voice: take cut by text length + quiet spots', flush=True)
+        return [pcm[a:b] for a, b in zip(cuts, cuts[1:])]
+    if segs is not None and not sane(segs): segs = None
     if segs is None:                                   # second way: align the whole take, cut between the lines
         full = ' '.join(texts); ws = align.align(pcm, SR, lang, full)
-        if not ws or len(ws) != len(full.split()): print('voice: take could not be aligned, fallback', flush=True); return None
-        segs, k = [], 0
-        for i, tx in enumerate(texts):
+        if not ws or len(ws) != len(full.split()): ws = None
+        segs, k = ([], 0) if ws else (prop_cut(), -1)
+        for i, tx in enumerate(texts if ws else []):
             n = len(tx.split()); seg = ws[k:k + n]; k += n
             a = max(0.0, seg[0][0] - 0.06); b = seg[-1][1] + 0.12
             if k < len(ws): b = min(b, ws[k][0] - 0.02)
             segs.append(pcm[int(a * SR):int(b * SR)])
         print('voice: take cut by whole-take alignment', flush=True)
-    tempo = float(os.environ.get('KTEMPO', '1.0') if STYLE != 'crime' else '1.1')
+        if not sane(segs): segs = prop_cut()
+    tempo = float(os.environ.get('KTEMPO', '1.08') if STYLE != 'crime' else '1.1')
     def tight(x):
         e = np.abs(x); k = int(0.02 * SR); env = np.convolve(e, np.ones(k) / k, 'same'); on = np.where(env > max(0.01, env.max() * 0.04))[0]
         if len(on): x = x[max(0, on[0] - int(0.04 * SR)):on[-1] + int(0.08 * SR)]
@@ -303,9 +321,11 @@ def main(story_path, out):
     else:
         SR = 48000
     for lang in st.get('langs', ['en', 'sk']):
-        lines = [(sc[lang], i, sc.get('twist', False), False, sc.get('hold', 0.5)) for i, sc in enumerate(st['scenes'])]
+        lines = [(sc[lang], i, sc.get('twist', False), False, sc.get('hold', 0.15)) for i, sc in enumerate(st['scenes'])]
         lines += [(r[lang], -1, False, True, 0) for r in st['reflection']] + [(st['question'][lang], -1, False, True, 0)]
         acted = None if prev else acted_lines([l[0] for l in lines], [(st['scenes'][l[1]].get('tone', 'calm storyteller') if l[1] >= 0 else ('slow, warm, thoughtful' if l[3] else 'calm')) for l in lines], lang, SR)
+        if not prev and os.environ.get('REQUIRE_ACTED') and (not acted or not all(acted)):
+            raise SystemExit('no acted voice today (Gemini quota) - not sending a robotic voice')
         t, parts, words = 0.4, [], []
         for j, (txt, sc, twist, refl, hold) in enumerate(lines):
             if acted and acted[j]:
@@ -316,7 +336,7 @@ def main(story_path, out):
                 pcm = np.zeros(int(d * SR), np.float32)
             else:
                 pcm, ws = engine.voice(txt, lang, os.path.join(out, f'v_{lang}_{j}'))
-            if j: t += (0.55 if twist else (0.7 if refl and not lines[j - 1][3] else 0.3)) if STYLE == 'crime' else (1.1 if twist else (1.3 if refl and not lines[j - 1][3] else (0.45 if refl else 0.3)))
+            if j: t += (0.55 if twist else (0.7 if refl and not lines[j - 1][3] else 0.3)) if STYLE == 'crime' else (0.7 if twist else (0.9 if refl and not lines[j - 1][3] else (0.35 if refl else 0.25)))
             parts.append((t, pcm, sc, twist, refl, hold)); words += [(t + a, t + b, w, refl) for a, b, w in ws]
             t += len(pcm) / SR + (hold if not refl else 0)
         total = t + 1.6

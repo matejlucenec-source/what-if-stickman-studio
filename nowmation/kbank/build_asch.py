@@ -10,7 +10,7 @@ def S(en, sk, actors, props=(), **k):
     if len(actors) > 3: d['cam'] = [[0, [0.2, 0.73, 2.1]], [1, [0.8, 0.73, 2.1]]]   # pan along the row
     d.update(k); return d
 sc = [
- S('In 1951, a young man walks into a room at an American college.', 'V roku 1951 vojde mladý muž do miestnosti na americkej univerzite.', [HERO(walk=1, x=[[0, 1.1], [1, 0.6]])], cam=[0.62, 0.72, 2.0], counter={'label': {'en': 'YEAR', 'sk': 'ROK'}, 'value': 1951}),
+ S('In 1951, a young man walks into a room at an American college.', 'V roku 1951 vojde mladý muž do miestnosti na americkej univerzite.', [HERO(walk=1, x=[[0, 0.8], [1, 0.55]])], cam=[0.62, 0.72, 2.0], counter={'label': {'en': 'YEAR', 'sk': 'ROK'}, 'value': 1951}),
  S('He thinks he is taking part in a simple test of eyesight.', 'Myslí si, že ide na jednoduchý test zraku.', [HERO(mood='normal', look=(-0.3, -0.3))]),
  S('Seven other students are already sitting at the table.', 'Pri stole už sedí sedem ďalších študentov.', ROW() + [HERO()]),
  S('What he does not know: all seven work for the scientist.', 'Čo nevie: všetkých sedem pracuje pre vedca.', ROW(mood='evil') + [HERO()], tone='quiet, a secret'),
