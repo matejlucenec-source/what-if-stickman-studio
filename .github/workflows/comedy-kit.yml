@@ -9,13 +9,17 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/cache@v4
-        with: {path: comedy/dlb, key: blender-425-only}
+        with: {path: comedy/dl, key: blender-425-ual1}
       - name: Install Blender + assets
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq libegl1 libgl1-mesa-dri libxi6 libxkbcommon0 libsm6 libxrender1 xvfb >/dev/null
-          mkdir -p dlb
-          [ -f dlb/blender.tar.xz ] || curl -sL -o dlb/blender.tar.xz https://download.blender.org/release/Blender4.2/blender-4.2.5-linux-x64.tar.xz
-          tar xJf dlb/blender.tar.xz && mv blender-4.2.5-linux-x64 bl
+          mkdir -p dl; ls -la dl
+          F=blender-4.2.5-linux-x64.tar.xz
+          if ! xz -t dl/blender.tar.xz 2>/dev/null; then
+            for u in https://download.blender.org/release/Blender4.2/$F https://mirrors.ocf.berkeley.edu/blender/release/Blender4.2/$F https://ftp.halifax.rwth-aachen.de/blender/release/Blender4.2/$F; do
+              curl -fsSL --retry 3 -A "Mozilla/5.0" -o dl/blender.tar.xz $u && xz -t dl/blender.tar.xz && break; done
+          fi
+          tar xJf dl/blender.tar.xz && mv blender-4.2.5-linux-x64 bl
           mkdir -p kit/chars kit/kenney kit/kayfurn kit/kaycity src && cd src
           git clone -q --depth 1 https://github.com/LuanDucate/Ducz.CharacterCreator ch
           cp -r ch/public/models/Male ch/public/models/Female ../kit/chars/
