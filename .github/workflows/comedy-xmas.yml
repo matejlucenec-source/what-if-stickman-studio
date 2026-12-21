@@ -87,6 +87,7 @@ jobs:
         if: github.event.inputs.mode == 'video'
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core >/dev/null
+          pip install -q numpy
           ls rv | wc -l
           N=$(ls rv/f_*.jpg | wc -l); DUR=$(python3 -c "print($N/24)")
           python3 xmas_mix.py prep mix.wav $DUR
