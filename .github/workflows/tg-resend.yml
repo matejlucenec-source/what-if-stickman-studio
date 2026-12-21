@@ -1,0 +1,18 @@
+name: Resend a run artifact video to Telegram
+on: {workflow_dispatch: {inputs: {run_id: {required: true}, name: {required: true, default: proto}, caption: {required: false, default: "PANZERTAPE PAPA – prototyp"}}}}
+permissions: {actions: read, contents: read}
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: {name: "${{ inputs.name }}", run-id: "${{ inputs.run_id }}", github-token: "${{ github.token }}", path: art}
+      - run: |
+          ls -la art
+          for f in art/*.mp4; do
+            curl -sS -F chat_id=$TELEGRAM_CHAT_ID -F supports_streaming=true -F video=@$f -F caption="$CAP" https://api.telegram.org/bot$TELEGRAM_BOT_TOKEN/sendVideo | head -c 300; echo
+          done
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          CAP: ${{ inputs.caption }}
