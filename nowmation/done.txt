@@ -1,3 +1,4 @@
 bank:the_empty_cup
 bank:the_lion_and_the_mouse
 bank:the_cracked_pot
+bank:the_two_wolves

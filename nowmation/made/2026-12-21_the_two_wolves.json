@@ -1,0 +1,330 @@
+{
+ "slug": "the_two_wolves",
+ "mood": "tension",
+ "thumb_scene": 7,
+ "thumb_text": {
+  "en": "Which Wolf Will Win?",
+  "sk": "Ktorý vlk vyhrá?"
+ },
+ "scenes": [
+  {
+   "bg": "night",
+   "props": [
+    {
+     "kind": "campfire",
+     "x": 0.5
+    },
+    {
+     "kind": "moon",
+     "x": 0.8
+    }
+   ],
+   "actors": [
+    {
+     "kind": "old_man",
+     "x": 0.3,
+     "face": 1,
+     "pose": "sit",
+     "scale": 1.0
+    },
+    {
+     "kind": "boy",
+     "x": 0.7,
+     "face": -1,
+     "pose": "sit",
+     "scale": 1.0
+    }
+   ],
+   "text": {
+    "en": "An old man noticed his grandson becoming angry at almost everyone around him.",
+    "sk": "Starý muž si všimol, že jeho vnuk sa začína hnevať takmer na každého."
+   },
+   "emph": [
+    "angry",
+    "hnevať"
+   ],
+   "cam": {}
+  },
+  {
+   "bg": "night",
+   "props": [
+    {
+     "kind": "campfire",
+     "x": 0.5
+    }
+   ],
+   "actors": [
+    {
+     "kind": "old_man",
+     "x": 0.3,
+     "face": 1,
+     "pose": "think",
+     "scale": 1.0
+    },
+    {
+     "kind": "boy",
+     "x": 0.7,
+     "face": -1,
+     "pose": "sad",
+     "scale": 1.0
+    }
+   ],
+   "text": {
+    "en": "Instead of correcting him, the grandfather described a strange battle happening inside every person.",
+    "sk": "Namiesto karhania mu starý otec opísal zvláštny boj, ktorý sa odohráva v každom človeku."
+   },
+   "emph": [
+    "battle",
+    "boj,"
+   ],
+   "cam": {}
+  },
+  {
+   "bg": "night",
+   "props": [
+    {
+     "kind": "campfire",
+     "x": 0.5
+    }
+   ],
+   "actors": [
+    {
+     "kind": "old_man",
+     "x": 0.3,
+     "face": 1,
+     "pose": "point",
+     "scale": 1.0
+    },
+    {
+     "kind": "boy",
+     "x": 0.7,
+     "face": -1,
+     "pose": "think",
+     "scale": 1.0
+    }
+   ],
+   "text": {
+    "en": "Inside him lived two wolves, constantly fighting for control of his heart.",
+    "sk": "V jeho vnútri žili dvaja vlci, ktorí neustále bojovali o vládu nad jeho srdcom."
+   },
+   "emph": [
+    "wolves,",
+    "vlci,"
+   ],
+   "cam": {}
+  },
+  {
+   "bg": "night",
+   "props": [
+    {
+     "kind": "campfire",
+     "x": 0.5
+    }
+   ],
+   "actors": [
+    {
+     "kind": "old_man",
+     "x": 0.3,
+     "face": 1,
+     "pose": "point",
+     "scale": 1.0
+    },
+    {
+     "kind": "boy",
+     "x": 0.7,
+     "face": -1,
+     "pose": "sit",
+     "scale": 1.0
+    }
+   ],
+   "text": {
+    "en": "One wolf carried anger, jealousy, greed, lies, and the desire to hurt others.",
+    "sk": "Jeden vlk v sebe nosil hnev, závisť, chamtivosť, klamstvá a túžbu ubližovať."
+   },
+   "emph": [
+    "anger,",
+    "hnev,"
+   ],
+   "cam": {}
+  },
+  {
+   "bg": "night",
+   "props": [
+    {
+     "kind": "campfire",
+     "x": 0.5
+    }
+   ],
+   "actors": [
+    {
+     "kind": "old_man",
+     "x": 0.3,
+     "face": 1,
+     "pose": "point",
+     "scale": 1.0
+    },
+    {
+     "kind": "boy",
+     "x": 0.7,
+     "face": -1,
+     "pose": "sit",
+     "scale": 1.0
+    }
+   ],
+   "text": {
+    "en": "The other carried kindness, patience, honesty, courage, compassion, and the ability to forgive.",
+    "sk": "Druhý v sebe nosil láskavosť, trpezlivosť, úprimnosť, odvahu, súcit a schopnosť odpúšťať."
+   },
+   "emph": [
+    "kindness,",
+    "láskavosť,"
+   ],
+   "cam": {}
+  },
+  {
+   "bg": "night",
+   "actors": [
+    {
+     "kind": "boy",
+     "x": 0.65,
+     "face": -1,
+     "pose": "think",
+     "scale": 1.0
+    },
+    {
+     "kind": "old_man",
+     "x": 0.3,
+     "face": 1,
+     "pose": "sit",
+     "scale": 1.0
+    }
+   ],
+   "text": {
+    "en": "The grandson listened carefully before asking which wolf would eventually become stronger.",
+    "sk": "Vnuk pozorne počúval a potom sa spýtal, ktorý vlk bude nakoniec silnejší."
+   },
+   "emph": [
+    "stronger.",
+    "silnejší."
+   ],
+   "props": [],
+   "cam": {}
+  },
+  {
+   "bg": "night",
+   "props": [
+    {
+     "kind": "campfire",
+     "x": 0.5
+    }
+   ],
+   "actors": [
+    {
+     "kind": "old_man",
+     "x": 0.3,
+     "face": 1,
+     "pose": "point",
+     "scale": 1.0
+    },
+    {
+     "kind": "boy",
+     "x": 0.7,
+     "face": -1,
+     "pose": "think",
+     "scale": 1.0
+    }
+   ],
+   "cam": {
+    "close": "old_man"
+   },
+   "text": {
+    "en": "The old man answered quietly... The one you feed. The boy never forgot those words.",
+    "sk": "Starý muž potichu odpovedal... Ten, ktorého kŕmiš. Chlapec na tie slová nikdy nezabudol."
+   },
+   "emph": [
+    "feed.",
+    "kŕmiš."
+   ]
+  },
+  {
+   "bg": "night",
+   "props": [
+    {
+     "kind": "moon",
+     "x": 0.8
+    }
+   ],
+   "actors": [
+    {
+     "kind": "man",
+     "x": 0.3,
+     "face": 1,
+     "pose": "think",
+     "scale": 1.0
+    },
+    {
+     "kind": "woman",
+     "x": 0.7,
+     "face": -1,
+     "pose": "sad",
+     "scale": 1.0
+    }
+   ],
+   "text": {
+    "en": "Today, every argument, online comment, and private thought feeds one side of us.",
+    "sk": "Dnes každý náš konflikt, komentár na internete aj myšlienka živí jednu z našich stránok."
+   },
+   "emph": [
+    "feeds",
+    "živí"
+   ],
+   "cam": {}
+  },
+  {
+   "bg": "night",
+   "actors": [
+    {
+     "kind": "old_man",
+     "x": 0.35,
+     "face": 1,
+     "pose": "joy",
+     "scale": 1.0
+    },
+    {
+     "kind": "boy",
+     "x": 0.7,
+     "face": -1,
+     "pose": "joy",
+     "scale": 1.0
+    }
+   ],
+   "text": {
+    "en": "The boy understood that he could not control every feeling, but he could choose what deserved attention.",
+    "sk": "Chlapec pochopil, že nemôže ovládať každý pocit, ale môže si vybrať, ktorému bude venovať pozornosť."
+   },
+   "emph": [
+    "choose",
+    "vybrať,"
+   ],
+   "props": [],
+   "cam": {}
+  }
+ ],
+ "ending": {
+  "en": "Which wolf have you been feeding more lately? Tell me in the comments.",
+  "sk": "Ktorého vlka v sebe v poslednom čase kŕmiš viac? Napíš to do komentárov."
+ },
+ "post": {
+  "en": {
+   "title": "The Old Man Revealed Two Wolves Inside Us",
+   "description": "A powerful story about the choices that shape our character. Which side of yourself have you been feeding lately?",
+   "hashtags": "#twowolves #cherokeewisdom #mindset #selfdiscipline #shorts"
+  },
+  "sk": {
+   "title": "Starý muž odhalil dvoch vlkov v každom z nás",
+   "description": "Silný príbeh o rozhodnutiach, ktoré formujú našu povahu. Ktorú svoju stránku v poslednom čase posilňuješ?",
+   "hashtags": "#dvavlci #mudrost #charakter #zivot #shorts"
+  }
+ },
+ "topic_id": "bank:the_two_wolves"
+}
