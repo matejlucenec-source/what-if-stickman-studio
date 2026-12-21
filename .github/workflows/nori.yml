@@ -55,7 +55,8 @@ jobs:
       - name: Telegram
         if: env.SLUG != '' && (github.event_name == 'schedule' || inputs.send == 'yes')
         run: |
-          cd nowmation && python3 telegram_send.py ../out $SLUG "Get New Infos" "Naučíme sa"
+          LONG=$(python3 -c "import json;print('--long' if json.load(open('nori/videos/${SLUG}_en/meta.json')).get('long') else '')")
+          cd nowmation && python3 telegram_send.py $LONG ../out $SLUG "Get New Infos" "Naučíme sa"
           cd .. && echo $SLUG >> nori/done.txt && git add nori/done.txt && git -c user.name=nowmation-bot -c user.email=bot@users.noreply.github.com commit -qm "nori: $SLUG sent" && for i in 1 2 3; do git pull -q --rebase && git push -q && break; done
       - name: Review stills to the preview branch
         if: always()
