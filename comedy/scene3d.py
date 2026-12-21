@@ -187,7 +187,7 @@ sc.render.engine = 'BLENDER_WORKBENCH'; sh_ = sc.display.shading
 sh_.light = 'STUDIO'; sh_.color_type = 'TEXTURE'; sh_.show_shadows = True; sh_.shadow_intensity = 0.45; sh_.show_cavity = True
 sh_.cavity_type = 'BOTH'; sh_.show_specular_highlight = True
 sc.display.light_direction = (0.45, -0.55, 0.7)
-sc.display.render_aa = '8' if not STILL else 'FXAA'
+sc.display.render_aa = '5' if not STILL else 'FXAA'
 sc.render.resolution_x, sc.render.resolution_y = W_, H_; sc.render.fps = FPS
 sc.render.image_settings.file_format = 'JPEG'; sc.render.image_settings.quality = 92
 sc.view_settings.view_transform = 'Standard'

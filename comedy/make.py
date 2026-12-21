@@ -68,7 +68,7 @@ for L in LANGS:
 lst = os.path.join(OUT, 'frames.txt')
 with open(lst, 'w') as fo:
     for sh in EP['shots']:
-        for p in sorted(glob.glob(os.path.join(OUT, 'frames', sh['id'], '*.jpg'))): fo.write(f"file '{p}'\nduration {1 / FPS:.6f}\n")
+        for p in sorted(glob.glob(os.path.join(OUT, 'frames', sh['id'], '*.jpg'))): fo.write(f"file '{os.path.abspath(p)}'\nduration {1 / FPS:.6f}\n")
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', lst, '-r', str(FPS), '-pix_fmt', 'yuv420p', '-c:v', 'libx264', '-crf', '19', '-preset', 'veryfast',
                 os.path.join(OUT, 'pic.mp4')], check=True)
 
