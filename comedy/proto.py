@@ -104,14 +104,20 @@ def animate(dst, clip, f0, n, out0, origin, face_deg, walk=False, speed=0.0):
             if not sn:
                 continue
             spb, dpb = src.pose.bones[sn], dst.pose.bones[name]
-            r = (sw @ spb.matrix).to_quaternion() @ ((sw @ src.data.bones[sn].matrix_local).to_quaternion().inverted()
-                                                     @ ALIGN[name] @ (dw @ dst.data.bones[name].matrix_local).to_quaternion())
+            db = dst.data.bones[name]
+            r_dr = (dw @ db.matrix_local).to_quaternion()
+            if name == 'Hips':
+                r = (sw @ spb.matrix).to_quaternion() @ ((sw @ src.data.bones[sn].matrix_local).to_quaternion().inverted() @ ALIGN[name] @ r_dr)
+            else:  # copy the bone DIRECTION (robust across different rest poses), keep the rest twist
+                sv = sw.to_3x3() @ (spb.tail - spb.head)
+                dv = dw.to_3x3() @ (db.tail_local - db.head_local)
+                r = dv.rotation_difference(sv) @ r_dr
             loc = (dw @ dpb.matrix).translation
             if name == 'Hips':
                 sp = (sw @ spb.matrix).translation
                 d = (sp - sp0) * k if walk else Vector((0, 0, 0))
                 d = d + fwd * speed * i / FPS
-                loc = Vector((origin[0] + d.x, origin[1] + d.y, sp.z * k))
+                loc = Vector((origin[0] + d.x, origin[1] + d.y, (dw @ db.head_local).z + (sp.z - sp0.z) * k))
             dpb.matrix = dw.inverted() @ (Matrix.Translation(loc) @ r.to_matrix().to_4x4())
             bpy.context.view_layer.update()
         feet = [x for x in ('LeftToeBase', 'RightToeBase', 'LeftFoot', 'RightFoot') if x in dst.pose.bones]
