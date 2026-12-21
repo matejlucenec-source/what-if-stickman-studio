@@ -1,0 +1,16 @@
+name: Photo probe (Wikimedia Commons)
+on:
+  workflow_dispatch:
+    inputs:
+      queries: {description: "queries separated by ;", required: true}
+permissions: {contents: write}
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q pillow
+      - run: |
+          cd nowmation && IFS=';' read -ra Q <<< "${{ github.event.inputs.queries }}" && python3 photos.py probe ../rv "${Q[@]}"
+      - run: |
+          cd rv && git init -q && git checkout -q -b review-photos && git add . && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm p && git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" review-photos
