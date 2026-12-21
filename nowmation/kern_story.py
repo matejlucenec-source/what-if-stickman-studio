@@ -54,6 +54,24 @@ def auto_cam(sc):
     return [((x0 + x1) / 2) / W, ((y0 + y1) / 2 - 0.08 * H / z) / H, z]
 
 
+STAGE = [None]
+
+
+def make_stage():
+    """dark overlay with a soft light cone from the top (precomputed once)"""
+    ys, xs = np.mgrid[0:OH, 0:OW].astype(np.float32)
+    yn, xn = ys / OH, (xs - OW / 2) / OW
+    half = 0.10 + 0.24 * yn                           # cone widens toward the floor
+    cone = np.clip(1 - (np.abs(xn) - half) / 0.2, 0, 1) ** 1.5
+    vig = np.clip(((xs / OW - 0.5) ** 2 + (ys / OH - 0.55) ** 2) * 1.6, 0, 1)
+    a = np.clip(0.74 - 0.58 * cone + 0.22 * vig, 0, 0.9)
+    img = np.zeros((OH, OW, 4), np.uint8)
+    img[..., 0] = (14 * a).astype(np.uint8); img[..., 1] = (12 * a).astype(np.uint8); img[..., 2] = (12 * a).astype(np.uint8)
+    img[..., 3] = (255 * a).astype(np.uint8)          # premultiplied BGRA
+    surf = cairo.ImageSurface.create_for_data(bytearray(img.tobytes()), cairo.FORMAT_ARGB32, OW, OH)
+    return surf
+
+
 def draw_scene(cr, sc, u, t, flash=0.0, lang='en'):
     if sc.get('set') == 'photo':                       # real photo, screen space
         K.photo_bg(cr, sc['_photo'], u, tuple(sc.get('move', (-0.3, 0.3, 1.0, 1.12))))
@@ -64,7 +82,13 @@ def draw_scene(cr, sc, u, t, flash=0.0, lang='en'):
             c = sc['counter']; lb = c['label'][lang] if isinstance(c['label'], dict) else c['label']; K.counter(cr, lb, int(round(kv(c['value'], u))), 90 if K.LONG else 170)
         if flash > 0: cr.rectangle(0, 0, OW, OH); cr.set_source_rgba(1, 1, 1, flash); cr.fill()
         return
-    if 'cam' not in sc or sc['cam'] == 'auto': sc['cam'] = auto_cam(sc)
+    if 'cam' not in sc or sc['cam'] == 'auto':
+        sc['cam'] = auto_cam(sc)
+        if sc.get('_close'):                           # big close-up on the main character (head and chest)
+            main = next((a_ for a_ in sc['actors'] if a_['type'] in ('person', 'hen', 'snake', 'wolf', 'monkey')), sc['actors'][0])
+            x0, y0, x1, y1 = extent(main, 0.5)
+            hh = max(1, y1 - y0); z = max(1.6, min(3.2, H * 0.38 / (hh * 0.55)))
+            sc['cam'] = [((x0 + x1) / 2) / W, (y0 + hh * 0.12 + 0.26 * H / z) / H, z]
     cam = kv(sc['cam'], u)
     cr.save()
     cx, cy, z = cam[0] * W, cam[1] * H, max(1.0, cam[2])
@@ -75,11 +99,18 @@ def draw_scene(cr, sc, u, t, flash=0.0, lang='en'):
         cx = min(max(cx, W / 2 / z), W - W / 2 / z); cy = min(max(cy, H * 0.6 / z), H - H * 0.4 / z)   # never show outside the set
         cr.translate(W / 2, H * 0.6); cr.scale(z, z); cr.translate(-cx, -cy)
     K.SETS[sc.get('set', 'desert')](cr, t, **{k: kv(v, u) for k, v in sc.get('set_args', {}).items()})
+    if STAGE[0] is not None:                          # Kennwerte stage: dark set, one soft light cone, people stay bright
+        cr.save(); cr.identity_matrix(); cr.set_source_surface(STAGE[0], 0, 0); cr.paint(); cr.restore()
     items = sc.get('props', []) + sc.get('actors', [])
     for it in sorted(items, key=lambda q: kv(q.get('y', 0.8), u) + (0.5 if q.get('front') else 0)):
         p = {k: kv(v[lang] if isinstance(v, dict) and lang in v else v, u) for k, v in it.items() if k not in ('type', 'front')}
         if 'look' in p and p['look'] is not None: p['look'] = tuple(p['look'])
         x, y = p.pop('x', 0.5) * W, p.pop('y', 0.8) * H
+        g_ = p.pop('glow', None)
+        if g_:                                         # warm glow behind the thing that matters (Kennwerte fruit bowl)
+            rr = 260 * p.get('s', 1.0) * (1 + 0.06 * math.sin(t * 3)); yy = y - rr * 0.35
+            gr = cairo.RadialGradient(x, yy, 0, x, yy, rr); gr.add_color_stop_rgba(0, 1, 0.92, 0.6, 0.85); gr.add_color_stop_rgba(0.45, 1, 0.8, 0.35, 0.35); gr.add_color_stop_rgba(1, 1, 0.8, 0.3, 0)
+            cr.arc(x, yy, rr, 0, 2 * math.pi); cr.set_source(gr); cr.fill()
         if it['type'] in K.CHARS:
             if 'tear' in p: p['tear_'] = p.pop('tear')
             sil = p.pop('sil', False); K.SIL[0] = '#17171c' if sil else None
@@ -313,6 +344,10 @@ def sfx(name, SR):
 def main(story_path, out):
     global STYLE
     st = json.load(open(story_path, encoding='utf-8')); slug = st['slug']; os.makedirs(out, exist_ok=True)
+    if st.get('stage', 'spot' if '/kbank/' in os.path.abspath(story_path) else None) == 'spot':   # all fables: Kennwerte stage look
+        STAGE[0] = make_stage()
+        for i_, sc_ in enumerate(st['scenes']):
+            if 'cam' not in sc_ and i_ % 3 == 2 and any(a_['type'] == 'person' and not isinstance(a_.get('x', 0.5), list) for a_ in sc_.get('actors', [])): sc_['_close'] = True
     STYLE = st.get('style', STYLE)
     prev = bool(os.environ.get('PREVIEW'))
     if not prev:
