@@ -88,6 +88,8 @@ def draw_scene(cr, sc, u, t, flash=0.0, lang='en'):
             K.PROPS[it['type']](cr, x, y, **p)
     cr.restore()
     if sc.get('tag'): K.tag(cr, sc['tag'], lang)
+    if sc.get('place'): K.place_label(cr, sc['place'][lang] if isinstance(sc['place'], dict) else sc['place'])
+    if sc.get('key'): K.keyword(cr, sc['key'][lang] if isinstance(sc['key'], dict) else sc['key'], u)
     if sc.get('chapter') and u < 0.35:
         a_ = min(1, u / 0.05) * min(1, (0.35 - u) / 0.08)
         cr.rectangle(0, OH * 0.38, OW, OH * 0.2); cr.set_source_rgba(0, 0, 0, 0.6 * a_); cr.fill()
@@ -349,7 +351,7 @@ def main(story_path, out):
         mp4 = os.path.join(out, f'{slug}_{lang}.mp4')
         stills = [float(x) for x in os.environ.get('STILLS', '').split(',') if x]
         ff = None if stills else subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgra', '-s', f'{OW}x{OH}', '-r', str(FPS), '-i', '-', '-i', wav,
-                               *(['-vf', 'eq=saturation=0.6:contrast=1.12:brightness=-0.025,vignette=PI/5,noise=alls=6:allf=t+u'] if STYLE == 'crime' else []),
+                               *(['-vf', 'eq=saturation=0.6:contrast=1.12:brightness=-0.025,vignette=PI/5,noise=alls=6:allf=t+u'] if st.get('grade') else []),
                                '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '20', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '160k', '-shortest',
                                '-movflags', '+faststart', mp4], stdin=subprocess.PIPE)
         frames = [int(x * FPS) for x in stills] if stills else range(int(total * FPS))
@@ -363,13 +365,21 @@ def main(story_path, out):
                 fl = max(0.0, 0.7 - abs(tt - (twist_t + 0.12)) * 5) if twist_t is not None else 0.0
                 draw_scene(cr, st['scenes'][sc_i], (tt - a) / max(0.5, b - a), tt, fl, lang)
             cur = [w for w in words if w[0] - 0.02 <= tt < w[1] + 0.12]
+            if cur and not st.get('captions', True) and not cur[-1][3]: cur = []
             if cur:
                 a_, b_, w, refl = cur[-1]; K.caption(cr, w.strip('"„“'), (OH * 0.55 if refl else OH * 0.88) if K.LONG else (930 if refl else 640), 100 if refl else 90)
-            surf.flush()
-            if ff: ff.stdin.write(bytes(surf.get_data()))
+            surf.flush(); buf = bytes(surf.get_data())
+            if st.get('whip') and tt < refl_t:                 # whip-pan blur across every cut (Ujo Hugo style)
+                dcut = min((abs(tt - w_[1]) for w_ in win[1:]), default=9)
+                if dcut < 0.14:
+                    import cv2
+                    k_ = int(9 + (0.14 - dcut) / 0.14 * 140) | 1
+                    arr = np.frombuffer(buf, np.uint8).reshape(OH, OW, 4)
+                    buf = cv2.blur(arr, (k_, 1)).tobytes()
+            if ff: ff.stdin.write(buf)
             else:
                 from PIL import Image
-                Image.frombuffer('RGBA', (OW, OH), bytes(surf.get_data()), 'raw', 'BGRA', 0, 1).convert('RGB').save(os.path.join(out, f'still_{lang}_{tt:05.1f}.jpg'), quality=85)
+                Image.frombuffer('RGBA', (OW, OH), buf, 'raw', 'BGRA', 0, 1).convert('RGB').save(os.path.join(out, f'still_{lang}_{tt:05.1f}.jpg'), quality=85)
         if ff: ff.stdin.close(); ff.wait()
         # cover
         if st.get('cover_frame'):

@@ -587,3 +587,123 @@ def lower_third(cr, text, sub=''):
     cr.move_to(85, y); cr.set_source_rgb(1, 1, 1); cr.show_text(text)
     if sub:
         cr.set_font_size(36); cr.move_to(85, y + 58); cr.set_source_rgba(1, 1, 1, 0.9); cr.show_text(sub)
+
+
+# ------------------------------------------------------------------ explainer pieces (Ujo Hugo-style long videos, owner 2026-12-21)
+def place_label(cr, text):
+    """small dark box top-left with the place / year, like a documentary caption"""
+    cr.select_font_face('Poppins', cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD); cr.set_font_size(50 if LONG else 46)
+    e = cr.text_extents(text); x, y = 50, 50
+    cr.rectangle(x, y, e[2] + 44, 84); cr.set_source_rgba(0.1, 0.1, 0.12, 0.85); cr.fill()
+    cr.move_to(x + 22 - e[0], y + 58); cr.set_source_rgb(1, 1, 1); cr.show_text(text)
+    cr.rectangle(x + 22, y + 68, e[2], 4); cr.fill()
+
+
+def keyword(cr, text, u):
+    """one big word at the top that names what the sentence is about"""
+    a = min(1, u / 0.06)
+    cr.save(); y = 150 if LONG else 420; s = 0.7 + 0.3 * (1 - (1 - a) ** 3)
+    cr.translate(OW / 2, y); cr.scale(s, s); cr.translate(-OW / 2, -y)
+    cr.push_group(); caption(cr, text.upper(), y, 130 if LONG else 120); cr.pop_group_to_source(); cr.paint_with_alpha(a)
+    cr.restore()
+
+
+def bg_village(cr, t, night=0.0):
+    """a small Slovak village under the mountains (Telgárt / Brezno)"""
+    g = cairo.LinearGradient(0, 0, 0, H * 0.55); g.add_color_stop_rgba(0, *hx('#9cc7e6')); g.add_color_stop_rgba(1, *hx('#dcebf2'))
+    cr.rectangle(0, 0, W, H); cr.set_source(g); cr.fill()
+    for k, (col, base, amp) in enumerate([('#8fa6b8', 0.42, 0.16), ('#5f8a5b', 0.52, 0.1)]):
+        cr.move_to(0, H); cr.line_to(0, H * base)
+        for i in range(0, int(W) + 80, 80): cr.line_to(i, H * base - H * amp * abs(math.sin(i * 0.004 + k * 2.1)) - H * 0.03 * math.sin(i * 0.013))
+        cr.line_to(W, H); cr.close_path(); fill_ol(cr, col)
+    cr.move_to(W * 0.33, H * 0.27); cr.line_to(W * 0.38, H * 0.2); cr.line_to(W * 0.43, H * 0.27); cr.close_path(); fill_ol(cr, '#f4f4f4', 4)   # snow peak
+    cr.rectangle(0, H * 0.72, W, H); cr.set_source_rgba(*hx('#7a9a55')); cr.fill()
+    cr.move_to(0, H * 0.86); cr.curve_to(W * 0.3, H * 0.8, W * 0.6, H * 0.84, W, H * 0.78); cr.line_to(W, H * 0.84); cr.curve_to(W * 0.6, H * 0.9, W * 0.3, H * 0.86, 0, H * 0.92); cr.close_path(); fill_ol(cr, '#8c8c86', 5)
+    cols = ['#f2e6c9', '#e8d2b0', '#f6efe0', '#dcc8a5', '#efe1c0']
+    for i in range(int(W / 260) + 1):
+        x0 = 40 + i * 260; y0 = H * (0.72 + 0.01 * (i % 2)); w_, h_ = 170, 120
+        cr.rectangle(x0, y0 - h_, w_, h_); fill_ol(cr, cols[i % 5])
+        cr.move_to(x0 - 20, y0 - h_); cr.line_to(x0 + w_ / 2, y0 - h_ - 90); cr.line_to(x0 + w_ + 20, y0 - h_); cr.close_path(); fill_ol(cr, '#9a4a35')
+        cr.rectangle(x0 + 30, y0 - h_ + 30, 40, 40); fill_ol(cr, '#6f8ca0', 4); cr.rectangle(x0 + 100, y0 - 70, 40, 70); fill_ol(cr, '#7a5230', 4)
+    cx = W * 0.62                                                   # church
+    cr.rectangle(cx, H * 0.5, 110, H * 0.22); fill_ol(cr, '#f4f1e8'); cr.move_to(cx - 10, H * 0.5); cr.line_to(cx + 55, H * 0.4); cr.line_to(cx + 120, H * 0.5); cr.close_path(); fill_ol(cr, '#5e6b75')
+    cr.rectangle(cx + 50, H * 0.355, 10, 50); cr.set_source_rgb(*OUT); cr.fill()
+    if night > 0: cr.rectangle(0, 0, W, H); cr.set_source_rgba(0.05, 0.05, 0.18, 0.55 * night); cr.fill()
+
+
+def bg_garage(cr, t, night=0.0):
+    cr.rectangle(0, 0, W, H); cr.set_source_rgba(*hx('#b9b4a6')); cr.fill()
+    for k in range(0, int(W), 300): cr.rectangle(k, 0, 18, H * 0.72); cr.set_source_rgba(0, 0, 0, 0.08); cr.fill()
+    cr.rectangle(W * 0.05, H * 0.15, W * 0.35, H * 0.2); fill_ol(cr, '#7d6f5c', 8)                    # tool wall
+    for i in range(7):
+        x = W * 0.07 + i * W * 0.045; cr.move_to(x, H * 0.18); cr.line_to(x, H * 0.3); cr.set_source_rgba(*hx('#c8ccd0')); cr.set_line_width(14); cr.stroke()
+    cr.rectangle(W * 0.6, H * 0.12, W * 0.3, H * 0.12); fill_ol(cr, '#d6a52a', 6)
+    cr.select_font_face('Poppins', cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD); cr.set_font_size(70)
+    cr.move_to(W * 0.63, H * 0.2); cr.set_source_rgb(*OUT); cr.show_text('AUTOSERVIS')
+    cr.rectangle(0, H * 0.72, W, H); cr.set_source_rgba(*hx('#6e6a63')); cr.fill()
+    for k in range(5): ell(cr, W * (0.15 + k * 0.2), H * 0.85, 90, 18); cr.set_source_rgba(0, 0, 0, 0.18); cr.fill()
+    if night > 0: cr.rectangle(0, 0, W, H); cr.set_source_rgba(0.05, 0.05, 0.18, 0.5 * night); cr.fill()
+
+
+def bg_forest(cr, t, night=0.0):
+    cr.rectangle(0, 0, W, H); cr.set_source_rgba(*hx('#cfe0d8')); cr.fill()
+    import random as _r
+    R = _r.Random(3)
+    for layer, (col, sc_) in enumerate([('#5d8a6a', 0.7), ('#3f6e4c', 1.0), ('#2c5238', 1.3)]):
+        for i in range(int(W / 120) + 2):
+            x = i * 120 + R.uniform(-40, 40); base = H * (0.6 + layer * 0.06); h_ = R.uniform(300, 480) * sc_
+            cr.move_to(x, base - h_); cr.line_to(x - 70 * sc_, base); cr.line_to(x + 70 * sc_, base); cr.close_path(); fill_ol(cr, col, 4)
+    cr.rectangle(0, H * 0.72, W, H); cr.set_source_rgba(*hx('#6b5a3c')); cr.fill()
+    for i in range(4):                                                # cut logs
+        x = W * (0.15 + i * 0.22); cr.rectangle(x, H * 0.76, 220, 60); fill_ol(cr, '#a0703f', 5); ell(cr, x + 220, H * 0.79, 22, 30); fill_ol(cr, '#d9b27a', 5)
+    if night > 0: cr.rectangle(0, 0, W, H); cr.set_source_rgba(0.05, 0.05, 0.18, 0.55 * night); cr.fill()
+
+
+def bg_gym(cr, t, night=0.0):
+    cr.rectangle(0, 0, W, H); cr.set_source_rgba(*hx('#e5d9c3')); cr.fill()
+    cr.rectangle(W * 0.05, H * 0.15, W * 0.5, H * 0.35); fill_ol(cr, '#bcd3df', 8)                     # mirror
+    cr.move_to(W * 0.1, H * 0.45); cr.line_to(W * 0.25, H * 0.18); cr.set_source_rgba(1, 1, 1, 0.5); cr.set_line_width(14); cr.stroke()
+    cr.rectangle(W * 0.62, H * 0.4, W * 0.32, H * 0.2); fill_ol(cr, '#4b4b52', 6)                      # solarium bed
+    cr.rectangle(W * 0.64, H * 0.43, W * 0.28, H * 0.05); cr.set_source_rgba(0.6, 0.5, 1.0, 0.9); cr.fill()
+    cr.select_font_face('Poppins', cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD); cr.set_font_size(64)
+    cr.move_to(W * 0.64, H * 0.36); cr.set_source_rgba(*hx('#c0392b')); cr.show_text('SOLÁRIUM')
+    cr.rectangle(0, H * 0.72, W, H); cr.set_source_rgba(*hx('#3d3d44')); cr.fill()
+    for i in range(3):                                                # dumbbells
+        x = W * (0.1 + i * 0.12); cr.rectangle(x, H * 0.8, 120, 16); fill_ol(cr, '#888888', 4)
+        for dx in (0, 100): cr.rectangle(x + dx - 6, H * 0.77, 32, 70); fill_ol(cr, '#222222', 4)
+
+
+def bg_office(cr, t, night=0.0):
+    cr.rectangle(0, 0, W, H); cr.set_source_rgba(*hx('#d9cdb3')); cr.fill()
+    cr.rectangle(W * 0.6, H * 0.12, W * 0.3, H * 0.25); fill_ol(cr, '#9ec1d8', 8)
+    for i in range(4): cr.rectangle(W * 0.06 + i * W * 0.1, H * 0.2, W * 0.07, H * 0.3); fill_ol(cr, ['#7a5a3a', '#5a4a3a', '#7a5a3a', '#5a4a3a'][i], 5)
+    cr.rectangle(W * 0.2, H * 0.58, W * 0.6, H * 0.06); fill_ol(cr, '#6b4428', 8)                     # desk
+    for i in range(3): cr.rectangle(W * (0.3 + i * 0.12), H * 0.555, W * 0.08, H * 0.025); fill_ol(cr, '#f4f1e8', 4)
+    cr.rectangle(0, H * 0.72, W, H); cr.set_source_rgba(*hx('#5a4636')); cr.fill()
+    if night > 0: cr.rectangle(0, 0, W, H); cr.set_source_rgba(0.05, 0.05, 0.18, 0.5 * night); cr.fill()
+
+
+def bg_road(cr, t, night=1.0):
+    """an empty road at night, street lamps"""
+    cr.rectangle(0, 0, W, H); cr.set_source_rgba(*hx('#141a33')); cr.fill()
+    for i in range(40): cr.arc((i * 137) % W, (i * 89) % (H * 0.5), 3, 0, 2 * math.pi); cr.set_source_rgba(1, 1, 1, 0.6); cr.fill()
+    cr.move_to(0, H * 0.6); cr.line_to(W, H * 0.6); cr.line_to(W, H); cr.line_to(0, H); cr.close_path(); cr.set_source_rgba(*hx('#22262e')); cr.fill()
+    cr.rectangle(0, H * 0.6, W, H * 0.12); cr.set_source_rgba(*hx('#1c3a24')); cr.fill()
+    for i in range(0, int(W), 220): cr.rectangle(i, H * 0.85, 120, 14); cr.set_source_rgba(0.9, 0.9, 0.8, 0.7); cr.fill()
+    for i in range(3):
+        x = W * (0.2 + i * 0.3); cr.rectangle(x, H * 0.3, 14, H * 0.42); cr.set_source_rgb(0.1, 0.1, 0.1); cr.fill()
+        g = cairo.RadialGradient(x, H * 0.31, 0, x, H * 0.31, 260); g.add_color_stop_rgba(0, 1, 0.85, 0.5, 0.5); g.add_color_stop_rgba(1, 1, 0.85, 0.5, 0)
+        cr.arc(x, H * 0.31, 260, 0, 2 * math.pi); cr.set_source(g); cr.fill()
+
+
+def recorder(cr, x, y, s=1.0, **k):
+    """a 1980s tape recorder (magnetofón)"""
+    cr.save(); cr.translate(x, y); cr.scale(s, s)
+    cr.rectangle(-170, -120, 340, 120); fill_ol(cr, '#3a3a40'); cr.rectangle(-150, -100, 300, 50); fill_ol(cr, '#26262b', 4)
+    for dx in (-80, 80): cr.arc(dx, -75, 20, 0, 2 * math.pi); fill_ol(cr, '#c8c8c8', 4)
+    cr.move_to(-120, -120); cr.curve_to(-100, -180, 100, -180, 120, -120); cr.set_source_rgb(*OUT); cr.set_line_width(10); cr.stroke()
+    cr.restore()
+
+
+SETS.update({'village': bg_village, 'garage': bg_garage, 'forest': bg_forest, 'gym': bg_gym, 'office': bg_office, 'road': bg_road})
+PROPS.update({'recorder': recorder})

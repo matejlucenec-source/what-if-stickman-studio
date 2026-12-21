@@ -1,0 +1,1838 @@
+{
+ "slug": "cernak_dlhe2",
+ "langs": [
+  "sk"
+ ],
+ "fmt": "long",
+ "style": "crime",
+ "music": "Uprising",
+ "music_level": [
+  0.26,
+  0.12
+ ],
+ "captions": false,
+ "whip": true,
+ "thumb": "long_b",
+ "scenes": [
+  {
+   "sk": "November 1997. Mladý muž v drahom obleku si sadne pred novinárov.",
+   "set": "press",
+   "actors": [
+    {
+     "type": "person",
+     "x": 0.5,
+     "y": 0.86,
+     "hair": "short",
+     "hair_col": "#2b211b",
+     "big": 1.15,
+     "top": "#1f2024",
+     "tie": "#8c1c22",
+     "skin": "#eec09a"
+    }
+   ],
+   "props": [],
+   "tone": "fast, tense true-crime narration",
+   "place": "BANSKÁ BYSTRICA, 1997",
+   "sfx": [
+    [
+     0.1,
+     "door"
+    ]
+   ]
+  },
+  {
+   "sk": "A spýta sa ich, či pred sebou vidia bossa podsvetia.",
+   "set": "press",
+   "actors": [
+    {
+     "type": "person",
+     "x": 0.5,
+     "y": 0.86,
+     "hair": "short",
+     "hair_col": "#2b211b",
+     "big": 1.15,
+     "top": "#1f2024",
+     "tie": "#8c1c22",
+     "skin": "#eec09a",
+     "talk": 1,
+     "arms": "talk"
+    }
+   ],
+   "props": [],
+   "tone": "fast, tense true-crime narration",
+   "key": "BOSS?"
+  },
+  {
+   "sk": "O pár týždňov sedí vo väzbe.",
+   "set": "cell",
+   "actors": [
+    {
+     "type": "person",
+     "x": 0.45,
+     "y": 0.86,
+     "hair": "short",
+     "hair_col": "#2b211b",
+     "big": 1.15,
+     "top": "#1f2024",
+     "tie": "#8c1c22",
+     "skin": "#eec09a",
+     "mood": "angry"
+    }
+   ],
+   "props": [
+    {
+     "type": "bars",
+     "x": 0,
+     "y": 0,
+     "front": true
+    }
+   ],
+   "tone": "fast, tense true-crime narration",
+   "key": "VÄZBA",
+   "sfx": [
+    [
+     0.05,
+     "clang"
+    ]
+   ]
+  },
+  {
+   "sk": "Ešte pred pár rokmi pritom šoféroval autobus.",
+   "set": "square",
+   "actors": [
+    {
+     "type": "person",
+     "x": 0.8,
+     "y": 0.86,
+     "hair": "short",
+     "hair_col": "#2b211b",
+     "top": "#3a5a7a",
+     "skin": "#eec09a",
+     "face": -1,
+     "cap": "#3a5a7a"
+    }
+   ],
+   "props": [
+    {
+     "type": "bus",
+     "x": [
+      [
+       0,
+       -0.3
+      ],
+      [
+       1,
+       0.3
+      ]
+     ],
+     "y": 0.88,
+     "s": 0.75
+    }
+   ],
+   "tone": "fast, tense true-crime narration",
+   "key": "ŠOFÉR",
+   "sfx": [
+    [
+     0.0,
+     "car"
+    ]
+   ]
+  },
+  {
+   "sk": "A neskôr sa prizná k štrnástim vraždám.",
+   "set": "cell",
+   "actors": [],
+   "props": [
+    {
+     "type": "card",
+     "x": 0.5,
+     "y": 0.62,
+     "s": 1.0,
+     "text": "14",
+     "sub": "VRÁŽD"
+    }
+   ],
+   "tone": "fast, tense true-crime narration",
+   "cam": [
+    0.5,
+    0.56,
+    1.4
+   ],
+   "key": null,
+   "sfx": [
+    [
+     0.0,
+     "hit"
+    ]
+   ]
+  },
+  {
+   "sk": "Toto je príbeh Mikuláša Černáka. Najobávanejšieho bossa Slovenska.",
+   "set": "square",
+   "actors": [
+    {
+     "type": "person",
+     "x": 0.3,
+     "y": 0.86,
+     "hair": "bald",
+     "big": 1.35,
+     "top": "#2a2a2e",
+     "skin": "#e9b893",
+     "sunglasses": true
+    },
+    {
+     "type": "person",
+     "x": 0.52,
+     "y": 0.86,
+     "hair": "short",
+     "hair_col": "#2b211b",
+     "big": 1.15,
+     "top": "#1f2024",
+     "tie": "#8c1c22",
+     "skin": "#eec09a",
+     "mood": "evil",
+     "sunglasses": true
+    },
+    {
+     "type": "person",
+     "x": 0.74,
+     "y": 0.86,
+     "hair": "bald",
+     "big": 1.35,
+     "top": "#2a2a2e",
+     "skin": "#e9b893",
+     "face": -1,
+     "sunglasses": true
+    }
+   ],
+   "props": [],
+   "tone": "fast, tense true-crime narration",
+   "set_args": {
+    "night": 1.0
+   },
+   "key": "ČERNÁK"
+  },
+  {
+   "sk": "Narodil sa v decembri 1966 v Brezne.",
+   "set": "village",
+   "actors": [],
+   "props": [],
+   "tone": "calm, fast storytelling",
+   "sign": "BREZNO",
+   "place": "BREZNO, 1966",
+   "chapter": {
+    "sk": "1. ŠOFÉR"
+   }
+  },
+  {
+   "sk": "Vyrastal v Telgárte, v malej dedine pod Kráľovou hoľou.",
+   "set": "village",
+   "actors": [
+    {
+     "type": "person",
+     "x": [
+      [
+       0,
+       0.25
+      ],
+      [
+       1,
+       0.5
+      ]
+     ],
+     "y": 0.86,
+     "s": 0.6,
+     "hair": "short",
+     "hair_col": "#2b211b",
+     "top": "#3a6ea5",
+     "skin": "#eec09a",
+     "face": 1,
+     "walk": 1
+    }
+   ],
+   "props": [],
+   "tone": "fast, tense true-crime narration",
+   "sign": "TELGÁRT",
+   "place": "TELGÁRT, 70. ROKY"
+  },
+  {
+   "sk": "Detstvo mal podľa všetkého pokojné.",
+   "set": "room",
+   "actors": [
+    {
+     "type": "person",
+     "x": 0.35,
+     "y": 0.86,
+     "hair": "short",
+     "hair_col": "#3b2a20",
+     "top": "#7d8a5c",
+     "face": 1
+    },
+    {
+     "type": "person",
+     "x": 0.65,
+     "y": 0.86,
+     "hair": "long",
+     "hair_col": "#4a3020",
+     "top": "#c27b5a",
+     "skin": "#f3cbb0",
+     "face": -1
+    },
+    {
+     "type": "person",
+     "x": 0.5,
+     "y": 0.86,
+     "s": 0.6,
+     "hair": "short",
+     "hair_col": "#2b211b",
+     "top": "#3a6ea5",
+     "skin": "#eec09a",
+     "face": 1
+    }
+   ],
+   "props": [],
+   "tone": "fast, tense true-crime narration"
+  },
+  {
+   "sk": "Vyučil sa za automechanika v Banskej Bystrici.",
+   "set": "garage",
+   "actors": [
+    {
+     "type": "person",
+     "x": 0.62,
+     "y": 0.86,
+     "hair": "short",
+     "hair_col": "#2b211b",
+     "top": "#a8322a",
+     "skin": "#eec09a",
+     "face": -1,
+     "arms": "out"
+    }
+   ],
+   "props": [
+    {
+     "type": "car",
+     "x": 0.32,
+     "y": 0.88,
+     "s": 1.1,
+     "col": "#c8bfa8"
+    }
+   ],
+   "tone": "fast, tense true-crime narration",
+   "key": "AUTOMECHANIK",
+   "place": "BANSKÁ BYSTRICA"
+  },
+  {
+   "sk": "Tam spoznal kamaráta, ktorý sa neskôr stal jeho pravou rukou.",
+   "set": "garage",
+   "actors": [
+    {
+     "type": "person",
+     "x": 0.4,
+     "y": 0.86,
+     "hair": "short",
+     "hair_col": "#2b211b",
+     "top": "#a8322a",
+     "skin": "#eec09a",
+     "face": 1,
+     "talk": 0.5
+    },
+    {
+     "type": "person",
+     "x": 0.66,
+     "y": 0.86,
+     "hair": "short",
+     "hair_col": "#111111",
+     "top": "#5a5f3a",
+     "face": -1
+    }
+   ],
+   "props": [],
+   "tone": "fast, tense true-crime narration",
+   "key": "PRAVÁ RUKA"
+  },
+  {
+   "sk": "Ako devätnásťročný s ním ukradol magnetofón.",
+   "set": "room",
+   "actors": [
+    {
+     "type": "person",
+     "x": [
+      [
+       0,
+       0.3
+      ],
+      [
+       1,
+       0.75
+      ]
+     ],
+     "y": 0.86,
+     "hair": "short",
+     "hair_col": "#2b211b",
+     "top": "#a8322a",
+     "skin": "#eec09a",
+     "face": 1,
+     "walk": 1
+    },
+    {
+     "type": "person",
+     "x": [
+      [
+       0,
+       0.12
+      ],
+      [
+       1,
+       0.57
+      ]
+     ],
+     "y": 0.86,
+     "hair": "short",
+     "hair_col": "#111111",
+     "top": "#5a5f3a",
+     "face": 1,
+     "walk": 1
+    }
+   ],
+   "props": [
+    {
+     "type": "recorder",
+     "x": [
+      [
+       0,
+       0.4
+      ],
+      [
+       1,
+       0.85
+      ]
+     ],
+     "y": 0.66,
+     "s": 0.8
+    }
+   ],
+   "tone": "fast, tense true-crime narration",
+   "set_args": {
+    "night": 1.0
+   },
+   "key": "MAGNETOFÓN"
+  },
+  {
+   "sk": "Bol to jeho prvý záznam v registri trestov.",
+   "set": "court",
+   "actors": [],
+   "props": [
+    {
+     "type": "card",
+     "x": 0.5,
+     "y": 0.62,
+     "s": 1.0,
+     "text": "1.",
+     "sub": "ZÁZNAM V REGISTRI"
+    }
+   ],
+   "tone": "fast, tense true-crime narration",
+   "cam": [
+    0.5,
+    0.56,
+    1.4
+   ],
+   "sfx": [
+    [
+     0.4,
+     "gavel"
+    ]
+   ]
+  },
+  {
+   "sk": "Potom šoféroval autobus.",
+   "set": "square",
+   "actors": [],
+   "props": [
+    {
+     "type": "bus",
+     "x": [
+      [
+       0,
+       -0.4
+      ],
+      [
+       1,
+       0.6
+      ]
+     ],
+     "y": 0.88,
+     "s": 0.85
+    }
+   ],
+   "tone": "fast, tense true-crime narration",
+   "key": "ŠOFÉR",
+   "sfx": [
+    [
+     0.0,
+     "car"
+    ]
+   ]
+  },
+  {
+   "sk": "A s bratom pracoval ako lesný robotník v Nemecku.",
+   "set": "forest",
+   "actors": [
+    {
+     "type": "person",
+     "x": 0.4,
+     "y": 0.86,
+     "hair": "short",
+     "hair_col": "#2b211b",
+     "top": "#a8322a",
+     "skin": "#eec09a",
+     "face": 1,
+     "arms": "out"
+    },
+    {
+     "type": "person",
+     "x": 0.62,
+     "y": 0.86,
+     "hair": "short",
+     "hair_col": "#3b2a20",
+     "top": "#6a4a2a",
+     "face": -1
+    }
+   ],
+   "props": [],
+   "tone": "fast, tense true-crime narration",
+   "place": "NEMECKO",
+   "key": "LES"
+  },
+  {
+   "sk": "Potom prišli deväťdesiate roky.",
+   "set": "square",
+   "actors": [
+    {
+     "type": "person",
+     "x": [
+      [
+       0,
+       0.1
+      ],
+      [
+       1,
+       0.4
+      ]
+     ],
+     "y": 0.86,
+     "hair": "short",
+     "hair_col": "#3b2a20",
+     "top": "#7d8a5c",
+     "face": 1,
+     "walk": 1
+    },
+    {
+     "type": "person",
+     "x": [
+      [
+       0,
+       0.9
+      ],
+      [
+       1,
+       0.65
+      ]
+     ],
+     "y": 0.86,
+     "hair": "long",
+     "hair_col": "#4a3020",
+     "top": "#9b5b7a",
+     "skin": "#f3cbb0",
+     "face": -1,
+     "walk": 1
+    }
+   ],
+   "props": [],
+   "tone": "fast, tense true-crime narration",
+   "counter": {
+    "label": {
+     "sk": "ROK"
+    },
+    "value": [
+     [
+      0,
+      1989
+     ],
+     [
+      1,
+      1993
+     ]
+    ]
+   }
+  },
+  {
+   "sk": "Komunizmus padol a podnikať mohol zrazu každý.",
+   "set": "square",
+   "actors": [
+    {
+     "type": "person",
+     "x": 0.3,
+     "y": 0.86,
+     "hair": "short",
+     "hair_col": "#3b2a20",
+     "top": "#3a5f8a",
+     "face": 1,
+     "hold": "envelope",
+     "arms": "out"
+    },
+    {
+     "type": "person",
+     "x": 0.6,
+     "y": 0.86,
+     "hair": "short",
+     "hair_col": "#3b2a20",
+     "top": "#8a5f3a",
+     "face": -1
+    },
+    {
+     "type": "person",
+     "x": 0.82,
+     "y": 0.86,
+     "hair": "long",
+     "hair_col": "#8d8d8d",
+     "top": "#9b5b7a",
+     "skin": "#f3cbb0",
+     "face": -1
+    }
+   ],
+   "props": [],
+   "tone": "fast, tense true-crime narration",
+   "key": "PODNIKANIE"
+  },
+  {
+   "sk": "Černák si v Bystrici otvoril fitko so soláriom.",
+   "set": "gym",
+   "actors": [
+    {
+     "type": "person",
+     "x": 0.4,
+     "y": 0.86,
+     "hair": "short",
+     "hair_col": "#2b211b",
+     "top": "#a8322a",
+     "skin": "#eec09a",
+     "face": 1,
+     "big": 1.3,
+     "arms": "crossed"
+    }
+   ],
+   "props": [],
+   "tone": "fast, tense true-crime narration",
+   "key": "FITKO",
+   "place": "BANSKÁ BYSTRICA, 1995"
+  },
+  {
+   "sk": "Potom aj bezpečnostnú agentúru.",
+   "set": "office",
+   "actors": [
+    {
+     "type": "person",
+     "x": 0.5,
+     "y": 0.86,
+     "hair": "short",
+     "hair_col": "#2b211b",
+     "top": "#1f2024",
+     "skin": "#eec09a",
+     "face": 1,
+     "tie": "#8c1c22"
+    },
+    {
+     "type": "person",
+     "x": 0.25,
+     "y": 0.86,
+     "hair": "bald",
+     "big": 1.35,
+     "top": "#2a2a2e",
+     "skin": "#e9b893",
+     "sunglasses": true
+    },
+    {
+     "type": "person",
+     "x": 0.78,
+     "y": 0.86,
+     "hair": "bald",
+     "big": 1.35,
+     "top": "#2a2a2e",
+     "skin": "#e9b893",
+     "face": -1
+    }
+   ],
+   "props": [],
+   "tone": "fast, tense true-crime narration",
+   "key": "OCHRANKA"
+  },
+  {
+   "sk": "A odvtedy k jeho biznisu patrilo aj násilie.",
+   "set": "road",
+   "actors": [
+    {
+     "type": "person",
+     "x": 0.35,
+     "y": 0.86,
+     "hair": "bald",
+     "big": 1.35,
+     "top": "#2a2a2e",
+     "skin": "#e9b893",
+     "face": 1,
+     "sunglasses": true,
+     "arms": "crossed"
+    },
+    {
+     "type": "person",
+     "x": 0.6,
+     "y": 0.86,
+     "hair": "bald",
+     "big": 1.35,
+     "top": "#2a2a2e",
+     "skin": "#e9b893",
+     "face": -1
+    }
+   ],
+   "props": [],
+   "tone": "dark, fast",
+   "key": "NÁSILIE"
+  },
+  {
+   "sk": "V knihe, ktorú neskôr napísal, sám opísal obchod s kradnutými autami.",
+   "set": "road",
+   "actors": [],
+   "props": [
+    {
+     "type": "car",
+     "x": [
+      [
+       0,
+       -0.3
+      ],
+      [
+       1,
+       1.3
+      ]
+     ],
+     "y": 0.88,
+     "s": 1.1
+    },
+    {
+     "type": "car",
+     "x": [
+      [
+       0,
+       -1.0
+      ],
+      [
+       1,
+       0.7
+      ]
+     ],
+     "y": 0.9,
+     "s": 1.1,
+     "col": "#6a1f1f"
+    }
+   ],
+   "tone": "fast, tense true-crime narration",
+   "key": "KRADNUTÉ AUTÁ",
+   "sfx": [
+    [
+     0.0,
+     "car"
+    ]
+   ]
+  },
+  {
+   "sk": "Aj podvody s faktúrami, daňami a úvermi.",
+   "set": "office",
+   "actors": [
+    {
+     "type": "person",
+     "x": 0.5,
+     "y": 0.86,
+     "hair": "short",
+     "hair_col": "#2b211b",
+     "top": "#1f2024",
+     "skin": "#eec09a",
+     "face": 1,
+     "tie": "#8c1c22",
+     "hold": "envelope",
+     "arms": "out"
+    }
+   ],
+   "props": [],
+   "tone": "fast, tense true-crime narration",
+   "key": "PODVODY",
+   "sfx": [
+    [
+     0.3,
+     "paper"
+    ]
+   ]
+  },
+  {
+   "sk": "Teraz si predstav, že máš v Bystrici malý bufet.",
+   "set": "bufet",
+   "actors": [
+    {
+     "type": "person",
+     "x": 0.5,
+     "y": 0.86,
+     "hair": "short",
+     "hair_col": "#6b4a2f",
+     "top": "#4f7fa8",
+     "skin": "#f1c7a5",
+     "face": 1,
+     "apron": true,
+     "arms": "out"
+    }
+   ],
+   "props": [],
+   "tone": "personal, fast",
+   "chapter": {
+    "sk": "2. VÝPALNÉ"
+   },
+   "sfx": [
+    [
+     0.05,
+     "bell"
+    ]
+   ]
+  },
+  {
+   "sk": "Jedno ráno pred ním zastaví čierne auto.",
+   "set": "square",
+   "actors": [],
+   "props": [
+    {
+     "type": "car",
+     "x": [
+      [
+       0,
+       -0.3
+      ],
+      [
+       1,
+       0.4
+      ]
+     ],
+     "y": 0.88,
+     "s": 1.1
+    }
+   ],
+   "tone": "tense",
+   "sfx": [
+    [
+     0.0,
+     "car"
+    ]
+   ]
+  },
+  {
+   "sk": "Vystúpia z neho štyria holohlaví chlapi.",
+   "set": "square",
+   "actors": [
+    {
+     "type": "person",
+     "x": [
+      [
+       0,
+       0.25
+      ],
+      [
+       1,
+       0.55
+      ]
+     ],
+     "y": 0.86,
+     "hair": "bald",
+     "big": 1.35,
+     "top": "#2a2a2e",
+     "skin": "#e9b893",
+     "face": 1,
+     "walk": 1,
+     "sunglasses": true
+    },
+    {
+     "type": "person",
+     "x": [
+      [
+       0,
+       0.15
+      ],
+      [
+       1,
+       0.42
+      ]
+     ],
+     "y": 0.86,
+     "hair": "bald",
+     "big": 1.35,
+     "top": "#2a2a2e",
+     "skin": "#e9b893",
+     "face": 1,
+     "walk": 1
+    },
+    {
+     "type": "person",
+     "x": [
+      [
+       0,
+       0.05
+      ],
+      [
+       1,
+       0.3
+      ]
+     ],
+     "y": 0.86,
+     "hair": "bald",
+     "big": 1.35,
+     "top": "#2a2a2e",
+     "skin": "#e9b893",
+     "face": 1,
+     "walk": 1,
+     "chain": true
+    }
+   ],
+   "props": [
+    {
+     "type": "car",
+     "x": 0.15,
+     "y": 0.88,
+     "s": 1.1
+    }
+   ],
+   "tone": "fast, tense true-crime narration",
+   "sfx": [
+    [
+     0.1,
+     "door"
+    ]
+   ]
+  },
+  {
+   "sk": "„Od dnes nám platíš. Za ochranu.“",
+   "set": "bufet",
+   "actors": [
+    {
+     "type": "person",
+     "x": 0.42,
+     "y": 0.86,
+     "hair": "bald",
+     "big": 1.35,
+     "top": "#2a2a2e",
+     "skin": "#e9b893",
+     "face": 1,
+     "s": 1.1,
+     "sunglasses": true,
+     "chain": true,
+     "talk": 1,
+     "arms": "talk"
+    },
+    {
+     "type": "person",
+     "x": 0.78,
+     "y": 0.86,
+     "hair": "short",
+     "hair_col": "#6b4a2f",
+     "top": "#4f7fa8",
+     "skin": "#f1c7a5",
+     "face": -1,
+     "apron": true,
+     "mood": "scared"
+    }
+   ],
+   "props": [],
+   "tone": "cold threat, quick",
+   "key": "VÝPALNÉ"
+  },
+  {
+   "sk": "„A pred kým ma budete chrániť?“",
+   "set": "bufet",
+   "actors": [
+    {
+     "type": "person",
+     "x": 0.62,
+     "y": 0.86,
+     "hair": "short",
+     "hair_col": "#6b4a2f",
+     "top": "#4f7fa8",
+     "skin": "#f1c7a5",
+     "face": -1,
+     "apron": true,
+     "talk": 1,
+     "mood": "sad"
+    },
+    {
+     "type": "person",
+     "x": 0.28,
+     "y": 0.86,
+     "hair": "bald",
+     "big": 1.35,
+     "top": "#2a2a2e",
+     "skin": "#e9b893",
+     "face": 1,
+     "sunglasses": true
+    }
+   ],
+   "props": [],
+   "tone": "nervous"
+  },
+  {
+   "sk": "„Pred nami.“",
+   "set": "bufet",
+   "actors": [
+    {
+     "type": "person",
+     "x": 0.5,
+     "y": 0.86,
+     "hair": "bald",
+     "big": 1.35,
+     "top": "#2a2a2e",
+     "skin": "#e9b893",
+     "face": 1,
+     "s": 1.15,
+     "sunglasses": true,
+     "chain": true,
+     "talk": 1
+    }
+   ],
+   "props": [],
+   "tone": "chilling",
+   "sfx": [
+    [
+     0.2,
+     "heart"
+    ]
+   ]
+  },
+  {
+   "sk": "Presne takto to opísala pani z Bystrice, ktorá to zažila.",
+   "set": "square",
+   "actors": [
+    {
+     "type": "person",
+     "x": 0.7,
+     "y": 0.86,
+     "hair": "long",
+     "hair_col": "#8d8d8d",
+     "top": "#9b5b7a",
+     "skin": "#f3cbb0",
+     "face": -1,
+     "mood": "sad"
+    }
+   ],
+   "props": [],
+   "tone": "fast, tense true-crime narration",
+   "key": "SVEDKYŇA"
+  },
+  {
+   "sk": "Chodili si po peniaze za bieleho dňa, pred očami ľudí.",
+   "set": "square",
+   "actors": [
+    {
+     "type": "person",
+     "x": [
+      [
+       0,
+       0.2
+      ],
+      [
+       1,
+       0.5
+      ]
+     ],
+     "y": 0.86,
+     "hair": "bald",
+     "big": 1.35,
+     "top": "#2a2a2e",
+     "skin": "#e9b893",
+     "face": 1,
+     "walk": 1,
+     "sunglasses": true
+    },
+    {
+     "type": "person",
+     "x": 0.8,
+     "y": 0.86,
+     "hair": "short",
+     "hair_col": "#3b2a20",
+     "top": "#7d8a5c",
+     "face": -1,
+     "mood": "scared"
+    },
+    {
+     "type": "person",
+     "x": 0.92,
+     "y": 0.86,
+     "hair": "long",
+     "hair_col": "#8d8d8d",
+     "top": "#9b5b7a",
+     "skin": "#f3cbb0",
+     "face": -1
+    }
+   ],
+   "props": [],
+   "tone": "fast, tense true-crime narration",
+   "key": "ZA BIELEHO DŇA"
+  },
+  {
+   "sk": "A kto nezaplatil, ten podľa nej dopadol zle.",
+   "set": "square",
+   "actors": [
+    {
+     "type": "person",
+     "x": 0.72,
+     "y": 0.86,
+     "hair": "long",
+     "hair_col": "#8d8d8d",
+     "top": "#9b5b7a",
+     "skin": "#f3cbb0",
+     "face": -1,
+     "mood": "sad"
+    }
+   ],
+   "props": [
+    {
+     "type": "window_broken",
+     "x": 0.38,
+     "y": 0.62,
+     "s": 1.0
+    }
+   ],
+   "tone": "fast, tense true-crime narration",
+   "sfx": [
+    [
+     0.1,
+     "glass"
+    ]
+   ]
+  },
+  {
+   "sk": "Tak platíš. Každý mesiac jednu obálku.",
+   "set": "bufet",
+   "actors": [
+    {
+     "type": "person",
+     "x": 0.3,
+     "y": 0.86,
+     "hair": "bald",
+     "big": 1.35,
+     "top": "#2a2a2e",
+     "skin": "#e9b893",
+     "face": 1,
+     "sunglasses": true
+    },
+    {
+     "type": "person",
+     "x": 0.66,
+     "y": 0.86,
+     "hair": "short",
+     "hair_col": "#6b4a2f",
+     "top": "#4f7fa8",
+     "skin": "#f1c7a5",
+     "face": -1,
+     "apron": true,
+     "mood": "sad",
+     "hold": "envelope",
+     "arms": "out",
+     "front": true
+    }
+   ],
+   "props": [],
+   "tone": "fast, tense true-crime narration",
+   "counter": {
+    "label": {
+     "sk": "MESIAC"
+    },
+    "value": [
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      12
+     ]
+    ]
+   },
+   "sfx": [
+    [
+     0.2,
+     "paper"
+    ]
+   ]
+  },
+  {
+   "sk": "Černákova skupina sa stala najobávanejšou na Slovensku.",
+   "set": "square",
+   "actors": [
+    {
+     "type": "person",
+     "x": 0.28,
+     "y": 0.86,
+     "hair": "bald",
+     "big": 1.35,
+     "top": "#2a2a2e",
+     "skin": "#e9b893",
+     "sunglasses": true
+    },
+    {
+     "type": "person",
+     "x": 0.5,
+     "y": 0.86,
+     "hair": "short",
+     "hair_col": "#2b211b",
+     "big": 1.15,
+     "top": "#1f2024",
+     "tie": "#8c1c22",
+     "skin": "#eec09a",
+     "mood": "evil",
+     "sunglasses": true
+    },
+    {
+     "type": "person",
+     "x": 0.72,
+     "y": 0.86,
+     "hair": "bald",
+     "big": 1.35,
+     "top": "#2a2a2e",
+     "skin": "#e9b893",
+     "face": -1,
+     "sunglasses": true
+    }
+   ],
+   "props": [],
+   "tone": "fast, tense true-crime narration",
+   "set_args": {
+    "night": 1.0
+   },
+   "chapter": {
+    "sk": "3. KRÁĽ BYSTRICE"
+   },
+   "key": "NAJOBÁVANEJŠÍ"
+  },
+  {
+   "sk": "Uniesli aj bohatého poľského podnikateľa. Chceli za neho výkupné.",
+   "set": "road",
+   "actors": [],
+   "props": [
+    {
+     "type": "car",
+     "x": [
+      [
+       0,
+       -0.3
+      ],
+      [
+       1,
+       1.3
+      ]
+     ],
+     "y": 0.88,
+     "s": 1.1
+    }
+   ],
+   "tone": "fast, tense true-crime narration",
+   "key": "ÚNOS",
+   "sfx": [
+    [
+     0.0,
+     "car"
+    ]
+   ]
+  },
+  {
+   "sk": "Domov sa už nevrátil.",
+   "set": "road",
+   "actors": [],
+   "props": [],
+   "tone": "grave, short pause after",
+   "key": null
+  },
+  {
+   "sk": "V knihe Černák tvrdí, že podplácali aj niektorých policajtov, prokurátorov a sudcov.",
+   "set": "office",
+   "actors": [
+    {
+     "type": "person",
+     "x": 0.35,
+     "y": 0.86,
+     "hair": "bald",
+     "big": 1.35,
+     "top": "#2a2a2e",
+     "skin": "#e9b893",
+     "face": 1,
+     "hold": "envelope",
+     "arms": "out",
+     "sunglasses": true
+    },
+    {
+     "type": "person",
+     "x": 0.68,
+     "y": 0.86,
+     "hair": "short",
+     "cap": "#2d3e5c",
+     "top": "#2d3e5c",
+     "face": -1
+    }
+   ],
+   "props": [],
+   "tone": "fast, tense true-crime narration",
+   "set_args": {
+    "night": 1.0
+   },
+   "key": "ÚPLATKY",
+   "sfx": [
+    [
+     0.3,
+     "paper"
+    ]
+   ]
+  },
+  {
+   "sk": "Novinárom potom v obleku povedal tú vetu o bossovi podsvetia.",
+   "set": "press",
+   "actors": [
+    {
+     "type": "person",
+     "x": 0.5,
+     "y": 0.86,
+     "hair": "short",
+     "hair_col": "#2b211b",
+     "big": 1.15,
+     "top": "#1f2024",
+     "tie": "#8c1c22",
+     "skin": "#eec09a",
+     "talk": 1,
+     "arms": "talk"
+    }
+   ],
+   "props": [],
+   "tone": "fast, tense true-crime narration",
+   "place": "NOVEMBER 1997",
+   "key": "TLAČOVKA"
+  },
+  {
+   "sk": "A televízia Markíza ukázala video z jeho osláv narodenín.",
+   "set": "room",
+   "actors": [],
+   "props": [
+    {
+     "type": "tv",
+     "x": 0.5,
+     "y": 0.86,
+     "s": 1.2
+    }
+   ],
+   "tone": "fast, tense true-crime narration",
+   "cam": [
+    0.5,
+    0.64,
+    1.7
+   ],
+   "key": "MARKÍZA"
+  },
+  {
+   "sk": "Týždeň pred Vianocami 1997 ho vzali do väzby.",
+   "set": "cell",
+   "actors": [
+    {
+     "type": "person",
+     "x": 0.45,
+     "y": 0.86,
+     "hair": "short",
+     "hair_col": "#2b211b",
+     "big": 1.15,
+     "top": "#1f2024",
+     "tie": "#8c1c22",
+     "skin": "#eec09a",
+     "mood": "angry"
+    }
+   ],
+   "props": [
+    {
+     "type": "bars",
+     "x": 0,
+     "y": 0,
+     "front": true
+    }
+   ],
+   "tone": "fast, tense true-crime narration",
+   "place": "DECEMBER 1997",
+   "chapter": {
+    "sk": "4. PÁD"
+   },
+   "sfx": [
+    [
+     0.05,
+     "clang"
+    ]
+   ]
+  },
+  {
+   "sk": "V roku 2000 dostal pätnásť rokov za vraždu toho Poliaka a za vydieranie.",
+   "set": "court",
+   "actors": [],
+   "props": [
+    {
+     "type": "card",
+     "x": 0.5,
+     "y": 0.62,
+     "s": 1.0,
+     "text": "15",
+     "sub": "ROKOV"
+    }
+   ],
+   "tone": "fast, tense true-crime narration",
+   "cam": [
+    0.5,
+    0.56,
+    1.4
+   ],
+   "place": "SÚD, 2000",
+   "sfx": [
+    [
+     0.5,
+     "gavel"
+    ]
+   ]
+  },
+  {
+   "sk": "A ešte v tom istom roku si podľa súdu z väzenia objednal vraždu podnikateľa, ktorý proti nemu vypovedal.",
+   "set": "cell",
+   "actors": [
+    {
+     "type": "person",
+     "x": 0.45,
+     "y": 0.86,
+     "hair": "short",
+     "hair_col": "#2b211b",
+     "big": 1.15,
+     "top": "#5b6770",
+     "tie": null,
+     "skin": "#eec09a",
+     "mood": "evil",
+     "hold": "envelope",
+     "arms": "out"
+    }
+   ],
+   "props": [
+    {
+     "type": "bars",
+     "x": 0,
+     "y": 0,
+     "front": true
+    }
+   ],
+   "tone": "fast, tense true-crime narration",
+   "key": "Z VÄZENIA"
+  },
+  {
+   "sk": "V roku 2002 ho podmienečne prepustili.",
+   "set": "square",
+   "actors": [
+    {
+     "type": "person",
+     "x": [
+      [
+       0,
+       0.2
+      ],
+      [
+       1,
+       0.5
+      ]
+     ],
+     "y": 0.86,
+     "hair": "short",
+     "hair_col": "#2b211b",
+     "big": 1.15,
+     "top": "#1f2024",
+     "tie": "#8c1c22",
+     "skin": "#eec09a",
+     "face": 1,
+     "walk": 1
+    }
+   ],
+   "props": [],
+   "tone": "fast, tense true-crime narration",
+   "key": "NA SLOBODE",
+   "place": "2002",
+   "sfx": [
+    [
+     0.0,
+     "door"
+    ]
+   ]
+  },
+  {
+   "sk": "No o rok neskôr sa musel vrátiť späť za mreže.",
+   "set": "cell",
+   "actors": [
+    {
+     "type": "person",
+     "x": 0.45,
+     "y": 0.86,
+     "hair": "short",
+     "hair_col": "#2b211b",
+     "big": 1.15,
+     "top": "#1f2024",
+     "tie": "#8c1c22",
+     "skin": "#eec09a",
+     "mood": "sad"
+    }
+   ],
+   "props": [
+    {
+     "type": "bars",
+     "x": 0,
+     "y": 0,
+     "front": true
+    }
+   ],
+   "tone": "fast, tense true-crime narration",
+   "place": "2003",
+   "sfx": [
+    [
+     0.2,
+     "clang"
+    ]
+   ]
+  },
+  {
+   "sk": "V roku 2009 ho súd v Prešove uznal vinným zo šiestich vrážd a z prípravy ďalšej.",
+   "set": "court",
+   "actors": [],
+   "props": [
+    {
+     "type": "headline",
+     "x": 0.5,
+     "y": 0.62,
+     "s": 1.0,
+     "text": "Černák dostal doživotie za šesť vrážd",
+     "src": "SME / TASR, 2009"
+    }
+   ],
+   "tone": "fast, tense true-crime narration",
+   "cam": [
+    0.5,
+    0.56,
+    1.4
+   ],
+   "place": "PREŠOV, 2009",
+   "sfx": [
+    [
+     0.6,
+     "gavel"
+    ]
+   ]
+  },
+  {
+   "sk": "Trest: doživotie.",
+   "set": "court",
+   "actors": [],
+   "props": [
+    {
+     "type": "card",
+     "x": 0.5,
+     "y": 0.62,
+     "s": 1.0,
+     "text": "DOŽIVOTIE",
+     "sub": "2009"
+    }
+   ],
+   "tone": "heavy, short",
+   "cam": [
+    0.5,
+    0.56,
+    1.4
+   ],
+   "sfx": [
+    [
+     0.1,
+     "gavel"
+    ]
+   ]
+  },
+  {
+   "sk": "Ak ťa bavia takéto príbehy z našej histórie, daj odber. Ďalšie už chystáme.",
+   "set": "bufet",
+   "actors": [
+    {
+     "type": "person",
+     "x": 0.5,
+     "y": 0.86,
+     "hair": "short",
+     "hair_col": "#6b4a2f",
+     "top": "#4f7fa8",
+     "skin": "#f1c7a5",
+     "face": 1,
+     "apron": true,
+     "arms": "point"
+    }
+   ],
+   "props": [],
+   "tone": "friendly, quick"
+  },
+  {
+   "sk": "Roky mlčal. Až v roku 2015 prehovoril.",
+   "set": "cell",
+   "actors": [
+    {
+     "type": "person",
+     "x": 0.45,
+     "y": 0.86,
+     "hair": "short",
+     "hair_col": "#6a6a6a",
+     "big": 1.15,
+     "top": "#5b6770",
+     "tie": null,
+     "skin": "#eec09a",
+     "talk": 1
+    }
+   ],
+   "props": [
+    {
+     "type": "bars",
+     "x": 0,
+     "y": 0,
+     "front": true
+    }
+   ],
+   "tone": "fast, tense true-crime narration",
+   "place": "LEOPOLDOV, 2015",
+   "chapter": {
+    "sk": "5. PRIZNANIE"
+   }
+  },
+  {
+   "sk": "Vyšetrovateľom opísal podrobnosti o viac ako tridsiatich šiestich vraždách.",
+   "set": "court",
+   "actors": [],
+   "props": [
+    {
+     "type": "card",
+     "x": 0.5,
+     "y": 0.62,
+     "s": 1.0,
+     "text": "36+",
+     "sub": "VRÁŽD"
+    }
+   ],
+   "tone": "fast, tense true-crime narration",
+   "cam": [
+    0.5,
+    0.56,
+    1.4
+   ]
+  },
+  {
+   "sk": "A v roku 2020 sa priznal k šestnástim skutkom. Z toho štrnásť vrážd.",
+   "set": "cell",
+   "actors": [],
+   "props": [
+    {
+     "type": "card",
+     "x": 0.5,
+     "y": 0.62,
+     "s": 1.0,
+     "text": "14",
+     "sub": "VRÁŽD"
+    }
+   ],
+   "tone": "slow, heavy",
+   "cam": [
+    0.5,
+    0.56,
+    1.4
+   ],
+   "place": "2020",
+   "twist": true,
+   "sfx": [
+    [
+     0.0,
+     "hit"
+    ]
+   ]
+  },
+  {
+   "sk": "V roku 2024 vznikol o jeho živote film Miki.",
+   "set": "room",
+   "actors": [],
+   "props": [
+    {
+     "type": "tv",
+     "x": 0.5,
+     "y": 0.86,
+     "s": 1.2
+    }
+   ],
+   "tone": "fast, tense true-crime narration",
+   "cam": [
+    0.5,
+    0.64,
+    1.7
+   ],
+   "key": "FILM MIKI"
+  },
+  {
+   "sk": "Tento mesiac oslávil šesťdesiatku. Za mrežami.",
+   "set": "cell",
+   "actors": [
+    {
+     "type": "person",
+     "x": 0.45,
+     "y": 0.86,
+     "hair": "short",
+     "hair_col": "#b0b0b0",
+     "big": 1.15,
+     "top": "#5b6770",
+     "tie": null,
+     "skin": "#eec09a",
+     "mood": "sad"
+    }
+   ],
+   "props": [
+    {
+     "type": "bars",
+     "x": 0,
+     "y": 0,
+     "front": true
+    }
+   ],
+   "tone": "fast, tense true-crime narration",
+   "key": "60 ROKOV",
+   "chapter": {
+    "sk": "6. SLOBODA?"
+   }
+  },
+  {
+   "sk": "Po dvadsiatich piatich rokoch môže doživotne odsúdený žiadať o prepustenie.",
+   "set": "court",
+   "actors": [],
+   "props": [
+    {
+     "type": "card",
+     "x": 0.5,
+     "y": 0.62,
+     "s": 1.0,
+     "text": "25",
+     "sub": "ROKOV"
+    }
+   ],
+   "tone": "fast, tense true-crime narration",
+   "cam": [
+    0.5,
+    0.56,
+    1.4
+   ]
+  },
+  {
+   "sk": "V septembri 2025 mu to súd zamietol.",
+   "set": "court",
+   "actors": [],
+   "props": [
+    {
+     "type": "card",
+     "x": 0.5,
+     "y": 0.62,
+     "s": 1.0,
+     "text": "NIE",
+     "sub": "SEPTEMBER 2025"
+    }
+   ],
+   "tone": "fast, tense true-crime narration",
+   "cam": [
+    0.5,
+    0.56,
+    1.4
+   ],
+   "sfx": [
+    [
+     0.4,
+     "gavel"
+    ]
+   ]
+  },
+  {
+   "sk": "V máji 2026 vyšší súd toto rozhodnutie zrušil. Rozhoduje sa odznova.",
+   "set": "court",
+   "actors": [],
+   "props": [
+    {
+     "type": "card",
+     "x": 0.5,
+     "y": 0.62,
+     "s": 1.0,
+     "text": "?",
+     "sub": "MÁJ 2026"
+    }
+   ],
+   "tone": "fast, tense true-crime narration",
+   "cam": [
+    0.5,
+    0.56,
+    1.4
+   ]
+  },
+  {
+   "sk": "Keby ho pustili, bol by prvý doživotne odsúdený na Slovensku, ktorý sa dostane na slobodu.",
+   "set": "square",
+   "actors": [
+    {
+     "type": "person",
+     "x": [
+      [
+       0,
+       0.2
+      ],
+      [
+       1,
+       0.45
+      ]
+     ],
+     "y": 0.86,
+     "hair": "short",
+     "hair_col": "#9a9a9a",
+     "big": 1.15,
+     "top": "#5b6770",
+     "tie": null,
+     "skin": "#eec09a",
+     "face": 1,
+     "walk": 1
+    }
+   ],
+   "props": [],
+   "tone": "fast, tense true-crime narration",
+   "key": "PRVÝ?"
+  }
+ ],
+ "cover": {
+  "sk": "14 vrážd|a teraz|chce von"
+ },
+ "reflection": [
+  {
+   "sk": "Mafia nikdy nepredávala ochranu. Predávala strach."
+  }
+ ],
+ "question": {
+  "sk": "Mal by Černák dostať druhú šancu? Napíš to do komentárov."
+ },
+ "title": {
+  "sk": "Černák: šofér autobusu, ktorý sa priznal k 14 vraždám"
+ },
+ "description": {
+  "sk": "Ako sa šofér autobusu z Telgártu stal najobávanejším bossom 90. rokov? Fakty zo súdov a tlače, a k tomu otázka: čo keby si vtedy mal v Bystrici bufet ty?\n\n{CHAPTERS}\n\nZdroje:\n• SME / The Slovak Spectator: rozsudok 10. 11. 2009 (šesť vrážd, doživotie), potvrdený 22. 9. 2010\n• The Slovak Spectator, 11. 8. 2020: priznanie k 16 skutkom, z toho 14 vraždám\n• Startitup: svedectvo pamätníčky o výpalnom v Banskej Bystrici; životopis M. Černáka\n• Noviny.sk (TV JOJ): objednávka vraždy podnikateľa z väzenia podľa rozsudku\n• TASR / Denník N / STVR: konanie o podmienečnom prepustení (2025, 2026)\nScény označené HYPOTÉZA sú vymyslené (čo keby si tam bol ty). Scény FAKT vychádzajú zo súdnych rozhodnutí a tlače. Postavy sú kreslené, nejde o podobizne skutočných ľudí.\n\n#cernak #mafia #slovensko #90teroky #pribeh"
+ },
+ "social": {
+  "sk": "Šofér autobusu, ktorý sa priznal k 14 vraždám 😶 Celý príbeh Mikuláša Černáka. Mal by dostať druhú šancu? 👇\n\n#cernak #mafia #slovensko #pribeh #90teroky"
+ },
+ "hashtags": {
+  "sk": "#cernak #mafia #slovensko #90teroky #pribeh"
+ }
+}

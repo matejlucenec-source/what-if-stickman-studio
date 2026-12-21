@@ -28,7 +28,7 @@ SOURCES_EN = """Sources: SME / The Slovak Spectator (life sentence 10 Nov 2009, 
 Scenes marked WHAT IF are imagined; FACT scenes come from court rulings and the press. Characters are cartoons, not likenesses of real people."""
 
 # ------------------------------------------------------------------ SHORT (9:16, SK + EN)
-short = dict(slug='cernak_bufet', thumb='short_a', langs=['sk', 'en'], style='crime', music='Uprising', music_level=[0.32, 0.15], cover_scene=5, cover_u=0.5,
+short = dict(slug='cernak_bufet', thumb='short_a', langs=['sk'], whip=True, style='crime', music='Uprising', music_level=[0.32, 0.15], cover_scene=5, cover_u=0.5,
   cover={'sk': '„pred nami.“|zaplatíš?', 'en': '"from us."|do you pay?'},
   cover_frame=dict(sk='', en='', set='bufet', actors=[thug(0.42, face=1, s=1.25, sunglasses=True, chain=True, talk=0.4, hold='envelope', arms='out'), ty(0.82, face=-1, apron=True, mood='scared')]),
   scenes=[
@@ -158,6 +158,7 @@ long = dict(slug='cernak_dlhe', thumb='long_b', langs=['sk'], fmt='long', style=
   social={'sk': 'Šofér autobusu, ktorý sa priznal k 14 vraždám 😶 Celý príbeh Mikuláša Černáka. Mal by dostať druhú šancu? 👇\n\n#cernak #mafia #slovensko #pribeh #90teroky'},
   hashtags={'sk': '#cernak #mafia #slovensko #90teroky #pribeh'})
 
-for name, st in (('01_cernak_short.json', short), ('02_cernak_long.json', long)):
+if __name__ == "__main__":
+  for name, st in (("01_cernak_short.json", short), ("02_cernak_long.json", long)):
     json.dump(st, open(os.path.join(HERE, name), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     print(name, len(st['scenes']), 'scenes', sum(len(s['sk'].split()) for s in st['scenes']), 'SK words')

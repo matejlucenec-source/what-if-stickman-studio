@@ -2,9 +2,9 @@
  "slug": "cernak_bufet",
  "thumb": "short_a",
  "langs": [
-  "sk",
-  "en"
+  "sk"
  ],
+ "whip": true,
  "style": "crime",
  "music": "Uprising",
  "music_level": [
