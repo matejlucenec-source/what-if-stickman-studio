@@ -117,6 +117,17 @@ for me in M0:
         if any(k in n for k in ('thigh', 'shin', 'leg', 'hips', 'pelvis')): return 1
         return 0
     vp = [part(v) for v in me.data.vertices]
+    # remove the bald mannequin skull: the photo face is the head
+    bm = bmesh.new(); bm.from_mesh(me.data); bm.verts.ensure_lookup_table()
+    dl = layer = bm.verts.layers.deform.active
+    kill = []
+    for v in bm.verts:
+        g = v[dl] if dl else {}
+        if g:
+            gi, w = max(g.items(), key=lambda t: t[1])
+            if 'head' in gname.get(gi, '') and w > 0.5: kill.append(v)
+    bmesh.ops.delete(bm, geom=kill, context='VERTS'); bm.to_mesh(me.data); bm.free()
+    vp = [part(v) for v in me.data.vertices]
     me.data.materials.clear()
     for k in range(4): me.data.materials.append(mat(f'base{k}', (0.5, 0.5, 0.5)))
     for poly in me.data.polygons:
