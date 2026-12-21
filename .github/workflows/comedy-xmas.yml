@@ -1,0 +1,109 @@
+name: PANZERTAPE PAPA ep1 Weihnachten (plan A)
+on:
+  workflow_dispatch:
+    inputs:
+      mode: {description: "stills or video", required: true, default: stills}
+      stills: {description: "frames for stills mode", required: false, default: "30,180,300,400,540,700,880,980"}
+permissions: {contents: write, actions: read}
+env:
+  SETUP: |
+    sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libegl1 libgl1-mesa-dri libxi6 libxkbcommon0 libsm6 libxrender1 xvfb fonts-dejavu-core >/dev/null
+jobs:
+  prep:
+    runs-on: ubuntu-latest
+    defaults: {run: {working-directory: comedy}}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+          pip install -q edge-tts
+          python3 xmas_prep.py prep
+          ls -la prep
+        env: {GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}"}
+      - uses: actions/upload-artifact@v4
+        with: {name: prep, path: comedy/prep, retention-days: 1}
+  render:
+    needs: prep
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        shot: ${{ fromJSON(github.event.inputs.mode == 'video' && '[1,2,3,4,5,6,7,8]' || '[0]') }}
+    defaults: {run: {working-directory: comedy}}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache/restore@v4
+        with: {path: comedy/dl, key: blender-425-ual1}
+      - uses: actions/cache/restore@v4
+        with: {path: comedy/dlmh, key: mh-system-assets-1}
+      - uses: actions/download-artifact@v4
+        with: {name: prep, path: comedy/prep}
+      - name: Install
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq libegl1 libgl1-mesa-dri libxi6 libxkbcommon0 libsm6 libxrender1 xvfb >/dev/null
+          tar xJf dl/blender.tar.xz && mv blender-4.2.5-linux-x64 bl && mkdir -p assets && (cd assets && unzip -q ../dl/ual.zip)
+          git clone -q --depth 1 https://github.com/makehumancommunity/mpfb2 /tmp/mpfb2
+          (cd /tmp/mpfb2/src && zip -qr /tmp/mpfb.zip mpfb)
+          bl/blender -b --command extension install-file -r user_default -e /tmp/mpfb.zip
+          git clone -q --depth 1 --filter=blob:none --sparse https://github.com/una-dinosauria/cmu-mocap /tmp/cmu
+          (cd /tmp/cmu && git sparse-checkout set data/082)
+          mkdir -p bvh && cp /tmp/cmu/data/0*/*.bvh bvh/
+          python3 -c "
+          import json,urllib.request
+          f=json.load(urllib.request.urlopen(urllib.request.Request('https://api.polyhaven.com/files/lythwood_room',headers={'User-Agent':'n'})))
+          urllib.request.urlretrieve(f['hdri']['1k']['hdr']['url'],'room.hdr')"
+      - name: Render
+        run: |
+          if [ "${{ matrix.shot }}" = "0" ]; then export STILLS="${{ github.event.inputs.stills }}"; else export SHOT=${{ matrix.shot }}; fi
+          xvfb-run -a bl/blender -b -P xmas.py -- dlmh/sys.zip bvh room.hdr rv prep 2>&1 | grep -E "FAIL|Error|error|Traceback|File |XMAS OK|line [0-9]" | cut -c1-400 | tail -30
+          ls rv | wc -l
+      - uses: actions/upload-artifact@v4
+        with: {name: "frames-${{ matrix.shot }}", path: comedy/rv, retention-days: 1}
+  assemble:
+    needs: render
+    if: always()
+    runs-on: ubuntu-latest
+    defaults: {run: {working-directory: comedy}}
+    env:
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {pattern: "frames-*", path: comedy/rv, merge-multiple: true}
+      - uses: actions/download-artifact@v4
+        with: {name: prep, path: comedy/prep}
+      - name: Stills to branch preview-xmas
+        if: github.event.inputs.mode != 'video'
+        run: |
+          mkdir -p pv && cp rv/still_* pv/ && cp prep/lines.json pv/
+          cd pv && git init -q && git checkout -q -b preview-xmas && git add . && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm pv && git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" preview-xmas
+      - name: Video
+        if: github.event.inputs.mode == 'video'
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core >/dev/null
+          ls rv | wc -l
+          N=$(ls rv/f_*.jpg | wc -l); DUR=$(python3 -c "print($N/24)")
+          python3 xmas_mix.py prep mix.wav $DUR
+          python3 - <<'P'
+          import json, subprocess, textwrap
+          L = json.load(open('prep/lines.json'))
+          F = '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'
+          dt = []
+          open('title.txt', 'w').write('WEIHNACHTEN\nBEI KLAUS')
+          dt.append(f"drawtext=fontfile={F}:textfile=title.txt:fontsize=86:line_spacing=10:fontcolor=white:borderw=7:bordercolor=black:x=(w-tw)/2:y=h*0.17:enable='between(t,0,3.6)'")
+          for i, l in enumerate(L):
+              open(f'c{i}.txt', 'w').write(textwrap.fill(l['text'], 22))
+              dt.append(f"drawtext=fontfile={F}:textfile=c{i}.txt:fontsize=62:line_spacing=10:fontcolor=white:borderw=6:bordercolor=black:x=(w-tw)/2:y=h*0.62:enable='between(t,{l['t']},{l['t'] + l['dur'] + 0.35})'")
+          subprocess.check_call(['ffmpeg', '-v', 'error', '-y', '-framerate', '24', '-pattern_type', 'glob', '-i', 'rv/f_*.jpg', '-i', 'mix.wav',
+                                 '-vf', 'scale=1080:1920:flags=lanczos,' + ','.join(dt), '-c:v', 'libx264', '-crf', '20', '-pix_fmt', 'yuv420p',
+                                 '-c:a', 'aac', '-b:a', '160k', '-shortest', 'klaus_ep1.mp4'])
+          P
+          ls -la klaus_ep1.mp4
+          curl -sS -F chat_id=$TELEGRAM_CHAT_ID -F supports_streaming=true -F video=@klaus_ep1.mp4 -F caption="PANZERTAPE PAPA – Weihnachten bei Klaus" https://api.telegram.org/bot$TELEGRAM_BOT_TOKEN/sendVideo | head -c 200; echo
+          mkdir -p pv && for f in 30 180 300 400 540 700 880 980; do cp rv/f_$(printf %04d $f).jpg pv/ 2>/dev/null || true; done
+          cd pv && git init -q && git checkout -q -b preview-xmas && git add . && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm pv && git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" preview-xmas
+      - uses: actions/upload-artifact@v4
+        if: github.event.inputs.mode == 'video'
+        with: {name: klaus_ep1, path: comedy/klaus_ep1.mp4, retention-days: 2}
