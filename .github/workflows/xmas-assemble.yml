@@ -32,11 +32,13 @@ jobs:
           L = json.load(open('prep/lines.json'))
           F = '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'
           dt = []
-          open('title.txt', 'w').write('WEIHNACHTEN\nBEI KLAUS')
-          dt.append(f"drawtext=fontfile={F}:textfile=title.txt:fontsize=86:line_spacing=10:fontcolor=white:borderw=7:bordercolor=black:x=(w-tw)/2:y=h*0.17:enable='between(t,0,3.6)'")
+          for j, tl in enumerate(('WEIHNACHTEN', 'BEI KLAUS')):
+              open(f'title{j}.txt', 'w').write(tl)
+              dt.append(f"drawtext=fontfile={F}:textfile=title{j}.txt:fontsize=96:fontcolor=white:borderw=8:bordercolor=black:x=(w-tw)/2:y=h*0.15+{j * 115}:enable='between(t,0,3.6)'")
           for i, l in enumerate(L):
-              open(f'c{i}.txt', 'w').write(textwrap.fill(l['text'], 22))
-              dt.append(f"drawtext=fontfile={F}:textfile=c{i}.txt:fontsize=62:line_spacing=10:fontcolor=white:borderw=6:bordercolor=black:x=(w-tw)/2:y=h*0.62:enable='between(t,{l['t']},{l['t'] + l['dur'] + 0.35})'")
+              for j, tl in enumerate(textwrap.wrap(l['text'], 20)):
+                  open(f'c{i}_{j}.txt', 'w').write(tl)
+                  dt.append(f"drawtext=fontfile={F}:textfile=c{i}_{j}.txt:fontsize=72:fontcolor=white:borderw=7:bordercolor=black:x=(w-tw)/2:y=h*0.62+{j * 88}:enable='between(t,{l['t']},{l['t'] + l['dur'] + 0.35})'")
           subprocess.check_call(['ffmpeg', '-v', 'error', '-y', '-framerate', '24', '-pattern_type', 'glob', '-i', 'rv/f_*.jpg', '-i', 'mix.wav',
                                  '-vf', 'scale=1080:1920:flags=lanczos,' + ','.join(dt), '-c:v', 'libx264', '-crf', '20', '-pix_fmt', 'yuv420p',
                                  '-c:a', 'aac', '-b:a', '160k', '-shortest', 'klaus_ep1.mp4'])

@@ -219,12 +219,14 @@ for i, (dx, dy, s, col) in enumerate(((0.45, -0.25, 0.28, (0.7, 0.05, 0.08)), (-
 
 
 def tree_ang(f):
-    if f <= 40:
-        return -8 - 17 * (f / 40) ** 2
+    if f <= 30:
+        return -10 - 24 * (f / 30) ** 2
+    if f <= 36:
+        return -34 + 3 * math.sin((f - 30) / 6 * math.pi)
     if f <= 100:
-        return -25
+        return -34
     if f <= 112:
-        return ease(-25, 0, (f - 100) / 12)
+        return ease(-34, 0, (f - 100) / 12)
     if f <= 876:
         return 0
     if f <= 892:
@@ -244,7 +246,7 @@ def trunk_pt(f, r, side=0.0):
 
 
 # tape: tree to the back wall (S2, grows while Klaus wraps) and door -> tree (planted, pulls the tree in S7)
-WRAP = [((TP.x - 0.06, TP.y - 0.05, h), (TP.x - 0.55, BACK - 0.03, h + 0.12), (130 + 22 * i, 148 + 22 * i)) for i, h in enumerate((0.75, 1.15, 1.55))]
+WRAP = [((TP.x + 0.42 - 0.08 * i, TP.y - 0.42 + 0.06 * i, h - 0.08), (TP.x - 0.75, BACK - 0.03, h + 0.1), (130 + 22 * i, 148 + 22 * i)) for i, h in enumerate((0.75, 1.1, 1.45))]
 wall_strips = [strip(a, b, 0.06, grow=g) for a, b, g in WRAP]
 vis(wall_strips, [(130, 880)])
 pull = strip((DOOR_X1 - 0.05, BACK - 0.04, 1.45), (TP.x + 0.08, TP.y + 0.0, 1.35), 0.055, name='pull')
@@ -356,7 +358,7 @@ def kpos(base, deg, fwd=0.0, right=0.0, z=0.0):
     return Vector((base[0], base[1], 0)) + f * fwd + r * right + Vector((0, 0, z))
 
 
-keys = [(f, trunk_pt(f, 1.25, -0.05)) for f in range(24, 113, 2)]
+keys = [(f, trunk_pt(f, 1.15, -0.05)) for f in range(18, 113, 2)]
 keys += [(116, None)]
 for (a, b, (g0, g1)) in WRAP:
     a, b = Vector(a), Vector(b)
@@ -410,18 +412,18 @@ print('IKDEBUG hand', tuple(round(v, 2) for v in _h), 'target', tuple(round(v, 2
       'cons', [(c.type, round(c.influence, 2)) for c in prig.pose.bones['LeftForeArm'].constraints], 'iksolver', prig.pose.ik_solver)
 
 # ---------------------------------------------------------------- cameras
-CAMS = {1: ((0.3, -1.3, 1.5), (-0.3, 1.8, 1.2), 26), 2: ((-1.0, 0.35, 1.45), (-0.25, 2.05, 1.2), 28),
-        3: ((0.4, -2.7, 1.55), (-0.6, 0.9, 1.0), 22), 4: ((1.55, -1.0, 1.55), (1.55, 0.75, 1.0), 24),
-        5: ((0.7, -1.25, 1.45), (0.15, 0.45, 1.05), 30), 6: ((1.45, -0.2, 1.55), (2.25, 0.55, 1.42), 40),
-        7: ((0.7, -2.3, 1.5), (1.3, 1.6, 1.05), 22), 8: ((2.6, 1.05, 0.85), (2.25, 2.0, 0.2), 30)}
+CAMS = {1: ((-0.15, 0.15, 1.45), (-0.3, 1.9, 1.15), 26), 2: ((-0.55, 0.3, 1.45), (-0.2, 2.0, 1.15), 24),
+        3: ((0.4, -2.7, 1.55), (-0.6, 0.9, 1.0), 22), 4: ((1.85, -0.75, 1.55), (1.75, 0.65, 1.12), 22),
+        5: ((0.7, -1.25, 1.45), (0.15, 0.45, 1.05), 30), 6: ((1.45, -0.2, 1.6), (2.25, 0.55, 1.58), 40),
+        7: ((1.15, -0.45, 1.5), (1.15, 2.0, 1.05), 22), 8: ((2.6, 1.05, 0.85), (2.25, 2.0, 0.2), 30)}
 cams = {}
 for k, (p, look, lens) in CAMS.items():
     bpy.ops.object.camera_add(location=p); c = bpy.context.object; c.name = 'cam%d' % k
     c.rotation_euler = (Vector(look) - Vector(p)).to_track_quat('-Z', 'Y').to_euler(); c.data.lens = lens
     cams[k] = c
     sc.timeline_markers.new('S%d' % k, frame=SHOTS[k][0]).camera = c
-c6 = cams[6].data; c6.lens = 40; c6.keyframe_insert('lens', frame=640); c6.lens = 75; c6.keyframe_insert('lens', frame=730)
-c1 = cams[1]; c1.location = (0.3, -1.3, 1.5); c1.keyframe_insert('location', frame=1); c1.location = (0.15, -0.95, 1.45); c1.keyframe_insert('location', frame=96)
+c6 = cams[6].data; c6.lens = 40; c6.keyframe_insert('lens', frame=640); c6.lens = 58; c6.keyframe_insert('lens', frame=730)
+c1 = cams[1]; c1.location = (-0.15, 0.15, 1.45); c1.keyframe_insert('location', frame=1); c1.location = (-0.2, 0.45, 1.42); c1.keyframe_insert('location', frame=96)
 
 sc.render.engine = 'CYCLES'; sc.cycles.samples = int(os.environ.get('SPP', '12')); sc.cycles.use_denoising = True
 sc.cycles.denoiser = 'OPENIMAGEDENOISE'
