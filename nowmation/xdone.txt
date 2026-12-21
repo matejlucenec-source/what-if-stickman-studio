@@ -2,3 +2,4 @@ sauna_90_degrees
 reheated_rice
 steel_ship_floats
 car_in_sun
+chimney_draft
