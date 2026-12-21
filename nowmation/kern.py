@@ -707,3 +707,40 @@ def recorder(cr, x, y, s=1.0, **k):
 
 SETS.update({'village': bg_village, 'garage': bg_garage, 'forest': bg_forest, 'gym': bg_gym, 'office': bg_office, 'road': bg_road})
 PROPS.update({'recorder': recorder})
+
+
+def linecard(cr, x, y, s=1.0, mark=None, **k):
+    """Asch experiment card: one line on the left, three lines A B C on the right; mark = 'A'/'B'/'C' circles an answer"""
+    cr.save(); cr.translate(x, y); cr.scale(s, s)
+    cr.rectangle(-430, -300, 860, 420); fill_ol(cr, '#f6f2e6', 8)
+    cr.move_to(-30, -280); cr.line_to(-30, 100); cr.set_source_rgba(0, 0, 0, 0.25); cr.set_line_width(4); cr.stroke()
+    def ln(xx, h): cr.rectangle(xx - 10, 60 - h, 20, h); cr.set_source_rgb(*OUT); cr.fill()
+    ln(-230, 230)
+    cr.select_font_face('Poppins', cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD); cr.set_font_size(56)
+    for i, (lab, h) in enumerate((('A', 150), ('B', 230), ('C', 300))):
+        xx = 80 + i * 120; ln(xx, h); cr.move_to(xx - 18, 110); cr.set_source_rgb(*OUT); cr.show_text(lab)
+        if mark == lab:
+            cr.arc(xx, 90, 48, 0, 2 * math.pi); cr.set_source_rgb(0.85, 0.1, 0.1); cr.set_line_width(8); cr.stroke()
+    cr.restore()
+
+
+def bubble_txt(cr, x, y, s=1.0, text='', **k):
+    """a speech bubble with one short word (an answer said out loud)"""
+    cr.save(); cr.translate(x, y); cr.scale(s, s)
+    cr.select_font_face('Poppins', cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD); cr.set_font_size(80)
+    e = cr.text_extents(text); w = e[2] + 80
+    cr.rectangle(-w / 2, -150, w, 130); fill_ol(cr, '#ffffff', 6)
+    cr.move_to(-20, -22); cr.line_to(0, 20); cr.line_to(20, -22); cr.close_path(); fill_ol(cr, '#ffffff', 6)
+    cr.rectangle(-w / 2 + 3, -28, w - 6, 10); cr.set_source_rgb(1, 1, 1); cr.fill()
+    cr.move_to(-e[2] / 2 - e[0], -60); cr.set_source_rgb(*OUT); cr.show_text(text)
+    cr.restore()
+
+
+def bg_classroom(cr, t, night=0.0):
+    cr.rectangle(0, 0, W, H); cr.set_source_rgba(*hx('#e3dccb')); cr.fill()
+    cr.rectangle(W * 0.06, H * 0.12, W * 0.88, H * 0.3); fill_ol(cr, '#2f4a3c', 10)                    # blackboard
+    for i in range(5): cr.move_to(W * (0.12 + i * 0.15), H * (0.2 + 0.03 * (i % 2))); cr.line_to(W * (0.2 + i * 0.15), H * (0.2 + 0.03 * (i % 2))); cr.set_source_rgba(1, 1, 1, 0.35); cr.set_line_width(6); cr.stroke()
+    cr.rectangle(0, H * 0.72, W, H); cr.set_source_rgba(*hx('#8a6a48')); cr.fill()
+    cr.rectangle(0, H * 0.66, W, H * 0.07); fill_ol(cr, '#6b4a2c', 8)                                   # long table
+SETS['classroom'] = bg_classroom
+PROPS.update({'linecard': linecard, 'bubble_txt': bubble_txt})
