@@ -132,6 +132,67 @@ def animate(dst, clip, f0, n, out0, origin, face_deg, walk=False, speed=0.0):
         bpy.data.objects.remove(src)
 
 
+def stand(dst, n, out0, origin, face_deg, look_deg=0.0, seed=0.0):
+    """Natural standing: arms hanging, straight legs, breathing, small weight shift and head turns."""
+    sc = bpy.context.scene
+    dw = dst.matrix_world
+    yawq = Quaternion((0, 0, 1), math.radians(face_deg + 90))
+    fwd = Vector((math.cos(math.radians(face_deg)), math.sin(math.radians(face_deg)), 0))
+    side = fwd.cross(Vector((0, 0, 1)))  # character's right
+
+    def setw(name, q, loc=None):
+        pb = dst.pose.bones[name]
+        cur = dw @ pb.matrix
+        m = Matrix.Translation(loc if loc is not None else cur.translation) @ q.to_matrix().to_4x4()
+        pb.matrix = dw.inverted() @ m
+        bpy.context.view_layer.update()
+
+    def rest(name):
+        return (dw @ dst.data.bones[name].matrix_local).to_quaternion()
+
+    def aim(name, v):
+        db = dst.data.bones[name]
+        dv = yawq @ (dw.to_3x3() @ (db.tail_local - db.head_local))
+        setw(name, dv.rotation_difference(v) @ yawq @ rest(name))
+
+    hz = (dw @ dst.data.bones['Hips'].head_local).z
+    for i in range(n):
+        t = (out0 + i) / FPS + seed
+        for pb in dst.pose.bones:
+            pb.rotation_quaternion = (1, 0, 0, 0)
+        if 'Hips' in dst.pose.bones:
+            dst.pose.bones['Hips'].location = (0, 0, 0)
+        bpy.context.view_layer.update()
+        sway = 0.012 * math.sin(t * 0.7)
+        setw('Hips', yawq @ rest('Hips'), Vector((origin[0], origin[1], hz)) + side * sway)
+        for nm in ('LowerBack', 'Spine', 'Spine1'):
+            if nm in dst.pose.bones:
+                db = dst.data.bones[nm]
+                up = Vector((0, 0, 1)) + fwd * (0.03 * math.sin(t * 1.6)) - side * sway * 0.8
+                dv = yawq @ (dw.to_3x3() @ (db.tail_local - db.head_local))
+                setw(nm, dv.rotation_difference(up) @ yawq @ rest(nm))
+        for sd, sg in (('Left', -1), ('Right', 1)):
+            aim(sd + 'Arm', side * (0.16 * sg) + fwd * 0.04 + Vector((0, 0, -1)))
+            aim(sd + 'ForeArm', side * (0.07 * sg) + fwd * (0.22 + 0.02 * math.sin(t * 1.6)) + Vector((0, 0, -1)))
+        for sd in ('Left', 'Right'):
+            aim(sd + 'UpLeg', Vector((0, 0, -1)) + side * (0.05 if sd == 'Right' else -0.05))
+            aim(sd + 'Leg', Vector((0, 0, -1)))
+        hq = Quaternion((0, 0, 1), math.radians(look_deg + 7 * math.sin(t * 0.45)))
+        for nm in ('Neck', 'Head'):
+            if nm in dst.pose.bones:
+                db = dst.data.bones[nm]
+                dv = yawq @ (dw.to_3x3() @ (db.tail_local - db.head_local))
+                setw(nm, hq @ dv.rotation_difference(Vector((0, 0, 1)) + fwd * 0.05) @ yawq @ rest(nm))
+        feet = [x for x in ('LeftToeBase', 'RightToeBase', 'LeftFoot', 'RightFoot') if x in dst.pose.bones]
+        mz = min(min((dw @ dst.pose.bones[x].head).z, (dw @ dst.pose.bones[x].tail).z) for x in feet)
+        hp = dst.pose.bones['Hips']; m = dw @ hp.matrix; m.translation.z -= mz - 0.035
+        hp.matrix = dw.inverted() @ m
+        bpy.context.view_layer.update()
+        for pb in dst.pose.bones:
+            pb.keyframe_insert('rotation_quaternion', frame=out0 + i)
+        hp.keyframe_insert('location', frame=out0 + i)
+
+
 def cam(name, pos, look, lens):
     bpy.ops.object.camera_add(location=pos); c = bpy.context.object; c.name = name
     c.rotation_euler = (Vector(look) - Vector(pos)).to_track_quat('-Z', 'Y').to_euler(); c.data.lens = lens
@@ -186,13 +247,13 @@ for r in (prig, mrig):
         pb.rotation_mode = 'QUATERNION'
 
 A, B = 132, 132  # shot lengths in frames (5.5 s each)
-# shot A: Papa stands calmly next to his taped TV, Mama walks in, stops and talks
-animate(prig, 'ual:Idle_Loop', 1, A, 1, (0.45, 0.9), -100)
-animate(mrig, 'ual:Walk_Loop', 1, 40, 1, (-2.2, 0.5), 0, speed=1.1)
-animate(mrig, 'ual:Idle_Talking_Loop', 1, A - 40, 41, (-2.2 + 1.1 * 40 / FPS, 0.5), -40)
-# shot B: Papa explains his genius (talking idle), Mama listens in the background
-animate(prig, 'ual:Idle_Talking_Loop', 30, B, A + 1, (0.45, 0.9), -110)
-animate(mrig, 'ual:Idle_Loop', 30, B, A + 1, (-0.4, 0.7), -50)
+# shot A: Papa stands proudly next to his taped TV, Mama walks in (real walk mocap), stops and talks (real conversation mocap)
+stand(prig, A, 1, (0.45, 0.9), -100, look_deg=-25)
+animate(mrig, '82_08.bvh', 400, 44, 1, (-2.3, 0.5), 0, walk=True)
+animate(mrig, '18_08.bvh', 300, A - 44, 45, (-0.95, 0.5), -40)
+# shot B: Papa explains his genius (real conversation gestures), Mama stands and listens
+animate(prig, '19_08.bvh', 300, B, A + 1, (0.45, 0.9), -110)
+stand(mrig, B, A + 1, (-0.4, 0.7), -50, look_deg=20, seed=3)
 
 # faces: expression unit targets (MakeHuman, CC0) keyed over time; mouth flaps while talking
 from bl_ext.user_default.mpfb.services import TargetService, LocationService

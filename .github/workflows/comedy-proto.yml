@@ -37,7 +37,7 @@ jobs:
           (cd /tmp/mpfb2/src && zip -qr /tmp/mpfb.zip mpfb)
           bl/blender -b --command extension install-file -r user_default -e /tmp/mpfb.zip
           git clone -q --depth 1 --filter=blob:none --sparse https://github.com/una-dinosauria/cmu-mocap /tmp/cmu
-          (cd /tmp/cmu && git sparse-checkout set data/018 data/019 data/077 data/082)
+          (cd /tmp/cmu && git sparse-checkout set data/018 data/019 data/082)
           mkdir -p bvh && cp /tmp/cmu/data/0*/*.bvh bvh/
           python3 - <<'P'
           import json, urllib.request, os
