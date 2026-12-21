@@ -53,14 +53,14 @@ def gemini(text, who):
     body = {'contents': [{'parts': [{'text': style + '\n\n' + text}]}], 'generationConfig': {'responseModalities': ['AUDIO'],
             'speechConfig': {'voiceConfig': {'prebuiltVoiceConfig': {'voiceName': voice}}}}}
     for model in ('gemini-2.5-flash-preview-tts', 'gemini-2.5-pro-preview-tts'):
-        for k in range(3):
+        for k in range(5):
             try:
                 req = urllib.request.Request(f'https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent',
                                              json.dumps(body).encode(), {'Content-Type': 'application/json', 'x-goog-api-key': key})
                 r = json.load(urllib.request.urlopen(req, timeout=200))
                 return base64.b64decode(r['candidates'][0]['content']['parts'][0]['inlineData']['data'])
             except urllib.error.HTTPError as e:
-                print('gemini', model, e.code); time.sleep(25 if e.code in (429, 503) else 3)
+                print('gemini', model, e.code); time.sleep(65 if e.code in (429, 503) else 3)
                 if e.code == 404:
                     break
             except Exception as e:
@@ -70,6 +70,8 @@ def gemini(text, who):
 
 out = []
 for i, (who, text, t) in enumerate(LINES):
+    if i:
+        time.sleep(22)  # free tier: a few requests per minute
     w = f'{OUT}/line{i}.wav'
     pcm = gemini(text, who) if key else None
     if pcm:

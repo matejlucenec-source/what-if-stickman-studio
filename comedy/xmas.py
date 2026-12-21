@@ -331,7 +331,12 @@ M.stand(mrig, 1015 - 624, 625, P1, -10, look_deg=40, seed=8)
 # ---------------------------------------------------------------- hands: IK to things (catch the tree, tape, thumbs up, gift, handle)
 def ik(rig, side, keys, name):
     tgt = bpy.data.objects.new('ik_' + name, None); sc.collection.objects.link(tgt)
+    for b in (side + 'Arm', side + 'ForeArm'):
+        pb = rig.pose.bones[b]
+        pb.lock_ik_x = pb.lock_ik_y = pb.lock_ik_z = False; pb.ik_stretch = 0.0
+        pb.use_ik_limit_x = pb.use_ik_limit_y = pb.use_ik_limit_z = False
     c = rig.pose.bones[side + 'ForeArm'].constraints.new('IK'); c.target = tgt; c.chain_count = 2
+    c.use_tail = True; c.use_stretch = False
     c.influence = 0; c.keyframe_insert('influence', frame=0)
     on = False
     for f, p in keys:
@@ -399,11 +404,16 @@ try:
 except Exception as e:
     print('FACE FAIL', e)
 
+sc.frame_set(60); bpy.context.view_layer.update()
+_h = prig.matrix_world @ prig.pose.bones['LeftForeArm'].tail
+print('IKDEBUG hand', tuple(round(v, 2) for v in _h), 'target', tuple(round(v, 2) for v in bpy.data.objects['ik_kl'].matrix_world.translation),
+      'cons', [(c.type, round(c.influence, 2)) for c in prig.pose.bones['LeftForeArm'].constraints], 'iksolver', prig.pose.ik_solver)
+
 # ---------------------------------------------------------------- cameras
-CAMS = {1: ((0.35, -1.6, 1.45), (-0.4, 1.8, 1.15), 26), 2: ((-1.0, 0.35, 1.45), (-0.25, 2.05, 1.2), 28),
-        3: ((0.4, -2.7, 1.55), (-0.6, 0.9, 1.0), 22), 4: ((1.25, -0.55, 1.4), (1.0, 0.8, 0.85), 30),
+CAMS = {1: ((0.3, -1.3, 1.5), (-0.3, 1.8, 1.2), 26), 2: ((-1.0, 0.35, 1.45), (-0.25, 2.05, 1.2), 28),
+        3: ((0.4, -2.7, 1.55), (-0.6, 0.9, 1.0), 22), 4: ((1.55, -1.0, 1.55), (1.55, 0.75, 1.0), 24),
         5: ((0.7, -1.25, 1.45), (0.15, 0.45, 1.05), 30), 6: ((1.45, -0.2, 1.55), (2.25, 0.55, 1.42), 40),
-        7: ((0.7, -2.3, 1.5), (1.3, 1.6, 1.05), 22), 8: ((3.0, 1.0, 0.5), (2.2, 2.0, 0.25), 28)}
+        7: ((0.7, -2.3, 1.5), (1.3, 1.6, 1.05), 22), 8: ((2.35, 0.75, 0.55), (2.15, 2.0, 0.22), 30)}
 cams = {}
 for k, (p, look, lens) in CAMS.items():
     bpy.ops.object.camera_add(location=p); c = bpy.context.object; c.name = 'cam%d' % k
@@ -411,7 +421,7 @@ for k, (p, look, lens) in CAMS.items():
     cams[k] = c
     sc.timeline_markers.new('S%d' % k, frame=SHOTS[k][0]).camera = c
 c6 = cams[6].data; c6.lens = 40; c6.keyframe_insert('lens', frame=640); c6.lens = 75; c6.keyframe_insert('lens', frame=730)
-c1 = cams[1]; c1.location = (0.35, -1.6, 1.45); c1.keyframe_insert('location', frame=1); c1.location = (0.2, -1.2, 1.42); c1.keyframe_insert('location', frame=96)
+c1 = cams[1]; c1.location = (0.3, -1.3, 1.5); c1.keyframe_insert('location', frame=1); c1.location = (0.15, -0.95, 1.45); c1.keyframe_insert('location', frame=96)
 
 sc.render.engine = 'CYCLES'; sc.cycles.samples = int(os.environ.get('SPP', '12')); sc.cycles.use_denoising = True
 sc.cycles.denoiser = 'OPENIMAGEDENOISE'
