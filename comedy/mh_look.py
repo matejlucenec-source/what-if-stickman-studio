@@ -37,7 +37,7 @@ def human(gender, age, weight, muscle, clothes, hair, skinkeys):
     m = TargetService.get_default_macro_info_dict()
     m['gender'], m['age'], m['weight'], m['muscle'] = gender, age, weight, muscle
     b = HumanService.create_human(macro_detail_dict=m)
-    rig = HumanService.add_builtin_rig(b, 'standard.cmu_mb')
+    rig = HumanService.add_builtin_rig(b, 'cmu_mb')
     sk = pick('skins', *skinkeys, ext='mhmat')
     if sk:
         try:
