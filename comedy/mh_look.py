@@ -3,7 +3,7 @@
 Run: blender -b -P mh_look.py -- <assets_zip> <bvh_dir> <hdri.hdr> <out_dir>
 """
 import bpy, sys, os, math, zipfile, addon_utils
-from mathutils import Vector
+from mathutils import Vector, Matrix
 
 ZIP, BVH, HDRI, OUT = sys.argv[sys.argv.index('--') + 1:][:4]
 os.makedirs(OUT, exist_ok=True)
@@ -35,6 +35,7 @@ def pick(sub, *keys, ext='mhclo'):
 
 def human(gender, age, weight, muscle, clothes, hair, skinkeys):
     m = TargetService.get_default_macro_info_dict()
+    print('MACRO', m)
     m['gender'], m['age'], m['weight'], m['muscle'] = gender, age, weight, muscle
     b = HumanService.create_human(macro_detail_dict=m)
     rig = HumanService.add_builtin_rig(b, 'cmu_mb')
@@ -45,7 +46,7 @@ def human(gender, age, weight, muscle, clothes, hair, skinkeys):
         except Exception as e:
             print('SKIN FAIL', e)
     for sub, keys, typ in (('eyes', ('brown', 'blue', ''), 'Eyes'), ('eyebrows', ('eyebrow001', ''), 'Eyebrows'),
-                           ('eyelashes', ('', ), 'Eyelashes'), ('hair', hair, 'Hair')) + tuple(('clothes', (c,), 'Clothes') for c in clothes):
+                           ('eyelashes', ('', ), 'Eyelashes'), ('hair', hair, 'Hair'), ('clothes', ('shoes02', 'shoes'), 'Clothes')) + tuple(('clothes', (c,), 'Clothes') for c in clothes):
         f = pick(sub, *keys)
         if f:
             try:
@@ -55,27 +56,65 @@ def human(gender, age, weight, muscle, clothes, hair, skinkeys):
     return b, rig
 
 
-def mocap(rig, bvh, frame):
+def load_bvh(bvh):
     bpy.ops.object.select_all(action='DESELECT')
-    bpy.ops.import_anim.bvh(filepath=bvh, axis_forward='Y', axis_up='Z', rotate_mode='XYZ')
+    bpy.ops.import_anim.bvh(filepath=bvh, axis_forward='-Z', axis_up='Y', rotate_mode='QUATERNION')
     src = bpy.context.object
-    bpy.context.view_layer.objects.active = src
-    bpy.ops.object.mode_set(mode='EDIT'); rolls = {b.name: b.roll for b in src.data.edit_bones}
-    bpy.ops.object.mode_set(mode='OBJECT')
-    bpy.context.view_layer.objects.active = rig; rig.select_set(True)
-    bpy.ops.object.mode_set(mode='EDIT')
-    for b in rig.data.edit_bones:
-        if b.name in rolls:
-            b.roll = rolls[b.name]
-    bpy.ops.object.mode_set(mode='OBJECT')
+    src.hide_render = True
+    return src
+
+
+def order(arm):
+    out = []
+    def rec(b):
+        out.append(b.name)
+        for c in b.children:
+            rec(c)
+    for b in arm.data.bones:
+        if b.parent is None:
+            rec(b)
+    return out
+
+
+def retarget(src, dst, frame, yaw=0.0, key=False):
+    """World-space retarget: dst bone world rot = src pose world rot * (src rest^-1 * dst rest)."""
+    sc = bpy.context.scene
+    src.rotation_euler = (0, 0, math.radians(yaw))
+    sc.frame_set(frame); bpy.context.view_layer.update()
+    sw, dw = src.matrix_world, dst.matrix_world
+    s_h = (sw @ src.data.bones['Hips'].matrix_local).translation.z
+    d_h = (dw @ dst.data.bones['Hips'].matrix_local).translation.z
+    k = d_h / max(s_h, 1e-4)
+    if not hasattr(dst, '_s0'):
+        pass
+    for name in order(dst):
+        sn = name if name in src.pose.bones else name.replace('Finger1', 'Index1')
+        if sn not in src.pose.bones:
+            continue
+        spb, dpb = src.pose.bones[sn], dst.pose.bones[name]
+        r_sp = (sw @ spb.matrix).to_quaternion()
+        r_sr = (sw @ src.data.bones[sn].matrix_local).to_quaternion()
+        r_dr = (dw @ dst.data.bones[name].matrix_local).to_quaternion()
+        r = r_sp @ (r_sr.inverted() @ r_dr)
+        cur = dw @ dpb.matrix
+        loc = cur.translation
+        if name == 'Hips':
+            sp = (sw @ spb.matrix).translation
+            loc = Vector((dw.translation.x, dw.translation.y, sp.z * k))
+        m = Matrix.Translation(loc) @ r.to_matrix().to_4x4()
+        dpb.matrix = dw.inverted() @ m
+        bpy.context.view_layer.update()
+        if key:
+            dpb.keyframe_insert('rotation_quaternion', frame=frame)
+            if name == 'Hips':
+                dpb.keyframe_insert('location', frame=frame)
+
+
+def mocap(rig, bvh, frame, yaw=0.0):
     for pb in rig.pose.bones:
-        n = pb.name.replace('Finger1', 'Index1') if pb.name not in src.pose.bones else pb.name
-        if n in src.pose.bones:
-            c = pb.constraints.new('COPY_ROTATION')
-            c.target, c.subtarget = src, n
-            c.owner_space = c.target_space = 'LOCAL'
-    src.hide_render = True; src.hide_viewport = True
-    bpy.context.scene.frame_set(frame)
+        pb.rotation_mode = 'QUATERNION'
+    src = load_bvh(bvh)
+    retarget(src, rig, frame, yaw)
     return src
 
 
@@ -115,16 +154,15 @@ bpy.ops.wm.read_factory_settings(use_empty=True)
 addon_utils.enable('bl_ext.user_default.mpfb', default_set=True)
 addon_utils.enable('io_anim_bvh', default_set=True)
 world()
-papa, prig = human(1.0, 0.75, 0.75, 0.5, ['worksuit', 'casualsuit'], ('short02', 'short'), ('middleage_caucasian_male', 'caucasian_male', 'male'))
-prig.location = (0.3, 0, 0); prig.rotation_euler[2] = math.radians(-20)
-mocap(prig, BVH + '/13_14.bvh', 300)
+papa, prig = human(1.0, 0.9, 0.9, 0.4, ['worksuit'], ('short02', 'short'), ('middleage_caucasian_male', 'caucasian_male', 'male'))
+prig.location = (0.35, 0.2, 0)
+mocap(prig, BVH + '/13_14.bvh', 300, yaw=-20)
 tape_roll(prig)
-mama, mrig = human(0.0, 0.7, 0.6, 0.5, ['casualsuit'], ('bob', 'long', ''), ('middleage_caucasian_female', 'caucasian_female', 'female'))
-mrig.location = (-0.6, 0.6, 0); mrig.rotation_euler[2] = math.radians(25)
-mocap(mrig, BVH + '/13_04.bvh', 400)
-cam((0, -3.2, 1.45), (-0.1, 0, 1.0), 32)
+mama, mrig = human(0.0, 0.85, 0.7, 0.5, ['female_casualsuit02', 'casualsuit'], ('bob02', 'bob', ''), ('middleage_caucasian_female', 'caucasian_female', 'female'))
+mrig.location = (-0.55, 0.7, 0)
+mocap(mrig, BVH + '/14_04.bvh', 300, yaw=25)
+cam((0, -3.0, 1.45), (-0.1, 0.3, 1.0), 32)
 render('mh_01')
-bpy.context.scene.frame_set(900)
-cam((0.6, -1.4, 1.6), (0.3, 0, 1.45), 45)
+cam((0.55, -1.2, 1.62), (0.35, 0.2, 1.5), 50)
 render('mh_02_closeup')
 print('MH OK')
