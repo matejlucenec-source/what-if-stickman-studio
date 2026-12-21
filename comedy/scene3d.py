@@ -43,7 +43,7 @@ for i in range(16):
 win = box('window', (1.6, -0.01, 1.85), (1.2, 0.02, 0.9), (0.12, 0.16, 0.3)); win.parent = pivot; win.location = (1.6, -0.012, 1.85)
 for dx, dz, sx, sz in ((0, 0.47, 1.3, 0.06), (0, -0.47, 1.3, 0.06), (0.62, 0, 0.06, 1.0), (-0.62, 0, 0.06, 1.0), (0, 0, 0.04, 0.9)):
     f_ = box('wframe', (0, 0, 0), (sx, 0.04, sz), (0.95, 0.95, 0.92)); f_.parent = pivot; f_.location = (1.6 + dx, -0.03, 1.85 + dz)
-box('leftwall', (-3.2, 0, 1.5), (0.1, 8, 3.0), (0.74, 0.66, 0.5))
+box('ceiling', (0, 0, 3.02), (6.4, 8, 0.05), (0.9, 0.88, 0.8)); box('leftwall', (-3.2, 0, 1.5), (0.1, 8, 3.0), (0.74, 0.66, 0.5))
 box('rightwall_a', (3.2, -1.6, 1.5), (0.1, 4.8, 3.0), (0.74, 0.66, 0.5)); box('rightwall_b', (3.2, 1.75, 1.5), (0.1, 0.5, 3.0), (0.74, 0.66, 0.5))
 box('rightwall_top', (3.2, 0.9, 2.6), (0.1, 1.2, 0.8), (0.74, 0.66, 0.5)); box('doorframe', (3.17, 0.9, 1.1), (0.06, 1.3, 2.2), (0.95, 0.95, 0.92))
 box('hall', (4.5, 0.9, 1.1), (0.1, 1.4, 2.2), (0.55, 0.5, 0.42))
@@ -57,7 +57,7 @@ for i in range(5):
 box('sofa_seat', (-0.5, -0.65, 0.22), (1.0, 0.8, 0.44), (0.35, 0.42, 0.3)); box('sofa_back', (-0.5, -0.25, 0.55), (1.0, 0.2, 0.9), (0.32, 0.38, 0.27))
 box('sofa_armL', (-1.05, -0.65, 0.35), (0.14, 0.8, 0.7), (0.32, 0.38, 0.27)); box('sofa_armR', (0.05, -0.65, 0.35), (0.14, 0.8, 0.7), (0.32, 0.38, 0.27))
 SOFA = [o for o in bpy.data.objects if o.name.startswith('sofa')]
-lampb = cyl('lamp_pole', (2.35, 0.2, 0.9), 0.025, 1.8, (0.2, 0.2, 0.2)); cyl('lamp_shade', (2.35, 0.2, 1.85), 0.28, 0.35, (0.95, 0.85, 0.6), 20, 0.16)
+lampb = cyl('lamp_pole', (2.7, 1.55, 0.9), 0.025, 1.8, (0.2, 0.2, 0.2)); cyl('lamp_shade', (2.7, 1.55, 1.85), 0.28, 0.35, (0.95, 0.85, 0.6), 20, 0.16)
 box('tvtable', (-2.6, -1.2, 0.3), (0.5, 1.2, 0.6), (0.3, 0.2, 0.12)); box('tv', (-2.55, -1.2, 0.9), (0.12, 1.1, 0.65), (0.05, 0.05, 0.06))
 for i, c in enumerate([(0.75, 0.1, 0.1), (0.1, 0.4, 0.7), (0.85, 0.7, 0.1)]): box(f'gift{i}', (-0.9 + i * 0.35, 1.5 - i * 0.1, 0.12), (0.28, 0.28, 0.24), c)
 # Christmas tree (pivot at the base, falls toward the camera)
@@ -154,14 +154,14 @@ for name, look in EP['cast'].items():
         mw = roll.matrix_world.copy(); roll.parent = arm; roll.parent_type = 'BONE'; roll.parent_bone = hand; roll.matrix_world = mw
         bpy.ops.mesh.primitive_ico_sphere_add(radius=0.24, subdivisions=2); ball = bpy.context.object; ball.data.materials.append(TAPE)
         chest = bone(arm, 'spine.003') or bone(arm, 'spine'); pc = arm.pose.bones[chest]
-        ball.matrix_world = Matrix.Translation(arm.matrix_world @ pc.head + Vector((0, -0.32, -0.05)))
+        ball.matrix_world = Matrix.Translation(arm.matrix_world @ pc.head + Vector((0, -0.34, -0.3)))
         mw = ball.matrix_world.copy(); ball.parent = arm; ball.parent_type = 'BONE'; ball.parent_bone = chest; ball.matrix_world = mw
         CH['ball'] = ball
     phone = None
     if name == 'lea':
         lh = bone(arm, 'hand', 'l') or bone(arm, 'hand'); pl_ = arm.pose.bones[lh]
         phone = box('phone', (0, 0, 0), (0.08, 0.015, 0.15), (0.05, 0.05, 0.07))
-        phone.matrix_world = Matrix.Translation(arm.matrix_world @ pl_.tail); mw = phone.matrix_world.copy()
+        phone.matrix_world = Matrix.Translation(arm.matrix_world @ pl_.tail) @ Matrix.Diagonal((0.04, 0.008, 0.075, 1)); mw = phone.matrix_world.copy()
         phone.parent = arm; phone.parent_type = 'BONE'; phone.parent_bone = lh; phone.matrix_world = mw
     CH[name] = dict(arm=arm, roll=roll, phone=phone)
 for o in [A0] + M0: o.hide_render = True; o.location.z = -50

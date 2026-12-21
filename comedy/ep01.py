@@ -25,7 +25,7 @@ S6_TAPE = [[(-2.3, 1.3, 1.7), WALL_PT(-2.6, 2.4), 0.06], [(-0.8, 1.3, 1.4), WALL
            [(-2.0, 1.2, 1.0), (-2.9, 1.0, 0.0), 0.06], [(-1.1, 1.2, 1.0), (-0.3, 1.0, 0.0), 0.06], [WALL_PT(-2.9, 2.6), WALL_PT(-0.2, 2.6), 0.06]]
 S7_TAPE = [[(-1.95, 1.05, 1.05), (-1.8, 1.25, 1.2), 0.04], [(-1.2, 1.05, 0.9), (-1.35, 1.25, 1.05), 0.04], [(-1.6, 1.0, 1.45), (-1.5, 1.2, 1.55), 0.04]]
 S8_TAPE = [[(1.0, 1.95, 1.4), (2.2, 1.95, 2.3), 0.07], [(1.0, 1.95, 2.3), (2.2, 1.95, 1.4), 0.07],             # X on the window
-           [(2.35, 0.2, 2.95), (2.35, 0.2, 1.85), 0.05], [(2.2, 0.2, 2.9), (2.5, 0.2, 1.9), 0.05]]          # the lamp taped to the ceiling
+           [(2.7, 1.55, 2.98), (2.7, 1.55, 1.95), 0.05], [(2.55, 1.5, 2.98), (2.85, 1.45, 1.95), 0.05]]          # the lamp taped to the ceiling
 
 SHOTS = [
  dict(id='s1', cam=C_WIDE, tree='falls', chars={'jens': dict(pos=(0.3, 0.2), rot=0, act='Idle_Loop'), 'sabine': dict(pos=(1.3, 0.7), rot=-20, act='Idle_Loop'),
@@ -33,16 +33,16 @@ SHOTS = [
       lines=[L('sabine', 'Jens. Der Baum.', 'Jano. Stromček.', 0.5)]),
  dict(id='s2', cam=close(0.3, 0.2, 1.62, -0.25), tree='down', chars={'jens': dict(pos=(0.3, 0.2), rot=0, act='Idle_Talking_Loop', tape_hand=True)},
       sfx=[[0.75, 'rip']], lines=[L('jens', 'Kein Problem.', 'Žiadny problém.', 0.7)]),
- dict(id='s3', insert=True, cam=dict(loc=(-1.0, -0.2, 1.0), at=(-1.55, 1.45, 0.85), lens=40), tree='up', min=3.4,
-      chars={'jens': dict(pos=(-1.25, 0.75), rot=150, act='Interact', tape_hand=True)}, tape=S3_TAPE, sfx=[[0.1, 'rip'], [0.42, 'rip'], [0.72, 'rip']], lines=[]),
+ dict(id='s3', insert=True, cam=dict(loc=(-2.05, 0.2, 1.05), at=(-1.4, 1.5, 0.85), lens=32), tree='up', min=3.4,
+      chars={'jens': dict(pos=(-0.85, 1.3), rot=-90, act='Interact', tape_hand=True)}, tape=S3_TAPE, sfx=[[0.1, 'rip'], [0.42, 'rip'], [0.72, 'rip']], lines=[]),
  dict(id='s4', cam=med(-0.5, -0.6, 1.2), tree='up', chars={'lea': dict(pos=(-0.5, -0.6), rot=0, act='Sitting_Talking_Loop', sit=True, phone=True)},
       lines=[L('lea', 'Papa. Das ist eine Wand.', 'Oci. To je stena.')]),
  dict(id='s5', cam=close(-0.6, 0.6, 1.62, 0.2), tree='up', chars={'jens': dict(pos=(-0.6, 0.6), rot=-10, act='Idle_Talking_Loop', tape_hand=True)},
       lines=[L('jens', 'Jetzt ist es ein Ständer.', 'Teraz je to stojan.', 0.8)]),
  dict(id='s6', cam=C_WIDE, tree='up', min=3.6, chars={'jens': dict(pos=(-1.2, 0.6), rot=160, act='Interact', tape_hand=True), 'sabine': dict(pos=(1.3, 0.7), rot=-20, act='Idle_Talking_Loop')},
       tape=S6_TAPE, sfx=[[0.05, 'rip'], [0.22, 'rip'], [0.4, 'rip'], [0.58, 'rip'], [0.76, 'rip']], lines=[L('sabine', 'Und die Kugeln?', 'A gule?', 0.4)]),
- dict(id='s7', insert=True, cam=dict(loc=(-1.0, 0.1, 1.35), at=(-1.6, 1.2, 1.2), lens=45), tree='up', min=2.6, baubles=True,
-      chars={'jens': dict(pos=(-1.2, 0.55), rot=160, act='Interact', tape_hand=True)}, tape=S7_TAPE, sfx=[[0.12, 'rip'], [0.45, 'rip'], [0.75, 'rip']], lines=[]),
+ dict(id='s7', insert=True, cam=dict(loc=(-2.1, 0.25, 1.4), at=(-1.45, 1.4, 1.15), lens=34), tree='up', min=2.6, baubles=True,
+      chars={'jens': dict(pos=(-0.85, 1.3), rot=-90, act='Interact', tape_hand=True)}, tape=S7_TAPE, sfx=[[0.12, 'rip'], [0.45, 'rip'], [0.75, 'rip']], lines=[]),
  dict(id='s8', cam=dict(loc=(0.6, -4.6, 1.4), at=(0.0, 0.8, 1.3), lens=22), tree='up', baubles=True, min=3.0,
       chars={'jens': dict(pos=(0.0, 0.1), rot=0, act='Idle_Talking_Loop', tape_hand=True), 'sabine': dict(pos=(1.3, 0.7), rot=-25, act='Idle_Loop'),
              'lea': dict(pos=(-0.5, -0.8), rot=15, act='Sitting_Idle_Loop', sit=True, phone=True)},
