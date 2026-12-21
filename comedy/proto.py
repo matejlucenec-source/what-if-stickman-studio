@@ -11,11 +11,12 @@ FPS, SRC_FPS = 24, 120
 STEP = SRC_FPS // FPS
 
 
-UALMAP = {'Hips': 'pelvis', 'LowerBack': 'spine_01', 'Spine': 'spine_02', 'Spine1': 'spine_03', 'Neck': 'neck_01', 'Head': 'head'}
+UALMAP = {'Hips': 'def-hips', 'LowerBack': 'def-spine.001', 'Spine': 'def-spine.002', 'Spine1': 'def-spine.003',
+          'Neck': 'def-neck', 'Head': 'def-head'}
 for side, sd in (('Left', 'l'), ('Right', 'r')):
-    UALMAP.update({side + 'Shoulder': 'clavicle_' + sd, side + 'Arm': 'upperarm_' + sd, side + 'ForeArm': 'lowerarm_' + sd,
-                   side + 'Hand': 'hand_' + sd, side + 'UpLeg': 'thigh_' + sd, side + 'Leg': 'calf_' + sd,
-                   side + 'Foot': 'foot_' + sd, side + 'ToeBase': 'ball_' + sd})
+    UALMAP.update({side + 'Shoulder': 'def-shoulder.' + sd, side + 'Arm': 'def-upper_arm.' + sd, side + 'ForeArm': 'def-forearm.' + sd,
+                   side + 'Hand': 'def-hand.' + sd, side + 'UpLeg': 'def-thigh.' + sd, side + 'Leg': 'def-shin.' + sd,
+                   side + 'Foot': 'def-foot.' + sd, side + 'ToeBase': 'def-toe.' + sd})
 UAL = [None]
 
 
@@ -33,7 +34,7 @@ def ual_src():
             for fc in act.fcurves:
                 if not fc.modifiers:
                     fc.modifiers.new('CYCLES')
-        print('UAL bones', [b.name for b in arm.data.bones][:30])
+        print('UAL bones', [b.name for b in arm.data.bones if 'f_' not in b.name])
         print('UAL acts', sorted(a.name for a in bpy.data.actions)[:80])
         UAL[0] = arm
     return UAL[0]
