@@ -82,9 +82,10 @@ def retarget(src, dst, frame, yaw=0.0, key=False):
     src.rotation_euler = (0, 0, math.radians(yaw))
     sc.frame_set(frame); bpy.context.view_layer.update()
     sw, dw = src.matrix_world, dst.matrix_world
-    s_h = (sw @ src.data.bones['Hips'].matrix_local).translation.z
-    d_h = (dw @ dst.data.bones['Hips'].matrix_local).translation.z
-    k = d_h / max(s_h, 1e-4)
+    def leg(arm, w):
+        return sum(((w @ arm.data.bones[n].tail_local) - (w @ arm.data.bones[n].head_local)).length for n in ('LeftUpLeg', 'LeftLeg'))
+    k = leg(dst, dw) / max(leg(src, sw), 1e-4)
+    print('RETARGET k', round(k, 4), 'src hips z', round((sw @ src.pose.bones['Hips'].matrix).translation.z, 3))
     if not hasattr(dst, '_s0'):
         pass
     for name in order(dst):
