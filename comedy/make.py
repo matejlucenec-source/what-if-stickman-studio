@@ -9,6 +9,10 @@ os.makedirs(OUT, exist_ok=True); LANGS = ['de', 'sk']
 
 def tts(text, voice, pitch, rate, path):
     if os.path.exists(path): return
+    if os.environ.get('FAKE'):
+        a = (np.sin(np.arange(int(len(text) * 0.06 * SR)) * 0.05) * 3000).astype(np.int16)
+        with wave.open(path, 'w') as w: w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes(a.tobytes())
+        return
     import edge_tts
     mp3 = path[:-4] + '.mp3'
     async def go(): await edge_tts.Communicate(text, voice, rate=rate, pitch=pitch).save(mp3)
@@ -43,7 +47,12 @@ print('total', round(TOTAL, 1), 's')
 # ---------------- Blender
 bl = os.environ.get('BLENDER', os.path.join(HERE, 'bl', 'blender'))
 cmd = [bl, '-b', '-P', os.path.join(HERE, 'scene3d.py'), '--', sys.argv[1], os.path.join(OUT, 'timeline.json'), os.path.join(OUT, 'frames')] + (['still'] if STILL else [])
-r = subprocess.run(cmd, capture_output=True, text=True); print(r.stdout[-1500:], r.stderr[-1500:])
+if os.environ.get('FAKE'):
+    for sh in EP['shots']:
+        d = os.path.join(OUT, 'frames', sh['id']); os.makedirs(d, exist_ok=True)
+        for f in range(frames[sh['id']]): Image.new('RGB', (1080, 1920), (90, 60, 40)).save(os.path.join(d, f'{f:05d}.jpg'))
+else:
+    r = subprocess.run(cmd, capture_output=True, text=True); print(r.stdout[-1500:], r.stderr[-1500:])
 if STILL:
     ims = [Image.open(sorted(glob.glob(os.path.join(OUT, 'frames', s['id'], '*.jpg')))[0]) for s in EP['shots']]
     sheet = Image.new('RGB', (270 * 8, 480 * 2))
@@ -114,12 +123,12 @@ for L in LANGS:
     ass = os.path.join(OUT, f'cap_{L}.ass')
     with open(ass, 'w', encoding='utf-8') as fo:
         fo.write('[Script Info]\nScriptType: v4.00+\nPlayResX: 1080\nPlayResY: 1920\n\n[V4+ Styles]\nFormat: Name, Fontname, Fontsize, PrimaryColour, OutlineColour, BackColour, Bold, Italic, '
-                 'BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV\nStyle: C,DejaVu Sans,64,&H00FFFFFF,&H00000000,&H64000000,1,0,1,5,2,2,90,90,560\n\n'
+                 'BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV\nStyle: C,DejaVu Sans,78,&H00FFFFFF,&H00000000,&H64000000,1,0,1,5,2,2,90,90,560\n\n'
                  '[Events]\nFormat: Layer, Start, End, Style, Text\n')
         for a_, b_, txt in caps[L]: fo.write(f'Dialogue: 0,{ass_time(a_)},{ass_time(b_)},C,{txt}\n')
     final = os.path.join(OUT, f"{EP['slug']}_{L}.mp4")
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', os.path.join(OUT, 'pic.mp4'), '-loop', '1', '-t', str(END), '-i', os.path.join(OUT, f'end_{L}.jpg'), '-i', wp,
-                    '-filter_complex', f"[0:v]ass={ass}[v0];[1:v]scale=1080:1920,setsar=1,fps={FPS}[v1];[v0][v1]concat=n=2:v=1[v]",
+                    '-filter_complex', f"[0:v]ass={ass},format=yuv420p,setsar=1[v0];[1:v]scale=1080:1920,setsar=1,fps={FPS},format=yuv420p[v1];[v0][v1]concat=n=2:v=1[v]",
                     '-map', '[v]', '-map', '2:a', '-c:v', 'libx264', '-crf', '20', '-preset', 'veryfast', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '160k', '-shortest', final], check=True)
     # cover: the wide shot full of tape + the series name
     sh8 = sorted(glob.glob(os.path.join(OUT, 'frames', 's8', '*.jpg'))); cov = Image.open(sh8[len(sh8) // 2]).convert('RGB'); d = ImageDraw.Draw(cov)
