@@ -1,6 +1,16 @@
 """Prep for xmas.py: Poly Haven textures/models + the voice lines (Gemini TTS, deadpan; edge-tts fallback)."""
 import json, os, sys, urllib.request, base64, subprocess, time, asyncio
 OUT = sys.argv[1]; os.makedirs(OUT + '/ph', exist_ok=True)
+if '--squeeze' in sys.argv:  # reuse earlier voice lines: only shorten long pauses inside them
+    L = json.load(open(OUT + '/lines.json'))
+    for l in L:
+        w = OUT + '/' + l['file']
+        subprocess.check_call(['ffmpeg', '-v', 'error', '-y', '-i', w, '-af', 'silenceremove=stop_periods=-1:stop_duration=0.45:stop_threshold=-42dB', w + '.s.wav'])
+        os.replace(w + '.s.wav', w)
+        l['dur'] = float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', w]))
+        print('LINE', l['who'], round(l['dur'], 2), l['text'])
+    json.dump(L, open(OUT + '/lines.json', 'w'), ensure_ascii=False, indent=1)
+    sys.exit(0)
 H = {'User-Agent': 'nowmation'}
 get = lambda u: json.load(urllib.request.urlopen(urllib.request.Request(u, headers=H), timeout=60))
 dl = lambda u, p: urllib.request.urlretrieve(u, p)
@@ -60,7 +70,11 @@ def gemini(text, who):
                 r = json.load(urllib.request.urlopen(req, timeout=200))
                 return base64.b64decode(r['candidates'][0]['content']['parts'][0]['inlineData']['data'])
             except urllib.error.HTTPError as e:
-                print('gemini', model, e.code); time.sleep(65 if e.code in (429, 503) else 3)
+                msg = e.read().decode('utf8', 'ignore')
+                print('gemini', model, e.code, msg[:160].replace('\n', ' '))
+                if 'PerDay' in msg or 'per day' in msg.lower():
+                    break
+                time.sleep(65 if e.code in (429, 503) else 3)
                 if e.code == 404:
                     break
             except Exception as e:

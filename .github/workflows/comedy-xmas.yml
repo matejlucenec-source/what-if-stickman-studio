@@ -4,6 +4,7 @@ on:
     inputs:
       mode: {description: "stills or video", required: true, default: stills}
       stills: {description: "frames for stills mode", required: false, default: "30,180,300,400,540,700,880,980"}
+      reuse_run: {description: "take voice + assets from this earlier run id (saves the Gemini quota)", required: false, default: ""}
 permissions: {contents: write, actions: read}
 env:
   SETUP: |
@@ -14,10 +15,13 @@ jobs:
     defaults: {run: {working-directory: comedy}}
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        if: github.event.inputs.reuse_run != ''
+        with: {name: prep, run-id: "${{ github.event.inputs.reuse_run }}", github-token: "${{ github.token }}", path: comedy/prep}
       - run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
           pip install -q edge-tts
-          python3 xmas_prep.py prep
+          if [ -f prep/lines.json ]; then python3 xmas_prep.py prep --squeeze; else python3 xmas_prep.py prep; fi
           ls -la prep
         env: {GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}"}
       - uses: actions/upload-artifact@v4
