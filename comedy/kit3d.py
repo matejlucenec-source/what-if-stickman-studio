@@ -72,11 +72,11 @@ def load(path, pos=(0, 0, 0), rot=0, h=None, w=None):
 
 def person(file, pos, rot, anim, frame=10, h=1.78):
     old = set(bpy.data.actions)
-    root, objs = load(CHAR + '/' + file, pos, rot, h=h)
+    root, objs = load(CHAR + '/' + file, pos, rot + 180, h=h)
     arm = [o for o in objs if o.type == 'ARMATURE'][0]
     new = [a for a in bpy.data.actions if a not in old] or list(bpy.data.actions)
     print('ACTIONS', [a.name for a in new][:30])
-    key = lambda a: a.name.split('|')[-1].split('_Armature')[0].split('.')[0].lower()
+    key = lambda a: a.name.split('|')[-1].split('.')[0].replace('_CharacterArmature', '').lower()
     act = [a for a in new if key(a) == anim.lower()] or [a for a in new if anim.lower() in a.name.lower()] or new
     if arm.animation_data is None:
         arm.animation_data_create()
@@ -84,7 +84,31 @@ def person(file, pos, rot, anim, frame=10, h=1.78):
         arm.animation_data.nla_tracks.remove(t)
     arm.animation_data.action = act[0]
     bpy.context.scene.frame_set(frame)
+    bpy.context.view_layer.update()
+    dg = bpy.context.evaluated_depsgraph_get(); mz = 1e9
+    for o in objs:
+        if o.type == 'MESH':
+            oe = o.evaluated_get(dg); me = oe.to_mesh()
+            mz = min([mz] + [(oe.matrix_world @ v.co).z for v in me.vertices]); oe.to_mesh_clear()
+    root.location.z -= mz - pos[2]
+    bpy.context.view_layer.update()
     return root, arm
+
+
+def hand(arm, side='R'):
+    names = [b.name for b in arm.pose.bones]
+    for k in ('Wrist', 'Hand', 'Palm', 'Fist', 'LowerArm'):
+        c = [n for n in names if k.lower() in n.lower() and (n.endswith('.' + side) or n.endswith('_' + side) or side + '_' in n)]
+        if c:
+            pb = arm.pose.bones[c[0]]
+            return arm.matrix_world @ pb.tail
+    print('BONES', names)
+    return arm.matrix_world.translation + Vector((0, 0, 1.0))
+
+
+def front(objs):
+    lo, hi = bbox(objs)
+    return lo, hi
 
 
 TAPE = None
@@ -122,10 +146,10 @@ def room(wall=(0.78, 0.72, 0.52), floor=(0.45, 0.30, 0.18)):
     o.data.materials.append(m)
 
 
-def light(sun=3.0, area=300, apos=(0, -1, 2.6)):
+def light(sun=2.5, area=120, apos=(0, -1, 2.6)):
     w = bpy.data.worlds.new('w'); bpy.context.scene.world = w
     w.use_nodes = True; w.node_tree.nodes['Background'].inputs[0].default_value = (0.6, 0.65, 0.75, 1)
-    w.node_tree.nodes['Background'].inputs[1].default_value = 0.6
+    w.node_tree.nodes['Background'].inputs[1].default_value = 0.45
     bpy.ops.object.light_add(type='SUN', rotation=(math.radians(50), math.radians(10), math.radians(30)))
     bpy.context.object.data.energy = sun
     bpy.ops.object.light_add(type='AREA', location=apos)
@@ -150,7 +174,11 @@ def render(name):
         s.render.engine = 'BLENDER_WORKBENCH'
     s.render.resolution_x, s.render.resolution_y = 1080, 1920
     s.render.resolution_percentage = 50
-    s.view_settings.view_transform = 'Standard'
+    s.view_settings.view_transform = 'AgX'
+    try:
+        s.view_settings.look = 'AgX - Punchy'
+    except Exception:
+        pass
     s.render.image_settings.file_format = 'JPEG'
     s.render.filepath = OUT + '/' + name + '.jpg'
     bpy.ops.render.render(write_still=True)
@@ -159,46 +187,49 @@ def render(name):
 def setup():
     global TAPE
     clear()
-    TAPE = mat('tape', (0.62, 0.63, 0.66), metal=0.55, rough=0.42)
+    TAPE = mat('tape', (0.72, 0.73, 0.76), metal=0.35, rough=0.38)
 
 
-# 1 living room: Papa tapes the TV antenna
+# 1 living room: Papa tapes the TV
 setup(); room(); light()
-load(KEN + '/loungeSofa.obj', (-1.2, 1.9, 0), 180, w=2.2)
-load(KEN + '/cabinetTelevision.obj', (1.0, 2.5, 0), 180, w=1.3)
-load(KEN + '/televisionVintage.obj', (1.0, 2.5, 0.62), 180, w=0.8)
-load(KF + '/rug_rectangle_stripes_A.gltf', (0, 0.8, 0), 0, w=2.6)
-load(KF + '/lamp_standing.gltf', (-2.5, 2.4, 0), 0, h=1.7)
-person('Male/Worker.glb', (0.4, 1.6, 0), 200, 'Interact', 12)
-tape_roll((0.62, 1.35, 1.05), rot=(math.radians(90), 0, 0))
-for a in (35, -35, 80):
-    strip((1.0, 2.22, 1.15), 0.75, (90, a, 0))
-cam((-0.9, -2.6, 1.55), (0.5, 1.8, 1.0), 26)
+load(KEN + '/loungeSofa.obj', (-1.4, 2.2, 0), 180, w=2.2)
+_, cab = load(KEN + '/cabinetTelevision.obj', (0.9, 2.55, 0), 180, w=1.3)
+_, tv = load(KEN + '/televisionVintage.obj', (0.9, 2.55, bbox(cab)[1].z), 180, w=0.85)
+lo, hi = bbox(tv)
+for a in (35, -35, 90):
+    strip((0.9, lo.y - 0.015, (lo.z + hi.z) / 2), 0.8, (90, a, 0), 0.07)
+load(KF + '/rug_rectangle_stripes_A.gltf', (0, 1.2, 0), 0, w=2.6)
+load(KF + '/lamp_standing.gltf', (-2.6, 2.6, 0), 0, h=1.7)
+_, a = person('Male/Worker.glb', (0.2, 1.75, 0), 20, 'Interact', 14)
+tape_roll(hand(a), rot=(math.radians(90), 0, 0))
+cam((-0.6, -1.3, 1.45), (0.55, 2.3, 1.05), 24)
 render('01_tv')
 
-# 2 close-up: the broken chair leg wrapped in tape
+# 2 close-up: the broken chair leg wrapped in tape, Papa proud
 setup(); room(wall=(0.55, 0.68, 0.55)); light()
-load(KF + '/chair_A_wood.gltf', (0, 1.0, 0), 20, h=0.95)
-for z in (0.12, 0.18, 0.24, 0.30):
-    bpy.ops.mesh.primitive_cylinder_add(radius=0.04, depth=0.05, location=(-0.17, 0.86, z))
+_, ch = load(KF + '/chair_A_wood.gltf', (-0.3, 1.0, 0), 20, h=0.95)
+lo, hi = bbox(ch)
+for z in (0.10, 0.17, 0.24, 0.31):
+    bpy.ops.mesh.primitive_cylinder_add(radius=0.06, depth=0.06, location=(lo.x + 0.07, lo.y + 0.07, z))
     bpy.context.object.data.materials.append(TAPE)
-tape_roll((0.35, 0.65, 0.03), rot=(0, 0, 0))
-person('Male/Worker.glb', (0.55, 1.35, 0), 210, 'Interact', 20)
-cam((-0.6, -0.4, 0.7), (-0.05, 1.0, 0.35), 30)
+_, a = person('Male/Worker.glb', (0.55, 1.5, 0), -30, 'Idle', 20)
+tape_roll(hand(a), rot=(math.radians(90), 0, 0))
+cam((-1.3, -1.2, 1.0), (0.0, 1.3, 0.75), 26)
 render('02_chair')
 
 # 3 kitchen: fridge taped shut, Mama is not amused
-setup(); room(wall=(0.85, 0.85, 0.80), floor=(0.75, 0.75, 0.78)); light()
-load(KEN + '/kitchenFridge.obj', (-1.6, 2.5, 0), 180, h=1.85)
-load(KEN + '/kitchenCabinet.obj', (-0.7, 2.6, 0), 180, h=0.9)
-load(KEN + '/kitchenStove.obj', (0.2, 2.6, 0), 180, h=0.9)
-load(KEN + '/kitchenSink.obj', (1.1, 2.6, 0), 180, h=0.9)
-for z in (0.5, 0.9, 1.3, 1.6):
-    strip((-1.6, 2.08, z), 0.9, (90, 0, 0), 0.07)
-person('Female/Casual.glb', (-0.2, 1.2, 0), 160, 'Idle', 30, h=1.68)
-person('Male/Worker.glb', (0.9, 1.4, 0), 220, 'Wave', 18)
-tape_roll((0.75, 1.2, 1.1), rot=(math.radians(90), 0, 0))
-cam((0.2, -2.6, 1.5), (-0.3, 2.0, 1.0), 24)
+setup(); room(wall=(0.80, 0.84, 0.74), floor=(0.42, 0.46, 0.52)); light()
+_, fr = load(KEN + '/kitchenFridge.obj', (-1.6, 2.55, 0), 180, h=1.85)
+load(KEN + '/kitchenCabinet.obj', (-0.75, 2.6, 0), 180, h=0.9)
+load(KEN + '/kitchenStove.obj', (0.15, 2.6, 0), 180, h=0.9)
+load(KEN + '/kitchenSink.obj', (1.05, 2.6, 0), 180, h=0.9)
+lo, hi = bbox(fr)
+for z in (0.5, 0.85, 1.2, 1.55):
+    strip(((lo.x + hi.x) / 2, lo.y - 0.015, z), (hi.x - lo.x) * 1.15, (90, 0, 0), 0.08)
+person('Female/Casual.glb', (-0.5, 1.3, 0), -25, 'Idle', 30, h=1.68)
+_, a = person('Male/Worker.glb', (0.7, 1.4, 0), 30, 'Wave', 18)
+tape_roll(hand(a, 'L'), rot=(math.radians(90), 0, 0))
+cam((0.0, -1.6, 1.5), (-0.4, 2.2, 1.0), 24)
 render('03_kitchen')
 
 # 4 street: the Kombi with a taped bumper, Papa runs after it
@@ -209,11 +240,12 @@ for x in (-4, 0, 4):
 load(KC + '/building_B.gltf', (-3, 6, 0), 0, h=7)
 load(KC + '/building_D.gltf', (4, 7, 0), 0, h=9)
 load(KC + '/streetlight.gltf', (2, 2.4, 0), 0, h=4)
-load(KC + '/car_stationwagon.gltf', (0, 0, 0), 90, w=4.2)
-strip((-2.15, 0, 0.55), 1.4, (0, 90, 90), 0.08)
-strip((-2.15, 0.3, 0.6), 1.0, (20, 90, 90), 0.08)
-person('Male/Worker.glb', (-3.6, -1.2, 0), 80, 'Run', 8)
+_, car = load(KC + '/car_stationwagon.gltf', (0, 0, 0), 90, w=4.2)
+lo, hi = bbox(car)
+for dz, a in ((0.0, 0), (0.12, 15), (-0.1, -12)):
+    strip((lo.x - 0.01, 0 + dz, 0.55 + dz), 1.2, (a, 90, 90), 0.09)
+person('Male/Worker.glb', (-3.4, -1.0, 0), -100, 'Run', 8)
 light(sun=4, area=0)
-cam((-7, -6, 2.2), (-0.5, 0.5, 0.9), 30)
+cam((-6.5, -4.5, 1.6), (-1.2, 0.3, 0.9), 30)
 render('04_kombi')
 print('KIT OK')
