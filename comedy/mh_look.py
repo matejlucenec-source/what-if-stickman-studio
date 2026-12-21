@@ -107,8 +107,15 @@ def retarget(src, dst, frame, yaw=0.0, key=False):
         bpy.context.view_layer.update()
         if key:
             dpb.keyframe_insert('rotation_quaternion', frame=frame)
-            if name == 'Hips':
-                dpb.keyframe_insert('location', frame=frame)
+    feet = [n for n in ('LeftToeBase', 'RightToeBase', 'LeftFoot', 'RightFoot') if n in dst.pose.bones]
+    mz = min(min((dw @ dst.pose.bones[n].head).z, (dw @ dst.pose.bones[n].tail).z) for n in feet)
+    hp = dst.pose.bones['Hips']
+    m = dw @ hp.matrix
+    m.translation.z -= mz - 0.04
+    hp.matrix = dw.inverted() @ m
+    bpy.context.view_layer.update()
+    if key:
+        hp.keyframe_insert('location', frame=frame)
 
 
 def mocap(rig, bvh, frame, yaw=0.0):
@@ -121,7 +128,7 @@ def mocap(rig, bvh, frame, yaw=0.0):
 
 def tape_roll(rig, bone='RightHand'):
     p = rig.matrix_world @ rig.pose.bones[bone].tail
-    bpy.ops.mesh.primitive_torus_add(major_radius=0.06, minor_radius=0.028, location=p, rotation=(math.radians(90), 0, 0))
+    bpy.ops.mesh.primitive_torus_add(major_radius=0.045, minor_radius=0.02, location=p, rotation=(math.radians(90), 0, 0))
     o = bpy.context.object; o.scale.z = 1.5
     m = bpy.data.materials.new('tape'); m.use_nodes = True
     n = m.node_tree.nodes['Principled BSDF']; n.inputs['Base Color'].default_value = (0.6, 0.61, 0.63, 1)
@@ -155,13 +162,13 @@ bpy.ops.wm.read_factory_settings(use_empty=True)
 addon_utils.enable('bl_ext.user_default.mpfb', default_set=True)
 addon_utils.enable('io_anim_bvh', default_set=True)
 world()
-papa, prig = human(1.0, 0.9, 0.9, 0.4, ['worksuit'], ('short02', 'short'), ('middleage_caucasian_male', 'caucasian_male', 'male'))
+papa, prig = human(1.0, 1.0, 1.0, 0.3, ['worksuit'], ('short02', 'short'), ('middleage_caucasian_male', 'caucasian_male', 'male'))
 prig.location = (0.35, 0.2, 0)
-mocap(prig, BVH + '/13_14.bvh', 300, yaw=-20)
+mocap(prig, BVH + '/13_14.bvh', 300, yaw=60)
 tape_roll(prig)
 mama, mrig = human(0.0, 0.85, 0.7, 0.5, ['female_casualsuit02', 'casualsuit'], ('bob02', 'bob', ''), ('middleage_caucasian_female', 'caucasian_female', 'female'))
 mrig.location = (-0.55, 0.7, 0)
-mocap(mrig, BVH + '/14_04.bvh', 300, yaw=25)
+mocap(mrig, BVH + '/14_04.bvh', 300, yaw=110)
 cam((0, -3.0, 1.45), (-0.1, 0.3, 1.0), 32)
 render('mh_01')
 cam((0.55, -1.2, 1.62), (0.35, 0.2, 1.5), 50)

@@ -48,7 +48,7 @@ jobs:
           P
         env: {HDRI_IN: "${{ github.event.inputs.hdri }}"}
       - name: Render
-        run: xvfb-run -a bl/blender -b -P mh_look.py -- dlmh/sys.zip bvh room.hdr rv 2>&1 | grep -vE "^(Fra:|Saved:)| Sample " | grep -E "USERDATA|DATA|LIST|FAIL|Error|error|Traceback|File |MH OK|line" | cut -c1-600 | tail -60
+        run: xvfb-run -a bl/blender -b -P mh_look.py -- dlmh/sys.zip bvh room.hdr rv 2>&1 | grep -vE "^(Fra:|Saved:)| Sample " | grep -E "MACRO|RETARGET|FAIL|Error|error|Traceback|File |MH OK|line" | cut -c1-600 | tail -60
       - name: Stills to branch preview-mh
         if: always()
         run: |
