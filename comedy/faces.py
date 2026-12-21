@@ -27,4 +27,6 @@ if __name__ == '__main__':
         bbox = a.getbbox(); cut = cut.crop(bbox)
         w, h = cut.size; cut = cut.crop((0, 0, w, int(h * 0.78)))
         al = cut.split()[3].filter(ImageFilter.GaussianBlur(1.2)); cut.putalpha(al)
+        w, h = cut.size; top = cut.split()[3].crop((0, 0, w, int(h * 0.62))).getbbox()      # trim to the head width
+        cut = cut.crop((max(0, top[0] - int(w * 0.02)), 0, min(w, top[2] + int(w * 0.02)), int(h * 0.9)))
         cut.save(f'{out}/{name}.png'); print('face', name, cut.size)

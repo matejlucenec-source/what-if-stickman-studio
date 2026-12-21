@@ -142,9 +142,11 @@ for name, look in EP['cast'].items():
         im = bpy.data.images.load(img); ar = im.size[0] / max(1, im.size[1])
         bpy.ops.mesh.primitive_plane_add(size=1); fp = bpy.context.object; fp.name = f'{name}_face'
         fp.data.materials.append(mat(f'{name}face', (1, 1, 1), img=img, rough=0.9))
-        fh = 0.36 * look['size']
+        fh = 0.33 * look['size']
         fp.matrix_world = Matrix.Translation(hw + Vector((0, -0.13 * look['size'], 0.015))) @ Euler((math.radians(90), 0, 0)).to_matrix().to_4x4() @ Matrix.Diagonal((fh * ar, fh, 1, 1))
         mw = fp.matrix_world.copy(); fp.parent = arm; fp.parent_type = 'BONE'; fp.parent_bone = hb; fp.matrix_world = mw
+        print('FACE', name, tuple(round(x, 2) for x in fp.matrix_world.translation), im.size, flush=True)
+    else: print('NOFACE', name, img, flush=True)
     roll = None
     if name == 'jens':                                 # the duct tape roll in his right hand + the gift ball
         hand = bone(arm, 'hand', 'r') or bone(arm, 'hand'); ph = arm.pose.bones[hand]
