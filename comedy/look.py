@@ -26,6 +26,12 @@ def flux(prompt):
             r = json.load(urllib.request.urlopen(req, timeout=180))
             return Image.open(io.BytesIO(base64.b64decode(r['result']['image']))).convert('RGB')
         except urllib.error.HTTPError as e: err.append(f'{e.code} {e.read().decode()[:150]}')
+    try:                                                   # free fallback without a key: pollinations.ai (flux)
+        import urllib.parse, random
+        url = 'https://image.pollinations.ai/prompt/' + urllib.parse.quote(prompt[:900]) + f'?width=1024&height=1024&model=flux&nologo=true&seed={random.randint(1, 99999)}'
+        data = urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'}), timeout=240).read()
+        return Image.open(io.BytesIO(data)).convert('RGB')
+    except Exception as e: err.append(f'pollinations {e}')
     raise RuntimeError(' | '.join(err))
 
 
