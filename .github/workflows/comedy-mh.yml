@@ -1,0 +1,55 @@
+name: PANZERTAPE PAPA realistic look test (MakeHuman + CMU mocap + Poly Haven)
+on: {workflow_dispatch: {inputs: {hdri: {description: "Poly Haven HDRI id (empty = auto)", required: false, default: ""}}}}
+permissions: {contents: write}
+jobs:
+  look:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    defaults: {run: {working-directory: comedy}}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with: {path: comedy/dl, key: blender-425-ual1}
+      - uses: actions/cache@v4
+        with: {path: comedy/dlmh, key: mh-system-assets-1}
+      - name: Install
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq libegl1 libgl1-mesa-dri libxi6 libxkbcommon0 libsm6 libxrender1 xvfb >/dev/null
+          mkdir -p dl dlmh; F=blender-4.2.5-linux-x64.tar.xz
+          if ! xz -t dl/blender.tar.xz 2>/dev/null; then
+            for u in https://download.blender.org/release/Blender4.2/$F https://mirrors.ocf.berkeley.edu/blender/release/Blender4.2/$F https://ftp.halifax.rwth-aachen.de/blender/release/Blender4.2/$F; do
+              curl -fsSL --retry 3 -A "Mozilla/5.0" -o dl/blender.tar.xz $u && xz -t dl/blender.tar.xz && break; done
+          fi
+          tar xJf dl/blender.tar.xz && mv blender-4.2.5-linux-x64 bl
+          if ! unzip -tq dlmh/sys.zip >/dev/null 2>&1; then
+            for u in https://files.makehumancommunity.org/asset_packs/makehuman_system_assets/makehuman_system_assets_cc0.zip https://files2.makehumancommunity.org/asset_packs/makehuman_system_assets/makehuman_system_assets_cc0.zip; do
+              curl -fsSL --retry 3 -o dlmh/sys.zip $u && unzip -tq dlmh/sys.zip >/dev/null && break; done
+          fi
+          ls -la dlmh; unzip -l dlmh/sys.zip | awk '{print $4}' | cut -d/ -f1-2 | sort -u | head -30
+          git clone -q --depth 1 https://github.com/makehumancommunity/mpfb2 /tmp/mpfb2
+          (cd /tmp/mpfb2/src && zip -qr /tmp/mpfb.zip mpfb)
+          bl/blender -b --command extension install-file -r user_default -e /tmp/mpfb.zip
+          git clone -q --depth 1 --filter=blob:none --sparse https://github.com/una-dinosauria/cmu-mocap /tmp/cmu
+          (cd /tmp/cmu && git sparse-checkout set data/013 data/014)
+          mkdir -p bvh && cp /tmp/cmu/data/013/*.bvh /tmp/cmu/data/014/*.bvh bvh/
+          python3 - <<'P'
+          import json, urllib.request, os
+          want = os.environ.get('HDRI_IN', '')
+          if not want:
+              a = json.load(urllib.request.urlopen(urllib.request.Request('https://api.polyhaven.com/assets?t=hdris&c=indoor', headers={'User-Agent': 'nowmation'})))
+              names = sorted(a)
+              print('INDOOR', names)
+              for k in ('living', 'kitchen', 'apartment', 'room', 'house'):
+                  c = [n for n in names if k in n]
+                  if c: want = c[0]; break
+          f = json.load(urllib.request.urlopen(urllib.request.Request('https://api.polyhaven.com/files/' + want, headers={'User-Agent': 'nowmation'})))
+          url = f['hdri']['2k']['hdr']['url']; print('HDRI', want, url)
+          urllib.request.urlretrieve(url, 'room.hdr')
+          P
+        env: {HDRI_IN: "${{ github.event.inputs.hdri }}"}
+      - name: Render
+        run: xvfb-run -a bl/blender -b -P mh_look.py -- dlmh/sys.zip bvh room.hdr rv 2>&1 | grep -vE "^(Fra:|Saved:)| Sample " | grep -E "USERDATA|DATA|LIST|FAIL|Error|error|Traceback|File |MH OK|line" | cut -c1-600 | tail -60
+      - name: Stills to branch preview-mh
+        if: always()
+        run: |
+          cd rv && git init -q && git checkout -q -b preview-mh && git add . && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm rv && git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" preview-mh
