@@ -37,7 +37,9 @@ def human(gender, age, weight, muscle, clothes, hair, skinkeys):
     m = TargetService.get_default_macro_info_dict()
     print('MACRO', m)
     m['gender'], m['age'], m['weight'], m['muscle'] = gender, age, weight, muscle
+    m['race'] = {'asian': 0.0, 'caucasian': 1.0, 'african': 0.0}
     b = HumanService.create_human(macro_detail_dict=m)
+    print('MACRO AFTER', TargetService.get_macro_info_dict_from_basemesh(b), len(b.data.shape_keys.key_blocks) if b.data.shape_keys else 0)
     rig = HumanService.add_builtin_rig(b, 'cmu_mb')
     sk = pick('skins', *skinkeys, ext='mhmat')
     if sk:
@@ -158,19 +160,21 @@ def render(name):
     bpy.ops.render.render(write_still=True)
 
 
-bpy.ops.wm.read_factory_settings(use_empty=True)
-addon_utils.enable('bl_ext.user_default.mpfb', default_set=True)
-addon_utils.enable('io_anim_bvh', default_set=True)
-world()
-papa, prig = human(1.0, 1.0, 1.0, 0.3, ['worksuit'], ('short02', 'short'), ('middleage_caucasian_male', 'caucasian_male', 'male'))
-prig.location = (0.35, 0.2, 0)
-mocap(prig, BVH + '/13_14.bvh', 300, yaw=60)
-tape_roll(prig)
-mama, mrig = human(0.0, 0.85, 0.7, 0.5, ['female_casualsuit02', 'casualsuit'], ('bob02', 'bob', ''), ('middleage_caucasian_female', 'caucasian_female', 'female'))
-mrig.location = (-0.55, 0.7, 0)
-mocap(mrig, BVH + '/14_04.bvh', 300, yaw=110)
-cam((0, -3.0, 1.45), (-0.1, 0.3, 1.0), 32)
-render('mh_01')
-cam((0.55, -1.2, 1.62), (0.35, 0.2, 1.5), 50)
-render('mh_02_closeup')
-print('MH OK')
+if __name__ == '__main__':
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    addon_utils.enable('bl_ext.user_default.mpfb', default_set=True)
+    addon_utils.enable('io_anim_bvh', default_set=True)
+    world()
+    papa, prig = human(1.0, 1.0, 1.0, 0.3, ['worksuit'], ('short02', 'short'), ('middleage_caucasian_male', 'caucasian_male', 'male'))
+    prig.location = (0.35, 0.2, 0)
+    mocap(prig, BVH + '/13_14.bvh', 300, yaw=60)
+    tape_roll(prig)
+    mama, mrig = human(0.0, 0.85, 0.7, 0.5, ['female_casualsuit02', 'casualsuit'], ('bob02', 'bob', ''), ('middleage_caucasian_female', 'caucasian_female', 'female'))
+    mrig.location = (-0.55, 0.7, 0)
+    mocap(mrig, BVH + '/14_04.bvh', 300, yaw=110)
+    cam((0, -3.0, 1.45), (-0.1, 0.3, 1.0), 32)
+    render('mh_01')
+    cam((0.55, -1.2, 1.62), (0.35, 0.2, 1.5), 50)
+    render('mh_02_closeup')
+    print('MH OK')
+

@@ -1,0 +1,98 @@
+name: PANZERTAPE PAPA prototype (plan A)
+on:
+  workflow_dispatch:
+    inputs:
+      stills: {description: "frames for still check (empty = full video)", required: false, default: "20,100,150,240"}
+permissions: {contents: write}
+jobs:
+  proto:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    defaults: {run: {working-directory: comedy}}
+    env:
+      STILLS: ${{ github.event.inputs.stills }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with: {path: comedy/dl, key: blender-425-ual1}
+      - uses: actions/cache@v4
+        with: {path: comedy/dlmh, key: mh-system-assets-1}
+      - name: Install
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libegl1 libgl1-mesa-dri libxi6 libxkbcommon0 libsm6 libxrender1 xvfb fonts-dejavu-core >/dev/null
+          pip install -q edge-tts
+          mkdir -p dl dlmh; F=blender-4.2.5-linux-x64.tar.xz
+          if ! xz -t dl/blender.tar.xz 2>/dev/null; then
+            for u in https://download.blender.org/release/Blender4.2/$F https://mirrors.ocf.berkeley.edu/blender/release/Blender4.2/$F; do
+              curl -fsSL --retry 3 -A "Mozilla/5.0" -o dl/blender.tar.xz $u && xz -t dl/blender.tar.xz && break; done
+          fi
+          tar xJf dl/blender.tar.xz && mv blender-4.2.5-linux-x64 bl
+          if ! unzip -tq dlmh/sys.zip >/dev/null 2>&1; then
+            curl -fsSL --retry 3 -o dlmh/sys.zip https://files.makehumancommunity.org/asset_packs/makehuman_system_assets/makehuman_system_assets_cc0.zip
+          fi
+          git clone -q --depth 1 https://github.com/makehumancommunity/mpfb2 /tmp/mpfb2
+          (cd /tmp/mpfb2/src && zip -qr /tmp/mpfb.zip mpfb)
+          bl/blender -b --command extension install-file -r user_default -e /tmp/mpfb.zip
+          git clone -q --depth 1 --filter=blob:none --sparse https://github.com/una-dinosauria/cmu-mocap /tmp/cmu
+          (cd /tmp/cmu && git sparse-checkout set data/007 data/013 data/014)
+          mkdir -p bvh && cp /tmp/cmu/data/0*/*.bvh bvh/
+          python3 - <<'P'
+          import json, urllib.request, os
+          H = {'User-Agent': 'nowmation'}
+          get = lambda u: json.load(urllib.request.urlopen(urllib.request.Request(u, headers=H)))
+          f = get('https://api.polyhaven.com/files/lythwood_room')
+          urllib.request.urlretrieve(f['hdri']['2k']['hdr']['url'], 'room.hdr')
+          names = sorted(get('https://api.polyhaven.com/assets?t=models'))
+          tv = [n for n in names if 'tele' in n.lower() or n.lower().startswith('tv') or '_tv' in n.lower()]
+          print('TVS', tv)
+          if tv:
+              g = get('https://api.polyhaven.com/files/' + tv[0])['gltf']['1k']['gltf']
+              os.makedirs('tv', exist_ok=True)
+              urllib.request.urlretrieve(g['url'], 'tv/tv.gltf')
+              for rel, d in g.get('include', {}).items():
+                  os.makedirs(os.path.join('tv', os.path.dirname(rel)), exist_ok=True)
+                  urllib.request.urlretrieve(d['url'], os.path.join('tv', rel))
+          P
+      - name: Render
+        run: |
+          TVF=tv/tv.gltf; [ -f $TVF ] || TVF=-
+          xvfb-run -a bl/blender -b -P proto.py -- dlmh/sys.zip bvh room.hdr rv $TVF 2>&1 | grep -E "MACRO|TV |FAIL|Error|error|Traceback|File |PROTO OK|line [0-9]" | cut -c1-400 | tail -30
+          ls rv | head -3; ls rv | wc -l
+      - name: Voice, captions, video
+        if: env.STILLS == ''
+        run: |
+          python3 - <<'P'
+          import asyncio, edge_tts, subprocess, json
+          L = [('m', 'de-DE-KatjaNeural', 'Klaus... warum klebt Panzertape am Fernseher?', 1.0, 'Klaus, prečo je na telke lepiaca páska?'),
+               ('p', 'de-DE-KillianNeural', 'Bildstörung, Schatz! Jetzt hält das Bild für immer!', 5.8, 'Rušenie, zlato! Teraz obraz drží navždy!'),
+               ('p2', 'de-DE-KillianNeural', 'Hahaha!', 9.2, '')]
+          async def go():
+              for n, v, t, *_ in L:
+                  await edge_tts.Communicate(t, v, rate='+8%').save(n + '.mp3')
+          asyncio.run(go())
+          ins, fl, dt = [], [], []
+          for i, (n, v, t, at, sk) in enumerate(L):
+              ins += ['-i', n + '.mp3']
+              fl.append(f'[{i+1}:a]adelay={int(at*1000)}|{int(at*1000)}[a{i}]')
+              d = float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', n + '.mp3']))
+              open(f'de{i}.txt', 'w').write(t); open(f'sk{i}.txt', 'w').write(sk)
+              en = f"enable='between(t,{at},{at+d+0.3})'"
+              dt.append(f"drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf:textfile=de{i}.txt:fontsize=50:fontcolor=white:borderw=5:bordercolor=black:x=(w-tw)/2:y=h*0.66:{en}")
+              if sk:
+                  dt.append(f"drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf:textfile=sk{i}.txt:fontsize=34:fontcolor=yellow:borderw=4:bordercolor=black:x=(w-tw)/2:y=h*0.66+70:{en}")
+          fc = ';'.join(fl) + ';' + ''.join(f'[a{i}]' for i in range(len(L))) + f'amix=inputs={len(L)}:normalize=0[a];[0:v]scale=1080:1920:flags=lanczos,' + ','.join(dt) + '[v]'
+          subprocess.check_call(['ffmpeg', '-v', 'error', '-y', '-framerate', '24', '-i', 'rv/f_%04d.jpg'] + ins + ['-filter_complex', fc, '-map', '[v]', '-map', '[a]', '-c:v', 'libx264', '-crf', '20', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-shortest', 'proto.mp4'])
+          P
+          ls -la proto.mp4
+          curl -s -F chat_id=$TELEGRAM_CHAT_ID -F video=@proto.mp4 -F caption="PANZERTAPE PAPA – prototyp (plán A)" https://api.telegram.org/bot$TELEGRAM_BOT_TOKEN/sendVideo >/dev/null || true
+      - uses: actions/upload-artifact@v4
+        if: env.STILLS == ''
+        with: {name: proto, path: comedy/proto.mp4, retention-days: 1}
+      - name: Stills to branch preview-proto
+        if: always()
+        run: |
+          mkdir -p pv; cp rv/still_* pv/ 2>/dev/null || true
+          for f in 10 60 110 150 200 250; do cp rv/f_0$(printf %03d $f).jpg pv/ 2>/dev/null || true; done
+          cd pv && git init -q && git checkout -q -b preview-proto && git add . && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm pv && git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" preview-proto
