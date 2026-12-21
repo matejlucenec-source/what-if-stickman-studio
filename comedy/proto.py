@@ -117,11 +117,52 @@ for r in (prig, mrig):
 
 A, B = 132, 132  # shot lengths in frames (5.5 s each)
 # shot A: Papa shows off the taped TV (direct traffic / point), Mama walks in from the left
-animate(prig, '13_27.bvh', 600, A, 1, (0.45, 0.9), -70)
-animate(mrig, '07_04.bvh', 1, 80, 1, (-1.6, 0.4), 0, walk=True)
+animate(prig, '13_27.bvh', 600, A, 1, (0.45, 0.9), 110)
+animate(mrig, '07_04.bvh', 1, 60, 1, (-1.9, 0.4), 0, walk=True)
 # shot B: Papa laughs at his own genius
 animate(prig, '13_14.bvh', 200, B, A + 1, (0.45, 0.9), -80)
 animate(mrig, '13_09.bvh', 100, B, A + 1, (-0.45, 0.45), 20)
+
+
+# faces: expression unit targets (MakeHuman, CC0) keyed over time; mouth flaps while talking
+from bl_ext.user_default.mpfb.services import TargetService, LocationService
+UNITS = LocationService.get_mpfb_data('targets') + '/expression/units/caucasian/'
+
+
+def sk(body, unit):
+    kb = body.data.shape_keys.key_blocks if body.data.shape_keys else {}
+    if unit not in kb:
+        TargetService.load_target(body, UNITS + unit + '.target.gz', weight=0.0, name=unit)
+    return body.data.shape_keys.key_blocks[unit]
+
+
+def face(body, frame, **w):
+    for u, v in w.items():
+        k = sk(body, u.replace('_', '-')); k.value = v; k.keyframe_insert('value', frame=frame)
+
+
+def talk(body, t0, t1):
+    k = sk(body, 'mouth-open')
+    f = int(t0 * FPS)
+    k.value = 0; k.keyframe_insert('value', frame=f - 1)
+    while f < t1 * FPS:
+        k.value = 0.12 + 0.38 * abs(math.sin(f * 0.85)); k.keyframe_insert('value', frame=f); f += 2
+    k.value = 0; k.keyframe_insert('value', frame=f + 1)
+
+
+try:
+    face(papa, 1, mouth_corner_puller=0.7, eyebrows_left_up=0.4, eyebrows_right_up=0.4)
+    face(mama, 1, eyebrows_left_down=0.0, eyebrows_right_down=0.0, mouth_depression=0.0)
+    face(mama, 20, eyebrows_left_down=0.8, eyebrows_right_down=0.8, mouth_depression=0.6)
+    talk(mama, 1.0, 3.8)
+    face(papa, A + 1, mouth_corner_puller=0.9, eye_left_slit=0.3, eye_right_slit=0.3)
+    talk(papa, 5.8, 8.9)
+    face(papa, 220, mouth_corner_puller=1.0, eye_left_slit=0.7, eye_right_slit=0.7, mouth_elevation=0.5)
+    k = sk(papa, 'mouth-open')
+    for f in range(220, A + B + 1, 3):
+        k.value = 0.45 + 0.35 * abs(math.sin(f * 0.6)); k.keyframe_insert('value', frame=f)
+except Exception as e:
+    print('FACE FAIL', e)
 
 sc = bpy.context.scene
 ca = cam('A', (0.0, -3.1, 1.4), (0.0, 0.7, 1.0), 30)
