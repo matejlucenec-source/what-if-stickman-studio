@@ -72,7 +72,7 @@ def load(path, pos=(0, 0, 0), rot=0, h=None, w=None):
 
 def person(file, pos, rot, anim, frame=10, h=1.78):
     old = set(bpy.data.actions)
-    root, objs = load(CHAR + '/' + file, pos, rot + 180, h=h)
+    root, objs = load(CHAR + '/' + file, pos, rot, h=h)
     arm = [o for o in objs if o.type == 'ARMATURE'][0]
     new = [a for a in bpy.data.actions if a not in old] or list(bpy.data.actions)
     print('ACTIONS', [a.name for a in new][:30])
@@ -90,7 +90,9 @@ def person(file, pos, rot, anim, frame=10, h=1.78):
         if o.type == 'MESH':
             oe = o.evaluated_get(dg); me = oe.to_mesh()
             mz = min([mz] + [(oe.matrix_world @ v.co).z for v in me.vertices]); oe.to_mesh_clear()
-    root.location.z -= mz - pos[2]
+    bz = min(min((arm.matrix_world @ pb.head).z, (arm.matrix_world @ pb.tail).z) for pb in arm.pose.bones)
+    print('GROUND mesh', round(mz, 3), 'bones', round(bz, 3), 'root', round(root.location.z, 3))
+    root.location.z -= max(mz, bz - 0.03) - pos[2]
     bpy.context.view_layer.update()
     return root, arm
 
