@@ -252,7 +252,7 @@ stand(prig, A, 1, (0.45, 0.9), -100, look_deg=-25)
 animate(mrig, '82_08.bvh', 400, 44, 1, (-2.3, 0.5), 0, walk=True)
 animate(mrig, '18_08.bvh', 300, A - 44, 45, (-0.95, 0.5), -40)
 # shot B: Papa explains his genius (real conversation gestures), Mama stands and listens
-animate(prig, '19_08.bvh', 300, B, A + 1, (0.45, 0.9), -110)
+stand(prig, B, A + 1, (0.45, 0.9), -110, look_deg=-20, seed=7)
 stand(mrig, B, A + 1, (-0.4, 0.7), -50, look_deg=20, seed=3)
 
 # faces: expression unit targets (MakeHuman, CC0) keyed over time; mouth flaps while talking
