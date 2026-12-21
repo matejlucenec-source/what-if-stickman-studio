@@ -117,7 +117,7 @@ for r in (prig, mrig):
 
 A, B = 132, 132  # shot lengths in frames (5.5 s each)
 # shot A: Papa shows off the taped TV (direct traffic / point), Mama walks in from the left
-animate(prig, '13_27.bvh', 600, A, 1, (0.45, 0.9), 110)
+animate(prig, '13_14.bvh', 900, A, 1, (0.45, 0.9), -60)
 animate(mrig, '07_04.bvh', 1, 60, 1, (-1.9, 0.4), 0, walk=True)
 # shot B: Papa laughs at his own genius
 animate(prig, '13_14.bvh', 200, B, A + 1, (0.45, 0.9), -80)
