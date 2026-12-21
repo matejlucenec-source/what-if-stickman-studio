@@ -1,0 +1,1048 @@
+{
+ "slug": "panzertape_01",
+ "cast": {
+  "jens": {
+   "shirt": [
+    0.45,
+    0.12,
+    0.1
+   ],
+   "pants": [
+    0.16,
+    0.18,
+    0.24
+   ],
+   "size": 1.0,
+   "de": "de-DE-KillianNeural",
+   "sk": "sk-SK-LukasNeural",
+   "de_pitch": "-6Hz",
+   "sk_pitch": "-4Hz"
+  },
+  "sabine": {
+   "shirt": [
+    0.72,
+    0.62,
+    0.45
+   ],
+   "pants": [
+    0.22,
+    0.2,
+    0.2
+   ],
+   "size": 0.96,
+   "de": "de-DE-KatjaNeural",
+   "sk": "sk-SK-ViktoriaNeural",
+   "de_pitch": "-4Hz",
+   "sk_pitch": "-6Hz"
+  },
+  "lea": {
+   "shirt": [
+    0.25,
+    0.27,
+    0.32
+   ],
+   "pants": [
+    0.1,
+    0.12,
+    0.2
+   ],
+   "size": 0.95,
+   "de": "de-DE-AmalaNeural",
+   "sk": "sk-SK-ViktoriaNeural",
+   "de_pitch": "+0Hz",
+   "sk_pitch": "+14Hz"
+  },
+  "oma": {
+   "shirt": [
+    0.42,
+    0.18,
+    0.32
+   ],
+   "pants": [
+    0.25,
+    0.2,
+    0.22
+   ],
+   "size": 0.9,
+   "de": "de-AT-IngridNeural",
+   "sk": "sk-SK-ViktoriaNeural",
+   "de_pitch": "-8Hz",
+   "sk_pitch": "-14Hz",
+   "rate": "-12%"
+  }
+ },
+ "names": {
+  "de": {
+   "jens": "Jens",
+   "sabine": "Sabine",
+   "lea": "Lea",
+   "oma": "Oma"
+  },
+  "sk": {
+   "jens": "Jano",
+   "sabine": "Zuzka",
+   "lea": "Lenka",
+   "oma": "babka"
+  }
+ },
+ "shots": [
+  {
+   "id": "s1",
+   "cam": {
+    "loc": [
+     0.2,
+     -5.2,
+     1.55
+    ],
+    "at": [
+     -0.3,
+     0.6,
+     1.1
+    ],
+    "lens": 24
+   },
+   "tree": "falls",
+   "chars": {
+    "jens": {
+     "pos": [
+      0.3,
+      0.2
+     ],
+     "rot": 0,
+     "act": "Idle_Loop"
+    },
+    "sabine": {
+     "pos": [
+      1.3,
+      0.7
+     ],
+     "rot": -20,
+     "act": "Idle_Loop"
+    },
+    "lea": {
+     "pos": [
+      -0.5,
+      -0.8
+     ],
+     "rot": 15,
+     "act": "Sitting_Idle_Loop",
+     "sit": true
+    }
+   },
+   "lead": 0.15,
+   "sfx": [
+    [
+     0.05,
+     "crash"
+    ]
+   ],
+   "lines": [
+    {
+     "who": "sabine",
+     "de": "Jens. Der Baum.",
+     "sk": "Jano. Stromček.",
+     "pause": 0.5
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "cam": {
+    "loc": [
+     0.04999999999999999,
+     -1.9000000000000001,
+     1.62
+    ],
+    "at": [
+     0.3,
+     0.2,
+     1.59
+    ],
+    "lens": 55
+   },
+   "tree": "down",
+   "chars": {
+    "jens": {
+     "pos": [
+      0.3,
+      0.2
+     ],
+     "rot": 0,
+     "act": "Idle_Talking_Loop",
+     "tape_hand": true
+    }
+   },
+   "sfx": [
+    [
+     0.75,
+     "rip"
+    ]
+   ],
+   "lines": [
+    {
+     "who": "jens",
+     "de": "Kein Problem.",
+     "sk": "Žiadny problém.",
+     "pause": 0.7
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "insert": true,
+   "cam": {
+    "loc": [
+     -1.0,
+     -0.2,
+     1.0
+    ],
+    "at": [
+     -1.55,
+     1.45,
+     0.85
+    ],
+    "lens": 40
+   },
+   "tree": "up",
+   "min": 3.4,
+   "chars": {
+    "jens": {
+     "pos": [
+      -1.25,
+      0.75
+     ],
+     "rot": 150,
+     "act": "Interact",
+     "tape_hand": true
+    }
+   },
+   "tape": [
+    [
+     [
+      -1.75,
+      1.42,
+      0.55
+     ],
+     [
+      -1.95,
+      1.97,
+      0.75
+     ],
+     0.06
+    ],
+    [
+     [
+      -1.35,
+      1.42,
+      0.75
+     ],
+     [
+      -1.1,
+      1.97,
+      0.95
+     ],
+     0.06
+    ],
+    [
+     [
+      -1.55,
+      1.36,
+      1.15
+     ],
+     [
+      -1.55,
+      1.97,
+      1.6
+     ],
+     0.06
+    ]
+   ],
+   "sfx": [
+    [
+     0.1,
+     "rip"
+    ],
+    [
+     0.42,
+     "rip"
+    ],
+    [
+     0.72,
+     "rip"
+    ]
+   ],
+   "lines": []
+  },
+  {
+   "id": "s4",
+   "cam": {
+    "loc": [
+     -0.5,
+     -3.6,
+     1.3
+    ],
+    "at": [
+     -0.5,
+     -0.6,
+     1.2
+    ],
+    "lens": 38
+   },
+   "tree": "up",
+   "chars": {
+    "lea": {
+     "pos": [
+      -0.5,
+      -0.6
+     ],
+     "rot": 0,
+     "act": "Sitting_Talking_Loop",
+     "sit": true,
+     "phone": true
+    }
+   },
+   "lines": [
+    {
+     "who": "lea",
+     "de": "Papa. Das ist eine Wand.",
+     "sk": "Oci. To je stena.",
+     "pause": 0.35
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "cam": {
+    "loc": [
+     -0.39999999999999997,
+     -1.5,
+     1.62
+    ],
+    "at": [
+     -0.6,
+     0.6,
+     1.59
+    ],
+    "lens": 55
+   },
+   "tree": "up",
+   "chars": {
+    "jens": {
+     "pos": [
+      -0.6,
+      0.6
+     ],
+     "rot": -10,
+     "act": "Idle_Talking_Loop",
+     "tape_hand": true
+    }
+   },
+   "lines": [
+    {
+     "who": "jens",
+     "de": "Jetzt ist es ein Ständer.",
+     "sk": "Teraz je to stojan.",
+     "pause": 0.8
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "cam": {
+    "loc": [
+     0.2,
+     -5.2,
+     1.55
+    ],
+    "at": [
+     -0.3,
+     0.6,
+     1.1
+    ],
+    "lens": 24
+   },
+   "tree": "up",
+   "min": 3.6,
+   "chars": {
+    "jens": {
+     "pos": [
+      -1.2,
+      0.6
+     ],
+     "rot": 160,
+     "act": "Interact",
+     "tape_hand": true
+    },
+    "sabine": {
+     "pos": [
+      1.3,
+      0.7
+     ],
+     "rot": -20,
+     "act": "Idle_Talking_Loop"
+    }
+   },
+   "tape": [
+    [
+     [
+      -2.3,
+      1.3,
+      1.7
+     ],
+     [
+      -2.6,
+      1.97,
+      2.4
+     ],
+     0.06
+    ],
+    [
+     [
+      -0.8,
+      1.3,
+      1.4
+     ],
+     [
+      -0.4,
+      1.97,
+      2.2
+     ],
+     0.06
+    ],
+    [
+     [
+      -1.55,
+      1.4,
+      1.95
+     ],
+     [
+      -1.55,
+      1.7,
+      2.9
+     ],
+     0.06
+    ],
+    [
+     [
+      -2.0,
+      1.2,
+      1.0
+     ],
+     [
+      -2.9,
+      1.0,
+      0.0
+     ],
+     0.06
+    ],
+    [
+     [
+      -1.1,
+      1.2,
+      1.0
+     ],
+     [
+      -0.3,
+      1.0,
+      0.0
+     ],
+     0.06
+    ],
+    [
+     [
+      -2.9,
+      1.97,
+      2.6
+     ],
+     [
+      -0.2,
+      1.97,
+      2.6
+     ],
+     0.06
+    ]
+   ],
+   "sfx": [
+    [
+     0.05,
+     "rip"
+    ],
+    [
+     0.22,
+     "rip"
+    ],
+    [
+     0.4,
+     "rip"
+    ],
+    [
+     0.58,
+     "rip"
+    ],
+    [
+     0.76,
+     "rip"
+    ]
+   ],
+   "lines": [
+    {
+     "who": "sabine",
+     "de": "Und die Kugeln?",
+     "sk": "A gule?",
+     "pause": 0.4
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "insert": true,
+   "cam": {
+    "loc": [
+     -1.0,
+     0.1,
+     1.35
+    ],
+    "at": [
+     -1.6,
+     1.2,
+     1.2
+    ],
+    "lens": 45
+   },
+   "tree": "up",
+   "min": 2.6,
+   "baubles": true,
+   "chars": {
+    "jens": {
+     "pos": [
+      -1.2,
+      0.55
+     ],
+     "rot": 160,
+     "act": "Interact",
+     "tape_hand": true
+    }
+   },
+   "tape": [
+    [
+     [
+      -1.95,
+      1.05,
+      1.05
+     ],
+     [
+      -1.8,
+      1.25,
+      1.2
+     ],
+     0.04
+    ],
+    [
+     [
+      -1.2,
+      1.05,
+      0.9
+     ],
+     [
+      -1.35,
+      1.25,
+      1.05
+     ],
+     0.04
+    ],
+    [
+     [
+      -1.6,
+      1.0,
+      1.45
+     ],
+     [
+      -1.5,
+      1.2,
+      1.55
+     ],
+     0.04
+    ]
+   ],
+   "sfx": [
+    [
+     0.12,
+     "rip"
+    ],
+    [
+     0.45,
+     "rip"
+    ],
+    [
+     0.75,
+     "rip"
+    ]
+   ],
+   "lines": []
+  },
+  {
+   "id": "s8",
+   "cam": {
+    "loc": [
+     0.6,
+     -4.6,
+     1.4
+    ],
+    "at": [
+     0.0,
+     0.8,
+     1.3
+    ],
+    "lens": 22
+   },
+   "tree": "up",
+   "baubles": true,
+   "min": 3.0,
+   "chars": {
+    "jens": {
+     "pos": [
+      0.0,
+      0.1
+     ],
+     "rot": 0,
+     "act": "Idle_Talking_Loop",
+     "tape_hand": true
+    },
+    "sabine": {
+     "pos": [
+      1.3,
+      0.7
+     ],
+     "rot": -25,
+     "act": "Idle_Loop"
+    },
+    "lea": {
+     "pos": [
+      -0.5,
+      -0.8
+     ],
+     "rot": 15,
+     "act": "Sitting_Idle_Loop",
+     "sit": true,
+     "phone": true
+    }
+   },
+   "tape": [
+    [
+     [
+      1.0,
+      1.95,
+      1.4
+     ],
+     [
+      2.2,
+      1.95,
+      2.3
+     ],
+     0.07
+    ],
+    [
+     [
+      1.0,
+      1.95,
+      2.3
+     ],
+     [
+      2.2,
+      1.95,
+      1.4
+     ],
+     0.07
+    ],
+    [
+     [
+      2.35,
+      0.2,
+      2.95
+     ],
+     [
+      2.35,
+      0.2,
+      1.85
+     ],
+     0.05
+    ],
+    [
+     [
+      2.2,
+      0.2,
+      2.9
+     ],
+     [
+      2.5,
+      0.2,
+      1.9
+     ],
+     0.05
+    ]
+   ],
+   "sfx": [
+    [
+     0.02,
+     "rip"
+    ],
+    [
+     0.1,
+     "rip"
+    ]
+   ],
+   "lines": [
+    {
+     "who": "jens",
+     "de": "Hält bombenfest.",
+     "sk": "Drží ako pribité.",
+     "pause": 0.9
+    }
+   ]
+  },
+  {
+   "id": "s9",
+   "cam": {
+    "loc": [
+     1.2,
+     -1.6,
+     1.5
+    ],
+    "at": [
+     2.6,
+     0.9,
+     1.3
+    ],
+    "lens": 30
+   },
+   "tree": "up",
+   "baubles": true,
+   "door": true,
+   "chars": {
+    "oma": {
+     "pos": [
+      [
+       0,
+       [
+        3.4,
+        0.9
+       ]
+      ],
+      [
+       0.45,
+       [
+        2.3,
+        0.6
+       ]
+      ]
+     ],
+     "rot": -110,
+     "act": [
+      [
+       0,
+       "Walk_Loop"
+      ],
+      [
+       0.45,
+       "Idle_Talking_Loop"
+      ]
+     ]
+    }
+   },
+   "lead": 0.9,
+   "sfx": [
+    [
+     0.02,
+     "doorbell"
+    ]
+   ],
+   "lines": [
+    {
+     "who": "oma",
+     "de": "Frohe Weihnachten! Wo ist mein Geschenk?",
+     "sk": "Veselé Vianoce! Kde mám darček?",
+     "pause": 0.4
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "cam": {
+    "loc": [
+     0.15,
+     -2.0,
+     1.5
+    ],
+    "at": [
+     0.0,
+     0.1,
+     1.47
+    ],
+    "lens": 45
+   },
+   "tree": "up",
+   "baubles": true,
+   "chars": {
+    "jens": {
+     "pos": [
+      0.0,
+      0.1
+     ],
+     "rot": 0,
+     "act": "Idle_Loop",
+     "ball": true
+    }
+   },
+   "lines": [
+    {
+     "who": "jens",
+     "de": "Hab ich schön eingepackt.",
+     "sk": "Pekne som ho zabalil.",
+     "pause": 0.5
+    }
+   ]
+  },
+  {
+   "id": "s11",
+   "cam": {
+    "loc": [
+     2.0999999999999996,
+     -1.5,
+     1.5
+    ],
+    "at": [
+     2.3,
+     0.6,
+     1.47
+    ],
+    "lens": 55
+   },
+   "tree": "up",
+   "baubles": true,
+   "chars": {
+    "oma": {
+     "pos": [
+      2.3,
+      0.6
+     ],
+     "rot": -30,
+     "act": "Idle_Talking_Loop"
+    }
+   },
+   "lines": [
+    {
+     "who": "oma",
+     "de": "Und was ist drin?",
+     "sk": "A čo je vnútri?",
+     "pause": 0.3
+    }
+   ]
+  },
+  {
+   "id": "s12",
+   "cam": {
+    "loc": [
+     0.15,
+     -2.0,
+     1.5
+    ],
+    "at": [
+     0.0,
+     0.1,
+     1.47
+    ],
+    "lens": 60
+   },
+   "tree": "up",
+   "baubles": true,
+   "chars": {
+    "jens": {
+     "pos": [
+      0.0,
+      0.1
+     ],
+     "rot": 0,
+     "act": "Idle_Loop",
+     "ball": true
+    }
+   },
+   "lead": 1.4,
+   "lines": [
+    {
+     "who": "jens",
+     "de": "Gute Frage.",
+     "sk": "Dobrá otázka.",
+     "pause": 0.6
+    }
+   ]
+  },
+  {
+   "id": "s13",
+   "cam": {
+    "loc": [
+     -0.5,
+     -3.6,
+     1.3
+    ],
+    "at": [
+     -0.5,
+     -0.6,
+     1.2
+    ],
+    "lens": 45
+   },
+   "tree": "up",
+   "baubles": true,
+   "chars": {
+    "lea": {
+     "pos": [
+      -0.5,
+      -0.6
+     ],
+     "rot": 0,
+     "act": "Sitting_Talking_Loop",
+     "sit": true,
+     "phone": true
+    }
+   },
+   "lines": [
+    {
+     "who": "lea",
+     "de": "Letztes Jahr war die Fernbedienung drin. Wir suchen sie heute noch.",
+     "sk": "Minulý rok tam bol ovládač. Doteraz ho hľadáme.",
+     "pause": 0.6
+    }
+   ]
+  },
+  {
+   "id": "s14",
+   "cam": {
+    "loc": [
+     0.2,
+     -5.2,
+     1.55
+    ],
+    "at": [
+     -0.3,
+     0.6,
+     1.1
+    ],
+    "lens": 24
+   },
+   "tree": "wallfalls",
+   "baubles": true,
+   "min": 3.4,
+   "lead": 0.3,
+   "chars": {
+    "jens": {
+     "pos": [
+      0.0,
+      0.1
+     ],
+     "rot": 0,
+     "act": "Idle_Loop",
+     "ball": true
+    },
+    "sabine": {
+     "pos": [
+      1.3,
+      0.7
+     ],
+     "rot": -25,
+     "act": "Idle_Loop"
+    },
+    "oma": {
+     "pos": [
+      2.3,
+      0.6
+     ],
+     "rot": -40,
+     "act": "Idle_Loop"
+    },
+    "lea": {
+     "pos": [
+      -0.5,
+      -0.8
+     ],
+     "rot": 15,
+     "act": "Sitting_Idle_Loop",
+     "sit": true,
+     "phone": true
+    }
+   },
+   "sfx": [
+    [
+     0.15,
+     "creak"
+    ],
+    [
+     0.55,
+     "crash"
+    ]
+   ],
+   "lines": []
+  },
+  {
+   "id": "s15",
+   "cam": {
+    "loc": [
+     0.15,
+     -2.0,
+     1.5
+    ],
+    "at": [
+     0.0,
+     0.1,
+     1.47
+    ],
+    "lens": 50
+   },
+   "tree": "gone",
+   "baubles": true,
+   "outside": true,
+   "min": 2.2,
+   "chars": {
+    "jens": {
+     "pos": [
+      0.0,
+      0.1
+     ],
+     "rot": 0,
+     "act": "Idle_Talking_Loop",
+     "tape_hand": true
+    }
+   },
+   "lead": 1.0,
+   "sfx": [
+    [
+     0.85,
+     "rip"
+    ]
+   ],
+   "lines": [
+    {
+     "who": "jens",
+     "de": "Kein Problem.",
+     "sk": "Žiadny problém.",
+     "pause": 0.9
+    }
+   ]
+  }
+ ],
+ "series": {
+  "de": "PANZERTAPE PAPA",
+  "sk": "OCINO S PÁSKOU"
+ },
+ "title": {
+  "de": "Papa repariert den Weihnachtsbaum. Mit Panzertape.",
+  "sk": "Ocino opravil vianočný stromček. Páskou."
+ },
+ "caption": {
+  "de": "Papa hat für alles eine Lösung. Leider ist es immer dieselbe 🎄🩶\nWas würde dein Papa mit Panzertape reparieren? 👇\n\n#panzertape #weihnachten #papa #familie #comedy",
+  "sk": "Ocino má riešenie na všetko. Žiaľ, vždy to isté 🎄🩶\nČo by tvoj ocino opravil páskou? 👇\n\n#vianoce #ocino #rodina #humor #slovensko"
+ },
+ "tags": {
+  "de": "panzertape, papa, weihnachten, weihnachtsbaum, familie, comedy, lustig, sketch, ki, deutsch",
+  "sk": "páska, ocino, vianoce, stromček, rodina, humor, scénka, vtipné, slovensko, AI"
+ }
+}

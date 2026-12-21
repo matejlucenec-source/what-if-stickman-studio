@@ -1,0 +1,54 @@
+name: PANZERTAPE PAPA (3D comedy, DE + SK)
+on:
+  workflow_dispatch:
+    inputs:
+      ep: {description: "Episode file", required: false, default: "ep01.json"}
+      mode: {description: "still = check pictures only, full = video + Telegram", required: false, default: "still"}
+permissions: {contents: write}
+concurrency: comedy
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      CLOUDFLARE_ACCOUNT_ID_2: ${{ secrets.CLOUDFLARE_ACCOUNT_ID_2 }}
+      CLOUDFLARE_API_TOKEN_2: ${{ secrets.CLOUDFLARE_API_TOKEN_2 }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      EP: ${{ github.event.inputs.ep || 'ep01.json' }}
+      MODE: ${{ github.event.inputs.mode || 'still' }}
+    defaults: {run: {working-directory: comedy}}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/cache@v4
+        with: {path: comedy/dl, key: blender-425-ual1}
+      - name: Install
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libegl1 libgl1-mesa-dri libxi6 libxkbcommon0 libsm6 libxrender1 xvfb fonts-dejavu-core >/dev/null
+          pip install -q pillow numpy edge-tts "rembg[cpu]"
+          mkdir -p dl
+          [ -f dl/blender.tar.xz ] || curl -sL -o dl/blender.tar.xz https://download.blender.org/release/Blender4.2/blender-4.2.5-linux-x64.tar.xz
+          [ -f dl/ual.zip ] || curl -sL -A "Mozilla/5.0" -o dl/ual.zip https://opengameart.org/sites/default/files/universal_animation_librarystandard.zip
+          tar xJf dl/blender.tar.xz && mv blender-4.2.5-linux-x64 bl && mkdir -p assets && (cd assets && unzip -q ../dl/ual.zip)
+      - name: Faces (made once, kept in the repo)
+        run: |
+          python3 faces.py
+          git config user.name nowmation-bot && git config user.email bot@users.noreply.github.com
+          git add cast && git commit -qm "comedy: cast faces" && (git push -q || (git pull -q --rebase && git push -q)) || true
+      - name: Build
+        run: |
+          [ "$MODE" = "still" ] && S=--still || S=
+          xvfb-run -a python3 make.py $EP out $S
+      - name: Preview for Claude (branch preview-comedy3d)
+        run: |
+          mkdir -p rv && cp out/sheet.jpg rv/ 2>/dev/null; cp cast/*.png rv/ 2>/dev/null
+          for f in out/*_de.mp4 out/*_sk.mp4; do [ -f "$f" ] || continue; b=$(basename $f .mp4); ffmpeg -v error -i $f -vf "fps=1,scale=270:-2" rv/${b}_%03d.jpg; done
+          cp out/*_cover.jpg rv/ 2>/dev/null || true
+          cd rv && git init -q && git checkout -q -b preview-comedy3d && git add . && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm rv && git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" preview-comedy3d
+      - name: Telegram
+        if: env.MODE == 'full'
+        run: python3 tg.py $EP out
