@@ -2,7 +2,7 @@ name: PANZERTAPE PAPA prototype (plan A)
 on:
   workflow_dispatch:
     inputs:
-      stills: {description: "frames for still check (empty = full video)", required: false, default: "20,100,150,240"}
+      stills: {description: "frames for still check, or 'video' for the full video", required: false, default: "20,100,150,240"}
 permissions: {contents: write}
 jobs:
   proto:
@@ -10,7 +10,7 @@ jobs:
     timeout-minutes: 330
     defaults: {run: {working-directory: comedy}}
     env:
-      STILLS: ${{ github.event.inputs.stills }}
+      STILLS: ${{ github.event.inputs.stills != 'video' && github.event.inputs.stills || '' }}
       TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
       TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
     steps:
