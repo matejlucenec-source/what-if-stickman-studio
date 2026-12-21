@@ -76,3 +76,8 @@ Len pre Naučíme sa (slovenské témy, krátke aj dlhé):
 ## ATLAS (Simply Geographic)
 V `atlas-geography-studio/episodes/queue.json` čaká 31 tém (vystačia na mesiac), každý deň 1 krátke video.
 Dlhé videá ešte treba dorobiť.
+
+## Doplnené 21. 12. 2026 (z trendov)
+- Nori krátke: batterycold (batéria v mraze), deice (oranžová sprcha na lietadle), roadsalt (soľ na ceste), skeleton (skeleton 130 km/h), spacewater (voda z potu a moču na ISS, trend Duna 3).
+- Nori dlhé: mountainbattery (prečerpávacia elektráreň = batéria v hore, Dinorwig + Čierny Váh), planesnow (ako lietadlá vzlietajú v snehovej búrke).
+- Kennwerte bájka kbank/08_empty_pot (prázdny kvetináč, o poctivosti). Nový rekvizit v kern.py: seed.

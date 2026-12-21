@@ -1,0 +1,682 @@
+{
+ "slug": "empty_pot",
+ "langs": [
+  "en",
+  "sk"
+ ],
+ "music": "Penumbra",
+ "cover_scene": 9,
+ "cover_u": 0.6,
+ "scenes": [
+  {
+   "en": "An old emperor had no children, and he needed someone to rule after him.",
+   "sk": "Starý cisár nemal deti a potreboval niekoho, kto bude vládnuť po ňom.",
+   "set": "square",
+   "actors": [
+    {
+     "type": "person",
+     "x": 0.5,
+     "y": 0.86,
+     "s": 0.8,
+     "hair": "bald",
+     "hair_col": "#dddddd",
+     "top": "#9b1c1c",
+     "face": 1,
+     "big": 1.15,
+     "mood": "sad"
+    }
+   ],
+   "props": [],
+   "tone": "warm, lively storyteller",
+   "cam": [
+    0.5,
+    0.7,
+    1.8
+   ]
+  },
+  {
+   "en": "So he gave every child in the land one seed.",
+   "sk": "Tak dal každému dieťaťu v krajine jedno semienko.",
+   "set": "square",
+   "actors": [
+    {
+     "type": "person",
+     "x": 0.72,
+     "y": 0.86,
+     "s": 0.8,
+     "hair": "bald",
+     "hair_col": "#dddddd",
+     "top": "#9b1c1c",
+     "face": -1,
+     "big": 1.15,
+     "arms": "point",
+     "talk": 1
+    },
+    {
+     "type": "person",
+     "x": 0.3,
+     "y": 0.86,
+     "s": 0.6,
+     "hair": "short",
+     "hair_col": "#1b1b1b",
+     "top": "#2e86c1",
+     "face": 1,
+     "arms": "up"
+    },
+    {
+     "type": "person",
+     "x": 0.15,
+     "y": 0.86,
+     "s": 0.6,
+     "hair": "long",
+     "hair_col": "#6b3a1a",
+     "top": "#e67e22",
+     "face": 1
+    }
+   ],
+   "props": [
+    {
+     "type": "seed",
+     "x": 0.42,
+     "y": 0.73,
+     "s": 0.35
+    }
+   ],
+   "tone": "warm, lively storyteller"
+  },
+  {
+   "en": "Whoever grows the most beautiful flower in one year will rule after me, he said.",
+   "sk": "Kto do roka vypestuje najkrajší kvet, bude vládnuť po mne, povedal.",
+   "set": "square",
+   "actors": [
+    {
+     "type": "person",
+     "x": 0.6,
+     "y": 0.86,
+     "s": 0.8,
+     "hair": "bald",
+     "hair_col": "#dddddd",
+     "top": "#9b1c1c",
+     "face": -1,
+     "big": 1.15,
+     "talk": 1,
+     "arms": "talk"
+    }
+   ],
+   "props": [
+    {
+     "type": "flowers",
+     "x": 0.32,
+     "y": 0.88,
+     "s": 0.6,
+     "n": 5,
+     "grow": [
+      [
+       0,
+       0.3
+      ],
+      [
+       0.6,
+       1
+      ]
+     ],
+     "front": true
+    }
+   ],
+   "tone": "warm, lively storyteller",
+   "cam": [
+    0.5,
+    0.74,
+    1.25
+   ]
+  },
+  {
+   "en": "One boy planted his seed in a pot and watered it every day.",
+   "sk": "Jeden chlapec zasadil semienko do kvetináča a každý deň ho polieval.",
+   "set": "village",
+   "actors": [
+    {
+     "type": "person",
+     "x": 0.4,
+     "y": 0.86,
+     "s": 0.6,
+     "hair": "short",
+     "hair_col": "#1b1b1b",
+     "top": "#2e86c1",
+     "face": 1,
+     "arms": "out"
+    }
+   ],
+   "props": [
+    {
+     "type": "pot",
+     "x": 0.6,
+     "y": 0.86,
+     "s": 0.5,
+     "front": true
+    }
+   ],
+   "tone": "warm, lively storyteller",
+   "cam": [
+    0.5,
+    0.75,
+    2.0
+   ]
+  },
+  {
+   "en": "Weeks went by. Nothing grew.",
+   "sk": "Prešli týždne. Nevyrástlo nič.",
+   "set": "village",
+   "actors": [
+    {
+     "type": "person",
+     "x": 0.4,
+     "y": 0.86,
+     "s": 0.6,
+     "hair": "short",
+     "hair_col": "#1b1b1b",
+     "top": "#2e86c1",
+     "face": 1,
+     "mood": "sad"
+    }
+   ],
+   "props": [
+    {
+     "type": "pot",
+     "x": 0.6,
+     "y": 0.86,
+     "s": 0.5,
+     "front": true
+    }
+   ],
+   "tone": "warm, lively storyteller",
+   "counter": {
+    "label": {
+     "en": "DAYS",
+     "sk": "DNÍ"
+    },
+    "value": [
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      60
+     ]
+    ]
+   },
+   "cam": [
+    0.5,
+    0.75,
+    2.0
+   ]
+  },
+  {
+   "en": "He moved it into better soil. Still nothing.",
+   "sk": "Dal do kvetináča lepšiu zeminu. Stále nič.",
+   "set": "village",
+   "actors": [
+    {
+     "type": "person",
+     "x": 0.4,
+     "y": 0.86,
+     "s": 0.6,
+     "hair": "short",
+     "hair_col": "#1b1b1b",
+     "top": "#2e86c1",
+     "face": 1,
+     "mood": "sad",
+     "arms": "out"
+    }
+   ],
+   "props": [
+    {
+     "type": "pot",
+     "x": 0.6,
+     "y": 0.86,
+     "s": 0.5,
+     "front": true
+    }
+   ],
+   "tone": "warm, lively storyteller",
+   "cam": [
+    0.55,
+    0.78,
+    2.4
+   ]
+  },
+  {
+   "en": "A year later, the other children came to the palace with beautiful flowers.",
+   "sk": "Po roku prišli ostatné deti do paláca s nádhernými kvetmi.",
+   "set": "square",
+   "actors": [
+    {
+     "type": "person",
+     "x": 0.12,
+     "y": 0.86,
+     "s": 0.6,
+     "hair": "long",
+     "hair_col": "#6b3a1a",
+     "top": "#e67e22",
+     "face": 1
+    },
+    {
+     "type": "person",
+     "x": 0.3,
+     "y": 0.86,
+     "s": 0.6,
+     "hair": "short",
+     "hair_col": "#1b1b1b",
+     "top": "#27ae60",
+     "face": 1
+    },
+    {
+     "type": "person",
+     "x": 0.48,
+     "y": 0.86,
+     "s": 0.6,
+     "hair": "long",
+     "hair_col": "#c08040",
+     "top": "#8e44ad",
+     "face": 1
+    }
+   ],
+   "props": [
+    {
+     "type": "pot",
+     "x": 0.12,
+     "y": 0.79,
+     "s": 0.32,
+     "front": true
+    },
+    {
+     "type": "flowers",
+     "x": 0.49037037037037035,
+     "y": 0.757,
+     "s": 0.8,
+     "n": 1,
+     "grow": 1.0,
+     "front": true
+    },
+    {
+     "type": "pot",
+     "x": 0.3,
+     "y": 0.79,
+     "s": 0.32,
+     "front": true
+    },
+    {
+     "type": "flowers",
+     "x": 0.6703703703703703,
+     "y": 0.757,
+     "s": 0.8,
+     "n": 1,
+     "grow": 1.0,
+     "front": true
+    },
+    {
+     "type": "pot",
+     "x": 0.48,
+     "y": 0.79,
+     "s": 0.32,
+     "front": true
+    },
+    {
+     "type": "flowers",
+     "x": 0.8503703703703703,
+     "y": 0.757,
+     "s": 0.8,
+     "n": 1,
+     "grow": 1.0,
+     "front": true
+    }
+   ],
+   "tone": "warm, lively storyteller",
+   "counter": {
+    "label": {
+     "en": "DAYS",
+     "sk": "DNÍ"
+    },
+    "value": 365
+   }
+  },
+  {
+   "en": "The boy came with an empty pot. He was ashamed.",
+   "sk": "Chlapec prišiel s prázdnym kvetináčom. Hanbil sa.",
+   "set": "square",
+   "actors": [
+    {
+     "type": "person",
+     "x": [
+      [
+       0,
+       0.15
+      ],
+      [
+       0.6,
+       0.5
+      ]
+     ],
+     "y": 0.86,
+     "s": 0.6,
+     "hair": "short",
+     "hair_col": "#1b1b1b",
+     "top": "#2e86c1",
+     "face": 1,
+     "mood": "sad",
+     "walk": [
+      [
+       0,
+       1
+      ],
+      [
+       0.6,
+       0
+      ]
+     ]
+    }
+   ],
+   "props": [
+    {
+     "type": "pot",
+     "x": [
+      [
+       0,
+       0.15
+      ],
+      [
+       0.6,
+       0.5
+      ]
+     ],
+     "y": 0.79,
+     "s": 0.32,
+     "front": true
+    }
+   ],
+   "tone": "gentle, a little sad",
+   "cam": [
+    0.5,
+    0.72,
+    1.8
+   ]
+  },
+  {
+   "en": "The emperor walked past every flower and did not smile once.",
+   "sk": "Cisár prešiel okolo všetkých kvetov a ani raz sa neusmial.",
+   "set": "square",
+   "actors": [
+    {
+     "type": "person",
+     "x": 0.12,
+     "y": 0.86,
+     "s": 0.6,
+     "hair": "long",
+     "hair_col": "#6b3a1a",
+     "top": "#e67e22",
+     "face": 1
+    },
+    {
+     "type": "person",
+     "x": 0.3,
+     "y": 0.86,
+     "s": 0.6,
+     "hair": "short",
+     "hair_col": "#1b1b1b",
+     "top": "#27ae60",
+     "face": 1
+    },
+    {
+     "type": "person",
+     "x": 0.48,
+     "y": 0.86,
+     "s": 0.6,
+     "hair": "long",
+     "hair_col": "#c08040",
+     "top": "#8e44ad",
+     "face": 1
+    },
+    {
+     "type": "person",
+     "x": [
+      [
+       0,
+       0.95
+      ],
+      [
+       1,
+       0.62
+      ]
+     ],
+     "y": 0.86,
+     "s": 0.8,
+     "hair": "bald",
+     "hair_col": "#dddddd",
+     "top": "#9b1c1c",
+     "face": -1,
+     "big": 1.15,
+     "walk": 1,
+     "mood": "normal"
+    }
+   ],
+   "props": [
+    {
+     "type": "pot",
+     "x": 0.12,
+     "y": 0.79,
+     "s": 0.32,
+     "front": true
+    },
+    {
+     "type": "flowers",
+     "x": 0.49037037037037035,
+     "y": 0.757,
+     "s": 0.8,
+     "n": 1,
+     "grow": 1.0,
+     "front": true
+    },
+    {
+     "type": "pot",
+     "x": 0.3,
+     "y": 0.79,
+     "s": 0.32,
+     "front": true
+    },
+    {
+     "type": "flowers",
+     "x": 0.6703703703703703,
+     "y": 0.757,
+     "s": 0.8,
+     "n": 1,
+     "grow": 1.0,
+     "front": true
+    },
+    {
+     "type": "pot",
+     "x": 0.48,
+     "y": 0.79,
+     "s": 0.32,
+     "front": true
+    },
+    {
+     "type": "flowers",
+     "x": 0.8503703703703703,
+     "y": 0.757,
+     "s": 0.8,
+     "n": 1,
+     "grow": 1.0,
+     "front": true
+    }
+   ],
+   "tone": "warm, lively storyteller"
+  },
+  {
+   "en": "Then he stopped at the empty pot.",
+   "sk": "Potom zastal pri prázdnom kvetináči.",
+   "set": "square",
+   "actors": [
+    {
+     "type": "person",
+     "x": 0.4,
+     "y": 0.86,
+     "s": 0.6,
+     "hair": "short",
+     "hair_col": "#1b1b1b",
+     "top": "#2e86c1",
+     "face": 1,
+     "mood": "sad"
+    },
+    {
+     "type": "person",
+     "x": 0.68,
+     "y": 0.86,
+     "s": 0.8,
+     "hair": "bald",
+     "hair_col": "#dddddd",
+     "top": "#9b1c1c",
+     "face": -1,
+     "big": 1.15,
+     "look": [
+      -1,
+      0.4
+     ]
+    }
+   ],
+   "props": [
+    {
+     "type": "pot",
+     "x": 0.4,
+     "y": 0.79,
+     "s": 0.32,
+     "front": true
+    }
+   ],
+   "tone": "warm, lively storyteller",
+   "cam": [
+    0.52,
+    0.72,
+    2.0
+   ]
+  },
+  {
+   "en": "The seeds I gave you were cooked. Nothing could grow from them.",
+   "sk": "Semienka, ktoré som vám dal, boli uvarené. Nemohlo z nich vyrásť nič.",
+   "set": "square",
+   "actors": [
+    {
+     "type": "person",
+     "x": 0.6,
+     "y": 0.86,
+     "s": 0.8,
+     "hair": "bald",
+     "hair_col": "#dddddd",
+     "top": "#9b1c1c",
+     "face": -1,
+     "big": 1.15,
+     "talk": 1,
+     "arms": "talk"
+    }
+   ],
+   "props": [
+    {
+     "type": "seed",
+     "x": 0.33,
+     "y": 0.66,
+     "s": 0.7,
+     "n": 3,
+     "steam": [
+      [
+       0,
+       0
+      ],
+      [
+       0.4,
+       1
+      ]
+     ]
+    }
+   ],
+   "tone": "calm, then revealing",
+   "twist": true
+  },
+  {
+   "en": "You are the only one who brought me the truth. You will rule after me.",
+   "sk": "Si jediný, kto mi priniesol pravdu. Budeš vládnuť po mne.",
+   "set": "square",
+   "actors": [
+    {
+     "type": "person",
+     "x": 0.4,
+     "y": 0.86,
+     "s": 0.6,
+     "hair": "short",
+     "hair_col": "#1b1b1b",
+     "top": "#2e86c1",
+     "face": 1,
+     "mood": "happy",
+     "arms": "up"
+    },
+    {
+     "type": "person",
+     "x": 0.7,
+     "y": 0.86,
+     "s": 0.8,
+     "hair": "bald",
+     "hair_col": "#dddddd",
+     "top": "#9b1c1c",
+     "face": -1,
+     "big": 1.15,
+     "mood": "happy",
+     "talk": 1
+    }
+   ],
+   "props": [
+    {
+     "type": "pot",
+     "x": 0.4,
+     "y": 0.79,
+     "s": 0.32,
+     "front": true
+    }
+   ],
+   "tone": "slow, warm, thoughtful",
+   "cam": [
+    0.52,
+    0.72,
+    1.7
+   ]
+  }
+ ],
+ "cover": {
+  "en": "he brought an empty pot|and won",
+  "sk": "priniesol prázdny kvetináč|a vyhral"
+ },
+ "reflection": [
+  {
+   "en": "Sometimes an empty pot takes more courage than the most beautiful flower.",
+   "sk": "Niekedy treba na prázdny kvetináč viac odvahy než na najkrajší kvet."
+  }
+ ],
+ "question": {
+  "en": "When did telling the truth cost you something? Tell me in the comments.",
+  "sk": "Kedy ťa pravda niečo stála? Napíš to do komentárov."
+ },
+ "title": {
+  "en": "Every child brought a flower. He brought an empty pot.",
+  "sk": "Všetky deti priniesli kvet. On priniesol prázdny kvetináč."
+ },
+ "description": {
+  "en": "An old Chinese folktale about an emperor, a handful of seeds and the one child who did not fake it. About honesty when it hurts.",
+  "sk": "Stará čínska rozprávka o cisárovi, semienkach a jedinom dieťati, ktoré nepodvádzalo. O pravde, aj keď bolí."
+ },
+ "hashtags": {
+  "en": "#lifelessons #storytime #honesty #animation",
+  "sk": "#zivotnamudrost #pribeh #motivacia #slovensko"
+ },
+ "cta": {
+  "en": "Send this to someone who chose the truth.",
+  "sk": "Pošli to niekomu, kto si vybral pravdu."
+ }
+}

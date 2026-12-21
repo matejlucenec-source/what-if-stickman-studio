@@ -92,3 +92,41 @@ st3 = dict(slug='starfish', langs=['en', 'sk'], music='Penumbra', cover_scene=4,
   cta={'en': 'Send this to someone who helps without asking for anything.', 'sk': 'Pošli to niekomu, kto pomáha a nič za to nechce.'})
 json.dump(st3, open(os.path.join(HERE, '07_starfish.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 print('ok', len(f), len(c), len(sf))
+
+# ---------------- 08: the empty pot (old Chinese folktale)
+EMP = lambda x=0.72, **k: P(x, dict(hair='bald', hair_col='#dddddd', top='#9b1c1c', big=1.15), k)
+BOYP = lambda x=0.3, **k: P(x, dict(s=0.6, hair_col='#1b1b1b', top='#2e86c1'), k)
+def kidf(x, top, hair_col='#1b1b1b', hair='short', **k): return P(x, dict(s=0.6, hair=hair, hair_col=hair_col, top=top), k)
+def held_pot(x, full=1.0, s=0.32):
+    out = [dict(type='pot', x=x, y=0.79, s=s, front=True)]
+    if full: out.append(dict(type='flowers', x=x + 500 * 0.8 / 1080, y=0.757, s=0.8, n=1, grow=full, front=True))
+    return out
+KIDS = [(0.12, '#e67e22', '#6b3a1a', 'long'), (0.3, '#27ae60', '#1b1b1b', 'short'), (0.48, '#8e44ad', '#c08040', 'long')]
+def row(full=1.0, extra=()):
+    a, p = [], []
+    for x, top, hc, hs in KIDS: a.append(kidf(x, top, hc, hs)); p += held_pot(x, full)
+    return a + list(extra), p
+r1a, r1p = row(1.0)
+e = [
+ S('An old emperor had no children, and he needed someone to rule after him.', 'Starý cisár nemal deti a potreboval niekoho, kto bude vládnuť po ňom.', 'square', [EMP(0.5, mood='sad')], cam=[0.5, 0.7, 1.8]),
+ S('So he gave every child in the land one seed.', 'Tak dal každému dieťaťu v krajine jedno semienko.', 'square', [EMP(0.72, face=-1, arms='point', talk=1), BOYP(0.3, arms='up'), kidf(0.15, '#e67e22', '#6b3a1a', 'long')], [dict(type='seed', x=0.42, y=0.73, s=0.35)]),
+ S('Whoever grows the most beautiful flower in one year will rule after me, he said.', 'Kto do roka vypestuje najkrajší kvet, bude vládnuť po mne, povedal.', 'square', [EMP(0.6, face=-1, talk=1, arms='talk')], [dict(type='flowers', x=0.32, y=0.88, s=0.6, n=5, grow=[[0, 0.3], [0.6, 1]], front=True)], cam=[0.5, 0.74, 1.25]),
+ S('One boy planted his seed in a pot and watered it every day.', 'Jeden chlapec zasadil semienko do kvetináča a každý deň ho polieval.', 'village', [BOYP(0.4, arms='out')], [dict(type='pot', x=0.6, y=0.86, s=0.5, front=True)], cam=[0.5, 0.75, 2.0]),
+ S('Weeks went by. Nothing grew.', 'Prešli týždne. Nevyrástlo nič.', 'village', [BOYP(0.4, mood='sad')], [dict(type='pot', x=0.6, y=0.86, s=0.5, front=True)], counter={'label': {'en': 'DAYS', 'sk': 'DNÍ'}, 'value': [[0, 1], [1, 60]]}, cam=[0.5, 0.75, 2.0]),
+ S('He moved it into better soil. Still nothing.', 'Dal do kvetináča lepšiu zeminu. Stále nič.', 'village', [BOYP(0.4, mood='sad', arms='out')], [dict(type='pot', x=0.6, y=0.86, s=0.5, front=True)], cam=[0.55, 0.78, 2.4]),
+ S('A year later, the other children came to the palace with beautiful flowers.', 'Po roku prišli ostatné deti do paláca s nádhernými kvetmi.', 'square', *row(1.0), counter={'label': {'en': 'DAYS', 'sk': 'DNÍ'}, 'value': 365}),
+ S('The boy came with an empty pot. He was ashamed.', 'Chlapec prišiel s prázdnym kvetináčom. Hanbil sa.', 'square', [BOYP([[0, 0.15], [0.6, 0.5]], mood='sad', walk=[[0, 1], [0.6, 0]])], [dict(type='pot', x=[[0, 0.15], [0.6, 0.5]], y=0.79, s=0.32, front=True)], cam=[0.5, 0.72, 1.8], tone='gentle, a little sad'),
+ S('The emperor walked past every flower and did not smile once.', 'Cisár prešiel okolo všetkých kvetov a ani raz sa neusmial.', 'square', r1a + [EMP([[0, 0.95], [1, 0.62]], face=-1, walk=1, mood='normal')], r1p),
+ S('Then he stopped at the empty pot.', 'Potom zastal pri prázdnom kvetináči.', 'square', [BOYP(0.4, mood='sad'), EMP(0.68, face=-1, look=(-1, 0.4))], [dict(type='pot', x=0.4, y=0.79, s=0.32, front=True)], cam=[0.52, 0.72, 2.0]),
+ S('The seeds I gave you were cooked. Nothing could grow from them.', 'Semienka, ktoré som vám dal, boli uvarené. Nemohlo z nich vyrásť nič.', 'square', [EMP(0.6, face=-1, talk=1, arms='talk')], [dict(type='seed', x=0.33, y=0.66, s=0.7, n=3, steam=[[0, 0], [0.4, 1]])], twist=True, tone='calm, then revealing'),
+ S('You are the only one who brought me the truth. You will rule after me.', 'Si jediný, kto mi priniesol pravdu. Budeš vládnuť po mne.', 'square', [BOYP(0.4, mood='happy', arms='up'), EMP(0.7, face=-1, mood='happy', talk=1)], [dict(type='pot', x=0.4, y=0.79, s=0.32, front=True)], cam=[0.52, 0.72, 1.7], tone=REFL_TONE),
+]
+st4 = dict(slug='empty_pot', langs=['en', 'sk'], music='Penumbra', cover_scene=9, cover_u=0.6, scenes=e,
+  cover={'en': 'he brought an empty pot|and won', 'sk': 'priniesol prázdny kvetináč|a vyhral'},
+  reflection=[{'en': 'Sometimes an empty pot takes more courage than the most beautiful flower.', 'sk': 'Niekedy treba na prázdny kvetináč viac odvahy než na najkrajší kvet.'}],
+  question={'en': 'When did telling the truth cost you something? Tell me in the comments.', 'sk': 'Kedy ťa pravda niečo stála? Napíš to do komentárov.'},
+  title={'en': 'Every child brought a flower. He brought an empty pot.', 'sk': 'Všetky deti priniesli kvet. On priniesol prázdny kvetináč.'},
+  description={'en': 'An old Chinese folktale about an emperor, a handful of seeds and the one child who did not fake it. About honesty when it hurts.', 'sk': 'Stará čínska rozprávka o cisárovi, semienkach a jedinom dieťati, ktoré nepodvádzalo. O pravde, aj keď bolí.'},
+  hashtags={'en': '#lifelessons #storytime #honesty #animation', 'sk': '#zivotnamudrost #pribeh #motivacia #slovensko'},
+  cta={'en': 'Send this to someone who chose the truth.', 'sk': 'Pošli to niekomu, kto si vybral pravdu.'})
+json.dump(st4, open(os.path.join(HERE, '08_empty_pot.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)

@@ -96,6 +96,15 @@ Item types (scenes.json, like any other item; x, y = centre, s = size as a fract
   brush     paintbrush                                      color (tip), angle; kf paint 0..1 (swish)
   fruit     colour examples                                 kind orange / carrot / grapes / plum / ball (color) / leaf
   mascot spec 'helmet' (render.py): astronaut glass bubble helmet + suit collar ring; helmet colour = collar colour
+  (added for 'How do you store electricity inside a mountain?', 2026-12-21)
+  pumpmountain cutaway mountain, width s: upper lake in a basin on top, penstock tunnel down to a lit turbine hall (spinning runner +
+            generator box), tailrace to the lower lake   kf level 0..1 (upper lake; the lower one is the rest), flow -1..1 (+ water runs
+            down, turbine spins, bolt out = generating; - water runs up, blue motor = pumping)
+  powerline three lattice pylons across width s, (x, y) = base line; sagging wires with glowing energy dots   kf flow -1..1, color
+  battgauge big battery icon, width s   kf charge 0..1 (red / yellow / green fill), charging 0..1 (bolt pulses, shimmer); pct (bool) % text
+  teakettle electric kettle on its base, height s   color; kf boil 0..1 (rattles, lid jumps, steam from the spout, blue light)
+  windturbine wind turbine, (x, y) = tower foot, height s   phase; kf spin 0..1 (rotor speed, integrated: slows to a stop without spinning back)
+  solarpanel tilted solar panel on legs, width s   kf shine 0..1 (glint sweeps over the cells)
 Demo of every prop: examples/props_demo_scenes.json (render with --still ... --sheet, format long, silent). Thumbnail item lists: examples/thumb_items/.
 Scene-level camera: scene key 'cam': {'x': [(at, dx)], 'y': [(at, dy)], 'z': [(at, zoom)]} pans (fractions of the frame) and zooms.
 """
@@ -112,7 +121,8 @@ ITEMS = {'space', 'planet', 'globe', 'probe', 'rocket', 'ship', 'sea', 'rain', '
          'bone', 'skeleton', 'marrow', 'stairs', 'detector',
          'arm', 'cactus', 'mosquito', 'skinlayers', 'rhino', 'bathscale',
          'hand', 'ropes', 'puppet', 'piano', 'violin',
-         'paintpot', 'mixbowl', 'easel', 'brush', 'fruit'}
+         'paintpot', 'mixbowl', 'easel', 'brush', 'fruit',
+         'pumpmountain', 'powerline', 'battgauge', 'teakettle', 'windturbine', 'solarpanel'}
 FULLFRAME = {'space', 'sea', 'rain', 'room', 'hills', 'city'}   # sets: no pop-in sound, fade in
 
 def _R():
@@ -1973,4 +1983,149 @@ def draw(cr, it, t, x, y, s, W, H, kfv, t_in):
             elif kind == 'leaf':
                 cr.new_path(); cr.move_to(0, -L * 0.45); cr.curve_to(L * 0.35, -L * 0.2, L * 0.3, L * 0.3, 0, L * 0.45); cr.curve_to(-L * 0.3, L * 0.3, -L * 0.35, -L * 0.2, 0, -L * 0.45)
                 col('#52b788'); cr.fill_preserve(); ink(lw * 1.2); cr.move_to(0, -L * 0.4); cr.line_to(0, L * 0.45); cr.set_source_rgba(*R.INK, 0.6); cr.set_line_width(lw); cr.stroke()
+        cr.restore()
+
+    elif k in ('pumpmountain', 'powerline', 'battgauge', 'teakettle', 'windturbine', 'solarpanel'):   # 'How do you store electricity inside a mountain?' (2026-12-21)
+        L = s; tt = t - t_in; cr.save()
+        WATER, WATER2, ROCK, ROCK2 = '#3a86ff', '#90e0ef', '#9c6644', '#7f5539'
+        if k == 'pumpmountain':   # cutaway mountain: upper lake on top, tunnel down to a turbine hall, lower lake; level 0..1, flow -1 (pump up) .. 1 (generate)
+            lev = R.clamp(kfv('level', 0.8)); flow = max(-1.0, min(1.0, kfv('flow', 0.0))); cr.translate(x, y)
+            P = lambda a, b: (a * L, b * L)
+            def body():
+                cr.new_path(); cr.move_to(*P(-0.5, 0.3)); cr.line_to(*P(-0.5, -0.08)); cr.line_to(*P(-0.4, -0.2))
+                cr.curve_to(*P(-0.36, -0.08), *P(-0.12, -0.08), *P(-0.08, -0.2)); cr.line_to(*P(0.0, -0.31)); cr.line_to(*P(0.05, -0.27))
+                cr.line_to(*P(0.22, 0.08)); cr.curve_to(*P(0.26, 0.26), *P(0.46, 0.26), *P(0.5, 0.08)); cr.line_to(*P(0.5, 0.3)); cr.close_path()
+            body(); g = cairo.LinearGradient(0, -0.3 * L, 0, 0.3 * L); g.add_color_stop_rgb(0, *R.hexc(ROCK)[:3]); g.add_color_stop_rgb(1, *R.hexc(ROCK2)[:3])
+            cr.set_source(g); cr.fill_preserve(); cr.save(); cr.clip()
+            for j, yy in enumerate((-0.02, 0.07, 0.16, 0.25)):   # rock layers
+                cr.move_to(-0.5 * L, yy * L); cr.curve_to(-0.2 * L, (yy - 0.04) * L, 0.1 * L, (yy + 0.04) * L, 0.5 * L, (yy - 0.02) * L)
+                cr.set_source_rgba(*R.INK, 0.18); cr.set_line_width(lw * 0.8); cr.stroke()
+            cr.restore(); body(); ink(lw * 1.6)
+            cr.move_to(*P(-0.08, -0.2)); cr.line_to(*P(0.0, -0.31)); cr.line_to(*P(0.05, -0.27)); cr.line_to(*P(0.1, -0.17))   # grass cap
+            col('#52b788'); cr.set_line_width(L * 0.018); cr.stroke()
+            for (bx, top, bot, lv) in ((-0.24, -0.2, -0.11, lev), (0.36, 0.08, 0.215, 1 - lev)):   # two lakes: fill the basin up to the level
+                yl = bot - (bot - top) * (0.08 + 0.92 * lv)
+                cr.save()
+                if bx < 0: cr.move_to(*P(-0.4, -0.2)); cr.curve_to(*P(-0.36, -0.08), *P(-0.12, -0.08), *P(-0.08, -0.2)); cr.close_path()
+                else: cr.move_to(*P(0.22, 0.08)); cr.curve_to(*P(0.26, 0.26), *P(0.46, 0.26), *P(0.5, 0.08)); cr.close_path()
+                cr.clip(); cr.rectangle(-L, yl * L + math.sin(tt * 2 + bx * 9) * L * 0.003, 2 * L, L); col(WATER); cr.fill()
+                cr.rectangle(-L, yl * L, 2 * L, L * 0.008); col(WATER2); cr.fill(); cr.restore()
+            path = [P(-0.24, -0.115), P(-0.1, 0.02), P(0.06, 0.15), P(0.2, 0.17), P(0.3, 0.19)]   # penstock + tailrace
+            for wdt, c_ in ((L * 0.04, R.INK), (L * 0.026, '#3d2b1f')):
+                cr.move_to(*path[0]); [cr.line_to(*p) for p in path[1:]]; cr.set_source_rgba(*(R.hexc(c_) if isinstance(c_, str) else (*c_, 1))); cr.set_line_width(wdt)
+                cr.set_line_cap(cairo.LINE_CAP_ROUND); cr.set_line_join(cairo.LINE_JOIN_ROUND); cr.stroke()
+            segs = list(zip(path, path[1:])); lens = [math.hypot(b[0] - a[0], b[1] - a[1]) for a, b in segs]; tot = sum(lens)
+            if abs(flow) > 0.02:   # water dots run down (generate) or up (pump)
+                for j in range(14):
+                    u = (tt * 0.45 * flow + j / 14) % 1.0; d = u * tot
+                    for (a, b), ln in zip(segs, lens):
+                        if d <= ln: px, py = a[0] + (b[0] - a[0]) * d / ln, a[1] + (b[1] - a[1]) * d / ln; break
+                        d -= ln
+                    cr.new_path(); cr.arc(px, py, L * 0.008, 0, 2 * math.pi); col(WATER2, min(1, abs(flow) * 1.5)); cr.fill()
+            hx, hy = 0.08 * L, 0.2 * L   # turbine hall
+            R.round_rect(cr, hx - 0.075 * L, hy - 0.045 * L, 0.15 * L, 0.075 * L, L * 0.015); col('#ffe8a3'); cr.fill_preserve(); ink(lw * 1.2)
+            ang = tt * 9 * flow if abs(flow) > 0.02 else 0.0; cr.save(); cr.translate(hx - 0.03 * L, hy - 0.008 * L); cr.rotate(ang)
+            cr.new_path(); cr.arc(0, 0, L * 0.026, 0, 2 * math.pi); col('#adb5bd'); cr.fill_preserve(); ink(lw)
+            for j in range(6): cr.save(); cr.rotate(j * math.pi / 3); cr.move_to(L * 0.006, 0); cr.curve_to(L * 0.015, -L * 0.012, L * 0.024, -L * 0.006, L * 0.024, 0); ink(lw * 0.8); cr.restore()
+            cr.new_path(); cr.arc(0, 0, L * 0.006, 0, 2 * math.pi); cr.set_source_rgba(*R.INK, 1); cr.fill(); cr.restore()
+            R.round_rect(cr, hx + 0.005 * L, hy - 0.03 * L, 0.05 * L, 0.045 * L, L * 0.008); col('#e63946' if flow >= 0 else '#4361ee'); cr.fill_preserve(); ink(lw)   # generator / motor box
+            if abs(flow) > 0.02:   # lightning bolt: out of the hall when generating, into it when pumping
+                bx_, by_ = hx + 0.03 * L, hy - 0.085 * L - (math.sin(tt * 6) * 0.01 * L); a_ = 0.85 + 0.15 * math.sin(tt * 10)
+                cr.new_path(); cr.arc(bx_, by_, L * 0.032, 0, 2 * math.pi); col('#fff3b0', 0.5 * a_); cr.fill()
+                cr.move_to(bx_ + 0.008 * L, by_ - 0.03 * L); cr.line_to(bx_ - 0.01 * L, by_ + 0.002 * L); cr.line_to(bx_ + 0.002 * L, by_ + 0.002 * L)
+                cr.line_to(bx_ - 0.008 * L, by_ + 0.03 * L); cr.line_to(bx_ + 0.012 * L, by_ - 0.006 * L); cr.line_to(bx_, by_ - 0.006 * L); cr.close_path()
+                col('#ffd60a', a_); cr.fill_preserve(); ink(lw * 0.8, a_)
+            for (tx, ty) in ((-0.46, -0.1), (0.14, -0.08), (0.18, 0.0)):   # little pines on the slopes
+                cr.move_to(tx * L, (ty - 0.05) * L); cr.line_to((tx - 0.018) * L, ty * L); cr.line_to((tx + 0.018) * L, ty * L); cr.close_path(); col('#2d6a4f'); cr.fill_preserve(); ink(lw * 0.6)
+        elif k == 'powerline':   # three lattice pylons across width s, sagging wires, glowing energy dots; flow -1..1 (direction + speed), color
+            flow = max(-1.0, min(1.0, kfv('flow', 1.0))); c = it.get('color', '#ffd60a'); cr.translate(x, y); hh = L * 0.36
+            xs_ = (-0.42 * L, 0.0, 0.42 * L)
+            for px in xs_:   # tower: two legs, cross braces, two arms; (x, y) = middle of the tower bases line
+                cr.move_to(px - L * 0.05, 0); cr.line_to(px - L * 0.012, -hh); cr.move_to(px + L * 0.05, 0); cr.line_to(px + L * 0.012, -hh)
+                for j in range(5):
+                    y0, y1 = -hh * j / 5, -hh * (j + 1) / 5; w0, w1 = L * (0.05 - 0.038 * j / 5), L * (0.05 - 0.038 * (j + 1) / 5)
+                    cr.move_to(px - w0, y0); cr.line_to(px + w1, y1); cr.move_to(px + w0, y0); cr.line_to(px - w1, y1)
+                for ay, aw in ((-hh * 0.82, 0.08), (-hh * 0.62, 0.1)): cr.move_to(px - L * aw, ay); cr.line_to(px + L * aw, ay)
+                cr.set_source_rgba(*R.hexc('#6c757d')); cr.set_line_width(L * 0.007); cr.stroke()
+                cr.move_to(px - L * 0.05, 0); cr.line_to(px - L * 0.012, -hh); cr.line_to(px + L * 0.012, -hh); cr.line_to(px + L * 0.05, 0); ink(lw * 0.9)
+            for ay, aw in ((-hh * 0.82, 0.08), (-hh * 0.62, 0.1)):
+                for sd in (-1, 1):
+                    pts = [(px + sd * L * aw, ay) for px in xs_]
+                    for (ax, ay_), (bx_, by_) in zip(pts, pts[1:]):
+                        cr.move_to(ax, ay_); cr.curve_to(ax + (bx_ - ax) * 0.33, ay_ + L * 0.05, ax + (bx_ - ax) * 0.66, by_ + L * 0.05, bx_, by_)
+                        cr.set_source_rgba(*R.INK, 0.85); cr.set_line_width(L * 0.004); cr.stroke()
+                        if abs(flow) > 0.02:
+                            for j in range(3):
+                                u = (tt * 0.6 * flow + j / 3 + sd * 0.17 + ay / L) % 1.0; mt = 1 - u
+                                qx = mt ** 3 * ax + 3 * mt * mt * u * (ax + (bx_ - ax) * 0.33) + 3 * mt * u * u * (ax + (bx_ - ax) * 0.66) + u ** 3 * bx_
+                                qy = mt ** 3 * ay_ + 3 * mt * mt * u * (ay_ + L * 0.05) + 3 * mt * u * u * (by_ + L * 0.05) + u ** 3 * by_
+                                rg = cairo.RadialGradient(qx, qy, 0, qx, qy, L * 0.022); cc = R.hexc(c)
+                                rg.add_color_stop_rgba(0, cc[0], cc[1], cc[2], 0.9); rg.add_color_stop_rgba(1, cc[0], cc[1], cc[2], 0)
+                                cr.new_path(); cr.arc(qx, qy, L * 0.022, 0, 2 * math.pi); cr.set_source(rg); cr.fill()
+                                cr.new_path(); cr.arc(qx, qy, L * 0.006, 0, 2 * math.pi); cr.set_source_rgba(1, 1, 1, 0.95); cr.fill()
+        elif k == 'battgauge':   # big battery icon, width s; kf charge 0..1 (red -> yellow -> green fill), charging 0..1 (bolt pulses, shimmer); pct (bool) shows %
+            ch = R.clamp(kfv('charge', 0.5)); cg = R.clamp(kfv('charging', 0.0)); cr.translate(x, y); w, h = L, L * 0.45
+            R.round_rect(cr, -w / 2, -h / 2, w * 0.92, h, h * 0.18); col('#f8f9fa'); cr.fill_preserve(); ink(lw * 2)
+            R.round_rect(cr, w * 0.42, -h * 0.2, w * 0.08, h * 0.4, h * 0.06); col('#adb5bd'); cr.fill_preserve(); ink(lw * 1.5)
+            fc = '#e63946' if ch < 0.25 else '#ffbe0b' if ch < 0.55 else '#2dc653'; m = h * 0.1; iw = w * 0.92 - 2 * m
+            if ch > 0.005:
+                R.round_rect(cr, -w / 2 + m, -h / 2 + m, iw * ch, h - 2 * m, h * 0.1); col(fc); cr.fill()
+                if cg > 0.01:   # shimmer band
+                    sx = -w / 2 + m + ((tt * 0.8) % 1.0) * iw * ch; cr.save(); R.round_rect(cr, -w / 2 + m, -h / 2 + m, iw * ch, h - 2 * m, h * 0.1); cr.clip()
+                    cr.rectangle(sx - w * 0.03, -h, w * 0.06, 2 * h); cr.set_source_rgba(1, 1, 1, 0.45 * cg); cr.fill(); cr.restore()
+            for j in range(1, 4): cr.move_to(-w / 2 + m + iw * j / 4, -h / 2 + m); cr.line_to(-w / 2 + m + iw * j / 4, h / 2 - m); cr.set_source_rgba(*R.INK, 0.25); cr.set_line_width(lw); cr.stroke()
+            b = h * 0.32 * (1 + 0.15 * cg * math.sin(tt * 9)); bx_ = -w * 0.04
+            cr.move_to(bx_ + b * 0.25, -b); cr.line_to(bx_ - b * 0.35, b * 0.08); cr.line_to(bx_ + b * 0.05, b * 0.08); cr.line_to(bx_ - b * 0.25, b)
+            cr.line_to(bx_ + b * 0.4, -b * 0.18); cr.line_to(bx_ + b * 0.0, -b * 0.18); cr.close_path(); col('#ffffff', 0.95); cr.fill_preserve(); ink(lw * 1.2)
+            if it.get('pct'): R.draw_text(cr, f'{int(round(ch * 100))} %', 0, -h * 0.8, h * 0.32, color='#ffffff', outline='#1b1712')
+        elif k == 'teakettle':   # electric kettle on its base, height s; kf boil 0..1 (rattles, lid jumps, steam puffs, blue light on)
+            bo = R.clamp(kfv('boil', 0.0)); c = it.get('color', '#e63946'); cr.translate(x + math.sin(tt * 47) * L * 0.012 * bo, y)
+            ellipse(0, L * 0.42, L * 0.34, L * 0.06); col('#343a40'); cr.fill_preserve(); ink(lw)
+            cr.new_path(); cr.arc(L * 0.16, L * 0.4, L * 0.02, 0, 2 * math.pi); col('#4cc9f0' if bo > 0.05 else '#6c757d', 1); cr.fill()
+            cr.new_path(); cr.move_to(-L * 0.26, L * 0.38); cr.line_to(-L * 0.2, -L * 0.2); cr.curve_to(-L * 0.18, -L * 0.3, L * 0.18, -L * 0.3, L * 0.2, -L * 0.2); cr.line_to(L * 0.26, L * 0.38); cr.close_path()
+            col(c); cr.fill_preserve(); ink(lw * 1.6)
+            cr.new_path(); cr.move_to(-L * 0.21, -L * 0.12); cr.line_to(-L * 0.44, -L * 0.3); cr.line_to(-L * 0.42, -L * 0.22); cr.line_to(-L * 0.23, 0.0); col(c); cr.fill_preserve(); ink(lw * 1.2)   # spout
+            cr.new_path(); cr.move_to(L * 0.2, -L * 0.15); cr.curve_to(L * 0.45, -L * 0.15, L * 0.45, L * 0.25, L * 0.24, L * 0.25); cr.set_source_rgba(*R.INK, 1); cr.set_line_width(L * 0.06); cr.stroke()
+            cr.move_to(L * 0.2, -L * 0.15); cr.curve_to(L * 0.45, -L * 0.15, L * 0.45, L * 0.25, L * 0.24, L * 0.25); col('#343a40'); cr.set_line_width(L * 0.035); cr.stroke()
+            R.round_rect(cr, -L * 0.08, -L * 0.04, L * 0.16, L * 0.3, L * 0.05); col('#caf0f8', 0.8); cr.fill_preserve(); ink(lw)   # water window
+            R.round_rect(cr, -L * 0.065, L * (0.26 - 0.22), L * 0.13, L * 0.2, L * 0.04); col(WATER, 0.8); cr.fill()
+            lid = abs(math.sin(tt * 23)) * L * 0.03 * bo
+            ellipse(0, -L * 0.27 - lid, L * 0.16, L * 0.04); col('#343a40'); cr.fill_preserve(); ink(lw)
+            cr.new_path(); cr.arc(-L * 0.18, -L * 0.04, L * 0.04, 0, 2 * math.pi); col('#ffffff', 0.4); cr.fill()
+            if bo > 0.05:
+                for j in range(5):
+                    u = (tt * 0.7 + j / 5) % 1.0; px = -L * 0.44 - u * L * 0.2 + math.sin(u * 6 + j) * L * 0.04; py = -L * 0.32 - u * L * 0.5
+                    puff(px, py, L * (0.05 + 0.08 * u), '#ffffff', (1 - u) * 0.85 * bo)
+        elif k == 'windturbine':   # wind turbine, (x, y) = tower foot, height s; kf spin 0..1 (rotor speed; 0 = stopped), phase
+            sp = R.clamp(kfv('spin', 1.0)); cr.translate(x, y); hh = L * 0.62; ph = it.get('phase', 0.0)
+            cr.move_to(-L * 0.025, 0); cr.line_to(-L * 0.012, -hh); cr.line_to(L * 0.012, -hh); cr.line_to(L * 0.025, 0); cr.close_path(); col('#f8f9fa'); cr.fill_preserve(); ink(lw)
+            R.round_rect(cr, -L * 0.03, -hh - L * 0.025, L * 0.08, L * 0.045, L * 0.015); col('#e9ecef'); cr.fill_preserve(); ink(lw)
+            kf = it.get('_kf', {}).get('spin')   # rotor angle = integral of the speed, so slowing down never spins backwards
+            if kf:
+                def v_at(tq):
+                    v = kf[0][1]
+                    for (ta, va), (tb, vb) in zip(kf, kf[1:]):
+                        if ta <= tq < tb: v = va + (vb - va) * (tq - ta) / max(0.01, tb - ta)
+                        elif tq >= tb: v = vb
+                    return v
+                n_ = max(1, int((t - t_in) * 20)); dt_ = (t - t_in) / n_; ang = ph + sum(v_at(t_in + (i + 0.5) * dt_) for i in range(n_)) * dt_ * 3.2
+            else: ang = ph + tt * 3.2 * sp
+            cr.save(); cr.translate(-L * 0.035, -hh)
+            for j in range(3):
+                cr.save(); cr.rotate(ang + j * 2 * math.pi / 3); cr.new_path(); cr.move_to(0, -L * 0.012); cr.curve_to(L * 0.08, -L * 0.03, L * 0.22, -L * 0.012, L * 0.3, 0)
+                cr.curve_to(L * 0.2, L * 0.012, L * 0.08, L * 0.016, 0, L * 0.012); cr.close_path(); col('#ffffff'); cr.fill_preserve(); ink(lw * 0.9); cr.restore()
+            cr.new_path(); cr.arc(0, 0, L * 0.022, 0, 2 * math.pi); col('#dee2e6'); cr.fill_preserve(); ink(lw); cr.restore()
+        elif k == 'solarpanel':   # tilted solar panel on legs, width s; kf shine 0..1 (glints run over the cells, little bolt pops above)
+            sh = R.clamp(kfv('shine', 1.0)); cr.translate(x, y); w, h = L, L * 0.42
+            for lx in (-0.3, 0.3): cr.move_to(lx * w, h * 0.1); cr.line_to(lx * w, h * 0.75); ink(lw * 2.2)
+            cr.move_to(-w / 2, -h * 0.2); cr.line_to(w / 2, -h * 0.45); cr.line_to(w * 0.45, h * 0.35); cr.line_to(-w * 0.45, h * 0.5); cr.close_path(); col('#1d3557'); cr.fill_preserve(); ink(lw * 1.6)
+            for i in range(1, 5):
+                u = i / 5; cr.move_to(-w / 2 + (w * 0.05) * u + w * u * 0.95 - w * 0.05 * u, -h * 0.2 - h * 0.25 * u); cr.line_to(-w * 0.45 + w * 0.9 * u, h * 0.5 - h * 0.15 * u)
+            for j in (1, 2):
+                v = j / 3; cr.move_to(-w / 2 + w * 0.05 * v, -h * 0.2 + h * 0.7 * v); cr.line_to(w / 2 - w * 0.05 * v, -h * 0.45 + h * 0.8 * v)
+            cr.set_source_rgba(*R.hexc('#4cc9f0', 0.7)); cr.set_line_width(lw * 0.8); cr.stroke()
+            if sh > 0.02:
+                u = (tt * 0.5) % 1.0; gx = -w / 2 + w * u
+                cr.save(); cr.move_to(-w / 2, -h * 0.2); cr.line_to(w / 2, -h * 0.45); cr.line_to(w * 0.45, h * 0.35); cr.line_to(-w * 0.45, h * 0.5); cr.close_path(); cr.clip()
+                cr.move_to(gx - w * 0.06, -h); cr.line_to(gx + w * 0.02, -h); cr.line_to(gx - w * 0.06, h); cr.line_to(gx - w * 0.14, h); cr.close_path(); cr.set_source_rgba(1, 1, 1, 0.45 * sh); cr.fill(); cr.restore()
         cr.restore()

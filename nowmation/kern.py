@@ -852,3 +852,22 @@ def bg_beach(cr, t, night=0.0):
 
 SETS['beach'] = bg_beach
 PROPS.update({'fence': fence, 'hammer': hammer, 'pot': pot, 'flowers': flowers, 'yoke': yoke, 'starfish': starfish})
+
+
+def seed(cr, x, y, s=1.0, n=1, steam=0.0, t=0.0, **k):
+    """n seeds on an open palm-sized cloth; steam 0..1 = wavy steam rising (cooked seeds, 'The empty pot')"""
+    cr.save(); cr.translate(x, y); cr.scale(s, s)
+    ell(cr, 0, 10, 150, 34); fill_ol(cr, '#e9dcc0', 6)
+    for i in range(int(n)):
+        dx = (i - (int(n) - 1) / 2) * 70
+        ell(cr, dx, -14, 26, 38, 0.5); fill_ol(cr, '#8a5a2a', 5)
+        ell(cr, dx - 8, -26, 7, 12, 0.5); cr.set_source_rgba(1, 1, 1, 0.35); cr.fill()
+    if steam > 0:
+        for j in range(3):
+            sx = -60 + j * 60; cr.move_to(sx, -60)
+            for q in range(1, 9): cr.line_to(sx + 18 * math.sin(q * 0.9 + t * 4 + j), -60 - q * 22)
+            cr.set_source_rgba(1, 1, 1, 0.75 * steam); cr.set_line_width(9); cr.stroke()
+    cr.restore()
+
+
+PROPS['seed'] = seed
