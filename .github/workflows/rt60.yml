@@ -1,11 +1,14 @@
 name: 60 SEKUND - real-time Shorts (EN + SK)
 on:
+  schedule:                        # owner 2026-12-21: every day; GitHub runs crons late, the gate keeps one video a day
+    - cron: "33 9 * * *"
+    - cron: "33 12 * * *"
   workflow_dispatch:
     inputs:
       episode:
         description: "Episode file, e.g. nowmation/rbank/001_ice_water.json"
-        required: true
-        default: "nowmation/rbank/001_ice_water.json"
+        required: false
+        default: ""
       send:
         description: "Send to Telegram (yes/no)"
         required: false
@@ -41,16 +44,28 @@ jobs:
         with:
           path: ~/.cache/huggingface
           key: whisper-small-v1
-      - name: Render EN + SK
+      - name: Pick the episode (once a day, next unused from rbank)
         run: |
-          python3 rt60.py "../${{ inputs.episode }}" out
-          echo "SLUG=$(python3 -c "import json;print(json.load(open('../${{ inputs.episode }}'))['slug'])")" >> $GITHUB_ENV
+          if [ "${{ github.event_name }}" = "schedule" ] && git log --since=midnight --format=%s | grep -q "^60s:"; then echo "SKIP=1" >> $GITHUB_ENV; exit 0; fi
+          EP="${{ inputs.episode }}"
+          if [ -z "$EP" ]; then touch rdone.txt; EP=$(for f in rbank/*.json; do s=$(python3 -c "import json;print(json.load(open('$f'))['slug'])"); grep -qx "$s" rdone.txt || { echo "nowmation/$f"; break; }; done); fi
+          if [ -z "$EP" ]; then python3 telegram_send.py --text "60 SEKÚND: zásobník epizód je prázdny" || true; echo "SKIP=1" >> $GITHUB_ENV; exit 0; fi
+          echo "EP=$EP" >> $GITHUB_ENV
+      - name: Render EN + SK
+        if: env.SKIP != '1'
+        run: |
+          python3 rt60.py "../$EP" out
+          echo "SLUG=$(python3 -c "import json;print(json.load(open('../$EP'))['slug'])")" >> $GITHUB_ENV
       - name: Send to Telegram
-        if: inputs.send != 'no'
+        if: env.SKIP != '1' && inputs.send != 'no'
         run: |
           python3 thumbai.py dir out || true   # AI thumbnails (owner 2026-12-17)
           python3 telegram_send.py out "$SLUG" "nowMation" "Príbehobox"
+          echo "$SLUG" >> rdone.txt
+          git config user.name nowmation-bot && git config user.email bot@users.noreply.github.com
+          git add rdone.txt && git commit -qm "60s: $SLUG" && for i in 1 2 3; do git pull -q --rebase && git push -q && break; done
       - name: Review stills on the 'preview' branch (small JPGs, replaced every run)
+        if: env.SKIP != '1'
         run: |
           mkdir -p /tmp/pv
           for f in out/*.mp4; do b=$(basename "$f" .mp4); for t in 1 6 15 28 40 50 58 62; do ffmpeg -v error -y -ss $t -i "$f" -frames:v 1 -vf scale=360:-1 -q:v 5 "/tmp/pv/${b}_$t.jpg" || true; done; done

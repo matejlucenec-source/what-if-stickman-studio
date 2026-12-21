@@ -276,9 +276,9 @@ def counter(cr, label, value, y=120):
 # ================================================================== people + the 90s city (mafia stories, owner 2026-12-20)
 def person(cr, x, y, t, face=1, s=1.0, skin='#f1c7a5', hair='short', hair_col='#3b2a20', top='#3a3f4b', pants='#23262d',
            apron=False, sunglasses=False, chain=False, mood='normal', look=None, walk=0.0, arms='down', talk=0.0, big=1.0,
-           tear_=False, blink=None, hold=None, tie=None, cap=None):
+           tear_=False, blink=None, hold=None, tie=None, cap=None, rot=0.0):
     """a cartoon person in the kern style; big = body width (1 normal, 1.35 heavy thug); sil = noir silhouette"""
-    cr.save(); cr.translate(x, y); cr.scale(face * s, s)
+    cr.save(); cr.translate(x, y); cr.rotate(rot); cr.scale(face * s, s)
     bob = abs(math.sin(t * 8)) * 8 * walk
     for lx, ph in ((-28, 0), (28, math.pi)):                        # legs
         k = math.sin(t * 8 + ph) * walk
@@ -744,3 +744,31 @@ def bg_classroom(cr, t, night=0.0):
     cr.rectangle(0, H * 0.66, W, H * 0.07); fill_ol(cr, '#6b4a2c', 8)                                   # long table
 SETS['classroom'] = bg_classroom
 PROPS.update({'linecard': linecard, 'bubble_txt': bubble_txt})
+
+
+def treat(cr, x, y, s=1.0, n=1, gone=0, **k):
+    """a plate with n marshmallows (gone = how many are already eaten)"""
+    cr.save(); cr.translate(x, y); cr.scale(s, s)
+    ell(cr, 0, 0, 150, 34); fill_ol(cr, '#f4f4f4', 6)
+    for i in range(int(n) - int(gone)):
+        dx = (i - (int(n) - int(gone) - 1) / 2) * 90
+        cr.rectangle(dx - 36, -78, 72, 70); fill_ol(cr, '#fffaf0', 6); ell(cr, dx, -78, 36, 12); fill_ol(cr, '#ffffff', 5)
+    cr.restore()
+
+
+def clock(cr, x, y, s=1.0, m=0.0, **k):
+    """a wall clock; m = minutes passed (the minute hand moves)"""
+    cr.save(); cr.translate(x, y); cr.scale(s, s)
+    cr.arc(0, 0, 90, 0, 2 * math.pi); fill_ol(cr, '#ffffff', 8)
+    for i in range(12): a = i * math.pi / 6; cr.move_to(70 * math.sin(a), -70 * math.cos(a)); cr.line_to(80 * math.sin(a), -80 * math.cos(a)); cr.set_source_rgb(*OUT); cr.set_line_width(5); cr.stroke()
+    a = m / 60 * 2 * math.pi; cr.move_to(0, 0); cr.line_to(68 * math.sin(a), -68 * math.cos(a)); cr.set_line_width(7); cr.stroke()
+    cr.move_to(0, 0); cr.line_to(0, -40); cr.set_line_width(9); cr.stroke()
+    cr.restore()
+
+
+def doorway(cr, x, y, s=1.0, **k):
+    cr.save(); cr.translate(x, y); cr.scale(s, s)
+    cr.rectangle(-170, -560, 340, 560); fill_ol(cr, '#7a5a3a', 8); cr.rectangle(-130, -520, 260, 520); fill_ol(cr, '#4a3420', 6)
+    cr.rectangle(-200, -600, 400, 50); fill_ol(cr, '#9a7a5a', 6)
+    cr.restore()
+PROPS.update({'treat': treat, 'clock': clock, 'doorway': doorway})
