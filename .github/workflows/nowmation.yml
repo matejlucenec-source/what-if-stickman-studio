@@ -81,7 +81,9 @@ jobs:
           pleft = [f for f in sorted(glob.glob('kbank/*.json')) if json.load(open(f))['slug'] not in pdone]   # vector world only (owner 2026-12-20: same look in every video)
           if os.environ.get('PARABLE'): pleft, left, manual = [os.environ['PARABLE']], [], False
           # owner 2026-12-20: Kennwerte-style parables (AI pictures, piano, reflection); what-if every second day while episodes last
-          mode = 'whatif' if left and not manual and day % 2 == 0 else ('parable' if pleft and not manual else 'story')
+          # owner 2026-12-21: never the old 'story' engine (two figures that do nothing); Kennwerte parables and what-if alternate
+          mode = 'whatif' if left and (day % 2 == 0 or not pleft) else ('parable' if pleft else ('whatif' if left else 'story'))
+          if manual and pleft: mode = 'parable'
           with open(os.environ['GITHUB_ENV'], 'a') as f:
               f.write(f'MODE={mode}\n')
               if mode == 'whatif': f.write(f'WFILE={left[0]}\n')
