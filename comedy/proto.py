@@ -2,7 +2,7 @@
 Run: blender -b -P proto.py -- <assets_zip> <bvh_dir> <hdri> <out_dir> <tv_model_or_->
 """
 import bpy, sys, os, math
-from mathutils import Vector, Matrix
+from mathutils import Vector, Matrix, Quaternion
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import mh_look as L
 
@@ -35,6 +35,16 @@ def animate(dst, bvh, f0, n, out0, origin, face_deg, walk=False):
         return sum(((w @ arm.data.bones[x].tail_local) - (w @ arm.data.bones[x].head_local)).length for x in ('LeftUpLeg', 'LeftLeg'))
     k = leg(dst, dw) / max(leg(src, sw), 1e-4)
     names = L.order(dst)
+    # rest poses differ (BVH T-pose vs MakeHuman A-pose): turn each dst rest bone onto the src rest bone direction first
+    ALIGN = {}
+    for name in names:
+        sn = name if name in src.data.bones else name.replace('Finger1', 'Index1')
+        if sn not in src.data.bones:
+            continue
+        sb, db = src.data.bones[sn], dst.data.bones[name]
+        sv = (sw.to_3x3() @ (sb.tail_local - sb.head_local))
+        dv = (dw.to_3x3() @ (db.tail_local - db.head_local))
+        ALIGN[name] = dv.rotation_difference(sv) if sv.length > 1e-6 and dv.length > 1e-6 else Quaternion()
     for i in range(n):
         sc.frame_set(f0 + i * STEP); bpy.context.view_layer.update()
         for name in names:
@@ -43,7 +53,7 @@ def animate(dst, bvh, f0, n, out0, origin, face_deg, walk=False):
                 continue
             spb, dpb = src.pose.bones[sn], dst.pose.bones[name]
             r = (sw @ spb.matrix).to_quaternion() @ ((sw @ src.data.bones[sn].matrix_local).to_quaternion().inverted()
-                                                     @ (dw @ dst.data.bones[name].matrix_local).to_quaternion())
+                                                     @ ALIGN[name] @ (dw @ dst.data.bones[name].matrix_local).to_quaternion())
             loc = (dw @ dpb.matrix).translation
             if name == 'Hips':
                 sp = (sw @ spb.matrix).translation
@@ -116,13 +126,13 @@ for r in (prig, mrig):
         pb.rotation_mode = 'QUATERNION'
 
 A, B = 132, 132  # shot lengths in frames (5.5 s each)
-# shot A: Papa shows off the taped TV (direct traffic / point), Mama walks in from the left
-animate(prig, '13_14.bvh', 900, A, 1, (0.45, 0.9), -60)
-animate(mrig, '07_04.bvh', 1, 60, 1, (-1.9, 0.4), 0, walk=True)
-# shot B: Papa laughs at his own genius
-animate(prig, '13_14.bvh', 200, B, A + 1, (0.45, 0.9), -80)
-animate(mrig, '13_09.bvh', 100, B, A + 1, (-0.45, 0.45), 20)
-
+# shot A: Papa stands calmly next to his taped TV, Mama walks in and starts an angry quarrel
+animate(prig, '77_02.bvh', 100, A, 1, (0.45, 0.9), -75)
+animate(mrig, '82_08.bvh', 300, 48, 1, (-1.7, 0.45), 0, walk=True)
+animate(mrig, '18_10.bvh', 200, A - 48, 49, (-0.95, 0.45), 15)
+# shot B: Papa explains his genius with calm hand gestures, Mama keeps arguing in the background
+animate(prig, '19_08.bvh', 200, B, A + 1, (0.45, 0.9), -95)
+animate(mrig, '18_10.bvh', 400, B, A + 1, (-0.6, 0.6), 10)
 
 # faces: expression unit targets (MakeHuman, CC0) keyed over time; mouth flaps while talking
 from bl_ext.user_default.mpfb.services import TargetService, LocationService
@@ -157,10 +167,8 @@ try:
     talk(mama, 1.0, 3.8)
     face(papa, A + 1, mouth_corner_puller=0.9, eye_left_slit=0.3, eye_right_slit=0.3)
     talk(papa, 5.8, 8.9)
-    face(papa, 220, mouth_corner_puller=1.0, eye_left_slit=0.7, eye_right_slit=0.7, mouth_elevation=0.5)
-    k = sk(papa, 'mouth-open')
-    for f in range(220, A + B + 1, 3):
-        k.value = 0.45 + 0.35 * abs(math.sin(f * 0.6)); k.keyframe_insert('value', frame=f)
+    face(papa, 225, mouth_corner_puller=1.0, eye_left_slit=0.5, eye_right_slit=0.5)
+    talk(papa, 9.3, 10.4)
 except Exception as e:
     print('FACE FAIL', e)
 

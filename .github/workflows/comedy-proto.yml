@@ -36,7 +36,7 @@ jobs:
           (cd /tmp/mpfb2/src && zip -qr /tmp/mpfb.zip mpfb)
           bl/blender -b --command extension install-file -r user_default -e /tmp/mpfb.zip
           git clone -q --depth 1 --filter=blob:none --sparse https://github.com/una-dinosauria/cmu-mocap /tmp/cmu
-          (cd /tmp/cmu && git sparse-checkout set data/007 data/013 data/014)
+          (cd /tmp/cmu && git sparse-checkout set data/018 data/019 data/077 data/082)
           mkdir -p bvh && cp /tmp/cmu/data/0*/*.bvh bvh/
           python3 - <<'P'
           import json, urllib.request, os
@@ -67,7 +67,7 @@ jobs:
           import asyncio, edge_tts, subprocess, json
           L = [('m', 'de-DE-KatjaNeural', 'Klaus... warum klebt Panzertape am Fernseher?', 1.0, 'Klaus, prečo je na telke lepiaca páska?'),
                ('p', 'de-DE-KillianNeural', 'Bildstörung, Schatz! Jetzt hält das Bild für immer!', 5.8, 'Rušenie, zlato! Teraz obraz drží navždy!'),
-               ('p2', 'de-DE-KillianNeural', 'Hahaha!', 9.2, '')]
+               ('p2', 'de-DE-KillianNeural', 'Hält sogar besser als unsere Ehe!', 9.3, 'Drží to lepšie ako naše manželstvo!')]
           async def go():
               for n, v, t, *_ in L:
                   await edge_tts.Communicate(t, v, rate='+8%').save(n + '.mp3')
@@ -77,11 +77,12 @@ jobs:
               ins += ['-i', n + '.mp3']
               fl.append(f'[{i+1}:a]adelay={int(at*1000)}|{int(at*1000)}[a{i}]')
               d = float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', n + '.mp3']))
-              open(f'de{i}.txt', 'w').write(t); open(f'sk{i}.txt', 'w').write(sk)
+              import textwrap
+              open(f'de{i}.txt', 'w').write(textwrap.fill(t, 24)); open(f'sk{i}.txt', 'w').write(textwrap.fill(sk, 34))
               en = f"enable='between(t,{at},{at+d+0.3})'"
-              dt.append(f"drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf:textfile=de{i}.txt:fontsize=50:fontcolor=white:borderw=5:bordercolor=black:x=(w-tw)/2:y=h*0.66:{en}")
+              dt.append(f"drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf:textfile=de{i}.txt:fontsize=58:line_spacing=8:fontcolor=white:borderw=5:bordercolor=black:x=(w-tw)/2:y=h*0.60:{en}")
               if sk:
-                  dt.append(f"drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf:textfile=sk{i}.txt:fontsize=34:fontcolor=yellow:borderw=4:bordercolor=black:x=(w-tw)/2:y=h*0.66+70:{en}")
+                  dt.append(f"drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf:textfile=sk{i}.txt:fontsize=38:line_spacing=6:fontcolor=yellow:borderw=4:bordercolor=black:x=(w-tw)/2:y=h*0.60+170:{en}")
           fc = ';'.join(fl) + ';' + ''.join(f'[a{i}]' for i in range(len(L))) + f'amix=inputs={len(L)}:normalize=0[a];[0:v]scale=1080:1920:flags=lanczos,' + ','.join(dt) + '[v]'
           subprocess.check_call(['ffmpeg', '-v', 'error', '-y', '-framerate', '24', '-i', 'rv/f_%04d.jpg'] + ins + ['-filter_complex', fc, '-map', '[v]', '-map', '[a]', '-c:v', 'libx264', '-crf', '20', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-shortest', 'proto.mp4'])
           P
