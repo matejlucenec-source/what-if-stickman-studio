@@ -1,0 +1,35 @@
+name: PANZERTAPE PAPA look test (CC0 game assets)
+on: {workflow_dispatch: {}}
+permissions: {contents: write}
+jobs:
+  look:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    defaults: {run: {working-directory: comedy}}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with: {path: comedy/dlb, key: blender-425-only}
+      - name: Install Blender + assets
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq libegl1 libgl1-mesa-dri libxi6 libxkbcommon0 libsm6 libxrender1 xvfb >/dev/null
+          mkdir -p dlb
+          [ -f dlb/blender.tar.xz ] || curl -sL -o dlb/blender.tar.xz https://download.blender.org/release/Blender4.2/blender-4.2.5-linux-x64.tar.xz
+          tar xJf dlb/blender.tar.xz && mv blender-4.2.5-linux-x64 bl
+          mkdir -p kit/chars kit/kenney kit/kayfurn kit/kaycity src && cd src
+          git clone -q --depth 1 https://github.com/LuanDucate/Ducz.CharacterCreator ch
+          cp -r ch/public/models/Male ch/public/models/Female ../kit/chars/
+          git clone -q --depth 1 --filter=blob:none --sparse https://github.com/beep2bleep/FreeAssetsByKenneyNLandQuaternius ken
+          (cd ken && git sparse-checkout set "Kenny NL Assets/Furniture Pack (1.0)/Models")
+          cp "ken/Kenny NL Assets/Furniture Pack (1.0)/Models/"*.fbx ../kit/kenney/
+          git clone -q --depth 1 https://github.com/KayKit-Game-Assets/KayKit-Furniture-Bits-1.0 kf
+          cp kf/addons/kaykit_furniture_bits/Assets/gltf/* ../kit/kayfurn/
+          git clone -q --depth 1 https://github.com/KayKit-Game-Assets/KayKit-City-Builder-Bits-1.0 kc
+          cp kc/addons/kaykit_city_builder_bits/Assets/gltf/* ../kit/kaycity/
+          ls ../kit/* | head -3
+      - name: Render look stills
+        run: xvfb-run -a bl/blender -b -P kit3d.py -- kit rv 2>&1 | grep -vE "^(Fra:|Saved:)" | tail -40
+      - name: Stills to branch preview-kit
+        if: always()
+        run: |
+          cd rv && git init -q && git checkout -q -b preview-kit && git add . && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm rv && git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" preview-kit
