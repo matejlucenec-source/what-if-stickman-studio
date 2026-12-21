@@ -55,6 +55,15 @@ def auto_cam(sc):
 
 
 def draw_scene(cr, sc, u, t, flash=0.0, lang='en'):
+    if sc.get('set') == 'photo':                       # real photo, screen space
+        K.photo_bg(cr, sc['_photo'], u, tuple(sc.get('move', (-0.3, 0.3, 1.0, 1.12))))
+        if sc.get('sign'): K.town_sign(cr, sc['sign'], u)
+        if sc.get('lower'): K.lower_third(cr, sc['lower'][lang] if isinstance(sc['lower'], dict) else sc['lower'], sc.get('lower_sub', ''))
+        if sc.get('tag'): K.tag(cr, sc['tag'], lang)
+        if sc.get('counter'):
+            c = sc['counter']; lb = c['label'][lang] if isinstance(c['label'], dict) else c['label']; K.counter(cr, lb, int(round(kv(c['value'], u))), 90 if K.LONG else 170)
+        if flash > 0: cr.rectangle(0, 0, OW, OH); cr.set_source_rgba(1, 1, 1, flash); cr.fill()
+        return
     if 'cam' not in sc or sc['cam'] == 'auto': sc['cam'] = auto_cam(sc)
     cam = kv(sc['cam'], u)
     cr.save()
@@ -73,7 +82,8 @@ def draw_scene(cr, sc, u, t, flash=0.0, lang='en'):
         x, y = p.pop('x', 0.5) * W, p.pop('y', 0.8) * H
         if it['type'] in K.CHARS:
             if 'tear' in p: p['tear_'] = p.pop('tear')
-            K.CHARS[it['type']](cr, x, y, t, **p)
+            sil = p.pop('sil', False); K.SIL[0] = '#17171c' if sil else None
+            K.CHARS[it['type']](cr, x, y, t, **p); K.SIL[0] = None
         else:
             K.PROPS[it['type']](cr, x, y, **p)
     cr.restore()
@@ -83,7 +93,9 @@ def draw_scene(cr, sc, u, t, flash=0.0, lang='en'):
         cr.rectangle(0, OH * 0.38, OW, OH * 0.2); cr.set_source_rgba(0, 0, 0, 0.6 * a_); cr.fill()
         cr.push_group(); K.caption(cr, sc['chapter'][lang], OH * 0.5, 110 if K.LONG else 100); cr.pop_group_to_source(); cr.paint_with_alpha(a_)
     if sc.get('counter'):
-        c = sc['counter']; lb = c['label'][lang] if isinstance(c['label'], dict) else c['label']; K.counter(cr, lb, int(round(kv(c['value'], u))), 170)
+        c = sc['counter']; lb = c['label'][lang] if isinstance(c['label'], dict) else c['label']; K.counter(cr, lb, int(round(kv(c['value'], u))), 90 if K.LONG else 170)
+    if sc.get('lower'): K.lower_third(cr, sc['lower'][lang] if isinstance(sc['lower'], dict) else sc['lower'], sc.get('lower_sub', ''))
+    if sc.get('sign'): K.town_sign(cr, sc['sign'], u)
     if flash > 0: cr.rectangle(0, 0, OW, OH); cr.set_source_rgba(1, 1, 1, flash); cr.fill()
 
 
@@ -128,12 +140,12 @@ HEAD = {'en': 'You are the narrator of a serious animated fable, like a document
               'zreteľnú pauzu jednu celú sekundu. Poznámky v zátvorkách nikdy nečítaj nahlas.'}
 
 
-HEAD_CRIME = {'en': 'You are the narrator of a gripping true-crime documentary about the 1990s mafia: low, tense, confident, with '
-                    'suspense and dramatic weight, like a crime podcast host telling a dark story. Follow the short note in square brackets '
+HEAD_CRIME = {'en': 'You are the narrator of a gripping true-crime documentary about the 1990s mafia: low, tense, confident, FAST-PACED and '
+                    'urgent, like a crime podcast host telling a dark story, never slow or drawn out. Follow the short note in square brackets '
                     'for each line. Lean into the dialogue lines in quotes like a scene. Never whisper, never shout, never sing. After EVERY '
                     'line make a clear pause of one full second. Never read the notes in brackets aloud.',
-              'sk': 'Si rozprávač napínavého kriminálneho dokumentu o mafii z 90. rokov: hlboký, napätý, sebaistý hlas s dramatickou váhou, '
-                    'ako moderátor true-crime podcastu, ktorý rozpráva temný príbeh. Pri každej vete sa riaď poznámkou v hranatých zátvorkách. '
+              'sk': 'Si rozprávač napínavého kriminálneho dokumentu o mafii z 90. rokov: hlboký, napätý, sebaistý hlas, RÝCHLE a naliehavé tempo, '
+                    'ako moderátor true-crime podcastu, ktorý rozpráva temný príbeh. Nikdy nehovor pomaly ani rozťahane. Pri každej vete sa riaď poznámkou v hranatých zátvorkách. '
                     'Repliky v úvodzovkách zahraj ako scénu. Nikdy nešepkaj, nekrič a nespievaj. Po KAŽDEJ vete urob zreteľnú pauzu jednu '
                     'celú sekundu. Poznámky v zátvorkách nikdy nečítaj nahlas.'}
 STYLE = os.environ.get('KSTYLE', '')
@@ -217,6 +229,16 @@ def acted_one(texts, tones, lang, SR):
             if k < len(ws): b = min(b, ws[k][0] - 0.02)
             segs.append(pcm[int(a * SR):int(b * SR)])
         print('voice: take cut by whole-take alignment', flush=True)
+    tempo = float(os.environ.get('KTEMPO', '1.0') if STYLE != 'crime' else '1.1')
+    def tight(x):
+        e = np.abs(x); k = int(0.02 * SR); env = np.convolve(e, np.ones(k) / k, 'same'); on = np.where(env > max(0.01, env.max() * 0.04))[0]
+        if len(on): x = x[max(0, on[0] - int(0.04 * SR)):on[-1] + int(0.08 * SR)]
+        if tempo != 1.0:
+            r = subprocess.run(['ffmpeg', '-v', 'error', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-', '-af', f'atempo={tempo}', '-f', 'f32le', '-'],
+                               input=x.astype(np.float32).tobytes(), capture_output=True)
+            if r.returncode == 0: x = np.frombuffer(r.stdout, np.float32).copy()
+        return x
+    segs = [tight(x) for x in segs]
     out = []
     for x, tx in zip(segs, texts):
         ws = align.align(x, SR, lang, tx)
@@ -287,7 +309,7 @@ def main(story_path, out):
                 pcm = np.zeros(int(d * SR), np.float32)
             else:
                 pcm, ws = engine.voice(txt, lang, os.path.join(out, f'v_{lang}_{j}'))
-            if j: t += 1.1 if twist else (1.3 if refl and not lines[j - 1][3] else (0.45 if refl else 0.3))
+            if j: t += (0.55 if twist else (0.7 if refl and not lines[j - 1][3] else 0.3)) if STYLE == 'crime' else (1.1 if twist else (1.3 if refl and not lines[j - 1][3] else (0.45 if refl else 0.3)))
             parts.append((t, pcm, sc, twist, refl, hold)); words += [(t + a, t + b, w, refl) for a, b, w in ws]
             t += len(pcm) / SR + (hold if not refl else 0)
         total = t + 1.6
@@ -327,6 +349,7 @@ def main(story_path, out):
         mp4 = os.path.join(out, f'{slug}_{lang}.mp4')
         stills = [float(x) for x in os.environ.get('STILLS', '').split(',') if x]
         ff = None if stills else subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgra', '-s', f'{OW}x{OH}', '-r', str(FPS), '-i', '-', '-i', wav,
+                               *(['-vf', 'eq=saturation=0.6:contrast=1.12:brightness=-0.025,vignette=PI/5,noise=alls=6:allf=t+u'] if STYLE == 'crime' else []),
                                '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '20', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '160k', '-shortest',
                                '-movflags', '+faststart', mp4], stdin=subprocess.PIPE)
         frames = [int(x * FPS) for x in stills] if stills else range(int(total * FPS))

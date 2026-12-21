@@ -17,8 +17,11 @@ def hx(c, a=1.0):
     c = c.lstrip('#'); return tuple(int(c[i:i + 2], 16) / 255 for i in (0, 2, 4)) + (a,)
 
 
+SIL = [None]                                     # noir silhouettes: every fill becomes this colour while set
+
+
 def fill_ol(cr, col, lw=OL):
-    cr.set_source_rgba(*hx(col)); cr.fill_preserve(); cr.set_source_rgb(*OUT); cr.set_line_width(lw); cr.stroke()
+    cr.set_source_rgba(*hx(SIL[0] or col)); cr.fill_preserve(); cr.set_source_rgb(*OUT); cr.set_line_width(lw); cr.stroke()
 
 
 def ell(cr, x, y, rx, ry, rot=0.0):
@@ -274,7 +277,7 @@ def counter(cr, label, value, y=120):
 def person(cr, x, y, t, face=1, s=1.0, skin='#f1c7a5', hair='short', hair_col='#3b2a20', top='#3a3f4b', pants='#23262d',
            apron=False, sunglasses=False, chain=False, mood='normal', look=None, walk=0.0, arms='down', talk=0.0, big=1.0,
            tear_=False, blink=None, hold=None, tie=None, cap=None):
-    """a cartoon person in the kern style; big = body width (1 normal, 1.35 heavy thug)"""
+    """a cartoon person in the kern style; big = body width (1 normal, 1.35 heavy thug); sil = noir silhouette"""
     cr.save(); cr.translate(x, y); cr.scale(face * s, s)
     bob = abs(math.sin(t * 8)) * 8 * walk
     for lx, ph in ((-28, 0), (28, math.pi)):                        # legs
@@ -543,3 +546,44 @@ def card(cr, x, y, s=1.0, text='', sub='', **k):
 
 SETS.update({'room': bg_room, 'press': bg_press})
 PROPS.update({'tv': tv, 'sofa': sofa, 'window_broken': window_broken, 'card': card})
+
+
+# ------------------------------------------------------------------ documentary pieces (crime style, owner 2026-12-21)
+_IMG = {}
+def photo_bg(cr, path, u, move=(0.0, 0.0, 1.0, 1.12)):
+    """a real photo filling the frame with a slow Ken Burns move (x0, x1 pan as fraction, z0, z1 zoom)"""
+    if path not in _IMG:
+        from PIL import Image
+        im = Image.open(path).convert('RGBA'); w, h = im.size
+        sf = max(OW / w, OH / h) * 1.15; im = im.resize((int(w * sf), int(h * sf)))
+        r, g, b, a = im.split(); data = bytearray(Image.merge('RGBA', (b, g, r, a)).tobytes())
+        _IMG[path] = cairo.ImageSurface.create_for_data(data, cairo.FORMAT_ARGB32, im.size[0], im.size[1]), data
+    surf = _IMG[path][0]; iw, ih = surf.get_width(), surf.get_height()
+    z = move[2] + (move[3] - move[2]) * u; px = move[0] + (move[1] - move[0]) * u
+    cr.save(); cr.translate(OW / 2, OH / 2); cr.scale(z, z)
+    cr.translate(-iw / 2 + px * (iw - OW / z) / 2, -ih / 2)
+    cr.set_source_surface(surf, 0, 0); cr.paint(); cr.restore()
+
+
+def town_sign(cr, text, u, x=None, y=None):
+    """Slovak town entry sign: white board, black frame, black capitals"""
+    cr.select_font_face('DejaVu Sans', cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD); cr.set_font_size(110 if LONG else 100)
+    e = cr.text_extents(text); w, h = e[2] + 120, 190
+    x = OW / 2 if x is None else x; y = (OH * 0.42 if LONG else OH * 0.36) if y is None else y
+    a = min(1, u / 0.08)
+    cr.save(); cr.translate(x, y); cr.scale(0.85 + 0.15 * a, 0.85 + 0.15 * a)
+    cr.rectangle(-w / 2 + 12, -h / 2 + 12, w, h); cr.set_source_rgba(0, 0, 0, 0.45 * a); cr.fill()
+    cr.rectangle(-w / 2, -h / 2, w, h); cr.set_source_rgba(1, 1, 1, a); cr.fill_preserve(); cr.set_source_rgba(0, 0, 0, a); cr.set_line_width(14); cr.stroke()
+    cr.rectangle(-w / 2 + 22, -h / 2 + 22, w - 44, h - 44); cr.set_line_width(5); cr.stroke()
+    cr.move_to(-e[2] / 2 - e[0], e[3] / 2 - 8); cr.set_source_rgba(0, 0, 0, a); cr.show_text(text)
+    cr.restore()
+
+
+def lower_third(cr, text, sub=''):
+    """documentary label bottom-left: place / date"""
+    cr.select_font_face('DejaVu Sans', cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD); cr.set_font_size(54)
+    e = cr.text_extents(text); y = OH - 150 if LONG else OH * 0.26
+    cr.rectangle(60, y - 62, e[2] + 50, 82); cr.set_source_rgba(0.75, 0.08, 0.08, 0.92); cr.fill()
+    cr.move_to(85, y); cr.set_source_rgb(1, 1, 1); cr.show_text(text)
+    if sub:
+        cr.set_font_size(36); cr.move_to(85, y + 58); cr.set_source_rgba(1, 1, 1, 0.9); cr.show_text(sub)

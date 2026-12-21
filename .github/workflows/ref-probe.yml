@@ -1,0 +1,25 @@
+name: Reference video probe (frames + transcript)
+on:
+  workflow_dispatch:
+    inputs:
+      url: {description: "video URL", required: true}
+permissions: {contents: write}
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          pip install -q yt-dlp faster-whisper
+          sudo apt-get install -y -qq ffmpeg >/dev/null
+          mkdir rv && cd rv
+          yt-dlp -q --no-playlist -f "bv*[height<=720]+ba/b[height<=720]" -o v.mp4 --merge-output-format mp4 "${{ github.event.inputs.url }}" || yt-dlp -q -f b -o v.mp4 "${{ github.event.inputs.url }}"
+          yt-dlp --skip-download --print "%(title)s | %(channel)s | %(duration)s s | %(view_count)s views" "${{ github.event.inputs.url }}" > info.txt || true
+          ffprobe -v error -show_entries stream=width,height -of csv=p=0 v.mp4 >> info.txt
+          ffmpeg -v error -i v.mp4 -vf "fps=1/2,scale=320:-2" f_%03d.jpg
+          ffmpeg -v error -i v.mp4 -vn -ac 1 -ar 16000 a.wav
+          python3 -c "
+          from faster_whisper import WhisperModel
+          m = WhisperModel('small', compute_type='int8'); s, i = m.transcribe('a.wav')
+          open('t.txt', 'w').write(''.join('%6.1f-%6.1f %s\n' % (x.start, x.end, x.text) for x in s))"
+          rm -f v.mp4 a.wav
+          git init -q && git checkout -q -b review-ref && git add . && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm r && git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" review-ref
