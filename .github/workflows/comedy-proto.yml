@@ -28,7 +28,8 @@ jobs:
             for u in https://download.blender.org/release/Blender4.2/$F https://mirrors.ocf.berkeley.edu/blender/release/Blender4.2/$F; do
               curl -fsSL --retry 3 -A "Mozilla/5.0" -o dl/blender.tar.xz $u && xz -t dl/blender.tar.xz && break; done
           fi
-          tar xJf dl/blender.tar.xz && mv blender-4.2.5-linux-x64 bl
+          [ -f dl/ual.zip ] || curl -sL -A "Mozilla/5.0" -o dl/ual.zip https://opengameart.org/sites/default/files/universal_animation_librarystandard.zip
+          tar xJf dl/blender.tar.xz && mv blender-4.2.5-linux-x64 bl && mkdir -p assets && (cd assets && unzip -q ../dl/ual.zip)
           if ! unzip -tq dlmh/sys.zip >/dev/null 2>&1; then
             curl -fsSL --retry 3 -o dlmh/sys.zip https://files.makehumancommunity.org/asset_packs/makehuman_system_assets/makehuman_system_assets_cc0.zip
           fi
@@ -58,7 +59,7 @@ jobs:
       - name: Render
         run: |
           TVF=tv/tv.gltf; [ -f $TVF ] || TVF=-
-          xvfb-run -a bl/blender -b -P proto.py -- dlmh/sys.zip bvh room.hdr rv $TVF 2>&1 | grep -E "MACRO|TV |FAIL|Error|error|Traceback|File |PROTO OK|line [0-9]" | cut -c1-400 | tail -30
+          xvfb-run -a bl/blender -b -P proto.py -- dlmh/sys.zip bvh room.hdr rv $TVF 2>&1 | grep -E "UAL|MACRO|TV |FAIL|Error|error|Traceback|File |PROTO OK|line [0-9]" | cut -c1-400 | tail -30
           ls rv | head -3; ls rv | wc -l
       - name: Voice, captions, video
         if: env.STILLS == ''

@@ -11,45 +11,96 @@ FPS, SRC_FPS = 24, 120
 STEP = SRC_FPS // FPS
 
 
-def facing(src, f):
+UALMAP = {'Hips': 'pelvis', 'LowerBack': 'spine_01', 'Spine': 'spine_02', 'Spine1': 'spine_03', 'Neck': 'neck_01', 'Head': 'head'}
+for side, sd in (('Left', 'l'), ('Right', 'r')):
+    UALMAP.update({side + 'Shoulder': 'clavicle_' + sd, side + 'Arm': 'upperarm_' + sd, side + 'ForeArm': 'lowerarm_' + sd,
+                   side + 'Hand': 'hand_' + sd, side + 'UpLeg': 'thigh_' + sd, side + 'Leg': 'calf_' + sd,
+                   side + 'Foot': 'foot_' + sd, side + 'ToeBase': 'ball_' + sd})
+UAL = [None]
+
+
+def ual_src():
+    if UAL[0] is None:
+        import glob
+        g = sorted(glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'assets/**/*.glb'), recursive=True))[0]
+        before = set(bpy.data.objects)
+        bpy.ops.import_scene.gltf(filepath=g)
+        new = [o for o in bpy.data.objects if o not in before]
+        arm = next(o for o in new if o.type == 'ARMATURE')
+        for o in new:
+            o.hide_render = True
+        for act in bpy.data.actions:
+            for fc in act.fcurves:
+                if not fc.modifiers:
+                    fc.modifiers.new('CYCLES')
+        print('UAL bones', [b.name for b in arm.data.bones][:30])
+        print('UAL acts', sorted(a.name for a in bpy.data.actions)[:80])
+        UAL[0] = arm
+    return UAL[0]
+
+
+def src_name(src, name, ual):
+    if not ual:
+        return name if name in src.pose.bones else name.replace('Finger1', 'Index1')
+    want = UALMAP.get(name)
+    if not want:
+        return None
+    for b in src.pose.bones:
+        if b.name.lower() == want:
+            return b.name
+    return None
+
+
+def facing(src, f, ual):
     sc = bpy.context.scene
     src.rotation_euler = (0, 0, 0); sc.frame_set(f); bpy.context.view_layer.update()
     w = src.matrix_world
-    r = (w @ src.pose.bones['RightUpLeg'].head) - (w @ src.pose.bones['LeftUpLeg'].head)
+    r = (w @ src.pose.bones[src_name(src, 'RightUpLeg', ual)].head) - (w @ src.pose.bones[src_name(src, 'LeftUpLeg', ual)].head)
     fw = Vector((0, 0, 1)).cross(Vector((r.x, r.y, 0)))
     return math.atan2(fw.y, fw.x)
 
 
-def animate(dst, bvh, f0, n, out0, origin, face_deg, walk=False):
-    """Retarget n output frames of a CMU clip (from source frame f0) onto dst, keyed from frame out0."""
-    src = L.load_bvh(BVH + '/' + bvh)
+def animate(dst, clip, f0, n, out0, origin, face_deg, walk=False, speed=0.0):
+    """Retarget n output frames of a clip onto dst. clip = 'xx_yy.bvh' (CMU mocap) or 'ual:Action_Name' (Quaternius UAL).
+    speed > 0 moves an in-place loop forward (m/s) along face_deg."""
     sc = bpy.context.scene
-    yaw = math.radians(face_deg) - facing(src, f0)
+    ual = clip.startswith('ual:')
+    if ual:
+        src = ual_src()
+        nm = clip[4:]
+        act = next((a for a in bpy.data.actions if a.name.replace('_Rig', '') == nm), None) or next(a for a in bpy.data.actions if a.name.startswith(nm))
+        src.animation_data_create(); src.animation_data.action = act
+        step = 1
+    else:
+        src = L.load_bvh(BVH + '/' + clip)
+        step = STEP
+    yaw = math.radians(face_deg) - facing(src, f0, ual)
     src.rotation_euler = (0, 0, yaw)
     sc.frame_set(f0); bpy.context.view_layer.update()
     sw = src.matrix_world
-    sp0 = (sw @ src.pose.bones['Hips'].matrix).translation.copy()
+    hip = src_name(src, 'Hips', ual)
+    sp0 = (sw @ src.pose.bones[hip].matrix).translation.copy()
     dw = dst.matrix_world
 
-    def leg(arm, w):
-        return sum(((w @ arm.data.bones[x].tail_local) - (w @ arm.data.bones[x].head_local)).length for x in ('LeftUpLeg', 'LeftLeg'))
-    k = leg(dst, dw) / max(leg(src, sw), 1e-4)
+    def leg(arm, w, nmap):
+        return sum(((w @ arm.data.bones[nmap(x)].tail_local) - (w @ arm.data.bones[nmap(x)].head_local)).length for x in ('LeftUpLeg', 'LeftLeg'))
+    k = leg(dst, dw, lambda x: x) / max(leg(src, sw, lambda x: src_name(src, x, ual)), 1e-4)
     names = L.order(dst)
-    # rest poses differ (BVH T-pose vs MakeHuman A-pose): turn each dst rest bone onto the src rest bone direction first
     ALIGN = {}
     for name in names:
-        sn = name if name in src.data.bones else name.replace('Finger1', 'Index1')
-        if sn not in src.data.bones:
+        sn = src_name(src, name, ual)
+        if not sn:
             continue
         sb, db = src.data.bones[sn], dst.data.bones[name]
-        sv = (sw.to_3x3() @ (sb.tail_local - sb.head_local))
-        dv = (dw.to_3x3() @ (db.tail_local - db.head_local))
+        sv = sw.to_3x3() @ (sb.tail_local - sb.head_local)
+        dv = dw.to_3x3() @ (db.tail_local - db.head_local)
         ALIGN[name] = dv.rotation_difference(sv) if sv.length > 1e-6 and dv.length > 1e-6 else Quaternion()
+    fwd = Vector((math.cos(math.radians(face_deg)), math.sin(math.radians(face_deg)), 0))
     for i in range(n):
-        sc.frame_set(f0 + i * STEP); bpy.context.view_layer.update()
+        sc.frame_set(f0 + i * step); bpy.context.view_layer.update()
         for name in names:
-            sn = name if name in src.pose.bones else name.replace('Finger1', 'Index1')
-            if sn not in src.pose.bones:
+            sn = src_name(src, name, ual)
+            if not sn:
                 continue
             spb, dpb = src.pose.bones[sn], dst.pose.bones[name]
             r = (sw @ spb.matrix).to_quaternion() @ ((sw @ src.data.bones[sn].matrix_local).to_quaternion().inverted()
@@ -58,6 +109,7 @@ def animate(dst, bvh, f0, n, out0, origin, face_deg, walk=False):
             if name == 'Hips':
                 sp = (sw @ spb.matrix).translation
                 d = (sp - sp0) * k if walk else Vector((0, 0, 0))
+                d = d + fwd * speed * i / FPS
                 loc = Vector((origin[0] + d.x, origin[1] + d.y, sp.z * k))
             dpb.matrix = dw.inverted() @ (Matrix.Translation(loc) @ r.to_matrix().to_4x4())
             bpy.context.view_layer.update()
@@ -69,7 +121,8 @@ def animate(dst, bvh, f0, n, out0, origin, face_deg, walk=False):
         for pb in dst.pose.bones:
             pb.keyframe_insert('rotation_quaternion', frame=out0 + i)
         hp.keyframe_insert('location', frame=out0 + i)
-    bpy.data.objects.remove(src)
+    if not ual:
+        bpy.data.objects.remove(src)
 
 
 def cam(name, pos, look, lens):
@@ -126,13 +179,13 @@ for r in (prig, mrig):
         pb.rotation_mode = 'QUATERNION'
 
 A, B = 132, 132  # shot lengths in frames (5.5 s each)
-# shot A: Papa stands calmly next to his taped TV, Mama walks in and starts an angry quarrel
-animate(prig, '77_02.bvh', 100, A, 1, (0.45, 0.9), -75)
-animate(mrig, '82_08.bvh', 300, 48, 1, (-1.7, 0.45), 0, walk=True)
-animate(mrig, '18_10.bvh', 200, A - 48, 49, (-0.95, 0.45), 15)
-# shot B: Papa explains his genius with calm hand gestures, Mama keeps arguing in the background
-animate(prig, '19_08.bvh', 200, B, A + 1, (0.45, 0.9), -95)
-animate(mrig, '18_10.bvh', 400, B, A + 1, (-0.6, 0.6), 10)
+# shot A: Papa stands calmly next to his taped TV, Mama walks in, stops and talks
+animate(prig, 'ual:Idle_Loop', 1, A, 1, (0.45, 0.9), -100)
+animate(mrig, 'ual:Walk_Loop', 1, 40, 1, (-2.2, 0.5), 0, speed=1.1)
+animate(mrig, 'ual:Idle_Talking_Loop', 1, A - 40, 41, (-2.2 + 1.1 * 40 / FPS, 0.5), -40)
+# shot B: Papa explains his genius (talking idle), Mama listens in the background
+animate(prig, 'ual:Idle_Talking_Loop', 30, B, A + 1, (0.45, 0.9), -110)
+animate(mrig, 'ual:Idle_Loop', 30, B, A + 1, (-0.4, 0.7), -50)
 
 # faces: expression unit targets (MakeHuman, CC0) keyed over time; mouth flaps while talking
 from bl_ext.user_default.mpfb.services import TargetService, LocationService
