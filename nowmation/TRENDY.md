@@ -1,102 +1,102 @@
-# Trendy 2026-12-20 (auto, 09:43 UTC)
+# Trendy 2026-12-21 (auto, 11:09 UTC)
 
 Pick topics from HERE first (owner 2026-12-17). Find an angle for our formats: what happens to YOU, 60 seconds in real time,
 what-if, how a giant thing works, a famous experiment. Skip: gore, victims of real crimes as entertainment, medical advice,
 taking political sides. Facts only from reputable sources.
 
 ## Google Trends USA
-- angel (100+) — Atlanta Dream Facing Problem Ahead of Angel Reese Decision | Angel Reese could secure astonishing salary increase in WNBA
-- antti niemi hockey (200+) — Antti Niemi on kuollut | Israelin pääministeri vannoo, ettei väkivalta saa häntä luovuttamaan
-- did shang chi die in doomsday (100+) — Shang-Chi Sequel Could Finally Answer These 3 Burning Questions Avengers: Doomsday Left Unanswered | Simu Liu Confirms Secret Wars Return as Shang Chi Faces Uncertain Fate
-- marvel (100+) — Kevin Feige’s ‘Doomsday’ Plan to Cure Marvel Fatigue: Blow It Up and Start Over | Kevin Feige Admits The MCU’s Greatest Achievement Has Become Its Biggest Problem
-- harrison ford (100+) — Harrison Ford Movies and TV Shows: Shrinking to Star Wars | Harrison Ford's 10 Best Movies, Ranked
-- ted bundy (100+) — Carole Ann Boone: Ted Bundy's courtroom marriage | Carole Ann Boone Married Ted Bundy During Murder Trial
-- cillian murphy (100+) — Danny Boyle Says Sony Wants To Wait To Make '28 Years Later III' | Cillian Murphy’s ‘28 Years Later’ Sequel Gets a Complicated Update
-- bengals vs panthers (100+) — How To Watch Bengals at Panthers Week 15: TV, Streaming and Radio Information | 5 things to watch as two top offenses face off in Week 15
-- loki (200+) — Loki Fans Aren't Happy With Avengers: Doomsday After Noticing Several Glaring Plot Holes — Spoilers | Marvel Pulled an Infinity War Trick with the Most Important Death in Avengers: Doomsday
-- kathryn newton (100+) — Kathryn Newton Reveals the Advice Paul Rudd Gave Her on Her First Day Working on a Marvel Movie (Exclusive) | Avengers: Doomsday: Kathryn Newton Suits Up As Stature In New Behind-The-Scenes Photo
+- wmur weather (100+) — Several schools delay starts due to snow Monday morning | Impact weather: Timing out snow during the Monday commute and widespread rain Christmas Eve
+- school closings and delays (100+) — List: School closings and delays in East Tennessee and Kentucky | CLOSINGS & DELAYS: Several districts delaying start due to early morning snow showers
+- 易炼红 (200+) — 易炼红被“双开”：阅看有严重政治问题书籍、助长统计造假 | 浙江前書記易煉紅被雙開：私閱嚴重政治問題書籍
+- president trump (1000+) — Johnson defends Epstein veto override vote | Trump, DOJ eye constitutional battle over Epstein law
+- snow storm weather forecast (5000+) — A Christmas week storm threatens millions of travelers with everything from blizzard conditions to tornadoes | Winter storm watch issued for Twin Cities, Greater Minnesota with 6+ inches of snow possible
+- michael strahan (100+) — Michael Strahan Honored with SI’s 2026 Muhammad Ali Legacy Award | ‘GMA’ Fans Rally Around Michael Strahan After Seeing His Major Career News
+- nick frost (200+) — 5 Things That Happen In Every Edgar Wright & Simon Pegg Movie Ahead of the Fourth Film | Edgar Wright and Simon Pegg Repeat Five Elements Across Cornetto Films
+- xmen (100+) — The Fate Of Every X-Men Character In Avengers: Doomsday, Explained | Avengers: Doomsday Easter Egg Proves Reed Richards Isn’t the Smartest Man Alive
+- donald trump cuba (1000+) — Incoming Senate Armed Services chair says Trump must consult Congress before any military action in Cuba | Escalating US threats against Cuba raise fears of surprise attack
+- jonah hill (100+) — A Lil Wayne Biopic by A24 Is Being Produced by Jonah Hill | Quick News: Wayne, Greyhound, Play, Piece
 
 ## Google Trends Slovensko
-- vlhova dnes (2000+) — Vlhovej návrat sa odkladá. Podmienky v St. Moritzi nedovolia štart obrovského slalomu | Nemáme peniaze! Hádky na zväze odštartovali senzáciu. Slováci šokovali oblečením a striebrom
-- ayrton senna (500+) — Ayrton Senna secretly tested a Penske IndyCar, leaving The Captain wondering what might've been | Keď zomieral Ayrton Senna, len jeden pretekár sa odmietol vrátiť na štart. Muž s najkrutejším príbehom konečne prehovoril - Formula 1 - Športweb
-- the new york times (200+) — Senate passes Protect College Sports Act; NCAA calls it 'huge win' for athletes | Women's Basketball Coaches Association concerned about proposed cap on international players
-- popradsky caj pesticidy (100+) — Obľúbený čaj Slovákov sťahujú z predaja. Kontrola odhalila nadlimitný obsah pesticídov | Skontrolujte si svoju kuchynskú skrinku: Obľúbený Popradský čaj miznie z pultov, našli v ňom pesticídy
-- aero l-39 skyfox (1000+) — Ukrajina Rusko Online: Ukrajina podnikla nový útok na Kerčský most, železničnú dopravu zastavili | Ukrajina opäť udrela na Krymský most. Do boja proti ruským dronom mieria špeciálni českí lovci - Svet - Správy
-- štefan vojčák (500+) — VIDEO: Šok pre slovenské MMA. Naša jednotka ťažkej váhy inkasovala tvrdé KO | Zavrel všetkým hubu? Josef Štummer po kvalitnom výkone v titulovom zápase KSW reagoval na prehru
-- slovensko svajciarsko u20 (200+) — Dvadsiatka v prvom prípravnom zápase úspešná, Švajčiarsko zdolala 2:1 | Víťazstvo si cení, no krotí eufóriu. Frühauf po prvom prípravnom zápase: Dostali sme akýsi reality check
-- national hockey league (200+) — Potvrdenie formy. Larkin v predĺžení spasil Canadiens | Larkin nets OT winner
-- andreas žampa (200+) — Žampovci opäť pôjdu medzi outsidermi. Adam štartuje ako predposledný | Obrovský slalom mužov v Alta Badii dnes: štartová listina a výsledky online
-- srbsko (200+) — U.S. Is Said to Blame Russian Spies for Deadly Serbian Factory Explosions | Serbia seek help to investigate factory explosion near Belgrade
+- tomáš taraba (100+) — Vláda vypustila bod, ktorý zaväzoval SAV posúdiť PVE Málinec | Dvojmiliardový megaprojekt sa môže výrazne zdržať. V hre je aj možnosť, že sa vôbec nezrealizuje
+- šport (200+) — Jaroslav Halák sa po viac ako troch rokoch vracia. Podpísal zmluvu s aktuálnym majstrom | Halák podpísal so Skellefteou štvortýždňový kontrakt
+- vysielanie (500+) — Na Slovensku končia na Slivestra dve TV stanice. Tu sú podrobnosti | Už o pár dní naraz skončia vysielanie dve slovenské televízne stanice. Vieme podrobnosti
+- starosta (500+) — Starosta Cigeľky Šivák prehovoril: Vážne obvinenia jeho predchodcu a rasistické útoky | Starosta Cigeľky Šivák prehovoril: Vážne obvinenia jeho predchodcu a rasistické útoky
+- jennifer lopez bratislava (100+) — Jennifer Lopez Space Angel Summer Tour 2027 | Jennifer Lopez na Tehelnom poli? Na sociálnych sieťach sa objavil údajný termín veľkolepého koncertu v Bratislave
+- lance henriksen (200+) — Lance Henriksen, Actor in ‘Aliens’ and ‘Millennium,’ Dies at 86 | Lance Henriksen, Alien's Bishop, Has Died Aged 86
+- kolačkov (200+) — Spor o záchranu Kolačkova sa vyostruje. Rezort vnútra kritizuje starostu a odmieta politizáciu tragédie | Treba vybudovať novú dedinu, hovorí starosta Kolačkova. Rozbehli sa práce na dočasnom ubytovaní
+- juraj slafkovský (5000+) — VIDEO: Slafkovský natiahol bodovú sériu a Montreal uspel. Darilo sa aj Černákovi | Slafkovský si záver roka naďalej užíva, no po jeho chybe Montreal pykal. Bodoval a víťazstvo oslavoval aj Černák
+- lukáš machala (2000+) — Nahrávka Machalu, školské mlieko z Francúzska, nastrčený študent aj otázky okolo výdavkov štátu (týždenný výber) | „Budem ako besný pes!“ Unikla nahrávka Lukáša Machalu, šéfku SNM poučoval, kto nesmie viesť Betliar
+- kto vyhral pecie cele slovensko 2026 (500+) — Víťazkou Pečie celé Slovensko 2026 je Katka! Prezradila, aké má ďalšie plány | Katka po víťazstve v Pečie celé Slovensko: Už odkrýva ďalší veľký sen, kamery jej zachutili
 
 ## Google Trends Česko
-- sk sigma olomouc (200+) — Sigma řeší další posilu ze Švédska. Hráčově klubu by nemusela zaplatit ani korunu | Sigma pracuje na příchodu švédského křídelníka. Fallenius by mohl dorazit jako volný hráč
-- jaromír jágr (500+) — Prezident Petr Pavel: Navezl se do Jágra! | Prezident Petr Pavel o sportu a dětech: Nevnucujte jim vlastní sny. A jak mi hokej změnil dětství?
-- ekonomika (200+) — Skoro polovina Čechů se letos musela uskromňovat | Finanční rezervy Čechů dostávají zabrat. Více než polovina letos sáhla do úspor
-- eva adamczyková (500+) — Adamczyková zářila na červeném koberci. Už jsem zapomněla pózovat, přiznává | Efekt olympijské medaile? Jsem z toho smutná, přišla s drsnou kritikou Adamczyková
-- motocyklista (200+) — Motocyklista nevěřil vlastním očím, silnice byla posetá desítkami zpomalovacích prahů. Jízdu si natočil | Motocyklista nevěřil vlastním očím, silnice byla posetá desítkami zpomalovacích prahů. Jízdu si natočil
-- kybernetický útok (200+) — Orlen ohlásil obnovení provozu samoobslužných čerpacích stanic na Slovensku | Riziko ruské sabotáže je vysoké, říká expert. Je podle něj nutné počkat na forenzní důkazy
-- wetter (100+) — Alle Jahre wieder: Wo Weihnachten weiß werden könnte | Starkregen statt Schnee zu Weihnachten? So wird das Festtags-Wetter in Salzburg
-- petr mlsna (2000+) — KULIDAKIS: Petr Pavel, veřejné zakázky a mocenská hra. Kde končí pravomoci prezidenta? | Mlsna v konkurzu na šéfa ÚOHS vyhrál, řekl Babiš
-- погода (500+) — Снегопады и ветер до 101 км/ч: к чему готовиться казахстанцам 20 декабря | Казахстан накроют метели и снегопады в воскресенье
-- horoskop (1000+) — Horoskop na dnešní den 20. prosince: Vaše srdce protkne chladný hrot zrady! | Horoskopy na víkend: Býci, do postele si neberte mobil. Váhy, zákony vesmíru platí i pro vás
+- vít rakušan (100+) — Glosa: Stínová vláda STANu v akci! Rakušan ušetřil 121 miliard a 32 chlebíčků | Ve Sněmovně se tajně sešla „vláda“. Nanečisto ji vedl Rakušan
+- ochlazení (1000+) — Vánoce v Česku proprší | Předpověď se náhle změnila. Na Štědrý den bude sněžit, má to ale háček
+- anthropic (200+) — Anthropic entering the Nasdaq-100 proves profits can wait in the AI era | Anthropic Stock Forecast After Nasdaq-100 Entry: Can ANT Clear $156.03?
+- hynek chudárek (200+) — Nový návrh k ČT ukážeme i opozici a včas, slibuje Šťastný | Konec poplatků nemusí znamenat ztrátu nezávislosti. Rada ČT se zastala Chudárka
+- jakub otava (200+) — Nový šéf Hradce Otava: Šokovaly mě platy i přestupy. Permici na Spartu schovám do šuplíku | Křetínský je pro mě vzor, řekl nový ředitel Hradce. V čem nebudou jako Pardubice?
+- tomáš chorý (200+) — Tomáš Chorý se objevil na fotbale v Plzni. Může to něco znamenat? | Majitel Slavie Tykač o Chorém: Co bych si měl vyčítat? Dostává nabídky, ale platí za dětinskost
+- frankie valli (200+) — Frankie Valli, The Four Seasons frontman and ‘Jersey Boys’ inspiration, dies at 92 | What to Know About Frankie Valli’s Wife, Jackie Jacobs, and Her Relationship with the Late Singer
+- princ harry (1000+) — Tvrdá rána pro Harryho a Meghan. Král jim dal jasně najevo, kde je jejich místo | Harrymu s Meghan zamítli žádost o přenocování v královských palácích. V Londýně přespávali u kamaráda
+- tn cz (2000+) — Čína hlásí první případ nákazy MERS za více než deset let. | Čína zaznamenala tři případy onemocnění MERS, z nichž jeden vedl k úmrtí.
+- gta vi (100+) — Iran bans sale of GTA 6 over violence and nudity | GTA 6 Has Officially Been Banned In Another Country
 
 ## Wikipedia EN – najčítanejšie včera
-- Avengers: Doomsday (1,372,452 views) — 2026 Marvel Studios film
-- Dune: Part Three (294,002 views) — 2026 film by Denis Villeneuve
-- Avengers: Secret Wars (262,411 views) — Upcoming Marvel Studios film
-- Killing of JonBenét Ramsey (182,134 views) — 1996 unsolved murder in Boulder, Colorado, US
-- Deaths in 2026 (137,205 views) — 
-- Harvest now, decrypt later (126,206 views) — Surveillance strategy
-- Jeff Bezos (118,402 views) — American businessman (born 1964)
-- Luigi Mangione (115,920 views) — American killer (born 1998)
-- List of Marvel Cinematic Universe films (108,447 views) — American superhero media franchise films
-- Anna's Archive (106,505 views) — Shadow library search engine
-- TamilRockers (98,131 views) — BitTorrent website
-- Ah Meng (97,362 views) — Female Sumatran orangutan (1960–2008)
-- Howard Lutnick (86,841 views) — American businessman and government official (born 1961)
-- Ramayana (2026 film) (82,770 views) — Indian film by Nitesh Tiwari
-- 2027 PDC World Darts Championship (82,442 views) — Darts tournament
-- Ansel Adams (79,359 views) — American photographer and environmentalist (1902–1984)
-- Anya Taylor-Joy (78,060 views) — Actress (born 1996)
-- Dune (2021 film) (76,574 views) — Film by Denis Villeneuve
-- XXX (Kendrick Lamar song) (70,773 views) — 2017 song by Kendrick Lamar featuring U2
-- Secret Wars (70,652 views) — 1984–1985 Marvel Comics limited series
+- Avengers: Doomsday (1,142,950 views) — 2026 Marvel Studios film
+- Dune: Part Three (329,988 views) — 2026 film by Denis Villeneuve
+- Going postal (249,437 views) — Slang for outbursts of anger or violence
+- Avengers: Secret Wars (215,420 views) — Upcoming Marvel Studios film
+- Killing of JonBenét Ramsey (172,326 views) — 1996 unsolved murder in Boulder, Colorado, US
+- Luigi Mangione (146,952 views) — American killer (born 1998)
+- Deaths in 2026 (131,531 views) — 
+- Tabby Stoecker (114,911 views) — British skeleton racer (born 2000)
+- Delta Goodrem (108,393 views) — Australian singer-songwriter (born 1984)
+- Ansel Adams (106,699 views) — American photographer and environmentalist (1902–1984)
+- List of Marvel Cinematic Universe films (99,711 views) — American superhero films
+- Bear Bachmeier (96,619 views) — American football player (born 2006)
+- Nick Cannon (93,551 views) — American comedian (born 1980)
+- Geneviève Bujold (92,395 views) — Canadian actress (1942–2026)
+- Bigg Boss (Tamil TV series) season 10 (91,555 views) — Season of television series
+- Ray Gunn (91,332 views) — 2026 film by Brad Bird
+- Dune (2021 film) (87,598 views) — Film by Denis Villeneuve
+- Ramayana (2026 film) (83,540 views) — Indian film by Nitesh Tiwari
+- Virat Kohli (80,654 views) — Indian cricketer (born 1988)
+- Kirk Ferentz (80,254 views) — American football coach (born 1955)
 
 ## Wikipedia SK – najčítanejšie včera
-- JonBenét Ramseyová (957 views) — 
-- Júlia Hečková (871 views) — slovenská speváčka, autorka a výtvarníčka
-- Gregor Martin Papucsek (816 views) — 
-- Beáta Jurík (793 views) — slovenská politička a právnička, Mgr. et Mgr. (1989 – )
-- Peter Hečko (623 views) — slovenský producent, scenárista, režisér, spevák a skladateľ
-- Martin Jakubec (584 views) — slovenský spevák, podnikateľ, TV producent, politik
-- Michaela Kocianová (487 views) — slovenská modelka
-- Sáva Popovič (439 views) — 
-- Adéla (speváčka) (402 views) — slovenská speváčka (2003 – )
-- Matej Koreň (381 views) — Slovenský spevák, interpret, autor, pesničkár a muzikálový herec.
-- Juraj Mokrý (herec) (361 views) — slovenský herec a moderátor
-- Farma (televízna relácia) (323 views) — slovenská reality show
-- Zuzana Števulová (291 views) — slovenská ľudskoprávna aktivistka, politička, JUDr. (1983 – )
-- Samuel Migaľ (258 views) — slovenský politik, Mgr. (1982 – )
-- Vilnius (250 views) — hlavné mesto Litvy
-- Slovensko (248 views) — štát v strednej Európe
-- Václav Havel (243 views) — český dramatik, disident, prezident Česko-Slovenska a 1. prezident Českej republiky (1936 – 2011)
-- Lucia Yar (212 views) — slovenská politická analytička, expertka na Európsku úniu a medzinárodnú bezpečnosť
-- Hana Lasicová (203 views) — slovenská spisovateľka a scenáristka (1981 – )
-- Erik Kaliňák (200 views) — slovenský politik
+- Gregor Martin Papucsek (2,762 views) — 
+- Alan Murin (2,373 views) — slovenský spevák, skladateľ, hudobný producent a zvukový inžinier
+- JonBenét Ramseyová (927 views) — 
+- Michal Ďuriš (moderátor) (687 views) — slovenský herec
+- Gabriela Dzuríková (568 views) — slovenská herečka (1973 – )
+- Beáta Jurík (503 views) — slovenská politička a právnička, Mgr. et Mgr. (1989 – )
+- Maja Velšicová (462 views) — Slovenská speváčka, herečka a moderátorka
+- Martin Jakubec (445 views) — slovenský spevák, podnikateľ, TV producent, politik
+- Adéla (speváčka) (417 views) — slovenská speváčka (2003 – )
+- Farma (televízna relácia) (309 views) — slovenská reality show
+- Lucia Yar (274 views) — slovenská politická analytička, expertka na Európsku úniu a medzinárodnú bezpečnosť
+- Marek Brezovský (252 views) — slovenský hudobný skladateľ, spevák, klavirista a textár
+- Mária Antoinetta (236 views) — francúzska kráľovná
+- Anna Šišková (204 views) — slovenská herečka
+- Slovensko (203 views) — štát v strednej Európe
+- Pribina (202 views) — nitrianske a blatenské knieža
+- Joanna Lumleyová (198 views) — 
+- Drak sa vracia (190 views) — románová novela
+- Juraj Mokrý (herec) (183 views) — slovenský herec a moderátor
+- George Michael (182 views) — 
 
 ## Hacker News
-- TypeScript's new Content Mapper API is a big deal
-- Cheapest/Fastest Uncensored DeepSeek v4.1 1214 Flash – 812 token/s
-- The reconstructed Simula 1986 standard is now available
-- Tell HN: Opus 5.5 refuses to work on any “biology-adjacent” code
-- The rank conjecture of Birch and Swinnerton-Dyer for elliptic curves over Q
-- Don't pay Claude API rates
-- Show HN: Supergif – Rethinking GIF compression 38 years later
-- What code looks like when you're blind
-- Woman experienced 'hibernation-like' state in winter for more than 30 years
-- AMD's Venice SoC: Navigating the Data Canals
-- Show HN: ESP-DECT, a DECT base station on a $5 ESP32-S3, no DECT chip
-- City Wikis could make the internet kinda fun again
-- Replicas halved p99 for my vector search; shards didn't
-- Notes from atop the A.I. summit
-- Anthropic is becoming one of the greatest threats to scientific freedom
+- Working on Servo and improving the web platform for everyone
+- Formal Methods Theater
+- To Anthropic: "Not a great way for paying back what you learned from others"
+- Japan's smartphone act at one year: app fees fall, 4% switched browser or search
+- Ask HN: What are your predictions for 2027?
+- Unexpected goal drift during use of an internal model
+- Mistral 5 Architecture Notes
+- It took me 13 years to build a successor to Excel VBA
+- Yubikey-Agent, Now with Post-Quantum SSH Keys
+- Mixture-of-Loops Transformer
+- The rise and fall of hallucinated citations
+- Rocq4All: A certified kernel for Lean and Rocq
+- Viking Vandals of Maeshowe: are 900-year-old runic carvings graffiti?
+- Epic Games Prohibits AI Models to Train on Their Content
+- MIT IAP 2027
