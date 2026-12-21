@@ -32,8 +32,9 @@ def get(title):
 if __name__ == '__main__' and sys.argv[1] == 'probe':
     out = sys.argv[2]; os.makedirs(out, exist_ok=True); allres = {}
     for qi, q in enumerate(sys.argv[3:]):
-        r = api(action='query', list='search', srsearch=q + ' filetype:bitmap', srnamespace=6, srlimit=8)
-        titles = [x['title'] for x in r['query']['search']]; allres[q] = titles
+        r = api(action='query', list='search', srsearch=q, srnamespace=6, srlimit=8)
+        if 'query' not in r: print('API', q, str(r)[:300]); continue
+        titles = [x['title'] for x in r['query']['search'] if x['title'].lower().endswith(('.jpg', '.jpeg', '.png'))]; allres[q] = titles
         if not titles: continue
         inf = info(titles, 400); sheet = Image.new('RGB', (8 * 300, 260), (30, 30, 30)); d = ImageDraw.Draw(sheet)
         for i, t in enumerate(titles):
