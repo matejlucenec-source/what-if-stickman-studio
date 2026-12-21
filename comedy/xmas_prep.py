@@ -77,7 +77,7 @@ for i, (who, text, t) in enumerate(LINES):
     if pcm:
         open(w + '.raw', 'wb').write(pcm)
         subprocess.check_call(['ffmpeg', '-v', 'error', '-y', '-f', 's16le', '-ar', '24000', '-ac', '1', '-i', w + '.raw',
-                               '-af', 'silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse', '-ar', '44100', w])
+                               '-af', 'silenceremove=start_periods=1:start_threshold=-45dB:stop_periods=-1:stop_duration=0.45:stop_threshold=-42dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse', '-ar', '44100', w])
         src = 'gemini'
     else:
         import edge_tts

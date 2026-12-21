@@ -290,7 +290,7 @@ K2 = (2.25, 0.55)        # Klaus at the table
 KD = (2.0, 2.02)         # Klaus at the door
 P0, P1 = (-2.7, 0.45), (-0.1, 0.45)
 # Klaus
-M.stand(prig, 228, 1, K1, -60, look_deg=-25, seed=1)
+M.stand(prig, 228, 1, K1, -30, look_deg=-40, seed=1)
 M.stand(prig, 120, 229, K1, -100, look_deg=-55, seed=2)
 M.stand(prig, 352, 349, K2, 220, look_deg=-10, seed=3)
 dist = (Vector(KD) - Vector(K2)).length; walk_n = int(dist / 1.2 * FPS)
@@ -365,9 +365,9 @@ keys += [(200, None)]
 keys += [(840, HANDLE + Vector((-0.02, -0.08, 0)))] + [(f, HANDLE + Vector((-0.02, -0.08 - 0.03 * abs(math.sin(f / 4)), 0))) for f in range(846, 880, 3)] + [(890, None)]
 ik(prig, 'Left', keys, 'kl')
 head = lambda base, deg: kpos(base, deg, 0.12, 0, 1.6)
-ik(prig, 'Right', [(112, kpos(K1, -60, 0.35, 0.2, 1.25)), (118, head(K1, -60) + Vector((0, 0, -0.02))), (126, head(K1, -60)), (130, kpos(K1, -60, 0.35, 0.2, 1.2)), (195, None),
-                   (204, kpos(K1, -60, 0.32, 0.22, 1.5)), (226, kpos(K1, -60, 0.33, 0.22, 1.52)), (230, None),
-                   (652, kpos(K2, 220, 0.38, 0.12, 1.28)), (790, kpos(K2, 220, 0.38, 0.12, 1.3)), (794, None),
+ik(prig, 'Right', [(112, kpos(K1, -30, 0.35, 0.2, 1.25)), (118, head(K1, -30) + Vector((0, 0, -0.02))), (126, head(K1, -30)), (130, kpos(K1, -30, 0.35, 0.2, 1.2)), (195, None),
+                   (204, kpos(K1, -30, 0.32, 0.22, 1.5)), (226, kpos(K1, -30, 0.33, 0.22, 1.52)), (230, None),
+                   (652, kpos(K2, 220, 0.3, 0.1, 1.42)), (790, kpos(K2, 220, 0.3, 0.1, 1.44)), (794, None),
                    (842, HANDLE + Vector((0.03, -0.08, -0.02)))] + [(f, HANDLE + Vector((0.03, -0.08 - 0.03 * abs(math.sin(f / 4)), -0.02))) for f in range(846, 880, 3)] + [(890, None)], 'kr')
 # Petra holds the silver gift, tugs at it, then reaches for the taped scissors
 bpos = lambda f: kpos(PG, -20, 0.33, 0, 1.08 + 0.025 * math.sin(f * 0.9))
@@ -413,7 +413,7 @@ print('IKDEBUG hand', tuple(round(v, 2) for v in _h), 'target', tuple(round(v, 2
 CAMS = {1: ((0.3, -1.3, 1.5), (-0.3, 1.8, 1.2), 26), 2: ((-1.0, 0.35, 1.45), (-0.25, 2.05, 1.2), 28),
         3: ((0.4, -2.7, 1.55), (-0.6, 0.9, 1.0), 22), 4: ((1.55, -1.0, 1.55), (1.55, 0.75, 1.0), 24),
         5: ((0.7, -1.25, 1.45), (0.15, 0.45, 1.05), 30), 6: ((1.45, -0.2, 1.55), (2.25, 0.55, 1.42), 40),
-        7: ((0.7, -2.3, 1.5), (1.3, 1.6, 1.05), 22), 8: ((2.35, 0.75, 0.55), (2.15, 2.0, 0.22), 30)}
+        7: ((0.7, -2.3, 1.5), (1.3, 1.6, 1.05), 22), 8: ((2.6, 1.05, 0.85), (2.25, 2.0, 0.2), 30)}
 cams = {}
 for k, (p, look, lens) in CAMS.items():
     bpy.ops.object.camera_add(location=p); c = bpy.context.object; c.name = 'cam%d' % k

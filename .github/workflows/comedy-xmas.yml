@@ -56,7 +56,7 @@ jobs:
       - name: Render
         run: |
           if [ "${{ matrix.shot }}" = "0" ]; then export STILLS="${{ github.event.inputs.stills }}"; else export SHOT=${{ matrix.shot }}; fi
-          xvfb-run -a bl/blender -b -P xmas.py -- dlmh/sys.zip bvh room.hdr rv prep 2>&1 | grep -E "FAIL|Error|error|Traceback|File |XMAS OK|line [0-9]" | cut -c1-400 | tail -30
+          xvfb-run -a bl/blender -b -P xmas.py -- dlmh/sys.zip bvh room.hdr rv prep 2>&1 | grep -E "IKDEBUG|FAIL|Error|error|Traceback|File |XMAS OK|line [0-9]" | cut -c1-400 | tail -30
           ls rv | wc -l
       - uses: actions/upload-artifact@v4
         with: {name: "frames-${{ matrix.shot }}", path: comedy/rv, retention-days: 1}
