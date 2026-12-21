@@ -772,3 +772,83 @@ def doorway(cr, x, y, s=1.0, **k):
     cr.rectangle(-200, -600, 400, 50); fill_ol(cr, '#9a7a5a', 6)
     cr.restore()
 PROPS.update({'treat': treat, 'clock': clock, 'doorway': doorway})
+
+
+# ------------------------------------------------------------------ fable props (owner 2026-12-21: Kennwerte = invented stories that lead to a reflection)
+def fence(cr, x, y, s=1.0, nails=0, holes=0, **k):
+    """a wooden fence; nails = hammered nails, holes = nail holes left after pulling them out"""
+    cr.save(); cr.translate(x, y); cr.scale(s, s)
+    cr.rectangle(-520, -330, 1040, 40); fill_ol(cr, '#a8794a', 6); cr.rectangle(-520, -150, 1040, 40); fill_ol(cr, '#a8794a', 6)
+    for i in range(7):
+        px = -480 + i * 160; cr.move_to(px - 50, 0); cr.line_to(px - 50, -420); cr.line_to(px, -470); cr.line_to(px + 50, -420); cr.line_to(px + 50, 0); cr.close_path(); fill_ol(cr, '#c99a64', 6)
+    import random as _r
+    R = _r.Random(5); pts = [(R.uniform(-460, 460), R.uniform(-420, -60)) for _ in range(40)]
+    for i, (px, py) in enumerate(pts[:int(holes)]):
+        cr.arc(px, py, 7, 0, 2 * math.pi); cr.set_source_rgb(0.15, 0.1, 0.06); cr.fill()
+    for i, (px, py) in enumerate(pts[:int(nails)]):
+        cr.arc(px, py, 11, 0, 2 * math.pi); fill_ol(cr, '#9aa0a6', 4)
+    cr.restore()
+
+
+def hammer(cr, x, y, s=1.0, swing=0.0, **k):
+    cr.save(); cr.translate(x, y); cr.rotate(-0.6 + 0.9 * swing); cr.scale(s, s)
+    cr.rectangle(-12, -10, 24, 200); fill_ol(cr, '#8a5a2a', 5); cr.rectangle(-55, -40, 110, 45); fill_ol(cr, '#5f656b', 5)
+    cr.restore()
+
+
+def pot(cr, x, y, s=1.0, crack=False, leak=0.0, t=0.0, **k):
+    """a clay water pot; crack + leak = drops falling"""
+    cr.save(); cr.translate(x, y); cr.scale(s, s)
+    cr.move_to(-70, -180); cr.curve_to(-150, -140, -150, -20, -80, 0); cr.line_to(80, 0); cr.curve_to(150, -20, 150, -140, 70, -180); cr.close_path(); fill_ol(cr, '#c4693b', 6)
+    cr.rectangle(-75, -200, 150, 30); fill_ol(cr, '#b25a30', 5)
+    if crack:
+        cr.move_to(40, -150); cr.line_to(70, -110); cr.line_to(55, -80); cr.line_to(90, -40); cr.set_source_rgb(*OUT); cr.set_line_width(5); cr.stroke()
+        for i in range(4 if leak > 0 else 0):
+            dy = ((leak * 900 + i * 70) % 260); ell(cr, 92, -40 + dy, 10, 16); cr.set_source_rgba(0.35, 0.6, 0.95, 0.9); cr.fill()
+    cr.restore()
+
+
+def flowers(cr, x, y, s=1.0, n=8, grow=1.0, **k):
+    """a row of flowers along a path; grow 0..1"""
+    cr.save(); cr.translate(x, y); cr.scale(s, s)
+    cols = ['#e84a5f', '#f9c74f', '#9b5de5', '#f15bb5', '#ffffff']
+    for i in range(int(n)):
+        g = max(0.0, min(1.0, grow * n - i)); 
+        if g <= 0: continue
+        fx = -500 + i * 1000 / max(1, n - 1); h = 120 * g
+        cr.move_to(fx, 0); cr.line_to(fx, -h); cr.set_source_rgba(*hx('#3f7a3a')); cr.set_line_width(8); cr.stroke()
+        for a in range(5):
+            ang = a * 2 * math.pi / 5; ell(cr, fx + 22 * math.cos(ang) * g, -h + 22 * math.sin(ang) * g, 16 * g, 16 * g); fill_ol(cr, cols[i % 5], 3)
+        cr.arc(fx, -h, 10 * g, 0, 2 * math.pi); fill_ol(cr, '#f9a826', 3)
+    cr.restore()
+
+
+def yoke(cr, x, y, s=1.0, **k):
+    """a pole over the shoulders"""
+    cr.save(); cr.translate(x, y); cr.scale(s, s); cr.rectangle(-330, -10, 660, 22); fill_ol(cr, '#8a5a2a', 5); cr.restore()
+
+
+def starfish(cr, x, y, s=1.0, rot=0.0, col='#f28c28', **k):
+    cr.save(); cr.translate(x, y); cr.rotate(rot); cr.scale(s, s)
+    for i in range(10):
+        a = i * math.pi / 5 - math.pi / 2; r = 60 if i % 2 == 0 else 24
+        (cr.move_to if i == 0 else cr.line_to)(r * math.cos(a), r * math.sin(a))
+    cr.close_path(); fill_ol(cr, col, 5); cr.restore()
+
+
+def bg_beach(cr, t, night=0.0):
+    g = cairo.LinearGradient(0, 0, 0, H * 0.5); g.add_color_stop_rgba(0, *hx('#f6b26b')); g.add_color_stop_rgba(1, *hx('#fde2c0'))
+    cr.rectangle(0, 0, W, H); cr.set_source(g); cr.fill()
+    cr.arc(W * 0.7, H * 0.36, 120, 0, 2 * math.pi); cr.set_source_rgba(1, 0.9, 0.6, 0.95); cr.fill()
+    cr.rectangle(0, H * 0.42, W, H * 0.2); cr.set_source_rgba(*hx('#3d7ea6')); cr.fill()
+    for i in range(6):
+        yy = H * (0.47 + i * 0.025) + 6 * math.sin(t * 2 + i); cr.move_to(0, yy)
+        for xx in range(0, int(W) + 40, 40): cr.line_to(xx, yy + 6 * math.sin(xx * 0.02 + t * 2 + i))
+        cr.set_source_rgba(1, 1, 1, 0.25); cr.set_line_width(4); cr.stroke()
+    cr.move_to(0, H * 0.62); 
+    for xx in range(0, int(W) + 40, 40): cr.line_to(xx, H * 0.62 + 10 * math.sin(xx * 0.01 + t * 1.5))
+    cr.line_to(W, H); cr.line_to(0, H); cr.close_path(); cr.set_source_rgba(*hx('#e9cf9a')); cr.fill()
+
+
+SETS['beach'] = bg_beach
+PROPS.update({'fence': fence, 'hammer': hammer, 'pot': pot, 'flowers': flowers, 'yoke': yoke, 'starfish': starfish})

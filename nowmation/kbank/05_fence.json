@@ -1,0 +1,590 @@
+{
+ "slug": "fence_nails",
+ "langs": [
+  "en",
+  "sk"
+ ],
+ "music": "Penumbra",
+ "cover_scene": 10,
+ "cover_u": 0.5,
+ "scenes": [
+  {
+   "en": "There once was a boy with a terrible temper.",
+   "sk": "Bol raz jeden chlapec, ktorý mal strašnú povahu.",
+   "set": "village",
+   "actors": [
+    {
+     "type": "person",
+     "x": 0.35,
+     "y": 0.86,
+     "s": 0.6,
+     "hair": "short",
+     "hair_col": "#6b3a1a",
+     "top": "#c0392b",
+     "face": 1,
+     "mood": "angry",
+     "arms": "up",
+     "talk": 1
+    }
+   ],
+   "props": [],
+   "tone": "warm, lively storyteller",
+   "cam": [
+    0.35,
+    0.7,
+    2.2
+   ]
+  },
+  {
+   "en": "He shouted at everyone. He broke things. He said things he did not mean.",
+   "sk": "Kričal na všetkých. Rozbíjal veci. Hovoril veci, ktoré nemyslel vážne.",
+   "set": "room",
+   "actors": [
+    {
+     "type": "person",
+     "x": 0.45,
+     "y": 0.86,
+     "s": 0.6,
+     "hair": "short",
+     "hair_col": "#6b3a1a",
+     "top": "#c0392b",
+     "face": 1,
+     "mood": "angry",
+     "talk": 1,
+     "arms": "talk"
+    },
+    {
+     "type": "person",
+     "x": 0.75,
+     "y": 0.86,
+     "s": 0.6,
+     "hair": "long",
+     "hair_col": "#c08040",
+     "top": "#8e44ad",
+     "face": -1,
+     "mood": "sad",
+     "tear": true
+    }
+   ],
+   "props": [
+    {
+     "type": "window_broken",
+     "x": 0.2,
+     "y": 0.55,
+     "s": 0.6
+    }
+   ],
+   "tone": "warm, lively storyteller",
+   "sfx": [
+    [
+     0.4,
+     "glass"
+    ]
+   ]
+  },
+  {
+   "en": "So his father gave him a bag of nails and a hammer.",
+   "sk": "Otec mu preto dal vrecko klincov a kladivo.",
+   "set": "village",
+   "actors": [
+    {
+     "type": "person",
+     "x": 0.35,
+     "y": 0.86,
+     "s": 0.6,
+     "hair": "short",
+     "hair_col": "#6b3a1a",
+     "top": "#c0392b",
+     "face": 1,
+     "mood": "normal"
+    },
+    {
+     "type": "person",
+     "x": 0.7,
+     "y": 0.86,
+     "s": 0.8,
+     "hair": "short",
+     "hair_col": "#555555",
+     "top": "#3f5f3a",
+     "face": -1,
+     "talk": 1
+    }
+   ],
+   "props": [
+    {
+     "type": "hammer",
+     "x": 0.42,
+     "y": 0.62,
+     "s": 0.8
+    }
+   ],
+   "tone": "warm, lively storyteller"
+  },
+  {
+   "en": "Every time you lose your temper, hammer one nail into the fence.",
+   "sk": "Zakaždým, keď sa nahneváš, zatĺč jeden klinec do plota.",
+   "set": "village",
+   "actors": [
+    {
+     "type": "person",
+     "x": 0.8,
+     "y": 0.86,
+     "s": 0.8,
+     "hair": "short",
+     "hair_col": "#555555",
+     "top": "#3f5f3a",
+     "face": -1,
+     "talk": 1,
+     "arms": "point"
+    }
+   ],
+   "props": [
+    {
+     "type": "fence",
+     "x": 0.5,
+     "y": 0.8,
+     "s": 0.9,
+     "nails": 0,
+     "holes": 0
+    }
+   ],
+   "tone": "warm, lively storyteller"
+  },
+  {
+   "en": "On the first day, the boy hammered in thirty-seven nails.",
+   "sk": "Prvý deň chlapec zatĺkol tridsaťsedem klincov.",
+   "set": "village",
+   "actors": [
+    {
+     "type": "person",
+     "x": 0.3,
+     "y": 0.86,
+     "s": 0.6,
+     "hair": "short",
+     "hair_col": "#6b3a1a",
+     "top": "#c0392b",
+     "face": 1,
+     "mood": "angry"
+    }
+   ],
+   "props": [
+    {
+     "type": "fence",
+     "x": 0.5,
+     "y": 0.8,
+     "s": 0.9,
+     "nails": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       37
+      ]
+     ],
+     "holes": 0
+    },
+    {
+     "type": "hammer",
+     "x": 0.38,
+     "y": 0.6,
+     "s": 0.8,
+     "swing": [
+      [
+       0,
+       0
+      ],
+      [
+       0.1,
+       1
+      ],
+      [
+       0.2,
+       0
+      ],
+      [
+       0.3,
+       1
+      ],
+      [
+       0.4,
+       0
+      ],
+      [
+       0.5,
+       1
+      ],
+      [
+       0.6,
+       0
+      ],
+      [
+       0.7,
+       1
+      ],
+      [
+       0.8,
+       0
+      ],
+      [
+       0.9,
+       1
+      ],
+      [
+       1,
+       0
+      ]
+     ]
+    }
+   ],
+   "tone": "warm, lively storyteller",
+   "counter": {
+    "label": {
+     "en": "NAILS",
+     "sk": "KLINCE"
+    },
+    "value": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      37
+     ]
+    ]
+   },
+   "sfx": [
+    [
+     0.1,
+     "door"
+    ],
+    [
+     0.3,
+     "door"
+    ],
+    [
+     0.5,
+     "door"
+    ],
+    [
+     0.7,
+     "door"
+    ],
+    [
+     0.9,
+     "door"
+    ]
+   ]
+  },
+  {
+   "en": "Hammering was hard work. Slowly, it became easier to stay calm.",
+   "sk": "Zatĺkať bola drina. Pomaly sa mu ľahšie darilo zostať pokojným.",
+   "set": "village",
+   "actors": [
+    {
+     "type": "person",
+     "x": 0.3,
+     "y": 0.86,
+     "s": 0.6,
+     "hair": "short",
+     "hair_col": "#6b3a1a",
+     "top": "#c0392b",
+     "face": 1,
+     "mood": "sad"
+    }
+   ],
+   "props": [
+    {
+     "type": "fence",
+     "x": 0.5,
+     "y": 0.8,
+     "s": 0.9,
+     "nails": 37,
+     "holes": 0
+    }
+   ],
+   "tone": "warm, lively storyteller",
+   "counter": {
+    "label": {
+     "en": "NAILS",
+     "sk": "KLINCE"
+    },
+    "value": [
+     [
+      0,
+      37
+     ],
+     [
+      1,
+      40
+     ]
+    ]
+   }
+  },
+  {
+   "en": "Then came a day without a single nail.",
+   "sk": "Potom prišiel deň, keď nezatĺkol ani jeden klinec.",
+   "set": "village",
+   "actors": [
+    {
+     "type": "person",
+     "x": 0.3,
+     "y": 0.86,
+     "s": 0.6,
+     "hair": "short",
+     "hair_col": "#6b3a1a",
+     "top": "#c0392b",
+     "face": 1,
+     "mood": "normal",
+     "arms": "up"
+    }
+   ],
+   "props": [
+    {
+     "type": "fence",
+     "x": 0.5,
+     "y": 0.8,
+     "s": 0.9,
+     "nails": 40,
+     "holes": 0
+    }
+   ],
+   "tone": "warm, lively storyteller",
+   "counter": {
+    "label": {
+     "en": "TODAY",
+     "sk": "DNES"
+    },
+    "value": 0
+   }
+  },
+  {
+   "en": "Now pull out one nail for every day you stay calm, said his father.",
+   "sk": "Teraz vytiahni jeden klinec za každý deň, keď zostaneš pokojný, povedal otec.",
+   "set": "village",
+   "actors": [
+    {
+     "type": "person",
+     "x": 0.75,
+     "y": 0.86,
+     "s": 0.8,
+     "hair": "short",
+     "hair_col": "#555555",
+     "top": "#3f5f3a",
+     "face": -1,
+     "talk": 1
+    },
+    {
+     "type": "person",
+     "x": 0.3,
+     "y": 0.86,
+     "s": 0.6,
+     "hair": "short",
+     "hair_col": "#6b3a1a",
+     "top": "#c0392b",
+     "face": 1
+    }
+   ],
+   "props": [
+    {
+     "type": "fence",
+     "x": 0.5,
+     "y": 0.8,
+     "s": 0.9,
+     "nails": 40,
+     "holes": 0
+    }
+   ],
+   "tone": "warm, lively storyteller"
+  },
+  {
+   "en": "Weeks passed. One day, the last nail came out.",
+   "sk": "Prešli týždne. Jedného dňa vytiahol aj posledný klinec.",
+   "set": "village",
+   "actors": [
+    {
+     "type": "person",
+     "x": 0.3,
+     "y": 0.86,
+     "s": 0.6,
+     "hair": "short",
+     "hair_col": "#6b3a1a",
+     "top": "#c0392b",
+     "face": 1,
+     "mood": "normal",
+     "arms": "up"
+    }
+   ],
+   "props": [
+    {
+     "type": "fence",
+     "x": 0.5,
+     "y": 0.8,
+     "s": 0.9,
+     "nails": [
+      [
+       0,
+       40
+      ],
+      [
+       1,
+       0
+      ]
+     ],
+     "holes": 40
+    }
+   ],
+   "tone": "warm, lively storyteller",
+   "counter": {
+    "label": {
+     "en": "NAILS",
+     "sk": "KLINCE"
+    },
+    "value": [
+     [
+      0,
+      40
+     ],
+     [
+      1,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "en": "His father took him to the fence. Look at the holes, he said.",
+   "sk": "Otec ho zobral k plotu. Pozri sa na tie diery, povedal.",
+   "set": "village",
+   "actors": [
+    {
+     "type": "person",
+     "x": 0.78,
+     "y": 0.86,
+     "s": 0.8,
+     "hair": "short",
+     "hair_col": "#555555",
+     "top": "#3f5f3a",
+     "face": -1,
+     "arms": "point"
+    },
+    {
+     "type": "person",
+     "x": 0.55,
+     "y": 0.86,
+     "s": 0.6,
+     "hair": "short",
+     "hair_col": "#6b3a1a",
+     "top": "#c0392b",
+     "face": 1,
+     "look": [
+      -1,
+      0
+     ]
+    }
+   ],
+   "props": [
+    {
+     "type": "fence",
+     "x": 0.5,
+     "y": 0.8,
+     "s": 0.9,
+     "nails": 0,
+     "holes": 40
+    }
+   ],
+   "tone": "warm, lively storyteller",
+   "cam": [
+    0.45,
+    0.72,
+    1.5
+   ]
+  },
+  {
+   "en": "The fence will never be the same.",
+   "sk": "Plot už nikdy nebude taký ako predtým.",
+   "set": "village",
+   "actors": [],
+   "props": [
+    {
+     "type": "fence",
+     "x": 0.5,
+     "y": 0.8,
+     "s": 0.9,
+     "nails": 0,
+     "holes": 40
+    }
+   ],
+   "tone": "slow, heavy",
+   "cam": [
+    0.5,
+    0.72,
+    2.4
+   ],
+   "twist": true
+  },
+  {
+   "en": "Words said in anger leave holes like these. Even after you say sorry.",
+   "sk": "Slová povedané v hneve nechávajú presne také diery. Aj keď sa potom ospravedlníš.",
+   "set": "room",
+   "actors": [
+    {
+     "type": "person",
+     "x": 0.4,
+     "y": 0.86,
+     "s": 0.6,
+     "hair": "short",
+     "hair_col": "#6b3a1a",
+     "top": "#c0392b",
+     "face": 1,
+     "mood": "sad"
+    },
+    {
+     "type": "person",
+     "x": 0.72,
+     "y": 0.86,
+     "s": 0.6,
+     "hair": "long",
+     "hair_col": "#c08040",
+     "top": "#8e44ad",
+     "face": -1,
+     "mood": "sad"
+    }
+   ],
+   "props": [],
+   "tone": "slow, warm, thoughtful"
+  }
+ ],
+ "cover": {
+  "en": "he pulled out every nail|the holes stayed",
+  "sk": "vytiahol každý klinec|diery ostali"
+ },
+ "reflection": [
+  {
+   "en": "You can take back a word. You cannot take back the hole it left.",
+   "sk": "Slovo môžeš vziať späť. Dieru, ktorú urobilo, nie."
+  }
+ ],
+ "question": {
+  "en": "Which words do you still remember, years later? Tell me in the comments.",
+  "sk": "Ktoré slová si pamätáš aj po rokoch? Napíš to do komentárov."
+ },
+ "title": {
+  "en": "He pulled out every nail. The holes stayed.",
+  "sk": "Vytiahol každý klinec. Diery ostali."
+ },
+ "description": {
+  "en": "A short story about a boy, a fence and forty nails, and what angry words leave behind.",
+  "sk": "Krátky príbeh o chlapcovi, plote a štyridsiatich klincoch. A o tom, čo po sebe nechávajú slová povedané v hneve."
+ },
+ "hashtags": {
+  "en": "#lifelessons #storytime #motivation #animation",
+  "sk": "#zivotnamudrost #pribeh #motivacia #slovensko"
+ },
+ "cta": {
+  "en": "Send this to someone who needs to hear it.",
+  "sk": "Pošli to niekomu, kto to potrebuje počuť."
+ }
+}
