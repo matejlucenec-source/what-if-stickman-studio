@@ -44,8 +44,9 @@ jobs:
           [ "$MODE" = "still" ] && S=--still || S=
           xvfb-run -a python3 make.py $EP out $S
       - name: Preview for Claude (branch preview-comedy3d)
+        if: always()
         run: |
-          mkdir -p rv && cp out/sheet.jpg rv/ 2>/dev/null; cp cast/*.png rv/ 2>/dev/null
+          mkdir -p rv; cp out/sheet.jpg rv/ 2>/dev/null || true; cp cast/*.png rv/ 2>/dev/null || true
           for f in out/*_de.mp4 out/*_sk.mp4; do [ -f "$f" ] || continue; b=$(basename $f .mp4); ffmpeg -v error -i $f -vf "fps=1,scale=270:-2" rv/${b}_%03d.jpg; done
           cp out/*_cover.jpg rv/ 2>/dev/null || true
           cd rv && git init -q && git checkout -q -b preview-comedy3d && git add . && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm rv && git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" preview-comedy3d
