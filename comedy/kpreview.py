@@ -42,5 +42,9 @@ sc.view_settings.view_transform = 'AgX'; sc.render.image_settings.file_format = 
 OUT = M.OUT; os.makedirs(OUT, exist_ok=True)
 frames = [int(x) for x in os.environ.get('STILLS', '').split(',') if x] or list(range(1, n, max(1, n // 12)))
 for f in frames:
-    sc.frame_set(f); sc.render.filepath = OUT + '/k_%04d' % f; bpy.ops.render.render(write_still=True)
+    sc.frame_set(f); bpy.context.view_layer.update()
+    hh = prig.matrix_world @ prig.pose.bones['Hips'].head
+    c.location = Vector((hh.x, hh.y, 0)) + Vector((0, -3.2, 1.45))           # follow Klaus, from the front-ish
+    c.rotation_euler = (Vector((hh.x, hh.y, 0.95)) - c.location).to_track_quat('-Z', 'Y').to_euler()
+    sc.render.filepath = OUT + '/k_%04d' % f; bpy.ops.render.render(write_still=True)
 print('KPREVIEW OK', n)
