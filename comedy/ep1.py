@@ -16,8 +16,8 @@ MOT = M.BVH
 TL = json.load(open(A + '/timeline.json')); LN = TL['lines']
 F = lambda t: int(round(t * FPS)) + 1
 T = lambda k: LN[k]['t']; E = lambda k: LN[k]['t'] + LN[k]['dur']
-cuts = [0, T(1) - 0.05, T(2) - 0.35, T(4) - 0.7, T(5) - 0.35, T(7) - 0.35, T(9) - 0.15, T(10) - 3.0, T(11) - 0.25, E(13) + 0.25, TL['end']]
-SHOTS = {k + 1: (F(cuts[k]), F(cuts[k + 1]) - 1) for k in range(10)}
+from ep1_shots import shots
+SHOTS = shots(TL)
 print('SHOTS', SHOTS)
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -451,13 +451,15 @@ sc.render.image_settings.file_format = 'JPEG'; sc.render.image_settings.quality 
 OUT = M.OUT
 if os.environ.get('STILLS'):
     st = os.environ['STILLS']
-    for f in ([(x + y) // 2 for x, y in SHOTS.values()] if st == 'auto' else [int(x) for x in st.split(',')]):
+    for f in ([(x + y) // 2 for k, (x, y) in SHOTS.items() if k != 2] if st == 'auto' else [int(x) for x in st.split(',')]):
         sc.frame_set(f); sc.camera = cams[next(k for k, (a, b) in SHOTS.items() if a <= f <= b)]
         sc.render.filepath = OUT + '/still_%04d' % f
         bpy.ops.render.render(write_still=True)
 else:
     sh = os.environ.get('SHOT')
-    for k in ([int(sh)] if sh else list(SHOTS)):
+    for k in ([int(sh)] if sh else [k for k in SHOTS if k != 2]):
+        if k == 2:
+            continue
         a, b = SHOTS[k]; sc.frame_start, sc.frame_end = a, b; sc.camera = cams[k]
         sc.render.filepath = OUT + '/f_'
         bpy.ops.render.render(animation=True)

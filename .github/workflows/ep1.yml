@@ -18,6 +18,8 @@ jobs:
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null; pip install -q numpy
           ls -R v | head; VO=$(dirname $(find v -name de.wav | head -1))
           python3 ep1_timeline.py $VO prep && cat prep/timeline.json | head -40
+          python3 -c "import sys; sys.argv=['x','prep']; exec(open('xmas_prep.py').read().split('LINES = ')[0])"
+          ls prep prep/ph
       - uses: actions/upload-artifact@v4
         with: {name: prep1, path: comedy/prep, retention-days: 1}
   render:
@@ -54,6 +56,8 @@ jobs:
           if [ "${{ matrix.shot }}" = "0" ]; then export STILLS="${{ github.event.inputs.stills }}"; else export SHOT=${{ matrix.shot }}; fi
           xvfb-run -a bl/blender -b -P ep1.py -- dlmh/sys.zip motions room.hdr rv prep 2>&1 | grep -E "SHOTS|MISSING|FAIL|Error|error|Traceback|File |EP1 OK|line [0-9]" | cut -c1-400 | tail -30
           ls rv | wc -l; cp prep/wedding.jpg rv/ 2>/dev/null || true
+          if [ "${{ matrix.shot }}" = "2" ] || [ "${{ matrix.shot }}" = "0" ]; then pip install -q pillow; python3 ep1_photo.py prep rv; fi
+          [ "${{ matrix.shot }}" = "0" ] && cp rv/f_$(printf %04d $(python3 -c "import json;from ep1_shots import shots;a,b=shots(json.load(open('prep/timeline.json')))[2];print((a+b)//2)")).jpg rv/still_photo.jpg || true
       - uses: actions/upload-artifact@v4
         with: {name: "frames-${{ matrix.shot }}", path: comedy/rv, retention-days: 1}
   assemble:
