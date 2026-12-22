@@ -187,8 +187,8 @@ def uv_front(o):
 # ------------------------------------------------------------ room
 FL = px_mat('planks', planks())
 WALLM = px_mat('wallpaper', noise_tile('#d9c7a0', 6, 16, 2))
-for name, size, loc, m in (('floor', (8, 6, 0.2), (0, 0.5, -0.1), FL), ('wallb', (8, 0.2, 3.2), (0, 2.6, 1.6), WALLM),
-                           ('walll', (0.2, 6, 3.2), (-3.4, 0.5, 1.6), WALLM), ('wallr', (0.2, 6, 3.2), (3.4, 0.5, 1.6), WALLM)):
+for name, size, loc, m in (('floor', (8, 6, 0.2), (0, 0.5, -0.1), FL), ('wallb', (8, 0.2, 5), (0, 2.6, 2.5), WALLM),
+                           ('walll', (0.2, 6, 5), (-3.4, 0.5, 2.5), WALLM), ('wallr', (0.2, 6, 5), (3.4, 0.5, 2.5), WALLM), ('ceil', (8, 6, 0.2), (0, 0.5, 3.2), WALLM)):
     o = box(name, size, loc, m)
     bpy.ops.object.select_all(action='DESELECT'); o.select_set(True); bpy.context.view_layer.objects.active = o
     bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_all(action='SELECT'); bpy.ops.uv.cube_project(cube_size=1.0); bpy.ops.object.mode_set(mode='OBJECT')
@@ -233,8 +233,8 @@ for dx, c in ((0.55, (0.8, 0.1, 0.1)), (-0.5, (0.1, 0.5, 0.2))):
 # lights
 w = bpy.data.worlds.new('w'); sc.world = w; w.use_nodes = True; w.node_tree.nodes['Background'].inputs[0].default_value = (0.5, 0.55, 0.65, 1)
 w.node_tree.nodes['Background'].inputs[1].default_value = 0.5
-bpy.ops.object.light_add(type='AREA', location=(0.5, 0.0, 3.0)); L = bpy.context.object; L.data.energy = 600; L.data.size = 4; L.data.color = (1, 0.9, 0.78)
-bpy.ops.object.light_add(type='SUN', rotation=(math.radians(55), 0, math.radians(20))); bpy.context.object.data.energy = 2.0
+bpy.ops.object.light_add(type='AREA', location=(0.5, 0.0, 3.0)); L = bpy.context.object; L.data.energy = 260; L.data.size = 4; L.data.color = (1, 0.9, 0.78)
+bpy.ops.object.light_add(type='SUN', rotation=(math.radians(55), 0, math.radians(20))); bpy.context.object.data.energy = 1.0
 
 # ------------------------------------------------------------ cast
 klaus = Guy('klaus', (0.92, 0.92, 0.9), (0.25, 0.42, 0.7), '#6b4a2b', beard='#4a3220', belly=0.12)
@@ -248,11 +248,11 @@ r.location = (0, -0.14, -0.05); r.rotation_euler = (0, math.radians(90), 0)
 klaus.idle(1, 120, (-0.6, 1.2, 0), 20, look=-15)
 klaus.key(60, arms={'R': (-70, 0, -10)})
 klaus.set_face(1, 'deadpan')
-petra.walk(1, 60, (-2.8, 0.2), (-1.4, 0.3)); petra.idle(61, 120, (-1.4, 0.3, 0), -30); petra.set_face(1, 'angry')
+petra.walk(1, 60, (-2.8, 0.2), (-1.4, 0.3)); petra.idle(61, 120, (-1.4, 0.3, 0), -60); petra.set_face(1, 'angry')
 for i, h in enumerate((0.7, 1.1, 1.5)):
     box('tapestrip', (1.0, 0.04, 0.12), (TP.x - 0.35, TP.y - 0.62 - 0.1 * (2 - i) * 0, h), TAPE).rotation_euler = (0, math.radians(18 - 18 * i), 0)
 
-bpy.ops.object.camera_add(location=(0.2, -3.6, 1.6)); cam = bpy.context.object
+bpy.ops.object.camera_add(location=(0.0, -2.6, 1.5)); cam = bpy.context.object
 cam.rotation_euler = (Vector((-0.4, 1.3, 1.1)) - cam.location).to_track_quat('-Z', 'Y').to_euler(); cam.data.lens = 26; sc.camera = cam
 sc.render.engine = 'BLENDER_EEVEE_NEXT'
 try:
@@ -260,7 +260,7 @@ try:
 except Exception:
     pass
 sc.render.resolution_x, sc.render.resolution_y, sc.render.resolution_percentage = 1080, 1920, 50
-sc.view_settings.view_transform = 'Standard'
+sc.view_settings.view_transform = 'AgX'
 sc.render.image_settings.file_format = 'JPEG'
 for f in [int(x) for x in os.environ.get('STILLS', '40,100').split(',')]:
     sc.frame_set(f); sc.render.filepath = OUT + '/still_%04d' % f
