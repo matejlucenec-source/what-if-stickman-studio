@@ -1,0 +1,19 @@
+name: PANZERTAPE PAPA ep1 voice (DE + SK) preview
+on: {workflow_dispatch: {}}
+permissions: {contents: read}
+jobs:
+  v:
+    runs-on: ubuntu-latest
+    defaults: {run: {working-directory: comedy}}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+          python3 ep1_voice.py vo
+          for f in vo/*.mp3; do curl -sS -F chat_id=$TELEGRAM_CHAT_ID -F audio=@$f -F caption="PANZERTAPE PAPA – ukážka dabingu ($(basename $f .mp3))" https://api.telegram.org/bot$TELEGRAM_BOT_TOKEN/sendAudio | head -c 120; echo; done
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      - uses: actions/upload-artifact@v4
+        with: {name: ep1voice, path: comedy/vo, retention-days: 3}
