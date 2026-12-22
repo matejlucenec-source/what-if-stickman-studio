@@ -34,6 +34,8 @@ jobs:
           [ -f dl/blender.tar.xz ] || curl -sL -o dl/blender.tar.xz https://download.blender.org/release/Blender4.2/blender-4.2.5-linux-x64.tar.xz
           [ -f dl/ual.zip ] || curl -sL -A "Mozilla/5.0" -o dl/ual.zip https://opengameart.org/sites/default/files/universal_animation_librarystandard.zip
           tar xJf dl/blender.tar.xz && mv blender-4.2.5-linux-x64 bl && mkdir -p assets && (cd assets && unzip -q ../dl/ual.zip)
+      - name: Photo textures (PS1 look)
+        run: python3 tex_prep.py tex
       - name: Faces (made once, kept in the repo)
         run: |
           python3 faces.py

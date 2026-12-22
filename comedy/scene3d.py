@@ -11,10 +11,26 @@ W_, H_ = (540, 960) if STILL else (1080, 1920)
 bpy.ops.wm.read_factory_settings(use_empty=True)
 sc = bpy.context.scene
 
-def mat(name, col, img=None, rough=0.8, metal=0.0):
+TEXDIR = os.path.join(HERE, 'tex')
+def texfor(name):
+    n = name.lower()
+    for k, keys in (('floor', ('floor', 'plank')), ('wall', ('wall', 'stripe')), ('sofa', ('sofa',)), ('carpet', ('rug',))):
+        if any(w in n for w in keys): return k
+    return None
+
+def mat(name, col, img=None, rough=0.8, metal=0.0, tex='auto', scale=2.0):
     m = bpy.data.materials.new(name); m.use_nodes = True; b = m.node_tree.nodes['Principled BSDF']
     m.diffuse_color = (*col, 1); b.inputs['Base Color'].default_value = (*col, 1); b.inputs['Roughness'].default_value = rough
     m.roughness = rough; m.metallic = metal
+    tk = texfor(name) if tex == 'auto' else tex
+    tp = os.path.join(TEXDIR, f'{tk}.png') if tk else None
+    if tp and os.path.exists(tp) and not img:            # pixelated photo texture tinted with the colour (PS1 look)
+        nt = m.node_tree; tc = nt.nodes.new('ShaderNodeTexCoord'); mp = nt.nodes.new('ShaderNodeMapping'); mp.inputs['Scale'].default_value = (scale,) * 3
+        t = nt.nodes.new('ShaderNodeTexImage'); t.image = bpy.data.images.load(tp); t.interpolation = 'Closest'; t.projection = 'BOX'; t.projection_blend = 0.1
+        mx = nt.nodes.new('ShaderNodeMix'); mx.data_type = 'RGBA'; mx.blend_type = 'MULTIPLY'; mx.inputs['Factor'].default_value = 1.0
+        nt.links.new(tc.outputs['Object'], mp.inputs['Vector']); nt.links.new(mp.outputs['Vector'], t.inputs['Vector'])
+        nt.links.new(t.outputs['Color'], mx.inputs[6]); mx.inputs[7].default_value = tuple(min(1, c * 1.8) for c in col) + (1,)
+        nt.links.new(mx.outputs[2], b.inputs['Base Color'])
     if img:
         t = m.node_tree.nodes.new('ShaderNodeTexImage'); t.image = bpy.data.images.load(img)
         m.node_tree.links.new(t.outputs['Color'], b.inputs['Base Color']); m.node_tree.links.new(t.outputs['Alpha'], b.inputs['Alpha'])
@@ -143,7 +159,8 @@ for name, look in EP['cast'].items():
             if md.type == 'ARMATURE': md.object = arm
         for k, slot in enumerate(me.material_slots):
             slot.link = 'OBJECT'
-            slot.material = mat(f'{name}{k}', [look['shirt'], look['pants'], (0.86, 0.64, 0.52), (0.08, 0.06, 0.05)][k])
+            slot.material = mat(f'{name}{k}', [look['shirt'], look['pants'], (0.86, 0.64, 0.52), (0.08, 0.06, 0.05)][k],
+                                tex=['knit', 'cord', None, 'leather'][k], scale=6.0)
     # photo face on the head (in front of the bald mannequin head)
     sc.frame_set(1); bpy.context.view_layer.update()
     hb = bone(arm, 'head'); pb = arm.pose.bones[hb]
@@ -183,14 +200,20 @@ for o in [A0] + M0: o.hide_render = True; o.location.z = -50
 cam_t = bpy.data.objects.new('camtarget', None); sc.collection.objects.link(cam_t)
 bpy.ops.object.camera_add(); cam = bpy.context.object; sc.camera = cam
 c_ = cam.constraints.new('TRACK_TO'); c_.target = cam_t; c_.track_axis = 'TRACK_NEGATIVE_Z'; c_.up_axis = 'UP_Y'
-sc.render.engine = 'BLENDER_WORKBENCH'; sh_ = sc.display.shading
+sc.render.engine = 'BLENDER_EEVEE_NEXT'
+try: sc.eevee.taa_render_samples = 16
+except Exception: pass
+wd = bpy.data.worlds.new('w'); sc.world = wd; wd.use_nodes = True; wd.node_tree.nodes['Background'].inputs[0].default_value = (0.55, 0.55, 0.6, 1); wd.node_tree.nodes['Background'].inputs[1].default_value = 0.6
+bpy.ops.object.light_add(type='AREA', location=(0.3, -1.0, 2.9)); _l = bpy.context.object; _l.data.energy = 380; _l.data.size = 4; _l.data.color = (1, 0.92, 0.8)
+bpy.ops.object.light_add(type='SUN', rotation=(math.radians(50), 0, math.radians(25))); bpy.context.object.data.energy = 1.2
+sh_ = sc.display.shading
 sh_.light = 'STUDIO'; sh_.color_type = 'TEXTURE'; sh_.show_shadows = True; sh_.shadow_intensity = 0.45; sh_.show_cavity = True
 sh_.cavity_type = 'BOTH'; sh_.show_specular_highlight = True
 sc.display.light_direction = (0.45, -0.55, 0.7)
 sc.display.render_aa = '5' if not STILL else 'FXAA'
 sc.render.resolution_x, sc.render.resolution_y = W_, H_; sc.render.fps = FPS
 sc.render.image_settings.file_format = 'JPEG'; sc.render.image_settings.quality = 92
-sc.view_settings.view_transform = 'Standard'
+sc.view_settings.view_transform = 'AgX'
 
 def kv(v, u):
     if isinstance(v, list) and v and isinstance(v[0], list):
