@@ -300,8 +300,81 @@ SPEC = {   # distinct silhouettes: neck height, head size, snout length, ears, t
 }
 
 
+def _curve(cr, pts):
+    """closed smooth outline through pts (Catmull-Rom -> Bezier)"""
+    n = len(pts); cr.move_to(*pts[0])
+    for i in range(n):
+        p0, p1, p2, p3 = pts[i - 1], pts[i], pts[(i + 1) % n], pts[(i + 2) % n]
+        cr.curve_to(p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6, p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6, *p2)
+    cr.close_path()
+
+
+def horse(cr, x, gy, t, face=1, pose='stand', scale=1.0, alpha=1.0, phase=0.0, c='#7a5236'):
+    """A real horse silhouette (owner 2026-12-22: the old one looked like a dog): long thin legs with hooves,
+    deep barrel body, long arched neck, long wedge head, mane and a long hanging tail."""
+    U = 1.0 * scale                      # 1 unit ~ 1 px at scale 1/1.55; horse is ~300 px tall at scale 1
+    dark, mane = shade(c, 0.78), '#2a1d14'
+    ellipse(cr, x, gy + 4, 105 * U, 8 * U); cr.set_source_rgba(0, 0, 0, 0.3 * alpha); cr.fill()
+    cr.save(); cr.translate(x, gy); cr.scale(face * U, U)
+    run = pose in ('walk', 'run'); spd = 9 if pose == 'run' else 5
+    bob = abs(math.sin(t * spd + phase)) * 6 if pose == 'run' else math.sin(t * 2 + phase) * 1.2
+    cr.translate(0, -bob)
+    stomp = pose == 'stomp'
+    # legs: (hip x, hip y), back legs bend backwards at the hock, front legs straight
+    legs = [(-60, -125, 'back', 0.8), (-44, -125, 'back', 1.0), (48, -125, 'front', 0.8), (62, -125, 'front', 1.0)]
+    for i, (hx, hy, kind_, sh) in enumerate(legs):
+        a = math.sin(t * spd + phase + i * 1.7) * (0.5 if pose == 'run' else 0.28) if run else 0.0
+        if stomp and i == 3:
+            a = -0.5 * max(0.0, math.sin(t * 7))
+        col = c if sh == 1.0 else dark
+        if kind_ == 'back':
+            kx, ky = hx - 12 + math.sin(a) * 30, hy + 52
+            fx, fy = kx + 8 + math.sin(a) * 40, -4
+        else:
+            kx, ky = hx + math.sin(a) * 40, hy + 60
+            fx, fy = kx - 2 + math.sin(a * 1.4) * 40, -4 - (max(0, -a) * 30 if stomp and i == 3 else 0)
+        limb(cr, hx, hy, kx, ky, 16 if kind_ == 'back' else 13, col, alpha)
+        limb(cr, kx, ky, fx, fy, 9, col, alpha)
+        poly(cr, [(fx - 7, fy - 10), (fx + 8, fy - 10), (fx + 10, fy + 4), (fx - 8, fy + 4)]); shape(cr, '#1d1712', a=alpha, w=2)
+    # tail: long hair falling from the rump
+    sw = math.sin(t * 2.5 + phase) * 6
+    _curve(cr, [(-84, -186), (-104, -168), (-112 + sw, -120), (-104 + sw, -78), (-94 + sw, -84), (-94, -140), (-80, -176)])
+    shape(cr, mane, a=alpha, w=2)
+    # body: deep chest, round rump, straight back
+    _curve(cr, [(-86, -178), (-58, -198), (-10, -190), (45, -196), (80, -186), (90, -150), (70, -118), (0, -112), (-60, -116), (-90, -140)])
+    shape(cr, c, a=alpha)
+    # neck + head (head lowered when sad/graze)
+    low = pose in ('graze', 'sad')
+    nod = math.sin(t * 3 + phase) * 3
+    hx, hy = (140, -105) if low else (118, -272 + nod)
+    _curve(cr, [(48, -192), (80, -240), (104, -282 + nod), (132, -270 + nod), (122, -230), (96, -165), (84, -138)] if not low else
+           [(62, -190), (100, -175), (132, -140), (150, -118), (138, -100), (100, -135), (75, -140)])
+    shape(cr, c, a=alpha)
+    # head: long wedge pointing down-forward
+    ang = 1.05 if low else 0.55
+    ca, sa = math.cos(ang), math.sin(ang)
+    P = lambda u, v: (hx + u * ca - v * sa, hy + u * sa + v * ca)
+    _curve(cr, [P(-18, -20), P(20, -17), P(58, -12), P(72, 0), P(66, 14), P(22, 19), P(-16, 20)])
+    shape(cr, c, a=alpha)
+    cr.arc(*P(64, 4), 3, 0, 2 * math.pi); fill(cr, '#141414', alpha); cr.new_path()       # nostril
+    ex, ey = P(4, -4); cr.arc(ex, ey, 5, 0, 2 * math.pi); fill(cr, '#f4efe4', alpha); cr.new_path()
+    cr.arc(ex + 1.5, ey, 3, 0, 2 * math.pi); fill(cr, '#111', alpha); cr.new_path()
+    if not low:   # ears + forelock
+        for dx in (-8, 2):
+            poly(cr, [P(-12 + dx, -14), P(-26 + dx, -30), P(-4 + dx, -16)]); shape(cr, c, a=alpha, w=2)
+    # mane along the top of the neck
+    if not low:
+        pts = [(46, -194), (76, -244), (98, -286 + nod), (110, -278 + nod), (90, -236), (64, -190)]
+    else:
+        pts = [(64, -192), (102, -180), (134, -146), (128, -138), (98, -168), (72, -182)]
+    _curve(cr, pts); shape(cr, mane, a=alpha, w=2)
+    cr.restore()
+
+
 def quadruped(cr, kind, x, gy, t, face=1, pose='stand', scale=1.0, alpha=1.0, phase=0.0):
     c = ANIMAL_COL.get(kind, '#7a5236')
+    if kind == 'horse':
+        return horse(cr, x, gy, t, face, pose, scale, alpha, phase, c)
     sz = {'horse': 1.0, 'donkey': 0.8, 'dog': 0.55, 'wolf': 0.62, 'fox': 0.5, 'lion': 0.85, 'sheep': 0.6, 'cow': 1.0,
           'cat': 0.38, 'elephant': 1.5, 'rabbit': 0.3, 'mouse': 0.18}.get(kind, 0.8) * scale
     L = 170 * sz
