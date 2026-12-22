@@ -14,6 +14,7 @@ POST = ''
 if sh('git clone -q --depth 1 https://github.com/nv-tlabs/kimodo.git /tmp/kimodo && cd /tmp/kimodo && pip install -q . 2>&1 | tail -30') != 0 or sh('which kimodo_gen'):
     sh('cd /tmp/kimodo && SKIP_MOTION_CORRECTION_IN_SETUP=1 pip install -q . 2>&1 | tail -20')
     POST = ' --no-postprocess'
+sh('pip uninstall -y -q torchao')   # Kaggle ships an old torchao that peft refuses
 sh('which kimodo_gen; python -c "import kimodo; print(kimodo.__file__)"')
 JOBS = json.loads('''__JOBS__''')
 for j in JOBS:
