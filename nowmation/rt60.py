@@ -2,9 +2,12 @@
 """'60 SEKÚND / 60 SECONDS' (owner 2026-12-17: replaces Stickman): the video runs in REAL TIME with a huge clock.
 Every sentence lands on the second it describes; gauges (heart rate, CO2, O2...) move live; the last second loops to the first.
     python3 rt60.py rbank/<slug>.json out [--langs en,sk] [--preview] [--still 1,20,45]
-Episode JSON: slug, seconds, scene (underwater, drowning, icewater, decompression, skydive, rocket, avalanche, treefire, earthquake, bearwalk), mood, title/hook/thumb_text/ending {en,sk},
-  gauges: [{"key","label":{en,sk},"unit" (str or {en,sk}),"mul":{en: factor} (optional unit change),"kf":[[t,v],...],"max","color"}],
+Episode JSON: slug, seconds, scene (underwater, drowning, icewater, decompression, skydive, rocket, avalanche, treefire, earthquake, bearwalk,
+  blackice, whiteout), mood, title/hook/thumb_text/ending {en,sk},
+  gauges: [{"key","label":{en,sk},"unit" (str or {en,sk}),"mul":{en: factor},"add":{en: offset} (optional unit change, e.g. °C->°F mul 1.8 add 32),
+  "kf":[[t,v],...],"max","color"}],
   optional clock/pos/flail/dark keyframes (clock = the time shown, for compressed timelines; pos/flail/dark meaning per scene), face: [[t,face],...],
+  optional "extra": {"name": [[t,v],...]} = more named keyframe tracks, given to the scene as p['x'][name] (meaning per scene),
   beats: [{"at": s, "text": {en,sk}, "tag": {en,sk}, "sfx": [...], "emph": [...]}]"""
 import argparse, json, math, os, random, re, subprocess, sys
 import numpy as np
@@ -488,6 +491,271 @@ def bearwalk(cr, t, p):
 SCENES.update({'earthquake': earthquake, 'bearwalk': bearwalk})
 
 
+def _car_top(cr, x, y, yaw, brake=0.0, col=(.86, .18, .16)):
+    """top-down car, centre x,y, nose up; yaw in degrees (+ = nose to the right)"""
+    cr.save(); cr.translate(x, y); cr.rotate(math.radians(yaw))
+    for wx, wy in ((-92, -100), (92, -100), (-92, 100), (92, 100)):          # wheels
+        P.rrect(cr, wx - 18, wy - 36, 36, 72, 10); cr.set_source_rgb(.08, .08, .1); cr.fill()
+    P.rrect(cr, -85, -170, 170, 340, 46); cr.set_source_rgb(*col); cr.fill_preserve(); cr.set_source_rgb(*P.INK); cr.set_line_width(7); cr.stroke()
+    P.rrect(cr, -66, -92, 132, 60, 16); cr.set_source_rgb(.55, .75, .9); cr.fill_preserve(); cr.set_source_rgb(*P.INK); cr.set_line_width(5); cr.stroke()  # windscreen
+    P.rrect(cr, -62, -26, 124, 110, 18); cr.set_source_rgb(col[0] * .8, col[1] * .8, col[2] * .8); cr.fill_preserve(); cr.stroke()  # roof
+    P.rrect(cr, -60, 92, 120, 40, 12); cr.set_source_rgb(.55, .75, .9); cr.fill_preserve(); cr.stroke()   # rear window
+    for sx in (-1, 1):
+        cr.arc(sx * 55, -160, 14, 0, 2 * math.pi); cr.set_source_rgb(1, .96, .7); cr.fill()                     # headlights
+        P.rrect(cr, sx * 55 - 22, 160, 44, 14, 5); cr.set_source_rgb(.5 + .5 * brake, .05, .05); cr.fill()      # rear lights
+        if brake > .1:
+            g = cairo.RadialGradient(sx * 55, 170, 4, sx * 55, 170, 90); g.add_color_stop_rgba(0, 1, .1, .1, .55 * brake); g.add_color_stop_rgba(1, 1, 0, 0, 0)
+            cr.set_source(g); cr.arc(sx * 55, 170, 90, 0, 2 * math.pi); cr.fill()
+    cr.restore()
+
+
+def blackice(cr, t, p):
+    """bridge at dawn, seen from above; you drive up the screen at the speed of the 'speed' extra (km/h) over glossy black ice.
+    extra: speed (km/h), yaw (deg, + nose right), lat (px from lane centre), gaze (-1 off, 0 at the guardrail, 1 down the road),
+    steer (deg of the steering wheel), brake 0..1, inset (0 driver, 1 ABS pedal, 2 NO ABS pedal, 3 dry-vs-ice stopping bars),
+    side (0..1: cross-fade to the side view of the bridge with cold air from above and below)"""
+    x_ = p['x']; ep = p['ep']; sec = min(t, ep['seconds'])
+    sp = ep.get('extra', {}).get('speed', [[0, 80]])
+    roll = sum(kf(sp, k * .1) for k in range(int(sec * 10))) * .1 / 3.6 * 22      # metres driven * 22 px
+    side = x_.get('side', 0)
+    if side < 1:
+        cr.set_source_rgb(.12, .22, .32); cr.paint()                                 # the river far below
+        rnd = random.Random(2)
+        for i in range(26):                                                          # ripples drift with the scroll
+            rx = rnd.uniform(0, W); ry = (rnd.uniform(0, H) + roll * .35) % H
+            cr.move_to(rx - 40, ry); cr.curve_to(rx - 15, ry - 10, rx + 15, ry + 10, rx + 40, ry); cr.set_source_rgba(.6, .75, .85, .35); cr.set_line_width(4); cr.stroke()
+        L, R = 260, 820
+        cr.rectangle(L - 30, 0, R - L + 60, H); cr.set_source_rgb(.62, .63, .66); cr.fill()      # bridge deck edges
+        cr.rectangle(L, 0, R - L, H); cr.set_source_rgb(.22, .23, .26); cr.fill()                # asphalt
+        for xr in (L - 30, R + 18):                                                  # guardrails with posts
+            cr.rectangle(xr, 0, 12, H); cr.set_source_rgb(.85, .86, .88); cr.fill_preserve(); cr.set_source_rgb(*P.INK); cr.set_line_width(3); cr.stroke()
+            for k in range(-1, 14):
+                yy = (k * 160 + roll) % (H + 160) - 80
+                cr.rectangle(xr - 6, yy, 24, 22); cr.set_source_rgb(.5, .52, .55); cr.fill()
+        for k in range(-1, 12):                                                      # dashed centre line
+            yy = (k * 200 + roll) % (H + 200) - 100
+            cr.rectangle(536, yy, 10, 100); cr.set_source_rgb(.92, .92, .9); cr.fill()
+        rnd = random.Random(7)
+        cr.save(); cr.rectangle(L, 0, R - L, H); cr.clip()
+        for i in range(11):                                                          # black ice: glossy, almost invisible patches
+            ix = rnd.uniform(L + 30, R - 30); iy = (rnd.uniform(0, H + 400) + roll) % (H + 400) - 200; iw = rnd.uniform(120, 260)
+            cr.save(); cr.translate(ix, iy); cr.scale(iw, iw * .45); cr.arc(0, 0, 1, 0, 2 * math.pi); cr.restore()
+            cr.set_source_rgba(.30, .38, .48, .45); cr.fill()
+            for j in range(3):
+                cr.move_to(ix - iw * .5 + j * 30, iy - 8 + j * 10); cr.line_to(ix - iw * .1 + j * 30, iy - 20 + j * 10)
+                cr.set_source_rgba(1, 1, 1, .35 + .15 * math.sin(t * 3 + i + j)); cr.set_line_width(4); cr.stroke()
+        cr.restore()
+        cx, cy = 680 + x_.get('lat', 0), 1080
+        yaw = x_.get('yaw', 0) + (1.5 * math.sin(t * 9) if 5 < t < 11 else 0)
+        if yaw > 4:                                                                  # sliding tyre marks behind the rear
+            for sx in (-1, 1):
+                cr.move_to(cx + sx * 80, cy + 120); cr.curve_to(cx + sx * 80 - yaw * 2, cy + 300, cx + sx * 80 - yaw * 4, cy + 450, cx - yaw * 5 + sx * 80, cy + 640)
+                cr.set_source_rgba(.75, .85, .95, .45); cr.set_line_width(14); cr.stroke()
+        gz = x_.get('gaze', -1)
+        if gz > -.5:                                                                 # where your eyes go
+            hx, hy = cx + 150 * math.sin(math.radians(yaw)), cy - 150 * math.cos(math.radians(yaw))
+            tx_, ty_ = (R + 24, cy - 260) if gz < .5 else (680, 800)
+            col = (1, .25, .2) if gz < .5 else (.3, 1, .45)
+            cr.set_dash([26, 18], -t * 80); cr.move_to(hx, hy); cr.line_to(tx_, ty_); cr.set_source_rgb(*col); cr.set_line_width(9); cr.stroke(); cr.set_dash([])
+            cr.arc(tx_, ty_, 34 + 6 * math.sin(t * 8), 0, 2 * math.pi); cr.set_source_rgb(*col); cr.set_line_width(8); cr.stroke()
+            if gz < .5:
+                for s_ in (-1, 1): cr.move_to(tx_ - 20, ty_ - 20 * s_); cr.line_to(tx_ + 20, ty_ + 20 * s_); cr.stroke()
+        _car_top(cr, cx, cy, yaw, x_.get('brake', 0))
+        if t < 5:                                                                    # frame 0: point at the ice right in front of you
+            u = (t * 1.5) % 1
+            cr.save(); cr.translate(680, 820); cr.scale(1, .45); cr.arc(0, 0, 120 + 60 * u, 0, 2 * math.pi); cr.restore()
+            cr.set_source_rgba(1, .85, .2, 1 - u); cr.set_line_width(8); cr.stroke()
+        # inset (left, over the river): the driver / the pedal / the stopping bars
+        ix, iy, ir = 175, 1060, 140
+        mode = int(round(x_.get('inset', 0)))
+        cr.arc(ix, iy, ir, 0, 2 * math.pi); cr.set_source_rgb(.95, .93, .88); cr.fill_preserve(); cr.set_source_rgb(*P.INK); cr.set_line_width(8); cr.stroke()
+        cr.save(); cr.arc(ix, iy, ir - 4, 0, 2 * math.pi); cr.clip()
+        if mode == 0:
+            P.person(cr, ix, iy + 340 * .62 + 40, .62, face=p['face'], top='#2f6fd6', pants='#1f2b3a', hair='short', arm='up', legs=False,
+                     breath=p.get('strain', 0) * math.sin(t * 10) * 4, sweat=5 < t < 35)
+            st = math.radians(x_.get('steer', 0) + (14 * math.sin(t * 7) if 5 < t < 11 else 0))
+            cr.save(); cr.translate(ix, iy + 95); cr.rotate(st)
+            cr.arc(0, 0, 70, 0, 2 * math.pi); cr.set_source_rgb(*P.INK); cr.set_line_width(14); cr.stroke()
+            cr.move_to(-70, 0); cr.line_to(70, 0); cr.move_to(0, 0); cr.line_to(0, 70); cr.set_line_width(10); cr.stroke()
+            cr.restore()
+        elif mode in (1, 2):
+            press = (.95 if mode == 1 else .35 + .1 * math.sin(t * 6))
+            cr.set_source_rgb(.3, .3, .32); cr.rectangle(ix - 140, iy + 85, 280, 70); cr.fill()                 # car floor
+            py0 = iy + 5 + 45 * press                                                                           # pedal on its arm
+            cr.move_to(ix + 40, iy - 150); cr.line_to(ix + 40, py0 - 20); cr.set_source_rgb(.25, .25, .27); cr.set_line_width(16); cr.stroke()
+            P.rrect(cr, ix - 15, py0 - 24, 110, 48, 10); cr.set_source_rgb(.2, .2, .22); cr.fill_preserve(); cr.set_source_rgb(*P.INK); cr.set_line_width(5); cr.stroke()
+            for k in range(3): cr.move_to(ix - 5, py0 - 12 + k * 12); cr.line_to(ix + 85, py0 - 12 + k * 12); cr.set_source_rgb(.45, .45, .48); cr.set_line_width(3); cr.stroke()
+            cr.move_to(ix - 150, iy - 140); cr.line_to(ix - 30, py0 - 60); cr.set_source_rgb(.12, .17, .23); cr.set_line_width(56); cr.stroke()   # your leg
+            cr.save(); cr.translate(ix + 5, py0 - 40); cr.rotate(.25)                                                 # your shoe
+            cr.move_to(-70, -30); cr.line_to(30, -30); cr.curve_to(80, -30, 95, 0, 90, 22); cr.line_to(-70, 22); cr.close_path()
+            cr.set_source_rgb(.35, .22, .14); cr.fill_preserve(); cr.set_source_rgb(*P.INK); cr.set_line_width(5); cr.stroke()
+            cr.rectangle(-72, 22, 164, 10); cr.set_source_rgb(.1, .1, .1); cr.fill()
+            cr.restore()
+            if mode == 1:                                                                                       # ABS buzzing under the foot
+                for k in range(3):
+                    cr.move_to(ix + 110 + k * 10, py0 - 30 + k * 4); cr.line_to(ix + 125 + k * 10, py0 + 20); cr.set_source_rgb(.1, .55, .2); cr.set_line_width(4); cr.stroke()
+            font(cr, 36); lab = 'ABS' if mode == 1 else ('NO ABS' if p['lang'] == 'en' else 'BEZ ABS'); e = cr.text_extents(lab)
+            P.rrect(cr, ix - e[4] / 2 - 12, iy + 66, e[4] + 24, 48, 10); cr.set_source_rgb(*((.1, .55, .2) if mode == 1 else (.85, .15, .12))); cr.fill()
+            cr.move_to(ix - e[4] / 2, iy + 103); cr.set_source_rgb(1, 1, 1); cr.show_text(lab)
+        else:
+            for k, (lab, val, col) in enumerate(((('DRY' if p['lang'] == 'en' else 'SUCHO'), 1, (.3, .6, .3)), (('ICE' if p['lang'] == 'en' else 'ĽAD'), 10, (.3, .55, .9)))):
+                bx = ix - 70 + k * 80; h_ = 16 * val * min(1, (t - 47) / 1.5 if t > 47 else 1)
+                cr.rectangle(bx, iy + 70 - h_, 56, h_); cr.set_source_rgb(*col); cr.fill_preserve(); cr.set_source_rgb(*P.INK); cr.set_line_width(4); cr.stroke()
+                font(cr, 26); e = cr.text_extents(lab); cr.move_to(bx + 28 - e[4] / 2, iy + 104); cr.set_source_rgb(*P.INK); cr.show_text(lab)
+            font(cr, 44); cr.move_to(ix - 92, iy - 10); cr.set_source_rgb(.85, .15, .12); cr.show_text('10×')
+        cr.restore()
+    if side > 0:                                                                     # side view: why the bridge freezes first
+        cr.push_group()
+        g = cairo.LinearGradient(0, 0, 0, H); g.add_color_stop_rgb(0, .55, .66, .80); g.add_color_stop_rgb(1, .82, .88, .94)
+        cr.set_source(g); cr.paint()
+        dy = 1080
+        cr.rectangle(0, dy + 20, 220, H); cr.set_source_rgb(.45, .32, .22); cr.fill()               # earth under the normal road (keeps warmth)
+        cr.rectangle(W - 220, dy + 20, 220, H); cr.fill()
+        for xx in (0, W - 220):
+            g = cairo.LinearGradient(0, dy + 20, 0, dy + 400); g.add_color_stop_rgba(0, 1, .55, .2, .45); g.add_color_stop_rgba(1, 1, .55, .2, 0)
+            cr.set_source(g); cr.rectangle(xx, dy + 20, 220, 380); cr.fill()
+        cr.rectangle(220, 1420, W - 440, H); cr.set_source_rgb(.14, .30, .45); cr.fill()          # river
+        cr.rectangle(0, dy, W, 40); cr.set_source_rgb(.25, .25, .28); cr.fill_preserve(); cr.set_source_rgb(*P.INK); cr.set_line_width(5); cr.stroke()
+        cr.rectangle(220, dy, W - 440, 40); cr.set_source_rgb(.62, .76, .88); cr.fill_preserve(); cr.stroke()   # icy deck
+        for px_ in (420, 660):
+            cr.rectangle(px_, dy + 40, 40, 380); cr.set_source_rgb(.62, .63, .66); cr.fill_preserve(); cr.stroke()
+        u = (t * .8) % 1
+        for k in range(4):                                                            # cold air from above and from below
+            ax = 290 + k * 150
+            for y0, y1 in ((dy - 300 + 80 * u, dy - 60 + 80 * u), (dy + 330 - 80 * u, dy + 90 - 80 * u)):
+                cr.move_to(ax, y0); cr.line_to(ax, y1); cr.set_source_rgba(.15, .45, .95, .9); cr.set_line_width(12); cr.stroke()
+                d_ = 1 if y1 > y0 else -1
+                cr.move_to(ax - 22, y1 - 26 * d_); cr.line_to(ax, y1); cr.line_to(ax + 22, y1 - 26 * d_); cr.stroke()
+        rnd = random.Random(int(t * 3))
+        for i in range(30):
+            cr.arc(rnd.uniform(0, W), rnd.uniform(600, 1400), rnd.uniform(3, 7), 0, 2 * math.pi); cr.set_source_rgba(1, 1, 1, .8); cr.fill()
+        cr.save(); cr.translate(110 + 8 * (t - 53), dy - 4); cr.scale(.8, .8)                    # your car, slowly, before the bridge
+        P.rrect(cr, -120, -90, 240, 70, 20); cr.set_source_rgb(.86, .18, .16); cr.fill_preserve(); cr.set_source_rgb(*P.INK); cr.set_line_width(6); cr.stroke()
+        P.rrect(cr, -70, -140, 130, 60, 18); cr.set_source_rgb(.55, .75, .9); cr.fill_preserve(); cr.stroke()
+        for wx in (-70, 70): cr.arc(wx, -20, 26, 0, 2 * math.pi); cr.set_source_rgb(.08, .08, .1); cr.fill()
+        cr.restore()
+        cr.pop_group_to_source(); cr.paint_with_alpha(side)
+    _vignette(cr, p.get('dark', 0))
+
+
+def _hiker(cr, x, y, s, face, t, arm='down', sit=False, scarf=0.0, walk=0.0):
+    """you in an orange winter jacket and beanie; scarf 0..1 pulls a scarf over the face"""
+    bob = 6 * abs(math.sin(t * 5)) * walk
+    P.person(cr, x, y - bob, s, face=face, top='#f07a1a', pants='#2a3550', hair='cap', hair_col='#1f6fb5', arm=arm,
+             sitting=sit, legs=not sit, breath=2 * math.sin(t * 3))
+    if scarf > .02:
+        hy = y - bob - s * ((120 if sit else 150) + (0 if sit else 170) + 78 - 10)      # head centre
+        cr.save(); cr.rectangle(x - 100 * s, hy + 8 * s, 200 * s, 90 * s * scarf); cr.clip()
+        cr.arc(x, hy, 80 * s, 0, 2 * math.pi); cr.set_source_rgb(.75, .12, .15); cr.fill_preserve(); cr.set_source_rgb(*P.INK); cr.set_line_width(6 * s); cr.stroke()
+        cr.restore()
+
+
+def whiteout(cr, t, p):
+    """caught in a whiteout on an open mountain ridge. extra: fog 0..1 (how white), walk 0..1, map 0..1 (top-down view of your
+    footprints going round in a circle), phone 0..1, crouch 0..1 (dug into the snow behind a rock, out of the wind), scarf 0..1,
+    rescue 0..1 (headlamps of the rescuers appear)"""
+    x_ = p['x']; fog = x_.get('fog', .8); lang = p['lang']
+    cr.set_source_rgb(.72, .76, .82); cr.paint()
+    crouch = x_.get('crouch', 0)
+    # faint ground: a slope you can barely see
+    cr.move_to(0, 1300); cr.curve_to(300, 1250, 700, 1340, W, 1280); cr.line_to(W, H); cr.line_to(0, H); cr.close_path()
+    cr.set_source_rgb(.84, .86, .90); cr.fill()
+    if fog < .7:                                                                  # before the whiteout: ridge and trail pole
+        cr.move_to(0, 1000); cr.line_to(260, 820); cr.line_to(520, 940); cr.line_to(820, 760); cr.line_to(W, 900); cr.line_to(W, 1300); cr.line_to(0, 1300)
+        cr.close_path(); cr.set_source_rgba(.55, .6, .68, 1 - fog); cr.fill()
+    pole_a = max(0, 1 - fog) * (1 if t < 17 else 0) + (.25 * (1 - abs(math.sin(t * .9))) if 11 < t < 17 else 0)
+    if pole_a > 0:                                                                # red-white trail pole far right, fading
+        for k in range(6):
+            cr.rectangle(930, 1060 + k * 40, 22, 40); cr.set_source_rgba(*((.85, .15, .15) if k % 2 == 0 else (1, 1, 1)), pole_a); cr.fill()
+    if crouch > 0:                                                                # rock + snow wall you dig in behind
+        cr.move_to(520, 1370); cr.curve_to(530, 1200, 620, 1110, 720, 1120); cr.curve_to(820, 1130, 860, 1260, 870, 1370); cr.close_path()
+        cr.set_source_rgba(.45, .47, .52, crouch); cr.fill_preserve(); cr.set_source_rgba(*P.INK, crouch); cr.set_line_width(7); cr.stroke()
+        cr.move_to(560, 1180); cr.curve_to(620, 1130, 720, 1120, 800, 1150); cr.set_source_rgba(1, 1, 1, crouch); cr.set_line_width(26); cr.stroke()  # snow cap
+    walk = x_.get('walk', 0)
+    hx = 470 + 70 * min(1, max(0, (t - 11) / 6)) * walk if crouch < .5 else 430
+    arm = 'point' if x_.get('phone', 0) > .5 else ('up' if t < 5 else 'down')
+    if crouch < .5:
+        _hiker(cr, hx, 1520, 1.0, p['face'], t, arm=arm, scarf=x_.get('scarf', 0), walk=walk)
+    else:
+        _hiker(cr, 400, 1370, 1.0, p['face'], t, arm='down', sit=True, scarf=x_.get('scarf', 0))
+        cr.move_to(200, 1372); cr.curve_to(260, 1290, 480, 1290, 540, 1372); cr.close_path(); cr.set_source_rgb(.95, .96, .99); cr.fill_preserve()  # snow hollow lip
+        cr.set_source_rgb(.6, .65, .72); cr.set_line_width(4); cr.stroke()
+        if t > 52:                                                               # wiggle fingers and toes: little motion marks at the hands
+            for sx in (-1, 1):
+                for k in range(3):
+                    a_ = -1.2 + k * .5 + .2 * math.sin(t * 14)
+                    cr.move_to(400 + sx * 78 + math.cos(a_) * 20 * sx, 1190 + math.sin(a_) * 20); cr.line_to(400 + sx * 78 + math.cos(a_) * 38 * sx, 1190 + math.sin(a_) * 38)
+                    cr.set_source_rgb(*P.INK); cr.set_line_width(5); cr.stroke()
+    if x_.get('phone', 0) > .02:                                                  # the phone and the number you call
+        a_ = min(1, x_.get('phone', 0) * 1.5)
+        px_, py_ = hx + 52 + 126, 1520 - 170 - 150 + 30 - 8
+        P.rrect(cr, px_ - 26, py_ - 50, 52, 96, 10); cr.set_source_rgba(.1, .1, .12, a_); cr.fill()
+        P.rrect(cr, px_ - 20, py_ - 42, 40, 76, 6); cr.set_source_rgba(.5, .9, .6, a_); cr.fill()
+        for k in range(3):
+            cr.arc(px_, py_ - 50, 40 + k * 24 + 8 * ((t * 2) % 1), -2.4, -.7); cr.set_source_rgba(*P.INK, a_ * .7); cr.set_line_width(5); cr.stroke()
+        txt = '112' if lang == 'sk' else '112 / 911'; font(cr, 64); e = cr.text_extents(txt)
+        bx = min(W - 60 - e[4], px_ - e[4] / 2)
+        P.rrect(cr, bx - 24, 820, e[4] + 48, 96, 22); cr.set_source_rgba(.1, .55, .2, a_); cr.fill()
+        cr.move_to(bx, 890); cr.set_source_rgba(1, 1, 1, a_); cr.show_text(txt)
+    resc = x_.get('rescue', 0)
+    if resc > 0:                                                                  # headlamps of the rescuers in the white
+        for k, lx in enumerate((900, 990)):
+            ly = 1000 + 8 * math.sin(t * 3 + k)
+            g = cairo.RadialGradient(lx, ly, 2, lx, ly, 70); g.add_color_stop_rgba(0, 1, .95, .6, resc); g.add_color_stop_rgba(1, 1, .95, .6, 0)
+            cr.set_source(g); cr.arc(lx, ly, 70, 0, 2 * math.pi); cr.fill()
+    # the whiteout itself: white veil + snow driven sideways
+    cr.set_source_rgba(.92, .94, .97, .30 * fog * (1 - .5 * crouch)); cr.paint()
+    rnd = random.Random(11)
+    wind = 900 * (1 - .4 * crouch)
+    for i in range(int(90 * fog) + 20):
+        sy = rnd.uniform(600, H); sp = rnd.uniform(.7, 1.3) * wind; L = rnd.uniform(30, 90)
+        sx = (rnd.uniform(0, W + 400) + t * sp) % (W + 400) - 200
+        cr.move_to(sx, sy + 8 * math.sin(t * 4 + i)); cr.line_to(sx - L, sy + 8 * math.sin(t * 4 + i) - 6)
+        cr.set_source_rgba(1, 1, 1, .9); cr.set_line_width(rnd.uniform(4, 8)); cr.stroke()
+    mp = x_.get('map', 0)
+    if mp > 0:                                                                    # top-down: your footprints go round in a circle
+        cr.push_group()
+        cr.set_source_rgb(.80, .84, .90); cr.paint()
+        rnd = random.Random(5)
+        for i in range(70):
+            cr.arc(rnd.uniform(0, W), rnd.uniform(0, H), rnd.uniform(3, 8), 0, 2 * math.pi); cr.set_source_rgba(.75, .8, .88, .7); cr.fill()
+        cx, cy, R = 560, 1060, 250
+        prog = min(1, max(0, (t - 17.5) / 9.5))                                    # one loop in ~9.5 s
+        n = int(60 * prog)
+        sx0, sy0 = cx, cy + R
+        cr.move_to(sx0 - 40, sy0 + 40); cr.line_to(sx0 - 40, sy0 - 40); cr.set_source_rgb(*P.INK); cr.set_line_width(6); cr.stroke()   # start flag
+        cr.move_to(sx0 - 40, sy0 - 40); cr.line_to(sx0 + 10, sy0 - 25); cr.line_to(sx0 - 40, sy0 - 10); cr.close_path(); cr.set_source_rgb(.85, .15, .15); cr.fill()
+        # where you THINK you walk: straight ahead
+        cr.set_dash([20, 16]); cr.move_to(sx0, sy0); cr.line_to(sx0 + 420, sy0 - 40); cr.set_source_rgba(.2, .6, .25, .8); cr.set_line_width(6); cr.stroke(); cr.set_dash([])
+        for k in range(n):
+            a_ = math.pi / 2 - k / 60 * 2 * math.pi * 1.02                            # counter-clockwise from the bottom
+            fx, fy = cx + R * math.cos(a_) + (8 if k % 2 else -8) * math.cos(a_), cy + R * math.sin(a_) + (8 if k % 2 else -8) * math.sin(a_)
+            cr.save(); cr.translate(fx, fy); cr.rotate(a_); cr.scale(1, .6); cr.arc(0, 0, 13, 0, 2 * math.pi); cr.restore()
+            cr.set_source_rgb(.35, .4, .5); cr.fill()
+        a_ = math.pi / 2 - n / 60 * 2 * math.pi * 1.02                             # you, from above: beanie + shoulders
+        ux, uy = cx + R * math.cos(a_), cy + R * math.sin(a_)
+        cr.save(); cr.translate(ux, uy); cr.rotate(a_)
+        P.rrect(cr, -30, -55, 60, 110, 24); cr.set_source_rgb(.94, .48, .1); cr.fill_preserve(); cr.set_source_rgb(*P.INK); cr.set_line_width(5); cr.stroke()
+        cr.arc(0, 0, 30, 0, 2 * math.pi); cr.set_source_rgb(.12, .44, .71); cr.fill_preserve(); cr.set_source_rgb(*P.INK); cr.stroke()
+        cr.restore()
+        if t > 23:                                                                # the size: under 20 m across
+            a2 = min(1, (t - 23) / .6)
+            cr.move_to(cx - R, cy); cr.line_to(cx + R, cy); cr.set_source_rgba(.85, .15, .15, a2); cr.set_line_width(7); cr.stroke()
+            for ex_ in (cx - R, cx + R): cr.move_to(ex_, cy - 22); cr.line_to(ex_, cy + 22); cr.stroke()
+            lab = '< 20 m'; font(cr, 56); e = cr.text_extents(lab)
+            P.rrect(cr, cx - e[4] / 2 - 18, cy - 92, e[4] + 36, 74, 16); cr.set_source_rgba(1, 1, 1, .9 * a2); cr.fill()
+            cr.move_to(cx - e[4] / 2, cy - 35); cr.set_source_rgba(.85, .15, .15, a2); cr.show_text(lab)
+        rnd = random.Random(12)
+        for i in range(50):                                                       # snow blowing across the map
+            sx = (rnd.uniform(0, W + 400) + t * 700) % (W + 400) - 200; sy = rnd.uniform(600, H)
+            cr.move_to(sx, sy); cr.line_to(sx - 50, sy - 4); cr.set_source_rgba(1, 1, 1, .9); cr.set_line_width(5); cr.stroke()
+        cr.pop_group_to_source(); cr.paint_with_alpha(mp)
+    _vignette(cr, p.get('dark', 0))
+
+
+SCENES.update({'blackice': blackice, 'whiteout': whiteout})
+
+
 # ------------------------------------------------------------------ overlays
 def clock_hud(cr, sec, total, lang, a=1.0, shown=None, series=None):
     sv = shown if shown is not None else sec; s = int(sv); m = s // 60; txt = f'{m}:{s % 60:02d}'
@@ -511,10 +779,10 @@ def gauge(cr, g, val, x, y, lang, a=1.0):
     P.rrect(cr, x, y, w, 150, 22); cr.set_source_rgba(0, 0, 0, .5 * a); cr.fill()
     font(cr, 30); cr.move_to(x + 22, y + 44); cr.set_source_rgba(1, 1, 1, .85 * a); cr.show_text(g['label'][lang])
     unit = g.get('unit', ''); unit = unit.get(lang, '') if isinstance(unit, dict) else unit
-    val = val * (g.get('mul') or {}).get(lang, 1)                # e.g. metres -> feet for EN
+    raw = val; val = val * (g.get('mul') or {}).get(lang, 1) + (g.get('add') or {}).get(lang, 0)   # e.g. metres -> feet, °C -> °F
     shown = f"{val:,.0f}{unit}".replace(',', ' ' if lang == 'sk' else ',') if g.get('fmt') != 'pct' else f'{val * 100:.0f} %'
     font(cr, 58); cr.move_to(x + 22, y + 105); cr.set_source_rgba(*col, a); cr.show_text(shown)
-    fr = min(1, max(0, val / (g.get('max', 1) * (g.get('mul') or {}).get(lang, 1))))
+    fr = min(1, max(0, raw / g.get('max', 1)))                 # bar from the raw value (max may be negative, e.g. -40 °C)
     P.rrect(cr, x + 22, y + 120, w - 44, 14, 7); cr.set_source_rgba(1, 1, 1, .18 * a); cr.fill()
     P.rrect(cr, x + 22, y + 120, max(14, (w - 44) * fr), 14, 7); cr.set_source_rgba(*col, a); cr.fill()
 
@@ -570,7 +838,8 @@ def render(ep, lang, out_dir, preview=False, stills=None):
         sec = min(t, secs)
         face = kfs(ep.get('face', [[0, 'neutral']]), sec); strain = kf(ep.get('strain', [[0, 0]]), sec)
         scene(cr, t, {'face': face, 'strain': strain, 'y': kf(ep['pos'], sec) if ep.get('pos') else 1330,
-                      'flail': kf(ep['flail'], sec) if ep.get('flail') else 0, 'dark': kf(ep['dark'], sec) if ep.get('dark') else 0})
+                      'flail': kf(ep['flail'], sec) if ep.get('flail') else 0, 'dark': kf(ep['dark'], sec) if ep.get('dark') else 0,
+                      'x': {k_: kf(v_, sec) for k_, v_ in ep.get('extra', {}).items()}, 'ep': ep, 'lang': lang})
         if t > secs:                                      # the 60th second: freeze-flash then the question
             u = t - secs; cr.set_source_rgba(1, 1, 1, max(0, .6 - u * 2)); cr.paint()
             cr.set_source_rgba(0, 0, 0, min(.55, u * .8)); cr.paint()

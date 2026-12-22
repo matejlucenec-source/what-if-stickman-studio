@@ -1,0 +1,556 @@
+{
+ "slug": "blackice60",
+ "seconds": 60,
+ "scene": "blackice",
+ "mood": "tension",
+ "hook": {
+  "en": "Black ice at 50 mph",
+  "sk": "Poľadovica pri 80 km/h"
+ },
+ "series": {
+  "en": "BLACK ICE, SECOND BY SECOND",
+  "sk": "POĽADOVICA SEKUNDU PO SEKUNDE"
+ },
+ "title": {
+  "en": "Your car hits black ice: what to do, second by second",
+  "sk": "Auto ti dostane šmyk na poľadovici: čo robiť, sekundu po sekunde"
+ },
+ "thumb_text": {
+  "en": "DON'T BRAKE YET",
+  "sk": "NEBRZDI HNEĎ"
+ },
+ "description": {
+  "en": "Black ice is a thin, clear layer of ice: the dark road shows through, so it looks only wet. Here is a skid on an icy bridge in real time. Ease off the gas, don't stare at the guardrail (your hands follow your eyes), look and steer gently where you want to go. If you must brake: with ABS press firmly and keep steering; without ABS don't slam the brakes, locked wheels make the skid worse. On ice, stopping distances can be ten times longer than on a dry road. Bridges and overpasses freeze before other roads: cold air cools them from above and below, while normal roads keep some warmth from the ground. In the U.S., about 220,000 crashes a year happen in snow, sleet or freezing rain (FHWA, 2019-2023 average).\n\nSources: AAA Northeast – What to do if your car starts to skid; National Weather Service – Winter Weather Safety: Ice and Frost (weather.gov/safety/winter-ice-frost); UK Highway Code, rules 230-231 (gov.uk); FHWA Road Weather Management – How do weather events impact roads?; National Geographic – What is black ice?",
+  "sk": "Poľadovica na ceste je tenká priehľadná vrstva ľadu: cez ňu vidno tmavý asfalt, a tak cesta vyzerá len mokrá. Tu je šmyk na zamrznutom moste v skutočnom čase. Daj nohu z plynu, nepozeraj na zvodidlo (ruky idú tam, kam sa pozeráš), pozeraj a jemne toč volantom tam, kam chceš ísť. Ak musíš brzdiť: s ABS brzdi naplno a stále toč volantom, bez ABS na brzdu nedupni, zablokované kolesá šmyk zhoršia. Na ľade môže byť brzdná dráha až desaťkrát dlhšia ako na suchej ceste. Mosty zamŕzajú skôr ako ostatné cesty: chladí ich vzduch zhora aj zdola, kým bežnú cestu trochu hreje zem pod ňou.\n\nZdroje: AAA Northeast – What to do if your car starts to skid; National Weather Service – Winter Weather Safety: Ice and Frost; britský Highway Code, pravidlá 230-231 (gov.uk); FHWA Road Weather Management; National Geographic – What is black ice?"
+ },
+ "hashtags": {
+  "en": "#blackice #winterdriving #driving #roadsafety #shorts",
+  "sk": "#poladovica #sofer #zima #zaujimavosti #shorts"
+ },
+ "ending": {
+  "en": "Do you know for sure if your car has ABS? Tell me in the comments.",
+  "sk": "Vieš naisto, či má tvoje auto ABS? Napíš to do komentárov."
+ },
+ "face": [
+  [
+   0,
+   "neutral"
+  ],
+  [
+   5,
+   "worried"
+  ],
+  [
+   11,
+   "shock"
+  ],
+  [
+   29,
+   "worried"
+  ],
+  [
+   47,
+   "neutral"
+  ]
+ ],
+ "strain": [
+  [
+   0,
+   0.1
+  ],
+  [
+   5,
+   0.4
+  ],
+  [
+   11,
+   1
+  ],
+  [
+   41,
+   0.7
+  ],
+  [
+   47,
+   0.2
+  ],
+  [
+   60,
+   0
+  ]
+ ],
+ "dark": [
+  [
+   0,
+   0.12
+  ],
+  [
+   60,
+   0.12
+  ]
+ ],
+ "sfx_at": [
+  [
+   "whoosh",
+   11
+  ],
+  [
+   "thud",
+   35
+  ]
+ ],
+ "extra": {
+  "speed": [
+   [
+    0,
+    80
+   ],
+   [
+    17,
+    80
+   ],
+   [
+    23,
+    74
+   ],
+   [
+    35,
+    66
+   ],
+   [
+    47,
+    35
+   ],
+   [
+    53,
+    30
+   ],
+   [
+    60,
+    30
+   ]
+  ],
+  "yaw": [
+   [
+    0,
+    0
+   ],
+   [
+    11,
+    0
+   ],
+   [
+    14,
+    22
+   ],
+   [
+    17,
+    26
+   ],
+   [
+    23,
+    30
+   ],
+   [
+    29,
+    26
+   ],
+   [
+    35,
+    14
+   ],
+   [
+    41,
+    6
+   ],
+   [
+    46,
+    0
+   ],
+   [
+    60,
+    0
+   ]
+  ],
+  "lat": [
+   [
+    0,
+    0
+   ],
+   [
+    11,
+    0
+   ],
+   [
+    23,
+    90
+   ],
+   [
+    29,
+    110
+   ],
+   [
+    41,
+    60
+   ],
+   [
+    47,
+    0
+   ],
+   [
+    60,
+    0
+   ]
+  ],
+  "gaze": [
+   [
+    0,
+    -1
+   ],
+   [
+    22.8,
+    -1
+   ],
+   [
+    23,
+    0
+   ],
+   [
+    28.8,
+    0
+   ],
+   [
+    29,
+    1
+   ],
+   [
+    34.8,
+    1
+   ],
+   [
+    35,
+    -1
+   ],
+   [
+    60,
+    -1
+   ]
+  ],
+  "steer": [
+   [
+    0,
+    0
+   ],
+   [
+    29,
+    0
+   ],
+   [
+    31,
+    -35
+   ],
+   [
+    41,
+    -15
+   ],
+   [
+    47,
+    0
+   ],
+   [
+    60,
+    0
+   ]
+  ],
+  "brake": [
+   [
+    0,
+    0
+   ],
+   [
+    35,
+    0
+   ],
+   [
+    35.4,
+    1
+   ],
+   [
+    41,
+    1
+   ],
+   [
+    41.4,
+    0.4
+   ],
+   [
+    47,
+    0.4
+   ],
+   [
+    47.4,
+    0
+   ],
+   [
+    60,
+    0
+   ]
+  ],
+  "inset": [
+   [
+    0,
+    0
+   ],
+   [
+    34.9,
+    0
+   ],
+   [
+    35,
+    1
+   ],
+   [
+    40.9,
+    1
+   ],
+   [
+    41,
+    2
+   ],
+   [
+    46.9,
+    2
+   ],
+   [
+    47,
+    3
+   ],
+   [
+    52.9,
+    3
+   ],
+   [
+    53,
+    0
+   ],
+   [
+    60,
+    0
+   ]
+  ],
+  "side": [
+   [
+    0,
+    0
+   ],
+   [
+    53,
+    0
+   ],
+   [
+    53.6,
+    1
+   ],
+   [
+    60,
+    1
+   ]
+  ]
+ },
+ "gauges": [
+  {
+   "key": "speed",
+   "label": {
+    "en": "SPEED",
+    "sk": "RÝCHLOSŤ"
+   },
+   "unit": {
+    "en": " mph",
+    "sk": " km/h"
+   },
+   "mul": {
+    "en": 0.621
+   },
+   "max": 90,
+   "color": "#ffd24a",
+   "kf": [
+    [
+     0,
+     80
+    ],
+    [
+     17,
+     80
+    ],
+    [
+     23,
+     74
+    ],
+    [
+     35,
+     66
+    ],
+    [
+     47,
+     35
+    ],
+    [
+     53,
+     30
+    ],
+    [
+     60,
+     30
+    ]
+   ]
+  }
+ ],
+ "beats": [
+  {
+   "at": 0,
+   "text": {
+    "en": "The road on this bridge looks wet. It isn't. It's black ice.",
+    "sk": "Cesta na moste vyzerá mokrá. Nie je. Je to poľadovica."
+   },
+   "sfx": [
+    "thud"
+   ],
+   "emph": [
+    "ice",
+    "poľadovica"
+   ]
+  },
+  {
+   "at": 5,
+   "text": {
+    "en": "The steering feels light. That's the ice. Your tires barely grip.",
+    "sk": "Volant je zrazu ľahký. To je ľad. Kolesá takmer nemajú záber."
+   },
+   "tag": {
+    "en": "NO GRIP",
+    "sk": "BEZ ZÁBERU"
+   },
+   "emph": [
+    "light",
+    "ľahký"
+   ]
+  },
+  {
+   "at": 11,
+   "text": {
+    "en": "The back of the car starts to slide out.",
+    "sk": "Zadná časť auta sa začne šmýkať do boku."
+   },
+   "tag": {
+    "en": "SKID",
+    "sk": "ŠMYK"
+   },
+   "sfx": [
+    "whoosh"
+   ]
+  },
+  {
+   "at": 17,
+   "text": {
+    "en": "You want to slam the brakes. Don't. Ease off the gas first.",
+    "sk": "Chceš dupnúť na brzdu. Nerob to. Najprv daj nohu z plynu."
+   },
+   "tag": {
+    "en": "OFF THE GAS",
+    "sk": "NOHA Z PLYNU"
+   },
+   "emph": [
+    "Don't",
+    "Nerob"
+   ]
+  },
+  {
+   "at": 23,
+   "text": {
+    "en": "Don't stare at the guardrail. Your hands follow your eyes.",
+    "sk": "Nepozeraj na zvodidlo. Ruky idú tam, kam sa pozeráš."
+   },
+   "emph": [
+    "eyes",
+    "pozeráš"
+   ]
+  },
+  {
+   "at": 29,
+   "text": {
+    "en": "Look down the road, where you want to go. Steer there, gently.",
+    "sk": "Pozeraj ďalej po ceste, tam, kam chceš ísť. Jemne tam toč."
+   },
+   "tag": {
+    "en": "LOOK WHERE YOU GO",
+    "sk": "POZERAJ, KAM CHCEŠ ÍSŤ"
+   },
+   "emph": [
+    "gently",
+    "Jemne"
+   ]
+  },
+  {
+   "at": 35,
+   "text": {
+    "en": "Have to brake? With ABS, press firmly and keep steering.",
+    "sk": "Musíš brzdiť? S ABS brzdi naplno a stále toč volantom."
+   },
+   "tag": {
+    "en": "ABS",
+    "sk": "ABS"
+   },
+   "sfx": [
+    "thud"
+   ],
+   "emph": [
+    "firmly",
+    "naplno"
+   ]
+  },
+  {
+   "at": 41,
+   "text": {
+    "en": "Without ABS, don't slam it. Locked wheels make the skid worse.",
+    "sk": "Bez ABS na brzdu nedupni. Zablokované kolesá šmyk ešte zhoršia."
+   },
+   "tag": {
+    "en": "NO ABS",
+    "sk": "BEZ ABS"
+   },
+   "emph": [
+    "worse",
+    "zhoršia"
+   ]
+  },
+  {
+   "at": 47,
+   "text": {
+    "en": "The car straightens. On ice, stopping can take ten times as far.",
+    "sk": "Auto sa vyrovná. Na ľade je brzdná dráha až desaťkrát dlhšia."
+   },
+   "tag": {
+    "en": "10×",
+    "sk": "10×"
+   },
+   "emph": [
+    "ten",
+    "desaťkrát"
+   ]
+  },
+  {
+   "at": 53,
+   "text": {
+    "en": "Bridges freeze first: cold air from above and below. Slow down before them.",
+    "sk": "Mosty zamŕzajú ako prvé, chladí ich vzduch zhora aj zdola. Pred mostom spomaľ."
+   },
+   "sfx": [
+    "whoosh"
+   ],
+   "emph": [
+    "first",
+    "prvé"
+   ]
+  }
+ ]
+}

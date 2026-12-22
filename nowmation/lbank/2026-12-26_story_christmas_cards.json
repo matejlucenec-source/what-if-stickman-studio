@@ -1,0 +1,1896 @@
+{
+ "slug": "christmas_cards",
+ "kind": "long",
+ "engine": "story",
+ "brand": "story",
+ "date": "2026-12-26",
+ "mood": "wonder",
+ "hook_text": {
+  "en": "578 cards to total strangers",
+  "sk": "578 pohľadníc úplne cudzím ľuďom"
+ },
+ "thumb_text": {
+  "en": "THEY NEVER MET HIM",
+  "sk": "NIKDY HO NEVIDELI"
+ },
+ "thumb_scene": [
+  0,
+  3
+ ],
+ "intro": [
+  {
+   "bg": "indoor",
+   "props": [],
+   "actors": [
+    {
+     "kind": "teacher",
+     "x": 0.3,
+     "face": 1,
+     "pose": "give"
+    },
+    {
+     "kind": "woman",
+     "x": 0.7,
+     "face": -1,
+     "pose": "joy"
+    }
+   ],
+   "cam": {
+    "zoom_mul": 0.811
+   },
+   "counter": {
+    "en": "Cards",
+    "sk": "Pohľadnice",
+    "value": "578"
+   },
+   "text": {
+    "en": "In 1974, a sociologist mailed Christmas cards to 578 people he had never met.",
+    "sk": "V roku 1974 poslal jeden sociológ vianočné pohľadnice 578 ľuďom, ktorých nikdy nevidel."
+   },
+   "emph": [
+    "578",
+    "578"
+   ]
+  },
+  {
+   "bg": "night",
+   "props": [
+    {
+     "kind": "house",
+     "x": 0.75,
+     "scale": 0.9
+    },
+    {
+     "kind": "tree",
+     "x": 0.1
+    }
+   ],
+   "actors": [
+    {
+     "kind": "man",
+     "x": 0.45,
+     "face": 1,
+     "pose": "think"
+    },
+    {
+     "kind": "woman",
+     "x": 0.58,
+     "face": -1,
+     "pose": "think"
+    }
+   ],
+   "cam": {
+    "zoom_mul": 0.811
+   },
+   "text": {
+    "en": "He gave no explanation. Just a greeting from someone they did not know.",
+    "sk": "Nič nevysvetlil. Len pozdrav od niekoho, koho nepoznali."
+   },
+   "emph": [
+    "explanation.",
+    "nevysvetlil."
+   ]
+  },
+  {
+   "bg": "day",
+   "props": [
+    {
+     "kind": "house",
+     "x": 0.2,
+     "scale": 0.9
+    },
+    {
+     "kind": "house",
+     "x": 0.82,
+     "scale": 0.8
+    }
+   ],
+   "actors": [
+    {
+     "kind": "woman",
+     "x": 0.42,
+     "face": 1,
+     "pose": "give"
+    },
+    {
+     "kind": "girl",
+     "x": 0.55,
+     "face": 1,
+     "pose": "joy"
+    },
+    {
+     "kind": "dog",
+     "x": 0.68,
+     "face": -1,
+     "pose": "stand"
+    }
+   ],
+   "cam": {
+    "zoom_mul": 0.811
+   },
+   "text": {
+    "en": "Then the replies started coming. Cards, family photos, even long letters.",
+    "sk": "Potom mu začali chodiť odpovede. Pohľadnice, rodinné fotky, dokonca dlhé listy."
+   },
+   "emph": [
+    "replies",
+    "odpovede."
+   ]
+  },
+  {
+   "bg": "dusk",
+   "props": [
+    {
+     "kind": "house",
+     "x": 0.2,
+     "scale": 0.85
+    },
+    {
+     "kind": "tree",
+     "x": 0.85
+    }
+   ],
+   "actors": [
+    {
+     "kind": "old_woman",
+     "x": 0.4,
+     "face": 1,
+     "pose": "give"
+    },
+    {
+     "kind": "teacher",
+     "x": 0.62,
+     "face": -1,
+     "pose": "joy"
+    }
+   ],
+   "cam": {
+    "zoom_mul": 0.811
+   },
+   "counter": {
+    "en": "Years",
+    "sk": "Roky",
+    "value": "~15"
+   },
+   "text": {
+    "en": "Some of these strangers kept sending him cards for about fifteen years.",
+    "sk": "Niektorí z tých cudzích ľudí mu potom posielali pohľadnice ešte asi pätnásť rokov."
+   },
+   "emph": [
+    "fifteen",
+    "pätnásť"
+   ]
+  },
+  {
+   "bg": "night",
+   "props": [
+    {
+     "kind": "moon",
+     "x": 0.8,
+     "y": 0.18
+    },
+    {
+     "kind": "house",
+     "x": 0.15,
+     "scale": 0.8
+    }
+   ],
+   "actors": [
+    {
+     "kind": "man",
+     "x": 0.42,
+     "face": 1,
+     "pose": "think"
+    },
+    {
+     "kind": "woman",
+     "x": 0.58,
+     "face": -1,
+     "pose": "think"
+    }
+   ],
+   "cam": {
+    "zoom_mul": 0.811
+   },
+   "text": {
+    "en": "Why would anyone write back to a total stranger? And why would almost nobody do it today?",
+    "sk": "Prečo by niekto odpísal úplne cudziemu človeku? A prečo by to dnes neurobil skoro nikto?"
+   },
+   "emph": [
+    "today?",
+    "dnes"
+   ]
+  }
+ ],
+ "intro_title": {
+  "en": "Cards from nobody",
+  "sk": "Pohľadnice od nikoho"
+ },
+ "chapters": [
+  {
+   "title": {
+    "en": "The experiment",
+    "sk": "Pokus"
+   },
+   "scenes": [
+    {
+     "bg": "indoor",
+     "props": [],
+     "actors": [
+      {
+       "kind": "teacher",
+       "x": 0.5,
+       "face": 1,
+       "pose": "think"
+      }
+     ],
+     "cam": {
+      "close": "teacher"
+     },
+     "text": {
+      "en": "The man was Phillip Kunz, a sociologist at Brigham Young University in Utah.",
+      "sk": "Ten muž sa volal Phillip Kunz a bol sociológom na univerzite Brighama Younga v americkom Utahu."
+     },
+     "emph": [
+      "Kunz,",
+      "Kunz"
+     ]
+    },
+    {
+     "bg": "indoor",
+     "props": [],
+     "actors": [
+      {
+       "kind": "teacher",
+       "x": 0.38,
+       "face": 1,
+       "pose": "point"
+      },
+      {
+       "kind": "young_man",
+       "x": 0.62,
+       "face": -1,
+       "pose": "think"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "With his colleague Michael Woolcott, he wanted to see who would answer a card from a stranger, and who would not.",
+      "sk": "Spolu s kolegom Michaelom Woolcottom chcel zistiť, kto odpovie na pohľadnicu od cudzieho človeka a kto nie."
+     },
+     "emph": [
+      "who",
+      "kto"
+     ]
+    },
+    {
+     "bg": "indoor",
+     "props": [],
+     "actors": [
+      {
+       "kind": "teacher",
+       "x": 0.35,
+       "face": 1,
+       "pose": "point"
+      },
+      {
+       "kind": "young_man",
+       "x": 0.62,
+       "face": -1,
+       "pose": "think"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "He picked the names from address directories, more or less at random.",
+      "sk": "Mená vyberal z adresárov, viac-menej náhodne."
+     },
+     "emph": [
+      "random.",
+      "náhodne."
+     ]
+    },
+    {
+     "bg": "day",
+     "props": [
+      {
+       "kind": "house",
+       "x": 0.6,
+       "scale": 0.8
+      },
+      {
+       "kind": "house",
+       "x": 0.85,
+       "scale": 0.8
+      },
+      {
+       "kind": "house",
+       "x": 0.35,
+       "scale": 0.8
+      }
+     ],
+     "actors": [
+      {
+       "kind": "man",
+       "x": 0.2,
+       "face": 1,
+       "pose": "stand"
+      },
+      {
+       "kind": "woman",
+       "x": 0.48,
+       "face": -1,
+       "pose": "stand"
+      },
+      {
+       "kind": "old_man",
+       "x": 0.72,
+       "face": -1,
+       "pose": "stand"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "Not one of these people had ever met him.",
+      "sk": "Nikto z týchto ľudí ho nikdy nestretol."
+     },
+     "emph": [
+      "ever",
+      "nikdy"
+     ]
+    },
+    {
+     "bg": "indoor",
+     "props": [
+      {
+       "kind": "coins",
+       "x": 0.32,
+       "n": 7
+      },
+      {
+       "kind": "coins",
+       "x": 0.68,
+       "n": 2
+      }
+     ],
+     "actors": [
+      {
+       "kind": "teacher",
+       "x": 0.5,
+       "face": 1,
+       "pose": "think"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "Some got a fancy, expensive card. Others got a cheap, plain one.",
+      "sk": "Niektorí dostali peknú, drahú pohľadnicu. Iní lacnú a obyčajnú."
+     },
+     "emph": [
+      "cheap,",
+      "lacnú"
+     ]
+    },
+    {
+     "bg": "night",
+     "props": [
+      {
+       "kind": "house",
+       "x": 0.75,
+       "scale": 0.9
+      },
+      {
+       "kind": "moon",
+       "x": 0.2,
+       "y": 0.18
+      }
+     ],
+     "actors": [
+      {
+       "kind": "teacher",
+       "x": 0.45,
+       "face": 1,
+       "pose": "sit"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "Then he waited. Would anyone answer a card from nobody?",
+      "sk": "Potom čakal. Odpíše vôbec niekto človeku, ktorého nepozná?"
+     },
+     "emph": [
+      "waited.",
+      "čakal."
+     ]
+    },
+    {
+     "bg": "indoor",
+     "props": [],
+     "actors": [
+      {
+       "kind": "teacher",
+       "x": 0.5,
+       "face": 1,
+       "pose": "think"
+      }
+     ],
+     "cam": {
+      "close": "teacher"
+     },
+     "text": {
+      "en": "Years later he called it 'a shot in the dark'. He did not know what would happen.",
+      "sk": "Po rokoch povedal, že to skúšal úplne naslepo. Nevedel, čo sa stane."
+     },
+     "emph": [
+      "dark",
+      "naslepo."
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "A full mailbox",
+    "sk": "Plná schránka"
+   },
+   "scenes": [
+    {
+     "bg": "day",
+     "props": [
+      {
+       "kind": "house",
+       "x": 0.8,
+       "scale": 0.9
+      },
+      {
+       "kind": "sun",
+       "x": 0.15,
+       "y": 0.2
+      }
+     ],
+     "actors": [
+      {
+       "kind": "young_man",
+       "x": 0.35,
+       "face": 1,
+       "pose": "give"
+      },
+      {
+       "kind": "teacher",
+       "x": 0.6,
+       "face": -1,
+       "pose": "joy"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "The answers came. And they kept coming.",
+      "sk": "Odpovede prišli. A chodili ďalej."
+     },
+     "emph": [
+      "kept",
+      "ďalej."
+     ]
+    },
+    {
+     "bg": "day",
+     "props": [
+      {
+       "kind": "house",
+       "x": 0.15,
+       "scale": 0.8
+      },
+      {
+       "kind": "house",
+       "x": 0.85,
+       "scale": 0.8
+      }
+     ],
+     "actors": [
+      {
+       "kind": "teacher",
+       "x": 0.3,
+       "face": 1,
+       "pose": "joy"
+      },
+      {
+       "kind": "woman",
+       "x": 0.55,
+       "face": -1,
+       "pose": "give"
+      },
+      {
+       "kind": "man",
+       "x": 0.7,
+       "face": -1,
+       "pose": "give"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "counter": {
+      "en": "Replies",
+      "sk": "Odpovede",
+      "value": "117"
+     },
+     "text": {
+      "en": "In the published study, 117 people sent something back. About one in five.",
+      "sk": "Podľa zverejnenej štúdie poslalo niečo späť 117 ľudí. Zhruba každý piaty."
+     },
+     "emph": [
+      "117",
+      "117"
+     ]
+    },
+    {
+     "bg": "day",
+     "props": [
+      {
+       "kind": "house",
+       "x": 0.2,
+       "scale": 0.85
+      }
+     ],
+     "actors": [
+      {
+       "kind": "man",
+       "x": 0.42,
+       "face": 1,
+       "pose": "give"
+      },
+      {
+       "kind": "woman",
+       "x": 0.55,
+       "face": 1,
+       "pose": "stand"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "Some sent a simple card, signed with their names.",
+      "sk": "Niektorí poslali len obyčajnú pohľadnicu s podpisom."
+     },
+     "emph": [
+      "simple",
+      "obyčajnú"
+     ]
+    },
+    {
+     "bg": "day",
+     "props": [
+      {
+       "kind": "house",
+       "x": 0.85,
+       "scale": 0.9
+      },
+      {
+       "kind": "tree",
+       "x": 0.12
+      }
+     ],
+     "actors": [
+      {
+       "kind": "woman",
+       "x": 0.35,
+       "face": 1,
+       "pose": "joy"
+      },
+      {
+       "kind": "boy",
+       "x": 0.47,
+       "face": 1,
+       "pose": "joy"
+      },
+      {
+       "kind": "girl",
+       "x": 0.57,
+       "face": 1,
+       "pose": "joy"
+      },
+      {
+       "kind": "dog",
+       "x": 0.7,
+       "face": -1,
+       "pose": "stand"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "Others sent photos of their kids, their pets and their new homes.",
+      "sk": "Iní poslali fotky svojich detí, domácich zvieratiek aj nových domov."
+     },
+     "emph": [
+      "photos",
+      "fotky"
+     ]
+    },
+    {
+     "bg": "indoor",
+     "props": [],
+     "actors": [
+      {
+       "kind": "old_woman",
+       "x": 0.35,
+       "face": 1,
+       "pose": "sit"
+      },
+      {
+       "kind": "old_man",
+       "x": 0.62,
+       "face": -1,
+       "pose": "think"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "Some wrote long letters, three or four pages, full of family news.",
+      "sk": "Niektorí napísali dlhé listy, na tri alebo štyri strany, plné rodinných noviniek."
+     },
+     "emph": [
+      "four",
+      "štyri"
+     ]
+    },
+    {
+     "bg": "indoor",
+     "props": [],
+     "actors": [
+      {
+       "kind": "teacher",
+       "x": 0.5,
+       "face": 1,
+       "pose": "joy"
+      }
+     ],
+     "cam": {
+      "close": "teacher"
+     },
+     "text": {
+      "en": "Kunz said he was really surprised by how many replies there were.",
+      "sk": "Kunz priznal, že ho naozaj prekvapilo, koľko odpovedí prišlo."
+     },
+     "emph": [
+      "surprised",
+      "prekvapilo,"
+     ]
+    },
+    {
+     "bg": "day",
+     "props": [
+      {
+       "kind": "house",
+       "x": 0.15,
+       "scale": 0.8
+      }
+     ],
+     "actors": [
+      {
+       "kind": "man",
+       "x": 0.4,
+       "face": 1,
+       "pose": "point"
+      },
+      {
+       "kind": "teacher",
+       "x": 0.62,
+       "face": -1,
+       "pose": "think"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "Only a handful asked the obvious question: who are you?",
+      "sk": "Len zopár ľudí sa spýtalo to, čo by napadlo každého: Kto vlastne ste?"
+     },
+     "emph": [
+      "who",
+      "Kto"
+     ]
+    },
+    {
+     "bg": "day",
+     "props": [
+      {
+       "kind": "hills"
+      },
+      {
+       "kind": "house",
+       "x": 0.75,
+       "scale": 0.8
+      },
+      {
+       "kind": "tree",
+       "x": 0.2
+      }
+     ],
+     "actors": [
+      {
+       "kind": "farmer",
+       "x": 0.45,
+       "face": 1,
+       "pose": "give"
+      },
+      {
+       "kind": "woman",
+       "x": 0.58,
+       "face": -1,
+       "pose": "stand"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "Who answered most often? People who got the fancier card, and people from the countryside.",
+      "sk": "Kto odpisoval najčastejšie? Ľudia, ktorí dostali krajšiu pohľadnicu, a ľudia z vidieka."
+     },
+     "emph": [
+      "countryside.",
+      "vidieka."
+     ]
+    },
+    {
+     "bg": "dusk",
+     "props": [
+      {
+       "kind": "house",
+       "x": 0.8,
+       "scale": 0.9
+      }
+     ],
+     "actors": [
+      {
+       "kind": "man",
+       "x": 0.38,
+       "face": 1,
+       "pose": "think"
+      },
+      {
+       "kind": "woman",
+       "x": 0.55,
+       "face": 1,
+       "pose": "think"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "Think about it. They owed this man nothing.",
+      "sk": "Zamysli sa. Tomu mužovi nič nedlžili."
+     },
+     "emph": [
+      "nothing.",
+      "nič"
+     ]
+    },
+    {
+     "bg": "dusk",
+     "props": [
+      {
+       "kind": "house",
+       "x": 0.2,
+       "scale": 0.9
+      }
+     ],
+     "actors": [
+      {
+       "kind": "man",
+       "x": 0.45,
+       "face": 1,
+       "pose": "give"
+      },
+      {
+       "kind": "woman",
+       "x": 0.58,
+       "face": 1,
+       "pose": "give"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "And yet, they felt they had to answer.",
+      "sk": "A predsa mali pocit, že musia odpovedať."
+     },
+     "emph": [
+      "had",
+      "musia"
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "The invisible rule",
+    "sk": "Neviditeľné pravidlo"
+   },
+   "scenes": [
+    {
+     "bg": "indoor",
+     "props": [
+      {
+       "kind": "coins",
+       "x": 0.5,
+       "n": 4
+      }
+     ],
+     "actors": [
+      {
+       "kind": "man",
+       "x": 0.32,
+       "face": 1,
+       "pose": "give"
+      },
+      {
+       "kind": "woman",
+       "x": 0.68,
+       "face": -1,
+       "pose": "give"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "Psychologists call it the rule of reciprocity. When someone gives us something, we feel we must give something back.",
+      "sk": "Psychológovia tomu hovoria pravidlo vzájomnosti. Keď nám niekto niečo dá, máme pocit, že mu to musíme vrátiť."
+     },
+     "emph": [
+      "reciprocity.",
+      "vzájomnosti."
+     ]
+    },
+    {
+     "bg": "indoor",
+     "props": [],
+     "actors": [
+      {
+       "kind": "teacher",
+       "x": 0.45,
+       "face": 1,
+       "pose": "point"
+      },
+      {
+       "kind": "young_man",
+       "x": 0.65,
+       "face": -1,
+       "pose": "stand"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "counter": {
+      "en": "Book",
+      "sk": "Kniha",
+      "value": "1984"
+     },
+     "text": {
+      "en": "The psychologist Robert Cialdini made it famous in his 1984 book, Influence.",
+      "sk": "Preslávil ho psychológ Robert Cialdini v knihe o presviedčaní z roku 1984."
+     },
+     "emph": [
+      "Cialdini",
+      "Cialdini"
+     ]
+    },
+    {
+     "bg": "indoor",
+     "props": [],
+     "actors": [
+      {
+       "kind": "young_man",
+       "x": 0.38,
+       "face": 1,
+       "pose": "sit"
+      },
+      {
+       "kind": "man",
+       "x": 0.62,
+       "face": -1,
+       "pose": "sit"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "counter": {
+      "en": "Test",
+      "sk": "Pokus",
+      "value": "1971"
+     },
+     "text": {
+      "en": "One classic test, from 1971. Two men took part in a study, side by side.",
+      "sk": "Jeden klasický pokus z roku 1971. Dvaja muži sa ho zúčastnili spolu, sedeli vedľa seba."
+     },
+     "emph": [
+      "1971.",
+      "1971."
+     ]
+    },
+    {
+     "bg": "indoor",
+     "props": [],
+     "actors": [
+      {
+       "kind": "young_man",
+       "x": 0.5,
+       "face": 1,
+       "pose": "think"
+      }
+     ],
+     "cam": {
+      "close": "young_man"
+     },
+     "text": {
+      "en": "One of them, Joe, secretly worked for the researcher.",
+      "sk": "Jeden z nich, Joe, potajomky pracoval pre výskumníka."
+     },
+     "emph": [
+      "secretly",
+      "potajomky"
+     ]
+    },
+    {
+     "bg": "indoor",
+     "props": [],
+     "actors": [
+      {
+       "kind": "young_man",
+       "x": 0.35,
+       "face": 1,
+       "pose": "give"
+      },
+      {
+       "kind": "man",
+       "x": 0.62,
+       "face": -1,
+       "pose": "joy"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "During a short break, Joe brought the other man a cold soft drink. Nobody had asked for it.",
+      "sk": "Počas krátkej prestávky priniesol Joe tomu druhému studený nápoj. Ten si ho ani nepýtal."
+     },
+     "emph": [
+      "drink.",
+      "nápoj."
+     ]
+    },
+    {
+     "bg": "indoor",
+     "props": [
+      {
+       "kind": "coins",
+       "x": 0.5,
+       "n": 5
+      }
+     ],
+     "actors": [
+      {
+       "kind": "young_man",
+       "x": 0.35,
+       "face": 1,
+       "pose": "point"
+      },
+      {
+       "kind": "man",
+       "x": 0.65,
+       "face": -1,
+       "pose": "think"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "Later, Joe asked: would you buy a few raffle tickets from me?",
+      "sk": "Neskôr sa ho Joe spýtal: Nekúpiš si odo mňa zopár lístkov do tomboly?"
+     },
+     "emph": [
+      "raffle",
+      "tomboly?"
+     ]
+    },
+    {
+     "bg": "indoor",
+     "props": [
+      {
+       "kind": "coins",
+       "x": 0.3,
+       "n": 9
+      },
+      {
+       "kind": "coins",
+       "x": 0.7,
+       "n": 3
+      }
+     ],
+     "actors": [
+      {
+       "kind": "man",
+       "x": 0.5,
+       "face": 1,
+       "pose": "give"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "People who got the drink bought clearly more tickets than people who got nothing.",
+      "sk": "Tí, čo dostali nápoj, kúpili oveľa viac lístkov ako tí, čo nedostali nič."
+     },
+     "emph": [
+      "more",
+      "viac"
+     ]
+    },
+    {
+     "bg": "indoor",
+     "props": [],
+     "actors": [
+      {
+       "kind": "man",
+       "x": 0.4,
+       "face": 1,
+       "pose": "think"
+      },
+      {
+       "kind": "young_man",
+       "x": 0.6,
+       "face": -1,
+       "pose": "stand"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "And here is the strange part: it hardly mattered whether they even liked Joe.",
+      "sk": "A teraz to zvláštne: skoro vôbec nezáležalo na tom, či im bol Joe sympatický."
+     },
+     "emph": [
+      "liked",
+      "sympatický."
+     ]
+    },
+    {
+     "bg": "indoor",
+     "props": [],
+     "actors": [
+      {
+       "kind": "young_man",
+       "x": 0.45,
+       "face": 1,
+       "pose": "give"
+      },
+      {
+       "kind": "man",
+       "x": 0.6,
+       "face": -1,
+       "pose": "give"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "The small gift worked on its own.",
+      "sk": "Malý darček zabral sám od seba."
+     },
+     "emph": [
+      "own.",
+      "sám"
+     ]
+    },
+    {
+     "bg": "indoor",
+     "props": [
+      {
+       "kind": "coins",
+       "x": 0.5,
+       "n": 3
+      }
+     ],
+     "actors": [
+      {
+       "kind": "young_man",
+       "x": 0.35,
+       "face": 1,
+       "pose": "give"
+      },
+      {
+       "kind": "man",
+       "x": 0.62,
+       "face": -1,
+       "pose": "sit"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "counter": {
+      "en": "Study",
+      "sk": "Výskum",
+      "value": "2002"
+     },
+     "text": {
+      "en": "It works in restaurants too. In a study from 2002, waiters brought the bill with sweets.",
+      "sk": "Funguje to aj v reštauráciách. Vo výskume z roku 2002 dávali čašníci k účtu cukríky."
+     },
+     "emph": [
+      "sweets.",
+      "cukríky."
+     ]
+    },
+    {
+     "bg": "indoor",
+     "props": [
+      {
+       "kind": "coins",
+       "x": 0.5,
+       "n": 4
+      }
+     ],
+     "actors": [
+      {
+       "kind": "man",
+       "x": 0.4,
+       "face": 1,
+       "pose": "sit"
+      },
+      {
+       "kind": "woman",
+       "x": 0.6,
+       "face": -1,
+       "pose": "sit"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "counter": {
+      "en": "Tip",
+      "sk": "Sprepitné",
+      "value": "19%"
+     },
+     "text": {
+      "en": "With no sweets, guests left a tip of about 19 percent.",
+      "sk": "Bez cukríkov nechali hostia asi 19 percent sprepitného."
+     },
+     "emph": [
+      "19",
+      "19"
+     ]
+    },
+    {
+     "bg": "indoor",
+     "props": [
+      {
+       "kind": "coins",
+       "x": 0.5,
+       "n": 6
+      }
+     ],
+     "actors": [
+      {
+       "kind": "young_man",
+       "x": 0.35,
+       "face": 1,
+       "pose": "give"
+      },
+      {
+       "kind": "man",
+       "x": 0.62,
+       "face": -1,
+       "pose": "sit"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "counter": {
+      "en": "Tip",
+      "sk": "Sprepitné",
+      "value": "~22%"
+     },
+     "text": {
+      "en": "One sweet each: barely more. Two sweets each: almost 22 percent.",
+      "sk": "S jedným cukríkom len o kúsok viac. S dvoma takmer 22 percent."
+     },
+     "emph": [
+      "Two",
+      "dvoma"
+     ]
+    },
+    {
+     "bg": "indoor",
+     "props": [
+      {
+       "kind": "coins",
+       "x": 0.55,
+       "n": 8
+      }
+     ],
+     "actors": [
+      {
+       "kind": "young_man",
+       "x": 0.38,
+       "face": -1,
+       "pose": "walk",
+       "move": "exit_left"
+      },
+      {
+       "kind": "man",
+       "x": 0.66,
+       "face": -1,
+       "pose": "sit"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "counter": {
+      "en": "Tip",
+      "sk": "Sprepitné",
+      "value": "23%"
+     },
+     "text": {
+      "en": "But the best result came when the waiter left one sweet, walked away, then turned back with one more. Almost 23 percent.",
+      "sk": "Najlepšie to však fungovalo, keď čašník nechal jeden cukrík, odišiel, potom sa otočil a priniesol ešte jeden. Takmer 23 percent."
+     },
+     "emph": [
+      "23",
+      "23"
+     ]
+    },
+    {
+     "bg": "indoor",
+     "props": [
+      {
+       "kind": "coins",
+       "x": 0.5,
+       "n": 9
+      }
+     ],
+     "actors": [
+      {
+       "kind": "young_man",
+       "x": 0.4,
+       "face": 1,
+       "pose": "joy"
+      },
+      {
+       "kind": "man",
+       "x": 0.6,
+       "face": -1,
+       "pose": "give"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "A tiny gift. A bigger tip.",
+      "sk": "Malý darček. Väčšie sprepitné."
+     },
+     "emph": [
+      "bigger",
+      "Väčšie"
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Does it still work?",
+    "sk": "Funguje to aj dnes?"
+   },
+   "scenes": [
+    {
+     "bg": "indoor",
+     "props": [],
+     "actors": [
+      {
+       "kind": "teacher",
+       "x": 0.5,
+       "face": 1,
+       "pose": "think"
+      }
+     ],
+     "cam": {
+      "close": "teacher"
+     },
+     "text": {
+      "en": "So does the Christmas card trick still work?",
+      "sk": "Funguje teda trik s vianočnými pohľadnicami aj dnes?"
+     },
+     "emph": [
+      "still",
+      "dnes?"
+     ]
+    },
+    {
+     "bg": "day",
+     "props": [
+      {
+       "kind": "house",
+       "x": 0.8,
+       "scale": 0.9
+      }
+     ],
+     "actors": [
+      {
+       "kind": "teacher",
+       "x": 0.4,
+       "face": 1,
+       "pose": "give"
+      },
+      {
+       "kind": "woman",
+       "x": 0.6,
+       "face": -1,
+       "pose": "stand"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "counter": {
+      "en": "Year",
+      "sk": "Rok",
+      "value": "2000"
+     },
+     "text": {
+      "en": "Kunz reportedly tried it again around the year 2000, twenty-four years after his study.",
+      "sk": "Kunz to podľa správ skúsil znova okolo roku 2000, 24 rokov po svojej štúdii."
+     },
+     "emph": [
+      "again",
+      "znova"
+     ]
+    },
+    {
+     "bg": "day",
+     "props": [
+      {
+       "kind": "house",
+       "x": 0.2,
+       "scale": 0.85
+      }
+     ],
+     "actors": [
+      {
+       "kind": "woman",
+       "x": 0.42,
+       "face": 1,
+       "pose": "give"
+      },
+      {
+       "kind": "teacher",
+       "x": 0.6,
+       "face": -1,
+       "pose": "joy"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "Again, about one in five strangers wrote back.",
+      "sk": "Znova odpísal zhruba každý piaty cudzí človek."
+     },
+     "emph": [
+      "five",
+      "piaty"
+     ]
+    },
+    {
+     "bg": "indoor",
+     "props": [],
+     "actors": [
+      {
+       "kind": "man",
+       "x": 0.5,
+       "face": 1,
+       "pose": "point"
+      }
+     ],
+     "cam": {
+      "close": "man"
+     },
+     "text": {
+      "en": "Then psychologist Brian Meier from Gettysburg College tried it once more. He published the result in 2016.",
+      "sk": "Potom to skúsil ešte raz psychológ Brian Meier z Gettysburg College. Výsledok zverejnil v roku 2016."
+     },
+     "emph": [
+      "Meier",
+      "Meier"
+     ]
+    },
+    {
+     "bg": "day",
+     "props": [
+      {
+       "kind": "house",
+       "x": 0.6,
+       "scale": 0.75
+      },
+      {
+       "kind": "house",
+       "x": 0.78,
+       "scale": 0.75
+      },
+      {
+       "kind": "house",
+       "x": 0.94,
+       "scale": 0.75
+      }
+     ],
+     "actors": [
+      {
+       "kind": "man",
+       "x": 0.3,
+       "face": 1,
+       "pose": "give"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "counter": {
+      "en": "Cards",
+      "sk": "Pohľadnice",
+      "value": "755"
+     },
+     "text": {
+      "en": "He mailed hand-signed Christmas cards to 755 randomly chosen Americans, with his return address.",
+      "sk": "Poslal vlastnoručne podpísané vianočné pohľadnice 755 náhodne vybraným Američanom, aj so svojou adresou."
+     },
+     "emph": [
+      "755",
+      "755"
+     ]
+    },
+    {
+     "bg": "night",
+     "props": [
+      {
+       "kind": "house",
+       "x": 0.8,
+       "scale": 0.9
+      },
+      {
+       "kind": "moon",
+       "x": 0.2,
+       "y": 0.18
+      }
+     ],
+     "actors": [
+      {
+       "kind": "man",
+       "x": 0.45,
+       "face": 1,
+       "pose": "sad"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "counter": {
+      "en": "Replies",
+      "sk": "Odpovede",
+      "value": "2%"
+     },
+     "text": {
+      "en": "This time, only about 2 percent wrote back.",
+      "sk": "Tentoraz odpísali len asi dve percentá."
+     },
+     "emph": [
+      "2",
+      "dve"
+     ]
+    },
+    {
+     "bg": "night",
+     "props": [
+      {
+       "kind": "house",
+       "x": 0.15,
+       "scale": 0.8
+      }
+     ],
+     "actors": [
+      {
+       "kind": "man",
+       "x": 0.5,
+       "face": 1,
+       "pose": "think"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "From one in five, down to about one in fifty.",
+      "sk": "Z každého piateho na zhruba každého päťdesiateho."
+     },
+     "emph": [
+      "fifty.",
+      "päťdesiateho."
+     ]
+    },
+    {
+     "bg": "night",
+     "props": [
+      {
+       "kind": "house",
+       "x": 0.75,
+       "scale": 0.9
+      }
+     ],
+     "actors": [
+      {
+       "kind": "woman",
+       "x": 0.4,
+       "face": 1,
+       "pose": "think"
+      },
+      {
+       "kind": "man",
+       "x": 0.55,
+       "face": -1,
+       "pose": "think"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "A few people even wrote to him that the card worried them. How did a stranger get their address?",
+      "sk": "Niektorí mu dokonca napísali, že ich pohľadnica znervóznila. Ako sa cudzí človek dostal k ich adrese?"
+     },
+     "emph": [
+      "address?",
+      "adrese?"
+     ]
+    },
+    {
+     "bg": "indoor",
+     "props": [],
+     "actors": [
+      {
+       "kind": "young_man",
+       "x": 0.4,
+       "face": 1,
+       "pose": "think"
+      },
+      {
+       "kind": "woman",
+       "x": 0.6,
+       "face": -1,
+       "pose": "sad"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "In a second study, people who found such a card suspicious, and people who used email a lot, were less willing to answer.",
+      "sk": "V ďalšom výskume sa ukázalo, že ľudia, ktorým by taká pohľadnica prišla podozrivá, a ľudia, ktorí veľa používajú e-mail, odpisujú menej."
+     },
+     "emph": [
+      "suspicious,",
+      "podozrivá,"
+     ]
+    },
+    {
+     "bg": "indoor",
+     "props": [],
+     "actors": [
+      {
+       "kind": "man",
+       "x": 0.5,
+       "face": 1,
+       "pose": "point"
+      }
+     ],
+     "cam": {
+      "close": "man"
+     },
+     "text": {
+      "en": "Meier's guess: after years of email and spam, a message from a stranger feels less like a gift and more like a warning sign.",
+      "sk": "Meier si myslí, že po rokoch e-mailov a spamu nepôsobí správa od cudzieho človeka ako darček, ale skôr ako varovanie."
+     },
+     "emph": [
+      "warning",
+      "varovanie."
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Gifts and trust",
+    "sk": "Darčeky a dôvera"
+   },
+   "scenes": [
+    {
+     "bg": "day",
+     "props": [
+      {
+       "kind": "coins",
+       "x": 0.5,
+       "n": 4
+      },
+      {
+       "kind": "house",
+       "x": 0.85,
+       "scale": 0.8
+      }
+     ],
+     "actors": [
+      {
+       "kind": "man",
+       "x": 0.3,
+       "face": 1,
+       "pose": "give"
+      },
+      {
+       "kind": "neighbor",
+       "x": 0.65,
+       "face": -1,
+       "pose": "joy"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "The rule of give and take is still all around us: free samples, a coffee from a colleague, a favour from a neighbour.",
+      "sk": "Pravidlo „ty mne, ja tebe“ je stále všade okolo nás: ochutnávky zadarmo, káva od kolegu, pomoc od suseda."
+     },
+     "emph": [
+      "give",
+      "mne,"
+     ]
+    },
+    {
+     "bg": "dusk",
+     "props": [
+      {
+       "kind": "house",
+       "x": 0.2,
+       "scale": 0.85
+      }
+     ],
+     "actors": [
+      {
+       "kind": "man",
+       "x": 0.42,
+       "face": 1,
+       "pose": "think"
+      },
+      {
+       "kind": "neighbor",
+       "x": 0.6,
+       "face": -1,
+       "pose": "give"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "But Meier's results suggest it needs one thing first: trust.",
+      "sk": "Podľa Meiera však toto pravidlo najprv potrebuje jednu vec: dôveru."
+     },
+     "emph": [
+      "trust.",
+      "dôveru."
+     ]
+    },
+    {
+     "bg": "night",
+     "props": [
+      {
+       "kind": "house",
+       "x": 0.75,
+       "scale": 0.9
+      },
+      {
+       "kind": "moon",
+       "x": 0.2,
+       "y": 0.18
+      }
+     ],
+     "actors": [
+      {
+       "kind": "old_woman",
+       "x": 0.45,
+       "face": 1,
+       "pose": "joy"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "In 1974, a card from a stranger could feel like a kind gesture.",
+      "sk": "V roku 1974 mohla pohľadnica od cudzieho človeka pôsobiť ako milé gesto."
+     },
+     "emph": [
+      "kind",
+      "milé"
+     ]
+    },
+    {
+     "bg": "indoor",
+     "props": [],
+     "actors": [
+      {
+       "kind": "woman",
+       "x": 0.5,
+       "face": 1,
+       "pose": "think"
+      }
+     ],
+     "cam": {
+      "close": "woman"
+     },
+     "text": {
+      "en": "Today, many of us first ask: what does he want from me?",
+      "sk": "Dnes sa mnohí najprv spýtajú: Čo odo mňa chce?"
+     },
+     "emph": [
+      "want",
+      "chce?"
+     ]
+    },
+    {
+     "bg": "dusk",
+     "props": [
+      {
+       "kind": "house",
+       "x": 0.2,
+       "scale": 0.85
+      }
+     ],
+     "actors": [
+      {
+       "kind": "woman",
+       "x": 0.4,
+       "face": 1,
+       "pose": "give"
+      },
+      {
+       "kind": "man",
+       "x": 0.58,
+       "face": -1,
+       "pose": "joy"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "A small gift still makes people want to give something back. But only when it feels honest.",
+      "sk": "Pri malom darčeku máme stále chuť niečo vrátiť. Ale len vtedy, keď pôsobí úprimne."
+     },
+     "emph": [
+      "honest.",
+      "úprimne."
+     ]
+    },
+    {
+     "bg": "indoor",
+     "props": [],
+     "actors": [
+      {
+       "kind": "teacher",
+       "x": 0.5,
+       "face": 1,
+       "pose": "sit"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "And Kunz? He kept those cards from strangers in an old photo album at home.",
+      "sk": "A Kunz? Tie pohľadnice od cudzích ľudí si odložil doma do starého fotoalbumu."
+     },
+     "emph": [
+      "album",
+      "fotoalbumu."
+     ]
+    }
+   ]
+  }
+ ],
+ "subscribe": {
+  "en": "Quick thing: if you like stories about why people do what they do, subscribe. A new one comes every week.",
+  "sk": "Rýchlo jedna vec: ak ťa bavia príbehy o tom, prečo sa ľudia správajú tak, ako sa správajú, daj odber. Každý týždeň pribudne nový."
+ },
+ "ending": {
+  "en": "If a card from a total stranger arrives this Christmas, will you write back, or throw it away? Tell me in the comments.",
+  "sk": "Ak ti tieto Vianoce príde pohľadnica od úplne cudzieho človeka, odpíšeš mu, alebo ju vyhodíš? Napíš to do komentárov."
+ },
+ "post": {
+  "en": {
+   "title": "He Mailed Christmas Cards to 578 Strangers. Why Did They Write Back?",
+   "description": "In 1974, sociologist Phillip Kunz of Brigham Young University mailed Christmas cards to 578 people he had never met. In the study he published with Michael Woolcott in 1976, 117 of them sent something back: cards, family photos, even long letters. Some kept writing for years. Why do we feel we must give back, even to a stranger? We look at the rule of reciprocity, a classic soft-drink experiment from 1971, a restaurant study with sweets and tips, and a 2016 repeat of the Christmas card test where almost nobody answered.",
+   "sources": [
+    "Kunz, P. R. & Woolcott, M. (1976). Season's greetings: From my status to yours. Social Science Research 5, 269-278 – summary: Scientific American – https://www.scientificamerican.com/blog/psysociety/i-8217-ll-show-you-my-holiday-card-if-you-show-me-yours/",
+    "NPR (2012) – Give and take: how the rule of reciprocation binds us (interview with Phillip Kunz) – https://www.npr.org/sections/health-shots/2012/11/26/165570502/give-and-take-how-the-rule-of-reciprocation-binds-us",
+    "Meier, B. P. (2016). Bah humbug: Unexpected Christmas cards and the reciprocity norm. Journal of Social Psychology – https://cupola.gettysburg.edu/psyfac/55",
+    "Discover Magazine – Only 2% of people will return a Christmas card from a stranger – https://www.discovermagazine.com/mind/only-2-of-people-will-return-a-christmas-card-from-a-stranger",
+    "Strohmetz, Rind, Fisher & Lynn (2002). Sweetening the till: the use of candy to increase restaurant tipping. Journal of Applied Social Psychology – https://ecommons.cornell.edu/items/49ee9efd-b182-49af-8346-a3c63391a552",
+    "Wikipedia – Reciprocity (social psychology) (Regan 1971, Cialdini) – https://en.wikipedia.org/wiki/Reciprocity_(social_psychology)"
+   ],
+   "hashtags": "#psychology #reciprocity #christmascards #socialpsychology #experiment #christmas #humanbehavior #sociology",
+   "social": "In 1974, a sociologist mailed Christmas cards to 578 strangers. 117 wrote back, some for years. When a psychologist tried it again, only 2% answered. Would you write back?"
+  },
+  "sk": {
+   "title": "Vianočné pohľadnice 578 cudzím ľuďom: prečo mu odpísali?",
+   "description": "V roku 1974 poslal sociológ Phillip Kunz z univerzity Brighama Younga vianočné pohľadnice 578 ľuďom, ktorých nikdy nevidel. Podľa štúdie, ktorú v roku 1976 zverejnil s Michaelom Woolcottom, mu 117 z nich niečo poslalo späť: pohľadnice, rodinné fotky, dokonca dlhé listy. Niektorí písali ešte roky. Prečo máme pocit, že musíme vrátiť, čo dostaneme, aj keď ide o cudzieho človeka? Pravidlo vzájomnosti, klasický pokus s nápojom z roku 1971, výskum s cukríkmi a sprepitným a pokus z roku 2016, keď skoro nikto neodpísal.",
+   "sources": [
+    "Kunz, P. R. & Woolcott, M. (1976). Season's greetings: From my status to yours. Social Science Research 5, 269-278 – zhrnutie: Scientific American – https://www.scientificamerican.com/blog/psysociety/i-8217-ll-show-you-my-holiday-card-if-you-show-me-yours/",
+    "NPR (2012) – rozhovor s Phillipom Kunzom – https://www.npr.org/sections/health-shots/2012/11/26/165570502/give-and-take-how-the-rule-of-reciprocation-binds-us",
+    "Meier, B. P. (2016). Bah humbug: Unexpected Christmas cards and the reciprocity norm. Journal of Social Psychology – https://cupola.gettysburg.edu/psyfac/55",
+    "Discover Magazine – Only 2% of people will return a Christmas card from a stranger – https://www.discovermagazine.com/mind/only-2-of-people-will-return-a-christmas-card-from-a-stranger",
+    "Strohmetz a kol. (2002). Sweetening the till. Journal of Applied Social Psychology – https://ecommons.cornell.edu/items/49ee9efd-b182-49af-8346-a3c63391a552",
+    "Wikipedia – Reciprocity (social psychology) – https://en.wikipedia.org/wiki/Reciprocity_(social_psychology)"
+   ],
+   "hashtags": "#psychologia #vianoce #zaujimavosti #pokus #veda #fakty #psychology #christmas",
+   "social": "V roku 1974 poslal sociológ vianočné pohľadnice 578 cudzím ľuďom. Odpísalo mu 117, niektorí ešte roky. Keď to psychológ skúsil znova, odpísali len dve percentá. Odpísal by si ty?"
+  }
+ }
+}

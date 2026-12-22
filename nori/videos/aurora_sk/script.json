@@ -1,0 +1,125 @@
+[
+ "Tvoj mobil vidí polárnu žiaru lepšie ako tvoje vlastné oči.",
+ {
+  "text": "V máji 2024 ľudia na Slovensku namierili mobily na nočnú oblohu a videli, že svieti načerveno a nafialovo.",
+  "say": "V máji dve tisíc dvadsať štyri ľudia na Slovensku namierili mobily na nočnú oblohu a videli, že svieti načerveno a nafialovo."
+ },
+ "Ja som Nori a dnes zistíme, čo sa tam hore naozaj deje a kde to môžeš vidieť.",
+ "O chvíľu ti ukážem jedno číslo, ktoré si treba pozrieť, skôr ako vyjdeš von. A je zadarmo.",
+ "Ale najprv: polárna žiara vôbec nezačína na Zemi.",
+ {
+  "text": "Začína tu. Na Slnku. Asi stopäťdesiat miliónov kilometrov od nás.",
+  "say": "Začína tu. Na Slnku. Asi sto päťdesiat miliónov kilometrov od nás."
+ },
+ "Slnko stále vyfukuje do vesmíru drobné nabité čiastočky. Vedci tomu hovoria slnečný vietor.",
+ "A niekedy si Slnko poriadne odgrgne.",
+ "Vyhodí obrovský oblak horúceho plynu, miliardy ton, a tomu sa hovorí výron koronálnej hmoty.",
+ "Najrýchlejšie výrony doletia k Zemi za pätnásť až osemnásť hodín.",
+ "Tým pomalším to trvá aj niekoľko dní.",
+ "Našťastie má Zem neviditeľný štít: svoje magnetické pole.",
+ "Je to to isté pole, vďaka ktorému ručička kompasu ukazuje na sever.",
+ "Väčšinu čiastočiek odkloní okolo planéty, ako keď voda obteká kameň.",
+ "Ale štít si pritom zo slnečného vetra zbiera energiu, trochu ako napnutá gumička.",
+ "Keď sa tá energia uvoľní, elektróny sa rútia po čiarach magnetického poľa k severnému a južnému magnetickému pólu.",
+ "Preto polárna žiara nie je všade. Tvorí kruh okolo každého magnetického pólu.",
+ "Vedci mu hovoria ovál polárnej žiary.",
+ "Počas bežnej noci je nad miestami ako sever Nórska, Island, Aljaška a sever Kanady.",
+ "Počkaj, a odkiaľ sa vlastne berie to svetlo?",
+ "Tie elektróny narážajú do vzduchu vysoko hore, na samom vrchu atmosféry.",
+ "Každý náraz dodá atómu alebo molekule trochu energie navyše.",
+ "A keď sa upokoja, pustia tú energiu von ako drobný záblesk svetla.",
+ "Miliardy drobných zábleskov naraz a celá obloha svieti.",
+ "Je to trochu ako stará neónová reklama. Elektrina narazí do plynu a plyn svieti.",
+ "A farba ti prezradí, do ktorého plynu to narazilo a ako vysoko.",
+ "Zelenú robí kyslík, asi sto až dvesto kilometrov nad zemou. To je najčastejšia farba.",
+ "Pre porovnanie: dopravné lietadlo letí asi desať kilometrov vysoko.",
+ "Červenú robí tiež kyslík, ale vyššie, nad dvesto kilometrov, kde je vzduch strašne riedky.",
+ "A dusík pridáva modrú a fialovú, často na spodnom okraji.",
+ "Medzinárodná vesmírna stanica letí asi štyristo kilometrov vysoko.",
+ "Takže astronauti bežne letia ponad polárnu žiaru a niekedy aj priamo cez ňu.",
+ "Rýchlo zhrniem: Slnko vystrelí čiastočky, magnetické pole ich nasmeruje k pólom a vzduch sa rozsvieti.",
+ "A teraz Mýtus alebo fakt.",
+ "Tvrdenie znie: keď je polárna žiara na severe, v tej istej chvíli je aj na juhu.",
+ {
+  "text": "Dám ti tri sekundy.",
+  "pause": 3.6
+ },
+ "Fakt! Oba kruhy sa rozsvietia spolu, v tom istom čase.",
+ "Južná žiara je skoro ako zrkadlový obraz severnej.",
+ "Len ju vidí menej ľudí, lebo na juhu je hlavne oceán a Antarktída.",
+ "Rýchlo jedna vec: ak ťa baví zisťovať, čo sa naozaj deje nad tvojou hlavou, daj odber.",
+ "Každý týždeň pribúda nové video a bola by škoda, keby ti to ďalšie ušlo.",
+ "Dobre, ale keď je žiara pri póloch, ako ju mohli vidieť ľudia na Slovensku?",
+ "Lebo ten ovál nestojí na mieste. Keď príde veľká búrka, natiahne sa smerom k rovníku.",
+ {
+  "text": "A teraz to čarovné číslo. Volá sa index Kp.",
+  "say": "A teraz to čarovné číslo. Volá sa index ká pé."
+ },
+ "Ide od nuly po deväť. Nula znamená pokoj. Deväť znamená obrovskú magnetickú búrku.",
+ {
+  "text": "Čím vyššie je Kp, tým ďalej na juh môže žiara doraziť.",
+  "say": "Čím vyššie je ká pé, tým ďalej na juh môže žiara doraziť."
+ },
+ {
+  "text": "Pri Kp päť a vyššie vedci hovoria o geomagnetickej búrke.",
+  "say": "Pri ká pé päť a vyššie vedci hovoria o geomagnetickej búrke."
+ },
+ {
+  "text": "Pri Kp osem alebo deväť sa žiara dostane až nad sever Spojených štátov a nad veľkú časť Európy.",
+  "say": "Pri ká pé osem alebo deväť sa žiara dostane až nad sever Spojených štátov a nad veľkú časť Európy."
+ },
+ {
+  "text": "A presne to sa stalo desiateho a jedenásteho mája 2024.",
+  "say": "A presne to sa stalo desiateho a jedenásteho mája dve tisíc dvadsať štyri."
+ },
+ "Obrovská skupina slnečných škvŕn, viac ako desaťkrát väčšia ako Zem, k nám vystrelila niekoľko oblakov plynu.",
+ {
+  "text": "Index Kp vyskočil na deväť. Bola to najsilnejšia geomagnetická búrka za viac ako dvadsať rokov.",
+  "say": "Index ká pé vyskočil na deväť. Bola to najsilnejšia geomagnetická búrka za viac ako dvadsať rokov."
+ },
+ "Ľudia videli žiaru v Spojených štátoch, v mnohých častiach Európy a áno, skoro na celom Slovensku.",
+ "U nás obloha svietila načerveno a nafialovo.",
+ "Prečo červená a nie zelená? Lebo z diaľky vidíš len samý vrch žiary.",
+ "Červená časť je najvyššie, takže vykukne nad obzor aj zo vzdialenosti stoviek kilometrov.",
+ "Počkaj, čo? Pamätáš si na ten mobil? V tom je trik.",
+ "Tvoje oči majú dva druhy buniek, ktoré vnímajú svetlo. Čapíky vidia farby, ale potrebujú veľa svetla.",
+ "Tyčinky fungujú aj v tme, ale farby nevidia vôbec.",
+ "Takže v noci oči fungujú hlavne vďaka tyčinkám a slabá žiara vyzerá sivo alebo belavo.",
+ "Tvoj mobil tento problém nemá.",
+ "V nočnom režime zbiera svetlo celé sekundy a poskladá niekoľko fotiek do jednej.",
+ "Zachytí oveľa viac svetla ako tvoje oko v jednej chvíli, a tak sa farby ukážu.",
+ "Preto niektorí ľudia videli očami len bledé svetlo a na displeji jasne ružovú oblohu.",
+ "Takže kde môžeš polárnu žiaru vidieť ty?",
+ "Najlepšie je to blízko oválu: na severe Nórska, Fínska a Švédska, na Islande, na Aljaške alebo na severe Kanady.",
+ {
+  "text": "Tam máš za jasnej a tmavej noci dobrú šancu, aj keď je Kp nízke.",
+  "say": "Tam máš za jasnej a tmavej noci dobrú šancu, aj keď je ká pé nízke."
+ },
+ "Ale nemusíš letieť až za polárny kruh. Tu je plán pre Slovensko. Skús to sám.",
+ "Prvý krok: pozri si predpoveď. Americký úrad NOAA ju zverejňuje zadarmo a majú ju aj mnohé aplikácie.",
+ {
+  "text": "Keď predpoveď ukazuje Kp sedem alebo viac, tvoja šanca na Slovensku rastie.",
+  "say": "Keď predpoveď ukazuje ká pé sedem alebo viac, tvoja šanca na Slovensku rastie."
+ },
+ "Druhý krok: choď preč od svetiel mesta a pozeraj na sever.",
+ "Tretí krok: vyjdi von okolo polnoci. Vtedy žiara zvyčajne siaha najďalej na juh.",
+ "A štvrtý krok: odfoť oblohu v nočnom režime, aj keď nič nevidíš. Mobil možno uvidí to, čo ty nie.",
+ "Ešte jeden tip. Satelity jeden a pol milióna kilometrov od nás merajú slnečný vietor skôr, ako k nám dorazí.",
+ "Dajú nám asi pätnásť až šesťdesiat minút náskok. Takže v tú noc sleduj predpoveď.",
+ "A prečo sa to v posledných rokoch deje tak často?",
+ "Slnko má cyklus asi jedenásť rokov. Pokojné roky, potom rušné.",
+ {
+  "text": "V októbri 2024 NASA a NOAA oznámili, že Slnko je v najrušnejšej fáze, v slnečnom maxime.",
+  "say": "V októbri dve tisíc dvadsať štyri NASA a NOAA oznámili, že Slnko je v najrušnejšej fáze, v slnečnom maxime."
+ },
+ "A upokojuje sa pomaly, celé roky, takže veľké búrky nás ešte môžu prekvapiť.",
+ "Takže, čo sa tam hore naozaj deje?",
+ "Slnko vyhodí nabité čiastočky. Magnetické pole Zeme ich nasmeruje k pólom.",
+ "Tam narazia do kyslíka a dusíka vysoko hore a vzduch svieti nazeleno, načerveno a nafialovo.",
+ "A keď príde veľká búrka, žiara sa posunie na juh, niekedy až nad tvoje mesto.",
+ {
+  "text": "Tak si zapamätaj: pozri si Kp, nájdi tmavé miesto a nechaj mobil pozerať za teba.",
+  "say": "Tak si zapamätaj: pozri si ká pé, nájdi tmavé miesto a nechaj mobil pozerať za teba."
+ },
+ "Videl si už niekedy polárnu žiaru, vlastnými očami alebo v mobile? Kde si bol? Napíš to do komentárov."
+]

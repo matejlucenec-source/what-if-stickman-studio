@@ -1,0 +1,659 @@
+{
+ "slug": "scorpion_frog",
+ "langs": [
+  "en",
+  "sk"
+ ],
+ "music": "Uprising",
+ "cover_scene": 6,
+ "cover_u": 0.6,
+ "scenes": [
+  {
+   "en": "A snake had to cross the desert before noon. Alone, the sun would kill it.",
+   "sk": "Had musel prejsť cez púšť ešte pred poludním. Sám by na slnku neprežil.",
+   "set": "desert",
+   "actors": [
+    {
+     "type": "snake",
+     "x": [
+      [
+       0,
+       0.55
+      ],
+      [
+       1,
+       0.3
+      ]
+     ],
+     "y": 0.86,
+     "face": -1,
+     "length": 440,
+     "w": 62,
+     "wave": 1.0,
+     "mood": "sad"
+    }
+   ],
+   "props": [],
+   "tone": "warm, lively storyteller",
+   "set_args": {
+    "sun": 1.0
+   },
+   "cam": [
+    0.5,
+    0.68,
+    1.3
+   ]
+  },
+  {
+   "en": "It asked a man who was passing by: Carry me on your shoulders.",
+   "sk": "Poprosil muža, ktorý išiel okolo: Odnes ma na pleciach.",
+   "set": "desert",
+   "actors": [
+    {
+     "type": "person",
+     "x": [
+      [
+       0,
+       0.05
+      ],
+      [
+       0.5,
+       0.3
+      ]
+     ],
+     "y": 0.86,
+     "s": 0.7,
+     "hair": "short",
+     "hair_col": "#3b2a20",
+     "top": "#c0392b",
+     "face": 1,
+     "cap": "#e9d8a6",
+     "walk": [
+      [
+       0,
+       1
+      ],
+      [
+       0.48,
+       1
+      ],
+      [
+       0.52,
+       0
+      ]
+     ],
+     "look": [
+      0.5,
+      0.3
+     ]
+    },
+    {
+     "type": "snake",
+     "x": 0.68,
+     "y": 0.86,
+     "face": -1,
+     "length": 440,
+     "w": 62,
+     "rear": [
+      [
+       0.3,
+       0
+      ],
+      [
+       0.55,
+       0.9
+      ]
+     ],
+     "mouth": [
+      [
+       0.55,
+       0
+      ],
+      [
+       0.62,
+       0.5
+      ],
+      [
+       0.7,
+       0.1
+      ],
+      [
+       0.78,
+       0.5
+      ],
+      [
+       0.9,
+       0
+      ]
+     ]
+    }
+   ],
+   "props": [],
+   "tone": "warm, lively storyteller",
+   "cam": [
+    0.5,
+    0.68,
+    1.3
+   ]
+  },
+  {
+   "en": "You will bite me, said the man.",
+   "sk": "Veď ma uhryzneš, povedal muž.",
+   "set": "desert",
+   "actors": [
+    {
+     "type": "person",
+     "x": 0.3,
+     "y": 0.86,
+     "s": 0.7,
+     "hair": "short",
+     "hair_col": "#3b2a20",
+     "top": "#c0392b",
+     "face": 1,
+     "cap": "#e9d8a6",
+     "arms": "point",
+     "talk": 1,
+     "mood": "angry"
+    },
+    {
+     "type": "snake",
+     "x": 0.7,
+     "y": 0.86,
+     "face": -1,
+     "length": 520,
+     "w": 70,
+     "rear": 0.9
+    }
+   ],
+   "props": [],
+   "tone": "warm, lively storyteller"
+  },
+  {
+   "en": "Why would I? If you die, I die out here too.",
+   "sk": "Prečo by som to robil? Keď zomrieš ty, zomriem tu aj ja.",
+   "set": "desert",
+   "actors": [
+    {
+     "type": "person",
+     "x": 0.3,
+     "y": 0.86,
+     "s": 0.7,
+     "hair": "short",
+     "hair_col": "#3b2a20",
+     "top": "#c0392b",
+     "face": 1,
+     "cap": "#e9d8a6",
+     "look": [
+      0.5,
+      0.3
+     ]
+    },
+    {
+     "type": "snake",
+     "x": 0.68,
+     "y": 0.86,
+     "face": -1,
+     "length": 520,
+     "w": 70,
+     "rear": 0.9,
+     "mouth": [
+      [
+       0,
+       0.5
+      ],
+      [
+       0.15,
+       0.1
+      ],
+      [
+       0.3,
+       0.5
+      ],
+      [
+       0.45,
+       0.1
+      ],
+      [
+       0.6,
+       0.5
+      ],
+      [
+       0.8,
+       0
+      ]
+     ]
+    }
+   ],
+   "props": [],
+   "tone": "warm, lively storyteller",
+   "cam": [
+    0.5,
+    0.7,
+    1.4
+   ]
+  },
+  {
+   "en": "That sounded fair. So he lifted the snake onto his shoulders.",
+   "sk": "To znelo rozumne. Tak si hada vyložil na plecia.",
+   "set": "desert",
+   "actors": [
+    {
+     "type": "person",
+     "x": 0.45,
+     "y": 0.86,
+     "s": 0.7,
+     "hair": "short",
+     "hair_col": "#3b2a20",
+     "top": "#c0392b",
+     "face": 1,
+     "cap": "#e9d8a6",
+     "arms": [
+      [
+       0,
+       "down"
+      ],
+      [
+       0.4,
+       "up"
+      ],
+      [
+       0.8,
+       "down"
+      ]
+     ]
+    },
+    {
+     "type": "snake",
+     "x": 0.65,
+     "y": [
+      [
+       0,
+       0.84
+      ],
+      [
+       0.45,
+       0.84
+      ],
+      [
+       0.8,
+       0.64
+      ]
+     ],
+     "face": 1,
+     "length": 430,
+     "w": 54,
+     "wave": 0.15,
+     "front": false
+    }
+   ],
+   "props": [],
+   "tone": "warm, lively storyteller"
+  },
+  {
+   "en": "They walked for hours. The sun was burning.",
+   "sk": "Kráčali celé hodiny. Slnko pálilo.",
+   "set": "desert",
+   "actors": [
+    {
+     "type": "person",
+     "x": [
+      [
+       0,
+       0.25
+      ],
+      [
+       1,
+       0.6
+      ]
+     ],
+     "y": 0.86,
+     "s": 0.7,
+     "hair": "short",
+     "hair_col": "#3b2a20",
+     "top": "#c0392b",
+     "face": 1,
+     "cap": "#e9d8a6",
+     "walk": 1
+    },
+    {
+     "type": "snake",
+     "x": [
+      [
+       0,
+       0.45
+      ],
+      [
+       1,
+       0.8
+      ]
+     ],
+     "y": 0.64,
+     "face": 1,
+     "length": 430,
+     "w": 54,
+     "wave": 0.15,
+     "front": false
+    }
+   ],
+   "props": [],
+   "tone": "warm, lively storyteller",
+   "set_args": {
+    "sun": [
+     [
+      0,
+      1.0
+     ],
+     [
+      1,
+      0.8
+     ]
+    ]
+   }
+  },
+  {
+   "en": "Halfway across, the snake bit him.",
+   "sk": "V polovici cesty ho had uhryzol.",
+   "set": "desert",
+   "actors": [
+    {
+     "type": "person",
+     "x": 0.45,
+     "y": 0.86,
+     "s": 0.7,
+     "hair": "short",
+     "hair_col": "#3b2a20",
+     "top": "#c0392b",
+     "face": 1,
+     "cap": "#e9d8a6",
+     "mood": [
+      [
+       0,
+       "normal"
+      ],
+      [
+       0.4,
+       "closed"
+      ]
+     ],
+     "talk": [
+      [
+       0,
+       0
+      ],
+      [
+       0.4,
+       1
+      ],
+      [
+       0.7,
+       0
+      ]
+     ]
+    },
+    {
+     "type": "snake",
+     "x": 0.585,
+     "y": 0.64,
+     "face": -1,
+     "length": 430,
+     "w": 54,
+     "wave": 0.15,
+     "front": true,
+     "mouth": [
+      [
+       0,
+       0
+      ],
+      [
+       0.3,
+       0.9
+      ],
+      [
+       0.45,
+       0.2
+      ]
+     ],
+     "mood": "evil",
+     "glow": true
+    }
+   ],
+   "props": [],
+   "tone": "calm, then revealing",
+   "twist": true,
+   "sfx": [
+    [
+     0.4,
+     "hit"
+    ]
+   ],
+   "cam": [
+    0.5,
+    0.62,
+    2.2
+   ]
+  },
+  {
+   "en": "The man fell into the sand. Why? he whispered. Now we will both die.",
+   "sk": "Muž spadol do piesku. Prečo? zašepkal. Teraz zomrieme obaja.",
+   "set": "desert",
+   "actors": [
+    {
+     "type": "person",
+     "x": 0.72,
+     "y": [
+      [
+       0,
+       0.86
+      ],
+      [
+       0.2,
+       0.84
+      ]
+     ],
+     "s": 0.7,
+     "hair": "short",
+     "hair_col": "#3b2a20",
+     "top": "#c0392b",
+     "face": 1,
+     "cap": "#e9d8a6",
+     "rot": [
+      [
+       0,
+       0
+      ],
+      [
+       0.2,
+       -1.5
+      ]
+     ],
+     "mood": "sad",
+     "talk": [
+      [
+       0.3,
+       0
+      ],
+      [
+       0.4,
+       1
+      ],
+      [
+       0.95,
+       0
+      ]
+     ]
+    },
+    {
+     "type": "snake",
+     "x": 0.55,
+     "y": 0.9,
+     "face": 1,
+     "length": 440,
+     "w": 62,
+     "wave": 0.2,
+     "front": true
+    }
+   ],
+   "props": [],
+   "tone": "warm, lively storyteller",
+   "sfx": [
+    [
+     0.2,
+     "door"
+    ]
+   ],
+   "cam": [
+    0.5,
+    0.76,
+    1.3
+   ]
+  },
+  {
+   "en": "I know, said the snake. But I am a snake. That is my nature.",
+   "sk": "Ja viem, povedal had. Ale ja som had. Taká je moja povaha.",
+   "set": "desert",
+   "actors": [
+    {
+     "type": "snake",
+     "x": 0.62,
+     "y": 0.86,
+     "face": -1,
+     "length": 520,
+     "w": 70,
+     "rear": 0.9,
+     "mood": "evil",
+     "mouth": [
+      [
+       0.1,
+       0.4
+      ],
+      [
+       0.3,
+       0.1
+      ],
+      [
+       0.5,
+       0.4
+      ],
+      [
+       0.7,
+       0.1
+      ],
+      [
+       0.9,
+       0
+      ]
+     ]
+    },
+    {
+     "type": "person",
+     "x": 0.3,
+     "y": 0.84,
+     "s": 0.7,
+     "hair": "short",
+     "hair_col": "#3b2a20",
+     "top": "#c0392b",
+     "face": 1,
+     "cap": "#e9d8a6",
+     "rot": -1.5,
+     "mood": "closed"
+    }
+   ],
+   "props": [],
+   "tone": "slow, heavy"
+  },
+  {
+   "en": "When the sun went down, neither of them was alive.",
+   "sk": "Keď slnko zapadlo, nežil už ani jeden z nich.",
+   "set": "desert",
+   "actors": [
+    {
+     "type": "person",
+     "x": 0.72,
+     "y": 0.84,
+     "s": 0.7,
+     "hair": "short",
+     "hair_col": "#3b2a20",
+     "top": "#c0392b",
+     "face": 1,
+     "cap": "#e9d8a6",
+     "rot": -1.5,
+     "mood": "closed"
+    },
+    {
+     "type": "snake",
+     "x": 0.55,
+     "y": 0.9,
+     "face": 1,
+     "length": 440,
+     "w": 62,
+     "wave": 0.0,
+     "mood": "closed",
+     "front": true
+    }
+   ],
+   "props": [],
+   "tone": "slow, heavy",
+   "set_args": {
+    "sun": [
+     [
+      0,
+      0.8
+     ],
+     [
+      1,
+      0.0
+     ]
+    ],
+    "night": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      0.8
+     ]
+    ]
+   },
+   "cam": [
+    0.5,
+    0.66,
+    1.0
+   ]
+  }
+ ],
+ "cover": {
+  "en": "he carried the snake|it bit him anyway",
+  "sk": "niesol hada na pleciach|aj tak ho uhryzol"
+ },
+ "reflection": [
+  {
+   "en": "Some people hurt you even when it hurts them too. It is not your fault. That is just who they are.",
+   "sk": "Niektorí ľudia ti ublížia, aj keď tým ublížia aj sebe. Nemôžeš za to ty. Takí proste sú."
+  },
+  {
+   "en": "If you already know what someone is, don't let one promise change your mind.",
+   "sk": "Ak vieš, aký niekto je, nedaj sa presvedčiť jedným sľubom."
+  }
+ ],
+ "question": {
+  "en": "Who made you a promise they never kept? Tell me in the comments.",
+  "sk": "Kto ti sľúbil niečo, čo nikdy nedodržal? Napíš to do komentárov."
+ },
+ "title": {
+  "en": "He carried the snake. It bit him anyway.",
+  "sk": "Niesol hada na pleciach. Aj tak ho uhryzol."
+ },
+ "description": {
+  "en": "The old fable of the scorpion and the frog, retold with a snake in the desert. Some creatures do not change, even when it costs them everything.",
+  "sk": "Stará bájka o škorpiónovi a žabe, tentoraz s hadom na púšti. Niektorí sa nezmenia, ani keď ich to stojí všetko."
+ },
+ "hashtags": {
+  "en": "#lifelessons #storytime #motivation #animation",
+  "sk": "#zivotnamudrost #pribeh #motivacia #slovensko"
+ },
+ "cta": {
+  "en": "Send this to someone who keeps giving second chances.",
+  "sk": "Pošli to niekomu, kto stále dáva druhé šance."
+ }
+}

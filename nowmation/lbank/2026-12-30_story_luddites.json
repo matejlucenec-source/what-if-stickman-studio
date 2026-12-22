@@ -1,0 +1,2546 @@
+{
+ "slug": "luddites",
+ "kind": "long",
+ "engine": "story",
+ "brand": "story",
+ "date": "2026-12-30",
+ "mood": "mystery",
+ "hook_text": {
+  "en": "They smashed machines in 1811",
+  "sk": "V roku 1811 rozbíjali stroje"
+ },
+ "thumb_text": {
+  "en": "DEATH FOR A MACHINE",
+  "sk": "SMRŤ ZA STROJ"
+ },
+ "thumb_scene": [
+  2,
+  5
+ ],
+ "intro": [
+  {
+   "bg": "night",
+   "props": [
+    {
+     "kind": "house",
+     "x": 0.62,
+     "scale": 1.0,
+     "lit": true
+    },
+    {
+     "kind": "tree",
+     "x": 0.12,
+     "scale": 1.0
+    }
+   ],
+   "actors": [
+    {
+     "kind": "man",
+     "x": 0.25,
+     "face": 1,
+     "pose": "run",
+     "move": "enter_left"
+    },
+    {
+     "kind": "young_man",
+     "x": 0.38,
+     "face": 1,
+     "pose": "run",
+     "move": "enter_left"
+    },
+    {
+     "kind": "man",
+     "x": 0.47,
+     "face": 1,
+     "pose": "point"
+    }
+   ],
+   "cam": {
+    "zoom_mul": 0.811
+   },
+   "text": {
+    "en": "One night in March 1811, a group of angry workers broke into a workshop in an English village.",
+    "sk": "Jednej noci v marci 1811 vtrhla skupina nahnevaných robotníkov do dielne v jednej anglickej dedine."
+   },
+   "emph": [
+    "broke",
+    "vtrhla"
+   ]
+  },
+  {
+   "bg": "night",
+   "props": [
+    {
+     "kind": "house",
+     "x": 0.5,
+     "scale": 1.1,
+     "lit": true
+    }
+   ],
+   "actors": [
+    {
+     "kind": "man",
+     "x": 0.3,
+     "face": 1,
+     "pose": "point"
+    },
+    {
+     "kind": "young_man",
+     "x": 0.7,
+     "face": -1,
+     "pose": "point"
+    }
+   ],
+   "cam": {
+    "zoom_mul": 0.811
+   },
+   "text": {
+    "en": "They did not come for money. They came for the knitting machines inside.",
+    "sk": "Neprišli kvôli peniazom. Prišli kvôli pletacím strojom vo vnútri."
+   },
+   "emph": [
+    "machines",
+    "strojom"
+   ]
+  },
+  {
+   "bg": "day",
+   "props": [
+    {
+     "kind": "fence",
+     "x1": -0.3,
+     "x2": 1.3,
+     "scale": 0.7
+    },
+    {
+     "kind": "sun",
+     "x": 0.82,
+     "y": 0.2
+    }
+   ],
+   "actors": [
+    {
+     "kind": "soldier",
+     "x": 0.2,
+     "face": 1,
+     "pose": "walk",
+     "move": "enter_left"
+    },
+    {
+     "kind": "soldier",
+     "x": 0.35,
+     "face": 1,
+     "pose": "walk",
+     "move": "enter_left"
+    },
+    {
+     "kind": "soldier",
+     "x": 0.5,
+     "face": 1,
+     "pose": "walk",
+     "move": "enter_left"
+    },
+    {
+     "kind": "soldier",
+     "x": 0.65,
+     "face": 1,
+     "pose": "walk",
+     "move": "enter_left"
+    }
+   ],
+   "cam": {
+    "zoom_mul": 0.7
+   },
+   "counter": {
+    "en": "Soldiers",
+    "sk": "Vojaci",
+    "value": "12 000+"
+   },
+   "text": {
+    "en": "A year later, more than twelve thousand soldiers were sent to stop them.",
+    "sk": "O rok neskôr proti nim poslali viac ako dvanásťtisíc vojakov."
+   },
+   "emph": [
+    "twelve",
+    "dvanásťtisíc"
+   ]
+  },
+  {
+   "bg": "dark",
+   "props": [
+    {
+     "kind": "wall",
+     "x1": 0.45,
+     "x2": 0.55,
+     "h": 260
+    }
+   ],
+   "actors": [
+    {
+     "kind": "soldier",
+     "x": 0.3,
+     "face": 1,
+     "pose": "point"
+    },
+    {
+     "kind": "man",
+     "x": 0.7,
+     "face": -1,
+     "pose": "sad"
+    }
+   ],
+   "cam": {
+    "zoom_mul": 0.811
+   },
+   "text": {
+    "en": "And breaking a machine could now get you hanged.",
+    "sk": "A za rozbitie stroja ťa mohli aj obesiť."
+   },
+   "emph": [
+    "hanged.",
+    "obesiť."
+   ]
+  },
+  {
+   "bg": "indoor",
+   "props": [],
+   "actors": [
+    {
+     "kind": "young_man",
+     "x": 0.4,
+     "face": 1,
+     "pose": "think"
+    },
+    {
+     "kind": "woman",
+     "x": 0.62,
+     "face": -1,
+     "pose": "point"
+    }
+   ],
+   "cam": {
+    "zoom_mul": 0.811
+   },
+   "text": {
+    "en": "Today their name is an insult. A Luddite is someone who hates new technology.",
+    "sk": "Ich meno je dnes nadávka. Luddita je človek, ktorý nemá rád novú techniku."
+   },
+   "emph": [
+    "Luddite",
+    "Luddita"
+   ]
+  },
+  {
+   "bg": "dusk",
+   "props": [
+    {
+     "kind": "tree",
+     "x": 0.5,
+     "scale": 1.0
+    }
+   ],
+   "actors": [
+    {
+     "kind": "man",
+     "x": 0.5,
+     "face": 1,
+     "pose": "think"
+    }
+   ],
+   "cam": {
+    "zoom_mul": 0.811
+   },
+   "text": {
+    "en": "But what were they really fighting? The answer sounds very familiar in the age of AI.",
+    "sk": "Lenže proti čomu naozaj bojovali? Odpoveď ti v dobe umelej inteligencie bude znieť veľmi povedome."
+   },
+   "emph": [
+    "familiar",
+    "povedome."
+   ]
+  }
+ ],
+ "intro_title": {
+  "en": "Machine breakers",
+  "sk": "Rozbíjači strojov"
+ },
+ "chapters": [
+  {
+   "title": {
+    "en": "The knitters",
+    "sk": "Pletiari"
+   },
+   "scenes": [
+    {
+     "bg": "day",
+     "props": [
+      {
+       "kind": "house",
+       "x": 0.2,
+       "scale": 0.8,
+       "lit": true
+      },
+      {
+       "kind": "house",
+       "x": 0.55,
+       "scale": 0.8,
+       "lit": true
+      },
+      {
+       "kind": "house",
+       "x": 0.85,
+       "scale": 0.8,
+       "lit": true
+      }
+     ],
+     "actors": [
+      {
+       "kind": "man",
+       "x": 0.38,
+       "face": 1,
+       "pose": "walk"
+      },
+      {
+       "kind": "woman",
+       "x": 0.7,
+       "face": -1,
+       "pose": "stand"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "In 1811, the English county of Nottinghamshire was full of knitters.",
+      "sk": "V roku 1811 žilo v anglickom grófstve Nottinghamshire veľmi veľa pletiarov."
+     },
+     "emph": [
+      "knitters.",
+      "pletiarov."
+     ]
+    },
+    {
+     "bg": "indoor",
+     "props": [],
+     "actors": [
+      {
+       "kind": "man",
+       "x": 0.35,
+       "face": 1,
+       "pose": "carry"
+      },
+      {
+       "kind": "woman",
+       "x": 0.62,
+       "face": 1,
+       "pose": "carry"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "They made stockings on wooden machines called stocking frames, at home or in small workshops.",
+      "sk": "Pančuchy plietli na drevených strojoch, takzvaných pletacích rámoch, doma alebo v malých dielňach."
+     },
+     "emph": [
+      "stockings",
+      "pančuchy"
+     ]
+    },
+    {
+     "bg": "indoor",
+     "props": [],
+     "actors": [
+      {
+       "kind": "old_man",
+       "x": 0.35,
+       "face": 1,
+       "pose": "point"
+      },
+      {
+       "kind": "boy",
+       "x": 0.6,
+       "face": -1,
+       "pose": "think"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.7
+     },
+     "counter": {
+      "en": "Training",
+      "sk": "Učenie",
+      "value": "7"
+     },
+     "text": {
+      "en": "It was skilled work. A young knitter learned it for seven years as an apprentice.",
+      "sk": "Bola to práca pre odborníkov. Mladý pletiar sa ju učil sedem rokov ako učeň."
+     },
+     "emph": [
+      "seven",
+      "sedem"
+     ]
+    },
+    {
+     "bg": "dusk",
+     "props": [
+      {
+       "kind": "house",
+       "x": 0.8,
+       "scale": 0.8,
+       "lit": true
+      }
+     ],
+     "actors": [
+      {
+       "kind": "man",
+       "x": 0.3,
+       "face": 1,
+       "pose": "sad"
+      },
+      {
+       "kind": "woman",
+       "x": 0.45,
+       "face": 1,
+       "pose": "sad"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "Then times got hard. Britain was at war with Napoleon, trade was bad, and food was expensive.",
+      "sk": "Potom prišli zlé časy. Británia bojovala s Napoleonom, obchod sa nedaril a jedlo bolo drahé."
+     },
+     "emph": [
+      "Napoleon,",
+      "Napoleonom,"
+     ]
+    },
+    {
+     "bg": "indoor",
+     "props": [
+      {
+       "kind": "coins",
+       "x": 0.5,
+       "n": 7,
+       "scale": 1.0
+      }
+     ],
+     "actors": [
+      {
+       "kind": "merchant",
+       "x": 0.35,
+       "face": 1,
+       "pose": "think"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "The bosses looked for ways to cut costs.",
+      "sk": "Majitelia dielní hľadali, ako ušetriť."
+     },
+     "emph": [
+      "cut",
+      "ušetriť."
+     ]
+    },
+    {
+     "bg": "indoor",
+     "props": [
+      {
+       "kind": "coins",
+       "x": 0.62,
+       "n": 4,
+       "scale": 1.0
+      }
+     ],
+     "actors": [
+      {
+       "kind": "merchant",
+       "x": 0.3,
+       "face": 1,
+       "pose": "point"
+      },
+      {
+       "kind": "man",
+       "x": 0.75,
+       "face": -1,
+       "pose": "carry"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "Some used wide frames to knit big pieces of cheap cloth.",
+      "sk": "Niektorí dali na širokých rámoch pliesť veľké kusy lacnej látky."
+     },
+     "emph": [
+      "wide",
+      "širokých"
+     ]
+    },
+    {
+     "bg": "indoor",
+     "props": [],
+     "actors": [
+      {
+       "kind": "woman",
+       "x": 0.4,
+       "face": 1,
+       "pose": "carry"
+      },
+      {
+       "kind": "merchant",
+       "x": 0.65,
+       "face": -1,
+       "pose": "point"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "Then they cut the cloth into the shape of a stocking and sewed it together.",
+      "sk": "Z látky potom vystrihli tvar pančuchy a zošili ho."
+     },
+     "emph": [
+      "sewed",
+      "zošili."
+     ]
+    },
+    {
+     "bg": "day",
+     "props": [
+      {
+       "kind": "house",
+       "x": 0.8,
+       "scale": 0.8,
+       "lit": true
+      }
+     ],
+     "actors": [
+      {
+       "kind": "woman",
+       "x": 0.35,
+       "face": 1,
+       "pose": "think"
+      },
+      {
+       "kind": "man",
+       "x": 0.55,
+       "face": -1,
+       "pose": "sad"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "Those stockings were cheap, and their quality was poor.",
+      "sk": "Také pančuchy boli lacné a nekvalitné."
+     },
+     "emph": [
+      "poor.",
+      "nekvalitné."
+     ]
+    },
+    {
+     "bg": "indoor",
+     "props": [
+      {
+       "kind": "coins",
+       "x": 0.5,
+       "n": 3,
+       "scale": 1.0
+      }
+     ],
+     "actors": [
+      {
+       "kind": "merchant",
+       "x": 0.3,
+       "face": 1,
+       "pose": "give"
+      },
+      {
+       "kind": "boy",
+       "x": 0.62,
+       "face": -1,
+       "pose": "stand"
+      },
+      {
+       "kind": "old_man",
+       "x": 0.85,
+       "face": -1,
+       "pose": "sad"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "And they hired workers who had never finished the seven years of training.",
+      "sk": "A brali do práce ľudí, ktorí nikdy nedokončili tých sedem rokov učenia."
+     },
+     "emph": [
+      "never",
+      "nikdy"
+     ]
+    },
+    {
+     "bg": "indoor",
+     "props": [
+      {
+       "kind": "coins",
+       "x": 0.5,
+       "n": 2,
+       "scale": 1.0
+      }
+     ],
+     "actors": [
+      {
+       "kind": "merchant",
+       "x": 0.3,
+       "face": 1,
+       "pose": "joy"
+      },
+      {
+       "kind": "man",
+       "x": 0.7,
+       "face": -1,
+       "pose": "sad"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "They could be paid less. And skilled knitters saw their own pay fall.",
+      "sk": "Tým stačilo platiť menej. A skúsení pletiari videli, ako im klesajú mzdy."
+     },
+     "emph": [
+      "less.",
+      "menej."
+     ]
+    },
+    {
+     "bg": "day",
+     "props": [
+      {
+       "kind": "wall",
+       "x1": 0.6,
+       "x2": 1.3,
+       "h": 220
+      }
+     ],
+     "actors": [
+      {
+       "kind": "man",
+       "x": 0.3,
+       "face": 1,
+       "pose": "point"
+      },
+      {
+       "kind": "young_man",
+       "x": 0.45,
+       "face": 1,
+       "pose": "stand"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "Workers asked for fair pay. But by law, they could not form a union or go on strike.",
+      "sk": "Robotníci žiadali spravodlivú mzdu. Zákon im však nedovolil založiť odbory ani štrajkovať."
+     },
+     "emph": [
+      "strike.",
+      "štrajkovať."
+     ]
+    },
+    {
+     "bg": "night",
+     "props": [
+      {
+       "kind": "house",
+       "x": 0.65,
+       "scale": 1.0,
+       "lit": true
+      }
+     ],
+     "actors": [
+      {
+       "kind": "man",
+       "x": 0.3,
+       "face": 1,
+       "pose": "run",
+       "move": "enter_left"
+      },
+      {
+       "kind": "young_man",
+       "x": 0.42,
+       "face": 1,
+       "pose": "run",
+       "move": "enter_left"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.7
+     },
+     "counter": {
+      "en": "Arnold",
+      "sk": "Arnold",
+      "value": "1811"
+     },
+     "text": {
+      "en": "So on the eleventh of March 1811, in the village of Arnold, knitters broke into a shop and smashed the wide frames.",
+      "sk": "A tak jedenásteho marca 1811 v dedine Arnold vtrhli pletiari do dielne a rozbili široké rámy."
+     },
+     "emph": [
+      "smashed",
+      "rozbili"
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "General Ludd",
+    "sk": "Generál Ludd"
+   },
+   "scenes": [
+    {
+     "bg": "indoor",
+     "props": [],
+     "actors": [
+      {
+       "kind": "merchant",
+       "x": 0.4,
+       "face": 1,
+       "pose": "think"
+      },
+      {
+       "kind": "young_man",
+       "x": 0.65,
+       "face": -1,
+       "pose": "give"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "Soon, threatening letters arrived at workshops. They were signed by 'General Ludd'.",
+      "sk": "Čoskoro začali do dielní chodiť výhražné listy. Podpisoval ich „generál Ludd“."
+     },
+     "emph": [
+      "Ludd'.",
+      "Ludd“."
+     ]
+    },
+    {
+     "bg": "night",
+     "props": [
+      {
+       "kind": "tree",
+       "x": 0.15,
+       "scale": 1.1
+      },
+      {
+       "kind": "tree",
+       "x": 0.4,
+       "scale": 1.0
+      },
+      {
+       "kind": "tree",
+       "x": 0.7,
+       "scale": 1.2
+      },
+      {
+       "kind": "tree",
+       "x": 0.92,
+       "scale": 0.9
+      }
+     ],
+     "actors": [
+      {
+       "kind": "man",
+       "x": 0.55,
+       "face": 1,
+       "pose": "walk"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "Some of them said they came from 'Ned Ludd's office' in Sherwood Forest, the forest of the Robin Hood legend.",
+      "sk": "Na niektorých stálo, že prišli z „kancelárie Neda Ludda“ v Sherwoodskom lese, známom z legendy o Robinovi Hoodovi."
+     },
+     "emph": [
+      "Sherwood",
+      "Sherwoodskom"
+     ]
+    },
+    {
+     "bg": "dusk",
+     "props": [
+      {
+       "kind": "tree",
+       "x": 0.5,
+       "scale": 1.0
+      }
+     ],
+     "actors": [
+      {
+       "kind": "man",
+       "x": 0.5,
+       "face": 1,
+       "pose": "think"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "But Ned Ludd most likely never existed.",
+      "sk": "Lenže Ned Ludd asi nikdy nežil."
+     },
+     "emph": [
+      "existed.",
+      "nežil."
+     ]
+    },
+    {
+     "bg": "indoor",
+     "props": [],
+     "actors": [
+      {
+       "kind": "boy",
+       "x": 0.4,
+       "face": 1,
+       "pose": "point"
+      },
+      {
+       "kind": "old_man",
+       "x": 0.66,
+       "face": -1,
+       "pose": "point"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "The story went that he was a young apprentice who was told off by his master and smashed a knitting frame.",
+      "sk": "Hovorilo sa, že to bol mladý učeň, ktorému majster vynadal, a tak rozbil pletací rám."
+     },
+     "emph": [
+      "smashed",
+      "rozbil"
+     ]
+    },
+    {
+     "bg": "night",
+     "props": [
+      {
+       "kind": "moon",
+       "x": 0.8,
+       "y": 0.18
+      }
+     ],
+     "actors": [
+      {
+       "kind": "soldier",
+       "x": 0.35,
+       "face": 1,
+       "pose": "think"
+      },
+      {
+       "kind": "soldier",
+       "x": 0.55,
+       "face": -1,
+       "pose": "think"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.65
+     },
+     "text": {
+      "en": "And a leader who does not exist cannot be arrested.",
+      "sk": "A vodcu, ktorý neexistuje, nemôžeš zatknúť."
+     },
+     "emph": [
+      "arrested.",
+      "zatknúť."
+     ]
+    },
+    {
+     "bg": "day",
+     "props": [
+      {
+       "kind": "hills"
+      },
+      {
+       "kind": "house",
+       "x": 0.2,
+       "scale": 0.7,
+       "lit": true
+      },
+      {
+       "kind": "house",
+       "x": 0.82,
+       "scale": 0.7,
+       "lit": true
+      }
+     ],
+     "actors": [
+      {
+       "kind": "man",
+       "x": 0.35,
+       "face": 1,
+       "pose": "walk"
+      },
+      {
+       "kind": "young_man",
+       "x": 0.5,
+       "face": 1,
+       "pose": "walk"
+      },
+      {
+       "kind": "man",
+       "x": 0.65,
+       "face": 1,
+       "pose": "walk"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "The attacks spread from Nottinghamshire to the wool mills of Yorkshire and the cotton mills of Lancashire.",
+      "sk": "Útoky sa z Nottinghamshiru rozšírili do vlnárskych fabrík v Yorkshire a do bavlnárskych fabrík v Lancashire."
+     },
+     "emph": [
+      "spread",
+      "rozšírili"
+     ]
+    },
+    {
+     "bg": "indoor",
+     "props": [],
+     "actors": [
+      {
+       "kind": "man",
+       "x": 0.45,
+       "face": 1,
+       "pose": "carry"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.7
+     },
+     "counter": {
+      "en": "Shears",
+      "sk": "Nožnice",
+      "value": "~20 kg"
+     },
+     "text": {
+      "en": "In Yorkshire, the angry ones were the croppers. They finished wool cloth with heavy hand shears of about twenty kilos.",
+      "sk": "V Yorkshire sa hnevali strihači súkna. Vlnenú látku upravovali ťažkými ručnými nožnicami, ktoré vážili okolo dvadsiatich kíl."
+     },
+     "emph": [
+      "croppers.",
+      "strihači"
+     ]
+    },
+    {
+     "bg": "indoor",
+     "props": [],
+     "actors": [
+      {
+       "kind": "man",
+       "x": 0.3,
+       "face": 1,
+       "pose": "sad"
+      },
+      {
+       "kind": "merchant",
+       "x": 0.65,
+       "face": -1,
+       "pose": "point"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "New shearing machines threatened to take that work away.",
+      "sk": "Nové strihacie stroje im tú prácu mohli vziať."
+     },
+     "emph": [
+      "machines",
+      "stroje"
+     ]
+    },
+    {
+     "bg": "night",
+     "props": [
+      {
+       "kind": "house",
+       "x": 0.75,
+       "scale": 0.9,
+       "lit": false
+      }
+     ],
+     "actors": [
+      {
+       "kind": "man",
+       "x": 0.3,
+       "face": 1,
+       "pose": "walk"
+      },
+      {
+       "kind": "young_man",
+       "x": 0.4,
+       "face": 1,
+       "pose": "walk"
+      },
+      {
+       "kind": "man",
+       "x": 0.5,
+       "face": 1,
+       "pose": "walk"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "Most attacks were made at night by small groups of just a few men.",
+      "sk": "Väčšinu útokov robili v noci malé skupinky, často len pár mužov."
+     },
+     "emph": [
+      "few",
+      "pár"
+     ]
+    },
+    {
+     "bg": "night",
+     "props": [
+      {
+       "kind": "wall",
+       "x1": 0.6,
+       "x2": 1.2,
+       "h": 320
+      }
+     ],
+     "actors": [
+      {
+       "kind": "man",
+       "x": 0.15,
+       "face": 1,
+       "pose": "run"
+      },
+      {
+       "kind": "young_man",
+       "x": 0.25,
+       "face": 1,
+       "pose": "run"
+      },
+      {
+       "kind": "man",
+       "x": 0.35,
+       "face": 1,
+       "pose": "run"
+      },
+      {
+       "kind": "young_man",
+       "x": 0.45,
+       "face": 1,
+       "pose": "run"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.7
+     },
+     "counter": {
+      "en": "Attackers",
+      "sk": "Útočníci",
+      "value": "~150"
+     },
+     "text": {
+      "en": "In April 1812, about a hundred and fifty men attacked Rawfolds Mill in Yorkshire.",
+      "sk": "V apríli 1812 zaútočilo asi stopäťdesiat mužov na továreň Rawfolds v Yorkshire."
+     },
+     "emph": [
+      "hundred",
+      "stopäťdesiat"
+     ]
+    },
+    {
+     "bg": "night",
+     "props": [
+      {
+       "kind": "wall",
+       "x1": 0.55,
+       "x2": 1.2,
+       "h": 320
+      }
+     ],
+     "actors": [
+      {
+       "kind": "soldier",
+       "x": 0.72,
+       "face": -1,
+       "pose": "point"
+      },
+      {
+       "kind": "man",
+       "x": 0.3,
+       "face": 1,
+       "pose": "lie"
+      },
+      {
+       "kind": "young_man",
+       "x": 0.42,
+       "face": 1,
+       "pose": "run",
+       "move": "exit_left"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.7
+     },
+     "counter": {
+      "en": "Dead",
+      "sk": "Mŕtvi",
+      "value": "2"
+     },
+     "text": {
+      "en": "Soldiers inside the mill opened fire. Two of the attackers died.",
+      "sk": "Vojaci vo vnútri továrne začali strieľať. Dvaja z útočníkov zomreli."
+     },
+     "emph": [
+      "Two",
+      "Dvaja"
+     ]
+    },
+    {
+     "bg": "day",
+     "props": [
+      {
+       "kind": "hills"
+      },
+      {
+       "kind": "tree",
+       "x": 0.85,
+       "scale": 1.0
+      }
+     ],
+     "actors": [
+      {
+       "kind": "horse",
+       "x": 0.45,
+       "face": 1,
+       "pose": "walk"
+      },
+      {
+       "kind": "merchant",
+       "x": 0.25,
+       "face": 1,
+       "pose": "point"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "A few weeks later, a mill owner named William Horsfall was riding home on his horse.",
+      "sk": "O pár týždňov neskôr išiel na koni domov iný majiteľ továrne, William Horsfall."
+     },
+     "emph": [
+      "Horsfall",
+      "Horsfall"
+     ]
+    },
+    {
+     "bg": "day",
+     "props": [
+      {
+       "kind": "tree",
+       "x": 0.85,
+       "scale": 1.0
+      }
+     ],
+     "actors": [
+      {
+       "kind": "merchant",
+       "x": 0.4,
+       "face": 1,
+       "pose": "joy"
+      },
+      {
+       "kind": "man",
+       "x": 0.7,
+       "face": -1,
+       "pose": "sad"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "He had boasted that he would ride in Luddite blood up to his saddle.",
+      "sk": "Predtým sa chválil, že sa bude brodiť v krvi ludditov až po sedlo."
+     },
+     "emph": [
+      "blood",
+      "krvi"
+     ]
+    },
+    {
+     "bg": "dusk",
+     "props": [
+      {
+       "kind": "tree",
+       "x": 0.2,
+       "scale": 1.0
+      },
+      {
+       "kind": "tree",
+       "x": 0.8,
+       "scale": 1.0
+      }
+     ],
+     "actors": [
+      {
+       "kind": "merchant",
+       "x": 0.5,
+       "face": 1,
+       "pose": "fall"
+      },
+      {
+       "kind": "horse",
+       "x": 0.75,
+       "face": 1,
+       "pose": "run",
+       "move": "exit_right"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "On the road, a group of Luddites shot him dead.",
+      "sk": "Na ceste ho skupina ludditov zastrelila."
+     },
+     "emph": [
+      "shot",
+      "zastrelila."
+     ]
+    },
+    {
+     "bg": "dark",
+     "props": [],
+     "actors": [
+      {
+       "kind": "man",
+       "x": 0.5,
+       "face": 1,
+       "pose": "sad"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "Breaking machines had turned into killing.",
+      "sk": "Z rozbíjania strojov sa stalo zabíjanie."
+     },
+     "emph": [
+      "killing.",
+      "zabíjanie."
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "The crackdown",
+    "sk": "Tvrdý zásah"
+   },
+   "scenes": [
+    {
+     "bg": "indoor",
+     "props": [],
+     "actors": [
+      {
+       "kind": "king",
+       "x": 0.35,
+       "face": 1,
+       "pose": "point"
+      },
+      {
+       "kind": "merchant",
+       "x": 0.6,
+       "face": -1,
+       "pose": "stand"
+      },
+      {
+       "kind": "man",
+       "x": 0.8,
+       "face": -1,
+       "pose": "stand"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "The government had already decided to crush the movement.",
+      "sk": "Vláda už predtým rozhodla, že hnutie rozdrví."
+     },
+     "emph": [
+      "crush",
+      "rozdrví."
+     ]
+    },
+    {
+     "bg": "indoor",
+     "props": [],
+     "actors": [
+      {
+       "kind": "teacher",
+       "x": 0.3,
+       "face": 1,
+       "pose": "point"
+      },
+      {
+       "kind": "merchant",
+       "x": 0.55,
+       "face": -1,
+       "pose": "stand"
+      },
+      {
+       "kind": "man",
+       "x": 0.75,
+       "face": -1,
+       "pose": "stand"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "In February 1812, Parliament debated a new law: anyone who destroyed a stocking frame could be sentenced to death.",
+      "sk": "Vo februári 1812 riešil parlament nový zákon: kto zničí pletací rám, môže dostať trest smrti."
+     },
+     "emph": [
+      "death.",
+      "smrti."
+     ]
+    },
+    {
+     "bg": "indoor",
+     "props": [],
+     "actors": [
+      {
+       "kind": "young_man",
+       "x": 0.5,
+       "face": 1,
+       "pose": "point"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "One young lord spoke against it. It was his very first speech: the poet Lord Byron.",
+      "sk": "Jeden mladý lord vystúpil proti nemu. Bol to jeho úplne prvý prejav. Volal sa Lord Byron a bol to básnik."
+     },
+     "emph": [
+      "Byron.",
+      "Byron"
+     ]
+    },
+    {
+     "bg": "indoor",
+     "props": [],
+     "actors": [
+      {
+       "kind": "young_man",
+       "x": 0.5,
+       "face": 1,
+       "pose": "think"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "He said the workers were 'meagre with famine, sullen with despair'.",
+      "sk": "Povedal, že robotníci sú vychudnutí od hladu a zúfalí."
+     },
+     "emph": [
+      "famine,",
+      "hladu"
+     ]
+    },
+    {
+     "bg": "indoor",
+     "props": [],
+     "actors": [
+      {
+       "kind": "teacher",
+       "x": 0.35,
+       "face": 1,
+       "pose": "joy"
+      },
+      {
+       "kind": "young_man",
+       "x": 0.65,
+       "face": -1,
+       "pose": "sad"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "The law passed anyway.",
+      "sk": "Zákon aj tak prešiel."
+     },
+     "emph": [
+      "passed",
+      "prešiel."
+     ]
+    },
+    {
+     "bg": "day",
+     "props": [
+      {
+       "kind": "hills"
+      }
+     ],
+     "actors": [
+      {
+       "kind": "soldier",
+       "x": 0.15,
+       "face": 1,
+       "pose": "walk"
+      },
+      {
+       "kind": "soldier",
+       "x": 0.29,
+       "face": 1,
+       "pose": "walk"
+      },
+      {
+       "kind": "soldier",
+       "x": 0.43,
+       "face": 1,
+       "pose": "walk"
+      },
+      {
+       "kind": "soldier",
+       "x": 0.57,
+       "face": 1,
+       "pose": "walk"
+      },
+      {
+       "kind": "soldier",
+       "x": 0.71,
+       "face": 1,
+       "pose": "walk"
+      },
+      {
+       "kind": "soldier",
+       "x": 0.85,
+       "face": 1,
+       "pose": "walk"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.7
+     },
+     "counter": {
+      "en": "Soldiers",
+      "sk": "Vojaci",
+      "value": "12 000+"
+     },
+     "text": {
+      "en": "More than twelve thousand soldiers were sent to the restless counties.",
+      "sk": "Do nepokojných grófstiev poslali viac ako dvanásťtisíc vojakov."
+     },
+     "emph": [
+      "twelve",
+      "dvanásťtisíc"
+     ]
+    },
+    {
+     "bg": "dusk",
+     "props": [
+      {
+       "kind": "hills"
+      }
+     ],
+     "actors": [
+      {
+       "kind": "soldier",
+       "x": 0.4,
+       "face": 1,
+       "pose": "point"
+      },
+      {
+       "kind": "king",
+       "x": 0.62,
+       "face": -1,
+       "pose": "think"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "The historian Eric Hobsbawm pointed out that this was more than the army Wellington took to Portugal to fight Napoleon in 1808.",
+      "sk": "Historik Eric Hobsbawm upozornil, že to bolo viac vojakov, než koľko si v roku 1808 zobral generál Wellington do Portugalska na boj s Napoleonom."
+     },
+     "emph": [
+      "Wellington",
+      "Wellington"
+     ]
+    },
+    {
+     "bg": "night",
+     "props": [
+      {
+       "kind": "house",
+       "x": 0.2,
+       "scale": 0.8,
+       "lit": false
+      },
+      {
+       "kind": "moon",
+       "x": 0.8,
+       "y": 0.18
+      }
+     ],
+     "actors": [
+      {
+       "kind": "thief",
+       "x": 0.5,
+       "face": 1,
+       "pose": "walk"
+      },
+      {
+       "kind": "man",
+       "x": 0.75,
+       "face": -1,
+       "pose": "stand"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "Spies were sent among the workers.",
+      "sk": "Medzi robotníkov nasadili špehov."
+     },
+     "emph": [
+      "Spies",
+      "špehov."
+     ]
+    },
+    {
+     "bg": "indoor",
+     "props": [],
+     "actors": [
+      {
+       "kind": "teacher",
+       "x": 0.5,
+       "face": 1,
+       "pose": "point"
+      },
+      {
+       "kind": "man",
+       "x": 0.25,
+       "face": 1,
+       "pose": "sad"
+      },
+      {
+       "kind": "young_man",
+       "x": 0.78,
+       "face": -1,
+       "pose": "sad"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "In January 1813, a special court met in the city of York.",
+      "sk": "V januári 1813 sa v meste York zišiel mimoriadny súd."
+     },
+     "emph": [
+      "York.",
+      "York"
+     ]
+    },
+    {
+     "bg": "dark",
+     "props": [
+      {
+       "kind": "wall",
+       "x1": 0.1,
+       "x2": 0.9,
+       "h": 180
+      }
+     ],
+     "actors": [
+      {
+       "kind": "man",
+       "x": 0.3,
+       "face": 1,
+       "pose": "sad"
+      },
+      {
+       "kind": "young_man",
+       "x": 0.45,
+       "face": 1,
+       "pose": "sad"
+      },
+      {
+       "kind": "man",
+       "x": 0.6,
+       "face": 1,
+       "pose": "sad"
+      },
+      {
+       "kind": "young_man",
+       "x": 0.75,
+       "face": 1,
+       "pose": "sad"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.7
+     },
+     "counter": {
+      "en": "Hanged at York",
+      "sk": "Obesení v Yorku",
+      "value": "17"
+     },
+     "text": {
+      "en": "Seventeen men were hanged there.",
+      "sk": "Sedemnásť mužov tam obesili."
+     },
+     "emph": [
+      "Seventeen",
+      "Sedemnásť"
+     ]
+    },
+    {
+     "bg": "dark",
+     "props": [],
+     "actors": [
+      {
+       "kind": "man",
+       "x": 0.5,
+       "face": 1,
+       "pose": "sad"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "Three of them were the men convicted of killing William Horsfall.",
+      "sk": "Traja z nich boli odsúdení za vraždu Williama Horsfalla."
+     },
+     "emph": [
+      "Three",
+      "Traja"
+     ]
+    },
+    {
+     "bg": "dusk",
+     "props": [
+      {
+       "kind": "hills"
+      }
+     ],
+     "actors": [
+      {
+       "kind": "young_man",
+       "x": 0.4,
+       "face": -1,
+       "pose": "walk"
+      },
+      {
+       "kind": "soldier",
+       "x": 0.6,
+       "face": -1,
+       "pose": "walk"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "Others were shipped to prison colonies in Australia.",
+      "sk": "Ďalších poslali do trestaneckých kolónií v Austrálii."
+     },
+     "emph": [
+      "Australia.",
+      "Austrálii."
+     ]
+    },
+    {
+     "bg": "dusk",
+     "props": [
+      {
+       "kind": "house",
+       "x": 0.75,
+       "scale": 0.8,
+       "lit": false
+      }
+     ],
+     "actors": [
+      {
+       "kind": "man",
+       "x": 0.35,
+       "face": 1,
+       "pose": "sad"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "After that, the wave of attacks quickly faded.",
+      "sk": "Potom vlna útokov rýchlo opadla."
+     },
+     "emph": [
+      "faded.",
+      "opadla."
+     ]
+    },
+    {
+     "bg": "day",
+     "props": [
+      {
+       "kind": "house",
+       "x": 0.3,
+       "scale": 0.9,
+       "lit": true
+      },
+      {
+       "kind": "house",
+       "x": 0.7,
+       "scale": 0.9,
+       "lit": true
+      }
+     ],
+     "actors": [
+      {
+       "kind": "merchant",
+       "x": 0.5,
+       "face": 1,
+       "pose": "joy"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "The machines stayed. The Luddites lost.",
+      "sk": "Stroje zostali. Ludditi prehrali."
+     },
+     "emph": [
+      "lost.",
+      "prehrali."
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "What they really fought",
+    "sk": "Proti čomu naozaj bojovali"
+   },
+   "scenes": [
+    {
+     "bg": "dusk",
+     "props": [
+      {
+       "kind": "tree",
+       "x": 0.5,
+       "scale": 1.0
+      }
+     ],
+     "actors": [
+      {
+       "kind": "young_man",
+       "x": 0.5,
+       "face": 1,
+       "pose": "think"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "So were the Luddites simply afraid of new machines?",
+      "sk": "Báli sa teda ludditi jednoducho nových strojov?"
+     },
+     "emph": [
+      "afraid",
+      "báli"
+     ]
+    },
+    {
+     "bg": "indoor",
+     "props": [],
+     "actors": [
+      {
+       "kind": "teacher",
+       "x": 0.4,
+       "face": 1,
+       "pose": "point"
+      },
+      {
+       "kind": "woman",
+       "x": 0.65,
+       "face": -1,
+       "pose": "think"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "Many historians say no.",
+      "sk": "Mnohí historici hovoria, že nie."
+     },
+     "emph": [
+      "no.",
+      "nie."
+     ]
+    },
+    {
+     "bg": "indoor",
+     "props": [],
+     "actors": [
+      {
+       "kind": "old_man",
+       "x": 0.35,
+       "face": 1,
+       "pose": "carry"
+      },
+      {
+       "kind": "man",
+       "x": 0.65,
+       "face": -1,
+       "pose": "carry"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.7
+     },
+     "counter": {
+      "en": "Stocking frame",
+      "sk": "Pletací rám",
+      "value": "1589"
+     },
+     "text": {
+      "en": "The stocking frame was nothing new. It had been invented more than two hundred years earlier.",
+      "sk": "Pletací rám nebol žiadna novinka. Vynašli ho o viac ako dvesto rokov skôr."
+     },
+     "emph": [
+      "two",
+      "dvesto"
+     ]
+    },
+    {
+     "bg": "indoor",
+     "props": [
+      {
+       "kind": "coins",
+       "x": 0.5,
+       "n": 6,
+       "scale": 1.0
+      }
+     ],
+     "actors": [
+      {
+       "kind": "merchant",
+       "x": 0.3,
+       "face": 1,
+       "pose": "joy"
+      },
+      {
+       "kind": "man",
+       "x": 0.72,
+       "face": -1,
+       "pose": "point"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "They went after bosses who used machines, in their words, 'in a fraudulent and deceitful manner'.",
+      "sk": "Išli po majiteľoch, ktorí podľa nich používali stroje podvodne a nečestne."
+     },
+     "emph": [
+      "fraudulent",
+      "podvodne"
+     ]
+    },
+    {
+     "bg": "indoor",
+     "props": [
+      {
+       "kind": "coins",
+       "x": 0.45,
+       "n": 3,
+       "scale": 1.0
+      }
+     ],
+     "actors": [
+      {
+       "kind": "merchant",
+       "x": 0.3,
+       "face": 1,
+       "pose": "give"
+      },
+      {
+       "kind": "boy",
+       "x": 0.6,
+       "face": -1,
+       "pose": "stand"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "In other words: to pay less, and to replace trained people with cheap, untrained ones.",
+      "sk": "Teda tak, aby mohli platiť menej a vyučených ľudí nahradiť lacnými a nevyučenými."
+     },
+     "emph": [
+      "untrained",
+      "nevyučenými."
+     ]
+    },
+    {
+     "bg": "day",
+     "props": [
+      {
+       "kind": "house",
+       "x": 0.8,
+       "scale": 0.8,
+       "lit": true
+      }
+     ],
+     "actors": [
+      {
+       "kind": "man",
+       "x": 0.3,
+       "face": 1,
+       "pose": "point"
+      },
+      {
+       "kind": "young_man",
+       "x": 0.45,
+       "face": 1,
+       "pose": "stand"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "They wanted machines run by trained workers on decent pay.",
+      "sk": "Chceli, aby na strojoch robili vyučení ľudia za slušnú mzdu."
+     },
+     "emph": [
+      "decent",
+      "slušnú"
+     ]
+    },
+    {
+     "bg": "indoor",
+     "props": [],
+     "actors": [
+      {
+       "kind": "teacher",
+       "x": 0.5,
+       "face": 1,
+       "pose": "think"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "The same historian, Eric Hobsbawm, called their attacks 'collective bargaining by riot'.",
+      "sk": "Ten istý historik Eric Hobsbawm nazval ich útoky kolektívnym vyjednávaním pomocou výtržností."
+     },
+     "emph": [
+      "riot'.",
+      "výtržností."
+     ]
+    },
+    {
+     "bg": "night",
+     "props": [
+      {
+       "kind": "house",
+       "x": 0.65,
+       "scale": 0.9,
+       "lit": true
+      }
+     ],
+     "actors": [
+      {
+       "kind": "man",
+       "x": 0.35,
+       "face": 1,
+       "pose": "point"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "They had no union and no right to strike. So the machine was the one thing they could hit.",
+      "sk": "Nemali odbory ani právo štrajkovať. Stroj bol to jediné, do čoho mohli udrieť."
+     },
+     "emph": [
+      "hit.",
+      "udrieť."
+     ]
+    },
+    {
+     "bg": "indoor",
+     "props": [
+      {
+       "kind": "coins",
+       "x": 0.5,
+       "n": 8,
+       "scale": 1.0
+      }
+     ],
+     "actors": [
+      {
+       "kind": "merchant",
+       "x": 0.3,
+       "face": 1,
+       "pose": "point"
+      },
+      {
+       "kind": "man",
+       "x": 0.7,
+       "face": -1,
+       "pose": "point"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "Their real fight was about who gets the gain from a new machine: the owner, the worker, or both.",
+      "sk": "V skutočnosti bojovali o to, kto bude mať zo stroja úžitok: majiteľ, robotník, alebo obaja."
+     },
+     "emph": [
+      "both.",
+      "obaja."
+     ]
+    },
+    {
+     "bg": "indoor",
+     "props": [],
+     "actors": [
+      {
+       "kind": "young_man",
+       "x": 0.4,
+       "face": 1,
+       "pose": "joy"
+      },
+      {
+       "kind": "woman",
+       "x": 0.6,
+       "face": -1,
+       "pose": "joy"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "Two hundred years later, their name means something they never were.",
+      "sk": "O dvesto rokov neskôr znamená ich meno niečo, čím nikdy neboli."
+     },
+     "emph": [
+      "never",
+      "nikdy"
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "Luddites and AI",
+    "sk": "Ludditi a umelá inteligencia"
+   },
+   "scenes": [
+    {
+     "bg": "indoor",
+     "props": [],
+     "actors": [
+      {
+       "kind": "young_man",
+       "x": 0.35,
+       "face": 1,
+       "pose": "think"
+      },
+      {
+       "kind": "woman",
+       "x": 0.6,
+       "face": -1,
+       "pose": "think"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "Today, the same fear is back. This time it is about artificial intelligence.",
+      "sk": "Dnes je ten istý strach späť. Tentoraz ide o umelú inteligenciu."
+     },
+     "emph": [
+      "artificial",
+      "umelú"
+     ]
+    },
+    {
+     "bg": "indoor",
+     "props": [],
+     "actors": [
+      {
+       "kind": "teacher",
+       "x": 0.3,
+       "face": 1,
+       "pose": "point"
+      },
+      {
+       "kind": "woman",
+       "x": 0.55,
+       "face": -1,
+       "pose": "think"
+      },
+      {
+       "kind": "man",
+       "x": 0.75,
+       "face": -1,
+       "pose": "think"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "Economists at Stanford University studied payroll records from a big American payroll company.",
+      "sk": "Ekonómovia zo Stanfordskej univerzity skúmali údaje o výplatách od veľkej americkej firmy, ktorá spracúva mzdy."
+     },
+     "emph": [
+      "Stanford",
+      "Stanfordskej"
+     ]
+    },
+    {
+     "bg": "indoor",
+     "props": [],
+     "actors": [
+      {
+       "kind": "young_man",
+       "x": 0.35,
+       "face": 1,
+       "pose": "sad"
+      },
+      {
+       "kind": "young_man",
+       "x": 0.5,
+       "face": 1,
+       "pose": "sad"
+      },
+      {
+       "kind": "old_man",
+       "x": 0.75,
+       "face": -1,
+       "pose": "stand"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.7
+     },
+     "counter": {
+      "en": "Age",
+      "sk": "Vek",
+      "value": "22-25"
+     },
+     "text": {
+      "en": "They looked at young workers, aged twenty-two to twenty-five, in jobs where AI can do a lot of the work.",
+      "sk": "Pozreli sa na mladých ľudí vo veku 22 až 25 rokov v profesiách, kde veľa úloh zvládne umelá inteligencia."
+     },
+     "emph": [
+      "young",
+      "mladých"
+     ]
+    },
+    {
+     "bg": "day",
+     "props": [
+      {
+       "kind": "wall",
+       "x1": 0.55,
+       "x2": 1.3,
+       "h": 220
+      }
+     ],
+     "actors": [
+      {
+       "kind": "young_man",
+       "x": 0.3,
+       "face": 1,
+       "pose": "sad"
+      },
+      {
+       "kind": "young_man",
+       "x": 0.42,
+       "face": 1,
+       "pose": "think"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.7
+     },
+     "counter": {
+      "en": "Gap",
+      "sk": "Rozdiel",
+      "value": "19 %"
+     },
+     "text": {
+      "en": "By mid-2026, their employment was 19 percent below where it would have been if it had kept pace with young people in other jobs.",
+      "sk": "V polovici roka 2026 ich pracovalo o 19 percent menej, než keby sa im darilo rovnako ako mladým v iných profesiách."
+     },
+     "emph": [
+      "19",
+      "19"
+     ]
+    },
+    {
+     "bg": "day",
+     "props": [
+      {
+       "kind": "house",
+       "x": 0.75,
+       "scale": 0.9,
+       "lit": true
+      }
+     ],
+     "actors": [
+      {
+       "kind": "young_man",
+       "x": 0.3,
+       "face": 1,
+       "pose": "walk"
+      },
+      {
+       "kind": "merchant",
+       "x": 0.6,
+       "face": -1,
+       "pose": "think"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "Most of them were not being fired. Fewer of them were being hired.",
+      "sk": "Väčšinou ich neprepúšťali. Len ich menej prijímali."
+     },
+     "emph": [
+      "hired.",
+      "prijímali."
+     ]
+    },
+    {
+     "bg": "indoor",
+     "props": [],
+     "actors": [
+      {
+       "kind": "old_man",
+       "x": 0.4,
+       "face": 1,
+       "pose": "joy"
+      },
+      {
+       "kind": "man",
+       "x": 0.62,
+       "face": -1,
+       "pose": "stand"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "Experienced workers in the same jobs showed no such gap.",
+      "sk": "Skúsení ľudia v tých istých profesiách taký rozdiel nemali."
+     },
+     "emph": [
+      "Experienced",
+      "Skúsení"
+     ]
+    },
+    {
+     "bg": "indoor",
+     "props": [],
+     "actors": [
+      {
+       "kind": "woman",
+       "x": 0.4,
+       "face": 1,
+       "pose": "joy"
+      },
+      {
+       "kind": "young_man",
+       "x": 0.62,
+       "face": -1,
+       "pose": "joy"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "And where AI helps people do their work, instead of doing it for them, jobs held steady or grew.",
+      "sk": "A tam, kde umelá inteligencia ľuďom s prácou pomáha a nerobí ju za nich, práce neubudlo, alebo jej dokonca pribudlo."
+     },
+     "emph": [
+      "helps",
+      "pomáha"
+     ]
+    },
+    {
+     "bg": "indoor",
+     "props": [],
+     "actors": [
+      {
+       "kind": "teacher",
+       "x": 0.5,
+       "face": 1,
+       "pose": "think"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "The authors are careful. They say this is a pattern, not proof that AI caused it, and they see no wave of job losses across the whole economy.",
+      "sk": "Autori sú opatrní. Tvrdia, že je to len trend, nie dôkaz, že za to môže umelá inteligencia. A vlnu prepúšťania v celej ekonomike nevidia."
+     },
+     "emph": [
+      "careful.",
+      "opatrní."
+     ]
+    },
+    {
+     "bg": "dusk",
+     "props": [
+      {
+       "kind": "tree",
+       "x": 0.5,
+       "scale": 1.0
+      }
+     ],
+     "actors": [
+      {
+       "kind": "young_man",
+       "x": 0.4,
+       "face": 1,
+       "pose": "think"
+      },
+      {
+       "kind": "woman",
+       "x": 0.6,
+       "face": -1,
+       "pose": "think"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "Nobody knows yet what happens next.",
+      "sk": "Čo bude ďalej, zatiaľ nikto nevie."
+     },
+     "emph": [
+      "Nobody",
+      "nikto"
+     ]
+    },
+    {
+     "bg": "night",
+     "props": [
+      {
+       "kind": "house",
+       "x": 0.6,
+       "scale": 1.0,
+       "lit": true
+      }
+     ],
+     "actors": [
+      {
+       "kind": "man",
+       "x": 0.35,
+       "face": 1,
+       "pose": "think"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "But the big question is the same one the Luddites asked: who gains from the new machine?",
+      "sk": "Ale hlavná otázka je tá istá, akú si kládli ludditi: kto bude mať z nového stroja úžitok?"
+     },
+     "emph": [
+      "who",
+      "kto"
+     ]
+    },
+    {
+     "bg": "dusk",
+     "props": [
+      {
+       "kind": "house",
+       "x": 0.7,
+       "scale": 0.9,
+       "lit": true
+      }
+     ],
+     "actors": [
+      {
+       "kind": "man",
+       "x": 0.4,
+       "face": 1,
+       "pose": "sad"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "People rarely fear a machine itself. They fear a world where their skill no longer counts.",
+      "sk": "Ľudia sa málokedy boja samotného stroja. Boja sa sveta, v ktorom ich zručnosť už nič neznamená."
+     },
+     "emph": [
+      "skill",
+      "zručnosť"
+     ]
+    },
+    {
+     "bg": "night",
+     "props": [
+      {
+       "kind": "house",
+       "x": 0.62,
+       "scale": 1.0,
+       "lit": true
+      },
+      {
+       "kind": "tree",
+       "x": 0.12,
+       "scale": 1.0
+      }
+     ],
+     "actors": [
+      {
+       "kind": "man",
+       "x": 0.25,
+       "face": 1,
+       "pose": "run",
+       "move": "enter_left"
+      },
+      {
+       "kind": "young_man",
+       "x": 0.38,
+       "face": 1,
+       "pose": "run",
+       "move": "enter_left"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "That is what sent those knitters into a workshop one night in March 1811.",
+      "sk": "Práve to v jednu marcovú noc roku 1811 priviedlo tých pletiarov do dielne."
+     },
+     "emph": [
+      "1811.",
+      "1811"
+     ]
+    }
+   ]
+  }
+ ],
+ "subscribe": {
+  "en": "Quick thing: if you like true stories that explain today, subscribe. A new one comes every week.",
+  "sk": "Rýchlo jedna vec: ak ťa bavia skutočné príbehy, ktoré vysvetľujú dnešok, daj odber. Každý týždeň pribudne nový."
+ },
+ "ending": {
+  "en": "Will AI make your own work better, or take part of it away? Tell me in the comments.",
+  "sk": "Myslíš, že umelá inteligencia tvoju prácu zlepší, alebo ti jej časť vezme? Napíš to do komentárov."
+ },
+ "post": {
+  "en": {
+   "title": "The Luddites: Workers Who Smashed Machines (and Why It's Back With AI)",
+   "description": "In 1811, English knitters began smashing machines at night, in the name of a leader who never existed: General Ludd. Within a year, more than 12,000 soldiers were sent against them, breaking a stocking frame became a crime punishable by death, and seventeen men were hanged at York. Today 'Luddite' means someone who hates technology. But historians say the Luddites were fighting something else: machines used to cut pay and replace trained workers. Two hundred years later, a Stanford study finds young workers in AI-exposed jobs are being hired less. What does that really mean, and what does it not mean?",
+   "sources": [
+    "Smithsonian Magazine – Richard Conniff, What the Luddites Really Fought Against – https://www.smithsonianmag.com/history/what-the-luddites-really-fought-against-264412/",
+    "Kevin Binfield (Murray State University) – Luddite history – https://campus.murraystate.edu/academic/faculty/kBinfield/luddites/LudditeHistory.htm",
+    "JSTOR Daily – Luddites on Trial – https://daily.jstor.org/luddites-on-trial",
+    "University of Cambridge – Rage against the machine – https://www.cam.ac.uk/research/news/rage-against-the-machine",
+    "Hansard, House of Lords, Frame-Work Bill debate, 27 February 1812 – https://api.parliament.uk/historic-hansard/lords/1812/feb/27/frame-work-bill",
+    "History.com – The Original Luddites Raged Against the Machine – https://www.history.com/articles/industrial-revolution-luddites-workers",
+    "Brynjolfsson, Chandar, Chen – Canaries in the Coal Mine? (Stanford Digital Economy Lab, rev. Aug 2026) – https://digitaleconomy.stanford.edu/news/canariesaug26/"
+   ],
+   "hashtags": "#luddites #industrialrevolution #history #britishhistory #artificialintelligence #aiandjobs #futureofwork #historyfacts",
+   "social": "In 1811, workers in England smashed machines at night. Breaking one could get you hanged. They weren't against technology. So what were they fighting, and why does it sound so familiar in the age of AI?"
+  },
+  "sk": {
+   "title": "Ludditi: robotníci, ktorí rozbíjali stroje. A prečo sa to vracia s AI",
+   "description": "V roku 1811 začali anglickí pletiari v noci rozbíjať stroje. V mene vodcu, ktorý nikdy nežil: generála Ludda. O rok neskôr proti nim poslali viac ako 12 000 vojakov, za zničenie pletacieho rámu hrozil trest smrti a v Yorku obesili sedemnásť mužov. Dnes je „luddita“ človek, ktorý nemá rád techniku. Historici však hovoria, že ludditi bojovali proti niečomu inému: proti tomu, ako majitelia strojmi znižovali mzdy a nahrádzali vyučených ľudí. O dvesto rokov neskôr zistila štúdia zo Stanfordu, že mladých ľudí v profesiách, kde veľa zvládne umelá inteligencia, prijímajú menej. Čo to naozaj znamená a čo nie?",
+   "sources": [
+    "Smithsonian Magazine – Richard Conniff, What the Luddites Really Fought Against – https://www.smithsonianmag.com/history/what-the-luddites-really-fought-against-264412/",
+    "Kevin Binfield (Murray State University) – Luddite history – https://campus.murraystate.edu/academic/faculty/kBinfield/luddites/LudditeHistory.htm",
+    "JSTOR Daily – Luddites on Trial – https://daily.jstor.org/luddites-on-trial",
+    "University of Cambridge – Rage against the machine – https://www.cam.ac.uk/research/news/rage-against-the-machine",
+    "Hansard, Snemovňa lordov, rozprava o zákone, 27. 2. 1812 – https://api.parliament.uk/historic-hansard/lords/1812/feb/27/frame-work-bill",
+    "Brynjolfsson, Chandar, Chen – Canaries in the Coal Mine? (Stanford, aug. 2026) – https://digitaleconomy.stanford.edu/news/canariesaug26/"
+   ],
+   "hashtags": "#ludditi #historia #dejiny #priemyselnarevolucia #umelainteligencia #praca #zaujimavosti #fakty",
+   "social": "V roku 1811 rozbíjali robotníci v Anglicku v noci stroje. Za jeden rozbitý stroj ťa mohli obesiť. Proti technike pritom neboli. Proti čomu teda bojovali a prečo to dnes s umelou inteligenciou znie tak povedome?"
+  }
+ }
+}

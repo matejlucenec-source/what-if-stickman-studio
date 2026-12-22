@@ -1,0 +1,445 @@
+{
+ "slug": "whiteout60",
+ "seconds": 60,
+ "scene": "whiteout",
+ "mood": "tension",
+ "hook": {
+  "en": "Whiteout. You can't see your feet.",
+  "sk": "Biela tma. Nevidíš si ani na nohy."
+ },
+ "series": {
+  "en": "WHITEOUT, SECOND BY SECOND",
+  "sk": "BIELA TMA SEKUNDU PO SEKUNDE"
+ },
+ "title": {
+  "en": "Caught in a whiteout: why you walk in circles and what to do",
+  "sk": "Zastihne ťa biela tma: prečo chodíš dokola a čo robiť"
+ },
+ "thumb_text": {
+  "en": "YOU WALK IN CIRCLES",
+  "sk": "CHODÍŠ DOKOLA"
+ },
+ "description": {
+  "en": "A whiteout in real time, on an open ridge. In a blizzard (winds of 35 mph or more, snow cutting visibility under a quarter mile for 3+ hours, per the U.S. National Weather Service) snow, sky and ground turn the same white. In a 2009 study (Souman et al., Current Biology) people walked straight only while they could see the sun or moon; under clouds they walked in circles without noticing, and blindfolded walkers sometimes made circles less than 20 meters wide. So: stop instead of searching, call for help (112 in Europe, 911 in the U.S.), get out of the wind behind a rock or in a snow hollow, cover all bare skin (at a wind chill of about -27°F / -33°C, frostbite can start in 30 minutes), keep moving your fingers and toes, and stay put until rescuers come. If you're in a group, stay together.\n\nSources: Souman et al., 'Walking straight into circles', Current Biology 2009 (PubMed 19699093); Max Planck Society press release 'Walking in circles' (2009); National Weather Service – Winter safety (weather.gov/arx/wintersafety); NWS glossary – Blizzard",
+  "sk": "Biela tma v skutočnom čase, na otvorenom hrebeni. Pri snehovej búrke splynú sneh, obloha aj zem do jednej bielej plochy. V pokuse z roku 2009 (Souman a kol., Current Biology) išli ľudia rovno, len kým videli slnko alebo mesiac. Keď sa zatiahlo, chodili dokola a ani o tom nevedeli. Ľudia so zaviazanými očami chodili niekedy v kruhoch užších ako 20 metrov. Preto: zastav a nehľadaj cestu naslepo, volaj 112 (na Slovensku po novom aj horská záchranná služba 153, funguje aj 18 300), schovaj sa pred vetrom za skalu alebo do jamy v snehu, zakry si holú kožu (pri pocitovej teplote okolo -33 °C hrozia omrzliny už o pol hodiny), hýb prstami na rukách aj nohách a čakaj na záchranárov. Ak nie si sám, držte sa spolu.\n\nZdroje: Souman et al., 'Walking straight into circles', Current Biology 2009; Max Planck Society – Walking in circles (2009); National Weather Service – Winter safety; noviny.sk (TASR) – HZS má nové tiesňové číslo 153 (15. 12. 2026)"
+ },
+ "hashtags": {
+  "en": "#whiteout #blizzard #hiking #survival #shorts",
+  "sk": "#hory #tatry #zima #zaujimavosti #shorts"
+ },
+ "ending": {
+  "en": "Would you have stopped, or kept walking? Tell me in the comments.",
+  "sk": "Zastavil by si, alebo by si išiel ďalej? Napíš to do komentárov."
+ },
+ "face": [
+  [
+   0,
+   "shock"
+  ],
+  [
+   5,
+   "worried"
+  ],
+  [
+   11,
+   "neutral"
+  ],
+  [
+   17,
+   "worried"
+  ],
+  [
+   29,
+   "neutral"
+  ],
+  [
+   35,
+   "worried"
+  ],
+  [
+   53,
+   "neutral"
+  ]
+ ],
+ "strain": [
+  [
+   0,
+   0.6
+  ],
+  [
+   29,
+   0.3
+  ],
+  [
+   60,
+   0.2
+  ]
+ ],
+ "sfx_at": [
+  [
+   "thud",
+   17
+  ],
+  [
+   "thud",
+   41
+  ]
+ ],
+ "extra": {
+  "fog": [
+   [
+    0,
+    0.55
+   ],
+   [
+    4,
+    0.95
+   ],
+   [
+    60,
+    0.95
+   ]
+  ],
+  "walk": [
+   [
+    0,
+    0
+   ],
+   [
+    10.8,
+    0
+   ],
+   [
+    11.2,
+    1
+   ],
+   [
+    16.8,
+    1
+   ],
+   [
+    17,
+    0
+   ],
+   [
+    60,
+    0
+   ]
+  ],
+  "map": [
+   [
+    0,
+    0
+   ],
+   [
+    17,
+    0
+   ],
+   [
+    17.4,
+    1
+   ],
+   [
+    28.6,
+    1
+   ],
+   [
+    29,
+    0
+   ],
+   [
+    60,
+    0
+   ]
+  ],
+  "phone": [
+   [
+    0,
+    0
+   ],
+   [
+    35,
+    0
+   ],
+   [
+    35.4,
+    1
+   ],
+   [
+    40.6,
+    1
+   ],
+   [
+    41,
+    0
+   ],
+   [
+    60,
+    0
+   ]
+  ],
+  "crouch": [
+   [
+    0,
+    0
+   ],
+   [
+    41,
+    0
+   ],
+   [
+    41.4,
+    1
+   ],
+   [
+    60,
+    1
+   ]
+  ],
+  "scarf": [
+   [
+    0,
+    0
+   ],
+   [
+    47,
+    0
+   ],
+   [
+    48.5,
+    1
+   ],
+   [
+    60,
+    1
+   ]
+  ],
+  "rescue": [
+   [
+    0,
+    0
+   ],
+   [
+    55,
+    0
+   ],
+   [
+    57,
+    1
+   ],
+   [
+    60,
+    1
+   ]
+  ]
+ },
+ "gauges": [
+  {
+   "key": "vis",
+   "label": {
+    "en": "VISIBILITY",
+    "sk": "VIDITEĽNOSŤ"
+   },
+   "unit": {
+    "en": " ft",
+    "sk": " m"
+   },
+   "mul": {
+    "en": 3.28
+   },
+   "max": 60,
+   "color": "#8fd3ff",
+   "kf": [
+    [
+     0,
+     60
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     60,
+     3
+    ]
+   ]
+  },
+  {
+   "key": "feels",
+   "label": {
+    "en": "FEELS LIKE",
+    "sk": "POCITOVO"
+   },
+   "unit": {
+    "en": "°F",
+    "sk": " °C"
+   },
+   "mul": {
+    "en": 1.8
+   },
+   "add": {
+    "en": 32
+   },
+   "max": -40,
+   "color": "#ff7a1a",
+   "kf": [
+    [
+     0,
+     -33
+    ],
+    [
+     60,
+     -33
+    ]
+   ]
+  }
+ ],
+ "beats": [
+  {
+   "at": 0,
+   "text": {
+    "en": "A whiteout. Snow, sky and ground turn the same white.",
+    "sk": "Biela tma. Sneh, obloha aj zem sú zrazu rovnako biele."
+   },
+   "sfx": [
+    "whoosh"
+   ],
+   "emph": [
+    "white",
+    "biele"
+   ]
+  },
+  {
+   "at": 5,
+   "text": {
+    "en": "No horizon. No shadows. You can't tell up from down.",
+    "sk": "Nevidíš obzor ani tiene. Nevieš, kde je hore a kde dole."
+   },
+   "emph": [
+    "down",
+    "dole"
+   ]
+  },
+  {
+   "at": 11,
+   "text": {
+    "en": "You try to walk straight back to the trail.",
+    "sk": "Skúsiš ísť rovno naspäť na chodník."
+   },
+   "tag": {
+    "en": "STRAIGHT?",
+    "sk": "ROVNO?"
+   },
+   "emph": [
+    "straight",
+    "rovno"
+   ]
+  },
+  {
+   "at": 17,
+   "text": {
+    "en": "You can't. Without the sun or a landmark, people walk in circles.",
+    "sk": "Nejde to. Bez slnka a bez orientačného bodu chodíš dokola."
+   },
+   "tag": {
+    "en": "CIRCLES",
+    "sk": "DOKOLA"
+   },
+   "sfx": [
+    "thud"
+   ],
+   "emph": [
+    "circles",
+    "dokola"
+   ]
+  },
+  {
+   "at": 23,
+   "text": {
+    "en": "Blindfolded, some people in a study made circles under twenty meters wide.",
+    "sk": "Ľudia so zaviazanými očami chodili v pokuse aj v kruhu menšom ako dvadsať metrov."
+   },
+   "tag": {
+    "en": "< 20 m",
+    "sk": "< 20 m"
+   },
+   "emph": [
+    "twenty",
+    "dvadsať"
+   ]
+  },
+  {
+   "at": 29,
+   "text": {
+    "en": "So stop. Don't wander around looking for the way.",
+    "sk": "Tak zastav. Nechoď naslepo hľadať cestu."
+   },
+   "tag": {
+    "en": "STOP",
+    "sk": "ZASTAV"
+   },
+   "emph": [
+    "stop",
+    "zastav"
+   ]
+  },
+  {
+   "at": 35,
+   "text": {
+    "en": "Call for help: 1-1-2 in Europe, 911 in the US.",
+    "sk": "Zavolaj pomoc na číslo 112."
+   },
+   "tag": {
+    "en": "CALL",
+    "sk": "VOLAJ"
+   },
+   "emph": [
+    "help",
+    "pomoc"
+   ]
+  },
+  {
+   "at": 41,
+   "text": {
+    "en": "Get out of the wind: behind a rock, or dig into the snow.",
+    "sk": "Schovaj sa pred vetrom za skalu alebo si vyhrab jamu v snehu."
+   },
+   "tag": {
+    "en": "OUT OF THE WIND",
+    "sk": "PREČ Z VETRA"
+   },
+   "sfx": [
+    "thud"
+   ]
+  },
+  {
+   "at": 47,
+   "text": {
+    "en": "Cover all bare skin. In this cold, frostbite can start in thirty minutes.",
+    "sk": "Zakry si holú kožu. V takom mraze a vetre hrozia omrzliny už o pol hodiny."
+   },
+   "tag": {
+    "en": "30 MIN",
+    "sk": "30 MIN"
+   },
+   "emph": [
+    "thirty",
+    "pol"
+   ]
+  },
+  {
+   "at": 53,
+   "text": {
+    "en": "Stay put. Keep moving your fingers and toes. Wait for the rescuers.",
+    "sk": "Zostaň na mieste. Hýb prstami na rukách aj nohách. Čakaj na záchranárov."
+   },
+   "sfx": [
+    "heart"
+   ],
+   "emph": [
+    "Stay",
+    "Zostaň"
+   ]
+  }
+ ]
+}

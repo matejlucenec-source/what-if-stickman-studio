@@ -1,0 +1,2147 @@
+{
+ "slug": "new_year_resolutions",
+ "kind": "long",
+ "engine": "story",
+ "brand": "story",
+ "date": "2027-01-01",
+ "mood": "wonder",
+ "hook_text": {
+  "en": "The resolution joke is wrong",
+  "sk": "Vtip o predsavzatiach neplatí"
+ },
+ "thumb_text": {
+  "en": "46% vs 4%",
+  "sk": "46 % VS 4 %"
+ },
+ "thumb_scene": [
+  1,
+  4
+ ],
+ "intro": [
+  {
+   "bg": "night",
+   "props": [
+    {
+     "kind": "moon",
+     "x": 0.82,
+     "y": 0.16
+    },
+    {
+     "kind": "house",
+     "x": 0.8,
+     "scale": 0.8,
+     "lit": true
+    }
+   ],
+   "actors": [
+    {
+     "kind": "woman",
+     "x": 0.35,
+     "face": 1,
+     "pose": "joy"
+    },
+    {
+     "kind": "man",
+     "x": 0.55,
+     "face": -1,
+     "pose": "joy"
+    }
+   ],
+   "cam": {
+    "zoom_mul": 0.811
+   },
+   "text": {
+    "en": "Everyone jokes that New Year's resolutions are dead by February.",
+    "sk": "Všetci vtipkujú, že novoročné predsavzatia vo februári už nežijú."
+   },
+   "emph": [
+    "February.",
+    "februári"
+   ]
+  },
+  {
+   "bg": "indoor",
+   "props": [],
+   "actors": [
+    {
+     "kind": "teacher",
+     "x": 0.5,
+     "face": 1,
+     "pose": "point"
+    }
+   ],
+   "cam": {
+    "zoom_mul": 0.811
+   },
+   "text": {
+    "en": "But a psychologist followed people with resolutions for six months, and found something very different.",
+    "sk": "Jeden psychológ však sledoval ľudí s predsavzatím celého pol roka. A zistil niečo úplne iné."
+   },
+   "emph": [
+    "different.",
+    "iné."
+   ]
+  },
+  {
+   "bg": "day",
+   "props": [
+    {
+     "kind": "sun",
+     "x": 0.82,
+     "y": 0.2
+    }
+   ],
+   "actors": [
+    {
+     "kind": "woman",
+     "x": 0.3,
+     "face": 1,
+     "pose": "joy"
+    },
+    {
+     "kind": "man",
+     "x": 0.7,
+     "face": -1,
+     "pose": "sad"
+    }
+   ],
+   "cam": {
+    "zoom_mul": 0.7
+   },
+   "counter": {
+    "en": "More likely",
+    "sk": "Častejšie",
+    "value": "10×"
+   },
+   "text": {
+    "en": "People who made a resolution were about ten times more likely to succeed than people who only wanted to change.",
+    "sk": "Ľudia s predsavzatím uspeli asi desaťkrát častejšie ako ľudia, ktorí sa chceli zmeniť len tak."
+   },
+   "emph": [
+    "ten",
+    "desaťkrát"
+   ]
+  },
+  {
+   "bg": "dusk",
+   "props": [
+    {
+     "kind": "tree",
+     "x": 0.5,
+     "scale": 1.0
+    }
+   ],
+   "actors": [
+    {
+     "kind": "man",
+     "x": 0.5,
+     "face": 1,
+     "pose": "think"
+    }
+   ],
+   "cam": {
+    "zoom_mul": 0.811
+   },
+   "text": {
+    "en": "So why do so many still give up? And what do the ones who make it do differently?",
+    "sk": "Prečo to teda toľkí aj tak vzdajú? A čo robia inak tí, ktorým to vydrží?"
+   },
+   "emph": [
+    "differently?",
+    "inak"
+   ]
+  },
+  {
+   "bg": "day",
+   "props": [
+    {
+     "kind": "tree",
+     "x": 0.15,
+     "scale": 1.0
+    },
+    {
+     "kind": "sun",
+     "x": 0.82,
+     "y": 0.2
+    }
+   ],
+   "actors": [
+    {
+     "kind": "woman",
+     "x": 0.5,
+     "face": 1,
+     "pose": "run"
+    }
+   ],
+   "cam": {
+    "zoom_mul": 0.811
+   },
+   "text": {
+    "en": "Let's follow one person through her year. Her name is Anna. She is made up. The studies are real.",
+    "sk": "Poďme celý rok sledovať jedného človeka. Volá sa Anna. Je vymyslená, ale štúdie sú skutočné."
+   },
+   "emph": [
+    "real.",
+    "skutočné."
+   ]
+  }
+ ],
+ "intro_title": {
+  "en": "The joke",
+  "sk": "Vtip o predsavzatiach"
+ },
+ "chapters": [
+  {
+   "title": {
+    "en": "The fresh start",
+    "sk": "Nový začiatok"
+   },
+   "scenes": [
+    {
+     "bg": "night",
+     "props": [
+      {
+       "kind": "moon",
+       "x": 0.8,
+       "y": 0.15
+      },
+      {
+       "kind": "house",
+       "x": 0.2,
+       "scale": 0.8,
+       "lit": true
+      }
+     ],
+     "actors": [
+      {
+       "kind": "woman",
+       "x": 0.45,
+       "face": 1,
+       "pose": "joy"
+      },
+      {
+       "kind": "man",
+       "x": 0.6,
+       "face": -1,
+       "pose": "joy"
+      },
+      {
+       "kind": "girl",
+       "x": 0.75,
+       "face": -1,
+       "pose": "joy"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "It's New Year's Eve. Anna watches the fireworks with her friends and makes a promise.",
+      "sk": "Je Silvester. Anna pozerá s kamarátmi ohňostroj a niečo si sľúbi."
+     },
+     "emph": [
+      "promise.",
+      "sľúbi."
+     ]
+    },
+    {
+     "bg": "night",
+     "props": [
+      {
+       "kind": "moon",
+       "x": 0.8,
+       "y": 0.15
+      }
+     ],
+     "actors": [
+      {
+       "kind": "woman",
+       "x": 0.5,
+       "face": 1,
+       "pose": "point"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "This year, she will start running. Three times a week.",
+      "sk": "Tento rok začne behať. Trikrát do týždňa."
+     },
+     "emph": [
+      "running.",
+      "behať."
+     ]
+    },
+    {
+     "bg": "indoor",
+     "props": [],
+     "actors": [
+      {
+       "kind": "woman",
+       "x": 0.35,
+       "face": 1,
+       "pose": "think"
+      },
+      {
+       "kind": "man",
+       "x": 0.55,
+       "face": -1,
+       "pose": "think"
+      },
+      {
+       "kind": "old_woman",
+       "x": 0.75,
+       "face": -1,
+       "pose": "think"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "She is not alone. In a big Swedish study, the most common resolutions were about health, weight and eating.",
+      "sk": "Nie je v tom sama. Vo veľkej švédskej štúdii sa najčastejšie predsavzatia týkali zdravia, váhy a jedla."
+     },
+     "emph": [
+      "health,",
+      "zdravia,"
+     ]
+    },
+    {
+     "bg": "day",
+     "props": [
+      {
+       "kind": "sun",
+       "x": 0.82,
+       "y": 0.2
+      },
+      {
+       "kind": "tree",
+       "x": 0.85,
+       "scale": 1.0
+      }
+     ],
+     "actors": [
+      {
+       "kind": "woman",
+       "x": 0.45,
+       "face": 1,
+       "pose": "run",
+       "move": "enter_left"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "January the first. Anna goes out for her very first run.",
+      "sk": "Prvého januára. Anna vybehne na svoj úplne prvý beh."
+     },
+     "emph": [
+      "first",
+      "prvý"
+     ]
+    },
+    {
+     "bg": "day",
+     "props": [
+      {
+       "kind": "house",
+       "x": 0.75,
+       "scale": 0.8,
+       "lit": true
+      }
+     ],
+     "actors": [
+      {
+       "kind": "woman",
+       "x": 0.4,
+       "face": 1,
+       "pose": "think"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "But why start on January the first, and not on some random Tuesday in October?",
+      "sk": "Ale prečo začať práve prvého januára, a nie v hocijaký utorok v októbri?"
+     },
+     "emph": [
+      "October?",
+      "októbri?"
+     ]
+    },
+    {
+     "bg": "indoor",
+     "props": [],
+     "actors": [
+      {
+       "kind": "woman",
+       "x": 0.3,
+       "face": 1,
+       "pose": "point"
+      },
+      {
+       "kind": "teacher",
+       "x": 0.55,
+       "face": -1,
+       "pose": "think"
+      },
+      {
+       "kind": "young_man",
+       "x": 0.75,
+       "face": -1,
+       "pose": "think"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "Three researchers, Hengchen Dai, Katherine Milkman and Jason Riis, looked into exactly that.",
+      "sk": "Presne na to sa pozreli traja vedci: Hengchen Dai, Katherine Milkmanová a Jason Riis."
+     },
+     "emph": [
+      "exactly",
+      "presne"
+     ]
+    },
+    {
+     "bg": "indoor",
+     "props": [],
+     "actors": [
+      {
+       "kind": "young_man",
+       "x": 0.4,
+       "face": 1,
+       "pose": "think"
+      },
+      {
+       "kind": "woman",
+       "x": 0.62,
+       "face": -1,
+       "pose": "point"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "They found that Google searches for the word 'diet' jump at the start of every year.",
+      "sk": "Zistili, že na začiatku každého roka ľudia oveľa viac hľadajú na Googli slovo „diéta“."
+     },
+     "emph": [
+      "diet'",
+      "diéta“."
+     ]
+    },
+    {
+     "bg": "indoor",
+     "props": [],
+     "actors": [
+      {
+       "kind": "young_man",
+       "x": 0.35,
+       "face": 1,
+       "pose": "point"
+      },
+      {
+       "kind": "man",
+       "x": 0.6,
+       "face": -1,
+       "pose": "think"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "But also at the start of every month, and every week.",
+      "sk": "Ale aj na začiatku každého mesiaca a každého týždňa."
+     },
+     "emph": [
+      "week.",
+      "týždňa."
+     ]
+    },
+    {
+     "bg": "day",
+     "props": [
+      {
+       "kind": "fence",
+       "x1": -0.3,
+       "x2": 1.3,
+       "scale": 0.7
+      }
+     ],
+     "actors": [
+      {
+       "kind": "young_man",
+       "x": 0.3,
+       "face": 1,
+       "pose": "run"
+      },
+      {
+       "kind": "girl",
+       "x": 0.45,
+       "face": 1,
+       "pose": "run"
+      },
+      {
+       "kind": "boy",
+       "x": 0.6,
+       "face": 1,
+       "pose": "run"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "At one American university, students went to the gym more often at the start of a week, a month, a new semester, and after their birthday.",
+      "sk": "Na jednej americkej univerzite chodili študenti častejšie do posilňovne na začiatku týždňa, mesiaca, nového semestra a po narodeninách."
+     },
+     "emph": [
+      "birthday.",
+      "narodeninách."
+     ]
+    },
+    {
+     "bg": "night",
+     "props": [
+      {
+       "kind": "campfire",
+       "x": 0.6,
+       "scale": 1.0
+      }
+     ],
+     "actors": [
+      {
+       "kind": "young_man",
+       "x": 0.4,
+       "face": 1,
+       "pose": "joy"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "Except after their twenty-first birthday. Then, they went less.",
+      "sk": "Okrem dvadsiatych prvých narodenín. Po nich chodili menej."
+     },
+     "emph": [
+      "less.",
+      "menej."
+     ]
+    },
+    {
+     "bg": "indoor",
+     "props": [],
+     "actors": [
+      {
+       "kind": "teacher",
+       "x": 0.5,
+       "face": 1,
+       "pose": "point"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "The researchers called it the fresh start effect.",
+      "sk": "Vedci to nazvali efektom nového začiatku."
+     },
+     "emph": [
+      "fresh",
+      "nového"
+     ]
+    },
+    {
+     "bg": "day",
+     "props": [
+      {
+       "kind": "sun",
+       "x": 0.82,
+       "y": 0.2
+      }
+     ],
+     "actors": [
+      {
+       "kind": "woman",
+       "x": 0.55,
+       "face": 1,
+       "pose": "joy"
+      },
+      {
+       "kind": "woman",
+       "x": 0.25,
+       "face": 1,
+       "pose": "sad",
+       "move": "fade_out",
+       "scale": 0.9
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "A new date feels like a clean page. Your old mistakes stay in the old year.",
+      "sk": "Nový dátum pôsobí ako čistý list. Staré chyby zostávajú v starom roku."
+     },
+     "emph": [
+      "clean",
+      "čistý"
+     ]
+    },
+    {
+     "bg": "day",
+     "props": [
+      {
+       "kind": "tree",
+       "x": 0.85,
+       "scale": 1.0
+      }
+     ],
+     "actors": [
+      {
+       "kind": "woman",
+       "x": 0.45,
+       "face": 1,
+       "pose": "run"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "So a New Year's resolution is not silly. It uses a real trick of the mind.",
+      "sk": "Novoročné predsavzatie teda nie je hlúposť. Využíva skutočný trik nášho mozgu."
+     },
+     "emph": [
+      "trick",
+      "trik"
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "46 percent",
+    "sk": "46 percent"
+   },
+   "scenes": [
+    {
+     "bg": "indoor",
+     "props": [],
+     "actors": [
+      {
+       "kind": "teacher",
+       "x": 0.5,
+       "face": 1,
+       "pose": "think"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "But does it actually work? The psychologist John Norcross wanted to know.",
+      "sk": "Ale naozaj to funguje? To chcel vedieť psychológ John Norcross."
+     },
+     "emph": [
+      "Norcross",
+      "Norcross."
+     ]
+    },
+    {
+     "bg": "day",
+     "props": [],
+     "actors": [
+      {
+       "kind": "woman",
+       "x": 0.15,
+       "face": 1,
+       "pose": "stand"
+      },
+      {
+       "kind": "man",
+       "x": 0.27,
+       "face": 1,
+       "pose": "stand"
+      },
+      {
+       "kind": "young_man",
+       "x": 0.39,
+       "face": 1,
+       "pose": "stand"
+      },
+      {
+       "kind": "old_woman",
+       "x": 0.51,
+       "face": 1,
+       "pose": "stand"
+      },
+      {
+       "kind": "man",
+       "x": 0.63,
+       "face": 1,
+       "pose": "stand"
+      },
+      {
+       "kind": "girl",
+       "x": 0.75,
+       "face": 1,
+       "pose": "stand"
+      },
+      {
+       "kind": "young_man",
+       "x": 0.87,
+       "face": 1,
+       "pose": "stand"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.7
+     },
+     "counter": {
+      "en": "Resolvers",
+      "sk": "S predsavzatím",
+      "value": "159"
+     },
+     "text": {
+      "en": "His team followed 159 people who had made a New Year's resolution.",
+      "sk": "Jeho tím sledoval 159 ľudí, ktorí si dali novoročné predsavzatie."
+     },
+     "emph": [
+      "159",
+      "159"
+     ]
+    },
+    {
+     "bg": "day",
+     "props": [],
+     "actors": [
+      {
+       "kind": "man",
+       "x": 0.2,
+       "face": -1,
+       "pose": "think"
+      },
+      {
+       "kind": "woman",
+       "x": 0.35,
+       "face": -1,
+       "pose": "think"
+      },
+      {
+       "kind": "young_man",
+       "x": 0.5,
+       "face": -1,
+       "pose": "think"
+      },
+      {
+       "kind": "old_man",
+       "x": 0.65,
+       "face": -1,
+       "pose": "think"
+      },
+      {
+       "kind": "woman",
+       "x": 0.8,
+       "face": -1,
+       "pose": "think"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.7
+     },
+     "counter": {
+      "en": "No resolution",
+      "sk": "Bez predsavzatia",
+      "value": "123"
+     },
+     "text": {
+      "en": "And 123 people who also wanted to change something, just not with a New Year's resolution.",
+      "sk": "A 123 ľudí, ktorí tiež chceli niečo zmeniť, len bez novoročného predsavzatia."
+     },
+     "emph": [
+      "123",
+      "123"
+     ]
+    },
+    {
+     "bg": "indoor",
+     "props": [],
+     "actors": [
+      {
+       "kind": "teacher",
+       "x": 0.35,
+       "face": 1,
+       "pose": "point"
+      },
+      {
+       "kind": "woman",
+       "x": 0.65,
+       "face": -1,
+       "pose": "think"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "For six months, researchers called them on the phone and asked how it was going.",
+      "sk": "Pol roka im výskumníci volali a pýtali sa, ako im to ide."
+     },
+     "emph": [
+      "phone",
+      "volali"
+     ]
+    },
+    {
+     "bg": "day",
+     "props": [
+      {
+       "kind": "sun",
+       "x": 0.82,
+       "y": 0.2
+      }
+     ],
+     "actors": [
+      {
+       "kind": "woman",
+       "x": 0.3,
+       "face": 1,
+       "pose": "joy"
+      },
+      {
+       "kind": "man",
+       "x": 0.45,
+       "face": 1,
+       "pose": "joy"
+      },
+      {
+       "kind": "young_man",
+       "x": 0.6,
+       "face": 1,
+       "pose": "sad"
+      },
+      {
+       "kind": "woman",
+       "x": 0.75,
+       "face": 1,
+       "pose": "sad"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.7
+     },
+     "counter": {
+      "en": "Still going",
+      "sk": "Stále vydržali",
+      "value": "46 %"
+     },
+     "text": {
+      "en": "After six months, 46 percent of the people with a resolution were still keeping it.",
+      "sk": "Po pol roku stále dodržiavalo svoje predsavzatie 46 percent z nich."
+     },
+     "emph": [
+      "46",
+      "46"
+     ]
+    },
+    {
+     "bg": "dusk",
+     "props": [],
+     "actors": [
+      {
+       "kind": "man",
+       "x": 0.5,
+       "face": 1,
+       "pose": "sad"
+      },
+      {
+       "kind": "old_man",
+       "x": 0.3,
+       "face": 1,
+       "pose": "sad"
+      },
+      {
+       "kind": "woman",
+       "x": 0.7,
+       "face": -1,
+       "pose": "sad"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.7
+     },
+     "counter": {
+      "en": "Without",
+      "sk": "Bez neho",
+      "value": "4 %"
+     },
+     "text": {
+      "en": "Among the people without a resolution, it was just 4 percent.",
+      "sk": "Z ľudí bez predsavzatia to boli len 4 percentá."
+     },
+     "emph": [
+      "4",
+      "4"
+     ]
+    },
+    {
+     "bg": "day",
+     "props": [
+      {
+       "kind": "sun",
+       "x": 0.82,
+       "y": 0.2
+      }
+     ],
+     "actors": [
+      {
+       "kind": "woman",
+       "x": 0.5,
+       "face": 1,
+       "pose": "joy"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "A clear decision with a start date made a huge difference.",
+      "sk": "Jasné rozhodnutie s dátumom začiatku znamenalo obrovský rozdiel."
+     },
+     "emph": [
+      "huge",
+      "obrovský"
+     ]
+    },
+    {
+     "bg": "indoor",
+     "props": [],
+     "actors": [
+      {
+       "kind": "teacher",
+       "x": 0.5,
+       "face": 1,
+       "pose": "point"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "In Norcross's research, the best sign of success was simple: being truly ready to change.",
+      "sk": "V Norcrossovom výskume najlepšie predpovedalo úspech niečo jednoduché: či bol človek naozaj pripravený na zmenu."
+     },
+     "emph": [
+      "ready",
+      "pripravený"
+     ]
+    },
+    {
+     "bg": "day",
+     "props": [
+      {
+       "kind": "sun",
+       "x": 0.82,
+       "y": 0.2
+      },
+      {
+       "kind": "tree",
+       "x": 0.12,
+       "scale": 1.0
+      }
+     ],
+     "actors": [
+      {
+       "kind": "woman",
+       "x": 0.45,
+       "face": 1,
+       "pose": "run",
+       "move": "enter_left"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "Anna is ready. She runs on Monday, Wednesday and Friday.",
+      "sk": "Anna je pripravená. Behá v pondelok, v stredu a v piatok."
+     },
+     "emph": [
+      "ready.",
+      "pripravená."
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "The bad week",
+    "sk": "Zlý týždeň"
+   },
+   "scenes": [
+    {
+     "bg": "dark",
+     "props": [
+      {
+       "kind": "house",
+       "x": 0.75,
+       "scale": 0.8,
+       "lit": true
+      }
+     ],
+     "actors": [
+      {
+       "kind": "woman",
+       "x": 0.4,
+       "face": 1,
+       "pose": "sad"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "Then comes the third week of January. It's cold and dark, Anna is tired, and she skips a run.",
+      "sk": "Potom príde tretí januárový týždeň. Je zima a tma, Anna je unavená a jeden beh vynechá."
+     },
+     "emph": [
+      "skips",
+      "vynechá."
+     ]
+    },
+    {
+     "bg": "indoor",
+     "props": [],
+     "actors": [
+      {
+       "kind": "woman",
+       "x": 0.5,
+       "face": 1,
+       "pose": "sad"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "Then another one.",
+      "sk": "Potom ďalší."
+     },
+     "emph": [
+      "another",
+      "ďalší."
+     ]
+    },
+    {
+     "bg": "indoor",
+     "props": [],
+     "actors": [
+      {
+       "kind": "woman",
+       "x": 0.5,
+       "face": 1,
+       "pose": "sad"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "This is where many people give up. They think: I have no willpower. It's over.",
+      "sk": "Práve tu to mnohí vzdajú. Povedia si: nemám silnú vôľu, je koniec."
+     },
+     "emph": [
+      "over.",
+      "koniec."
+     ]
+    },
+    {
+     "bg": "indoor",
+     "props": [],
+     "actors": [
+      {
+       "kind": "teacher",
+       "x": 0.35,
+       "face": 1,
+       "pose": "point"
+      },
+      {
+       "kind": "woman",
+       "x": 0.65,
+       "face": -1,
+       "pose": "think"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "Researchers who study relapse know this trap well. One slip makes people believe they are weak.",
+      "sk": "Vedci, ktorí skúmajú, prečo ľudia pri zmene zlyhávajú, túto pascu dobre poznajú. Jedno zlyhanie a človek uverí, že je slaboch."
+     },
+     "emph": [
+      "trap",
+      "pascu"
+     ]
+    },
+    {
+     "bg": "day",
+     "props": [
+      {
+       "kind": "sun",
+       "x": 0.82,
+       "y": 0.2
+      }
+     ],
+     "actors": [
+      {
+       "kind": "man",
+       "x": 0.35,
+       "face": 1,
+       "pose": "think"
+      },
+      {
+       "kind": "woman",
+       "x": 0.6,
+       "face": -1,
+       "pose": "point"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "People who succeed treat a slip differently. They look for what caused it, and avoid that situation next time.",
+      "sk": "Tí, ktorým to vyjde, berú zlyhanie inak. Hľadajú, čo ho spôsobilo, a nabudúce sa takej situácii vyhnú."
+     },
+     "emph": [
+      "caused",
+      "spôsobilo,"
+     ]
+    },
+    {
+     "bg": "night",
+     "props": [
+      {
+       "kind": "house",
+       "x": 0.3,
+       "scale": 0.9,
+       "lit": true
+      },
+      {
+       "kind": "moon",
+       "x": 0.8,
+       "y": 0.18
+      }
+     ],
+     "actors": [
+      {
+       "kind": "woman",
+       "x": 0.6,
+       "face": 1,
+       "pose": "sad"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "Anna notices a pattern. She always skips when she plans to run after work, in the dark.",
+      "sk": "Anna si všimne, že to má vždy ten istý dôvod. Beh vynechá vždy, keď ho má naplánovaný po práci, za tmy."
+     },
+     "emph": [
+      "dark.",
+      "tmy."
+     ]
+    },
+    {
+     "bg": "day",
+     "props": [
+      {
+       "kind": "sun",
+       "x": 0.2,
+       "y": 0.25
+      },
+      {
+       "kind": "house",
+       "x": 0.8,
+       "scale": 0.8,
+       "lit": true
+      }
+     ],
+     "actors": [
+      {
+       "kind": "woman",
+       "x": 0.45,
+       "face": 1,
+       "pose": "run"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "So she moves her run to the morning, before work.",
+      "sk": "Tak si beh presunie na ráno, pred prácu."
+     },
+     "emph": [
+      "morning,",
+      "ráno,"
+     ]
+    },
+    {
+     "bg": "indoor",
+     "props": [
+      {
+       "kind": "coins",
+       "x": 0.6,
+       "n": 3,
+       "scale": 1.0
+      }
+     ],
+     "actors": [
+      {
+       "kind": "woman",
+       "x": 0.4,
+       "face": 1,
+       "pose": "joy"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "And after every week she keeps, she gives herself a small reward.",
+      "sk": "A za každý týždeň, ktorý zvládne, si dá malú odmenu."
+     },
+     "emph": [
+      "reward.",
+      "odmenu."
+     ]
+    },
+    {
+     "bg": "indoor",
+     "props": [],
+     "actors": [
+      {
+       "kind": "teacher",
+       "x": 0.5,
+       "face": 1,
+       "pose": "point"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "That is what the successful resolvers in Norcross's research did: they changed their surroundings and rewarded themselves.",
+      "sk": "Presne to robili úspešní ľudia v Norcrossovom výskume: zmenili si prostredie a odmeňovali sa."
+     },
+     "emph": [
+      "rewarded",
+      "odmeňovali"
+     ]
+    },
+    {
+     "bg": "indoor",
+     "props": [],
+     "actors": [
+      {
+       "kind": "man",
+       "x": 0.4,
+       "face": 1,
+       "pose": "think"
+      },
+      {
+       "kind": "woman",
+       "x": 0.62,
+       "face": -1,
+       "pose": "point"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "What did not help much? Scaring yourself.",
+      "sk": "A čo veľmi nepomáhalo? Strašiť sám seba."
+     },
+     "emph": [
+      "Scaring",
+      "Strašiť"
+     ]
+    },
+    {
+     "bg": "indoor",
+     "props": [],
+     "actors": [
+      {
+       "kind": "man",
+       "x": 0.5,
+       "face": 1,
+       "pose": "sad"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "People who failed more often used scare tactics, like taping pictures of black smoker's lungs to the wall.",
+      "sk": "Tí, ktorým to nevyšlo, sa častejšie strašili. Napríklad si na stenu lepili obrázky čiernych fajčiarskych pľúc."
+     },
+     "emph": [
+      "black",
+      "čiernych"
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "How long a habit takes",
+    "sk": "Ako dlho trvá zvyk"
+   },
+   "scenes": [
+    {
+     "bg": "dusk",
+     "props": [
+      {
+       "kind": "tree",
+       "x": 0.5,
+       "scale": 1.0
+      }
+     ],
+     "actors": [
+      {
+       "kind": "woman",
+       "x": 0.5,
+       "face": 1,
+       "pose": "think"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.7
+     },
+     "counter": {
+      "en": "Popular claim",
+      "sk": "Známa poučka",
+      "value": "21"
+     },
+     "text": {
+      "en": "But when will running start to feel easy? You may have heard that a new habit takes 21 days.",
+      "sk": "Kedy však začne byť beh ľahký? Možno si počul, že vytvoriť nový zvyk trvá 21 dní."
+     },
+     "emph": [
+      "21",
+      "21"
+     ]
+    },
+    {
+     "bg": "indoor",
+     "props": [],
+     "actors": [
+      {
+       "kind": "teacher",
+       "x": 0.5,
+       "face": 1,
+       "pose": "sad"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "That number comes from a 1960 self-help book. It was never properly tested.",
+      "sk": "To číslo pochádza z jednej motivačnej knihy z roku 1960. Nikto ho poriadne neoveril."
+     },
+     "emph": [
+      "tested.",
+      "neoveril."
+     ]
+    },
+    {
+     "bg": "indoor",
+     "props": [],
+     "actors": [
+      {
+       "kind": "woman",
+       "x": 0.35,
+       "face": 1,
+       "pose": "point"
+      },
+      {
+       "kind": "young_man",
+       "x": 0.6,
+       "face": -1,
+       "pose": "think"
+      },
+      {
+       "kind": "man",
+       "x": 0.78,
+       "face": -1,
+       "pose": "think"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "In 2009, psychologist Phillippa Lally and her team at University College London tested it.",
+      "sk": "V roku 2009 to otestovala psychologička Phillippa Lallyová so svojím tímom na University College London."
+     },
+     "emph": [
+      "Lally",
+      "Lallyová"
+     ]
+    },
+    {
+     "bg": "day",
+     "props": [],
+     "actors": [
+      {
+       "kind": "young_man",
+       "x": 0.2,
+       "face": 1,
+       "pose": "stand"
+      },
+      {
+       "kind": "woman",
+       "x": 0.32,
+       "face": 1,
+       "pose": "stand"
+      },
+      {
+       "kind": "man",
+       "x": 0.44,
+       "face": 1,
+       "pose": "stand"
+      },
+      {
+       "kind": "girl",
+       "x": 0.56,
+       "face": 1,
+       "pose": "stand"
+      },
+      {
+       "kind": "young_man",
+       "x": 0.68,
+       "face": 1,
+       "pose": "stand"
+      },
+      {
+       "kind": "woman",
+       "x": 0.8,
+       "face": 1,
+       "pose": "stand"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.7
+     },
+     "counter": {
+      "en": "Volunteers",
+      "sk": "Dobrovoľníci",
+      "value": "96"
+     },
+     "text": {
+      "en": "96 volunteers each picked one new thing to do every day.",
+      "sk": "96 dobrovoľníkov si vybralo jednu novú vec, ktorú budú robiť každý deň."
+     },
+     "emph": [
+      "96",
+      "96"
+     ]
+    },
+    {
+     "bg": "day",
+     "props": [
+      {
+       "kind": "tree",
+       "x": 0.85,
+       "scale": 1.0
+      }
+     ],
+     "actors": [
+      {
+       "kind": "woman",
+       "x": 0.3,
+       "face": 1,
+       "pose": "carry"
+      },
+      {
+       "kind": "man",
+       "x": 0.6,
+       "face": 1,
+       "pose": "run"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "For example, eating a piece of fruit with lunch, or going for a fifteen-minute run before dinner.",
+      "sk": "Napríklad zjesť k obedu kus ovocia alebo si pred večerou ísť na pätnásť minút zabehať."
+     },
+     "emph": [
+      "fruit",
+      "ovocia"
+     ]
+    },
+    {
+     "bg": "indoor",
+     "props": [],
+     "actors": [
+      {
+       "kind": "young_man",
+       "x": 0.4,
+       "face": 1,
+       "pose": "point"
+      },
+      {
+       "kind": "woman",
+       "x": 0.62,
+       "face": -1,
+       "pose": "think"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "Every day, they reported how automatic it felt.",
+      "sk": "Každý deň si zapísali, ako veľmi to už robia automaticky."
+     },
+     "emph": [
+      "automatic",
+      "automaticky."
+     ]
+    },
+    {
+     "bg": "day",
+     "props": [
+      {
+       "kind": "sun",
+       "x": 0.82,
+       "y": 0.2
+      }
+     ],
+     "actors": [
+      {
+       "kind": "woman",
+       "x": 0.5,
+       "face": 1,
+       "pose": "joy"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.7
+     },
+     "counter": {
+      "en": "Average",
+      "sk": "Priemer",
+      "value": "66"
+     },
+     "text": {
+      "en": "On average, it took 66 days until the new habit ran on its own.",
+      "sk": "V priemere trvalo 66 dní, kým nový zvyk išiel sám od seba."
+     },
+     "emph": [
+      "66",
+      "66"
+     ]
+    },
+    {
+     "bg": "day",
+     "props": [],
+     "actors": [
+      {
+       "kind": "man",
+       "x": 0.42,
+       "face": 1,
+       "pose": "joy"
+      },
+      {
+       "kind": "old_man",
+       "x": 0.72,
+       "face": -1,
+       "pose": "sad"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.55
+     },
+     "counter": {
+      "en": "Range",
+      "sk": "Rozpätie",
+      "value": "18-254"
+     },
+     "text": {
+      "en": "For some, it took 18 days. For others, by the researchers' estimate, 254 days.",
+      "sk": "Niekomu to trvalo 18 dní. Inému podľa odhadu výskumníkov až 254 dní."
+     },
+     "emph": [
+      "254",
+      "254"
+     ]
+    },
+    {
+     "bg": "day",
+     "props": [
+      {
+       "kind": "sun",
+       "x": 0.82,
+       "y": 0.2
+      },
+      {
+       "kind": "tree",
+       "x": 0.12,
+       "scale": 1.0
+      }
+     ],
+     "actors": [
+      {
+       "kind": "woman",
+       "x": 0.5,
+       "face": 1,
+       "pose": "joy"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "And the best news for Anna: missing a single day did not ruin the habit.",
+      "sk": "A najlepšia správa pre Annu: keď jeden deň vynechali, zvyku to neuškodilo."
+     },
+     "emph": [
+      "single",
+      "jeden"
+     ]
+    },
+    {
+     "bg": "dusk",
+     "props": [],
+     "actors": [
+      {
+       "kind": "man",
+       "x": 0.5,
+       "face": 1,
+       "pose": "sad"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "Only the people who skipped again and again never got there.",
+      "sk": "Nevyšlo to len tým, ktorí vynechávali znova a znova."
+     },
+     "emph": [
+      "again",
+      "znova"
+     ]
+    },
+    {
+     "bg": "day",
+     "props": [
+      {
+       "kind": "sun",
+       "x": 0.82,
+       "y": 0.2
+      },
+      {
+       "kind": "house",
+       "x": 0.8,
+       "scale": 0.8,
+       "lit": true
+      }
+     ],
+     "actors": [
+      {
+       "kind": "woman",
+       "x": 0.4,
+       "face": 1,
+       "pose": "run"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "Sixty-six days after New Year is early March.",
+      "sk": "Šesťdesiatšesť dní po Novom roku je začiatok marca."
+     },
+     "emph": [
+      "March.",
+      "marca."
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "en": "One year later",
+    "sk": "O rok neskôr"
+   },
+   "scenes": [
+    {
+     "bg": "indoor",
+     "props": [],
+     "actors": [
+      {
+       "kind": "woman",
+       "x": 0.2,
+       "face": 1,
+       "pose": "stand"
+      },
+      {
+       "kind": "man",
+       "x": 0.32,
+       "face": 1,
+       "pose": "stand"
+      },
+      {
+       "kind": "old_woman",
+       "x": 0.44,
+       "face": 1,
+       "pose": "stand"
+      },
+      {
+       "kind": "young_man",
+       "x": 0.56,
+       "face": -1,
+       "pose": "stand"
+      },
+      {
+       "kind": "woman",
+       "x": 0.68,
+       "face": -1,
+       "pose": "stand"
+      },
+      {
+       "kind": "man",
+       "x": 0.8,
+       "face": -1,
+       "pose": "stand"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.7
+     },
+     "counter": {
+      "en": "People",
+      "sk": "Ľudia",
+      "value": "1 066"
+     },
+     "text": {
+      "en": "In Sweden, researchers followed more than a thousand people with New Year's resolutions for a whole year.",
+      "sk": "Vo Švédsku sledovali vedci viac ako tisíc ľudí s novoročným predsavzatím celý rok."
+     },
+     "emph": [
+      "thousand",
+      "tisíc"
+     ]
+    },
+    {
+     "bg": "day",
+     "props": [
+      {
+       "kind": "sun",
+       "x": 0.82,
+       "y": 0.2
+      }
+     ],
+     "actors": [
+      {
+       "kind": "woman",
+       "x": 0.35,
+       "face": 1,
+       "pose": "joy"
+      },
+      {
+       "kind": "man",
+       "x": 0.55,
+       "face": 1,
+       "pose": "joy"
+      },
+      {
+       "kind": "young_man",
+       "x": 0.75,
+       "face": -1,
+       "pose": "sad"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.7
+     },
+     "counter": {
+      "en": "Kept it",
+      "sk": "Dodržali",
+      "value": "55 %"
+     },
+     "text": {
+      "en": "After a year, 55 percent of those who answered said they had kept their resolution.",
+      "sk": "Po roku 55 percent z tých, čo odpovedali, tvrdilo, že predsavzatie dodržali."
+     },
+     "emph": [
+      "55",
+      "55"
+     ]
+    },
+    {
+     "bg": "indoor",
+     "props": [],
+     "actors": [
+      {
+       "kind": "teacher",
+       "x": 0.5,
+       "face": 1,
+       "pose": "point"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "And one detail made a difference: how the goal was worded.",
+      "sk": "A jedna drobnosť bola dôležitá: ako si cieľ sformulovali."
+     },
+     "emph": [
+      "worded.",
+      "sformulovali."
+     ]
+    },
+    {
+     "bg": "day",
+     "props": [
+      {
+       "kind": "sun",
+       "x": 0.82,
+       "y": 0.2
+      }
+     ],
+     "actors": [
+      {
+       "kind": "woman",
+       "x": 0.45,
+       "face": 1,
+       "pose": "run"
+      },
+      {
+       "kind": "man",
+       "x": 0.65,
+       "face": 1,
+       "pose": "joy"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.7
+     },
+     "counter": {
+      "en": "'I will start'",
+      "sk": "„Začnem“",
+      "value": "59 %"
+     },
+     "text": {
+      "en": "People who wanted to start doing something, like 'I will run', succeeded more often: 59 percent.",
+      "sk": "Ľudia, ktorí chceli s niečím začať, napríklad „budem behať“, uspeli častejšie: 59 percent."
+     },
+     "emph": [
+      "start",
+      "začať,"
+     ]
+    },
+    {
+     "bg": "dusk",
+     "props": [
+      {
+       "kind": "coins",
+       "x": 0.6,
+       "n": 5,
+       "scale": 1.0
+      }
+     ],
+     "actors": [
+      {
+       "kind": "man",
+       "x": 0.4,
+       "face": 1,
+       "pose": "sad"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.7
+     },
+     "counter": {
+      "en": "'I will stop'",
+      "sk": "„Prestanem“",
+      "value": "47 %"
+     },
+     "text": {
+      "en": "People who wanted to stop something, like 'no more sweets', managed it 47 percent of the time.",
+      "sk": "Z tých, ktorí chceli s niečím prestať, napríklad „už žiadne sladkosti“, to zvládlo 47 percent."
+     },
+     "emph": [
+      "stop",
+      "prestať,"
+     ]
+    },
+    {
+     "bg": "day",
+     "props": [
+      {
+       "kind": "sun",
+       "x": 0.82,
+       "y": 0.2
+      },
+      {
+       "kind": "tree",
+       "x": 0.12,
+       "scale": 1.0
+      }
+     ],
+     "actors": [
+      {
+       "kind": "woman",
+       "x": 0.5,
+       "face": 1,
+       "pose": "joy"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "Anna's goal was a 'start' goal. Lucky her.",
+      "sk": "Annin cieľ bol „začnem“. Má šťastie."
+     },
+     "emph": [
+      "Lucky",
+      "šťastie."
+     ]
+    },
+    {
+     "bg": "day",
+     "props": [
+      {
+       "kind": "house",
+       "x": 0.25,
+       "scale": 0.8,
+       "lit": true
+      },
+      {
+       "kind": "sun",
+       "x": 0.85,
+       "y": 0.22
+      }
+     ],
+     "actors": [
+      {
+       "kind": "woman",
+       "x": 0.5,
+       "face": 1,
+       "pose": "run",
+       "move": "enter_left"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "One morning in March, Anna notices something. She grabs her shoes without thinking.",
+      "sk": "Jedného marcového rána si Anna niečo všimne. Po teniskách siahne bez rozmýšľania."
+     },
+     "emph": [
+      "thinking.",
+      "rozmýšľania."
+     ]
+    },
+    {
+     "bg": "day",
+     "props": [
+      {
+       "kind": "hills"
+      },
+      {
+       "kind": "tree",
+       "x": 0.85,
+       "scale": 1.0
+      }
+     ],
+     "actors": [
+      {
+       "kind": "woman",
+       "x": 0.45,
+       "face": 1,
+       "pose": "run"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "She is not much faster. But now she is someone who runs.",
+      "sk": "Nie je oveľa rýchlejšia. Ale už je človek, ktorý behá."
+     },
+     "emph": [
+      "runs.",
+      "behá."
+     ]
+    },
+    {
+     "bg": "dusk",
+     "props": [
+      {
+       "kind": "tree",
+       "x": 0.5,
+       "scale": 1.0
+      }
+     ],
+     "actors": [
+      {
+       "kind": "man",
+       "x": 0.5,
+       "face": 1,
+       "pose": "think"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "Many resolutions do not die in January. They die the day someone decides that one bad week means the end.",
+      "sk": "Mnohé predsavzatia neskončia v januári. Skončia v deň, keď si niekto povie, že jeden zlý týždeň znamená koniec."
+     },
+     "emph": [
+      "end.",
+      "koniec."
+     ]
+    },
+    {
+     "bg": "day",
+     "props": [
+      {
+       "kind": "sun",
+       "x": 0.82,
+       "y": 0.2
+      }
+     ],
+     "actors": [
+      {
+       "kind": "woman",
+       "x": 0.4,
+       "face": 1,
+       "pose": "joy"
+      },
+      {
+       "kind": "man",
+       "x": 0.6,
+       "face": -1,
+       "pose": "joy"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "A new date can start a change. But only trying again after a slip keeps it going.",
+      "sk": "Nový dátum môže zmenu naštartovať. Udržíš ju však len tak, že po zlyhaní skúsiš znova."
+     },
+     "emph": [
+      "again",
+      "znova."
+     ]
+    },
+    {
+     "bg": "night",
+     "props": [
+      {
+       "kind": "moon",
+       "x": 0.82,
+       "y": 0.16
+      },
+      {
+       "kind": "house",
+       "x": 0.8,
+       "scale": 0.8,
+       "lit": true
+      }
+     ],
+     "actors": [
+      {
+       "kind": "woman",
+       "x": 0.35,
+       "face": 1,
+       "pose": "joy"
+      },
+      {
+       "kind": "man",
+       "x": 0.55,
+       "face": -1,
+       "pose": "joy"
+      }
+     ],
+     "cam": {
+      "zoom_mul": 0.811
+     },
+     "text": {
+      "en": "And yes, this New Year's Eve, Anna will make a new promise again.",
+      "sk": "A áno, aj tento Silvester si Anna znova niečo sľúbi."
+     },
+     "emph": [
+      "promise",
+      "sľúbi."
+     ]
+    }
+   ]
+  }
+ ],
+ "subscribe": {
+  "en": "Quick thing: if you like stories where science surprises you, subscribe. A new one comes every week.",
+  "sk": "Rýchlo jedna vec: ak ťa bavia príbehy, v ktorých ťa veda prekvapí, daj odber. Každý týždeň pribudne nový."
+ },
+ "ending": {
+  "en": "What is your resolution for 2027, and what will you do the first time you slip? Tell me in the comments.",
+  "sk": "Aké máš predsavzatie na rok 2027 a čo urobíš, keď ti to prvýkrát nevyjde? Napíš to do komentárov."
+ },
+ "post": {
+  "en": {
+   "title": "New Year's Resolutions: What Science Says Actually Works",
+   "description": "Everyone jokes that New Year's resolutions fail by February. The research says something else. In John Norcross's study, 46% of people with a resolution were still keeping it after six months, versus 4% of people who wanted to change without one. We follow Anna, an invented runner, through her year, with the real studies as the turns: the fresh start effect (why January 1st, Mondays and birthdays make us start), the third-week slip, how long a habit really takes (not 21 days), and why 'start' goals beat 'stop' goals. Not medical advice.",
+   "sources": [
+    "Norcross, Mrykalo & Blagys (2002), Auld lang syne: success predictors, change processes, and self-reported outcomes of New Year's resolvers and nonresolvers, Journal of Clinical Psychology 58(4) – summary: https://discovermagazine.com/health/flashback-friday-shocking-study-finds-new-years-resolutions-work-better-than-procrastination",
+    "APA Monitor – The resolution solution – https://www.apa.org/monitor/jan04/solutions",
+    "Dai, Milkman & Riis (2014), The Fresh Start Effect, Management Science – https://faculty.wharton.upenn.edu/wp-content/uploads/2014/06/Dai_Fresh_Start_2014_Mgmt_Sci.pdf",
+    "Knowledge at Wharton – Need a fresh start? – https://knowledge.wharton.upenn.edu/article/need-fresh-start-heres-begin/",
+    "Lally et al. (2009), How are habits formed, European Journal of Social Psychology – UCL: https://www.ucl.ac.uk/news/2009/aug/how-long-does-it-take-form-habit",
+    "BPS Research Digest – How to form a habit – https://bps.org.uk/research-digest/how-form-habit",
+    "Oscarsson et al. (2020), A large-scale experiment on New Year's resolutions, PLOS ONE – https://pmc.ncbi.nlm.nih.gov/articles/PMC7725288"
+   ],
+   "hashtags": "#newyearsresolutions #newyear2027 #psychology #habits #habitformation #motivation #goalsetting #selfimprovement",
+   "social": "People with a New Year's resolution were about 10x more likely to succeed than people who just wanted to change. Here's what the ones who make it do differently."
+  },
+  "sk": {
+   "title": "Novoročné predsavzatia: čo podľa vedy naozaj funguje",
+   "description": "Všetci vtipkujú, že novoročné predsavzatia vo februári už nežijú. Výskum hovorí niečo iné. V štúdii Johna Norcrossa po pol roku stále dodržiavalo predsavzatie 46 % ľudí, kým z tých, čo sa chceli zmeniť bez neho, len 4 %. Sledujeme vymyslenú Annu, ktorá chce začať behať, a v jej príbehu skutočné štúdie: efekt nového začiatku (prečo začíname 1. januára, v pondelok a po narodeninách), zlý tretí týždeň, ako dlho naozaj trvá nový zvyk (nie 21 dní) a prečo ciele typu „začnem“ fungujú lepšie ako „prestanem“. Nie je to lekárska rada.",
+   "sources": [
+    "Norcross, Mrykalo, Blagys (2002), Journal of Clinical Psychology 58(4) – https://discovermagazine.com/health/flashback-friday-shocking-study-finds-new-years-resolutions-work-better-than-procrastination",
+    "APA Monitor – The resolution solution – https://www.apa.org/monitor/jan04/solutions",
+    "Dai, Milkman, Riis (2014), The Fresh Start Effect, Management Science – https://faculty.wharton.upenn.edu/wp-content/uploads/2014/06/Dai_Fresh_Start_2014_Mgmt_Sci.pdf",
+    "Lally a kol. (2009), European Journal of Social Psychology – https://www.ucl.ac.uk/news/2009/aug/how-long-does-it-take-form-habit",
+    "Oscarsson a kol. (2020), PLOS ONE – https://pmc.ncbi.nlm.nih.gov/articles/PMC7725288"
+   ],
+   "hashtags": "#predsavzatia #novyrok #silvester #psychologia #zvyky #motivacia #zaujimavosti #veda",
+   "social": "Ľudia s novoročným predsavzatím uspeli asi desaťkrát častejšie ako tí, čo sa chceli zmeniť len tak. Čo robia inak tí, ktorým to vydrží?"
+  }
+ }
+}
