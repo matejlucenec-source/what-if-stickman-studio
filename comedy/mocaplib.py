@@ -17,6 +17,11 @@ for side, sd in (('Left', 'l'), ('Right', 'r')):
     UALMAP.update({side + 'Shoulder': 'def-shoulder.' + sd, side + 'Arm': 'def-upper_arm.' + sd, side + 'ForeArm': 'def-forearm.' + sd,
                    side + 'Hand': 'def-hand.' + sd, side + 'UpLeg': 'def-thigh.' + sd, side + 'Leg': 'def-shin.' + sd,
                    side + 'Foot': 'def-foot.' + sd, side + 'ToeBase': 'def-toe.' + sd})
+SOMA_FT = [1 / 30]
+SOMAMAP = {'Hips': 'Hips', 'LowerBack': 'Spine1', 'Spine': 'Spine2', 'Spine1': 'Chest', 'Neck': 'Neck1', 'Neck1': 'Neck2', 'Head': 'Head'}
+for side in ('Left', 'Right'):
+    SOMAMAP.update({side + 'Shoulder': side + 'Shoulder', side + 'Arm': side + 'Arm', side + 'ForeArm': side + 'ForeArm', side + 'Hand': side + 'Hand',
+                    side + 'UpLeg': side + 'Leg', side + 'Leg': side + 'Shin', side + 'Foot': side + 'Foot', side + 'ToeBase': side + 'ToeBase'})
 UAL = [None]
 
 
@@ -41,6 +46,9 @@ def ual_src():
 
 
 def src_name(src, name, ual):
+    if ual == 'soma':                                  # Kimodo SOMA skeleton
+        w = SOMAMAP.get(name)
+        return w if w and w in src.pose.bones else None
     if not ual:
         return name if name in src.pose.bones else name.replace('Finger1', 'Index1')
     want = UALMAP.get(name)
@@ -66,7 +74,10 @@ def animate(dst, clip, f0, n, out0, origin, face_deg, walk=False, speed=0.0):
     speed > 0 moves an in-place loop forward (m/s) along face_deg."""
     sc = bpy.context.scene
     ual = clip.startswith('ual:')
-    if ual:
+    if clip.startswith('soma:'):                       # Kimodo text-to-motion BVH (30 fps)
+        src = L.load_bvh(clip[5:]); ual = 'soma'
+        step = 30 / FPS
+    elif ual:
         src = ual_src()
         nm = clip[4:]
         act = next((a for a in bpy.data.actions if a.name.replace('_Rig', '') == nm), None) or next(a for a in bpy.data.actions if a.name.startswith(nm))
@@ -98,7 +109,8 @@ def animate(dst, clip, f0, n, out0, origin, face_deg, walk=False, speed=0.0):
         ALIGN[name] = dv.rotation_difference(sv) if sv.length > 1e-6 and dv.length > 1e-6 else Quaternion()
     fwd = Vector((math.cos(math.radians(face_deg)), math.sin(math.radians(face_deg)), 0))
     for i in range(n):
-        sc.frame_set(f0 + i * step); bpy.context.view_layer.update()
+        fr = f0 + i * step
+        sc.frame_set(int(fr), subframe=fr - int(fr)); bpy.context.view_layer.update()
         for name in names:
             sn = src_name(src, name, ual)
             if not sn:
@@ -128,7 +140,7 @@ def animate(dst, clip, f0, n, out0, origin, face_deg, walk=False, speed=0.0):
         for pb in dst.pose.bones:
             pb.keyframe_insert('rotation_quaternion', frame=out0 + i)
         hp.keyframe_insert('location', frame=out0 + i)
-    if not ual:
+    if ual != True:
         bpy.data.objects.remove(src)
 
 

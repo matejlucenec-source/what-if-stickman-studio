@@ -1,0 +1,25 @@
+name: Preview a Kimodo motion on Klaus
+on: {workflow_dispatch: {inputs: {motion: {required: true, default: comedy/motions/klaus_tape.bvh}}}}
+permissions: {contents: write}
+jobs:
+  pv:
+    runs-on: ubuntu-latest
+    defaults: {run: {working-directory: comedy}}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache/restore@v4
+        with: {path: comedy/dl, key: blender-425-ual1}
+      - uses: actions/cache/restore@v4
+        with: {path: comedy/dlmh, key: mh-system-assets-1}
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq libegl1 libgl1-mesa-dri libxi6 libxkbcommon0 libsm6 libxrender1 xvfb >/dev/null
+          tar xJf dl/blender.tar.xz && mv blender-4.2.5-linux-x64 bl
+          git clone -q --depth 1 https://github.com/makehumancommunity/mpfb2 /tmp/mpfb2 && (cd /tmp/mpfb2/src && zip -qr /tmp/mpfb.zip mpfb)
+          bl/blender -b --command extension install-file -r user_default -e /tmp/mpfb.zip
+          python3 -c "
+          import json,urllib.request
+          f=json.load(urllib.request.urlopen(urllib.request.Request('https://api.polyhaven.com/files/lythwood_room',headers={'User-Agent':'n'})))
+          urllib.request.urlretrieve(f['hdri']['1k']['hdr']['url'],'room.hdr')"
+          mkdir -p bvh
+          xvfb-run -a bl/blender -b -P kpreview.py -- dlmh/sys.zip bvh room.hdr rv ../${{ inputs.motion }} 2>&1 | grep -E "Error|error|Traceback|File |KPREVIEW|line [0-9]" | tail -20
+          cd rv && git init -q && git checkout -q -b preview-kimodo && git add . && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm pv && git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" preview-kimodo
