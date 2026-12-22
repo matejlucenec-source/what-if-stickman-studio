@@ -1,0 +1,335 @@
+{
+ "slug": "bear60",
+ "seconds": 60,
+ "scene": "bearwalk",
+ "mood": "tension",
+ "hook": {
+  "en": "A bear, thirty meters away",
+  "sk": "Hnedý medveď, 30 metrov od teba"
+ },
+ "series": {
+  "en": "BEAR ENCOUNTER, SECOND BY SECOND",
+  "sk": "STRETNUTIE S MEDVEĎOM"
+ },
+ "title": {
+  "en": "You meet a brown bear: what to do, second by second",
+  "sk": "Stretneš medveďa: čo robiť, sekundu po sekunde"
+ },
+ "thumb_text": {
+  "en": "DON'T RUN",
+  "sk": "NEUTEKAJ"
+ },
+ "description": {
+  "en": "Bears are in the news in Slovakia, where the government has just ended its 'bear emergency' in 40 districts. Here is a brown bear encounter in real time, following U.S. National Park Service advice: don't run (bears run as fast as a racehorse), talk calmly, back away sideways, hold your ground in a charge (bears often bluff charge, sometimes to within 10 feet). If a brown bear makes contact: lie flat on your stomach, hands behind your neck, legs spread, pack on, and stay still until it leaves. (Black bears are different: don't play dead.)\n\nSources: National Park Service – Staying Safe Around Bears (nps.gov/subjects/bears/safety.htm); NPS Glacier Bay – Close Encounters With Bears; TASR / teraz.sk on the bear emergency",
+  "sk": "Medvede sú znova v správach: vláda práve zrušila mimoriadnu situáciu kvôli medveďom v 40 okresoch. Na Slovensku podľa výskumu ŠOP SR žije asi tisíc až 1 275 medveďov. Tu je stretnutie s medveďom hnedým v skutočnom čase podľa rád amerických národných parkov: neutekaj (medveď beží rýchlo ako dostihový kôň), hovor pokojne, ustupuj bokom, pri výpade stoj na mieste (často len straší). Ak ťa medveď hnedý zvalí: ľahni si na brucho, ruky za krk, nohy od seba, batoh nechaj na chrbte a nehýb sa, kým neodíde.\n\nZdroje: National Park Service – Staying Safe Around Bears; NPS Glacier Bay – Close Encounters With Bears; TASR (teraz.sk), Novinky.cz (výskum ŠOP SR)"
+ },
+ "hashtags": {
+  "en": "#bear #wildlife #hiking #survival #shorts",
+  "sk": "#medved #priroda #tatry #zaujimavosti #shorts"
+ },
+ "ending": {
+  "en": "Would you have the nerve not to run? Tell me in the comments.",
+  "sk": "Dokázal by si neutekať? Napíš to do komentárov."
+ },
+ "pos": [
+  [
+   0,
+   30
+  ],
+  [
+   28,
+   30
+  ],
+  [
+   32,
+   3
+  ],
+  [
+   35,
+   2
+  ],
+  [
+   53,
+   2
+  ],
+  [
+   58,
+   14
+  ],
+  [
+   60,
+   16
+  ]
+ ],
+ "flail": [
+  [
+   0,
+   0
+  ],
+  [
+   16,
+   0
+  ],
+  [
+   17,
+   0.5
+  ],
+  [
+   22,
+   0.5
+  ],
+  [
+   23,
+   0
+  ],
+  [
+   35,
+   0
+  ],
+  [
+   36,
+   1
+  ],
+  [
+   60,
+   1
+  ]
+ ],
+ "strain": [
+  [
+   0,
+   0.6
+  ],
+  [
+   11,
+   0.4
+  ],
+  [
+   29,
+   1
+  ],
+  [
+   47,
+   0.6
+  ],
+  [
+   53,
+   0.2
+  ],
+  [
+   60,
+   0
+  ]
+ ],
+ "face": [
+  [
+   0,
+   "shock"
+  ],
+  [
+   5,
+   "worried"
+  ],
+  [
+   29,
+   "shock"
+  ],
+  [
+   36,
+   "worried"
+  ],
+  [
+   53,
+   "neutral"
+  ]
+ ],
+ "sfx_at": [
+  [
+   "thud",
+   36
+  ]
+ ],
+ "gauges": [
+  {
+   "key": "dist",
+   "label": {
+    "en": "DISTANCE",
+    "sk": "VZDIALENOSŤ"
+   },
+   "unit": {
+    "en": " ft",
+    "sk": " m"
+   },
+   "mul": {
+    "en": 3.28
+   },
+   "max": 30,
+   "color": "#ffd24a",
+   "kf": [
+    [
+     0,
+     30
+    ],
+    [
+     28,
+     30
+    ],
+    [
+     32,
+     3
+    ],
+    [
+     35,
+     0
+    ],
+    [
+     53,
+     0
+    ],
+    [
+     60,
+     16
+    ]
+   ]
+  }
+ ],
+ "beats": [
+  {
+   "at": 0,
+   "text": {
+    "en": "A brown bear, thirty meters away. It's looking right at you.",
+    "sk": "Hnedý medveď, tridsať metrov od teba. Pozerá sa priamo na teba."
+   },
+   "tag": {
+    "en": "30 m",
+    "sk": "30 m"
+   },
+   "sfx": [
+    "thud"
+   ],
+   "emph": [
+    "right",
+    "priamo"
+   ]
+  },
+  {
+   "at": 5,
+   "text": {
+    "en": "Your legs want to run. Don't. A bear runs as fast as a racehorse.",
+    "sk": "Najradšej by si utiekol. Neutekaj. Medveď je rýchly ako dostihový kôň."
+   },
+   "tag": {
+    "en": "DON'T RUN",
+    "sk": "NEUTEKAJ"
+   },
+   "emph": [
+    "racehorse",
+    "kôň"
+   ]
+  },
+  {
+   "at": 11,
+   "text": {
+    "en": "Stand still. Talk to it, low and calm, so it knows you're a human.",
+    "sk": "Stoj. Potichu a pokojne naňho hovor, nech vie, že si človek."
+   },
+   "tag": {
+    "en": "TALK",
+    "sk": "HOVOR"
+   }
+  },
+  {
+   "at": 17,
+   "text": {
+    "en": "It stands up on its back legs. Don't panic. It just wants a better look.",
+    "sk": "Medveď sa stavia na zadné nohy. Nepanikár. Len sa chce na teba lepšie pozrieť."
+   },
+   "sfx": [
+    "whoosh"
+   ],
+   "emph": [
+    "look",
+    "pozrieť"
+   ]
+  },
+  {
+   "at": 23,
+   "text": {
+    "en": "Back away slowly, sideways, so you can keep watching it.",
+    "sk": "Pomaly ustupuj bokom a stále ho maj na očiach."
+   },
+   "tag": {
+    "en": "SIDEWAYS",
+    "sk": "BOKOM"
+   }
+  },
+  {
+   "at": 29,
+   "text": {
+    "en": "It charges! Hold your ground. Bears often fake a charge.",
+    "sk": "Rozbieha sa k tebe! Stoj na mieste. Medvede často iba strašia."
+   },
+   "tag": {
+    "en": "HOLD STILL",
+    "sk": "STOJ"
+   },
+   "sfx": [
+    "whoosh"
+   ],
+   "emph": [
+    "fake",
+    "strašia"
+   ]
+  },
+  {
+   "at": 35,
+   "text": {
+    "en": "This time it doesn't stop. It knocks you down.",
+    "sk": "Tentoraz nezastaví. Zvalí ťa na zem."
+   },
+   "sfx": [
+    "thud"
+   ]
+  },
+  {
+   "at": 41,
+   "text": {
+    "en": "Play dead. Flat on your stomach, hands behind your neck.",
+    "sk": "Hraj sa na mŕtveho. Ľahni si na brucho, ruky si daj za krk."
+   },
+   "tag": {
+    "en": "PLAY DEAD",
+    "sk": "HRAJ SA NA MŔTVEHO"
+   },
+   "emph": [
+    "dead",
+    "mŕtveho"
+   ]
+  },
+  {
+   "at": 47,
+   "text": {
+    "en": "Legs apart, backpack on. Don't move, even when it sniffs you.",
+    "sk": "Nohy daj od seba, batoh nechaj na chrbte. Nehýb sa, ani keď ťa oňuchá."
+   },
+   "sfx": [
+    "heart"
+   ],
+   "emph": [
+    "move",
+    "Nehýb"
+   ]
+  },
+  {
+   "at": 53,
+   "text": {
+    "en": "It decides you're no threat and walks away. Wait before you get up.",
+    "sk": "Keď uvidí, že mu nič nehrozí, odíde. Počkaj ešte chvíľu, až potom vstaň."
+   },
+   "emph": [
+    "walks",
+    "odíde"
+   ]
+  }
+ ]
+}

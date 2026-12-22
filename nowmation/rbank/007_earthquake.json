@@ -1,0 +1,309 @@
+{
+ "slug": "earthquake60",
+ "seconds": 60,
+ "scene": "earthquake",
+ "mood": "tension",
+ "hook": {
+  "en": "The earthquake starts now",
+  "sk": "Zemetrasenie začína teraz"
+ },
+ "series": {
+  "en": "EARTHQUAKE, SECOND BY SECOND",
+  "sk": "ZEMETRASENIE SEKUNDU PO SEKUNDE"
+ },
+ "title": {
+  "en": "An earthquake hits your home: what to do, second by second",
+  "sk": "Zemetrasenie u teba doma: čo robiť, sekundu po sekunde"
+ },
+ "thumb_text": {
+  "en": "NOT THE DOORWAY",
+  "sk": "NESTOJ VO DVERÁCH"
+ },
+ "description": {
+  "en": "Earthquakes are in the news again (Türkiye, China, Southern California). Here is a strong quake in real time. The fast P wave arrives first as a jolt, the slower S wave brings the strong shaking. Experts say: Drop, Cover, Hold On. Don't stand in a doorway and don't run outside: in U.S. studies most people were hurt by falling and flying objects. In the 2018 M7.1 Anchorage quake, solid ground shook for about 40 seconds, basin sites for about two minutes.\n\nSources: ShakeOut / Earthquake Country Alliance – Drop, Cover, Hold On (shakeout.org/dropcoverholdon); Alaska Earthquake Center – How long does an earthquake last?; USGS – Earthquake duration FAQ; CDC – Stay safe during an earthquake",
+  "sk": "Zemetrasenia sú znova v správach (Turecko, Čína, Kalifornia). Tu je silné zemetrasenie v skutočnom čase. Najprv príde rýchla vlna P ako trhnutie, potom pomalšia vlna S so silným trasením. Odborníci radia: kľaknúť si, schovať sa, držať sa. Nestoj vo dverách a neutekaj von: podľa štúdií z USA zrania najviac ľudí padajúce a letiace veci. Pri zemetrasení sily 7,1 v Anchorage v roku 2018 sa zem na pevnom podloží triasla asi 40 sekúnd.\n\nZdroje: ShakeOut / Earthquake Country Alliance (shakeout.org), Alaska Earthquake Center, USGS, CDC"
+ },
+ "hashtags": {
+  "en": "#earthquake #safety #science #survival #shorts",
+  "sk": "#zemetrasenie #zaujimavosti #veda #bezpecnost #shorts"
+ },
+ "ending": {
+  "en": "Do you know which table in your home is the strongest? Tell me in the comments.",
+  "sk": "Vieš, ktorý stôl máš doma najpevnejší? Napíš to do komentárov."
+ },
+ "pos": [
+  [
+   0,
+   0
+  ],
+  [
+   11,
+   0
+  ],
+  [
+   13,
+   0.5
+  ],
+  [
+   17,
+   0.5
+  ],
+  [
+   19,
+   1
+  ],
+  [
+   60,
+   1
+  ]
+ ],
+ "flail": [
+  [
+   0,
+   0
+  ],
+  [
+   22,
+   0
+  ],
+  [
+   24,
+   1
+  ],
+  [
+   60,
+   1
+  ]
+ ],
+ "strain": [
+  [
+   0,
+   0.12
+  ],
+  [
+   5,
+   0.15
+  ],
+  [
+   6,
+   0.9
+  ],
+  [
+   44,
+   0.9
+  ],
+  [
+   46,
+   0
+  ],
+  [
+   60,
+   0
+  ]
+ ],
+ "face": [
+  [
+   0,
+   "shock"
+  ],
+  [
+   6,
+   "worried"
+  ],
+  [
+   47,
+   "neutral"
+  ]
+ ],
+ "sfx_at": [
+  [
+   "thud",
+   6
+  ],
+  [
+   "thud",
+   24
+  ]
+ ],
+ "gauges": [
+  {
+   "key": "shake",
+   "label": {
+    "en": "SHAKING",
+    "sk": "TRASENIE"
+   },
+   "unit": "/10",
+   "max": 10,
+   "color": "#ff7a1a",
+   "kf": [
+    [
+     0,
+     2
+    ],
+    [
+     5,
+     2
+    ],
+    [
+     7,
+     8
+    ],
+    [
+     44,
+     8
+    ],
+    [
+     46,
+     0
+    ],
+    [
+     60,
+     0
+    ]
+   ]
+  }
+ ],
+ "beats": [
+  {
+   "at": 0,
+   "text": {
+    "en": "A jolt. The glass on your table rattles. That's the fast wave.",
+    "sk": "Trhnutie. Pohár na stole zacinká. To je rýchla vlna."
+   },
+   "tag": {
+    "en": "P wave",
+    "sk": "vlna P"
+   },
+   "sfx": [
+    "thud"
+   ],
+   "emph": [
+    "fast",
+    "rýchla"
+   ]
+  },
+  {
+   "at": 5,
+   "text": {
+    "en": "Seconds later, the slow wave hits. Now the whole room shakes.",
+    "sk": "O pár sekúnd príde pomalá vlna. Teraz sa trasie celá izba."
+   },
+   "tag": {
+    "en": "S wave",
+    "sk": "vlna S"
+   },
+   "sfx": [
+    "whoosh"
+   ],
+   "emph": [
+    "whole",
+    "celá"
+   ]
+  },
+  {
+   "at": 11,
+   "text": {
+    "en": "Drop to your knees, before it throws you down.",
+    "sk": "Hneď si kľakni na zem, kým ťa to nezhodí."
+   },
+   "tag": {
+    "en": "DROP",
+    "sk": "KĽAKNI SI"
+   }
+  },
+  {
+   "at": 17,
+   "text": {
+    "en": "Crawl under the table. Hold its leg, cover your neck with your arm.",
+    "sk": "Vlez pod stôl. Chyť sa nohy stola a rukou si chráň krk."
+   },
+   "tag": {
+    "en": "COVER",
+    "sk": "SCHOVAJ SA"
+   }
+  },
+  {
+   "at": 23,
+   "text": {
+    "en": "The bookcase falls where you stood.",
+    "sk": "Polica s knihami padá presne tam, kde si pred chvíľou stál."
+   },
+   "sfx": [
+    "thud"
+   ],
+   "emph": [
+    "stood",
+    "stál"
+   ]
+  },
+  {
+   "at": 29,
+   "text": {
+    "en": "Falling things hurt most people. So skip the doorway. Don't run outside.",
+    "sk": "Padajúce veci zrania najviac ľudí. Nestav sa do dverí a neutekaj von."
+   },
+   "tag": {
+    "en": "NO DOORWAY",
+    "sk": "NESTOJ VO DVERÁCH"
+   },
+   "emph": [
+    "doorway",
+    "dvere"
+   ]
+  },
+  {
+   "at": 35,
+   "text": {
+    "en": "Hold on. If the table slides, slide with it.",
+    "sk": "Drž sa. Keď sa stôl posunie, posuň sa s ním."
+   },
+   "tag": {
+    "en": "HOLD ON",
+    "sk": "DRŽ SA"
+   }
+  },
+  {
+   "at": 41,
+   "text": {
+    "en": "In Alaska in 2018, a 7.1 quake shook solid ground for about forty seconds.",
+    "sk": "Na Aljaške v roku 2018 sa zem triasla asi štyridsať sekúnd."
+   },
+   "tag": {
+    "en": "40 s",
+    "sk": "40 s"
+   },
+   "sfx": [
+    "tick"
+   ],
+   "emph": [
+    "forty",
+    "štyridsať"
+   ]
+  },
+  {
+   "at": 47,
+   "text": {
+    "en": "It stops. Stay down a little longer. Aftershocks can come.",
+    "sk": "Trasenie utícha. Ešte chvíľu zostaň dole. Môžu prísť ďalšie otrasy."
+   },
+   "sfx": [
+    "heart"
+   ]
+  },
+  {
+   "at": 53,
+   "text": {
+    "en": "Then get out by the stairs. Never take the elevator.",
+    "sk": "Potom choď von po schodoch. Nikdy nie výťahom."
+   },
+   "tag": {
+    "en": "STAIRS",
+    "sk": "SCHODY"
+   },
+   "emph": [
+    "Never",
+    "Nikdy"
+   ]
+  }
+ ]
+}

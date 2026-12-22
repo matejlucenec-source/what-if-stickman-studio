@@ -2,7 +2,7 @@
 """'60 SEKÚND / 60 SECONDS' (owner 2026-12-17: replaces Stickman): the video runs in REAL TIME with a huge clock.
 Every sentence lands on the second it describes; gauges (heart rate, CO2, O2...) move live; the last second loops to the first.
     python3 rt60.py rbank/<slug>.json out [--langs en,sk] [--preview] [--still 1,20,45]
-Episode JSON: slug, seconds, scene (underwater, drowning, icewater, decompression, skydive, rocket, avalanche, treefire), mood, title/hook/thumb_text/ending {en,sk},
+Episode JSON: slug, seconds, scene (underwater, drowning, icewater, decompression, skydive, rocket, avalanche, treefire, earthquake, bearwalk), mood, title/hook/thumb_text/ending {en,sk},
   gauges: [{"key","label":{en,sk},"unit" (str or {en,sk}),"mul":{en: factor} (optional unit change),"kf":[[t,v],...],"max","color"}],
   optional clock/pos/flail/dark keyframes (clock = the time shown, for compressed timelines; pos/flail/dark meaning per scene), face: [[t,face],...],
   beats: [{"at": s, "text": {en,sk}, "tag": {en,sk}, "sfx": [...], "emph": [...]}]"""
@@ -351,6 +351,141 @@ def treefire(cr, t, p):
 
 
 SCENES.update({'decompression': decompression, 'skydive': skydive, 'rocket': rocket, 'avalanche': avalanche, 'treefire': treefire})
+
+
+def earthquake(cr, t, p):
+    """living room side view: frame 0 = the first jolt (glass rattles on the table, lamp swings); from ~5 s the room shakes hard
+    (p['strain'] = shaking 0..1); p['y'] = 0 standing .. 1 under the table holding its leg; the bookcase topples at p['flail'] > .5"""
+    ceil, floor = 380, 1500
+    sh = p.get('strain', 0)
+    dx = sh * 26 * math.sin(t * 31) + sh * 12 * math.sin(t * 47); dy = sh * 10 * math.sin(t * 39)
+    cr.save(); cr.translate(dx, dy)
+    cr.set_source_rgb(.90, .86, .78); cr.rectangle(-60, ceil, W + 120, floor - ceil); cr.fill()
+    cr.set_source_rgb(.50, .34, .22); cr.rectangle(-60, floor, W + 120, H - floor + 60); cr.fill()
+    cr.set_source_rgb(.82, .78, .70); cr.rectangle(-60, -60, W + 120, ceil + 60); cr.fill()
+    cr.rectangle(120, 560, 300, 320); cr.set_source_rgb(.55, .78, .95); cr.fill_preserve(); cr.set_source_rgb(*P.INK); cr.set_line_width(10); cr.stroke()  # window
+    cr.move_to(270, 560); cr.line_to(270, 880); cr.move_to(120, 720); cr.line_to(420, 720); cr.set_line_width(6); cr.stroke()
+    if sh > .3:                                                     # cracks in the wall
+        cr.move_to(640, ceil); cr.line_to(610, 520); cr.line_to(660, 600); cr.line_to(625, 700); cr.set_source_rgba(*P.INK, min(1, sh)); cr.set_line_width(5); cr.stroke()
+    lx = 540; ang = .5 * sh * math.sin(t * 5) + (.08 * math.sin(t * 9) if t < 5 else 0)           # hanging lamp
+    ex, ey = lx + 220 * math.sin(ang), ceil + 220 * math.cos(ang)
+    cr.move_to(lx, ceil); cr.line_to(ex, ey); cr.set_source_rgb(*P.INK); cr.set_line_width(4); cr.stroke()
+    cr.move_to(ex - 60, ey + 50); cr.line_to(ex - 25, ey); cr.line_to(ex + 25, ey); cr.line_to(ex + 60, ey + 50); cr.close_path()
+    cr.set_source_rgb(1, .8, .2); cr.fill_preserve(); cr.set_source_rgb(*P.INK); cr.set_line_width(5); cr.stroke()
+    fall = ease(max(0, p.get('flail', 0) - .5) * 2)                 # the bookcase (right) topples to the left
+    bx, by = 960, floor
+    cr.save(); cr.translate(bx, by); cr.rotate(-fall * math.pi / 2 * .93 + (1 - fall) * .03 * sh * math.sin(t * 13))
+    cr.rectangle(-90, -620, 180, 620); cr.set_source_rgb(.60, .40, .24); cr.fill_preserve(); cr.set_source_rgb(*P.INK); cr.set_line_width(6); cr.stroke()
+    rnd = random.Random(8)
+    for k in range(4):
+        cr.move_to(-90, -150 - k * 150); cr.line_to(90, -150 - k * 150); cr.stroke()
+        for j in range(5):
+            cr.rectangle(-78 + j * 32, -150 - k * 150 - rnd.uniform(80, 120), 24, rnd.uniform(80, 115) - 4)
+            cr.set_source_rgb(*rnd.choice(((.85, .25, .2), (.2, .45, .8), (.95, .75, .2), (.3, .65, .35)))); cr.fill_preserve(); cr.set_source_rgb(*P.INK); cr.set_line_width(3); cr.stroke()
+    cr.restore()
+    if fall > .95:                                                  # books on the floor + dust
+        rnd = random.Random(9)
+        for j in range(9):
+            cr.rectangle(420 + j * 48 + rnd.uniform(-10, 10), floor - 26, 40, 26); cr.set_source_rgb(*rnd.choice(((.85, .25, .2), (.2, .45, .8), (.95, .75, .2)))); cr.fill()
+    tx, ty = 560, floor                                             # the table
+    cr.rectangle(tx - 260, ty - 300, 520, 36); cr.set_source_rgb(.45, .30, .18); cr.fill_preserve(); cr.set_source_rgb(*P.INK); cr.set_line_width(6); cr.stroke()
+    for lx_ in (tx - 230, tx + 200):
+        cr.rectangle(lx_, ty - 264, 30, 264); cr.set_source_rgb(.45, .30, .18); cr.fill_preserve(); cr.set_source_rgb(*P.INK); cr.stroke()
+    jig = (3 + 9 * sh) * math.sin(t * 40)                           # the rattling glass on the table
+    gx = tx + 120 + jig
+    cr.move_to(gx - 22, ty - 300); cr.line_to(gx - 28, ty - 380); cr.line_to(gx + 28, ty - 380); cr.line_to(gx + 22, ty - 300); cr.close_path()
+    cr.set_source_rgba(.75, .9, 1, .8); cr.fill_preserve(); cr.set_source_rgb(*P.INK); cr.set_line_width(4); cr.stroke()
+    if t < 5:
+        for k in range(3):
+            cr.arc(gx, ty - 340, 50 + k * 22 + 10 * math.sin(t * 20), -2.4, -.7); cr.set_source_rgba(*P.INK, .5); cr.set_line_width(4); cr.stroke()
+    low = p.get('y', 0)
+    if low < .3:
+        P.person(cr, 300, floor, 1.0, face=p['face'], top='#3d7be0', pants='#1f2b3a', hair='short', arm='up' if sh > .4 else 'down', look=-1)
+    elif low < .7:                                                  # dropping to the knees
+        P.person(cr, 330, floor, .85, face=p['face'], top='#3d7be0', pants='#1f2b3a', hair='short', sitting=True, legs=False, arm='up', look=-1)
+    else:                                                           # under the table, on the knees, one arm over the neck
+        cr.save(); cr.translate(tx + 20, floor - 20); cr.rotate(-math.pi / 2.6); cr.translate(-(tx + 20), -(floor - 20))
+        P.person(cr, tx + 20, floor - 20, .72, face=p['face'], top='#3d7be0', pants='#1f2b3a', hair='short', arm='up')
+        cr.restore()
+    cr.restore()
+    if sh > .5:                                                     # dust in the air
+        rnd = random.Random(int(t * 10))
+        for i in range(25):
+            cr.arc(rnd.uniform(0, W), rnd.uniform(ceil, floor), rnd.uniform(3, 9), 0, 2 * math.pi); cr.set_source_rgba(.7, .65, .55, .5 * sh); cr.fill()
+    _vignette(cr, p.get('dark', 0))
+
+
+def _bear(cr, x, y, s, t, stand=0.0, walk=0.0, facing=-1, sniff=0.0):
+    """side-view brown bear, feet at y; stand 0..1 rears up on the hind legs; walk = leg swing speed"""
+    cr.save(); cr.translate(x, y); cr.scale(s * facing * -1, s)     # drawn facing left (towards -x)
+    BR, DK, MZ = (.45, .28, .15), (.30, .18, .09), (.82, .66, .45)
+    def blob(cx, cy, rx, ry, c):
+        cr.save(); cr.translate(cx, cy); cr.scale(rx, ry); cr.arc(0, 0, 1, 0, 2 * math.pi); cr.restore()
+        cr.set_source_rgb(*c); cr.fill_preserve(); cr.set_source_rgb(*P.INK); cr.set_line_width(6 / s); cr.stroke()
+    sw = math.sin(t * 6) * 30 * walk
+    if stand > .5:                                                  # upright on the hind legs, sniffing the air
+        for lx in (-50, 50):
+            cr.rectangle(lx - 30, -130, 60, 130); cr.set_source_rgb(*DK); cr.fill_preserve(); cr.set_source_rgb(*P.INK); cr.set_line_width(6 / s); cr.stroke()
+        blob(0, -290, 120, 200, BR)
+        for sx in (-1, 1):                                          # front paws hanging
+            cr.save(); cr.translate(sx * 95, -400); cr.rotate(-sx * .5); cr.rectangle(-24, 0, 48, 120); cr.set_source_rgb(*BR); cr.fill_preserve(); cr.set_source_rgb(*P.INK); cr.stroke(); cr.restore()
+        hy = -540 + 6 * math.sin(t * 5)
+        blob(0, hy, 80, 72, BR)
+        for ex in (-55, 55): blob(ex, hy - 60, 22, 22, BR)
+        blob(-40, hy + 22, 42, 30, MZ); cr.arc(-75, hy + 14, 11, 0, 2 * math.pi); cr.set_source_rgb(*P.INK); cr.fill()
+        for ex in (-30, 25): cr.arc(ex, hy - 18, 8, 0, 2 * math.pi); cr.fill()
+        cr.restore(); return
+    cr.save()
+    for k, lx in enumerate((-150, -60, 90, 170)):                   # legs
+        a = sw if k % 2 else -sw
+        cr.save(); cr.translate(lx, -120); cr.rotate(math.radians(a))
+        cr.rectangle(-28, 0, 56, 125); cr.set_source_rgb(*(DK if k in (1, 3) else BR)); cr.fill_preserve(); cr.set_source_rgb(*P.INK); cr.set_line_width(6 / s); cr.stroke()
+        cr.restore()
+    blob(10, -200, 210, 120, BR)                                    # body + shoulder hump
+    blob(-110, -275, 90, 60, BR)
+    hy = -240 + 18 * sniff * math.sin(t * 8)
+    blob(-235, hy, 78, 70, BR)                                      # head
+    for ex in (-265, -200): blob(ex, hy - 62, 22, 22, BR)          # ears
+    blob(-300, hy + 18, 42, 30, MZ)                                 # muzzle
+    cr.arc(-335, hy + 8, 11, 0, 2 * math.pi); cr.set_source_rgb(*P.INK); cr.fill()
+    cr.arc(-262, hy - 18, 8, 0, 2 * math.pi); cr.fill()
+    cr.restore(); cr.restore()
+
+
+def bearwalk(cr, t, p):
+    """forest path: you (left) and a brown bear (right); p['y'] = distance in m (bear moves closer when it drops); p['flail']:
+    0 bear on four legs, ~.5 rears up on hind legs, 1 you lie flat on your stomach, hands on the neck (play dead)"""
+    g = cairo.LinearGradient(0, 0, 0, H); g.add_color_stop_rgb(0, .55, .75, .88); g.add_color_stop_rgb(.5, .78, .88, .86)
+    cr.set_source(g); cr.paint()
+    rnd = random.Random(4)
+    for layer, (col, base, hgt) in enumerate((((.24, .42, .30), 900, 420), ((.16, .32, .22), 1050, 520))):
+        for i in range(9):
+            px = rnd.uniform(-60, W + 60); ph = hgt * rnd.uniform(.7, 1.1)
+            cr.move_to(px, base - ph); cr.line_to(px - 90, base); cr.line_to(px + 90, base); cr.close_path(); cr.set_source_rgb(*col); cr.fill()
+    cr.rectangle(0, 1050, W, H - 1050); cr.set_source_rgb(.36, .52, .26); cr.fill()
+    cr.move_to(0, 1700); cr.curve_to(400, 1500, 700, 1300, W, 1180); cr.line_to(W, 1300); cr.curve_to(700, 1420, 400, 1640, 0, 1900); cr.close_path()
+    cr.set_source_rgb(.72, .62, .45); cr.fill()                    # the path
+    flail = p.get('flail', 0); dist = p.get('y', 30)
+    stand = max(0, 1 - abs(flail - .5) * 6) if flail < .7 else 0
+    bx = 740 + 7 * dist                                             # 30 m = right edge, 2 m = right next to you
+    running = 0 if dist > 25 or dist < 3 else 1
+    bs = .9 + .25 * (1 - dist / 30)
+    if flail > .8:                                                  # you lie flat, the bear sniffs over you
+        x, y = 300, 1500
+        cr.save(); cr.translate(x, y); cr.rotate(math.pi / 2); cr.translate(-x, -y)
+        P.person(cr, x, y, .95, face=p['face'], top='#2a9d8f', pants='#1f2b3a', hair='short', arm='up')
+        cr.rectangle(x + 20, y - 350, 70, 160); cr.set_source_rgb(.85, .45, .15); cr.fill_preserve(); cr.set_source_rgb(*P.INK); cr.set_line_width(5); cr.stroke()  # backpack
+        cr.restore()
+        _bear(cr, max(bx, 900), 1480, 1.0, t, sniff=1.0 if dist < 6 else 0, walk=.3 if dist >= 6 else 0, facing=-1 if dist < 6 else 1)
+    else:
+        P.person(cr, 280, 1560, 1.05, face=p['face'], top='#2a9d8f', pants='#1f2b3a', hair='short',
+                 arm='up' if 11 < t < 17 else 'down', breath=p.get('strain', 0) * math.sin(t * 9) * 4)
+        cr.rectangle(310, 1180, 60, 150); cr.set_source_rgb(.85, .45, .15); cr.fill_preserve(); cr.set_source_rgb(*P.INK); cr.set_line_width(5); cr.stroke()
+        _bear(cr, bx, 1540 - 300 * (dist / 30), bs * (1 - .35 * dist / 30), t, stand=stand, walk=running, facing=-1)
+    _vignette(cr, p.get('dark', 0))
+
+
+SCENES.update({'earthquake': earthquake, 'bearwalk': bearwalk})
 
 
 # ------------------------------------------------------------------ overlays

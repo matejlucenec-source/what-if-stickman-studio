@@ -81,3 +81,7 @@ Dlhé videá ešte treba dorobiť.
 - Nori krátke: batterycold (batéria v mraze), deice (oranžová sprcha na lietadle), roadsalt (soľ na ceste), skeleton (skeleton 130 km/h), spacewater (voda z potu a moču na ISS, trend Duna 3).
 - Nori dlhé: mountainbattery (prečerpávacia elektráreň = batéria v hore, Dinorwig + Čierny Váh), planesnow (ako lietadlá vzlietajú v snehovej búrke).
 - Kennwerte bájka kbank/08_empty_pot (prázdny kvetináč, o poctivosti). Nový rekvizit v kern.py: seed.
+
+Doplnené 22. 12. 2026 (z trendov): rbank 007 zemetrasenie sekundu po sekunde (zemetrasenia Turecko/Čína/Kalifornia), 008 stretnutie
+s medveďom (zrušená mimoriadna situácia kvôli medveďom). Nové scény v rt60.py: earthquake, bearwalk.
+Nori shorty: sunclose (v zime si bližšie k Slnku; slnovrat/perihélium), earworm (žuvačka vyženie pesničku z hlavy; vianočné pesničky).
