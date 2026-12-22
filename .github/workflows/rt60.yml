@@ -46,7 +46,7 @@ jobs:
           key: whisper-small-v1
       - name: Pick the episode (once a day, next unused from rbank)
         run: |
-          if [ "${{ github.event_name }}" = "schedule" ] && git log --since=midnight --format=%s | grep -q "^60s:"; then echo "SKIP=1" >> $GITHUB_ENV; exit 0; fi
+          if [ "${{ github.event_name }}" = "schedule" ] && { git fetch -q --depth=80 origin main 2>/dev/null; git log origin/main --since=midnight; } --format=%s | grep -q "^60s:"; then echo "SKIP=1" >> $GITHUB_ENV; exit 0; fi
           EP="${{ inputs.episode }}"
           if [ -z "$EP" ]; then touch rdone.txt; EP=$(for f in rbank/*.json; do s=$(python3 -c "import json;print(json.load(open('$f'))['slug'])"); grep -qx "$s" rdone.txt || { echo "nowmation/$f"; break; }; done); fi
           if [ -z "$EP" ]; then python3 telegram_send.py --text "60 SEKÚND: zásobník epizód je prázdny" || true; echo "SKIP=1" >> $GITHUB_ENV; exit 0; fi

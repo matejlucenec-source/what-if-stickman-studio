@@ -38,7 +38,7 @@ jobs:
         run: |
           TODAY=$(TZ=Europe/Zurich date +%F)
           EVEN=$(python3 -c "import datetime as d;print(d.date.fromisoformat('$TODAY').toordinal()%2==0)")
-          MADE=$(git log --since="$TODAY 00:00 +0100" --grep="^GNI:" --format=%h | head -1)
+          MADE=$(git fetch -q --depth=80 origin main 2>/dev/null; git log origin/main --since="$TODAY 00:00 +0100" --grep="^GNI:" --format=%h | head -1)
           if [ "${{ github.event_name }}" = "schedule" ] && { [ "$EVEN" != "True" ] || [ -n "$MADE" ]; }; then echo "SKIP=1" >> $GITHUB_ENV; echo "skip: even=$EVEN made=$MADE"; fi
       - uses: actions/setup-python@v5
         if: env.SKIP != '1'

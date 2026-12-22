@@ -30,7 +30,7 @@ on:
         default: "en,sk"
 permissions:
   contents: write
-concurrency: long-${{ github.event.inputs.file || github.run_id }}
+concurrency: long-${{ github.event.inputs.file || 'scheduled' }}   # scheduled runs one after another, never in parallel (no double videos)
 jobs:
   make:
     runs-on: ubuntu-latest
@@ -63,7 +63,7 @@ jobs:
               TODAY=$(TZ=Europe/Zurich date +%F); BRAND=""
               DUE=$(python3 -c "import datetime as d;t=d.date.fromisoformat('$TODAY');print(('story ' if t.toordinal()%2==0 else '')+('gni' if t.isoweekday()==4 else ''))")
               for b in $DUE; do
-                if [ -z "$(git log --since="$TODAY 00:00 +0100" --grep="^long $b:" --format=%h | head -1)" ]; then BRAND=$b; break; fi
+                if [ -z "$(git fetch -q --depth=80 origin main 2>/dev/null; git log origin/main --since="$TODAY 00:00 +0100" --grep="^long $b:" --format=%h | head -1)" ]; then BRAND=$b; break; fi
               done
               echo "due today: ${DUE:-nothing}, making: ${BRAND:-nothing}"
               if [ -z "$BRAND" ]; then echo "FILE=" >> $GITHUB_ENV; echo "SKIPDAY=1" >> $GITHUB_ENV; exit 0; fi

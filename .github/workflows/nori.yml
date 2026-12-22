@@ -11,6 +11,7 @@ on:
     inputs:
       slug: {description: "video slug in nori/videos (<slug>_en, <slug>_sk); empty = next unused", required: false, default: ""}
       send: {description: "yes = send to Telegram", required: false, default: "yes"}
+      langs: {description: "languages to make and send (e.g. sk to resend only Slovak)", required: false, default: "en sk"}
 concurrency: nori
 permissions:
   contents: write
@@ -37,7 +38,7 @@ jobs:
             TODAY=$(TZ=Europe/Zurich date +%F); KIND=""
             DUE=$(python3 -c "import datetime as d;t=d.date.fromisoformat('$TODAY');print(('long ' if t.isoweekday()==1 else '')+('short' if t.toordinal()%2==1 else ''))")
             for k in $DUE; do
-              if [ -z "$(git log --since="$TODAY 00:00 +0100" --grep="^nori $k:" --format=%h | head -1)" ]; then KIND=$k; break; fi
+              if [ -z "$(git fetch -q --depth=80 origin main 2>/dev/null; git log origin/main --since="$TODAY 00:00 +0100" --grep="^nori $k:" --format=%h | head -1)" ]; then KIND=$k; break; fi
             done
             echo "due today: ${DUE:-nothing}, making: ${KIND:-nothing}"
           fi
@@ -71,7 +72,7 @@ jobs:
       - name: Voice + render
         run: |
           [ -n "$SLUG" ] || exit 0; cd nori; S=$SLUG; mkdir -p ../out
-          for L in en sk; do
+          for L in ${{ inputs.langs || 'en sk' }}; do
             P=videos/${S}_$L
             python3 voice.py $P --lang $L
             python3 examples/${S}_scenes.py $L
