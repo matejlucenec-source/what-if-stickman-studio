@@ -1,102 +1,102 @@
-# Trendy 2026-12-21 (auto, 11:09 UTC)
+# Trendy 2026-12-22 (auto, 10:43 UTC)
 
 Pick topics from HERE first (owner 2026-12-17). Find an angle for our formats: what happens to YOU, 60 seconds in real time,
 what-if, how a giant thing works, a famous experiment. Skip: gore, victims of real crimes as entertainment, medical advice,
 taking political sides. Facts only from reputable sources.
 
 ## Google Trends USA
-- wmur weather (100+) — Several schools delay starts due to snow Monday morning | Impact weather: Timing out snow during the Monday commute and widespread rain Christmas Eve
-- school closings and delays (100+) — List: School closings and delays in East Tennessee and Kentucky | CLOSINGS & DELAYS: Several districts delaying start due to early morning snow showers
-- 易炼红 (200+) — 易炼红被“双开”：阅看有严重政治问题书籍、助长统计造假 | 浙江前書記易煉紅被雙開：私閱嚴重政治問題書籍
-- president trump (1000+) — Johnson defends Epstein veto override vote | Trump, DOJ eye constitutional battle over Epstein law
-- snow storm weather forecast (5000+) — A Christmas week storm threatens millions of travelers with everything from blizzard conditions to tornadoes | Winter storm watch issued for Twin Cities, Greater Minnesota with 6+ inches of snow possible
-- michael strahan (100+) — Michael Strahan Honored with SI’s 2026 Muhammad Ali Legacy Award | ‘GMA’ Fans Rally Around Michael Strahan After Seeing His Major Career News
-- nick frost (200+) — 5 Things That Happen In Every Edgar Wright & Simon Pegg Movie Ahead of the Fourth Film | Edgar Wright and Simon Pegg Repeat Five Elements Across Cornetto Films
-- xmen (100+) — The Fate Of Every X-Men Character In Avengers: Doomsday, Explained | Avengers: Doomsday Easter Egg Proves Reed Richards Isn’t the Smartest Man Alive
-- donald trump cuba (1000+) — Incoming Senate Armed Services chair says Trump must consult Congress before any military action in Cuba | Escalating US threats against Cuba raise fears of surprise attack
-- jonah hill (100+) — A Lil Wayne Biopic by A24 Is Being Produced by Jonah Hill | Quick News: Wayne, Greyhound, Play, Piece
+- madison brooks (500+) — Man acquitted in late LSU student’s alleged rape, found guilty of video voyeurism | Baton Rouge judge sentences man convicted in Madison Brooks case
+- rex ryan (100+) — Rex Ryan: Cowboys are the most undisciplined team in the league | Rex Ryan Rips Brian Schottenheimer's Cowboys Coaching Staff, Says He's Not Eyeing Dallas HC Job
+- earthquake today (200+) — 5.4 magnitude earthquake strikes eastern Türkiye’s Van | Daily Sabah | Magnitude 5.7 tremor shakes Van, aftershocks continue
+- earthquake now (5000+) — China earthquake: More than 60 killed in freezing northwest region | Pope Leo XIV prays for victims of earthquake in China
+- earthquake (5000+) — Magnitude 3.1 Earthquake Strikes Near Ontario California | Magnitude 3.1 Earthquake Strikes San Bernardino County
+- earthquake near me (500+) — 2 earthquakes strike Southern California within an hour, rattling Ventura, L.A. counties | Early morning earthquake shakes Simi Valley area
+- earthquakes today (200+) — 2 earthquakes strike Southern California within an hour, rattling Ventura, L.A. counties | Early morning earthquake shakes Simi Valley area
+- week 16 defense rankings (100+) — Week 16 Defense (DEF) Streamers, Starters, and Rankings: 2026 Fantasy Tiers, Rankings | Week 16 Defense (DST) Streamers: Add The Jets D For Your Semi-Finals Matchups
+- is (100+) — A.I. Is Slowing the Hiring of Young Workers | Are we ready for a world without work?
+- margot robbie (100+) — Margot Robbie Is Bringing This Summery Shoe Trend Into Winter 2027 | Margot Robbie’s Beret Said Paris. Her Bag Whispered a Much Older Story.
 
 ## Google Trends Slovensko
-- tomáš taraba (100+) — Vláda vypustila bod, ktorý zaväzoval SAV posúdiť PVE Málinec | Dvojmiliardový megaprojekt sa môže výrazne zdržať. V hre je aj možnosť, že sa vôbec nezrealizuje
-- šport (200+) — Jaroslav Halák sa po viac ako troch rokoch vracia. Podpísal zmluvu s aktuálnym majstrom | Halák podpísal so Skellefteou štvortýždňový kontrakt
-- vysielanie (500+) — Na Slovensku končia na Slivestra dve TV stanice. Tu sú podrobnosti | Už o pár dní naraz skončia vysielanie dve slovenské televízne stanice. Vieme podrobnosti
-- starosta (500+) — Starosta Cigeľky Šivák prehovoril: Vážne obvinenia jeho predchodcu a rasistické útoky | Starosta Cigeľky Šivák prehovoril: Vážne obvinenia jeho predchodcu a rasistické útoky
-- jennifer lopez bratislava (100+) — Jennifer Lopez Space Angel Summer Tour 2027 | Jennifer Lopez na Tehelnom poli? Na sociálnych sieťach sa objavil údajný termín veľkolepého koncertu v Bratislave
-- lance henriksen (200+) — Lance Henriksen, Actor in ‘Aliens’ and ‘Millennium,’ Dies at 86 | Lance Henriksen, Alien's Bishop, Has Died Aged 86
-- kolačkov (200+) — Spor o záchranu Kolačkova sa vyostruje. Rezort vnútra kritizuje starostu a odmieta politizáciu tragédie | Treba vybudovať novú dedinu, hovorí starosta Kolačkova. Rozbehli sa práce na dočasnom ubytovaní
-- juraj slafkovský (5000+) — VIDEO: Slafkovský natiahol bodovú sériu a Montreal uspel. Darilo sa aj Černákovi | Slafkovský si záver roka naďalej užíva, no po jeho chybe Montreal pykal. Bodoval a víťazstvo oslavoval aj Černák
-- lukáš machala (2000+) — Nahrávka Machalu, školské mlieko z Francúzska, nastrčený študent aj otázky okolo výdavkov štátu (týždenný výber) | „Budem ako besný pes!“ Unikla nahrávka Lukáša Machalu, šéfku SNM poučoval, kto nesmie viesť Betliar
-- kto vyhral pecie cele slovensko 2026 (500+) — Víťazkou Pečie celé Slovensko 2026 je Katka! Prezradila, aké má ďalšie plány | Katka po víťazstve v Pečie celé Slovensko: Už odkrýva ďalší veľký sen, kamery jej zachutili
+- dávid hancko (100+) — Nechytajú sa na nich ani PSG či Barcelona. K unikátnej bilancii Atlética prispel aj Hancko | Hancko sa dočkal prvého gólu v La Lige, Real potiahol oslávenec Mbappé
+- manchester city fc (100+) — Manchester City appeal against guilty verdict on breaching Premier League financial rules concludes | Man City charges: Appeal hearing concludes as club awaits decision over Premier League rule breaches
+- politik (500+) — Erst brennen Autos, nun setzt Eisenkot auf Trump: „Rückhalt von außen kann keine Legitimität ersetzen“ | Live, Nahost – Der neue israelische Premierminister trifft Donald Trump in den USA
+- znamenie (200+) — Horoskop na TENTO týždeň: Ktoré znamenie čaká náročné obdobie? A kto bude potrebovať oddych? Pozrite sa... | Vianočný HOROSKOP: Koho čaká najkrajší Štedrý deň a kto sa nevyhne slzám?
+- tomáš drucker (500+) — Tisíce detí prídu o zmysluplné trávenie voľného času | Tomáš Drucker sa pred Vianocami „vyfarbil“. Črtá sa u neho schéma, z ktorej môžu ťažiť ľudia s prepojením na prezidenta Pellegriniho
+- mimoriadna situácia (500+) — Vláda zrušila mimoriadnu situáciu pre výskyt medveďa | Vláda odvolala mimoriadnu situáciu spôsobenú výskytom medveďa hnedého v 40 okresoch z pôvodných 55
+- montreal canadiens (2000+) — Juraj Slafkovský našiel stratenú iskru, v NHL zažíva bodovú explóziu! Zlom prišiel paradoxne po chybe | Slafkovský opäť bodoval, Montreal však padol v predĺžení
+- sme (2000+) — Chcem zabiť mamičku, otecka aj brata, povedala šesťročná Beth. Jej príbeh dodnes desí aj fascinuje | Prázdne štátne sklady a ministerské kreditky. Toto je len špička ľadovca, varuje šéf NKÚ
+- dominik greif (100+) — Greif po postupe priznal chybu: Chytenou jedenástkou som to trochu odčinil, ale pachuť zostala | Lyon sa trápil s druholigistom, rozhodli až penalty. Greif inkasoval v nadstavenom čase, potom zažiaril
+- lietadlo (500+) — Litovský premiér už stráca trpezlivosť: Pašerácke balóny narazili aj do lietadla Ryanairu - Svet - Správy | Pašerácky balón z Bieloruska narazil do lietadla Ryanairu. Litovský premiér hovorí o absurdnej situácii
 
 ## Google Trends Česko
-- vít rakušan (100+) — Glosa: Stínová vláda STANu v akci! Rakušan ušetřil 121 miliard a 32 chlebíčků | Ve Sněmovně se tajně sešla „vláda“. Nanečisto ji vedl Rakušan
-- ochlazení (1000+) — Vánoce v Česku proprší | Předpověď se náhle změnila. Na Štědrý den bude sněžit, má to ale háček
-- anthropic (200+) — Anthropic entering the Nasdaq-100 proves profits can wait in the AI era | Anthropic Stock Forecast After Nasdaq-100 Entry: Can ANT Clear $156.03?
-- hynek chudárek (200+) — Nový návrh k ČT ukážeme i opozici a včas, slibuje Šťastný | Konec poplatků nemusí znamenat ztrátu nezávislosti. Rada ČT se zastala Chudárka
-- jakub otava (200+) — Nový šéf Hradce Otava: Šokovaly mě platy i přestupy. Permici na Spartu schovám do šuplíku | Křetínský je pro mě vzor, řekl nový ředitel Hradce. V čem nebudou jako Pardubice?
-- tomáš chorý (200+) — Tomáš Chorý se objevil na fotbale v Plzni. Může to něco znamenat? | Majitel Slavie Tykač o Chorém: Co bych si měl vyčítat? Dostává nabídky, ale platí za dětinskost
-- frankie valli (200+) — Frankie Valli, The Four Seasons frontman and ‘Jersey Boys’ inspiration, dies at 92 | What to Know About Frankie Valli’s Wife, Jackie Jacobs, and Her Relationship with the Late Singer
-- princ harry (1000+) — Tvrdá rána pro Harryho a Meghan. Král jim dal jasně najevo, kde je jejich místo | Harrymu s Meghan zamítli žádost o přenocování v královských palácích. V Londýně přespávali u kamaráda
-- tn cz (2000+) — Čína hlásí první případ nákazy MERS za více než deset let. | Čína zaznamenala tři případy onemocnění MERS, z nichž jeden vedl k úmrtí.
-- gta vi (100+) — Iran bans sale of GTA 6 over violence and nudity | GTA 6 Has Officially Been Banned In Another Country
+- jeroným tejc (100+) — Tejc chce registraci subjektů se zahraničními vazbami, podobný návrh už letos čelil kritice | Pokuta až milion. Ministr Tejc oživuje zákon, který dopadne na neziskovky
+- pavel nedvěd (100+) — Zamilovaný Nedvěd s manželkou Darou: Láska ve vánoční Vídni! A dojemné vyznání | Dara Rolins sdílela vánoční fotku z Madridu a sledující znejistěli. Její prsty vypadají, jako by nebyly její
+- manchester city fc (200+) — Manchester City appeal against guilty verdict on breaching Premier League financial rules concludes | Man City charges: Appeal hearing concludes as club awaits decision over Premier League rule breaches
+- starobní důchod (1000+) — Péče o děti za 65 000 Kč se odkládá: Kdy se vyplatí odejít do důchodu a kdo na tom vydělá | Rok 2027 pořádně zamíchá důchody milionů Čechů. Některé změny mohou znamenat rozdíl v řádu tisíců korun - diskuze
+- бензин (100+) — Самый дорогой бензин в Бурятии перестал дорожать | Очередей нет, но цены растут? Как обстоит ситуация с бензином на АЗС в Воронеже
+- d35 (500+) — Začíná stavba nejdelšího kusu dálnice D35 na Moravu | Silničáři letos v Královéhradeckém kraji zprovoznili dva úseky dálnic. Další otevřou až přespříští rok
+- koronavirus cina (100+) — Smrtelný koronavirus je zpět. Země hlásí první úmrtí | V Číně udeřil smrtící virus. Je příbuzný covidu
+- richard portnow (500+) — 'The Sopranos' Star Richard Portnow Dies By Suicide at 79 | Licensable picture: Richard Portnow 1947-2026 Sopranos Actor
+- boston bruins (1000+) — Bruins: další porážka a hráčská porada | Bruins nestačili na Philadelphii, Ivan poprvé bodoval za Boston
+- west ham united fc (100+) — Hermansen | We still have a lot of ground to make up | Hermansen highlights where Parker is a serious upgrade on Nuno
 
 ## Wikipedia EN – najčítanejšie včera
-- Avengers: Doomsday (1,142,950 views) — 2026 Marvel Studios film
-- Dune: Part Three (329,988 views) — 2026 film by Denis Villeneuve
-- Going postal (249,437 views) — Slang for outbursts of anger or violence
-- Avengers: Secret Wars (215,420 views) — Upcoming Marvel Studios film
-- Killing of JonBenét Ramsey (172,326 views) — 1996 unsolved murder in Boulder, Colorado, US
-- Luigi Mangione (146,952 views) — American killer (born 1998)
-- Deaths in 2026 (131,531 views) — 
-- Tabby Stoecker (114,911 views) — British skeleton racer (born 2000)
-- Delta Goodrem (108,393 views) — Australian singer-songwriter (born 1984)
-- Ansel Adams (106,699 views) — American photographer and environmentalist (1902–1984)
-- List of Marvel Cinematic Universe films (99,711 views) — American superhero films
-- Bear Bachmeier (96,619 views) — American football player (born 2006)
-- Nick Cannon (93,551 views) — American comedian (born 1980)
-- Geneviève Bujold (92,395 views) — Canadian actress (1942–2026)
-- Bigg Boss (Tamil TV series) season 10 (91,555 views) — Season of television series
-- Ray Gunn (91,332 views) — 2026 film by Brad Bird
-- Dune (2021 film) (87,598 views) — Film by Denis Villeneuve
-- Ramayana (2026 film) (83,540 views) — Indian film by Nitesh Tiwari
-- Virat Kohli (80,654 views) — Indian cricketer (born 1988)
-- Kirk Ferentz (80,254 views) — American football coach (born 1955)
+- Avengers: Doomsday (1,010,747 views) — 2026 Marvel Studios film
+- Bigg Boss (Hindi TV series) season 20 (622,701 views) — Season of television series
+- Dune: Part Three (327,588 views) — 2026 film by Denis Villeneuve
+- Avengers: Secret Wars (174,732 views) — Upcoming Marvel Studios film
+- Killing of JonBenét Ramsey (164,309 views) — 1996 unsolved murder in Boulder, Colorado, US
+- Antti Niemi (ice hockey) (159,268 views) — Finnish ice hockey player (1983–2026)
+- Bigg Boss (Tamil TV series) season 10 (136,584 views) — Season of television series
+- Worlds End (2026) (133,383 views) — 2026 All Elite Wrestling pay-per-view event
+- Deaths in 2026 (131,993 views) — 
+- Nick Cannon (109,456 views) — American comedian (born 1980)
+- John Tuggle (106,385 views) — American football player (1961–1986)
+- Ansel Adams (98,645 views) — American photographer and environmentalist (1902–1984)
+- 2027 PDC World Darts Championship (96,574 views) — Darts tournament
+- Ray Gunn (96,341 views) — 2026 film by Brad Bird
+- List of Marvel Cinematic Universe films (94,420 views) — American superhero films
+- Timothée Chalamet (91,047 views) — American and French actor (born 1995)
+- Beau Greaves (89,076 views) — English darts player (born 2004)
+- Dune (2021 film) (87,627 views) — Film by Denis Villeneuve
+- Ramayana (2026 film) (82,309 views) — Indian film by Nitesh Tiwari
+- Mariah Carey (78,406 views) — American singer-songwriter (born 1969)
 
 ## Wikipedia SK – najčítanejšie včera
-- Gregor Martin Papucsek (2,762 views) — 
-- Alan Murin (2,373 views) — slovenský spevák, skladateľ, hudobný producent a zvukový inžinier
-- JonBenét Ramseyová (927 views) — 
-- Michal Ďuriš (moderátor) (687 views) — slovenský herec
-- Gabriela Dzuríková (568 views) — slovenská herečka (1973 – )
-- Beáta Jurík (503 views) — slovenská politička a právnička, Mgr. et Mgr. (1989 – )
-- Maja Velšicová (462 views) — Slovenská speváčka, herečka a moderátorka
-- Martin Jakubec (445 views) — slovenský spevák, podnikateľ, TV producent, politik
-- Adéla (speváčka) (417 views) — slovenská speváčka (2003 – )
-- Farma (televízna relácia) (309 views) — slovenská reality show
-- Lucia Yar (274 views) — slovenská politická analytička, expertka na Európsku úniu a medzinárodnú bezpečnosť
-- Marek Brezovský (252 views) — slovenský hudobný skladateľ, spevák, klavirista a textár
-- Mária Antoinetta (236 views) — francúzska kráľovná
-- Anna Šišková (204 views) — slovenská herečka
-- Slovensko (203 views) — štát v strednej Európe
-- Pribina (202 views) — nitrianske a blatenské knieža
-- Joanna Lumleyová (198 views) — 
-- Drak sa vracia (190 views) — románová novela
-- Juraj Mokrý (herec) (183 views) — slovenský herec a moderátor
-- George Michael (182 views) — 
+- Antti Niemi (hokejový brankár) (984 views) — fínsky hokejista (1983 – 2026)
+- Gregor Martin Papucsek (918 views) — 
+- JonBenét Ramseyová (830 views) — 
+- Adéla (speváčka) (500 views) — slovenská speváčka (2003 – )
+- Jozef Kroner (484 views) — slovenský herec (1924 – 1998)
+- Alan Murin (466 views) — slovenský spevák, skladateľ, hudobný producent a zvukový inžinier
+- Jaromír Hanzlík (453 views) — český herec (1948 – )
+- Zuzana Čaputová (407 views) — slovenská politička a právnička, 5. prezidentka Slovenskej republiky, Mgr. (1973 – )
+- Farma (televízna relácia) (370 views) — slovenská reality show
+- Lucas Braathen (309 views) — brazílsko-nórsky alpský lyžiar
+- Michal Dočolomanský (272 views) — slovenský herec, spevák, moderátor a imitátor (1942 – 2008)
+- Beáta Jurík (264 views) — slovenská politička a právnička, Mgr. et Mgr. (1989 – )
+- Lucia Yar (249 views) — slovenská politická analytička, expertka na Európsku úniu a medzinárodnú bezpečnosť
+- Slovensko (243 views) — štát v strednej Európe
+- Gian Maria Volonté (242 views) — taliansky divadelný a filmový herec
+- Bratislava (222 views) — hlavné mesto Slovenska
+- Josef Fritzl (221 views) — rakúsky únosca
+- Martin Jakubec (218 views) — slovenský spevák, podnikateľ, TV producent, politik
+- Slnovrat (astronómia) (217 views) — okamih, počas ktorého je obraz Slnka najďalej od svetového rovníka
+- Ján Pisančin (208 views) — slovenský komik a ľudový rozprávač (1941 – )
 
 ## Hacker News
-- Working on Servo and improving the web platform for everyone
-- Formal Methods Theater
-- To Anthropic: "Not a great way for paying back what you learned from others"
-- Japan's smartphone act at one year: app fees fall, 4% switched browser or search
-- Ask HN: What are your predictions for 2027?
-- Unexpected goal drift during use of an internal model
-- Mistral 5 Architecture Notes
-- It took me 13 years to build a successor to Excel VBA
-- Yubikey-Agent, Now with Post-Quantum SSH Keys
-- Mixture-of-Loops Transformer
-- The rise and fall of hallucinated citations
-- Rocq4All: A certified kernel for Lean and Rocq
-- Viking Vandals of Maeshowe: are 900-year-old runic carvings graffiti?
-- Epic Games Prohibits AI Models to Train on Their Content
-- MIT IAP 2027
+- Claude won't finish an XSS audit on my own website without “Defense Access”
+- "I can't give you that tokenizer"
+- DeepSeek prices may be causing Anthropic to influence government regulations
+- Ask HN: Any way we could have an additional, non-AI frontpage?
+- Ask HN: Where did you move to from Claude Code
+- Kimi K3.2 Flash
+- I'm canceling my Anthropic Max subscription
+- Opus 5.6 and Sonnet 5.6
+- Claude 5.6 Sonnet and Opus, provided Anthropic will let them work for you
+- Upload your agent logs to accelerate open-source LLM research
+- Anthropic and Opus 5.6 safeguards block researching your own family tree
+- I'm in Love with the Logo
+- A simple shot shows promise to reverse osteoarthritis within weeks
+- ASML Statement on Match Act
+- Show HN: Free EU stock prices API thanks to EU reg. MiFID II
