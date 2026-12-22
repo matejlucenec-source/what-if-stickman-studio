@@ -29,7 +29,7 @@ sc.render.fps = FPS
 
 # ---------------------------------------------------------------- helpers
 def mat(name, col, metal=0.0, rough=0.6, emit=0.0, tex=None, scale=1.0):
-    m = bpy.data.materials.new(name); m.use_nodes = True
+    m = bpy.data.materials.new(name); m.use_nodes = True; m.use_fake_user = True
     nt = m.node_tree; b = nt.nodes['Principled BSDF']
     b.inputs['Base Color'].default_value = (*col, 1)
     b.inputs['Metallic'].default_value = metal; b.inputs['Roughness'].default_value = rough
