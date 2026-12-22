@@ -284,7 +284,7 @@ d6 = math.degrees(math.atan2(DOORF.y - 1.45, DOORF.x - 0.2))
 mo(prig, 'k_tape_door', S[6][0], S[6][1], (0.2, 1.45), d6, walk=True)
 mo(mrig, 'p_idle_arms', S[6][0], S[6][1], PP, 170)
 # shot 7: he walks away; tape on his shoe drags the room after him
-K7 = (1.7, 0.55)
+K7 = (1.7, -0.15)
 mo(prig, 'k_walk_away', S[7][0], S[7][1], K7, 180, walk=True)
 M.stand(mrig, S[7][1] - S[7][0] + 1, S[7][0], OFF, 0)
 # shot 8: Petra gives the gift, Klaus opens it: super glue
