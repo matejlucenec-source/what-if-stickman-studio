@@ -1,5 +1,5 @@
 $ nvidia-smi; free -g; python --version
-Tue Dec 22 14:30:23 2026       
+Tue Dec 22 15:18:40 2026       
 +-----------------------------------------------------------------------------------------+
 | NVIDIA-SMI 580.178.04             Driver Version: 580.178.04     CUDA Version: 13.0     |
 +-----------------------------------------+------------------------+----------------------+
@@ -8,11 +8,11 @@ Tue Dec 22 14:30:23 2026
 |                                         |                        |               MIG M. |
 |=========================================+========================+======================|
 |   0  Tesla T4                       Off |   00000000:00:04.0 Off |                    0 |
-| N/A   56C    P8             11W /   70W |       0MiB /  15360MiB |      0%      Default |
+| N/A   54C    P8             10W /   70W |       0MiB /  15360MiB |      0%      Default |
 |                                         |                        |                  N/A |
 +-----------------------------------------+------------------------+----------------------+
 |   1  Tesla T4                       Off |   00000000:00:05.0 Off |                    0 |
-| N/A   53C    P8             10W /   70W |       0MiB /  15360MiB |      0%      Default |
+| N/A   52C    P8             11W /   70W |       0MiB /  15360MiB |      0%      Default |
 |                                         |                        |                  N/A |
 +-----------------------------------------+------------------------+----------------------+
 
@@ -57,111 +57,137 @@ $ which kimodo_gen; python -c "import kimodo; print(kimodo.__file__)"
 /usr/local/lib/python3.13/dist-packages/kimodo/__init__.py
 
 $ kimodo_gen "A man walks forward to a tree. He wraps tape around the tree trunk with both hands. He steps back and gives a thumbs up." --model Kimodo-SOMA-RP-v1 --duration "3 5 2" --output /kaggle/working/klaus_tape --bvh --bvh_standard_tpose --seed 1 --no-postprocess
-truct-mntp
-Key                                                                     | Status     | 
-------------------------------------------------------------------------+------------+-
-base_model.model.layers.{0...31}.self_attn.o_proj.lora_A.default.weight | UNEXPECTED | 
-base_model.model.layers.{0...31}.self_attn.v_proj.lora_B.default.weight | UNEXPECTED | 
-base_model.model.layers.{0...31}.self_attn.k_proj.lora_B.default.weight | UNEXPECTED | 
-base_model.model.layers.{0...31}.mlp.down_proj.lora_B.default.weight    | UNEXPECTED | 
-base_model.model.layers.{0...31}.self_attn.v_proj.lora_A.default.weight | UNEXPECTED | 
-base_model.model.layers.{0...31}.self_attn.q_proj.lora_A.default.weight | UNEXPECTED | 
-base_model.model.layers.{0...31}.self_attn.q_proj.lora_B.default.weight | UNEXPECTED | 
-base_model.model.layers.{0...31}.mlp.gate_proj.lora_B.default.weight    | UNEXPECTED | 
-base_model.model.layers.{0...31}.mlp.gate_proj.lora_A.default.weight    | UNEXPECTED | 
-base_model.model.layers.{0...31}.self_attn.o_proj.lora_B.default.weight | UNEXPECTED | 
-base_model.model.layers.{0...31}.mlp.up_proj.lora_A.default.weight      | UNEXPECTED | 
-base_model.model.layers.{0...31}.mlp.up_proj.lora_B.default.weight      | UNEXPECTED | 
-base_model.model.layers.{0...31}.self_attn.k_proj.lora_A.default.weight | UNEXPECTED | 
-base_model.model.layers.{0...31}.mlp.down_proj.lora_A.default.weight    | UNEXPECTED | 
-layers.{0...31}.mlp.up_proj.lora_B.default.weight                       | MISSING    | 
-layers.{0...31}.self_attn.o_proj.lora_A.default.weight                  | MISSING    | 
-layers.{0...31}.self_attn.k_proj.lora_B.default.weight                  | MISSING    | 
-layers.{0...31}.mlp.gate_proj.lora_B.default.weight                     | MISSING    | 
-layers.{0...31}.self_attn.o_proj.lora_B.default.weight                  | MISSING    | 
-layers.{0...31}.mlp.gate_proj.lora_A.default.weight                     | MISSING    | 
-layers.{0...31}.self_attn.q_proj.lora_B.default.weight                  | MISSING    | 
-layers.{0...31}.self_attn.k_proj.lora_A.default.weight                  | MISSING    | 
-layers.{0...31}.mlp.up_proj.lora_A.default.weight                       | MISSING    | 
-layers.{0...31}.self_attn.q_proj.lora_A.default.weight                  | MISSING    | 
-layers.{0...31}.mlp.down_proj.lora_A.default.weight                     | MISSING    | 
-layers.{0...31}.self_attn.v_proj.lora_A.default.weight                  | MISSING    | 
-layers.{0...31}.self_attn.v_proj.lora_B.default.weight                  | MISSING    | 
-layers.{0...31}.mlp.down_proj.lora_B.default.weight                     | MISSING    | 
+00:07,  9.35it/s]
+ 34%|███▍      | 34/100 [00:03<00:07,  9.33it/s]
+ 35%|███▌      | 35/100 [00:03<00:06,  9.32it/s]
+ 36%|███▌      | 36/100 [00:03<00:06,  9.32it/s]
+ 37%|███▋      | 37/100 [00:03<00:06,  9.34it/s]
+ 38%|███▊      | 38/100 [00:04<00:06,  9.31it/s]
+ 39%|███▉      | 39/100 [00:04<00:06,  9.28it/s]
+ 40%|████      | 40/100 [00:04<00:06,  9.33it/s]
+ 41%|████      | 41/100 [00:04<00:06,  9.28it/s]
+ 42%|████▏     | 42/100 [00:04<00:06,  9.26it/s]
+ 43%|████▎     | 43/100 [00:04<00:06,  9.29it/s]
+ 44%|████▍     | 44/100 [00:04<00:06,  9.27it/s]
+ 45%|████▌     | 45/100 [00:04<00:05,  9.25it/s]
+ 46%|████▌     | 46/100 [00:04<00:05,  9.27it/s]
+ 47%|████▋     | 47/100 [00:05<00:05,  9.25it/s]
+ 48%|████▊     | 48/100 [00:05<00:05,  9.23it/s]
+ 49%|████▉     | 49/100 [00:05<00:05,  9.28it/s]
+ 50%|█████     | 50/100 [00:05<00:05,  9.25it/s]
+ 51%|█████     | 51/100 [00:05<00:05,  9.25it/s]
+ 52%|█████▏    | 52/100 [00:05<00:05,  9.30it/s]
+ 53%|█████▎    | 53/100 [00:05<00:05,  9.24it/s]
+ 54%|█████▍    | 54/100 [00:05<00:04,  9.22it/s]
+ 55%|█████▌    | 55/100 [00:05<00:04,  9.25it/s]
+ 56%|█████▌    | 56/100 [00:06<00:04,  9.23it/s]
+ 57%|█████▋    | 57/100 [00:06<00:04,  9.23it/s]
+ 58%|█████▊    | 58/100 [00:06<00:04,  9.19it/s]
+ 59%|█████▉    | 59/100 [00:06<00:04,  9.19it/s]
+ 60%|██████    | 60/100 [00:06<00:04,  9.22it/s]
+ 61%|██████    | 61/100 [00:06<00:04,  9.19it/s]
+ 62%|██████▏   | 62/100 [00:06<00:04,  9.20it/s]
+ 63%|██████▎   | 63/100 [00:06<00:04,  9.20it/s]
+ 64%|██████▍   | 64/100 [00:06<00:03,  9.17it/s]
+ 65%|██████▌   | 65/100 [00:07<00:03,  9.18it/s]
+ 66%|██████▌   | 66/100 [00:07<00:03,  9.14it/s]
+ 67%|██████▋   | 67/100 [00:07<00:03,  9.14it/s]
+ 68%|██████▊   | 68/100 [00:07<00:03,  9.12it/s]
+ 69%|██████▉   | 69/100 [00:07<00:03,  9.13it/s]
+ 70%|███████   | 70/100 [00:07<00:03,  9.14it/s]
+ 71%|███████   | 71/100 [00:07<00:03,  9.12it/s]
+ 72%|███████▏  | 72/100 [00:07<00:03,  9.14it/s]
+ 73%|███████▎  | 73/100 [00:07<00:02,  9.11it/s]
+ 74%|███████▍  | 74/100 [00:08<00:02,  9.13it/s]
+ 75%|███████▌  | 75/100 [00:08<00:02,  9.13it/s]
+ 76%|███████▌  | 76/100 [00:08<00:02,  9.12it/s]
+ 77%|███████▋  | 77/100 [00:08<00:02,  9.15it/s]
+ 78%|███████▊  | 78/100 [00:08<00:02,  9.14it/s]
+ 79%|███████▉  | 79/100 [00:08<00:02,  9.15it/s]
+ 80%|████████  | 80/100 [00:08<00:02,  9.13it/s]
+ 81%|████████  | 81/100 [00:08<00:02,  9.13it/s]
+ 82%|████████▏ | 82/100 [00:08<00:01,  9.14it/s]
+ 83%|████████▎ | 83/100 [00:08<00:01,  9.11it/s]
+ 84%|████████▍ | 84/100 [00:09<00:01,  9.11it/s]
+ 85%|████████▌ | 85/100 [00:09<00:01,  9.08it/s]
+ 86%|████████▌ | 86/100 [00:09<00:01,  9.09it/s]
+ 87%|████████▋ | 87/100 [00:09<00:01,  9.07it/s]
+ 88%|████████▊ | 88/100 [00:09<00:01,  9.08it/s]
+ 89%|████████▉ | 89/100 [00:09<00:01,  9.08it/s]
+ 90%|█████████ | 90/100 [00:09<00:01,  9.07it/s]
+ 91%|█████████ | 91/100 [00:09<00:00,  9.08it/s]
+ 92%|█████████▏| 92/100 [00:09<00:00,  9.06it/s]
+ 93%|█████████▎| 93/100 [00:10<00:00,  9.07it/s]
+ 94%|█████████▍| 94/100 [00:10<00:00,  9.04it/s]
+ 95%|█████████▌| 95/100 [00:10<00:00,  9.05it/s]
+ 96%|█████████▌| 96/100 [00:10<00:00,  9.02it/s]
+ 97%|█████████▋| 97/100 [00:10<00:00,  9.05it/s]
+ 98%|█████████▊| 98/100 [00:10<00:00,  9.03it/s]
+ 99%|█████████▉| 99/100 [00:10<00:00,  9.05it/s]
+100%|██████████| 100/100 [00:10<00:00,  9.04it/s]
+100%|██████████| 100/100 [00:10<00:00,  9.20it/s]
 
-[3mNotes:
-- UNEXPECTED[3m	:can be ignored when loading from different task/architecture; not ok if you expect identical arch.
-- MISSING[3m	:those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.[0m
-/usr/local/lib/python3.13/dist-packages/peft/tuners/tuners_utils.py:331: UserWarning: Already found a `peft_config` attribute in the model. This will lead to having multiple adapters in the model. Make sure to know what you are doing!
-  warnings.warn(
-Loaded model: Kimodo-SOMA-RP-v1 (kimodo-soma-rp-v1)
-Will generate motions with the following prompts
-    'A man walks forward to a tree.' with 90 frames
-    'He wraps tape around the tree trunk with both hands.' with 150 frames
-    'He steps back and gives a thumbs up.' with 60 frames
-Traceback (most recent call last):
-  File "/usr/local/bin/kimodo_gen", line 6, in <module>
-    sys.exit(main())
-             ~~~~^^
-  File "/usr/local/lib/python3.13/dist-packages/kimodo/scripts/generate.py", line 327, in main
-    output = model(
-        texts,
-    ...<8 lines>...
-        **cfg_kwargs,
-    )
-  File "/usr/local/lib/python3.13/dist-packages/kimodo/model/kimodo_model.py", line 457, in __call__
-    return self._multiprompt(
-           ~~~~~~~~~~~~~~~~~^
-        prompts,
-        ^^^^^^^^
-    ...<11 lines>...
-        progress_bar,
-        ^^^^^^^^^^^^^
-    )
-    ^
-  File "/usr/local/lib/python3.13/dist-packages/kimodo/model/kimodo_model.py", line 270, in _multiprompt
-    motion = self._generate(
-        texts_bs,
-    ...<7 lines>...
-        cfg_type=cfg_type,
-    )
-  File "/usr/local/lib/python3.13/dist-packages/kimodo/model/kimodo_model.py", line 588, in _generate
-    text_feat, text_length = self.text_encoder(texts)
-                             ~~~~~~~~~~~~~~~~~^^^^^^^
-  File "/usr/local/lib/python3.13/dist-packages/kimodo/model/llm2vec/llm2vec_wrapper.py", line 72, in __call__
-    encoded_text = self.model.encode(
-        text,
-    ...<7 lines>...
-        device=self._device,
-    )
-  File "/usr/local/lib/python3.13/dist-packages/kimodo/model/llm2vec/llm2vec.py", line 395, in encode
-    all_embeddings = [result.get() for result in results]
-                      ~~~~~~~~~~^^
-  File "/usr/lib/python3.13/multiprocessing/pool.py", line 774, in get
-    raise self._value
-  File "/usr/lib/python3.13/multiprocessing/pool.py", line 540, in _handle_tasks
-    put(task)
-    ~~~^^^^^^
-  File "/usr/lib/python3.13/multiprocessing/connection.py", line 211, in send
-    self._send_bytes(_ForkingPickler.dumps(obj))
-                     ~~~~~~~~~~~~~~~~~~~~~^^^^^
-  File "/usr/lib/python3.13/multiprocessing/reduction.py", line 51, in dumps
-    cls(buf, protocol).dump(obj)
-    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^
-  File "/usr/local/lib/python3.13/dist-packages/torch/multiprocessing/reductions.py", line 615, in reduce_storage
-    fd, size = storage._share_fd_cpu_()
-               ~~~~~~~~~~~~~~~~~~~~~~^^
-  File "/usr/local/lib/python3.13/dist-packages/torch/storage.py", line 449, in wrapper
-    return fn(self, *args, **kwargs)
-  File "/usr/local/lib/python3.13/dist-packages/torch/storage.py", line 527, in _share_fd_cpu_
-    return super()._share_fd_cpu_(*args, **kwargs)
-           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
-RuntimeError: unable to allocate shared memory(shm) for file </torch_191_250038940_729>: Success (0)
+  0%|          | 0/100 [00:00<?, ?it/s]
+  1%|          | 1/100 [00:00<00:09,  9.91it/s]
+  3%|▎         | 3/100 [00:00<00:08, 11.32it/s]
+  5%|▌         | 5/100 [00:00<00:07, 11.96it/s]
+  7%|▋         | 7/100 [00:00<00:07, 12.22it/s]
+  9%|▉         | 9/100 [00:00<00:07, 12.41it/s]
+ 11%|█         | 11/100 [00:00<00:07, 12.51it/s]
+ 13%|█▎        | 13/100 [00:01<00:06, 12.56it/s]
+ 15%|█▌        | 15/100 [00:01<00:06, 12.53it/s]
+ 17%|█▋        | 17/100 [00:01<00:06, 12.49it/s]
+ 19%|█▉        | 19/100 [00:01<00:06, 12.52it/s]
+ 21%|██        | 21/100 [00:01<00:06, 12.50it/s]
+ 23%|██▎       | 23/100 [00:01<00:06, 12.55it/s]
+ 25%|██▌       | 25/100 [00:02<00:05, 12.59it/s]
+ 27%|██▋       | 27/100 [00:02<00:05, 12.56it/s]
+ 29%|██▉       | 29/100 [00:02<00:05, 12.57it/s]
+ 31%|███       | 31/100 [00:02<00:05, 12.56it/s]
+ 33%|███▎      | 33/100 [00:02<00:05, 12.54it/s]
+ 35%|███▌      | 35/100 [00:02<00:05, 12.49it/s]
+ 37%|███▋      | 37/100 [00:02<00:05, 12.48it/s]
+ 39%|███▉      | 39/100 [00:03<00:04, 12.47it/s]
+ 41%|████      | 41/100 [00:03<00:04, 12.45it/s]
+ 43%|████▎     | 43/100 [00:03<00:04, 12.34it/s]
+ 45%|████▌     | 45/100 [00:03<00:04, 12.38it/s]
+ 47%|████▋     | 47/100 [00:03<00:04, 12.29it/s]
+ 49%|████▉     | 49/100 [00:03<00:04, 12.28it/s]
+ 51%|█████     | 51/100 [00:04<00:03, 12.26it/s]
+ 53%|█████▎    | 53/100 [00:04<00:03, 12.33it/s]
+ 55%|█████▌    | 55/100 [00:04<00:03, 12.33it/s]
+ 57%|█████▋    | 57/100 [00:04<00:03, 12.32it/s]
+ 59%|█████▉    | 59/100 [00:04<00:03, 12.35it/s]
+ 61%|██████    | 61/100 [00:04<00:03, 12.38it/s]
+ 63%|██████▎   | 63/100 [00:05<00:02, 12.38it/s]
+ 65%|██████▌   | 65/100 [00:05<00:02, 12.30it/s]
+ 67%|██████▋   | 67/100 [00:05<00:02, 12.37it/s]
+ 69%|██████▉   | 69/100 [00:05<00:02, 12.34it/s]
+ 71%|███████   | 71/100 [00:05<00:02, 12.26it/s]
+ 73%|███████▎  | 73/100 [00:05<00:02, 12.30it/s]
+ 75%|███████▌  | 75/100 [00:06<00:02, 12.29it/s]
+ 77%|███████▋  | 77/100 [00:06<00:01, 12.30it/s]
+ 79%|███████▉  | 79/100 [00:06<00:01, 12.30it/s]
+ 81%|████████  | 81/100 [00:06<00:01, 12.28it/s]
+ 83%|████████▎ | 83/100 [00:06<00:01, 12.29it/s]
+ 85%|████████▌ | 85/100 [00:06<00:01, 12.32it/s]
+ 87%|████████▋ | 87/100 [00:07<00:01, 12.30it/s]
+ 89%|████████▉ | 89/100 [00:07<00:00, 12.32it/s]
+ 91%|█████████ | 91/100 [00:07<00:00, 12.30it/s]
+ 93%|█████████▎| 93/100 [00:07<00:00, 12.31it/s]
+ 95%|█████████▌| 95/100 [00:07<00:00, 12.30it/s]
+ 97%|█████████▋| 97/100 [00:07<00:00, 12.32it/s]
+ 99%|█████████▉| 99/100 [00:08<00:00, 12.34it/s]
+100%|██████████| 100/100 [00:08<00:00, 12.36it/s]
+Saving the npz output to /kaggle/working/klaus_tape.npz
+Saving the BVH output to /kaggle/working/klaus_tape.bvh
 
-JOB klaus_tape rc=1 239s
+JOB klaus_tape rc=0 254s
 $ ls -la /kaggle/working
-total 20
-drwxr-xr-x 2 root root 4096 Dec 22 14:30 .
-drwxr-xr-x 8 root root 4096 Dec 22 14:30 ..
--rw-r--r-- 1 root root 9809 Dec 22 14:35 log.txt
+total 2676
+drwxr-xr-x 2 root root    4096 Dec 22 15:24 .
+drwxr-xr-x 8 root root    4096 Dec 22 15:18 ..
+-rw-r--r-- 1 root root  654612 Dec 22 15:24 klaus_tape.bvh
+-rw-r--r-- 1 root root 2061926 Dec 22 15:24 klaus_tape.npz
+-rw-r--r-- 1 root root   11323 Dec 22 15:24 log.txt
 
