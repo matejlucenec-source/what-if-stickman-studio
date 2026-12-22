@@ -5,69 +5,33 @@
   "sk"
  ],
  "music": "Uprising",
- "cover_scene": 6,
- "cover_u": 0.6,
+ "cover_scene": 7,
+ "cover_u": 0.5,
  "scenes": [
   {
-   "en": "A snake had to cross the desert before noon. Alone, the sun would kill it.",
-   "sk": "Had musel prejsť cez púšť ešte pred poludním. Sám by na slnku neprežil.",
-   "set": "desert",
-   "actors": [
-    {
-     "type": "snake",
-     "x": [
-      [
-       0,
-       0.55
-      ],
-      [
-       1,
-       0.3
-      ]
-     ],
-     "y": 0.86,
-     "face": -1,
-     "length": 440,
-     "w": 62,
-     "wave": 1.0,
-     "mood": "sad"
-    }
-   ],
-   "props": [],
-   "tone": "warm, lively storyteller",
+   "en": "A scorpion wanted to cross a river. But he could not swim.",
+   "sk": "Škorpión sa chcel dostať cez rieku. Lenže nevedel plávať.",
+   "set": "river",
    "set_args": {
-    "sun": 1.0
+    "left": 0.62,
+    "right": 1.3
    },
-   "cam": [
-    0.5,
-    0.68,
-    1.3
-   ]
-  },
-  {
-   "en": "It asked a man who was passing by: Carry me on your shoulders.",
-   "sk": "Poprosil muža, ktorý išiel okolo: Odnes ma na pleciach.",
-   "set": "desert",
    "actors": [
     {
-     "type": "person",
+     "type": "scorpion",
+     "s": 0.62,
      "x": [
       [
        0,
-       0.05
+       0.12
       ],
       [
        0.5,
-       0.3
+       0.45
       ]
      ],
-     "y": 0.86,
-     "s": 0.7,
-     "hair": "short",
-     "hair_col": "#3b2a20",
-     "top": "#c0392b",
+     "y": 0.755,
      "face": 1,
-     "cap": "#e9d8a6",
      "walk": [
       [
        0,
@@ -82,289 +46,524 @@
        0
       ]
      ],
-     "look": [
-      0.5,
-      0.3
-     ]
-    },
-    {
-     "type": "snake",
-     "x": 0.68,
-     "y": 0.86,
-     "face": -1,
-     "length": 440,
-     "w": 62,
-     "rear": [
-      [
-       0.3,
-       0
-      ],
-      [
-       0.55,
-       0.9
-      ]
-     ],
-     "mouth": [
-      [
-       0.55,
-       0
-      ],
-      [
-       0.62,
-       0.5
-      ],
-      [
-       0.7,
-       0.1
-      ],
-      [
-       0.78,
-       0.5
-      ],
-      [
-       0.9,
-       0
-      ]
-     ]
-    }
-   ],
-   "props": [],
-   "tone": "warm, lively storyteller",
-   "cam": [
-    0.5,
-    0.68,
-    1.3
-   ]
-  },
-  {
-   "en": "You will bite me, said the man.",
-   "sk": "Veď ma uhryzneš, povedal muž.",
-   "set": "desert",
-   "actors": [
-    {
-     "type": "person",
-     "x": 0.3,
-     "y": 0.86,
-     "s": 0.7,
-     "hair": "short",
-     "hair_col": "#3b2a20",
-     "top": "#c0392b",
-     "face": 1,
-     "cap": "#e9d8a6",
-     "arms": "point",
-     "talk": 1,
-     "mood": "angry"
-    },
-    {
-     "type": "snake",
-     "x": 0.7,
-     "y": 0.86,
-     "face": -1,
-     "length": 520,
-     "w": 70,
-     "rear": 0.9
-    }
-   ],
-   "props": [],
-   "tone": "warm, lively storyteller"
-  },
-  {
-   "en": "Why would I? If you die, I die out here too.",
-   "sk": "Prečo by som to robil? Keď zomrieš ty, zomriem tu aj ja.",
-   "set": "desert",
-   "actors": [
-    {
-     "type": "person",
-     "x": 0.3,
-     "y": 0.86,
-     "s": 0.7,
-     "hair": "short",
-     "hair_col": "#3b2a20",
-     "top": "#c0392b",
-     "face": 1,
-     "cap": "#e9d8a6",
-     "look": [
-      0.5,
-      0.3
-     ]
-    },
-    {
-     "type": "snake",
-     "x": 0.68,
-     "y": 0.86,
-     "face": -1,
-     "length": 520,
-     "w": 70,
-     "rear": 0.9,
-     "mouth": [
+     "mood": [
       [
        0,
-       0.5
-      ],
-      [
-       0.15,
-       0.1
-      ],
-      [
-       0.3,
-       0.5
-      ],
-      [
-       0.45,
-       0.1
+       "normal"
       ],
       [
        0.6,
-       0.5
-      ],
-      [
-       0.8,
-       0
-      ]
-     ]
-    }
-   ],
-   "props": [],
-   "tone": "warm, lively storyteller",
-   "cam": [
-    0.5,
-    0.7,
-    1.4
-   ]
-  },
-  {
-   "en": "That sounded fair. So he lifted the snake onto his shoulders.",
-   "sk": "To znelo rozumne. Tak si hada vyložil na plecia.",
-   "set": "desert",
-   "actors": [
-    {
-     "type": "person",
-     "x": 0.45,
-     "y": 0.86,
-     "s": 0.7,
-     "hair": "short",
-     "hair_col": "#3b2a20",
-     "top": "#c0392b",
-     "face": 1,
-     "cap": "#e9d8a6",
-     "arms": [
-      [
-       0,
-       "down"
-      ],
-      [
-       0.4,
-       "up"
-      ],
-      [
-       0.8,
-       "down"
-      ]
-     ]
-    },
-    {
-     "type": "snake",
-     "x": 0.65,
-     "y": [
-      [
-       0,
-       0.84
-      ],
-      [
-       0.45,
-       0.84
-      ],
-      [
-       0.8,
-       0.64
+       "sad"
       ]
      ],
-     "face": 1,
-     "length": 430,
-     "w": 54,
-     "wave": 0.15,
-     "front": false
+     "look": [
+      [
+       0,
+       [
+        0.5,
+        0
+       ]
+      ],
+      [
+       0.55,
+       [
+        0.6,
+        0.6
+       ]
+      ]
+     ]
     }
    ],
-   "props": [],
-   "tone": "warm, lively storyteller"
+   "props": [
+    {
+     "type": "water",
+     "x": 0.5,
+     "y": 0.8,
+     "front": true,
+     "left": 0.62,
+     "right": 1.3
+    }
+   ],
+   "cam": [
+    0.55,
+    0.73,
+    1.7
+   ],
+   "tone": "calm, setting the scene"
   },
   {
-   "en": "They walked for hours. The sun was burning.",
-   "sk": "Kráčali celé hodiny. Slnko pálilo.",
-   "set": "desert",
+   "en": "On the bank, he saw a frog.",
+   "sk": "Na brehu uvidel žabu.",
+   "set": "river",
+   "set_args": {
+    "left": 0.62,
+    "right": 1.3
+   },
    "actors": [
     {
-     "type": "person",
+     "type": "scorpion",
+     "s": 0.62,
      "x": [
       [
        0,
-       0.25
+       -0.15
       ],
       [
-       1,
-       0.6
+       0.5,
+       0.16
       ]
      ],
-     "y": 0.86,
-     "s": 0.7,
-     "hair": "short",
-     "hair_col": "#3b2a20",
-     "top": "#c0392b",
+     "y": 0.755,
      "face": 1,
-     "cap": "#e9d8a6",
-     "walk": 1
+     "walk": [
+      [
+       0,
+       1
+      ],
+      [
+       0.48,
+       1
+      ],
+      [
+       0.52,
+       0
+      ]
+     ]
     },
     {
-     "type": "snake",
+     "type": "frog",
+     "s": 0.85,
+     "x": 0.47,
+     "y": 0.755,
+     "face": -1,
+     "look": [
+      [
+       0,
+       [
+        -0.5,
+        0
+       ]
+      ],
+      [
+       0.5,
+       [
+        0.5,
+        0.2
+       ]
+      ]
+     ]
+    }
+   ],
+   "props": [
+    {
+     "type": "water",
+     "x": 0.5,
+     "y": 0.8,
+     "front": true,
+     "left": 0.62,
+     "right": 1.3
+    }
+   ],
+   "cam": [
+    0.36,
+    0.73,
+    1.45
+   ],
+   "tone": "warm, lively storyteller"
+  },
+  {
+   "en": "Carry me across on your back, he asked.",
+   "sk": "Prenes ma na chrbte na druhý breh, poprosil ju.",
+   "set": "river",
+   "set_args": {
+    "left": 0.62,
+    "right": 1.3
+   },
+   "actors": [
+    {
+     "type": "scorpion",
+     "s": 0.62,
+     "x": 0.18,
+     "y": 0.755,
+     "face": 1,
+     "claw": [
+      [
+       0,
+       0
+      ],
+      [
+       0.2,
+       1
+      ],
+      [
+       0.4,
+       0.2
+      ],
+      [
+       0.6,
+       1
+      ],
+      [
+       0.8,
+       0.2
+      ]
+     ],
+     "look": [
+      0.5,
+      -0.3
+     ]
+    },
+    {
+     "type": "frog",
+     "s": 0.85,
+     "x": 0.47,
+     "y": 0.755,
+     "face": -1,
+     "look": [
+      0.5,
+      0.2
+     ]
+    }
+   ],
+   "props": [
+    {
+     "type": "water",
+     "x": 0.5,
+     "y": 0.8,
+     "front": true,
+     "left": 0.62,
+     "right": 1.3
+    }
+   ],
+   "cam": [
+    0.36,
+    0.73,
+    1.5
+   ],
+   "tone": "warm, lively storyteller"
+  },
+  {
+   "en": "No way. You will sting me, said the frog.",
+   "sk": "Ani náhodou. Veď ma bodneš, povedala žaba.",
+   "set": "river",
+   "set_args": {
+    "left": 0.62,
+    "right": 1.3
+   },
+   "actors": [
+    {
+     "type": "scorpion",
+     "s": 0.62,
+     "x": 0.18,
+     "y": 0.755,
+     "face": 1
+    },
+    {
+     "type": "frog",
+     "s": 0.85,
      "x": [
       [
        0,
        0.45
       ],
       [
-       1,
-       0.8
+       0.15,
+       0.45
+      ],
+      [
+       0.45,
+       0.53
       ]
      ],
-     "y": 0.64,
-     "face": 1,
-     "length": 430,
-     "w": 54,
-     "wave": 0.15,
-     "front": false
+     "y": 0.755,
+     "face": -1,
+     "hop": [
+      [
+       0,
+       0
+      ],
+      [
+       0.15,
+       0
+      ],
+      [
+       0.45,
+       1
+      ]
+     ],
+     "talk": [
+      [
+       0,
+       1
+      ],
+      [
+       0.15,
+       0
+      ],
+      [
+       0.45,
+       0
+      ],
+      [
+       0.5,
+       1
+      ]
+     ],
+     "mood": [
+      [
+       0,
+       "angry"
+      ],
+      [
+       0.15,
+       "scared"
+      ]
+     ],
+     "look": [
+      0.5,
+      0.2
+     ]
     }
    ],
-   "props": [],
-   "tone": "warm, lively storyteller",
-   "set_args": {
-    "sun": [
-     [
-      0,
-      1.0
-     ],
-     [
-      1,
-      0.8
-     ]
-    ]
-   }
+   "props": [
+    {
+     "type": "water",
+     "x": 0.5,
+     "y": 0.8,
+     "front": true,
+     "left": 0.62,
+     "right": 1.3
+    }
+   ],
+   "cam": [
+    0.38,
+    0.73,
+    1.45
+   ],
+   "tone": "warm, lively storyteller"
   },
   {
-   "en": "Halfway across, the snake bit him.",
-   "sk": "V polovici cesty ho had uhryzol.",
-   "set": "desert",
+   "en": "Why would I? If I stung you, we would both drown.",
+   "sk": "Prečo by som to robil? Keby som ťa bodol, utopili by sme sa obaja.",
+   "set": "river",
+   "set_args": {
+    "left": 0.62,
+    "right": 1.3
+   },
    "actors": [
     {
-     "type": "person",
-     "x": 0.45,
-     "y": 0.86,
-     "s": 0.7,
-     "hair": "short",
-     "hair_col": "#3b2a20",
-     "top": "#c0392b",
+     "type": "scorpion",
+     "s": 0.62,
+     "x": 0.2,
+     "y": 0.755,
      "face": 1,
-     "cap": "#e9d8a6",
+     "claw": [
+      [
+       0,
+       0.2
+      ],
+      [
+       0.25,
+       1
+      ],
+      [
+       0.5,
+       0.2
+      ],
+      [
+       0.75,
+       1
+      ],
+      [
+       1,
+       0
+      ]
+     ],
+     "look": [
+      0.5,
+      -0.3
+     ]
+    },
+    {
+     "type": "frog",
+     "s": 0.85,
+     "x": 0.5,
+     "y": 0.755,
+     "face": -1,
+     "look": [
+      [
+       0,
+       [
+        0.5,
+        0.2
+       ]
+      ],
+      [
+       0.6,
+       [
+        0.2,
+        -0.6
+       ]
+      ]
+     ]
+    }
+   ],
+   "props": [
+    {
+     "type": "water",
+     "x": 0.5,
+     "y": 0.8,
+     "front": true,
+     "left": 0.62,
+     "right": 1.3
+    }
+   ],
+   "cam": [
+    0.38,
+    0.73,
+    1.45
+   ],
+   "tone": "warm, lively storyteller"
+  },
+  {
+   "en": "That sounded fair. So the frog took him on her back.",
+   "sk": "To znelo rozumne. Tak si ho žaba vzala na chrbát.",
+   "set": "river",
+   "set_args": {
+    "left": 0.62,
+    "right": 1.3
+   },
+   "actors": [
+    {
+     "type": "scorpion",
+     "s": 0.62,
+     "on": 1,
+     "on_dx": [
+      [
+       0,
+       -0.42
+      ],
+      [
+       0.2,
+       -0.42
+      ],
+      [
+       0.5,
+       -0.27
+      ],
+      [
+       0.62,
+       -0.12
+      ],
+      [
+       0.72,
+       0
+      ]
+     ],
+     "on_dy": [
+      [
+       0,
+       0.10093749999999999
+      ],
+      [
+       0.5,
+       0.10093749999999999
+      ],
+      [
+       0.62,
+       -0.03
+      ],
+      [
+       0.72,
+       0
+      ]
+     ],
+     "face": 1,
+     "walk": [
+      [
+       0,
+       0
+      ],
+      [
+       0.3,
+       1
+      ],
+      [
+       0.7,
+       1
+      ],
+      [
+       0.74,
+       0
+      ]
+     ]
+    },
+    {
+     "type": "frog",
+     "s": 0.85,
+     "x": 0.42,
+     "y": 0.755,
+     "face": 1,
+     "carry": 1,
+     "look": [
+      [
+       0,
+       [
+        -0.5,
+        0
+       ]
+      ],
+      [
+       0.75,
+       [
+        0.5,
+        0
+       ]
+      ]
+     ],
+     "mood": [
+      [
+       0,
+       "normal"
+      ],
+      [
+       0.6,
+       "sad"
+      ]
+     ]
+    }
+   ],
+   "props": [
+    {
+     "type": "water",
+     "x": 0.5,
+     "y": 0.8,
+     "front": true,
+     "left": 0.62,
+     "right": 1.3
+    }
+   ],
+   "cam": [
+    0.36,
+    0.72,
+    1.6
+   ],
+   "tone": "warm, lively storyteller"
+  },
+  {
+   "en": "She jumped into the water and started to swim.",
+   "sk": "Skočila do vody a začala plávať.",
+   "set": "river",
+   "set_args": {
+    "left": 0.3,
+    "right": 1.3
+   },
+   "actors": [
+    {
+     "type": "scorpion",
+     "s": 0.62,
+     "on": 1,
+     "face": 1,
      "mood": [
       [
        0,
@@ -372,105 +571,275 @@
       ],
       [
        0.4,
-       "closed"
-      ]
-     ],
-     "talk": [
-      [
-       0,
-       0
+       "scared"
       ],
       [
-       0.4,
-       1
-      ],
-      [
-       0.7,
-       0
+       0.6,
+       "normal"
       ]
      ]
     },
     {
-     "type": "snake",
-     "x": 0.585,
-     "y": 0.64,
-     "face": -1,
-     "length": 430,
-     "w": 54,
-     "wave": 0.15,
-     "front": true,
-     "mouth": [
+     "type": "frog",
+     "s": 0.85,
+     "x": [
+      [
+       0,
+       0.17
+      ],
+      [
+       0.1,
+       0.17
+      ],
+      [
+       0.45,
+       0.52
+      ],
+      [
+       1,
+       0.72
+      ]
+     ],
+     "y": [
+      [
+       0,
+       0.755
+      ],
+      [
+       0.1,
+       0.755
+      ],
+      [
+       0.45,
+       0.83
+      ]
+     ],
+     "face": 1,
+     "carry": 1,
+     "hop": [
       [
        0,
        0
       ],
       [
-       0.3,
-       0.9
+       0.1,
+       0
       ],
       [
        0.45,
-       0.2
+       1
       ]
      ],
-     "mood": "evil",
-     "glow": true
+     "swim": [
+      [
+       0,
+       0
+      ],
+      [
+       0.42,
+       0
+      ],
+      [
+       0.5,
+       1
+      ]
+     ]
     }
    ],
-   "props": [],
+   "props": [
+    {
+     "type": "water",
+     "x": 0.5,
+     "y": 0.8,
+     "front": true,
+     "left": 0.3,
+     "right": 1.3,
+     "rip": [
+      [
+       0,
+       -1
+      ],
+      [
+       0.44,
+       -1
+      ],
+      [
+       0.46,
+       0.52
+      ],
+      [
+       1,
+       0.72
+      ]
+     ]
+    }
+   ],
+   "cam": [
+    0.45,
+    0.74,
+    1.4
+   ],
+   "tone": "warm, lively storyteller",
+   "sfx": [
+    [
+     0.45,
+     "door"
+    ]
+   ]
+  },
+  {
+   "en": "Halfway across, the scorpion stung her.",
+   "sk": "V polovici rieky ju škorpión bodol.",
+   "set": "river",
+   "set_args": {
+    "left": -0.3,
+    "right": 1.3
+   },
+   "actors": [
+    {
+     "type": "scorpion",
+     "s": 0.62,
+     "on": 1,
+     "face": 1,
+     "sting": [
+      [
+       0,
+       0
+      ],
+      [
+       0.25,
+       0
+      ],
+      [
+       0.38,
+       1
+      ],
+      [
+       0.6,
+       1
+      ],
+      [
+       0.8,
+       0.3
+      ]
+     ],
+     "mood": [
+      [
+       0,
+       "normal"
+      ],
+      [
+       0.2,
+       "evil"
+      ]
+     ],
+     "glow": true
+    },
+    {
+     "type": "frog",
+     "s": 0.85,
+     "x": 0.5,
+     "y": 0.83,
+     "face": 1,
+     "carry": 1,
+     "swim": 1,
+     "mood": [
+      [
+       0,
+       "normal"
+      ],
+      [
+       0.38,
+       "closed"
+      ],
+      [
+       0.6,
+       "sad"
+      ]
+     ],
+     "look": [
+      0.5,
+      -0.5
+     ]
+    }
+   ],
+   "props": [
+    {
+     "type": "water",
+     "x": 0.5,
+     "y": 0.8,
+     "front": true,
+     "left": -0.3,
+     "right": 1.3,
+     "rip": 0.5
+    }
+   ],
+   "cam": [
+    0.53,
+    0.75,
+    2.1
+   ],
    "tone": "calm, then revealing",
    "twist": true,
    "sfx": [
     [
-     0.4,
+     0.38,
      "hit"
     ]
-   ],
-   "cam": [
-    0.5,
-    0.62,
-    2.2
    ]
   },
   {
-   "en": "The man fell into the sand. Why? he whispered. Now we will both die.",
-   "sk": "Muž spadol do piesku. Prečo? zašepkal. Teraz zomrieme obaja.",
-   "set": "desert",
+   "en": "Why? cried the frog. Now we will both drown.",
+   "sk": "Prečo? vykríkla žaba. Teraz sa utopíme obaja.",
+   "set": "river",
+   "set_args": {
+    "left": -0.3,
+    "right": 1.3
+   },
    "actors": [
     {
-     "type": "person",
-     "x": 0.72,
+     "type": "scorpion",
+     "s": 0.62,
+     "on": 1,
+     "face": 1,
+     "mood": "normal"
+    },
+    {
+     "type": "frog",
+     "s": 0.85,
+     "x": 0.5,
      "y": [
       [
        0,
-       0.86
+       0.83
       ],
       [
-       0.2,
-       0.84
+       1,
+       0.865
       ]
      ],
-     "s": 0.7,
-     "hair": "short",
-     "hair_col": "#3b2a20",
-     "top": "#c0392b",
      "face": 1,
-     "cap": "#e9d8a6",
-     "rot": [
+     "carry": 1,
+     "swim": [
       [
        0,
-       0
+       1
       ],
       [
-       0.2,
-       -1.5
+       1,
+       0.5
       ]
      ],
      "mood": "sad",
+     "tear": true,
      "talk": [
       [
+       0,
+       1
+      ],
+      [
        0.3,
-       0
+       0.2
       ],
       [
        0.4,
@@ -480,128 +849,113 @@
        0.95,
        0
       ]
+     ],
+     "look": [
+      -0.3,
+      -0.6
      ]
-    },
-    {
-     "type": "snake",
-     "x": 0.55,
-     "y": 0.9,
-     "face": 1,
-     "length": 440,
-     "w": 62,
-     "wave": 0.2,
-     "front": true
     }
    ],
-   "props": [],
-   "tone": "warm, lively storyteller",
-   "sfx": [
-    [
-     0.2,
-     "door"
-    ]
+   "props": [
+    {
+     "type": "water",
+     "x": 0.5,
+     "y": 0.8,
+     "front": true,
+     "left": -0.3,
+     "right": 1.3,
+     "rip": 0.5
+    }
    ],
    "cam": [
     0.5,
-    0.76,
-    1.3
-   ]
+    0.75,
+    1.9
+   ],
+   "tone": "warm, lively storyteller"
   },
   {
-   "en": "I know, said the snake. But I am a snake. That is my nature.",
-   "sk": "Ja viem, povedal had. Ale ja som had. Taká je moja povaha.",
-   "set": "desert",
+   "en": "I know, said the scorpion. But I am a scorpion. It is my nature.",
+   "sk": "Ja viem, povedal škorpión. Ale som škorpión. Taká je moja povaha.",
+   "set": "river",
+   "set_args": {
+    "left": -0.3,
+    "right": 1.3
+   },
    "actors": [
     {
-     "type": "snake",
-     "x": 0.62,
-     "y": 0.86,
-     "face": -1,
-     "length": 520,
-     "w": 70,
-     "rear": 0.9,
-     "mood": "evil",
-     "mouth": [
+     "type": "scorpion",
+     "s": 0.62,
+     "on": 1,
+     "face": 1,
+     "mood": [
       [
-       0.1,
-       0.4
+       0,
+       "normal"
       ],
       [
-       0.3,
-       0.1
-      ],
-      [
-       0.5,
-       0.4
-      ],
-      [
-       0.7,
-       0.1
-      ],
-      [
-       0.9,
-       0
+       0.45,
+       "evil"
       ]
+     ],
+     "look": [
+      -0.3,
+      0.4
      ]
     },
     {
-     "type": "person",
-     "x": 0.3,
-     "y": 0.84,
-     "s": 0.7,
-     "hair": "short",
-     "hair_col": "#3b2a20",
-     "top": "#c0392b",
+     "type": "frog",
+     "s": 0.85,
+     "x": 0.5,
+     "y": [
+      [
+       0,
+       0.865
+      ],
+      [
+       1,
+       0.885
+      ]
+     ],
      "face": 1,
-     "cap": "#e9d8a6",
-     "rot": -1.5,
+     "carry": 1,
+     "swim": 0.5,
      "mood": "closed"
     }
    ],
-   "props": [],
+   "props": [
+    {
+     "type": "water",
+     "x": 0.5,
+     "y": 0.8,
+     "front": true,
+     "left": -0.3,
+     "right": 1.3,
+     "rip": 0.5
+    }
+   ],
+   "cam": [
+    0.5,
+    0.73,
+    2.4
+   ],
    "tone": "slow, heavy"
   },
   {
-   "en": "When the sun went down, neither of them was alive.",
-   "sk": "Keď slnko zapadlo, nežil už ani jeden z nich.",
-   "set": "desert",
-   "actors": [
-    {
-     "type": "person",
-     "x": 0.72,
-     "y": 0.84,
-     "s": 0.7,
-     "hair": "short",
-     "hair_col": "#3b2a20",
-     "top": "#c0392b",
-     "face": 1,
-     "cap": "#e9d8a6",
-     "rot": -1.5,
-     "mood": "closed"
-    },
-    {
-     "type": "snake",
-     "x": 0.55,
-     "y": 0.9,
-     "face": 1,
-     "length": 440,
-     "w": 62,
-     "wave": 0.0,
-     "mood": "closed",
-     "front": true
-    }
-   ],
-   "props": [],
-   "tone": "slow, heavy",
+   "en": "And they both went under the water.",
+   "sk": "A obaja zmizli pod vodou.",
+   "set": "river",
    "set_args": {
+    "left": -0.3,
+    "right": 1.3,
     "sun": [
      [
       0,
-      0.8
+      1.0
      ],
      [
       1,
-      0.0
+      0.3
      ]
     ],
     "night": [
@@ -611,42 +965,91 @@
      ],
      [
       1,
-      0.8
+      0.6
      ]
     ]
    },
+   "actors": [
+    {
+     "type": "scorpion",
+     "s": 0.62,
+     "on": 1,
+     "face": 1,
+     "mood": "closed"
+    },
+    {
+     "type": "frog",
+     "s": 0.85,
+     "x": 0.5,
+     "y": [
+      [
+       0,
+       0.885
+      ],
+      [
+       0.75,
+       1.02
+      ]
+     ],
+     "face": 1,
+     "carry": 1,
+     "swim": 0.3,
+     "mood": "closed"
+    }
+   ],
+   "props": [
+    {
+     "type": "water",
+     "x": 0.5,
+     "y": 0.8,
+     "front": true,
+     "left": -0.3,
+     "right": 1.3,
+     "rip": [
+      [
+       0,
+       0.5
+      ],
+      [
+       0.9,
+       0.5
+      ]
+     ]
+    }
+   ],
    "cam": [
     0.5,
-    0.66,
-    1.0
-   ]
+    0.75,
+    1.5
+   ],
+   "tone": "slow, heavy"
   }
  ],
  "cover": {
-  "en": "he carried the snake|it bit him anyway",
-  "sk": "niesol hada na pleciach|aj tak ho uhryzol"
+  "en": "he promised not to sting|halfway across he did",
+  "sk": "sľúbil, že ju nebodne|v polovici rieky to urobil"
  },
  "reflection": [
   {
-   "en": "Some people hurt you even when it hurts them too. It is not your fault. That is just who they are.",
-   "sk": "Niektorí ľudia ti ublížia, aj keď tým ublížia aj sebe. Nemôžeš za to ty. Takí proste sú."
+   "en": "Some people show you who they are again and again. Believe them the first time.",
+   "sk": "Niektorí ľudia ti znova a znova ukazujú, akí sú. Ver im hneď prvýkrát."
   },
   {
-   "en": "If you already know what someone is, don't let one promise change your mind.",
-   "sk": "Ak vieš, aký niekto je, nedaj sa presvedčiť jedným sľubom."
+   "en": "A promise does not change who someone is.",
+   "sk": "Sľub nezmení to, aký niekto je."
   }
  ],
  "question": {
-  "en": "Who made you a promise they never kept? Tell me in the comments.",
-  "sk": "Kto ti sľúbil niečo, čo nikdy nedodržal? Napíš to do komentárov."
+  "en": "Who showed you who they really are only when it was too late? Tell me in the comments.",
+  "sk": "Kto ti ukázal, aký naozaj je, až keď bolo neskoro? Napíš to do komentárov."
  },
  "title": {
-  "en": "He carried the snake. It bit him anyway.",
-  "sk": "Niesol hada na pleciach. Aj tak ho uhryzol."
+  "en": "He promised not to sting her. Halfway across, he did.",
+  "sk": "Sľúbil, že ju nebodne. V polovici rieky to urobil."
  },
  "description": {
-  "en": "The old fable of the scorpion and the frog, retold with a snake in the desert. Some creatures do not change, even when it costs them everything.",
-  "sk": "Stará bájka o škorpiónovi a žabe, tentoraz s hadom na púšti. Niektorí sa nezmenia, ani keď ich to stojí všetko."
+  "en": "The old fable of the scorpion and the frog: why some people hurt you even when it hurts them too.",
+  "sk": "Stará bájka o škorpiónovi a žabe. Prečo ti niektorí ľudia ublížia, aj keď tým ublížia aj sebe."
  },
  "hashtags": {
   "en": "#lifelessons #storytime #motivation #animation",
@@ -654,6 +1057,6 @@
  },
  "cta": {
   "en": "Send this to someone who keeps giving second chances.",
-  "sk": "Pošli to niekomu, kto stále dáva druhé šance."
+  "sk": "Pošli to niekomu, kto každému dáva ďalšiu šancu."
  }
 }

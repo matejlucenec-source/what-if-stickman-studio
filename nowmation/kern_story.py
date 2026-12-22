@@ -2,6 +2,8 @@
 """Parables in the fixed vector cartoon world (kern.py) - nowMation (EN) + Príbehobox (SK).
 Story file: kbank/*.json. One sentence = one scene: set, camera, characters and props with keyframes, optional counter.
 Keyframes: any number param may be a value or a list [[u, v], ...] (u = 0..1 progress of the scene), eased between keys.
+Riders: an actor with "on": <index of a horse/frog actor in the same scene> sits on its back and moves with it (its x/y are ignored;
+"on_dx"/"on_dy" shift it, in fractions of W/H; "on" may be keyframed to null to let it fall off, then x/y apply again).
     python3 kern_story.py kbank/01_cobra_hen.json out        (PREVIEW=1: no voice/music, estimated timing)"""
 import json, math, os, random, subprocess, sys, wave
 import numpy as np
@@ -36,15 +38,28 @@ def extent(it, u):
         if lie > 0.5: return (min(x, x - f * 330 * s) - 60, y - 230 * s, max(x, x - f * 330 * s) + 60, y)
         return (x - 175 * s, y - 380 * s, x + 175 * s, y)
     s = kv(it.get('s', 1.0), u)
+    if it['type'] == 'horse':
+        if kv(it.get('lie', 0), u) > 0.5: return (x - 430 * s, y - 560 * s, x + 430 * s, y)
+        return (x - 400 * s, y - (790 + 200 * kv(it.get('rear', 0), u)) * s, x + 400 * s, y)
+    if it['type'] == 'scorpion': return (x - 260 * s, y - 290 * s, x + 330 * s, y)
+    if it['type'] == 'frog': return (x - 230 * s, y - 330 * s, x + 230 * s, y)
     if it['type'] == 'person': return (x - 150 * s, y - 870 * s, x + 150 * s, y + 20)
     if it['type'] == 'car': return (x - 340 * s, y - 270 * s, x + 340 * s, y)
     if it['type'] == 'bus': return (x - 520 * s, y - 370 * s, x + 520 * s, y)
     return (x - 200 * s, y - 280 * s, x + 200 * s, y)
 
 
+def riding(sc, it, u):
+    """the host actor this actor sits on (key "on"), or None"""
+    if 'on' not in it: return None
+    on = kv(it['on'], u); acts = sc.get('actors', [])
+    if on is None or on is False or isinstance(on, bool): return None
+    return acts[int(on)] if 0 <= int(on) < len(acts) and acts[int(on)]['type'] in K.BACK else None
+
+
 def auto_cam(sc):
     """frame all characters tightly (Kennwerte-like close shots), the same box for the whole scene"""
-    bs = [extent(it, u) for it in sc.get('actors', []) + [p for p in sc.get('props', []) if p['type'] in ('cactus', 'nest', 'car', 'bus')] for u in (0.0, 0.5, 1.0)]
+    bs = [extent(it, u) for it in [a_ for a_ in sc.get('actors', []) if 'on' not in a_] + [p for p in sc.get('props', []) if p['type'] in ('cactus', 'nest', 'car', 'bus')] for u in (0.0, 0.5, 1.0)]
     bs = [b for b in bs if b[2] > -100 and b[0] < W + 100] or [(0, H * 0.5, W, H * 0.85)]
     x0, y0 = max(-50, min(b[0] for b in bs)), min(b[1] for b in bs); x1, y1 = min(W + 50, max(b[2] for b in bs)), max(b[3] for b in bs)
     if K.LONG:
@@ -85,7 +100,7 @@ def draw_scene(cr, sc, u, t, flash=0.0, lang='en'):
     if 'cam' not in sc or sc['cam'] == 'auto':
         sc['cam'] = auto_cam(sc)
         if sc.get('_close'):                           # big close-up on the main character (head and chest)
-            main = next((a_ for a_ in sc['actors'] if a_['type'] in ('person', 'hen', 'snake', 'wolf', 'monkey')), sc['actors'][0])
+            main = next((a_ for a_ in sc['actors'] if a_['type'] in ('person', 'hen', 'snake', 'horse', 'frog', 'scorpion', 'wolf', 'monkey') and 'on' not in a_), sc['actors'][0])
             x0, y0, x1, y1 = extent(main, 0.5)
             hh = max(1, y1 - y0); z = max(1.6, min(3.2, H * 0.38 / (hh * 0.55)))
             sc['cam'] = [((x0 + x1) / 2) / W, (y0 + hh * 0.12 + 0.26 * H / z) / H, z]
@@ -102,8 +117,20 @@ def draw_scene(cr, sc, u, t, flash=0.0, lang='en'):
     if STAGE[0] is not None:                          # Kennwerte stage: dark set, one soft light cone, people stay bright
         cr.save(); cr.identity_matrix(); cr.set_source_surface(STAGE[0], 0, 0); cr.paint(); cr.restore()
     items = sc.get('props', []) + sc.get('actors', [])
-    for it in sorted(items, key=lambda q: kv(q.get('y', 0.8), u) + (0.5 if q.get('front') else 0)):
-        p = {k: kv(v[lang] if isinstance(v, dict) and lang in v else v, u) for k, v in it.items() if k not in ('type', 'front')}
+    def zkey(q):
+        h = riding(sc, q, u)
+        if h is not None: return zkey(h) + 0.001                 # a rider is drawn right after its host
+        return kv(q.get('y', 0.8), u) + (0.5 if q.get('front') else 0)
+    def params(q):
+        return {k: kv(v[lang] if isinstance(v, dict) and lang in v else v, u) for k, v in q.items() if k not in ('type', 'front', 'on', 'on_dx', 'on_dy')}
+    for it in sorted(items, key=zkey):
+        p = params(it)
+        host = riding(sc, it, u)
+        if host is not None:                                   # sit on the host's back (horse / frog)
+            hp = params(host); hp.pop('glow', None); hp.pop('tear', None); hp.pop('sil', None)
+            bx, by, ang = K.BACK[host['type']](hp.pop('x', 0.5) * W, hp.pop('y', 0.8) * H, t, **hp)
+            if it['type'] == 'person': by += 290 * p.get('s', 1.0); p['rot'] = p.get('rot', 0.0) + ang
+            p['x'] = bx / W + kv(it.get('on_dx', 0.0), u); p['y'] = by / H + kv(it.get('on_dy', 0.0), u)
         if 'look' in p and p['look'] is not None: p['look'] = tuple(p['look'])
         x, y = p.pop('x', 0.5) * W, p.pop('y', 0.8) * H
         g_ = p.pop('glow', None)

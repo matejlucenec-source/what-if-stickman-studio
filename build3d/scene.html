@@ -1,0 +1,45 @@
+<!doctype html><html><head><meta charset="utf-8">
+<script type="importmap">{ "imports": {
+  "three": "./node_modules/three/build/three.module.js",
+  "three/addons/": "./node_modules/three/examples/jsm/",
+  "three/examples/jsm/": "./node_modules/three/examples/jsm/",
+  "postprocessing": "./node_modules/postprocessing/build/index.js",
+  "n8ao": "./node_modules/n8ao/dist/N8AO.js" } }</script>
+<style>
+  html,body{margin:0;padding:0;width:1080px;height:1920px;overflow:hidden;background:#000;font-family:'Montserrat','Inter',sans-serif}
+  canvas{display:block}
+  #c1,#c2{position:absolute;left:0}
+  body:not([data-mode=compare]) #c1{top:0;width:1080px;height:1920px}
+  body:not([data-mode=compare]) #c2{display:none}
+  body[data-mode=compare] #c1{top:0;width:1080px;height:960px}
+  body[data-mode=compare] #c2{top:960px;width:1080px;height:960px}
+  .ov{position:absolute;left:0;top:0;width:1080px;height:1920px;pointer-events:none;color:#fff}
+  .shadow{text-shadow:0 6px 24px rgba(0,0,0,.45),0 2px 4px rgba(0,0,0,.35)}
+  .head{position:absolute;left:0;right:0;text-align:center}
+  .year{font-weight:900;font-size:210px;letter-spacing:-4px;line-height:1}
+  .sub{font-weight:700;font-size:58px;margin-top:6px;letter-spacing:.5px}
+  .accent{color:var(--acc)}
+  .bar{display:inline-block;width:120px;height:10px;border-radius:6px;background:var(--acc);margin:18px 0 6px}
+  .tag{position:absolute;left:60px;font-weight:900;font-size:110px;line-height:1}
+  .tag small{display:block;font-size:44px;font-weight:700;margin-top:6px}
+  .card{position:absolute;left:50%;top:960px;transform:translate(-50%,-50%);background:rgba(18,22,30,.82);backdrop-filter:blur(6px);border-radius:36px;padding:26px 48px;
+        box-shadow:0 20px 60px rgba(0,0,0,.45);text-align:center;border:3px solid rgba(255,255,255,.12)}
+  .card .row{font-weight:800;font-size:56px;white-space:nowrap}
+  .card .vs{font-weight:700;font-size:34px;opacity:.7;margin:4px 0}
+  .ph{position:absolute;right:28px;top:20px;background:#e23b3b;color:#fff;font:800 26px 'Montserrat',sans-serif;padding:8px 16px;border-radius:12px;letter-spacing:1px}
+  .ph2{display:inline-block;background:#e23b3b;color:#fff;font:800 24px 'Montserrat',sans-serif;padding:6px 14px;border-radius:10px;letter-spacing:1px;margin-bottom:10px}
+  .divider{position:absolute;left:0;right:0;top:956px;height:8px;background:#fff;box-shadow:0 0 24px rgba(0,0,0,.4)}
+</style></head><body>
+<canvas id="c1"></canvas><canvas id="c2"></canvas>
+<div class="ov" id="ov"></div>
+<script type="module">
+  const Q = new URLSearchParams(location.search); const mode = Q.get('mode') || '1975'; const ov = document.getElementById('ov');
+  if (mode === '1975') ov.innerHTML = `<div class="head shadow" style="top:270px;--acc:#ffb347"><div class="year">1975</div><div class="bar"></div><div class="sub">ručne, <span class="accent">tehla po tehle</span></div></div>`;
+  if (mode === '2025') ov.innerHTML = `<div class="head shadow" style="top:270px;--acc:#5fd3ff"><div class="year">2025</div><div class="bar"></div><div class="sub">za <span class="accent">pár týždňov</span></div></div>`;
+  if (mode === 'compare') ov.innerHTML = `<div class="divider"></div>
+    <div class="tag shadow" style="top:250px;--acc:#ffb347">1975<small class="accent">ručne</small></div>
+    <div class="tag shadow" style="top:1170px;--acc:#5fd3ff">2025<small class="accent">prefabrikáty</small></div>
+    <div class="card"><div class="ph2">PLACEHOLDER · čísla overíme</div><div class="row"><span style="color:#ffb347">1975</span> ~1 rok</div><div class="vs">vs</div><div class="row"><span style="color:#5fd3ff">2025</span> ~3 mesiace</div></div>`;
+</script>
+<script type="module" src="./js/main.js"></script>
+</body></html>

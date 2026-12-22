@@ -1,7 +1,10 @@
 """kern: ONE fixed vector cartoon world for the parables (owner 2026-12-20: "sprav jednotný engine, ktorý bude fungovať stále").
 Every character is drawn in code, so it looks exactly the same in every scene and every video (no AI pictures, no drift).
 Style: thick dark outlines, flat colours with one soft shade, big white eyes, sunset desert / barn / pond sets.
-Library (grows over time): snake, hen + props cactus, nest, blanket, pond, rock, icon bubble, counter.
+Library (grows over time): characters snake, hen, person, horse (walk/gallop/rear/lie, col/mane colours), scorpion (walk/sting/claw),
+frog (swim/hop/carry); riders sit on a horse or frog with the actor key "on" (BACK anchors); sets desert, barn, pond, river
+(two banks + water, prop 'water' in front = things below the surface look under water), square, bufet, court, cell, room, press,
+village, garage, forest, gym, office, road, classroom, beach; props cactus, nest, blanket, bubble, car, bus, tv, card, fence, pot... + counter.
 Everything is a function draw_x(cr, t, **params); a scene is a list of such calls with keyframed params (see story.py)."""
 import math, os
 import cairocffi as cairo
@@ -871,3 +874,316 @@ def seed(cr, x, y, s=1.0, n=1, steam=0.0, t=0.0, **k):
 
 
 PROPS['seed'] = seed
+
+
+# ================================================================== fable animals 2 (owner 2026-12-22: "v bájkach vytvor také postavy, aké máme v príbehoch")
+def _limb(cr, pts, w, col, lw=OL):
+    """a thick rounded limb through pts: dark outline pass, then the colour (same ink look as the snake)"""
+    cr.save(); cr.set_line_cap(cairo.LINE_CAP_ROUND); cr.set_line_join(cairo.LINE_JOIN_ROUND)
+    for width, c in ((w + 2 * lw, None), (w, col)):
+        cr.move_to(*pts[0])
+        for p in pts[1:]: cr.line_to(*p)
+        cr.set_line_width(width)
+        if c is None: cr.set_source_rgb(*OUT)
+        else: cr.set_source_rgba(*hx(SIL[0] or c))
+        cr.stroke()
+    cr.restore()
+
+
+def _shade(cr, path, col='#000000', a=0.16, dy=0.0, clip_path=None):
+    """one soft shade: path drawn darker inside the clip of clip_path"""
+    cr.save(); clip_path(); cr.clip(); path(); cr.set_source_rgba(*(hx(col)[:3] + (a,))); cr.fill(); cr.restore()
+
+
+# ------------------------------------------------------------------ horse
+def _horse_mat(x, y, t, face=1, s=1.0, walk=0.0, gallop=0.0, rear=0.0, lie=0.0):
+    m = cairo.Matrix(); m.translate(x, y); m.scale(face * s, s)
+    bob = abs(math.sin(t * 11)) * 26 * gallop + abs(math.sin(t * 7)) * 6 * walk
+    m.translate(0, -bob + 215 * ease(lie))
+    if rear > 0: m.translate(-150, 0); m.rotate(-0.62 * ease(rear)); m.translate(150, 0)
+    return m
+
+
+def horse_back(x, y, t, face=1, s=1.0, walk=0.0, gallop=0.0, rear=0.0, lie=0.0, **k):
+    """where a rider sits on the horse's back (world px) and the back's angle"""
+    bx, by = _horse_mat(x, y, t, face, s, walk, gallop, rear, lie).transform_point(-10, -500)
+    return bx, by, -0.62 * ease(rear) * face
+
+
+def horse(cr, x, y, t, face=1, s=1.0, walk=0.0, gallop=0.0, rear=0.0, lie=0.0, mood='normal', look=None, blink=None, tear_=False,
+          col='#a0623a', mane='#3b2419', muzzle=None, sock=None, blaze=False, **k):
+    """side-view horse. walk / gallop 0..1 move the legs, rear 0..1 = up on the hind legs (front legs kick), lie 0..1 = lying down"""
+    cr.save(); cr.transform(_horse_mat(x, y, t, face, s, walk, gallop, rear, lie))
+    rr, lie_ = ease(rear), ease(lie)
+    dark = tuple(max(0, c * 0.78) for c in hx(col)[:3]); darkc = '#%02x%02x%02x' % tuple(int(c * 255) for c in dark)
+    muz = muzzle or ('#%02x%02x%02x' % tuple(int(min(1, c * 1.22 + 0.06) * 255) for c in hx(col)[:3]))
+
+    def leg(hx_, ph, front, near):
+        c = col if near else darkc
+        if gallop > 0.01: sw = math.sin(t * 11 + ph) * 0.75 * gallop; kn = max(0, math.sin(t * 11 + ph + 1.2)) * 1.1 * gallop
+        else: sw = math.sin(t * 7 + ph) * 0.38 * walk; kn = max(0, math.sin(t * 7 + ph + 1.0)) * 0.8 * walk
+        if front and rr > 0:                                      # front legs up, pawing the air
+            sw = lerp(sw, 1.0 + 0.35 * math.sin(t * 10 + ph), rr); kn = lerp(kn, 1.7 + 0.3 * math.sin(t * 10 + ph), rr)
+        if lie_ > 0: sw = lerp(sw, 1.45, lie_); kn = lerp(kn, 2.85, lie_)
+        top = (hx_, -360)                                         # sw > 0 = leg swings forward, kn folds the lower leg back
+        kx, ky = top[0] + 170 * math.sin(sw), top[1] + 170 * math.cos(sw)
+        a2 = sw - kn
+        fx, fy = kx + 165 * math.sin(a2), ky + 165 * math.cos(a2)
+        _limb(cr, [top, (kx, ky), (fx, fy)], 54, c)
+        cr.save(); cr.translate(fx, fy); cr.rotate(-a2); cr.rectangle(-31, -6, 62, 32)
+        fill_ol(cr, '#2a1d17', 5); cr.restore()
+        if sock and near:
+            cr.save(); cr.translate(fx, fy); cr.rotate(-a2); cr.rectangle(-24, -46, 48, 40); fill_ol(cr, sock, 4); cr.restore()
+
+    # far legs (darker), tail
+    leg(-140, 0.6, False, False); leg(165, math.pi + 0.6, True, False)
+    sw_ = math.sin(t * 3) * 18; st = gallop; lo = max(lie_, rr * 0.8)
+    ex_t, ey_t = lerp(lerp(-300, -560, st), -470, lo), lerp(lerp(-150, -360, st), -235, lo)
+    cr.move_to(-235, -440); cr.curve_to(lerp(-330, -400, st), lerp(-400, -470, st) + sw_, lerp(-330, -520, st), lerp(lerp(-260, -420, st), -300, lo) + sw_, ex_t, ey_t + sw_)
+    cr.save(); cr.set_line_cap(cairo.LINE_CAP_ROUND); cr.set_source_rgb(*OUT); cr.set_line_width(64 + 2 * OL); cr.stroke_preserve()
+    cr.set_source_rgba(*hx(SIL[0] or mane)); cr.set_line_width(64); cr.stroke(); cr.restore()
+    # neck
+    def neck_p():
+        cr.move_to(120, -455); cr.curve_to(170, -560, 230, -660, 285, -715); cr.line_to(385, -640)
+        cr.curve_to(330, -560, 300, -460, 255, -350); cr.close_path()
+    neck_p(); fill_ol(cr, col)
+    # body
+    def body_p(): ell(cr, 0, -385, 255, 122)
+    body_p(); fill_ol(cr, col)
+    _shade(cr, lambda: ell(cr, 0, -300, 270, 75), clip_path=body_p)
+    cr.move_to(-60, -330); cr.curve_to(0, -300, 80, -300, 140, -335); cr.set_source_rgba(0, 0, 0, 0.12); cr.set_line_width(6); cr.stroke()
+    # mane on the neck + forelock
+    cr.move_to(300, -735)
+    for i, (mx, my) in enumerate(((255, -700), (262, -650), (210, -640), (220, -585), (170, -575), (178, -515), (130, -505), (140, -455), (105, -470))):
+        cr.line_to(mx + (6 * math.sin(t * 4 + i) if gallop else 0), my)
+    cr.curve_to(150, -560, 215, -660, 300, -735); cr.close_path(); fill_ol(cr, mane)
+    # near legs
+    leg(-110, 0.0, False, True); leg(195, math.pi, True, True)
+    # head
+    cr.save(); cr.translate(345, -650); cr.rotate(0.62)
+    cr.move_to(-95, -55); cr.curve_to(-30, -85, 80, -70, 125, -40); cr.curve_to(160, -15, 155, 45, 110, 55)
+    cr.curve_to(40, 70, -60, 70, -100, 35); cr.curve_to(-125, 10, -120, -40, -95, -55); cr.close_path(); fill_ol(cr, col)
+    ell(cr, 112, 6, 50, 46); fill_ol(cr, muz, 6)                                                 # muzzle
+    ell(cr, 128, -12, 9, 6, 0.3); cr.set_source_rgb(*OUT); cr.fill()                            # nostril
+    if blaze:
+        cr.move_to(-40, -62); cr.curve_to(20, -70, 70, -50, 95, -30); cr.curve_to(60, -35, 10, -45, -40, -50); cr.close_path(); fill_ol(cr, '#f4efe6', 4)
+    mo = 1 if mood in ('sad', 'scared') else 0
+    cr.move_to(95, 38); cr.curve_to(115, 48 - 12 * mo, 135, 48 - 12 * mo, 150, 30); cr.set_source_rgb(*OUT); cr.set_line_width(5); cr.stroke()
+    cr.restore()
+    for ex_, a_ in ((290, -0.25), (318, 0.05)):                                                 # ears
+        cr.save(); cr.translate(ex_, -722); cr.rotate(a_ + (0.5 if mood in ('sad', 'scared') else 0) * -1)
+        cr.move_to(-20, 0); cr.curve_to(-22, -50, -6, -80, 2, -92); cr.curve_to(14, -70, 24, -40, 20, 0); cr.close_path(); fill_ol(cr, col, 6)
+        cr.restore()
+    cr.move_to(305, -742); cr.curve_to(330, -730, 352, -712, 360, -690); cr.curve_to(335, -700, 315, -712, 290, -715); cr.close_path(); fill_ol(cr, mane, 5)   # forelock
+    bl = blink if blink is not None else ((t * 0.75 + x * 0.0013) % 3.6 < 0.12)
+    lk = look if look is not None else (0.5, 0.0)
+    cr.save(); cr.translate(318, -668); eye(cr, 0, 0, 34, lk, 'evil' if mood == 'evil' else mood if mood != 'scared' else 'normal', bl)
+    if mood == 'scared':
+        cr.arc(0, 0, 34, 0, 2 * math.pi); cr.set_source_rgb(1, 1, 1); cr.fill(); cr.arc(0, 0, 34, 0, 2 * math.pi); cr.set_source_rgb(*OUT); cr.set_line_width(5); cr.stroke()
+        cr.arc(lk[0] * 10, lk[1] * 10, 9, 0, 2 * math.pi); cr.fill()
+    if tear_: tear(cr, 4, 38 + (t * 60) % 40, 10)
+    cr.restore()
+    cr.restore()
+
+
+# ------------------------------------------------------------------ scorpion
+def scorpion(cr, x, y, t, face=1, s=1.0, walk=0.0, sting=0.0, mood='normal', look=None, blink=None, tear_=False, claw=0.0,
+             col='#93391f', **k):
+    """side-view scorpion: segmented tail curled over the back with a stinger; sting 0..1 = the tail strikes forward and down"""
+    cr.save(); cr.translate(x, y); cr.scale(face * s, s)
+    sg = ease(sting)
+    cr.translate(40 * sg, 0); cr.rotate(0.12 * sg)
+    dark = '#%02x%02x%02x' % tuple(int(c * 0.72 * 255) for c in hx(col)[:3])
+
+    def legs(near):
+        for i in range(4):
+            bx = -120 + i * 62 + (10 if near else -14); ph = i * 1.7 + (0 if near else math.pi)
+            sw = math.sin(t * 13 + ph) * 16 * walk; lift = max(0, math.sin(t * 13 + ph + 1.4)) * 14 * walk
+            out_ = (i - 1.5) * (30 if near else 22)
+            _limb(cr, [(bx, -56), (bx + out_ + sw * 0.5, -78 - lift), (bx + out_ * 1.9 + sw, -4 - lift)], 14 if near else 12, col if near else dark, 5)
+
+    def claw_arm(near):
+        c = col if near else dark; dy = 0 if near else -26; dx = 0 if near else -18
+        op = 0.22 + 0.25 * claw + 0.12 * abs(math.sin(t * 3.5 + (0 if near else 1)))
+        _limb(cr, [(115 + dx, -78 + dy), (178 + dx, -132 + dy), (236 + dx, -104 + dy)], 24, c, 6)
+        cr.save(); cr.translate(268 + dx, -100 + dy)
+        ell(cr, 0, 0, 50, 32, -0.15); fill_ol(cr, c, 6)                                             # hand
+        cr.save(); cr.translate(30, -12); cr.rotate(-op)
+        cr.move_to(0, -10); cr.curve_to(40, -30, 80, -20, 96, 6); cr.curve_to(70, -2, 40, 2, 0, 12); cr.close_path(); fill_ol(cr, c, 5); cr.restore()
+        cr.save(); cr.translate(34, 10); cr.rotate(op * 0.5)
+        cr.move_to(0, -8); cr.curve_to(36, -2, 70, 6, 88, 22); cr.curve_to(60, 22, 30, 18, 0, 10); cr.close_path(); fill_ol(cr, c, 5); cr.restore()
+        cr.restore()
+
+    legs(False); legs(True); claw_arm(False)
+    # tail: a chain of segments from the back of the body
+    a0, curl, L = lerp(-1.95, -1.25, sg), lerp(0.52, 0.42, sg), lerp(52, 118, sg)
+    wig = 0.05 * math.sin(t * 2.2)
+    pts = [(-200, -92)]; a = a0
+    for i in range(6):
+        px, py = pts[-1]; pts.append((px + L * math.cos(a), py + L * math.sin(a))); a += curl + wig
+    for i in range(6):
+        (x0, y0), (x1, y1) = pts[i], pts[i + 1]; r = 30 - i * 2.2
+        ell(cr, (x0 + x1) / 2, (y0 + y1) / 2, max(r, L * 0.58), r, math.atan2(y1 - y0, x1 - x0)); fill_ol(cr, col, 6)
+    tx_, ty_ = pts[-1]; ta = a - curl
+    cr.save(); cr.translate(tx_, ty_); cr.rotate(ta)
+    ell(cr, 18, 0, 34, 24); fill_ol(cr, '#b4502c', 6)                                               # venom bulb
+    cr.move_to(40, -14); cr.curve_to(70, -12, 92, 8, 96, 40); cr.curve_to(80, 20, 62, 10, 42, 12); cr.close_path(); fill_ol(cr, '#2a1a15', 5)  # stinger
+    if sg > 0.6:
+        cr.arc(98, 48 + (t * 80) % 30, 7, 0, 2 * math.pi); fill_ol(cr, '#b8e04a', 3)
+    cr.restore()
+    # abdomen segments (back to front) + head
+    for i in range(5):
+        cx_ = -185 + i * 46; r = 40 + i * 3
+        ell(cr, cx_, -80, 38, r); fill_ol(cr, col, 6)
+        cr.move_to(cx_ + 14, -80 - r * 0.8); cr.curve_to(cx_ + 22, -80, cx_ + 22, -80, cx_ + 14, -80 + r * 0.8); cr.set_source_rgba(0, 0, 0, 0.18); cr.set_line_width(5); cr.stroke()
+    def head_p(): ell(cr, 70, -84, 92, 56)
+    head_p(); fill_ol(cr, col)
+    _shade(cr, lambda: ell(cr, 70, -40, 100, 30), clip_path=head_p)
+    mo = -1 if mood in ('sad', 'scared') else (0.4 if mood == 'evil' else 1)
+    cr.move_to(122, -62); cr.curve_to(135, -62 + 8 * mo, 148, -62 + 8 * mo, 158, -70); cr.set_source_rgb(*OUT); cr.set_line_width(5); cr.stroke()
+    bl = blink if blink is not None else ((t * 0.85 + 0.6) % 3.4 < 0.12)
+    lk = look if look is not None else (0.5, 0.0)
+    for ex_, ey_, r in ((54, -146, 27), (104, -142, 31)):
+        cr.save(); cr.translate(ex_, ey_); eye(cr, 0, 0, r, lk, mood, bl)
+        if tear_ and ex_ > 80: tear(cr, 4, 34 + (t * 60) % 40, 9)
+        cr.restore()
+    claw_arm(True)
+    cr.restore()
+
+
+# ------------------------------------------------------------------ frog
+def _frog_lift(t, s, swim, hop):
+    return -260 * s * math.sin(math.pi * min(1, max(0, hop))) + 120 * s * ease(swim)
+
+
+def frog_back(x, y, t, face=1, s=1.0, swim=0.0, hop=0.0, carry=0.0, **k):
+    """where a rider sits on the frog's back (world px)"""
+    return x - face * 55 * s, y + _frog_lift(t, s, swim, hop) - 228 * s + 3 * s * math.sin(t * 3), 0.0
+
+
+def frog(cr, x, y, t, face=1, s=1.0, swim=0.0, hop=0.0, carry=0.0, mood='normal', look=None, blink=None, tear_=False, talk=0.0,
+         col='#5fb54f', **k):
+    """side-view frog with big eyes on top. swim 0..1 = legs kick, body lower (in water); hop 0..1 = in the air;
+    carry 0..1 = a flat back where a rider sits (kern_story: actor key "on")"""
+    cr.save(); cr.translate(x, y + _frog_lift(t, s, swim, hop)); cr.scale(face * s, s)
+    sw = ease(swim); hp = math.sin(math.pi * min(1, max(0, hop))); cy_ = 3 * math.sin(t * 3)
+    dark = '#%02x%02x%02x' % tuple(int(c * 0.74 * 255) for c in hx(col)[:3])
+    kick = sw * (0.5 + 0.5 * math.sin(t * 6)) + hp
+
+    def hind(near):
+        c = col if near else dark; ox = 0 if near else 26
+        th = lerp(0.0, 1.0, kick)                                     # 0 folded under, 1 stretched back
+        hip = (-110 + ox, -70)
+        knee = (lerp(-40, -230, th) + ox, lerp(-25, -40, th))
+        foot = (lerp(-150, -390, th) + ox, lerp(-8, -30, th))
+        _limb(cr, [hip, knee, foot], 46, c)
+        cr.save(); cr.translate(*foot); cr.rotate(lerp(0, -0.25, th) + (math.pi if th < 0.5 else 0) * 0)
+        for j in (-1, 0, 1):                                          # webbed toes
+            cr.move_to(0, 0); cr.line_to(lerp(60, -70, th), 10 * j + 4); cr.line_to(lerp(70, -80, th), 10 * j + 14)
+        cr.move_to(0, 0); cr.line_to(lerp(64, -74, th), -8); cr.line_to(lerp(64, -74, th), 26); cr.close_path(); fill_ol(cr, c, 5)
+        cr.restore()
+
+    def front(near):
+        c = col if near else dark; ox = 0 if near else -22
+        pad = sw * math.sin(t * 6 + (0 if near else 2))
+        sh = (110 + ox, -80); hand = (lerp(135, 215, sw) + ox + 20 * pad, lerp(-4, -60, sw) + 12 * pad)
+        _limb(cr, [sh, ((sh[0] + hand[0]) / 2 + 10, (sh[1] + hand[1]) / 2 + 8), hand], 26, c, 6)
+        for j in (-1, 0, 1):
+            cr.arc(hand[0] + 16 + j * 4, hand[1] + j * 12, 9, 0, 2 * math.pi); fill_ol(cr, c, 4)
+
+    cr.translate(0, cy_)
+    cr.rotate(0.12 * sw - 0.15 * hp)
+    hind(False); front(False)
+    fl = ease(carry)
+    def body_p():
+        cr.move_to(-175, -40)
+        cr.curve_to(-205, lerp(-190, -205, fl), lerp(-90, -80, fl), lerp(-250, -232, fl), 70, -238)
+        cr.curve_to(175, -232, 225, -175, 215, -125)
+        cr.curve_to(205, -60, 140, -20, 60, -18); cr.curve_to(-40, -14, -140, -12, -175, -40); cr.close_path()
+    body_p(); fill_ol(cr, col)
+    _shade(cr, lambda: ell(cr, 40, -10, 230, 70), clip_path=body_p)
+    cr.save(); body_p(); cr.clip(); ell(cr, 95, -38, 120, 46); cr.set_source_rgba(*hx(SIL[0] or '#d7ec9e')); cr.fill(); cr.restore()   # pale belly
+    for sx_, sy_, r in ((-90, -165, 20), (-30, -195, 15), (-130, -110, 13), (10, -150, 11)):                                       # spots
+        ell(cr, sx_, sy_, r * 1.2, r); cr.set_source_rgba(*hx(SIL[0] or dark)); cr.fill()
+    m = talk * abs(math.sin(t * 13))
+    if m > 0.08:
+        cr.move_to(212, -118); cr.curve_to(170, -95 + 20 * m, 120, -100 + 26 * m, 80, -122); cr.curve_to(120, -112, 170, -112, 212, -118); fill_ol(cr, '#7a2430', 5)
+    mo = -1 if mood in ('sad', 'scared') else (1 if mood in ('normal', 'happy') else 0)
+    cr.move_to(214, -120); cr.curve_to(180, -110 + 8 * mo, 130, -108 + 10 * mo, 76, -126 + 4 * mo); cr.set_source_rgb(*OUT); cr.set_line_width(6); cr.stroke()
+    ell(cr, 196, -168, 6, 4); cr.set_source_rgb(*OUT); cr.fill()                                                                    # nostril
+    bl = blink if blink is not None else ((t * 0.7 + 1.7) % 3.5 < 0.13)
+    lk = look if look is not None else (0.5, 0.0)
+    for ex_, ey_, r, c in ((58, -262, 46, dark), (128, -256, 52, col)):                                                              # eyes on top
+        cr.arc(ex_, ey_, r, 0, 2 * math.pi); fill_ol(cr, c)
+        cr.save(); cr.translate(ex_ + 4, ey_ - 4); eye(cr, 0, 0, r * 0.72, lk, mood, bl)
+        if tear_ and ex_ > 100: tear(cr, 6, r * 0.9 + (t * 60) % 40, 11)
+        cr.restore()
+    hind(True); front(True)
+    cr.restore()
+
+
+CHARS.update({'horse': horse, 'scorpion': scorpion, 'frog': frog})
+BACK = {'horse': horse_back, 'frog': frog_back}           # rider anchors: kern_story actor key "on": <index of the host actor>
+
+
+# ------------------------------------------------------------------ river (scorpion and frog)
+RIVER = (0.20, 0.80)                                       # water between the two banks (fraction of W)
+WATER_Y = 0.80                                             # water surface (fraction of H)
+
+
+def _water_path(cr, yl, left=None, right=None):
+    x0, x1 = (RIVER[0] if left is None else left) * W, (RIVER[1] if right is None else right) * W
+    cr.move_to(x0, yl); cr.line_to(x1, yl); cr.curve_to(x1 + 10, yl + 120, x1 - 40, H - 80, x1 - 70, H + 10)
+    cr.line_to(x0 + 70, H + 10); cr.curve_to(x0 + 40, H - 80, x0 - 10, yl + 120, x0, yl); cr.close_path()
+
+
+def bg_river(cr, t, sun=1.0, night=0.0, left=None, right=None):
+    """a calm river between two banks, seen from the side (cross-section): left bank, water, right bank; sunset sky of bg_desert.
+    left / right = where the water starts and ends (fraction of W; e.g. left 0.55 = a wide left bank for scenes on the shore)"""
+    left = RIVER[0] if left is None else left; right = RIVER[1] if right is None else right
+    bg_desert(cr, t, sun, 0.0)
+    yl = H * WATER_Y
+    g = cairo.LinearGradient(0, yl, 0, H); g.add_color_stop_rgba(0, *hx('#4a8fb8')); g.add_color_stop_rgba(1, *hx('#24506e'))
+    _water_path(cr, yl, left, right); cr.set_source(g); cr.fill()
+    for k_ in range(9):                                                         # slow light streaks under the surface
+        xx = W * (left + 0.05 + (right - left - 0.1) * ((k_ * 0.37) % 1)) + 20 * math.sin(t * 0.8 + k_); yy = yl + 40 + (k_ * 61) % int(H * 0.17)
+        cr.move_to(xx, yy); cr.line_to(xx + 70, yy); cr.set_source_rgba(1, 1, 1, 0.12); cr.set_line_width(5); cr.stroke()
+    for side in (-1, 1):                                                        # the banks
+        xe = left * W if side < 0 else right * W; xo = -60 if side < 0 else W + 60
+        cr.move_to(xo, H * 0.755); cr.line_to(xe - side * 60, H * 0.755)
+        cr.curve_to(xe - side * 15, H * 0.758, xe, yl - 10, xe, yl); cr.curve_to(xe - side * 10, yl + 120, xe + side * 40, H - 80, xe + side * 70, H + 10)
+        cr.line_to(xo, H + 10); cr.close_path()
+        g = cairo.LinearGradient(0, H * 0.75, 0, H); g.add_color_stop_rgba(0, *hx('#7a4a32')); g.add_color_stop_rgba(1, *hx('#3f2620'))
+        cr.set_source(g); cr.fill_preserve(); cr.set_source_rgb(*OUT); cr.set_line_width(OL); cr.stroke()
+        cr.move_to(xo, H * 0.755); cr.line_to(xe - side * 60, H * 0.755); cr.set_source_rgba(*hx('#5f8f45')); cr.set_line_width(16); cr.stroke()   # grass edge
+        for j in range(5):                                                      # reeds at the water's edge
+            rx = xe - side * (20 + j * 26); hgt = 120 + (j * 37) % 70
+            cr.move_to(rx, H * 0.757); cr.curve_to(rx, H * 0.757 - hgt * 0.5, rx + side * 10 + 8 * math.sin(t * 1.5 + j), H * 0.757 - hgt * 0.8, rx + side * 18 + 10 * math.sin(t * 1.5 + j), H * 0.757 - hgt)
+            cr.set_source_rgb(*OUT); cr.set_line_width(13); cr.stroke_preserve(); cr.set_source_rgba(*hx('#6e9a3c')); cr.set_line_width(7); cr.stroke()
+            if j % 2 == 0:
+                ell(cr, rx + side * 18 + 10 * math.sin(t * 1.5 + j), H * 0.757 - hgt + 10, 9, 24); fill_ol(cr, '#7a4a2a', 4)
+        for j in range(6):                                                      # pebbles in the bank
+            ell(cr, (xo + xe) / 2 + ((j * 97) % 200 - 100) * (1 if side > 0 else -1), H * (0.8 + 0.03 * j), 10 + j % 3 * 3, 6); cr.set_source_rgba(0.2, 0.12, 0.1, 0.55); cr.fill()
+    cr.move_to(left * W, yl); cr.line_to(right * W, yl); cr.set_source_rgba(*hx('#bfe3f2')); cr.set_line_width(8); cr.stroke()
+    if night > 0: cr.rectangle(0, 0, W, H); cr.set_source_rgba(0.08, 0.05, 0.2, 0.55 * night); cr.fill()
+
+
+def water(cr, x, y, s=1.0, a=0.62, rip=None, t=0.0, left=None, right=None, **k):
+    """the river's water in FRONT of the actors (put it in props with "front": true): whatever is below the surface looks
+    under water. rip = x (fraction of W) of a swimmer: rings on the surface there; left / right as in bg_river (use the same values)"""
+    yl = H * WATER_Y; left = RIVER[0] if left is None else left; right = RIVER[1] if right is None else right
+    cr.save(); _water_path(cr, yl, left, right); cr.clip()
+    g = cairo.LinearGradient(0, yl, 0, H); g.add_color_stop_rgba(0, *(hx('#3f86b2')[:3] + (a * 0.85,))); g.add_color_stop_rgba(1, *(hx('#1d4560')[:3] + (min(1, a * 1.3),)))
+    cr.rectangle(0, yl, W, H); cr.set_source(g); cr.fill()
+    cr.restore()
+    for k_ in range(4):
+        xx = W * (left + 0.06 + (right - left - 0.2) * k_ / 3) + 30 * math.sin(k_ * 2.0 + y * 0.01); cr.move_to(xx, yl + 26 + 14 * (k_ % 2)); cr.line_to(xx + 80, yl + 26 + 14 * (k_ % 2))
+        cr.set_source_rgba(1, 1, 1, 0.3); cr.set_line_width(5); cr.stroke()
+    for rx in ([rip] if isinstance(rip, (int, float)) else (rip or [])):
+        for j in range(2):
+            ell(cr, rx * W, yl + 4, 150 + j * 70, 16 + j * 6); cr.set_source_rgba(1, 1, 1, 0.55 - j * 0.2); cr.set_line_width(6); cr.stroke()
+    cr.move_to(left * W, yl); cr.line_to(right * W, yl); cr.set_source_rgba(*hx('#d6f0fa')); cr.set_line_width(7); cr.stroke()
+
+
+SETS['river'] = bg_river
+PROPS['water'] = water
