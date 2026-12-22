@@ -1,0 +1,18 @@
+name: PANZERTAPE PAPA blocky look
+on: {workflow_dispatch: {inputs: {stills: {required: false, default: "40,100"}}}}
+permissions: {contents: write}
+jobs:
+  look:
+    runs-on: ubuntu-latest
+    defaults: {run: {working-directory: comedy}}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache/restore@v4
+        with: {path: comedy/dl, key: blender-425-ual1}
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq libegl1 libgl1-mesa-dri libxi6 libxkbcommon0 libsm6 libxrender1 xvfb >/dev/null
+          tar xJf dl/blender.tar.xz && mv blender-4.2.5-linux-x64 bl
+          bl/4.2/python/bin/python3.11 -m pip install -q pillow 2>/dev/null || true
+          STILLS="${{ inputs.stills }}" xvfb-run -a bl/blender -b -P blocky.py -- rv 2>&1 | grep -E "Error|error|Traceback|File |BLOCKY OK|line [0-9]" | tail -20
+          rm -rf rv/_tex
+          cd rv && git init -q && git checkout -q -b preview-blocky && git add . && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm pv && git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" preview-blocky
