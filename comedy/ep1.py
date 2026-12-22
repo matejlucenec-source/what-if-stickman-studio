@@ -281,7 +281,7 @@ mo(prig, 'k_lametta', S[5][0], S[5][1], KL, 35)
 # shot 6: "Christkind!" -> Klaus walks to the door and tapes an X over it
 DOORF = Vector(((DOOR_X0 + DOOR_X1) / 2, BACK - 0.55, 0))
 d6 = math.degrees(math.atan2(DOORF.y - 1.45, DOORF.x - 0.2))
-mo(prig, 'k_tape_door', S[6][0], S[6][1], (0.2, 1.45), d6, walk=True)
+mo(prig, 'k_tape_door', S[6][0], S[6][1], (DOORF.x, BACK - 1.6), 90, walk=True)
 mo(mrig, 'p_idle_arms', S[6][0], S[6][1], PP, 170)
 # shot 7: he walks away; tape on his shoe drags the room after him
 K7 = (1.7, -0.15)
@@ -305,15 +305,15 @@ M.stand(prig, S[10][1] - S[10][0] + 1, S[10][0], K8, -60, seed=10)
 # ---------------------------------------------------------------- the tree: falls in shot 1 into Klaus' hand
 fc = S[1][0] + int((S[1][1] - S[1][0]) * 0.62)
 hand = bone_w(prig, 'RightHand', fc)
-v = hand - TP; ang = -math.degrees(math.atan2(math.hypot(v.x, v.y), max(0.2, v.z)))
+v = hand - TP
+ang = math.atan2(math.hypot(v.x, v.y), max(0.2, v.z))          # how far the top must tip to reach the hand
+axis = Vector((0, 0, 1)).cross(Vector((v.x, v.y, 0))).normalized()   # tip the top toward Klaus
+tree.rotation_mode = 'QUATERNION'
 for f in range(0, S[1][1] + 2, 2):
     u = max(0.0, min(1.0, (f - (fc - 26)) / 26.0))
-    a = ang * u * u if f < fc else ang + 2.5 * math.sin((f - fc) / 3.0) * math.exp(-(f - fc) / 8.0)
-    tree.rotation_euler = (0, math.radians(a), 0); tree.keyframe_insert('rotation_euler', frame=f)
-tree.rotation_euler = (0, 0, 0); tree.keyframe_insert('rotation_euler', frame=S[2][0])
-# rotate the fall toward Klaus' hand (the hand is not exactly in the x-z plane)
-tree.rotation_mode = 'XYZ'
-yaw = math.atan2(v.y, -v.x) if abs(v.x) > 1e-3 else 0
+    a_ = ang * u * u if f < fc else ang + math.radians(2.5) * math.sin((f - fc) / 3.0) * math.exp(-(f - fc) / 8.0)
+    tree.rotation_quaternion = Quaternion(axis, a_); tree.keyframe_insert('rotation_quaternion', frame=f)
+tree.rotation_quaternion = Quaternion(); tree.keyframe_insert('rotation_quaternion', frame=S[2][0])
 
 # ---------------------------------------------------------------- tape props
 def ring(c, rx, ry, z, w=0.06, name='ring'):
@@ -357,15 +357,17 @@ for f in range(S[7][0], S[7][1] + 1, 2):
         fb = max(S[7][0], f - delay)
         pf = bone_w(prig, 'Hips', fb); tgt = Vector((pf.x + 0.9 * (i + 1), pf.y + 0.15, 0)) if f - delay > S[7][0] else (base_t if o is tree else Vector((1.0 + 0.8 * i, 1.6, 0)))
         o.location = tgt; o.keyframe_insert('location', frame=f)
-        o.rotation_euler = (0, 0, 0.15 * math.sin(f / 5 + i)) if o is not tree else (0, math.radians(4 * math.sin(f / 4)), 0)
-        o.keyframe_insert('rotation_euler', frame=f)
+        if o is tree:
+            o.rotation_quaternion = Quaternion((0, 1, 0), math.radians(4 * math.sin(f / 4))); o.keyframe_insert('rotation_quaternion', frame=f)
+        else:
+            o.rotation_euler = (0, 0, 0.15 * math.sin(f / 5 + i)); o.keyframe_insert('rotation_euler', frame=f)
         bpy.context.view_layer.update()
         p1 = Vector((o.location.x, o.location.y, 0.08))
         L_ = links[i]; d = p1 - prev
         L_.location = prev; L_.rotation_quaternion = d.to_track_quat('X', 'Z'); L_.scale = (max(0.01, d.length), 1, 1)
         L_.keyframe_insert('location', frame=f); L_.keyframe_insert('rotation_quaternion', frame=f); L_.keyframe_insert('scale', frame=f)
         prev = p1
-tree.location = TP; tree.keyframe_insert('location', frame=S[8][0]); tree.rotation_euler = (0, 0, 0); tree.keyframe_insert('rotation_euler', frame=S[8][0])
+tree.location = TP; tree.keyframe_insert('location', frame=S[8][0]); tree.rotation_quaternion = Quaternion(); tree.keyframe_insert('rotation_quaternion', frame=S[8][0])
 
 # shot 8: gift box (Petra's hands -> Klaus' hands), glue tube in Klaus' right hand
 def in_hand(o, rig, bone='RightHand', off=(0, 0.08, 0.03)):

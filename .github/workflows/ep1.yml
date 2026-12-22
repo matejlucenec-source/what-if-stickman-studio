@@ -83,8 +83,9 @@ jobs:
         if: github.event.inputs.mode == 'video'
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core >/dev/null
-          pip install -q numpy
+          pip install -q numpy pillow
           ls rv/f_*.jpg | wc -l
+          python3 ep1_tape.py tape.png
           for L in de sk; do python3 ep1_mix.py prep $L mix_$L.wav; done
           python3 - <<'P'
           import json, subprocess, textwrap
@@ -99,8 +100,10 @@ jobs:
                   for j, tl in enumerate(textwrap.wrap(l[lang], 22)):
                       open(f'{lang}_c{i}_{j}.txt', 'w').write(tl)
                       dt.append(f"drawtext=fontfile={F}:textfile={lang}_c{i}_{j}.txt:fontsize=70:fontcolor=white:borderw=7:bordercolor=black:x=(w-tw)/2:y=h*0.64+{j * 86}:enable='between(t,{l['t']},{l['t'] + l['dur'] + 0.3})'")
+              ts = TL['lines'][13]['t'] + TL['lines'][13]['dur'] + 0.3   # Petra slaps a strip of tape onto the lens
+              fc = '[0:v]scale=1080:1920:flags=lanczos,' + ','.join(dt) + f"[v];[2:v]format=rgba[t];[v][t]overlay=0:0:enable='gte(t,{ts})',format=yuv420p[o]"
               subprocess.check_call(['ffmpeg', '-v', 'error', '-y', '-framerate', '24', '-pattern_type', 'glob', '-i', 'rv/f_*.jpg', '-i', f'mix_{lang}.wav',
-                                     '-vf', 'scale=1080:1920:flags=lanczos,' + ','.join(dt), '-c:v', 'libx264', '-crf', '20', '-pix_fmt', 'yuv420p',
+                                     '-loop', '1', '-i', 'tape.png', '-filter_complex', fc, '-map', '[o]', '-map', '1:a', '-c:v', 'libx264', '-crf', '20',
                                      '-c:a', 'aac', '-b:a', '160k', '-shortest', f'klaus_ep1_{lang}.mp4'])
           P
           for L in de sk; do
