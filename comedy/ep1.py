@@ -284,11 +284,11 @@ d6 = math.degrees(math.atan2(DOORF.y - 1.45, DOORF.x - 0.2))
 mo(prig, 'k_tape_door', S[6][0], S[6][1], (0.2, 1.45), d6, walk=True)
 mo(mrig, 'p_idle_arms', S[6][0], S[6][1], PP, 170)
 # shot 7: he walks away; tape on his shoe drags the room after him
-K7 = (2.4, 0.4)
+K7 = (1.7, 0.55)
 mo(prig, 'k_walk_away', S[7][0], S[7][1], K7, 180, walk=True)
 M.stand(mrig, S[7][1] - S[7][0] + 1, S[7][0], OFF, 0)
 # shot 8: Petra gives the gift, Klaus opens it: super glue
-K8, P8 = (-0.45, 0.75), (0.45, 0.75)
+K8, P8 = (-0.7, 0.45), (0.1, 0.45)
 gift_t = (S[8][1] - S[8][0]) // 3
 mo(mrig, 'p_give_gift', S[8][0], S[8][1], P8, 180)
 M.stand(prig, gift_t, S[8][0], K8, 0, seed=8)
@@ -299,7 +299,7 @@ mo(mrig, 'p_tape_mouth', max(S[9][0], F(T(12)) - 60), S[9][1], P8, 180)
 if F(T(12)) - 60 > S[9][0]:
     M.stand(mrig, F(T(12)) - 60 - S[9][0], S[9][0], P8, 180, seed=9)
 # shot 10: Petra slaps the camera
-mo(mrig, 'p_slap_camera', S[10][0], S[10][1], (0.2, 0.2), -90)
+mo(mrig, 'p_slap_camera', S[10][0], S[10][1], (0.0, 0.25), -90)
 M.stand(prig, S[10][1] - S[10][0] + 1, S[10][0], K8, -60, seed=10)
 
 # ---------------------------------------------------------------- the tree: falls in shot 1 into Klaus' hand
@@ -408,9 +408,9 @@ CAMS[4] = ((-1.4, 0.6, 1.6), (TP.x, TP.y - 0.2, 1.3), 26, None)
 CAMS[5] = ((-0.3, -0.9, 1.55), (TP.x, 1.6, 1.25), 24, None)
 CAMS[6] = ((0.2, -1.6, 1.6), (1.4, 1.9, 1.15), 22, None)
 CAMS[7] = ((0.3, -2.6, 1.7), (0.2, 0.9, 0.7), 20, None)
-CAMS[8] = ((0.0, -1.5, 1.6), (0.0, 0.75, 1.35), 30, ('push', 55))
-CAMS[9] = ((-0.1, -1.4, 1.6), (0.0, 0.75, 1.45), 32, None)
-CAMS[10] = ((0.2, -1.6, 1.45), (0.2, 0.3, 1.4), 26, None)
+CAMS[8] = ((-0.3, -1.5, 1.6), (-0.3, 0.45, 1.35), 30, ('push', 55))
+CAMS[9] = ((-0.35, -1.3, 1.6), (-0.3, 0.45, 1.45), 32, None)
+CAMS[10] = ((-0.2, -1.7, 1.45), (-0.2, 0.3, 1.35), 26, None)
 cams = {}
 for k in range(1, 11):
     if k == 2:
