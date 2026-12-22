@@ -1,0 +1,22 @@
+[
+ {
+  "name": "k_tape_door",
+  "text": "A man walks to a door and sticks tape diagonally across it with both hands, making a big X.",
+  "dur": "6.0"
+ },
+ {
+  "name": "p_walk_talk",
+  "text": "A woman walks into the room, stops and talks, gesturing with both hands, annoyed.",
+  "dur": "5.0"
+ },
+ {
+  "name": "p_give_gift",
+  "text": "A woman stands and hands over a small gift with both hands, then folds her arms.",
+  "dur": "5.0"
+ },
+ {
+  "name": "p_tape_mouth",
+  "text": "A woman rips a piece of tape with her teeth and presses it with both hands onto the mouth of a person standing in front of her.",
+  "dur": "4.0"
+ }
+]

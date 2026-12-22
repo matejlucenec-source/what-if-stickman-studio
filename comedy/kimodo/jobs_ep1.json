@@ -1,16 +1,72 @@
 [
- {"name": "k_window_catch", "text": "A man stands still looking forward. Without turning around he reaches his right arm backwards and holds something behind him.", "dur": "3 3"},
- {"name": "k_tape_tree", "text": "A man wraps tape around a tree trunk with both hands, circling his hands around it. He steps back and gives a thumbs up with his right hand.", "dur": "5 2"},
- {"name": "k_hug_tree", "text": "A man stands still hugging a tall pole with both arms, then slowly turns his head to the side.", "dur": "4"},
- {"name": "k_tape_door", "text": "A man walks to a door and sticks tape diagonally across it with both hands, making a big X.", "dur": "2 4"},
- {"name": "k_lametta", "text": "A man hangs thin strips on the branches of a tree with his right hand, one after another.", "dur": "4"},
- {"name": "k_walk_away", "text": "A man walks calmly and slowly forward in a straight line.", "dur": "7"},
- {"name": "k_open_gift", "text": "A man opens a small box with both hands, looks inside, freezes in shock and slowly lowers his hands.", "dur": "5"},
- {"name": "k_lament", "text": "A man talks sadly to someone in front of him, gesturing with one hand at his chest.", "dur": "4"},
- {"name": "k_idle_talk", "text": "A man stands calmly and talks with small hand gestures.", "dur": "5"},
- {"name": "p_walk_talk", "text": "A woman walks into the room, stops and talks, gesturing with both hands, annoyed.", "dur": "2 3"},
- {"name": "p_give_gift", "text": "A woman stands and hands over a small gift with both hands, then folds her arms.", "dur": "2 3"},
- {"name": "p_tape_mouth", "text": "A woman rips a piece of tape with her teeth and presses it with both hands onto the mouth of a person standing in front of her.", "dur": "2 2"},
- {"name": "p_slap_camera", "text": "A woman steps forward and slaps her open hand forward at face height.", "dur": "2"},
- {"name": "p_idle_arms", "text": "A woman stands with her arms folded, shifting her weight, annoyed.", "dur": "5"}
+ {
+  "name": "k_window_catch",
+  "text": "A man stands still looking forward. Without turning around he reaches his right arm backwards and holds something behind him.",
+  "dur": "3 3"
+ },
+ {
+  "name": "k_tape_tree",
+  "text": "A man wraps tape around a tree trunk with both hands, circling his hands around it. He steps back and gives a thumbs up with his right hand.",
+  "dur": "5 2"
+ },
+ {
+  "name": "k_hug_tree",
+  "text": "A man stands still hugging a tall pole with both arms, then slowly turns his head to the side.",
+  "dur": "4"
+ },
+ {
+  "name": "k_tape_door",
+  "text": "A man walks to a door and sticks tape diagonally across it with both hands, making a big X.",
+  "dur": "6.0"
+ },
+ {
+  "name": "k_lametta",
+  "text": "A man hangs thin strips on the branches of a tree with his right hand, one after another.",
+  "dur": "4"
+ },
+ {
+  "name": "k_walk_away",
+  "text": "A man walks calmly and slowly forward in a straight line.",
+  "dur": "7"
+ },
+ {
+  "name": "k_open_gift",
+  "text": "A man opens a small box with both hands, looks inside, freezes in shock and slowly lowers his hands.",
+  "dur": "5"
+ },
+ {
+  "name": "k_lament",
+  "text": "A man talks sadly to someone in front of him, gesturing with one hand at his chest.",
+  "dur": "4"
+ },
+ {
+  "name": "k_idle_talk",
+  "text": "A man stands calmly and talks with small hand gestures.",
+  "dur": "5"
+ },
+ {
+  "name": "p_walk_talk",
+  "text": "A woman walks into the room, stops and talks, gesturing with both hands, annoyed.",
+  "dur": "5.0"
+ },
+ {
+  "name": "p_give_gift",
+  "text": "A woman stands and hands over a small gift with both hands, then folds her arms.",
+  "dur": "5.0"
+ },
+ {
+  "name": "p_tape_mouth",
+  "text": "A woman rips a piece of tape with her teeth and presses it with both hands onto the mouth of a person standing in front of her.",
+  "dur": "4.0"
+ },
+ {
+  "name": "p_slap_camera",
+  "text": "A woman steps forward and slaps her open hand forward at face height.",
+  "dur": "2"
+ },
+ {
+  "name": "p_idle_arms",
+  "text": "A woman stands with her arms folded, shifting her weight, annoyed.",
+  "dur": "5"
+ }
 ]
