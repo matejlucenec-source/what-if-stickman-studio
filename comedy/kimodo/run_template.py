@@ -2,6 +2,7 @@
 import os, subprocess, json, sys, time
 os.environ['HF_TOKEN'] = os.environ['HUGGING_FACE_HUB_TOKEN'] = '__HF_TOKEN__'
 os.environ['TEXT_ENCODER_DEVICE'] = 'cpu'
+os.environ['CUDA_VISIBLE_DEVICES'] = '0'   # one GPU: avoids the multi-GPU text-encoder pool that needs shared memory
 W = '/kaggle/working'
 log = open(W + '/log.txt', 'w')
 def sh(c):
