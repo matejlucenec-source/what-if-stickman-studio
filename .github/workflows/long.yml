@@ -4,8 +4,12 @@ name: LONG videos (16:9, EN + SK) - nowMation/Príbehobox Tue, Get New Infos/Nau
 # Nothing is stored on GitHub: the Telegram copy (shrunk under 50 MB when needed) is the delivery.
 on:
   schedule:
-    - cron: "23 12 * * 2"     # Tuesday 13:23 Zurich (winter): nowMation + Príbehobox long
-    - cron: "23 12 * * 4"     # Thursday 13:23 Zurich (winter): Get New Infos + Naučíme sa long
+    # owner 2026-12-22: nowMation + Príbehobox long EVERY SECOND DAY (even day number), Get New Infos + Naučíme sa long on THURSDAY
+    # (the second GNI long of the week is Nori's long episode on Monday, nori.yml). GitHub starts crons hours late: three tries a day,
+    # each run makes at most one brand that is due today and not yet made today (git log "long <brand>:").
+    - cron: "23 10 * * *"
+    - cron: "23 13 * * *"
+    - cron: "23 16 * * *"
   workflow_dispatch:
     inputs:
       file:
@@ -47,6 +51,7 @@ jobs:
         working-directory: nowmation
     steps:
       - uses: actions/checkout@v4
+        with: {fetch-depth: 80}
       - name: Pick item
         env:
           FILE: ${{ github.event.inputs.file }}
@@ -55,7 +60,14 @@ jobs:
           if [ -n "$FILE" ]; then F="../$FILE"
           else
             if [ "${{ github.event_name }}" = "schedule" ]; then
-              [ "$(date -u +%u)" = "2" ] && BRAND=story || BRAND=gni
+              TODAY=$(TZ=Europe/Zurich date +%F); BRAND=""
+              DUE=$(python3 -c "import datetime as d;t=d.date.fromisoformat('$TODAY');print(('story ' if t.toordinal()%2==0 else '')+('gni' if t.isoweekday()==4 else ''))")
+              for b in $DUE; do
+                if [ -z "$(git log --since="$TODAY 00:00 +0100" --grep="^long $b:" --format=%h | head -1)" ]; then BRAND=$b; break; fi
+              done
+              echo "due today: ${DUE:-nothing}, making: ${BRAND:-nothing}"
+              if [ -z "$BRAND" ]; then echo "FILE=" >> $GITHUB_ENV; echo "SKIPDAY=1" >> $GITHUB_ENV; exit 0; fi
+              echo "BRAND_PICK=$BRAND" >> $GITHUB_ENV
             else BRAND="${BRAND_IN:-gni}"; fi
             F=$(python3 - "$BRAND" <<'PY'
           import datetime, json, os, sys
@@ -73,8 +85,9 @@ jobs:
         if: env.FILE == ''
         run: |
           echo "no long item due"
-          if [ -n "$TELEGRAM_BOT_TOKEN" ] && [ "${{ github.event_name }}" = "schedule" ]; then
-            python3 telegram_send.py --text "⏸ Dlhé video: v zásobníku (nowmation/lbank) dnes nie je žiadne skontrolované dlhé video. Napíš Claudovi: doplň dlhé videá." || true
+          if [ -n "$TELEGRAM_BOT_TOKEN" ] && [ "${{ github.event_name }}" = "schedule" ] && [ -z "$SKIPDAY" ]; then
+            [ "$BRAND_PICK" = "story" ] && CH="nowMation + Príbehobox" || CH="Get New Infos + Naučíme sa"
+            python3 telegram_send.py --text "⏸ Dlhé video ($CH): v zásobníku (nowmation/lbank) dnes nie je žiadne skontrolované dlhé video. Napíš Claudovi: doplň dlhé videá." || true
           fi
       - uses: actions/setup-python@v5
         if: env.FILE != ''
@@ -108,7 +121,7 @@ jobs:
         run: |
           echo "$SLUG" >> ldone.txt
           git config user.name "nowmation-bot" && git config user.email "bot@users.noreply.github.com"
-          git add ldone.txt && git commit -qm "long: $SLUG" && (git push -q || (git pull -q --rebase && git push -q)) || true
+          git add ldone.txt && git commit -qm "long $BRAND: $SLUG" && (git push -q || (git pull -q --rebase && git push -q)) || true
       - name: Telegram alert on failure
         if: failure()
         run: python3 telegram_send.py --text "❌ Dlhé video zlyhalo - $RUN_URL" || true

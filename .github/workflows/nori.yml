@@ -1,7 +1,12 @@
 name: Nori Short (Get New Infos EN + Naučíme sa SK) -> Telegram
 on:
   schedule:
-    - cron: "23 14 * * *"   # 15:23 Bratislava, only when an unused episode exists
+    # owner 2026-12-22: Nori SHORT every second day (odd day number; Get New Infos' xbank explainer Short, gni.yml, takes the even days),
+    # Nori LONG every Monday (the second GNI long of the week is lbank on Thursday, long.yml). GitHub starts crons hours late: three
+    # tries a day; each run makes at most one kind that is due today and not yet sent today (git log "nori <kind>:").
+    - cron: "23 11 * * *"
+    - cron: "23 14 * * *"
+    - cron: "23 17 * * *"
   workflow_dispatch:
     inputs:
       slug: {description: "video slug in nori/videos (<slug>_en, <slug>_sk); empty = next unused", required: false, default: ""}
@@ -24,11 +29,36 @@ jobs:
       TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
     steps:
       - uses: actions/checkout@v4
+        with: {fetch-depth: 80}
       - name: Pick the episode
         run: |
-          S="${{ inputs.slug }}"
-          if [ -z "$S" ]; then touch nori/done.txt; S=$(ls nori/videos | sed -n 's/_en$//p' | sort | while read x; do grep -qx "$x" nori/done.txt || { echo $x; break; }; done); fi
-          if [ -z "$S" ]; then echo "no unused Nori episode"; echo "SLUG=" >> $GITHUB_ENV; else echo "SLUG=$S" >> $GITHUB_ENV; fi
+          S="${{ inputs.slug }}"; KIND=short; touch nori/done.txt
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            TODAY=$(TZ=Europe/Zurich date +%F); KIND=""
+            DUE=$(python3 -c "import datetime as d;t=d.date.fromisoformat('$TODAY');print(('long ' if t.isoweekday()==1 else '')+('short' if t.toordinal()%2==1 else ''))")
+            for k in $DUE; do
+              if [ -z "$(git log --since="$TODAY 00:00 +0100" --grep="^nori $k:" --format=%h | head -1)" ]; then KIND=$k; break; fi
+            done
+            echo "due today: ${DUE:-nothing}, making: ${KIND:-nothing}"
+          fi
+          if [ -z "$S" ] && [ -n "$KIND" ]; then
+            S=$(python3 - "$KIND" <<'PY'
+          import json, os, sys
+          kind = sys.argv[1]; done = set(open('nori/done.txt').read().split())
+          for d in sorted(os.listdir('nori/videos')):
+              if not d.endswith('_en') or d[:-3] in done: continue
+              long_ = bool(json.load(open(f'nori/videos/{d}/meta.json')).get('long'))
+              if long_ == (kind == 'long'): print(d[:-3]); break
+          PY
+          )
+            if [ -z "$S" ] && [ -n "$TELEGRAM_BOT_TOKEN" ]; then
+              [ "$KIND" = "long" ] && W="dlhá" || W="krátka"
+              curl -s "https://api.telegram.org/bot$TELEGRAM_BOT_TOKEN/sendMessage" --data-urlencode chat_id="$TELEGRAM_CHAT_ID" --data-urlencode text="⏸ Nori: v zásobníku nie je žiadna nepoužitá $W epizóda. Napíš Claudovi: doplň Nori." >/dev/null || true
+            fi
+          fi
+          [ -n "$S" ] && KIND=$(python3 -c "import json;print('long' if json.load(open('nori/videos/${S}_en/meta.json')).get('long') else 'short')")
+          echo "KIND=$KIND" >> $GITHUB_ENV
+          if [ -z "$S" ]; then echo "no Nori episode today"; echo "SLUG=" >> $GITHUB_ENV; else echo "SLUG=$S" >> $GITHUB_ENV; fi
       - uses: actions/cache@v4
         with: {path: ~/.cache/whisper, key: whisper-small-base}
       - name: Setup
@@ -57,7 +87,7 @@ jobs:
         run: |
           LONG=$(python3 -c "import json;print('--long' if json.load(open('nori/videos/${SLUG}_en/meta.json')).get('long') else '')")
           cd nowmation && python3 telegram_send.py $LONG ../out $SLUG "Get New Infos" "Naučíme sa"
-          cd .. && echo $SLUG >> nori/done.txt && git add nori/done.txt && git -c user.name=nowmation-bot -c user.email=bot@users.noreply.github.com commit -qm "nori: $SLUG sent" && for i in 1 2 3; do git pull -q --rebase --autostash && git push -q && break; done
+          cd .. && echo $SLUG >> nori/done.txt && git add nori/done.txt && git -c user.name=nowmation-bot -c user.email=bot@users.noreply.github.com commit -qm "nori $KIND: $SLUG sent" && for i in 1 2 3; do git pull -q --rebase --autostash && git push -q && break; done
       - name: Review stills to the preview branch
         if: always()
         run: |
