@@ -3,3 +3,5 @@ out/
 __pycache__/
 *.pyc
 studio/prop_cache/
+nori/assets/twemoji/
+nori/assets/cache/
