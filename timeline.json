@@ -1,0 +1,131 @@
+{
+ "lines": [
+  {
+   "who": "Klaus",
+   "de": "Heiligabend. Drei Rollen Panzertape. Kein Plan.",
+   "sk": "Štedrý večer. Tri kotúče pásky. Žiadny plán.",
+   "t": 0.5,
+   "dur": 2.786,
+   "dde": 2.729,
+   "dsk": 2.786
+  },
+  {
+   "who": "Klaus",
+   "de": "Ich habe schon Schlimmeres repariert.",
+   "sk": "Opravoval som už aj horšie veci.",
+   "t": 3.636,
+   "dur": 2.094,
+   "dde": 2.094,
+   "dsk": 1.646
+  },
+  {
+   "who": "Petra",
+   "de": "Klaus, kannst du mal kurz den Baum halten?",
+   "sk": "Klaus, môžeš na chvíľu podržať stromček?",
+   "t": 6.23,
+   "dur": 2.895,
+   "dde": 2.051,
+   "dsk": 2.895
+  },
+  {
+   "who": "Klaus",
+   "de": "Natürlich.",
+   "sk": "Samozrejme.",
+   "t": 9.275,
+   "dur": 0.621,
+   "dde": 0.621,
+   "dsk": 0.337
+  },
+  {
+   "who": "Klaus",
+   "de": "Hömma… dat hält.",
+   "sk": "Počuj… to drží.",
+   "t": 11.096,
+   "dur": 1.198,
+   "dde": 1.198,
+   "dsk": 0.529
+  },
+  {
+   "who": "Petra",
+   "de": "Wo ist eigentlich das Lametta?",
+   "sk": "A kde sú vlastne ozdoby?",
+   "t": 12.894,
+   "dur": 1.555,
+   "dde": 0.979,
+   "dsk": 1.555
+  },
+  {
+   "who": "Klaus",
+   "de": "Hier. Lametta.",
+   "sk": "Tu. Ozdoby.",
+   "t": 15.849,
+   "dur": 1.417,
+   "dde": 1.417,
+   "dsk": 0.426
+  },
+  {
+   "who": "Petra",
+   "de": "Das Christkind kommt gleich!",
+   "sk": "Ježiško už ide!",
+   "t": 17.867,
+   "dur": 0.997,
+   "dde": 0.928,
+   "dsk": 0.997
+  },
+  {
+   "who": "Klaus",
+   "de": "Dann kleb ich die Tür zu.",
+   "sk": "Tak zalepím dvere.",
+   "t": 19.114,
+   "dur": 0.908,
+   "dde": 0.785,
+   "dsk": 0.908
+  },
+  {
+   "who": "Klaus",
+   "de": "Alles war ruhig. Zu ruhig.",
+   "sk": "Všetko bolo tiché. Až príliš tiché.",
+   "t": 22.621,
+   "dur": 2.101,
+   "dde": 1.267,
+   "dsk": 2.101
+  },
+  {
+   "who": "Klaus",
+   "de": "Petra… dat is Fremdgehen.",
+   "sk": "Petra… to je nevera.",
+   "t": 28.922,
+   "dur": 2.224,
+   "dde": 2.224,
+   "dsk": 1.204
+  },
+  {
+   "who": "Klaus",
+   "de": "Zwanzig Jahre, Petra… zwanzig Jahre…",
+   "sk": "Dvadsať rokov, Petra… dvadsať rokov…",
+   "t": 31.496,
+   "dur": 2.715,
+   "dde": 1.524,
+   "dsk": 2.715
+  },
+  {
+   "who": "Petra",
+   "de": "Hömma… dat hält.",
+   "sk": "Počuj… to drží.",
+   "t": 35.711,
+   "dur": 0.551,
+   "dde": 0.548,
+   "dsk": 0.551
+  },
+  {
+   "who": "Klaus",
+   "de": "Mmmh.",
+   "sk": "Mmmh.",
+   "t": 36.512,
+   "dur": 0.369,
+   "dde": 0.368,
+   "dsk": 0.369
+  }
+ ],
+ "end": 39.481
+}
