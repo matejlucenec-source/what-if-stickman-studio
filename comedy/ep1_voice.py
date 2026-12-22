@@ -19,14 +19,15 @@ LINES = [  # (who, German, Slovak)
  ('Klaus', 'Mmmh.', 'Mmmh.'),
 ]
 STYLE = {
- 'de': ("Read this German comedy dialogue exactly as written. Klaus is a 55-year-old man from the Ruhr area with a clear Ruhrpott accent. "
-        "He talks like Frank Drebin, the deadpan police detective from 'The Naked Gun': completely serious, dry, low and calm, slightly slow, "
-        "like a film-noir narrator, never laughing, never excited, even when everything around him collapses; short pauses at '…'. "
-        "Petra is his wife in her fifties: dry, tired, flat and unimpressed. Leave a short pause between the lines."),
- 'sk': ("Read this Slovak comedy dialogue exactly as written, with natural Slovak pronunciation. Klaus is a 55-year-old man who talks like "
-        "Frank Drebin, the deadpan police detective from 'The Naked Gun': completely serious, dry, low and calm, slightly slow, like a film-noir "
-        "narrator, never laughing, never excited; short pauses at '…'. Petra is his wife in her fifties: dry, tired, flat and unimpressed. "
-        "Leave a short pause between the lines."),
+ 'de': ("Read this German comedy dialogue exactly as written. FAST, punchy comic timing, no long pauses, every line snaps right after the last one. "
+        "Klaus: a 55-year-old man from the Ruhr area with a strong, clearly audible Ruhrpott accent, a deep confident voice with energy. "
+        "He is Frank Drebin from 'The Naked Gun': he says the most absurd things with total self-confidence and a straight face, brisk and matter-of-fact, "
+        "like a proud action-movie cop narrating his own heroic film. Never sleepy, never slow, never mumbling. "
+        "Petra: his wife, sharp, quick, sarcastic and fed up, snappy delivery. The '…' is only a tiny beat, not a pause."),
+ 'sk': ("Read this Slovak comedy dialogue exactly as written, natural Slovak pronunciation. FAST, punchy comic timing, no long pauses, every line snaps "
+        "right after the last one. Klaus: a 55-year-old man with a deep confident voice with energy. He is Frank Drebin from 'The Naked Gun': he says the "
+        "most absurd things with total self-confidence and a straight face, brisk and matter-of-fact, like a proud action-movie cop narrating his own heroic film. "
+        "Never sleepy, never slow, never mumbling. Petra: his wife, sharp, quick, sarcastic and fed up, snappy delivery. The '…' is only a tiny beat, not a pause."),
 }
 key = os.environ['GEMINI_API_KEY'].strip()
 for lang, col in (('de', 1), ('sk', 2)):
@@ -50,6 +51,7 @@ for lang, col in (('de', 1), ('sk', 2)):
     if not pcm:
         print('NO VOICE', lang); continue
     open(f'{OUT}/{lang}.raw', 'wb').write(pcm)
-    subprocess.check_call(['ffmpeg', '-v', 'error', '-y', '-f', 's16le', '-ar', '24000', '-ac', '1', '-i', f'{OUT}/{lang}.raw', '-ar', '44100', f'{OUT}/{lang}.wav'])
+    subprocess.check_call(['ffmpeg', '-v', 'error', '-y', '-f', 's16le', '-ar', '24000', '-ac', '1', '-i', f'{OUT}/{lang}.raw',
+                           '-af', 'silenceremove=stop_periods=-1:stop_duration=0.35:stop_threshold=-40dB,atempo=1.12', '-ar', '44100', f'{OUT}/{lang}.wav'])
     subprocess.check_call(['ffmpeg', '-v', 'error', '-y', '-i', f'{OUT}/{lang}.wav', '-b:a', '96k', f'{OUT}/Klaus_dabing_{lang}.mp3'])
 json.dump(LINES, open(f'{OUT}/lines.json', 'w'), ensure_ascii=False, indent=1)
