@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Send finished videos to Telegram. For every language, as SEPARATE messages:
-cover photo, video, then 3 tap-to-copy blocks without labels: title / YouTube description+hashtags / Instagram+TikTok caption+hashtags.
+cover photo, video, then 5 tap-to-copy blocks without labels (copyblocks.py): title / YouTube description+hashtags / YouTube tags /
+Instagram caption + 5 hashtags / TikTok caption + 5 hashtags.
     python3 telegram_send.py <out_dir> <slug> <channel name EN> <channel name SK>
     python3 telegram_send.py --text "message"
 env TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID. Exits with an error if anything fails, so a failed send shows up red."""
@@ -55,7 +56,7 @@ def text(t, code=False):
 FOLLOW = {'en': 'Follow for more 🔔', 'sk': 'Sleduj ma pre viac 🔔'}
 
 
-def tags_social(tags):
+def _unused_tags_social(tags):
     """Instagram / TikTok: max 5 hashtags = the 4 most specific ones of the video + #fyp (no #shorts)"""
     t = [h for h in tags.split() if h.lower() not in ('#shorts', '#fyp')][:4]
     return ' '.join(t + ['#fyp'])
@@ -71,15 +72,13 @@ def send_video(od, slug, lang, channel):
         small = v[:-4] + '_tg.mp4'
         subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', v, '-vf', 'scale=720:1280', '-crf', '27', '-c:a', 'copy', small], check=True); v = small
     title, desc, tags, q, cta = rd('title'), rd('description'), rd('hashtags'), rd('question'), rd('cta')
-    if '#shorts' not in tags.lower(): tags = (tags + ' #shorts').strip()
     credit = open('/tmp/music_credit.txt').read().strip() if os.path.exists('/tmp/music_credit.txt') else ''
-    youtube = '\n\n'.join(x for x in (desc, q, cta, credit, tags) if x)
-    social = '\n\n'.join(x for x in (title, q + (' 👇' if q else ''), FOLLOW[lang], tags_social(tags)) if x.strip())
     post('sendPhoto', {'caption': f'{flag} {channel}'}, [('photo', th)])
     post('sendVideo', {'width': 1080, 'height': 1920, 'supports_streaming': 'true'}, [('video', v), ('thumbnail', th)])
-    # three messages, each one tap-to-copy and ready to paste: title / YouTube / Instagram + TikTok
-    from yt_tags import yt_tags
-    for block in (title, youtube, social, yt_tags(title, tags)):   # last: YouTube tags alone
+    # owner 2026-12-22: the same five tap-to-copy boxes in every bot: title / YouTube description+hashtags / YouTube tags /
+    # Instagram caption (5 hashtags) / TikTok caption (5 hashtags)
+    from copyblocks import make
+    for block in make(title, '\n\n'.join(x for x in (desc, cta) if x), tags, q, lang, short=True, credit=credit):
         text(block, code=True)
 
 
@@ -106,12 +105,11 @@ def send_long(od, slug, lang, channel):
     post('sendPhoto', {'caption': f'{flag} {channel} – DLHÉ VIDEO (miniatúra na YouTube)'}, [('photo', os.path.join(od, f'{slug}_{lang}_thumb.jpg'))])
     post('sendVideo', {'width': 1280, 'height': 720, 'supports_streaming': 'true'}, [('video', v)])
     credit = open('/tmp/music_credit.txt').read().strip() if os.path.exists('/tmp/music_credit.txt') else ''
-    for k in ('title', 'description', 'social'):
-        t_ = rd(k)
-        if k == 'description' and credit: t_ = t_ + '\n\n' + credit
-        text(t_, code=True)
-    from yt_tags import yt_tags
-    text(yt_tags(rd('title'), rd('description')), code=True)   # YouTube tags alone
+    rdo = lambda k: rd(k) if os.path.exists(os.path.join(od, f'{slug}_{lang}_{k}.txt')) else ''
+    from copyblocks import make
+    desc = rdo('description')
+    for block in make(rd('title'), desc, rdo('hashtags') or desc, rdo('question'), lang, short=False, credit=credit, social=rdo('social')):
+        text(block, code=True)
 
 
 if __name__ == '__main__':
