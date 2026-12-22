@@ -4,6 +4,7 @@ import { build1975 } from './house1975.js';
 import { build2025 } from './house2025.js';
 import { gradientBg } from './env.js';
 import { makePost } from './post.js';
+import { DETAILS } from './details.js';
 
 const Q = new URLSearchParams(location.search); const MODE = Q.get('mode') || '1975';
 const ERA = {
@@ -34,7 +35,39 @@ function makeView(canvas, era, w, h, cam) {
 const views = [];
 const CAM = { fov: 26, az: 40, el: 38, dist: 56, target: [1.1, 1.6, 0.8], shiftY: -170, focusY: 0.43, band: 0.14, blur: 7, vignette: 0.38 };
 const camOverride = Q.get('cam') ? JSON.parse(Q.get('cam')) : {};
-if (MODE === 'compare') {
+function makeDetailView(canvas, build, w, h) {
+  const D = build();
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, preserveDrawingBuffer: true });
+  renderer.setPixelRatio(1); renderer.setSize(w, h, false); renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap;
+  const scene = new THREE.Scene(); scene.background = gradientBg(...D.bg);
+  const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture; scene.environmentIntensity = D.env;
+  scene.add(new THREE.HemisphereLight(...D.hemi));
+  const sun = new THREE.DirectionalLight(D.sun[0], D.sun[1]); sun.position.set(...D.sun[2]); sun.castShadow = true; sun.shadow.mapSize.set(4096, 4096);
+  const sc = sun.shadow.camera; sc.left = sc.bottom = -D.shadow; sc.right = sc.top = D.shadow; sc.near = 0.1; sc.far = 30; sun.shadow.bias = -0.0004; sun.shadow.normalBias = D.nb ?? 0.012; sun.shadow.radius = 6; sun.shadow.blurSamples = 16;
+  scene.add(sun); scene.add(D.root);
+  const camera = new THREE.PerspectiveCamera(D.cam.fov, w / h, 0.01, 100); camera.position.set(...D.cam.pos); camera.lookAt(new THREE.Vector3(...D.cam.look));
+  const focus = camera.position.distanceTo(new THREE.Vector3(...D.focusAt));
+  const post = makePost(renderer, scene, camera, w, h, { dof: { focus, aperture: D.aperture, maxblur: D.maxblur }, bloom: D.bloom, aoRadius: D.ao[0], aoIntensity: D.ao[1], vignette: 0.3, tint: [1, 1, 1] });
+  return { renderer, scene, camera, world: D, post, detail: D };
+}
+function drawLabels(v) {
+  const D = v.detail; v.camera.updateMatrixWorld(true); const ov = document.getElementById('ov'); const W = 1080, H = 1920; let html = '<div class="topfade"></div>';
+  if (D.title) html += `<div class="head shadow" style="top:250px;--acc:${D.acc}"><div class="dtitle">${D.title}</div><div class="bar"></div>${D.sub ? `<div class="sub">${D.sub}</div>` : ''}</div>`;
+  for (const [t, c, x] of D.heads || []) html += `<div class="dhead shadow" style="left:${x - 200}px;color:${c}">${t}</div>`;
+  if (D.note) html += `<div class="note">${D.note}</div>`;
+  const pts = D.labels.map((L, i) => { const p = new THREE.Vector3(...L.pos).project(v.camera); const x = (p.x * 0.5 + 0.5) * W, y = (-p.y * 0.5 + 0.5) * H;
+    let lx = x + L.dx, ly = y + L.dy; if (D.stackLabels) { const left = L.stack < 3; lx = left ? 230 : 850; ly = left ? 1260 + L.stack * 95 : 1200 + (L.stack - 3) * 95; } return { x, y, lx, ly, t: L.text }; });
+  pts.forEach((q, i) => html += `<div class="lab" id="lab${i}" style="left:${q.lx}px;top:${q.ly}px">${q.t}</div>`);
+  ov.innerHTML = html;
+  let svg = '';
+  pts.forEach((q, i) => { const el = document.getElementById('lab' + i); const hw = el.offsetWidth / 2 + 24; q.lx = Math.min(W - hw, Math.max(hw, q.lx)); el.style.left = q.lx + 'px';
+    svg += `<line x1="${q.x}" y1="${q.y}" x2="${q.lx}" y2="${q.ly}" stroke="white" stroke-width="3" opacity=".9"/><circle cx="${q.x}" cy="${q.y}" r="7" fill="white" stroke="rgba(0,0,0,.4)" stroke-width="2"/>`; });
+  ov.insertAdjacentHTML('afterbegin', `<svg width="${W}" height="${H}" style="position:absolute;left:0;top:0;filter:drop-shadow(0 2px 4px rgba(0,0,0,.5))">${svg}</svg>`);
+}
+if (DETAILS[MODE]) {
+  views.push(makeDetailView(document.getElementById('c1'), DETAILS[MODE], 1080, 1920));
+} else if (MODE === 'compare') {
   const c = { ...CAM, fov: 24, dist: 50, target: [1.2, 1.6, 0.8], shiftX: -110, focusY: 0.5, band: 0.22, blur: 5, vignette: 0.3, ...camOverride };
   views.push(makeView(document.getElementById('c1'), '1975', 1080, 960, { ...c, shiftY: 10, focusY: 0.5 }));
   views.push(makeView(document.getElementById('c2'), '2025', 1080, 960, { ...c, shiftY: -80, focusY: 0.42 }));
@@ -43,6 +76,7 @@ if (MODE === 'compare') {
   views.push(makeView(document.getElementById('c1'), MODE, 1080, 1920, { ...CAM, ...per[MODE], ...camOverride }));
 }
 document.body.dataset.mode = MODE;
+if (views[0].detail) drawLabels(views[0]);
 window.renderAt = (t) => { const t0 = performance.now(); for (const v of views) { v.world.update(t); v.post.composer.render(); } const gl = views[0].renderer.getContext(); gl.finish(); return performance.now() - t0; };
 window.ready = true;
 // benchmark: render n frames at 30 fps and read every frame back to CPU (what a video exporter must do)

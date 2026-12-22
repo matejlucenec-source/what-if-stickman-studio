@@ -5,6 +5,8 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { SMAAPass } from 'three/addons/postprocessing/SMAAPass.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { N8AOPass } from 'n8ao';
+import { BokehPass } from 'three/addons/postprocessing/BokehPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 
 const TiltShift = {
   uniforms: { tDiffuse: { value: null }, res: { value: new THREE.Vector2() }, dir: { value: new THREE.Vector2(1, 0) }, focusY: { value: 0.5 }, band: { value: 0.18 }, maxBlur: { value: 6 } },
@@ -34,7 +36,9 @@ export function makePost(renderer, scene, camera, w, h, o = {}) {
     composer.addPass(ao);
   } else composer.addPass(new RenderPass(scene, camera));
   const t1 = new ShaderPass(TiltShift), t2 = new ShaderPass(TiltShift);
-  for (const [p, d] of [[t1, [1, 0]], [t2, [0, 1]]]) { p.uniforms.res.value.set(w, h); p.uniforms.dir.value.set(...d); p.uniforms.focusY.value = o.focusY ?? 0.5; p.uniforms.band.value = o.band ?? 0.16; p.uniforms.maxBlur.value = o.blur ?? 7; composer.addPass(p); }
+  if (o.dof) { composer.addPass(new BokehPass(scene, camera, { focus: o.dof.focus, aperture: o.dof.aperture, maxblur: o.dof.maxblur })); }
+  else for (const [p, d] of [[t1, [1, 0]], [t2, [0, 1]]]) { p.uniforms.res.value.set(w, h); p.uniforms.dir.value.set(...d); p.uniforms.focusY.value = o.focusY ?? 0.5; p.uniforms.band.value = o.band ?? 0.16; p.uniforms.maxBlur.value = o.blur ?? 7; composer.addPass(p); }
+  if (o.bloom) composer.addPass(new UnrealBloomPass(new THREE.Vector2(w, h), 0.55, 0.3, 2.6));
   const grade = new ShaderPass(Grade); grade.uniforms.strength.value = o.vignette ?? 0.35; if (o.tint) grade.uniforms.tint.value.set(...o.tint); composer.addPass(grade);
   composer.addPass(new OutputPass());
   composer.addPass(new SMAAPass(w, h));
