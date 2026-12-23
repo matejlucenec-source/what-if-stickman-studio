@@ -1,0 +1,40 @@
+name: Watchdog (starts a daily video that GitHub's late timers skipped)
+# owner 2026-12-23: Nori's three timers all fell through on 23 Dec and nobody noticed until the evening. In the evening this checks
+# that today's daily videos were made (their done-commit exists) and, if one is missing and not running, starts it once.
+on:
+  schedule:
+    - cron: "40 18 * * *"     # 19:40 Bratislava (winter)
+    - cron: "10 20 * * *"     # 21:10 backup
+  workflow_dispatch: {}
+permissions:
+  contents: read
+  actions: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 120}
+      - name: Check and start missing daily runs
+        run: |
+          TODAY=$(TZ=Europe/Zurich date +%F)
+          ODD=$(python3 -c "import datetime as d;print(d.date.fromisoformat('$TODAY').toordinal()%2==1)")
+          made() { git log origin/main --since="$TODAY 00:00 +0100" -E --grep="$1" --format=%h | head -1; }
+          running() { gh api "repos/${{ github.repository }}/actions/workflows/$1/runs?per_page=5" --jq "[.workflow_runs[] | select(.status != \"completed\" and (.created_at | startswith(\"$(date -u +%F)\")))] | length"; }
+          git fetch -q origin main
+          started=""
+          check() {   # $1 workflow file, $2 commit pattern, $3 label
+            if [ -z "$(made "$2")" ] && [ "$(running $1)" = "0" ]; then
+              gh api -X POST "repos/${{ github.repository }}/actions/workflows/$1/dispatches" -f ref=main && started="$started $3"; echo "started $1"
+            else echo "ok: $1"; fi
+          }
+          check nowmation.yml '^(what-if|nowMation)' "nowMation/Príbehobox"
+          if [ "$ODD" = "True" ]; then check nori.yml '^nori short:' "Nori"; else check gni.yml '^GNI:' "Get New Infos"; fi
+          if [ -n "$started" ] && [ -n "$TELEGRAM_BOT_TOKEN" ]; then
+            cd nowmation && python3 telegram_send.py --text "⏰ Strážca: dnes sa nespustili:$started. Spustil som ich teraz, video príde o chvíľu." || true
+          fi
