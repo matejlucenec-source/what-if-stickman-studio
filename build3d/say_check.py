@@ -12,9 +12,8 @@ SR = 48000      # nowmation/music.py SR (the voice clips are at it)
 PROMPT = {'sk': """You are a strict native Slovak speech editor. Below are numbered Slovak sentences; the audio contains the SAME sentences in the same
 order, read by a text-to-speech voice, separated by short beeps. Listen carefully and list EVERY word that a native Slovak listener would
 hear as pronounced wrongly. Check especially:
-- hard vs soft consonants: in native Slovak words de/te/ne/le/di/ti/ni/li are soft (ďe, ťe, ňe, ľe: 'debnenie', 'tehla', 'nie'), in many
-  loan words they are hard ('difúzna', 'materiál', 'energetické', 'centimeter', 'technika', 'geodet', 'minerálna', 'penetrácia');
-  report a soft sound where it must be hard and a hard one where it must be soft, and a written ď/ť/ň/ľ that sounds hard;
+- hard vs soft consonants (d/ď, t/ť, n/ň, l/ľ): write in "heard" exactly what you hear. Do not assume an error because a word is a loan
+  word: report it only if you clearly hear the wrong sound;
 - stress not on the first syllable, wrong vowel length, a swallowed or wrong ending, a wrong case ending;
 - numbers, years, units (m², m³, cm, mm, °C), abbreviations (XPS, EPS) read wrongly or in English;
 - any word that sounds English, Czech or garbled.
@@ -28,6 +27,9 @@ beeps. List every word pronounced wrongly (wrong stress, misread numbers/units/a
 
 def beep():
     x = np.arange(int(.18 * SR)) / SR; return (np.sin(2 * np.pi * 880 * x) * .15 * np.hanning(len(x))).astype(np.float32)
+
+
+MODELS = []
 
 
 def models(key):
@@ -48,16 +50,19 @@ def models(key):
 def ask(key, audio_mp3, text):
     body = {'contents': [{'parts': [{'text': text}, {'inline_data': {'mime_type': 'audio/mp3', 'data': base64.b64encode(audio_mp3).decode()}}]}],
             'generationConfig': {'temperature': 0, 'responseMimeType': 'application/json'}}
-    for model in models(key):
+    global MODELS
+    MODELS = MODELS or models(key)
+    for model in list(MODELS):
         for attempt in range(3):
             try:
                 req = urllib.request.Request(f'https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent', json.dumps(body).encode(),
                                              {'Content-Type': 'application/json', 'x-goog-api-key': key})
                 r = json.load(urllib.request.urlopen(req, timeout=180)); t = r['candidates'][0]['content']['parts'][0]['text']
+                MODELS.remove(model); MODELS.insert(0, model)       # remember the one that works
                 return json.loads(re.sub(r'^```(json)?|```$', '', t.strip())).get('problems', []), model
             except Exception as e:
                 code = getattr(e, 'code', ''); print('gemini', model, type(e).__name__, code, flush=True)
-                if code in (400, 404): break
+                if code in (400, 404, 429): break          # 429 = this model's quota: try the next one at once
                 time.sleep(5 * (attempt + 1))
     return None, None
 
