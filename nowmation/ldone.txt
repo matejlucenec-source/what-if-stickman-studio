@@ -1,2 +1,4 @@
 siberian_foxes
 clever_hans
+panama_canal
+ice_water_body
