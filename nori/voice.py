@@ -14,7 +14,7 @@ import json, os, re, subprocess, sys, difflib, wave
 import numpy as np
 
 VOICES = os.path.expanduser('~/piper-voices')
-DEFAULT = {'en': 'en-US-Chirp3-HD-Charon', 'sk': 'sk-SK-Chirp3-HD-Puck'}
+DEFAULT = {'en': 'en-US-Chirp3-HD-Puck', 'sk': 'sk-SK-Chirp3-HD-Puck'}   # owner 2026-12-23: Nori = Puck in both languages (Charon is the story narrator)
 GKEY = os.path.expanduser('~/.config/kreslene/google_tts_key')
 KOKORO = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'models')
 # studio chain: clean lows, cut the boxy 250-300 Hz, add presence and air, de-ess, gentle compression

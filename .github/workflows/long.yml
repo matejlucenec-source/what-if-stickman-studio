@@ -106,6 +106,9 @@ jobs:
       - name: Render (16:9, chapters, thumbnails, texts)
         if: env.FILE != ''
         run: |
+          # owner 2026-12-23: every rubric its own narrator: long explainers (Get New Infos / Naučíme sa) Iapetus, long stories (nowMation / Príbehobox) Enceladus
+          if [ "$(python3 -c "import json;print(json.load(open('$FILE')).get('brand'))")" = "gni" ]; then V=Iapetus; else V=Enceladus; fi
+          export GVOICE_EN=en-US-Chirp3-HD-$V GVOICE_SK=sk-SK-Chirp3-HD-$V
           python3 longform.py "$FILE" out --langs "${{ github.event.inputs.langs || 'en,sk' }}"
           echo "SLUG=$(python3 -c "import json;print(json.load(open('$FILE'))['slug'])")" >> $GITHUB_ENV
           echo "BRAND=$(python3 -c "import json;print(json.load(open('$FILE')).get('brand','gni'))")" >> $GITHUB_ENV
