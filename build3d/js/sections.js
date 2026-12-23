@@ -185,9 +185,9 @@ export function wallSection() {
   lay('lintel', D('LINTEL · bearing ≥ 125 mm', 'PREKLAD · uloženie ≥ 125 mm'), g => { for (let j = 0; j < 4; j++) { box(op[1] - op[0] + 0.25, 0.238, 0.07, M.lintel, (op[0] + op[1]) / 2, 0.015 + 8 * 0.25 - 0.13, -0.14 + j * 0.093, g); } });
   // ring beam only over the left part, so the cage and the honeycomb of the top course stay visible on the right
   lay('ringstrip', D('INSULATION STRIP', 'PÁS IZOLÁCIE'), g => box(0.75, 0.25, 0.1, M.eps, -0.75, top + 0.125, 0.14, g));
-  lay('cage', D('REBAR CAGE', 'VÝSTUŽ VENČEKA'), g => { for (const [y, z] of [[0.05, -0.1], [0.05, 0.05], [0.2, -0.1], [0.2, 0.05]]) { const r = cyl(0.007, 0.007, 1.7, M.rebar, 8); r.rotation.z = Math.PI / 2; r.position.set(-0.27, top + y, z); g.add(r); }
+  lay('cage', D('REBAR CAGE', 'VÝSTUŽ VENCA'), g => { for (const [y, z] of [[0.05, -0.1], [0.05, 0.05], [0.2, -0.1], [0.2, 0.05]]) { const r = cyl(0.007, 0.007, 1.7, M.rebar, 8); r.rotation.z = Math.PI / 2; r.position.set(-0.27, top + y, z); g.add(r); }
     for (let x = -1.05; x < 0.55; x += 0.2) { box(0.01, 0.18, 0.01, M.rebar, x, top + 0.125, -0.1, g); box(0.01, 0.18, 0.01, M.rebar, x, top + 0.125, 0.05, g); box(0.01, 0.01, 0.16, M.rebar, x, top + 0.05, -0.025, g); box(0.01, 0.01, 0.16, M.rebar, x, top + 0.2, -0.025, g); } });
-  lay('ring', D('RING BEAM · REINFORCED CONCRETE', 'VENČEK · ŽELEZOBETÓN'), g => box(1.0, 0.25, 0.28, M.concrete, -0.62, top + 0.125, -0.05, g));
+  lay('ring', D('RING BEAM · REINFORCED CONCRETE', 'VENIEC · ŽELEZOBETÓN'), g => box(1.0, 0.25, 0.28, M.concrete, -0.62, top + 0.125, -0.05, g));
   const anchors = { mortar: new THREE.Vector3(1.0, 0.008, 0.19), blocks: new THREE.Vector3(0.95, 1.0, 0.19), lintel: new THREE.Vector3(0.15, 1.9, 0.19), ringstrip: new THREE.Vector3(-0.6, top + 0.2, 0.19),
     cage: new THREE.Vector3(0.35, top + 0.2, 0.05), ring: new THREE.Vector3(-0.25, top + 0.15, 0.09) };
   for (const l of L) l.anchor = anchors[l.id];

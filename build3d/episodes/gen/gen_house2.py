@@ -150,9 +150,9 @@ LONG = [
  "200–250 mm", "200–250 mm"),
 # ---------------- CH4 RING BEAM AND CEILING
 ("ch4", "On top of the walls comes a part few people outside the trade have heard of: the ring beam.",
- "Na vrch stien príde časť, o ktorej mimo stavbárov počul málokto: venček.",
+ "Na vrch stien príde časť, o ktorej mimo stavbárov počul málokto: veniec.",
  "Top of the walls: U-shaped edge blocks/forms set along all walls, a glowing outline traces a closed loop around the whole house. Camera: drone orbit above the walls.",
- "RING BEAM", "VENČEK"),
+ "RING BEAM", "VENIEC"),
 ("ch4", "It's a band of reinforced concrete that runs around the whole house, like a belt.",
  "Je to pás zo železobetónu, ktorý obieha celý dom dookola ako opasok.",
  "Cutaway of the ring beam: longitudinal rebars tied with stirrups (the exact number is not stated), concrete flows in around them. Camera: slow push along the beam.",
@@ -162,7 +162,7 @@ LONG = [
  "Two simple demos side by side: a press pushes down on a block stack (it holds), then side forces pull the stack apart at the joints (it separates). Camera: medium side.",
  "", ""),
 ("ch4", "The ring beam ties the walls together, passes the forces from the roof into the walls, and helps prevent cracks when the ground settles unevenly.",
- "Venček zviaže steny dokopy, prenesie sily od strechy do stien a pomáha predísť trhlinám, keď zem sadá nerovnomerne.",
+ "Veniec zviaže steny dokopy, prenesie sily od strechy do stien a pomáha predísť trhlinám, keď zem sadá nerovnomerne.",
  "Animation: without the beam, roof push arrows spread the walls outward and a crack opens; with the glowing beam, the walls stay locked. Camera: 3/4 wide, then compare cut.",
  "TIES · CARRIES · PREVENTS CRACKS", "SPÁJA · PRENÁŠA · CHRÁNI PRED TRHLINAMI"),
 ("ch4", "But concrete lets heat through much more easily than the clay blocks, so a strip of insulation is set on its outer side.",
@@ -182,7 +182,7 @@ LONG = [
  "Calendar pages flip to day 14 over the props; then every second prop is removed, then the rest. Camera: room-level wide, time-lapse light.",
  "≈ 14 DAYS", "≈ 14 DNÍ"),
 ("ch4", "Upstairs, it all repeats: walls, lintels and one more ring beam under the roof.",
- "Na poschodí sa to zopakuje: steny, preklady a pod strechou ďalší venček.",
+ "Na poschodí sa to zopakuje: steny, preklady a pod strechou ďalší veniec.",
  "Time-lapse: upper floor walls rise block by block, lintels drop in, the top ring beam glows. Camera: fixed 3/4 wide.",
  "", ""),
 # ---------------- MID SUBSCRIBE
@@ -192,7 +192,7 @@ LONG = [
  "SUBSCRIBE", "ODBERAŤ"),
 # ---------------- CH5 ROOF
 ("ch5", "The roof starts with the timber truss: the rafters rest on a wall plate anchored to the top ring beam.",
- "Strecha začína krovom: krokvy ležia na pomúrnici, ktorá je ukotvená do venčeka.",
+ "Strecha začína krovom: krokvy ležia na pomúrnici, ktorá je ukotvená do venca.",
  "Close-up: threaded anchor bolts sticking out of the ring beam; a timber wall plate is dropped on and nutted down; rafters are placed and nailed one by one up to the ridge. Camera: low macro on the bolt, then wide time-lapse of the truss.",
  "WALL PLATE · RAFTERS", "POMÚRNICA · KROKVY"),
 ("ch5", "Now the roof layers, from the inside out. And the order matters.",
@@ -370,7 +370,7 @@ CHAPTERS = {
  "ch1": ("1 Plot and foundations", "1 Pozemok a základy"),
  "ch2": ("2 Waterproofing, radon and XPS", "2 Hydroizolácia, radón a XPS"),
  "ch3": ("3 Walls", "3 Steny"),
- "ch4": ("4 Ring beam and ceiling", "4 Venček a strop"),
+ "ch4": ("4 Ring beam and ceiling", "4 Veniec a strop"),
  "ch5": ("5 Roof layers", "5 Vrstvy strechy"),
  "ch6": ("6 Windows and installations", "6 Okná a rozvody"),
  "ch7": ("7 Floors", "7 Podlahy"),
@@ -396,9 +396,9 @@ SHORT = [
  "A board with a 15–20 cm dimension is pressed on the wall, adhesive frame visible behind it, a dowel driven in. Counter 3/6. Camera: macro then wide.",
  "3 · 15–20 cm", "3 · 15–20 cm"),
 ("4", "And one you'd never guess: on the outside of the concrete ring beam, because concrete leaks heat.",
- "A jedno by si nečakal: zvonka na betónovom venčeku, lebo betón púšťa teplo.",
+ "A jedno by si nečakal: zvonka na betónovom venci, lebo betón púšťa teplo.",
  "TURN beat (≈ 18 s): thermal-camera view of the top of the wall, a bright red stripe = ring beam; an insulation strip slides in and the stripe disappears. Counter 4/6. SFX whoosh. Camera: snap zoom.",
- "4 · RING BEAM", "4 · VENČEK"),
+ "4 · RING BEAM", "4 · VENIEC"),
 ("5", "In the roof, between and under the rafters.",
  "V streche, medzi krokvami aj pod nimi.",
  "Roof section: wool batts pushed between rafters, a second layer under them. Counter 5/6. Camera: section tilt.",
@@ -498,6 +498,6 @@ for row,nw in zip(LONG,NEW):
     if nw is None: continue
     _L.append((row[0],nw[0],nw[1])+tuple(row[3:]))
 LONG[:]=_L
-SHORT[4]=(SHORT[4][0],"The one you'd never guess: outside the concrete ring beam, because concrete leaks heat.","A jedno by si nečakal: zvonka na venčeku, lebo betón púšťa teplo.")+SHORT[4][3:]
+SHORT[4]=(SHORT[4][0],"The one you'd never guess: outside the concrete ring beam, because concrete leaks heat.","A jedno by si nečakal: zvonka na venci, lebo betón púšťa teplo.")+SHORT[4][3:]
 SHORT[7]=(SHORT[7][0],"Without the foil on the warm side, steam soaks the roof insulation, and in winter it can freeze.","Bez fólie na teplej strane para navlhčí izoláciu v streche a v zime môže zamrznúť.")+SHORT[7][3:]
 main()

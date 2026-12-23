@@ -218,7 +218,7 @@ export function facadeDemo() {
   const fcams = { 'thermal-ring': { pos: [0.0, 2.75, 5.4], look: [0.0, 2.45, 0.0], fov: 42 }, 'thermal-plinth': { pos: [0.0, 1.05, 5.4], look: [0.0, 0.95, 0.0], fov: 42 } };
   return { root, cam: fcam, camFor: (m) => fcams[m] || fcam, focusAt: [0, 1.7, 0.2], bloom: true,
     anchors: { ring: new THREE.Vector3(2.0, 3.08, 0.16), plinth: new THREE.Vector3(2.0, 0.15, 0.16), dowel: new THREE.Vector3(1.75, 3.0, 0.16), edge: new THREE.Vector3(0.75, 2.35, 0.16) },
-    labels: [{ id: 'ring', text: D('RING BEAM', 'VENČEK') }, { id: 'plinth', text: D('WALL BASE', 'PÄTA STENY') }, { id: 'dowel', text: D('DOWELS', 'KOTVY') }, { id: 'edge', text: D('COLD EDGE', 'STUDENÝ OKRAJ') }],
+    labels: [{ id: 'ring', text: D('RING BEAM', 'VENIEC') }, { id: 'plinth', text: D('WALL BASE', 'PÄTA STENY') }, { id: 'dowel', text: D('DOWELS', 'KOTVY') }, { id: 'edge', text: D('COLD EDGE', 'STUDENÝ OKRAJ') }],
     update(t, o = {}) {
       const mode = o.mode || 'leopard', lt = o.lt ?? 0; const thermal = mode.startsWith('thermal');
       wall.material = thermal ? tm : M.render; win.visible = true; spots.visible = mode === 'leopard'; spotM.opacity = 0.9 * clamp01((lt - 0.5) / 1.5);

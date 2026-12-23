@@ -11,7 +11,7 @@
  },
  "description": {
   "en": "Where is the insulation in a house? In six places, and one hides on the outside of the concrete ring beam. Typical modern masonry house.\n\nSources:\n- estav.cz – Pozední železobetonový věnec: https://www.estav.cz/cz/10863.pozedni-zelezobetonovy-venec-k-cemu-slouzi-a-jaky-mel-vyvoj-na-co-si-dat-pozor\n- estav.cz – Tepelně technické problémy podkroví: https://www.estav.cz/cz/1369.tepelne-technicke-problemy-podkrovi\n- Sika – Thermocoat príručka (ETICS, SK): https://svk.sika.com/content/dam/dms/sk01/o/Sika_SK_priruckaA5_Thermocoat.pdf\n- kb.pl – XPS na fundamenty: https://kb.pl/aktualnosci/budowa-domu/styropian-xps-na-fundamenty/\n\n#shorts #construction #insulation",
-  "sk": "Kde všade je v dome izolácia? Na šiestich miestach a jedno z nich je schované zvonka na betónovom venčeku. Bežný moderný murovaný dom.\n\nZdroje:\n- estav.cz – Pozední železobetonový věnec: https://www.estav.cz/cz/10863.pozedni-zelezobetonovy-venec-k-cemu-slouzi-a-jaky-mel-vyvoj-na-co-si-dat-pozor\n- estav.cz – Tepelně technické problémy podkroví: https://www.estav.cz/cz/1369.tepelne-technicke-problemy-podkrovi\n- Sika – Thermocoat príručka (ETICS, SK): https://svk.sika.com/content/dam/dms/sk01/o/Sika_SK_priruckaA5_Thermocoat.pdf\n- kb.pl – XPS na fundamenty: https://kb.pl/aktualnosci/budowa-domu/styropian-xps-na-fundamenty/\n\n#shorts #stavba #zateplenie"
+  "sk": "Kde všade je v dome izolácia? Na šiestich miestach a jedno z nich je schované zvonka na betónovom venci. Bežný moderný murovaný dom.\n\nZdroje:\n- estav.cz – Pozední železobetonový věnec: https://www.estav.cz/cz/10863.pozedni-zelezobetonovy-venec-k-cemu-slouzi-a-jaky-mel-vyvoj-na-co-si-dat-pozor\n- estav.cz – Tepelně technické problémy podkroví: https://www.estav.cz/cz/1369.tepelne-technicke-problemy-podkrovi\n- Sika – Thermocoat príručka (ETICS, SK): https://svk.sika.com/content/dam/dms/sk01/o/Sika_SK_priruckaA5_Thermocoat.pdf\n- kb.pl – XPS na fundamenty: https://kb.pl/aktualnosci/budowa-domu/styropian-xps-na-fundamenty/\n\n#shorts #stavba #zateplenie"
  },
  "hashtags": {
   "en": "#construction #housebuilding #insulation #howitsmade #engineering",
@@ -44,7 +44,7 @@
   },
   "ring": {
    "en": "RING BEAM",
-   "sk": "VENČEK"
+   "sk": "VENIEC"
   },
   "roof": {
    "en": "ROOF",
@@ -104,11 +104,11 @@
    "at": 18.0,
    "text": {
     "en": "The one you'd never guess: outside the concrete ring beam, because concrete leaks heat.",
-    "sk": "A jedno by si nečakal: zvonka na venčeku, lebo betón púšťa teplo."
+    "sk": "A jedno by si nečakal: zvonka na venci, lebo betón púšťa teplo."
    },
    "tag": {
     "en": "4 · RING BEAM",
-    "sk": "4 · VENČEK"
+    "sk": "4 · VENIEC"
    }
   },
   {

@@ -222,7 +222,7 @@ def build_long():
               hashtags=D(' '.join(E_['youtube_hashtags_8']), ' '.join(S_['youtube_hashtags_8'])), thumb_text=D('BEHIND THE|PLASTER', 'ČO JE POD|OMIETKOU'),
               question=D(E_['comment_question_long'], S_['comment_question_long']), thumb_at=round(rows[-1]['t'] - 2, 1),
               chapters=chapters, subscribe=dict(beat=sub, offset=0.4), beats=beats, shots=shots,
-              labelText={'membrane': D('WATERPROOFING · RADON', 'HYDROIZOLÁCIA · RADÓN'), 'xps': D('XPS', 'XPS'), 'ring': D('RING BEAM', 'VENČEK'),
+              labelText={'membrane': D('WATERPROOFING · RADON', 'HYDROIZOLÁCIA · RADÓN'), 'xps': D('XPS', 'XPS'), 'ring': D('RING BEAM', 'VENIEC'),
                          'floor': D('FLOOR LAYERS', 'VRSTVY PODLAHY'), 'etics': D('FACADE INSULATION', 'ZATEPLENIE'), 'roof': D('ROOF LAYERS', 'VRSTVY STRECHY'),
                          'gravel': D('GRAVEL', 'ŠTRK'), 'slab': D('CONCRETE SLAB', 'ZÁKLADOVÁ DOSKA'), 'blocks': D('CLAY BLOCKS', 'TEHLY'),
                          'plaster': D('PLASTER', 'OMIETKA'), 'plasterboard': D('VAPOUR-TIGHT INSIDE', 'ZVNÚTRA TESNE'), 'diffusion': D('OPEN OUTSIDE', 'ZVONKA OTVORENE'),
@@ -252,7 +252,7 @@ def build_short():
               title=D(E_['title_short'], S_['title_short']), description=D(E_['description_short'], S_['description_short']),
               hashtags=D(' '.join(E_['youtube_hashtags_8'][:5]), ' '.join(S_['youtube_hashtags_8'][:5])), thumb_text=D(E_['cover_text_short'], S_['cover_text_short']),
               question=D(E_['comment_question_short'], S_['comment_question_short']), hook=D(E_['cover_text_short'], S_['cover_text_short']),
-              labelText={'xps': D('XPS', 'XPS'), 'floor': D('FLOOR', 'PODLAHA'), 'etics': D('FACADE', 'FASÁDA'), 'ring': D('RING BEAM', 'VENČEK'), 'roof': D('ROOF', 'STRECHA'), 'window': D('WINDOWS', 'OKNÁ')},
+              labelText={'xps': D('XPS', 'XPS'), 'floor': D('FLOOR', 'PODLAHA'), 'etics': D('FACADE', 'FASÁDA'), 'ring': D('RING BEAM', 'VENIEC'), 'roof': D('ROOF', 'STRECHA'), 'window': D('WINDOWS', 'OKNÁ')},
               beats=beats, shots=shots)
     json.dump(ep, open(os.path.join(HERE, 'house_steps_short.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     print(f'short: {len(beats)} beats, {ep["video_seconds"]} s')

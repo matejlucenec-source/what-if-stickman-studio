@@ -81,16 +81,26 @@ def say(text, lang):
     return text
 
 
-def voice_track(ep, lang, tmp, preview):
+def beat_voice(b, i, lang, tmp, preview, vdir=None):
+    """(pcm, [(start, end, word)]) of one beat; captions keep the written words. vdir = the clips voicefirst.py made (same audio
+    the 3D shots were timed to: TTS is not deterministic, so it must never be generated twice)"""
+    if vdir and os.path.exists(os.path.join(vdir, lang, f'v{i}.npy')):
+        pcm = np.load(os.path.join(vdir, lang, f'v{i}.npy')); wb = [tuple(x) for x in json.load(open(os.path.join(vdir, lang, f'v{i}.json'), encoding='utf-8'))['words']]
+        return pcm, wb
+    spoken = (b.get('say') or b.get('tts') or {}).get(lang) or say(b['text'][lang], lang)
+    pcm, wb = E.voice(spoken, lang, os.path.join(tmp, f'v{i}.mp3'), preview)
+    cw = b['text'][lang].split()
+    if spoken != b['text'][lang] and wb and len(wb) != len(cw):          # captions keep the written words, timed proportionally on the spoken ones
+        ns, nc = len(wb), len(cw); wb = [(wb[j * ns // nc][0], wb[min(ns - 1, (j + 1) * ns // nc - 1)][1], cw[j]) for j in range(nc)]
+    if spoken != b['text'][lang] and len(wb) == len(cw):                 # captions show the written words, timed by the spoken ones
+        wb = [(a, e, w) for (a, e, _), w in zip(wb, cw)]
+    return pcm, wb
+
+
+def voice_track(ep, lang, tmp, preview, vdir=None):
     beats = ep['beats']; starts, pcms, words = [], [], []; t_free = 0.0
     for i, b in enumerate(beats):
-        spoken = (b.get('say') or b.get('tts') or {}).get(lang) or say(b['text'][lang], lang)
-        pcm, wb = E.voice(spoken, lang, os.path.join(tmp, f'v{i}.mp3'), preview)
-        cw = b['text'][lang].split()
-        if spoken != b['text'][lang] and wb and len(wb) != len(cw):          # captions keep the written words, timed proportionally on the spoken ones
-            ns, nc = len(wb), len(cw); wb = [(wb[j * ns // nc][0], wb[min(ns - 1, (j + 1) * ns // nc - 1)][1], cw[j]) for j in range(nc)]
-        if spoken != b['text'][lang] and len(wb) == len(b['text'][lang].split()):      # captions show the written words, timed by the spoken ones
-            wb = [(a, e, w) for (a, e, _), w in zip(wb, b['text'][lang].split())]
+        pcm, wb = beat_voice(b, i, lang, tmp, preview, vdir)
         d = len(pcm) / SR if not preview else (wb[-1][1] if wb else 1)
         if preview and wb and i + 1 < len(beats):                         # preview only: fake timings squeezed into the beat's slot
             slot = beats[i + 1]['at'] - b['at'] - .25
@@ -112,7 +122,19 @@ def voice_track(ep, lang, tmp, preview):
     return starts + [end_start], pcms + [epcm], words, total
 
 
-def mix_audio(ep, starts, pcms, total, path):
+def chapter_sting():
+    """chapter transition sound: a soft filtered-noise riser into a warm low hit + a quiet bell chord (own synth, no samples)"""
+    x = np.arange(int(1.0 * SR)) / SR; rng = np.random.default_rng(7); n = rng.standard_normal(len(x))
+    f = np.fft.rfftfreq(len(n), 1 / SR); n = np.fft.irfft(np.fft.rfft(n) * np.exp(-((f - 1400) / 1100) ** 2), len(n))
+    rise = n / (np.abs(n).max() + 1e-9) * (x / x[-1]) ** 2.2 * 0.22
+    y = np.arange(int(2.2 * SR)) / SR
+    hit = np.sin(2 * np.pi * (70 - 25 * y) * y) * np.exp(-y * 6) * 0.45
+    bell = sum(np.sin(2 * np.pi * fr * y) * g for fr, g in ((523.25, .5), (659.25, .35), (783.99, .3), (1046.5, .15))) * np.exp(-y * 2.2) * 0.16
+    out = np.zeros(len(x) + len(y), np.float32); out[:len(x)] += rise; out[len(x):] += hit + bell
+    return out, len(x) / SR           # (sound, time of the hit inside it)
+
+
+def mix_audio(ep, starts, pcms, total, path, chs=None):
     n = int(total * SR) + SR; vt = np.zeros(n, np.float32)
     for st, pcm in zip(starts, pcms):
         a = int(st * SR); vt[a:a + len(pcm)] += pcm[:max(0, n - a)]
@@ -120,12 +142,20 @@ def mix_audio(ep, starts, pcms, total, path):
     def add(name, at, g=1.0):
         s_ = WF.sfx(name); a = int(max(0, at) * SR); fx[a:a + len(s_)] += g * s_[:max(0, n - a)]
     add('thud', 0.0, .8)                                           # sound hit on frame 0
-    for s in ep['shots'][1:]: add('whoosh', s['t0'] - .12, .55)  # a sound on every cut
+    if ep.get('format') == 'long':                                 # long: the cuts inside a chapter dissolve quietly, the chapters get the sting
+        st_, hit_ = chapter_sting()
+        for k, (ct, _) in enumerate(chs or []):
+            if k == 0: continue
+            a = int(max(0, ct + .35 - hit_) * SR); fx[a:a + len(st_)] += st_[:max(0, n - a)]
+    else:
+        for s in ep['shots'][1:]: add('whoosh', s['t0'] - .12, .55)  # Short: a sound on every cut
     for name, at in ep.get('sfx_at', []): add(name, at, .8)
     env = np.convolve(np.abs(vt), np.ones(int(.25 * SR)) / int(.25 * SR), 'same'); env = np.clip(env / max(1e-6, env.max()) * 4, 0, 1)
     mus = music(total + 1, ep.get('mood', 'warm'), sum(map(ord, ep['slug'])), root=os.path.join(NOW, 'music'))[:n]; mus = np.pad(mus, (0, n - len(mus)))
     mix = (vt + mus * (0.24 - 0.16 * env) + fx * 0.8)[:int(total * SR)]
     fade = int(.6 * SR); mix[-fade:] *= np.linspace(1, 0, fade)
+    peak = np.abs(mix).max()
+    if peak > .98: mix *= .98 / peak
     mix.astype(np.float32).tofile(path)
 
 
@@ -134,9 +164,9 @@ def frame_files(framesdir):
     return {int(re.findall(r'f_(\d+)', os.path.basename(f))[0]): f for f in fs}
 
 
-def render_lang(ep, lang, framesdir, outdir, preview, fps_r, fps_o):
+def render_lang(ep, lang, framesdir, outdir, preview, fps_r, fps_o, vdir=None):
     slug = ep['slug']; tmp = os.path.join(outdir, f'tmp_{lang}'); os.makedirs(tmp, exist_ok=True)
-    starts, pcms, words, total = voice_track(ep, lang, tmp, preview)
+    starts, pcms, words, total = voice_track(ep, lang, tmp, preview, vdir)
     print(f'{lang}: {total:.1f}s', flush=True)
     wav = os.path.join(tmp, 'mix.f32'); mix_audio(ep, starts, pcms, total, wav)
     files = frame_files(framesdir); kmax = max(files)
@@ -238,7 +268,7 @@ def chapter_times(ep, starts):
     """[(seconds, title)] from ep['chapters'] = [{beat: i, title: {en, sk}}]; the first chapter is always 0:00 (YouTube rule)"""
     out = []
     for i, c in enumerate(ep.get('chapters', [])):
-        out.append((0.0 if i == 0 else starts[min(c['beat'], len(starts) - 1)], c['title']))
+        out.append((0.0 if i == 0 else c.get('at', starts[min(c['beat'], len(starts) - 1)]), c['title']))
     return out
 
 
@@ -298,14 +328,14 @@ def draw_labels(img, labs, ow, oh, s, lang, ltext, long=True):
     img.alpha_composite(ov)
 
 
-def render_long(ep, lang, framesdir, outdir, preview, fps_r, fps_o):
+def render_long(ep, lang, framesdir, outdir, preview, fps_r, fps_o, vdir=None):
     slug = ep['slug']; tmp = os.path.join(outdir, f'tmp_{lang}'); os.makedirs(tmp, exist_ok=True)
-    starts, pcms, words, total = voice_track(ep, lang, tmp, preview)
+    starts, pcms, words, total = voice_track(ep, lang, tmp, preview, vdir)
     print(f'{lang}: long {total:.1f}s', flush=True)
     sub = ep.get('subscribe'); sub_t = starts[sub['beat']] + sub.get('offset', 0.3) if sub else None
     if sub_t is not None: ep = dict(ep, sfx_at=list(ep.get('sfx_at', [])) + [['pop', sub_t + .9], ['ding', sub_t + 1.0]])
     chs = chapter_times(ep, starts)
-    wav = os.path.join(tmp, 'mix.f32'); mix_audio(ep, starts, pcms, total, wav)
+    wav = os.path.join(tmp, 'mix.f32'); mix_audio(ep, starts, pcms, total, wav, chs)
     files = frame_files(framesdir); kmax = max(files)
     first = Image.open(files[min(files)]); ow, oh = (first.size if preview else (LW, LH)); s = ow / LW
     allw = [w for grp in words for w in grp]; phs = []
@@ -328,13 +358,7 @@ def render_long(ep, lang, framesdir, outdir, preview, fps_r, fps_o):
                 pill(ov, 60 * s, 56 * s, tw + 60 * s, sz * 1.7, a); d = ImageDraw.Draw(ov)
                 d.rounded_rectangle([60 * s, 56 * s, 70 * s, 56 * s + sz * 1.7], 4 * s, fill=(*acc, int(255 * a)))
                 d.text((95 * s, 56 * s + sz * .85), lab, font=font(sz), fill=(255, 255, 255, int(255 * a)), anchor='lm')
-        # chapter card
-        for k, (ct, ti) in enumerate(chs):
-            if k > 0 and ct <= t < ct + 2.8:
-                lt = t - ct; a = ease(lt / .3) * (1 - ease((lt - 2.4) / .4))
-                band = Image.new('RGBA', img.size, (0, 0, 0, 0)); bd = ImageDraw.Draw(band); bd.rectangle([0, oh * .36, ow, oh * .64], fill=(12, 14, 18, int(170 * a))); img.alpha_composite(band)
-                items.append((*centered(f'{CHAP[lang]} {k}', 40 * s, ow / 2, oh * .39, s), f'{CHAP[lang]} {k}', 40 * s, acc, a))
-                items.append((*centered(ti[lang].upper(), 88 * s, ow / 2, oh * .45, s), ti[lang].upper(), 88 * s, (255, 255, 255), a))
+        # chapter card: drawn by chapter_card() before draw() (it blurs the picture under it)
         # mid-video subscribe gag (the channel's own look): a red button pops in, gets pressed, the bell rings
         if sub_t is not None and sub_t <= t < sub_t + 3.0:
             lt = t - sub_t; a = ease(lt / .25) * (1 - ease((lt - 2.6) / .4)); press = 1 - .08 * max(0, 1 - abs(lt - .95) / .15)
@@ -367,6 +391,40 @@ def render_long(ep, lang, framesdir, outdir, preview, fps_r, fps_o):
         img.alpha_composite(ov); shadow_text(img, items, s)
         return img
 
+    P = ep.get('chapter_pause', 2.8); NCH = len(chs)
+
+    def chapter_card(img, t):
+        """chapter transition (owner, 2026-12-23: "ide sa z jednej kapitoly do ďalšej bez pauzy, vyzerá to amatérsky"): the picture blurs and
+        darkens, the cut to the new chapter's shot happens under it, 'KAPITOLA 4 / 10' + the title slide in with a growing accent line and the
+        chapter dots, then everything clears just before the first sentence of the new chapter"""
+        for k, (ct, ti) in enumerate(chs):
+            if k == 0 or not (ct - .45 <= t < ct + P): continue
+            lt = t - ct; b_ = ease((lt + .45) / .45) * (1 - ease((lt - (P - .75)) / .6))
+            if b_ <= 0: continue
+            bl = img.filter(ImageFilter.GaussianBlur(16 * s * b_)); dk = Image.new('RGBA', img.size, (8, 10, 14, int(165 * b_)))
+            bl.alpha_composite(dk); img.paste(bl)
+            items = []; ov = Image.new('RGBA', img.size, (0, 0, 0, 0)); d = ImageDraw.Draw(ov)
+            ta = ease((lt - .05) / .35) * (1 - ease((lt - (P - .75)) / .5))
+            kick = f'{CHAP[lang]} {k} / {NCH - 1}'; ks = 38 * s
+            items.append((*centered(kick, ks, ow / 2, oh * .335 - 14 * s * (1 - ease((lt - .05) / .4)), s), kick, ks, acc, ta))
+            title = ti[lang].upper(); ts = 92 * s
+            while font(ts).getlength(title) > ow * .84 and ts > 40 * s: ts -= 2 * s
+            ya = ease((lt - .2) / .5); tw = font(ts).getlength(title)
+            items.append((*centered(title, ts, ow / 2, oh * .40 + 40 * s * (1 - ya), s), title, ts, (255, 255, 255), ta * ya))
+            lw = tw * ease((lt - .45) / .6); ly = oh * .40 + ts * 1.32
+            if lw > 1: d.rounded_rectangle([ow / 2 - lw / 2, ly, ow / 2 + lw / 2, ly + 8 * s], 4 * s, fill=(*acc, int(255 * ta)))
+            n_ = NCH - 1; gap_ = 46 * s; x0 = ow / 2 - gap_ * (n_ - 1) / 2; dy = oh * .66
+            for j in range(1, NCH):
+                cx = x0 + gap_ * (j - 1); da = ta * ease((lt - .3 - .04 * j) / .3)
+                if j < k: d.ellipse([cx - 8 * s, dy - 8 * s, cx + 8 * s, dy + 8 * s], fill=(*acc, int(230 * da)))
+                elif j == k:
+                    r_ = (11 + 3 * math.sin(lt * 6)) * s; d.ellipse([cx - r_, dy - r_, cx + r_, dy + r_], fill=(*acc, int(255 * da)))
+                else: d.ellipse([cx - 7 * s, dy - 7 * s, cx + 7 * s, dy + 7 * s], outline=(255, 255, 255, int(150 * da)), width=max(1, int(2 * s)))
+            img.alpha_composite(ov); shadow_text(img, items, s, blur=14, sh_a=190)
+        return img
+
+    cuts = [x['t0'] for x in ep['shots'][1:] if all(abs(x['t0'] - ct) > .05 for ct, _ in chs)]   # in-chapter cuts dissolve (0.35 s)
+
     out = os.path.join(outdir, f'{slug}_{lang}.mp4')
     ff = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{ow}x{oh}', '-r', str(fps_o), '-i', '-',
                            '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', wav, '-c:v', 'libx264', '-preset', 'veryfast' if preview else 'slow', '-crf', '18', '-tune', 'animation',
@@ -378,7 +436,13 @@ def render_long(ep, lang, framesdir, outdir, preview, fps_r, fps_o):
         labs = json.load(open(js)) if os.path.exists(js) else []
         return (im if im.size == (ow, oh) else im.resize((ow, oh), Image.LANCZOS)), labs
     for k in range(int(total * fps_o)):
-        t = k / fps_o; im, labs = base(t); ff.stdin.write(draw(im, t, labs).convert('RGB').tobytes())
+        t = k / fps_o; im, labs = base(t)
+        c0 = next((c for c in cuts if c <= t < c + .35), None)
+        if c0 is not None:                                                   # dissolve from the last frame of the previous shot
+            prev, _ = base(c0 - 1.5 / fps_r); im = Image.blend(prev, im, ease((t - c0) / .35))
+        if any(ct - .45 <= t < ct + P - .3 for ct, _ in chs[1:]): labs = []     # no 3D labels on top of the chapter card
+        im = chapter_card(im, t)
+        ff.stdin.write(draw(im, t, labs).convert('RGB').tobytes())
     ff.stdin.close(); ff.wait()
     if ff.returncode: sys.exit('ffmpeg failed')
     # YouTube thumbnail 1280x720: a strong frame + 2 lines of big text (thumb_text, '|' = line break)
@@ -399,9 +463,12 @@ def main():
     ap = argparse.ArgumentParser(); ap.add_argument('episode'); ap.add_argument('frames'); ap.add_argument('out')
     ap.add_argument('--langs', default='en,sk'); ap.add_argument('--preview', action='store_true')
     ap.add_argument('--fps', type=float, default=30, help='fps the frames were rendered at'); ap.add_argument('--out-fps', type=float, default=None)
-    a = ap.parse_args(); ep = json.load(open(a.episode, encoding='utf-8')); os.makedirs(a.out, exist_ok=True)
+    ap.add_argument('--voice', default=None, help='voicefirst.py output dir (its episode.json + voice clips)')
+    a = ap.parse_args(); os.makedirs(a.out, exist_ok=True)
+    vdir = os.path.join(a.voice, 'voice') if a.voice else None
+    ep = json.load(open(os.path.join(a.voice, 'episode.json') if a.voice else a.episode, encoding='utf-8'))
     for lang in a.langs.split(','):
-        (render_long if ep.get('format') == 'long' else render_lang)(ep, lang, a.frames, a.out, a.preview, a.fps, a.out_fps or a.fps)
+        (render_long if ep.get('format') == 'long' else render_lang)(ep, lang, a.frames, a.out, a.preview, a.fps, a.out_fps or a.fps, vdir)
 
 
 if __name__ == '__main__':

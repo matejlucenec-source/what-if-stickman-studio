@@ -8,26 +8,61 @@ on:
       episode: {description: "episode JSON", required: false, default: "build3d/episodes/houses_1975_2025.json"}
       send: {description: "yes = send to Telegram", required: false, default: "yes"}
       langs: {description: "languages", required: false, default: "en,sk"}
+      voice_only: {description: "yes = only voice + pronunciation check (no frames)", required: false, default: "no"}
 concurrency: build3d-${{ inputs.episode }}   # different episodes render in parallel
 permissions:
   contents: write
 jobs:
   plan:
+    # voice first (owner, 2026-12-23): every sentence is voiced once here, the episode is re-timed so each shot lasts until its sentence
+    # (in the longer language) has ended, the long video gets a pause + card between chapters; frames and make use exactly this
     runs-on: ubuntu-latest
+    timeout-minutes: 90
     outputs: {parts: "${{ steps.p.outputs.parts }}", n: "${{ steps.p.outputs.n }}", fps: "${{ steps.p.outputs.fps }}", long: "${{ steps.p.outputs.long }}"}
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      GOOGLE_TTS_KEY: ${{ secrets.GOOGLE_TTS_KEY }}
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Install
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-montserrat libcairo2 >/dev/null
+          pip install -q cairocffi numpy scipy edge-tts faster-whisper pillow
+      - name: Cache speech recogniser (caption timing)
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: whisper-small-v1
+      - name: Voice every sentence, re-time the shots
+        run: python3 build3d/voicefirst.py "${{ inputs.episode }}" voiced --langs "${{ inputs.langs }}"
+      - name: Pronunciation check (Gemini listens to the Slovak clips)
+        run: |
+          python3 build3d/say_check.py voiced --lang sk || true
+          python3 build3d/say_check.py voiced --lang en || true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: voiced
+          path: voiced/
+          retention-days: 3
+      - uses: actions/upload-artifact@v4
+        with:
+          name: voiced-ep
+          path: voiced/episode.json
+          retention-days: 3
       - id: p
         run: |
           python3 - <<'PY'
           import json, os
-          ep = json.load(open('${{ inputs.episode }}')); long = ep.get('format') == 'long'
+          ep = json.load(open('voiced/episode.json')); long = ep.get('format') == 'long'
           n = int(ep.get('parts', 20 if long else 10)); fps = ep.get('fps', 24 if long else 30)   # long videos: 20 parallel parts
           with open(os.environ['GITHUB_OUTPUT'], 'a') as f:
               f.write(f'parts={json.dumps(list(range(n)))}\nn={n}\nfps={fps}\nlong={"yes" if long else "no"}\n')
           PY
   frames:
     needs: plan
+    if: inputs.voice_only != 'yes'
     runs-on: ubuntu-latest
     timeout-minutes: 300
     strategy:
@@ -44,14 +79,16 @@ jobs:
           npm ci --legacy-peer-deps
           npx playwright install --with-deps chromium
           sudo apt-get install -y -qq fonts-montserrat >/dev/null
+      - uses: actions/download-artifact@v4
+        with: { name: voiced-ep, path: voiced }
       - name: Render frames (part ${{ matrix.part }} of ${{ needs.plan.outputs.n }})
         working-directory: build3d
         run: |
           N=${{ needs.plan.outputs.n }}; FPS=${{ needs.plan.outputs.fps }}
-          SEC=$(python3 -c "import json;print(json.load(open('../${{ inputs.episode }}'))['video_seconds'])")
+          SEC=$(python3 -c "import json;print(json.load(open('../voiced/episode.json'))['video_seconds'])")
           FROM=$(python3 -c "print(round($SEC*${{ matrix.part }}/$N, 3))"); TO=$(python3 -c "print(round($SEC*(${{ matrix.part }}+1)/$N, 3))")
           echo "part ${{ matrix.part }}: $FROM s .. $TO s at $FPS fps"
-          node render.js "../${{ inputs.episode }}" ../frames --fps $FPS --from $FROM --to $TO
+          node render.js ../voiced/episode.json ../frames --fps $FPS --from $FROM --to $TO
       - uses: actions/upload-artifact@v4
         with:
           name: frames-${{ matrix.part }}
@@ -90,10 +127,12 @@ jobs:
           pattern: frames-*
           path: frames
           merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with: { name: voiced, path: voiced }
       - name: Voice, captions, music, encode
         run: |
           ls frames | wc -l
-          python3 build3d/make.py "${{ inputs.episode }}" frames out --langs "${{ inputs.langs }}" --fps ${{ needs.plan.outputs.fps }}
+          python3 build3d/make.py "${{ inputs.episode }}" frames out --voice voiced --langs "${{ inputs.langs }}" --fps ${{ needs.plan.outputs.fps }}
           SLUG=$(python3 -c "import json;print(json.load(open('${{ inputs.episode }}'))['slug'])"); echo "SLUG=$SLUG" >> $GITHUB_ENV
           for f in out/*.mp4; do ffmpeg -v error -y -i "$f" -vf "fps=1/4,scale=216:384,tile=6x2" -frames:v 1 "${f%.mp4}_sheet.jpg"; done
           ls -la out
