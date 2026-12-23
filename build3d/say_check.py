@@ -30,10 +30,25 @@ def beep():
     x = np.arange(int(.18 * SR)) / SR; return (np.sin(2 * np.pi * 880 * x) * .15 * np.hanning(len(x))).astype(np.float32)
 
 
+def models(key):
+    """text+audio models this key can use right now, newest flash first (fixed names went 404 when Google retired them)"""
+    try:
+        req = urllib.request.Request('https://generativelanguage.googleapis.com/v1beta/models?pageSize=200', headers={'x-goog-api-key': key})
+        ms = [m['name'].split('/')[-1] for m in json.load(urllib.request.urlopen(req, timeout=60)).get('models', [])
+              if 'generateContent' in m.get('supportedGenerationMethods', [])]
+        ms = [m for m in ms if m.startswith('gemini') and not re.search(r'tts|image|embed|live|audio|thinking-exp|robotics|computer', m)]
+        def rank(m):
+            v = re.findall(r'gemini-(\d+(?:\.\d+)?)', m); return (-(float(v[0]) if v else 0), 'flash' not in m, 'lite' in m, 'preview' in m or 'exp' in m, m)
+        ms = sorted(ms, key=rank); print('say_check models:', ', '.join(ms[:5]), flush=True)
+        return ms[:4] or ['gemini-2.5-flash']
+    except Exception as e:
+        print('say_check: model list failed', type(e).__name__, getattr(e, 'code', ''), flush=True); return ['gemini-2.5-flash', 'gemini-flash-latest']
+
+
 def ask(key, audio_mp3, text):
     body = {'contents': [{'parts': [{'text': text}, {'inline_data': {'mime_type': 'audio/mp3', 'data': base64.b64encode(audio_mp3).decode()}}]}],
             'generationConfig': {'temperature': 0, 'responseMimeType': 'application/json'}}
-    for model in ('gemini-2.5-flash', 'gemini-2.5-pro', 'gemini-2.0-flash'):
+    for model in models(key):
         for attempt in range(3):
             try:
                 req = urllib.request.Request(f'https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent', json.dumps(body).encode(),
