@@ -165,8 +165,8 @@ def build_long():
               chapters=chapters, subscribe=dict(beat=sub, offset=0.4), beats=beats, shots=shots,
               labelText={'membrane': D('WATERPROOFING · RADON', 'HYDROIZOLÁCIA · RADÓN'), 'xps': D('XPS', 'XPS'), 'ring': D('RING BEAM', 'VENČEK'),
                          'floor': D('FLOOR LAYERS', 'VRSTVY PODLAHY'), 'etics': D('FACADE INSULATION', 'ZATEPLENIE'), 'roof': D('ROOF LAYERS', 'VRSTVY STRECHY'),
-                         'gravel': D('GRAVEL', 'ŠTRK'), 'slab': D('CONCRETE SLAB', 'BETÓNOVÁ DOSKA'), 'blocks': D('CLAY BLOCKS', 'TEHLY'),
-                         'plaster': D('PLASTER', 'OMIETKA'), 'plasterboard': D('VAPOUR-TIGHT INSIDE', 'VNÚTRI TESNE'), 'diffusion': D('OPEN OUTSIDE', 'VONKU OTVORENE'),
+                         'gravel': D('GRAVEL', 'ŠTRK'), 'slab': D('CONCRETE SLAB', 'ZÁKLADOVÁ DOSKA'), 'blocks': D('CLAY BLOCKS', 'TEHLY'),
+                         'plaster': D('PLASTER', 'OMIETKA'), 'plasterboard': D('VAPOUR-TIGHT INSIDE', 'ZVNÚTRA TESNE'), 'diffusion': D('OPEN OUTSIDE', 'ZVONKA OTVORENE'),
                          'upperfloor': D('IMPACT-SOUND LAYER', 'KROČAJOVÁ IZOLÁCIA'), 'strip': D('FOUNDATION STRIP', 'ZÁKLADOVÝ PÁS')})
     json.dump(ep, open(os.path.join(HERE, 'house_steps_long.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     print(f'long: {len(beats)} beats, {ep["video_seconds"]} s, {len(chapters)} chapters, subscribe at scene {rows[sub]["n"]}; fallback shots for scenes {todo}')

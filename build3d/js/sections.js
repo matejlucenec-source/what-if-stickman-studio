@@ -107,9 +107,9 @@ export function roofSection() {
     { id: 'woolUnder', th: 0.06, m: M.wool, label: D('3 · INSULATION UNDER RAFTERS', '3 · IZOLÁCIA POD KROKVAMI') },
     { id: 'rafters', th: 0.2, label: D('3 · BETWEEN RAFTERS · ≈ 20 cm', '3 · MEDZI KROKVAMI · ≈ 20 cm'), build: rafters },
     { id: 'diffusion', th: 0.003, m: M.diffusion, label: D('4 · DIFFUSION MEMBRANE', '4 · DIFÚZNA FÓLIA') },
-    { id: 'counter', th: 0.05, label: D('5 · COUNTER-BATTENS · AIR GAP', '5 · KONTRALATY · MEDZERA'), build: counter },
+    { id: 'counter', th: 0.05, label: D('5 · COUNTER-BATTENS · AIR GAP', '5 · KONTRALATY · VZDUCHOVÁ MEDZERA'), build: counter },
     { id: 'battens', th: 0.03, label: D('6 · BATTENS', '6 · LATY'), build: battens },
-    { id: 'tiles', th: 0.045, label: D('6 · TILES', '6 · ŠKRIDLY'), build: tiles },
+    { id: 'tiles', th: 0.045, label: D('7 · TILES', '7 · ŠKRIDLY'), build: tiles },
   ], { x0: -0.8, x1: 0.9, along: 'y', base: 0, span0: -0.7, span1: 0.7, step: 0.2, anchorEnd: true });
   // the anchors live inside the tilted group: convert to world when asked
   for (const L of layers) { L.anchor = L.anchor.clone(); L._local = true; }
@@ -131,11 +131,11 @@ export function eticsSection() {
   const mesh = (g, b) => { box(b.x1 - b.x0, 1.0, b.hi - b.lo, M.basecoat, (b.x0 + b.x1) / 2, 0, (b.lo + b.hi) / 2, g);
     for (let x = b.x0 + 0.02; x < b.x1; x += 0.04) box(0.003, 1.0, 0.002, M.mesh, x, 0, b.hi + 0.001, g); for (let y = -0.48; y < 0.5; y += 0.04) box(b.x1 - b.x0, 0.003, 0.002, M.mesh, (b.x0 + b.x1) / 2, y, b.hi + 0.001, g); };
   const layers = stack(root, [
-    { id: 'blocks', th: 0.38, label: D('CLAY BLOCK WALL', 'MÚR Z TEHLY'), build: blocks },
+    { id: 'blocks', th: 0.38, label: D('CLAY BLOCK WALL', 'MURIVO Z TEHÁL'), build: blocks },
     { id: 'adhesive', th: 0.01, label: D('ADHESIVE: EDGE STRIP + DABS', 'LEPIDLO: PÁS PO OBVODE + TERČE'), build: dabs },
     { id: 'boards', th: 0.15, label: D('INSULATION BOARDS · 15–20 cm', 'IZOLAČNÉ DOSKY · 15–20 cm'), build: boards },
     { id: 'dowels', th: 0.0, label: D('DOWELS · 6 PER m²', 'KOTVY · 6 NA m²'), build: dowels },
-    { id: 'basecoat', th: 0.008, label: D('BASE COAT + MESH', 'LEPIDLO + SIEŤKA'), build: mesh },
+    { id: 'basecoat', th: 0.008, label: D('BASE COAT + MESH', 'STIERKA + SIEŤKA'), build: mesh },
     { id: 'primer', th: 0.004, m: M.primer, label: D('PRIMER', 'PENETRÁCIA') },
     { id: 'render', th: 0.006, m: M.render, label: D('THIN RENDER', 'TENKOVRSTVOVÁ OMIETKA') },
   ], { x0: -1.0, x1: 1.0, along: 'z', base: 0, span0: -0.5, span1: 0.5, step: 0.27 });
