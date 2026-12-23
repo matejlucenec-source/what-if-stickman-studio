@@ -70,7 +70,7 @@ for s in sc: s.setdefault('actors', []); s.setdefault('props', []); s.setdefault
 
 st = dict(
     slug="universe25", langs=["en", "sk"], music="Uprising", tempo=1.14, cover_scene=0, cover_u=0.7,
-    cover={"en": "they had everything|and died out", "sk": "mali všetko|a vymreli"},
+    cover={"en": "They had everything.|And they all *died*", "sk": "Mali všetko.|A všetky *vymreli*"},
     scenes=sc,
     reflection=[{"en": "Food delivered to the door, a soft sofa, a phone full of fun. Comfort is not the same as a good life.",
                  "sk": "Jedlo ti donesú až k dverám, máš mäkký gauč a mobil plný zábavy. Pohodlie ešte nie je dobrý život."},

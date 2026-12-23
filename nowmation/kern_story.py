@@ -477,17 +477,12 @@ def main(story_path, out):
         else:
             ci = st.get('cover_scene', 0); k = next(i for i, w_ in enumerate(win) if w_[0] == ci); sc_i, a, b = win[k]
             draw_scene(cr, st['scenes'][sc_i], st.get('cover_u', 0.6), a + 1, 0.0, lang)
-        g = cairo.LinearGradient(0, 0, 0, OH * 0.55); g.add_color_stop_rgba(0, 0, 0, 0, 0 if K.LONG else 0.55); g.add_color_stop_rgba(1, 0, 0, 0, 0)
-        cr.rectangle(0, 0, OW, OH * 0.55); cr.set_source(g); cr.fill()
-        if K.LONG:
-            g = cairo.LinearGradient(0, 0, OW * 0.6, 0); g.add_color_stop_rgba(0, 0, 0, 0, 0.7); g.add_color_stop_rgba(1, 0, 0, 0, 0)
-            cr.rectangle(0, 0, OW * 0.6, OH); cr.set_source(g); cr.fill()
-        for j, ln in enumerate(st['cover'][lang].upper().split('|')):
-            if K.LONG: K.caption(cr, ln, 430 + j * 200, 210 if j == 0 else 120, (1, 0.83, 0.18) if j == 0 else (1, 1, 1), left=70)
-            else: K.caption(cr, ln, 430 + j * 190, 160 if j == 0 else 125, (1, 0.83, 0.18) if j == 0 else (1, 1, 1))
         surf.flush()
         from PIL import Image
-        Image.frombuffer('RGBA', (OW, OH), bytes(surf.get_data()), 'raw', 'BGRA', 0, 1).convert('RGB').save(os.path.join(out, f'{slug}_{lang}_thumb.jpg'), quality=92)
+        import thumbstyle                                  # owner 2026-12-23: own look per channel: dark cinematic + serif + one red word
+        ctext = '|'.join(l.strip()[:1].upper() + l.strip()[1:] for l in st['cover'][lang].split('|'))
+        thumbstyle.compose(Image.frombuffer('RGBA', (OW, OH), bytes(surf.get_data()), 'raw', 'BGRA', 0, 1).convert('RGB'), ctext, 'story') \
+            .save(os.path.join(out, f'{slug}_{lang}_thumb.jpg'), quality=92)
         chap = '\n'.join('%d:%02d %s' % (int(a) // 60, int(a) % 60, st['scenes'][sc_i]['chapter'][lang]) for sc_i, a, b in win if st['scenes'][sc_i].get('chapter'))
         if chap and not chap.startswith('0:00'): chap = '0:00 Úvod\n' + chap if lang == 'sk' else '0:00 Intro\n' + chap
         if st.get('ai_thumb') and not prev:                  # AI picture + punchy words (owner 2026-12-21: 'náhľadovka vygenerovaná AI, úderná')

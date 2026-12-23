@@ -1412,8 +1412,8 @@
   }
  ],
  "cover": {
-  "en": "his son broke his leg|and it saved his life",
-  "sk": "syn si zlomil nohu|a zachránilo mu to život"
+  "en": "His son broke his leg.|It *saved* his life",
+  "sk": "Syn si zlomil nohu.|*Zachránilo* mu to život"
  },
  "reflection": [
   {

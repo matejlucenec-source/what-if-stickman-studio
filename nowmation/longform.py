@@ -348,6 +348,12 @@ def thumb(script, lang, path, seed):
     else:
         X.draw_scene(cr, landscape_scene(sc), 3.0, 4.0, seed, lang)
     cr.restore()
+    if script.get('brand', 'gni') != 'gni':             # owner 2026-12-23: nowMation / Príbehobox stories get their own look (thumbstyle 'story')
+        import thumbstyle
+        from PIL import Image
+        small = cairo.ImageSurface(cairo.FORMAT_ARGB32, TW, TH); c2 = cairo.Context(small); c2.scale(TW / W, TH / H); c2.set_source_surface(big); c2.paint()
+        small.flush(); im = Image.frombuffer('RGBA', (TW, TH), bytes(small.get_data()), 'raw', 'BGRA', 0, 1).convert('RGB')
+        thumbstyle.compose(im, T(script['thumb_text'], lang), 'story').save(path, quality=92); return
     acc = B.BRANDS[script.get('brand', 'gni')]['accent']
     B.glow(cr, W * 0.68, H * 0.5, 650, acc, 0.35)
     g = cairo.LinearGradient(0, 0, W * 0.62, 0); g.add_color_stop_rgba(0, 0, 0, 0, 0.9); g.add_color_stop_rgba(1, 0, 0, 0, 0)

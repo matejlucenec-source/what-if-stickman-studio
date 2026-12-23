@@ -233,7 +233,8 @@ def render_lang(ep, lang, framesdir, outdir, preview, fps_r, fps_o, vdir=None):
             x, y = centered(p_, sz, th.size[0] / 2, (300 + [0, 165, 270][j]) * s2, s2); it.append((x, y, p_, sz, col, 1))
     else:
         sz = 140 * s2; x, y = centered(tt, sz, th.size[0] / 2, 320 * s2, s2); it.append((x, y, tt, sz, (255, 255, 255), 1))
-    shadow_text(th, it, s2, blur=14, sh_a=200); th.convert('RGB').save(os.path.join(outdir, f'{slug}_{lang}_thumb.jpg'), quality=90)
+    import thumbstyle   # owner 2026-12-23: the 3D channels' own look (light, technical labels, one orange word)
+    thumbstyle.compose(base(ep.get('thumb_at', 33.8)).convert('RGB'), tt, 'build').save(os.path.join(outdir, f'{slug}_{lang}_thumb.jpg'), quality=90)
     for k, v in (('title', ep['title']), ('description', ep['description']), ('hashtags', ep['hashtags']), ('question', ep['question']), ('thumbtext', ep['thumb_text'])):
         open(os.path.join(outdir, f'{slug}_{lang}_{k}.txt'), 'w', encoding='utf-8').write(v[lang])
     print('wrote', out, flush=True)
@@ -456,7 +457,8 @@ def render_long(ep, lang, framesdir, outdir, preview, fps_r, fps_o, vdir=None):
         sz = 150 * s2
         while font(sz).getlength(ln) > 1280 * .6 and sz > 40: sz -= 4
         it.append((60, 90 + j * sz * 1.12, ln, sz, acc if j == len(lines) - 1 else (255, 255, 255), 1))
-    shadow_text(th, it, s2 * 1.5, blur=14, sh_a=220); th.convert('RGB').save(os.path.join(outdir, f'{slug}_{lang}_thumb.jpg'), quality=92)
+    import thumbstyle
+    thumbstyle.compose(base(ep.get('thumb_at', total * .5))[0].resize((1280, 720), Image.LANCZOS).convert('RGB'), ep['thumb_text'][lang], 'build').save(os.path.join(outdir, f'{slug}_{lang}_thumb.jpg'), quality=92)
     desc = with_chapters(ep['description'][lang], chs, lang)
     for k, v in (('title', ep['title'][lang]), ('description', desc), ('hashtags', ep['hashtags'][lang]), ('question', ep.get('question', {}).get(lang, '')), ('thumbtext', ep['thumb_text'][lang])):
         open(os.path.join(outdir, f'{slug}_{lang}_{k}.txt'), 'w', encoding='utf-8').write(v)

@@ -587,8 +587,8 @@
   }
  ],
  "cover": {
-  "en": "the broken pot|did this",
-  "sk": "puknutý džbán|urobil toto"
+  "en": "The broken pot|did *this*",
+  "sk": "Puknutý džbán|urobil *toto*"
  },
  "reflection": [
   {

@@ -73,7 +73,7 @@ for s in sc: s.setdefault('actors', []); s.setdefault('props', []); s.setdefault
 
 st = dict(
     slug="super_hens", langs=["en", "sk"], music="Uprising", tempo=1.14, cover_scene=9, cover_u=0.5,
-    cover={"en": "9 best hens|only 3 survived", "sk": "9 najlepších sliepok|prežili 3"},
+    cover={"en": "They put the best together.|Only *3* survived", "sk": "Dali dokopy najlepšie.|Prežili len *3*"},
     scenes=sc,
     reflection=[{"en": "It is the same in sport. A football or hockey team full of stars often loses to a team that plays together.",
                  "sk": "Rovnako je to v športe. Futbalové alebo hokejové mužstvo plné hviezd často prehrá s tímom, ktorý hrá spolu."},

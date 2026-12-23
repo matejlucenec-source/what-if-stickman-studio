@@ -85,7 +85,7 @@ for s in sc: s.setdefault('actors', []); s.setdefault('props', []); s.setdefault
 
 st = dict(
     slug="capuchin_pay", langs=["en", "sk"], music="Uprising", tempo=1.14, cover_scene=9, cover_u=0.6,
-    cover={"en": "same work|unequal pay", "sk": "rovnaká práca|iná odmena"},
+    cover={"en": "Less pay.|Watch her *revenge*", "sk": "Menej peňazí.|Pozri jej *pomstu*"},
     scenes=sc,
     reflection=[{"en": "You are happy with 3000 euros a month. Until you find out your colleague gets 3700.",
                  "sk": "Si spokojný s platom 3000 eur. Kým nezistíš, že kolega má 3700."},

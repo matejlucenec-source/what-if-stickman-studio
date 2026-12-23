@@ -650,8 +650,8 @@
   }
  ],
  "cover": {
-  "en": "he brought an empty pot|and won",
-  "sk": "priniesol prázdny kvetináč|a vyhral"
+  "en": "He brought an empty pot|and *won*",
+  "sk": "Priniesol prázdny kvetináč|a *vyhral*"
  },
  "reflection": [
   {
