@@ -261,7 +261,7 @@ def fit_telegram(path, total):
 
 # ------------------------------------------------------------------ LONG video (16:9, 1920x1080)
 LW, LH = 1920, 1080
-CH_NAME = {'en': os.environ.get('CHANNEL_EN', 'nowMation'), 'sk': 'Príbehobox', 'de': os.environ.get('CHANNEL_DE', 'nowMation')}   # owner 2026-12-23: new EN + DE channels, names follow
+CH_NAME = {'en': os.environ.get('CHANNEL_EN', 'nowMation'), 'sk': 'Príbehobox', 'de': os.environ.get('CHANNEL_DE', '')}   # owner 2026-12-23: new EN + DE channels, names follow
 SUB = {'en': 'SUBSCRIBE', 'sk': 'ODBERAŤ', 'de': 'ABONNIEREN'}; CHAP = {'en': 'CHAPTER', 'sk': 'KAPITOLA', 'de': 'KAPITEL'}
 
 
@@ -377,7 +377,7 @@ def render_long(ep, lang, framesdir, outdir, preview, fps_r, fps_o, vdir=None):
         if t > total - 6.0 and ep.get('question'):
             a = ease((t - (total - 6.0)) / .6)
             band = Image.new('RGBA', img.size, (0, 0, 0, 0)); ImageDraw.Draw(band).rectangle([0, 0, ow, oh], fill=(10, 12, 16, int(120 * a))); img.alpha_composite(band)
-            items.append((*centered(CH_NAME[lang], 64 * s, ow / 2, oh * .2, s), CH_NAME[lang], 64 * s, acc, a))
+            if CH_NAME[lang]: items.append((*centered(CH_NAME[lang], 64 * s, ow / 2, oh * .2, s), CH_NAME[lang], 64 * s, acc, a))   # no name yet = no name on the card
             q = ep['question'][lang]; qs = 60 * s
             while font(qs).getlength(q) > ow * .84 and qs > 30 * s: qs -= 2 * s
             items.append((*centered(q, qs, ow / 2, oh * .34, s), q, qs, (255, 255, 255), a))

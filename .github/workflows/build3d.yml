@@ -144,7 +144,7 @@ jobs:
         if: inputs.send == 'yes'
         working-directory: nowmation
         run: |
-          if [ "${{ needs.plan.outputs.long }}" = "yes" ]; then python3 telegram_send.py --long ../out "$SLUG" "nowMation" "Príbehobox"; else python3 telegram_send.py ../out "$SLUG" "nowMation" "Príbehobox"; fi
+          if [ "${{ needs.plan.outputs.long }}" = "yes" ]; then python3 telegram_send.py --long ../out "$SLUG" "3D (EN)" "Príbehobox" "3D (DE, nový kanál)"; else python3 telegram_send.py ../out "$SLUG" "3D (EN)" "Príbehobox" "3D (DE, nový kanál)"; fi
       - name: Review stills to the preview branch
         if: always()
         run: |

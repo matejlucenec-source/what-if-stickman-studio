@@ -53,7 +53,7 @@ def text(t, code=False):
     post('sendMessage', {'text': f'<code>{html.escape(t)}</code>' if code else t, 'parse_mode': 'HTML', 'disable_web_page_preview': 'true'})
 
 
-FOLLOW = {'en': 'Follow for more 🔔', 'sk': 'Sleduj ma pre viac 🔔'}
+FOLLOW = {'en': 'Follow for more 🔔', 'sk': 'Sleduj ma pre viac 🔔', 'de': 'Folge uns für mehr 🔔'}
 
 
 def _unused_tags_social(tags):
@@ -63,7 +63,7 @@ def _unused_tags_social(tags):
 
 
 def send_video(od, slug, lang, channel):
-    flag = {'en': '🇬🇧', 'sk': '🇸🇰'}[lang]
+    flag = {'en': '🇬🇧', 'sk': '🇸🇰', 'de': '🇩🇪'}[lang]
     v = os.path.join(od, f'{slug}_{lang}.mp4'); th = os.path.join(od, f'{slug}_{lang}_thumb.jpg')
     def rd(k):
         p = os.path.join(od, f'{slug}_{lang}_{k}.txt')
@@ -99,7 +99,7 @@ def shrink(v, limit=47e6):
 
 def send_long(od, slug, lang, channel):
     """LONG video (16:9): thumbnail, video, then title / YouTube description (chapters, sources, hashtags) / Instagram + TikTok text"""
-    flag = {'en': '🇬🇧', 'sk': '🇸🇰'}[lang]
+    flag = {'en': '🇬🇧', 'sk': '🇸🇰', 'de': '🇩🇪'}[lang]
     rd = lambda k: open(os.path.join(od, f'{slug}_{lang}_{k}.txt'), encoding='utf-8').read().strip()
     v = shrink(os.path.join(od, f'{slug}_{lang}.mp4'))
     post('sendPhoto', {'caption': f'{flag} {channel} – DLHÉ VIDEO (miniatúra na YouTube)'}, [('photo', os.path.join(od, f'{slug}_{lang}_thumb.jpg'))])
@@ -114,13 +114,13 @@ def send_long(od, slug, lang, channel):
 
 if __name__ == '__main__':
     if sys.argv[1] == '--long':
-        od, slug, ch_en, ch_sk = sys.argv[2:6]
-        for L_, ch in (('en', ch_en), ('sk', ch_sk)):
+        od, slug, ch_en, ch_sk = sys.argv[2:6]; ch_de = sys.argv[6] if len(sys.argv) > 6 else 'DE'
+        for L_, ch in (('en', ch_en), ('sk', ch_sk), ('de', ch_de)):
             if os.path.exists(os.path.join(od, f'{slug}_{L_}.mp4')): send_long(od, slug, L_, ch)
         print('telegram: done'); sys.exit(0)
     if sys.argv[1] == '--text':
         text(sys.argv[2]); sys.exit(0)
-    od, slug, ch_en, ch_sk = sys.argv[1:5]
-    for L_, ch in (('en', ch_en), ('sk', ch_sk)):
+    od, slug, ch_en, ch_sk = sys.argv[1:5]; ch_de = sys.argv[5] if len(sys.argv) > 5 else 'DE'
+    for L_, ch in (('en', ch_en), ('sk', ch_sk), ('de', ch_de)):
         if os.path.exists(os.path.join(od, f'{slug}_{L_}.mp4')): send_video(od, slug, L_, ch)
     print('telegram: done')
