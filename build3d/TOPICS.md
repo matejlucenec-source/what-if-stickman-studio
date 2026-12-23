@@ -32,3 +32,15 @@ Made: house_steps (How a house is really built, every hidden layer; EN + DE text
 Trend angles without numbers: folding-phone hinge (foldable iPhone, Oct 2026); winter: snow cannons, ski lifts, ice resurfacer.
 Left out on purpose: weapons (tank 64M, military helicopter 17M).
 Never copy those channels' videos or looks: the subject is shared, the story and the 3D are ours.
+
+## Owner's EVERYDAY ENGINE list (2026-12-23; channel name idea "EVERYDAY ENGINE – the hidden systems behind everyday life")
+Rank them together with the table above before production; never two near-identical episodes.
+1. What Happens After You Flush a Toilet? · 2. How Does Clean Water Reach Your Home? · 3. How the Internet Travels Across Oceans ·
+4. How Airports Sort Millions of Bags · 5. What Happens to Your Online Order? · 6. How Elevators Work in Skyscrapers ·
+7. Where Does Rainwater Go in Big Cities? · 8. How Supermarkets Know What to Restock · 9. How Electricity Gets to Your Home ·
+10. How Shipping Containers Changed the World · 11. What Happens to Old Smartphones? · 12. How Underground Metro Systems Work ·
+13. How Automatic Car Washes Work · 14. How GPS Knows Where You Are · 15. How Skyscrapers Are Built · 16. How Bridges Handle Heavy Traffic ·
+17. How Data Centers Power the Internet · 18. How Food Travels From Farms to Stores · 19. How Drinking Water Is Cleaned ·
+20. How Tunnels Are Built Under Rivers · 21. How ATMs Actually Work · 22. How a Modern Warehouse Operates · 23. How Airports Refuel Aircraft ·
+24. How Traffic Lights Control Cities · 25. How Undersea Cables Are Repaired · 26. How Refrigerators Keep Food Cold · 27. How Dams Control Water ·
+28. How Public Transport Tracks Vehicles · 29. How Recycling Plants Sort Waste · 30. How Packages Travel Across the World
