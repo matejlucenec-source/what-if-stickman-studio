@@ -75,11 +75,12 @@ st = dict(
     slug="super_hens", langs=["en", "sk"], music="Uprising", tempo=1.14, cover_scene=9, cover_u=0.5,
     cover={"en": "9 best hens|only 3 survived", "sk": "9 najlepších sliepok|prežili 3"},
     scenes=sc,
-    reflection=[{"en": "At work we pick the stars and make them compete. But the best team is not the best people.",
-                 "sk": "V práci vyberáme hviezdy a nechávame ich súťažiť. Lenže najlepší tím nie sú tí najlepší ľudia."},
-                {"en": "It is people who help each other.", "sk": "Sú to ľudia, ktorí si navzájom pomáhajú."}],
-    question={"en": "Are you on a team of stars, or a team that helps? Tell me in the comments.",
-              "sk": "Si v tíme hviezd, alebo v tíme, ktorý si pomáha? Napíš to do komentárov."},
+    reflection=[{"en": "It is the same in sport. A football or hockey team full of stars often loses to a team that plays together.",
+                 "sk": "Rovnako je to v športe. Futbalové alebo hokejové mužstvo plné hviezd často prehrá s tímom, ktorý hrá spolu."},
+                {"en": "And at work? The best team is not the best people. It is people who help each other.",
+                 "sk": "A v práci? Najlepší tím nie sú tí najlepší ľudia. Sú to ľudia, ktorí si navzájom pomáhajú."}],
+    question={"en": "Have you ever seen a team of stars fall apart? Tell me in the comments.",
+              "sk": "Videl si už, ako sa tím plný hviezd rozpadol? Napíš to do komentárov."},
     title={"en": "He put the 9 best hens together. Only 3 survived.", "sk": "Dal dokopy 9 najlepších sliepok. Prežili len 3."},
     description={
         "en": "Purdue scientist William Muir bred two groups of hens: an ordinary flock that got along, and a flock of only the most "
