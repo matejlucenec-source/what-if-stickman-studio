@@ -8,7 +8,7 @@ on:
       episode: {description: "episode JSON", required: false, default: "build3d/episodes/houses_1975_2025.json"}
       send: {description: "yes = send to Telegram", required: false, default: "yes"}
       langs: {description: "languages", required: false, default: "en,sk"}
-concurrency: build3d
+concurrency: build3d-${{ inputs.episode }}   # different episodes render in parallel
 permissions:
   contents: write
 jobs:
