@@ -41,7 +41,7 @@ def main():
             t = new_at[-1] + dur[i - 1].max() + gap
             if i in chap_beats:
                 card_at[chap_beats[i]] = round(t, 3); shot_t0.append(round(t, 3)); t += CHAPTER_PAUSE; new_at.append(round(t, 3)); continue
-        shot_t0.append(round(t, 3)); new_at.append(round(t, 3))
+        shot_t0.append(round(max(0.0, t - (0.15 if i else 0)), 3)); new_at.append(round(t, 3))   # the cut comes just before the first word
     end = new_at[-1] + dur[-1].max()
     tail = ep.get('tail', 6.0) if long else ep.get('tail', 1.2)
     ep['tail'] = tail; ep['video_seconds'] = round(end + tail + 0.5, 2)
