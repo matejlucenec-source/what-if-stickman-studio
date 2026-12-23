@@ -107,6 +107,8 @@ def draw_scene(cr, sc, u, t, flash=0.0, lang='en'):
             hh = max(1, y1 - y0); z = max(1.6, min(3.2, H * 0.38 / (hh * 0.55)))
             sc['cam'] = [((x0 + x1) / 2) / W, (y0 + hh * 0.12 + 0.26 * H / z) / H, z]
     cam = kv(sc['cam'], u)
+    if not (isinstance(sc['cam'], list) and sc['cam'] and isinstance(sc['cam'][0], list)):   # owner 2026-12-23 (best channels): the camera never
+        cam = [cam[0], cam[1], cam[2] * (1 + 0.06 * u)]                                       # stands still: a slow push-in on every still shot
     cr.save()
     cx, cy, z = cam[0] * W, cam[1] * H, max(1.0, cam[2])
     if K.LONG:
