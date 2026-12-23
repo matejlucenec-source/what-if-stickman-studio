@@ -1,6 +1,6 @@
 name: 3D how-it's-built Short (nowMation EN + Príbehobox SK)
 # Free 3D pipeline (owner approved the look 2026-12-22): Three.js in headless Chromium (software WebGL, no GPU) renders the
-# caption-free frames in 4 parallel chunks (build3d/render.js), then build3d/make.py voices every beat, draws captions, mixes
+# caption-free frames in 10 parallel chunks (build3d/render.js), then build3d/make.py voices every beat, draws captions, mixes
 # music + sfx and encodes one mp4 per language; nowmation/telegram_send.py sends them when send=yes.
 on:
   workflow_dispatch:
@@ -18,7 +18,7 @@ jobs:
     strategy:
       fail-fast: true
       matrix:
-        part: [0, 1, 2, 3]
+        part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]   # ~7 s per frame on a runner: 10 parts = ~15 min
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -29,11 +29,11 @@ jobs:
           npm ci --legacy-peer-deps
           npx playwright install --with-deps chromium
           sudo apt-get install -y -qq fonts-montserrat >/dev/null
-      - name: Render frames (part ${{ matrix.part }} of 4)
+      - name: Render frames (part ${{ matrix.part }} of 10)
         working-directory: build3d
         run: |
           SEC=$(python3 -c "import json;print(json.load(open('../${{ inputs.episode }}'))['video_seconds'])")
-          FROM=$(python3 -c "print(round($SEC*${{ matrix.part }}/4, 3))"); TO=$(python3 -c "print(round($SEC*(${{ matrix.part }}+1)/4, 3))")
+          FROM=$(python3 -c "print(round($SEC*${{ matrix.part }}/10, 3))"); TO=$(python3 -c "print(round($SEC*(${{ matrix.part }}+1)/10, 3))")
           echo "part ${{ matrix.part }}: $FROM s .. $TO s"
           node render.js "../${{ inputs.episode }}" ../frames --fps 30 --from $FROM --to $TO
       - uses: actions/upload-artifact@v4
