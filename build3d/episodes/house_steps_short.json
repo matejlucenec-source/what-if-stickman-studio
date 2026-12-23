@@ -2,7 +2,7 @@
  "slug": "house_steps_short",
  "format": "short",
  "fps": 30,
- "video_seconds": 46.0,
+ "video_seconds": 48.0,
  "mood": "warm",
  "thumb_at": 1.0,
  "title": {
@@ -70,8 +70,8 @@
   {
    "at": 4.0,
    "text": {
-    "en": "Underground, around the foundations: hard boards that barely soak up water.",
-    "sk": "Pod zemou okolo základov: tvrdé dosky, ktoré takmer nenasiaknu vodou."
+    "en": "Around the foundations: hard boards that barely soak up water.",
+    "sk": "Okolo základov: tvrdé dosky, ktoré takmer nenasiaknu vodou."
    },
    "tag": {
     "en": "1 · XPS",
@@ -92,8 +92,8 @@
   {
    "at": 13.0,
    "text": {
-    "en": "On the facade: boards fifteen to twenty centimetres thick, glued and doweled on.",
-    "sk": "Na fasáde: dosky hrubé pätnásť až dvadsať centimetrov, prilepené a prikotvené k stene."
+    "en": "On the facade: fifteen to twenty centimetres, glued and doweled on.",
+    "sk": "Na fasáde: pätnásť až dvadsať centimetrov, prilepené a prikotvené."
    },
    "tag": {
     "en": "3 · 15–20 cm",
@@ -103,8 +103,8 @@
   {
    "at": 18.0,
    "text": {
-    "en": "And the one you'd never guess: outside the concrete ring beam, because concrete leaks heat.",
-    "sk": "A jedno miesto by si nečakal: zvonka na betónovom venčeku, lebo betón púšťa teplo."
+    "en": "The one you'd never guess: outside the concrete ring beam, because concrete leaks heat.",
+    "sk": "A jedno by si nečakal: zvonka na venčeku, lebo betón púšťa teplo."
    },
    "tag": {
     "en": "4 · RING BEAM",
@@ -136,8 +136,8 @@
   {
    "at": 32.0,
    "text": {
-    "en": "Skip the foil on the warm side, and steam from your rooms soaks the roof insulation. In winter, it can freeze.",
-    "sk": "Keď chýba fólia na teplej strane, para z izieb navlhčí izoláciu v streche. V zime v nej môže aj zamrznúť."
+    "en": "Without the foil on the warm side, steam soaks the roof insulation, and in winter it can freeze.",
+    "sk": "Bez fólie na teplej strane para navlhčí izoláciu v streche a v zime môže zamrznúť."
    },
    "tag": {
     "en": "NO FOIL = ICE",

@@ -383,16 +383,16 @@ SHORT = [
  "Tvoj dom skrýva izoláciu na šiestich miestach. Vieš ich vymenovať?",
  "FRAME 0, mid-action, 9:16: a modern family house in X-ray cutaway, six spots pulse in yellow at once (foundation base, floor, facade, ring beam, roof, window). Big counter '0/6' top-centre inside the safe zone. SFX hit at 0.0. Camera: fast push-in from wide to the house.",
  "6 HIDDEN PLACES", "6 SKRYTÝCH MIEST"),
-("1", "Underground, around the foundations: hard boards that barely soak up water.",
- "Pod zemou okolo základov: tvrdé dosky, ktoré takmer nenasiaknu vodou.",
+("1", "Around the foundations: hard boards that barely soak up water.",
+ "Okolo základov: tvrdé dosky, ktoré takmer nenasiaknu vodou.",
  "Vertical cutaway down the foundation: XPS boards on the outside of the base below ground; macro of a water drop beading off the closed-cell surface. Counter 1/6. Camera: tilt down into the soil.",
  "1 · XPS", "1 · XPS"),
 ("2", "In the floor, right on the waterproofing, under the screed.",
  "V podlahe, priamo na hydroizolácii, pod poterom.",
  "Floor section rises like a stack: black membrane, white insulation boards slide in, pipes, screed pours over. Counter 2/6. Camera: low section, push-in.",
  "2 · FLOOR", "2 · PODLAHA"),
-("3", "On the facade: boards fifteen to twenty centimetres thick, glued and doweled on.",
- "Na fasáde: dosky hrubé pätnásť až dvadsať centimetrov, prilepené a prikotvené k stene.",
+("3", "On the facade: fifteen to twenty centimetres, glued and doweled on.",
+ "Na fasáde: pätnásť až dvadsať centimetrov, prilepené a prikotvené.",
  "A board with a 15–20 cm dimension is pressed on the wall, adhesive frame visible behind it, a dowel driven in. Counter 3/6. Camera: macro then wide.",
  "3 · 15–20 cm", "3 · 15–20 cm"),
 ("4", "And one you'd never guess: on the outside of the concrete ring beam, because concrete leaks heat.",
@@ -498,6 +498,6 @@ for row,nw in zip(LONG,NEW):
     if nw is None: continue
     _L.append((row[0],nw[0],nw[1])+tuple(row[3:]))
 LONG[:]=_L
-SHORT[4]=(SHORT[4][0],"And the one you'd never guess: outside the concrete ring beam, because concrete leaks heat.","A jedno miesto by si nečakal: zvonka na betónovom venčeku, lebo betón púšťa teplo.")+SHORT[4][3:]
-SHORT[7]=(SHORT[7][0],"Skip the foil on the warm side, and steam from your rooms soaks the roof insulation. In winter, it can freeze.","Keď chýba fólia na teplej strane, para z izieb navlhčí izoláciu v streche. V zime v nej môže aj zamrznúť.")+SHORT[7][3:]
+SHORT[4]=(SHORT[4][0],"The one you'd never guess: outside the concrete ring beam, because concrete leaks heat.","A jedno by si nečakal: zvonka na venčeku, lebo betón púšťa teplo.")+SHORT[4][3:]
+SHORT[7]=(SHORT[7][0],"Without the foil on the warm side, steam soaks the roof insulation, and in winter it can freeze.","Bez fólie na teplej strane para navlhčí izoláciu v streche a v zime môže zamrznúť.")+SHORT[7][3:]
 main()

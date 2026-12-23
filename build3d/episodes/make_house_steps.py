@@ -248,7 +248,7 @@ def build_short():
         if r['len_'] not in ('–', '-', ''): b['tag'] = D(r['len_'], r['lsk'])
         beats.append(b); sh = dict(picks[r['n']]); sh.update(t0=t0, t1=t1, scene=r['n']); shots.append(sh)
     E_, S_ = meta['en'], meta['sk']
-    ep = dict(slug='house_steps_short', format='short', fps=30, video_seconds=round(rows[-1]['t'] + 6.0, 1), mood='warm', thumb_at=1.0,
+    ep = dict(slug='house_steps_short', format='short', fps=30, video_seconds=round(rows[-1]['t'] + 8.0, 1), mood='warm', thumb_at=1.0,
               title=D(E_['title_short'], S_['title_short']), description=D(E_['description_short'], S_['description_short']),
               hashtags=D(' '.join(E_['youtube_hashtags_8'][:5]), ' '.join(S_['youtube_hashtags_8'][:5])), thumb_text=D(E_['cover_text_short'], S_['cover_text_short']),
               question=D(E_['comment_question_short'], S_['comment_question_short']), hook=D(E_['cover_text_short'], S_['cover_text_short']),
