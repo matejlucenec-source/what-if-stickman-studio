@@ -261,8 +261,8 @@ def fit_telegram(path, total):
 
 # ------------------------------------------------------------------ LONG video (16:9, 1920x1080)
 LW, LH = 1920, 1080
-CH_NAME = {'en': 'nowMation', 'sk': 'Príbehobox'}
-SUB = {'en': 'SUBSCRIBE', 'sk': 'ODBERAŤ'}; CHAP = {'en': 'CHAPTER', 'sk': 'KAPITOLA'}
+CH_NAME = {'en': os.environ.get('CHANNEL_EN', 'nowMation'), 'sk': 'Príbehobox', 'de': os.environ.get('CHANNEL_DE', 'nowMation')}   # owner 2026-12-23: new EN + DE channels, names follow
+SUB = {'en': 'SUBSCRIBE', 'sk': 'ODBERAŤ', 'de': 'ABONNIEREN'}; CHAP = {'en': 'CHAPTER', 'sk': 'KAPITOLA', 'de': 'KAPITEL'}
 
 
 def fmt_ts(t): t = int(t); return f'{t // 60}:{t % 60:02d}'
@@ -279,7 +279,7 @@ def chapter_times(ep, starts):
 def with_chapters(desc, chs, lang):
     """replace the 'Chapters:' / 'Kapitoly:' block of the description with the real voice-over times"""
     block = '\n'.join(f'{fmt_ts(t)} {ti[lang]}' for t, ti in chs)
-    head = {'en': 'Chapters:', 'sk': 'Kapitoly:'}[lang]
+    head = {'en': 'Chapters:', 'sk': 'Kapitoly:', 'de': 'Kapitel:'}[lang]
     lines = desc.split('\n')
     if any(l.strip().startswith(head) for l in lines):
         out, skip = [], False

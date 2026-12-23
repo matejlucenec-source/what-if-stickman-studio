@@ -7,52 +7,64 @@
  "thumb_at": 1.0,
  "title": {
   "en": "Where Is the Insulation in Your House? #shorts",
-  "sk": "Kde všade je v dome izolácia? #shorts"
+  "sk": "Kde všade je v dome izolácia? #shorts",
+  "de": "Wo steckt die Dämmung in deinem Haus? #shorts"
  },
  "description": {
   "en": "Where is the insulation in a house? In six places, and one hides on the outside of the concrete ring beam. Typical modern masonry house.\n\nSources:\n- estav.cz – Pozední železobetonový věnec: https://www.estav.cz/cz/10863.pozedni-zelezobetonovy-venec-k-cemu-slouzi-a-jaky-mel-vyvoj-na-co-si-dat-pozor\n- estav.cz – Tepelně technické problémy podkroví: https://www.estav.cz/cz/1369.tepelne-technicke-problemy-podkrovi\n- Sika – Thermocoat príručka (ETICS, SK): https://svk.sika.com/content/dam/dms/sk01/o/Sika_SK_priruckaA5_Thermocoat.pdf\n- kb.pl – XPS na fundamenty: https://kb.pl/aktualnosci/budowa-domu/styropian-xps-na-fundamenty/\n\n#shorts #construction #insulation",
-  "sk": "Kde všade je v dome izolácia? Na šiestich miestach a jedno z nich je schované zvonka na betónovom venci. Bežný moderný murovaný dom.\n\nZdroje:\n- estav.cz – Pozední železobetonový věnec: https://www.estav.cz/cz/10863.pozedni-zelezobetonovy-venec-k-cemu-slouzi-a-jaky-mel-vyvoj-na-co-si-dat-pozor\n- estav.cz – Tepelně technické problémy podkroví: https://www.estav.cz/cz/1369.tepelne-technicke-problemy-podkrovi\n- Sika – Thermocoat príručka (ETICS, SK): https://svk.sika.com/content/dam/dms/sk01/o/Sika_SK_priruckaA5_Thermocoat.pdf\n- kb.pl – XPS na fundamenty: https://kb.pl/aktualnosci/budowa-domu/styropian-xps-na-fundamenty/\n\n#shorts #stavba #zateplenie"
+  "sk": "Kde všade je v dome izolácia? Na šiestich miestach a jedno z nich je schované zvonka na betónovom venci. Bežný moderný murovaný dom.\n\nZdroje:\n- estav.cz – Pozední železobetonový věnec: https://www.estav.cz/cz/10863.pozedni-zelezobetonovy-venec-k-cemu-slouzi-a-jaky-mel-vyvoj-na-co-si-dat-pozor\n- estav.cz – Tepelně technické problémy podkroví: https://www.estav.cz/cz/1369.tepelne-technicke-problemy-podkrovi\n- Sika – Thermocoat príručka (ETICS, SK): https://svk.sika.com/content/dam/dms/sk01/o/Sika_SK_priruckaA5_Thermocoat.pdf\n- kb.pl – XPS na fundamenty: https://kb.pl/aktualnosci/budowa-domu/styropian-xps-na-fundamenty/\n\n#shorts #stavba #zateplenie",
+  "de": "Wo steckt die Dämmung in einem Haus? An sechs Stellen, und eine versteckt sich außen am Ringanker aus Beton. Typisches modernes Massivhaus.\n\nQuellen:\n- estav.cz – Pozední železobetonový věnec: https://www.estav.cz/cz/10863.pozedni-zelezobetonovy-venec-k-cemu-slouzi-a-jaky-mel-vyvoj-na-co-si-dat-pozor\n- estav.cz – Tepelně technické problémy podkroví: https://www.estav.cz/cz/1369.tepelne-technicke-problemy-podkrovi\n- Sika – Thermocoat príručka (ETICS, SK): https://svk.sika.com/content/dam/dms/sk01/o/Sika_SK_priruckaA5_Thermocoat.pdf\n- kb.pl – XPS na fundamenty: https://kb.pl/aktualnosci/budowa-domu/styropian-xps-na-fundamenty/\n\n#shorts #hausbau #dämmung"
  },
  "hashtags": {
   "en": "#construction #housebuilding #insulation #howitsmade #engineering",
-  "sk": "#stavba #rodinnydom #zateplenie #hydroizolacia #stavebnictvo"
+  "sk": "#stavba #rodinnydom #zateplenie #hydroizolacia #stavebnictvo",
+  "de": "#hausbau #bau #dämmung #sowirdsgemacht #technik"
  },
  "thumb_text": {
   "en": "6 HIDDEN PLACES",
-  "sk": "6 SKRYTÝCH MIEST"
+  "sk": "6 SKRYTÝCH MIEST",
+  "de": "6 VERSTECKTE STELLEN"
  },
  "question": {
   "en": "Which of the six did you know about before?",
-  "sk": "Koľko zo šiestich miest si poznal ešte pred videom?"
+  "sk": "Koľko zo šiestich miest si poznal ešte pred videom?",
+  "de": "Welche der sechs kanntest du schon?"
  },
  "hook": {
   "en": "6 HIDDEN PLACES",
-  "sk": "6 SKRYTÝCH MIEST"
+  "sk": "6 SKRYTÝCH MIEST",
+  "de": "6 VERSTECKTE STELLEN"
  },
  "labelText": {
   "xps": {
    "en": "XPS",
-   "sk": "XPS"
+   "sk": "XPS",
+   "de": "XPS"
   },
   "floor": {
    "en": "FLOOR",
-   "sk": "PODLAHA"
+   "sk": "PODLAHA",
+   "de": "BODEN"
   },
   "etics": {
    "en": "FACADE",
-   "sk": "FASÁDA"
+   "sk": "FASÁDA",
+   "de": "FASSADE"
   },
   "ring": {
    "en": "RING BEAM",
-   "sk": "VENIEC"
+   "sk": "VENIEC",
+   "de": "RINGANKER"
   },
   "roof": {
    "en": "ROOF",
-   "sk": "STRECHA"
+   "sk": "STRECHA",
+   "de": "DACH"
   },
   "window": {
    "en": "WINDOWS",
-   "sk": "OKNÁ"
+   "sk": "OKNÁ",
+   "de": "FENSTER"
   }
  },
  "beats": [
@@ -60,95 +72,112 @@
    "at": 0.0,
    "text": {
     "en": "Your house hides insulation in six places. Can you name them?",
-    "sk": "Tvoj dom skrýva izoláciu na šiestich miestach. Vieš ich vymenovať?"
+    "sk": "Tvoj dom skrýva izoláciu na šiestich miestach. Vieš ich vymenovať?",
+    "de": "Dein Haus versteckt an sechs Stellen Dämmung. Kennst du sie alle?"
    },
    "tag": {
     "en": "6 HIDDEN PLACES",
-    "sk": "6 SKRYTÝCH MIEST"
+    "sk": "6 SKRYTÝCH MIEST",
+    "de": "6 VERSTECKTE STELLEN"
    }
   },
   {
    "at": 4.0,
    "text": {
     "en": "Around the foundations: hard boards that barely soak up water.",
-    "sk": "Okolo základov: tvrdé dosky, ktoré takmer nenasiaknu vodou."
+    "sk": "Okolo základov: tvrdé dosky, ktoré takmer nenasiaknu vodou.",
+    "de": "Um das Fundament herum: harte Platten, die kaum Wasser aufnehmen."
    },
    "tag": {
     "en": "1 · XPS",
-    "sk": "1 · XPS"
+    "sk": "1 · XPS",
+    "de": "1 · XPS"
    }
   },
   {
    "at": 9.0,
    "text": {
     "en": "In the floor, right on the waterproofing, under the screed.",
-    "sk": "V podlahe, priamo na hydroizolácii, pod poterom."
+    "sk": "V podlahe, priamo na hydroizolácii, pod poterom.",
+    "de": "Im Boden, direkt auf der Abdichtung, unter dem Estrich."
    },
    "tag": {
     "en": "2 · FLOOR",
-    "sk": "2 · PODLAHA"
+    "sk": "2 · PODLAHA",
+    "de": "2 · BODEN"
    }
   },
   {
    "at": 13.0,
    "text": {
     "en": "On the facade: fifteen to twenty centimetres, glued and doweled on.",
-    "sk": "Na fasáde: dosky hrubé pätnásť až dvadsať centimetrov, prilepené a prikotvené."
+    "sk": "Na fasáde: dosky hrubé pätnásť až dvadsať centimetrov, prilepené a prikotvené.",
+    "de": "An der Fassade: fünfzehn bis zwanzig Zentimeter, geklebt und gedübelt."
    },
    "tag": {
     "en": "3 · 15–20 cm",
-    "sk": "3 · 15–20 cm"
+    "sk": "3 · 15–20 cm",
+    "de": "3 · 15–20 cm"
    }
   },
   {
    "at": 18.0,
    "text": {
     "en": "The one you'd never guess: outside the concrete ring beam, because concrete leaks heat.",
-    "sk": "A jedno by si nečakal: zvonka na venci, lebo betón púšťa teplo."
+    "sk": "A jedno by si nečakal: zvonka na venci, lebo betón púšťa teplo.",
+    "de": "Die Stelle, auf die du nie kommst: außen am Ringanker aus Beton, weil Beton Wärme durchlässt."
    },
    "tag": {
     "en": "4 · RING BEAM",
-    "sk": "4 · VENIEC"
+    "sk": "4 · VENIEC",
+    "de": "4 · RINGANKER"
    }
   },
   {
    "at": 24.0,
    "text": {
     "en": "In the roof, between and under the rafters.",
-    "sk": "V streche, medzi krokvami aj pod nimi."
+    "sk": "V streche, medzi krokvami aj pod nimi.",
+    "de": "Im Dach, zwischen und unter den Sparren."
    },
    "tag": {
     "en": "5 · ROOF",
-    "sk": "5 · STRECHA"
+    "sk": "5 · STRECHA",
+    "de": "5 · DACH"
    }
   },
   {
    "at": 27.0,
    "text": {
     "en": "And around every window: foam in the gap, sealed with tape.",
-    "sk": "A okolo každého okna: pena v škáre, prelepená páskou."
+    "sk": "A okolo každého okna: pena v škáre, prelepená páskou.",
+    "de": "Und rund um jedes Fenster: Schaum in die Fuge, mit Band abgedichtet."
    },
    "tag": {
     "en": "6 · WINDOWS",
-    "sk": "6 · OKNÁ"
+    "sk": "6 · OKNÁ",
+    "de": "6 · FENSTER"
    }
   },
   {
    "at": 32.0,
    "text": {
     "en": "Without the foil on the warm side, steam soaks the roof insulation, and in winter it can freeze.",
-    "sk": "Bez fólie na teplej strane para premočí izoláciu v streche a tá môže v zime zamrznúť."
+    "sk": "Bez fólie na teplej strane para premočí izoláciu v streche a tá môže v zime zamrznúť.",
+    "de": "Ohne Folie auf der warmen Seite durchfeuchtet Dampf die Dachdämmung, und im Winter kann sie gefrieren."
    },
    "tag": {
     "en": "NO FOIL = ICE",
-    "sk": "BEZ FÓLIE = ĽAD"
+    "sk": "BEZ FÓLIE = ĽAD",
+    "de": "OHNE FOLIE = EIS"
    }
   },
   {
    "at": 40.0,
    "text": {
     "en": "So next time you look at a plain white wall, remember:",
-    "sk": "Takže keď nabudúce uvidíš obyčajnú bielu stenu, spomeň si:"
+    "sk": "Takže keď nabudúce uvidíš obyčajnú bielu stenu, spomeň si:",
+    "de": "Wenn du also das nächste Mal auf eine schlichte weiße Wand schaust, denk dran:"
    }
   }
  ],

@@ -9,23 +9,28 @@
  "tail": 6.0,
  "title": {
   "en": "How a House Is Really Built: Every Hidden Layer (3D)",
-  "sk": "Ako sa naozaj stavia dom: každá skrytá vrstva (3D)"
+  "sk": "Ako sa naozaj stavia dom: každá skrytá vrstva (3D)",
+  "de": "So wird ein Haus wirklich gebaut: Jede versteckte Schicht (3D)"
  },
  "description": {
   "en": "Under the floor of a new house lies a shield against radioactive gas, and inside its walls a hidden concrete belt holds everything together. We build a modern masonry family house in 3D, step by step: foundations below the frost line, waterproofing and radon protection, clay-block walls with 1 mm joints, the ring beam, every roof layer from the inside out, windows set into the insulation, floor layers with underfloor heating, and the facade insulation layer by layer. At every step: what goes where, and what goes wrong without it.\n\nChapters:\n0:00 What a house hides\n0:22 Plot and foundations\n1:12 Waterproofing, radon and XPS\n2:16 Walls\n3:04 Ring beam and ceiling\n4:01 Roof layers\n4:56 Windows and installations\n5:38 Floors\n6:25 Facade insulation\n7:14 Ending\n\nTypical values; every house is designed by its own engineer and the product's technical sheet decides.\n\nSources:\n- Vyhláška MZ SR 57/2024 Z. z. (radón, 300 Bq/m³): https://www.zakonypreludi.sk/zz/2024-57\n- ÚVZ SR – Národný akčný plán pre radón: https://uvzsr.sk/documents/d/uvz/narp_letak-pdf\n- IARC/WHO European Code Against Cancer – radon: https://cancer-code-europe.iarc.who.int/wp-content/uploads/2026/03/10-european-code-against-cancer-radon-exposure-factsheet.pdf\n- estav.cz – Základy pro rodinný dům (hloubka): https://www.estav.cz/cz/8688.zaklady-pro-rodinny-dum-hloubka-vyska-a-sirka-zakladoveho-pasu-1\n- estav.cz – Pozední železobetonový věnec: https://www.estav.cz/cz/10863.pozedni-zelezobetonovy-venec-k-cemu-slouzi-a-jaky-mel-vyvoj-na-co-si-dat-pozor\n- Wienerberger SK – Katalóg produktov Porotherm: https://www.wienerberger.sk/content/dam/wienerberger/slovakia/marketing/documents-magazines/brochures/catalogues/Katalog%20produktov%20Porotherm.pdf\n- estav.cz – Tepelně technické problémy podkroví: https://www.estav.cz/cz/1369.tepelne-technicke-problemy-podkrovi\n- estav.cz – Předsazená montáž oken: https://www.estav.cz/cz/12478.okno-montovane-mimo-zed-predsazena-montaz-oken-eliminuje-tepelne-mosty\n- Uponor – Tacker (podlahové kúrenie, SK): https://brandportal.uponor.com/m/42399ca8473aaf96/original/TI-Tacker-UFH-C-SK-1144000-v2.pdf\n- Sika – Thermocoat príručka (ETICS, SK): https://svk.sika.com/content/dam/dms/sk01/o/Sika_SK_priruckaA5_Thermocoat.pdf\n- nehnutelnosti.sk – 8 najčastejších chýb pri zatepľovaní: https://www.nehnutelnosti.sk/magazin-o-byvani/1431-8-najcastejsich-chyb-pri-zateplovani-rodinneho-domu\n\n#construction #housebuilding #insulation",
-  "sk": "Pod podlahou nového domu leží štít proti rádioaktívnemu plynu a v stenách sa skrýva betónový opasok, ktorý drží dom pokope. V 3D postavíme moderný murovaný rodinný dom krok za krokom: základy pod nezámrznou hĺbkou, hydroizolácia a ochrana pred radónom, steny z brúsených tehál so škárou 1 mm, veniec, všetky vrstvy strechy zvnútra von, okná v rovine izolácie, skladba podlahy s podlahovým kúrením a zateplenie vrstvu po vrstve. Pri každom kroku: čo kam patrí a čo sa pokazí, keď to chýba.\n\nKapitoly:\n0:00 Čo skrýva dom\n0:22 Pozemok a základy\n1:12 Hydroizolácia, radón a XPS\n2:16 Steny\n3:04 Veniec a strop\n4:01 Vrstvy strechy\n4:56 Okná a rozvody\n5:38 Podlahy\n6:25 Zateplenie fasády\n7:14 Záver\n\nUvádzame bežné hodnoty. Každý dom navrhuje projektant so statikom a pri materiáloch platí technický list výrobku.\n\nZdroje:\n- Vyhláška MZ SR 57/2024 Z. z. (radón, 300 Bq/m³): https://www.zakonypreludi.sk/zz/2024-57\n- ÚVZ SR – Národný akčný plán pre radón: https://uvzsr.sk/documents/d/uvz/narp_letak-pdf\n- IARC/WHO European Code Against Cancer – radon: https://cancer-code-europe.iarc.who.int/wp-content/uploads/2026/03/10-european-code-against-cancer-radon-exposure-factsheet.pdf\n- estav.cz – Základy pro rodinný dům (hloubka): https://www.estav.cz/cz/8688.zaklady-pro-rodinny-dum-hloubka-vyska-a-sirka-zakladoveho-pasu-1\n- estav.cz – Pozední železobetonový věnec: https://www.estav.cz/cz/10863.pozedni-zelezobetonovy-venec-k-cemu-slouzi-a-jaky-mel-vyvoj-na-co-si-dat-pozor\n- Wienerberger SK – Katalóg produktov Porotherm: https://www.wienerberger.sk/content/dam/wienerberger/slovakia/marketing/documents-magazines/brochures/catalogues/Katalog%20produktov%20Porotherm.pdf\n- estav.cz – Tepelně technické problémy podkroví: https://www.estav.cz/cz/1369.tepelne-technicke-problemy-podkrovi\n- estav.cz – Předsazená montáž oken: https://www.estav.cz/cz/12478.okno-montovane-mimo-zed-predsazena-montaz-oken-eliminuje-tepelne-mosty\n- Uponor – Tacker (podlahové kúrenie, SK): https://brandportal.uponor.com/m/42399ca8473aaf96/original/TI-Tacker-UFH-C-SK-1144000-v2.pdf\n- Sika – Thermocoat príručka (ETICS, SK): https://svk.sika.com/content/dam/dms/sk01/o/Sika_SK_priruckaA5_Thermocoat.pdf\n- nehnutelnosti.sk – 8 najčastejších chýb pri zatepľovaní: https://www.nehnutelnosti.sk/magazin-o-byvani/1431-8-najcastejsich-chyb-pri-zateplovani-rodinneho-domu\n\n#stavba #rodinnydom #zateplenie"
+  "sk": "Pod podlahou nového domu leží štít proti rádioaktívnemu plynu a v stenách sa skrýva betónový opasok, ktorý drží dom pokope. V 3D postavíme moderný murovaný rodinný dom krok za krokom: základy pod nezámrznou hĺbkou, hydroizolácia a ochrana pred radónom, steny z brúsených tehál so škárou 1 mm, veniec, všetky vrstvy strechy zvnútra von, okná v rovine izolácie, skladba podlahy s podlahovým kúrením a zateplenie vrstvu po vrstve. Pri každom kroku: čo kam patrí a čo sa pokazí, keď to chýba.\n\nKapitoly:\n0:00 Čo skrýva dom\n0:22 Pozemok a základy\n1:12 Hydroizolácia, radón a XPS\n2:16 Steny\n3:04 Veniec a strop\n4:01 Vrstvy strechy\n4:56 Okná a rozvody\n5:38 Podlahy\n6:25 Zateplenie fasády\n7:14 Záver\n\nUvádzame bežné hodnoty. Každý dom navrhuje projektant so statikom a pri materiáloch platí technický list výrobku.\n\nZdroje:\n- Vyhláška MZ SR 57/2024 Z. z. (radón, 300 Bq/m³): https://www.zakonypreludi.sk/zz/2024-57\n- ÚVZ SR – Národný akčný plán pre radón: https://uvzsr.sk/documents/d/uvz/narp_letak-pdf\n- IARC/WHO European Code Against Cancer – radon: https://cancer-code-europe.iarc.who.int/wp-content/uploads/2026/03/10-european-code-against-cancer-radon-exposure-factsheet.pdf\n- estav.cz – Základy pro rodinný dům (hloubka): https://www.estav.cz/cz/8688.zaklady-pro-rodinny-dum-hloubka-vyska-a-sirka-zakladoveho-pasu-1\n- estav.cz – Pozední železobetonový věnec: https://www.estav.cz/cz/10863.pozedni-zelezobetonovy-venec-k-cemu-slouzi-a-jaky-mel-vyvoj-na-co-si-dat-pozor\n- Wienerberger SK – Katalóg produktov Porotherm: https://www.wienerberger.sk/content/dam/wienerberger/slovakia/marketing/documents-magazines/brochures/catalogues/Katalog%20produktov%20Porotherm.pdf\n- estav.cz – Tepelně technické problémy podkroví: https://www.estav.cz/cz/1369.tepelne-technicke-problemy-podkrovi\n- estav.cz – Předsazená montáž oken: https://www.estav.cz/cz/12478.okno-montovane-mimo-zed-predsazena-montaz-oken-eliminuje-tepelne-mosty\n- Uponor – Tacker (podlahové kúrenie, SK): https://brandportal.uponor.com/m/42399ca8473aaf96/original/TI-Tacker-UFH-C-SK-1144000-v2.pdf\n- Sika – Thermocoat príručka (ETICS, SK): https://svk.sika.com/content/dam/dms/sk01/o/Sika_SK_priruckaA5_Thermocoat.pdf\n- nehnutelnosti.sk – 8 najčastejších chýb pri zatepľovaní: https://www.nehnutelnosti.sk/magazin-o-byvani/1431-8-najcastejsich-chyb-pri-zateplovani-rodinneho-domu\n\n#stavba #rodinnydom #zateplenie",
+  "de": "Unter dem Boden eines neuen Hauses liegt ein Schild gegen radioaktives Gas, und in seinen Wänden hält ein versteckter Betongürtel alles zusammen. Wir bauen ein modernes massives Einfamilienhaus in 3D, Schritt für Schritt: Fundament unter der Frostgrenze, Abdichtung und Radonschutz, Ziegelwände mit 1 mm Fugen, der Ringanker, jede Dachschicht von innen nach außen, Fenster in der Dämmebene, Bodenaufbau mit Fußbodenheizung und die Fassadendämmung Schicht für Schicht. Bei jedem Schritt: was wohin kommt und was ohne schiefgeht.\n\nKapitel:\n0:00 Was ein Haus versteckt\n0:22 Grundstück und Fundament\n1:12 Abdichtung, Radon und XPS\n2:16 Wände\n3:04 Ringanker und Decke\n4:01 Dachschichten\n4:56 Fenster und Installationen\n5:38 Böden\n6:25 Fassadendämmung\n7:14 Schluss\n\nTypische Werte; jedes Haus plant sein eigener Statiker, und es gilt das technische Datenblatt des Produkts.\n\nQuellen:\n- Vyhláška MZ SR 57/2024 Z. z. (radón, 300 Bq/m³): https://www.zakonypreludi.sk/zz/2024-57\n- ÚVZ SR – Národný akčný plán pre radón: https://uvzsr.sk/documents/d/uvz/narp_letak-pdf\n- IARC/WHO European Code Against Cancer – radon: https://cancer-code-europe.iarc.who.int/wp-content/uploads/2026/03/10-european-code-against-cancer-radon-exposure-factsheet.pdf\n- estav.cz – Základy pro rodinný dům (hloubka): https://www.estav.cz/cz/8688.zaklady-pro-rodinny-dum-hloubka-vyska-a-sirka-zakladoveho-pasu-1\n- estav.cz – Pozední železobetonový věnec: https://www.estav.cz/cz/10863.pozedni-zelezobetonovy-venec-k-cemu-slouzi-a-jaky-mel-vyvoj-na-co-si-dat-pozor\n- Wienerberger SK – Katalóg produktov Porotherm: https://www.wienerberger.sk/content/dam/wienerberger/slovakia/marketing/documents-magazines/brochures/catalogues/Katalog%20produktov%20Porotherm.pdf\n- estav.cz – Tepelně technické problémy podkroví: https://www.estav.cz/cz/1369.tepelne-technicke-problemy-podkrovi\n- estav.cz – Předsazená montáž oken: https://www.estav.cz/cz/12478.okno-montovane-mimo-zed-predsazena-montaz-oken-eliminuje-tepelne-mosty\n- Uponor – Tacker (podlahové kúrenie, SK): https://brandportal.uponor.com/m/42399ca8473aaf96/original/TI-Tacker-UFH-C-SK-1144000-v2.pdf\n- Sika – Thermocoat príručka (ETICS, SK): https://svk.sika.com/content/dam/dms/sk01/o/Sika_SK_priruckaA5_Thermocoat.pdf\n- nehnutelnosti.sk – 8 najčastejších chýb pri zatepľovaní: https://www.nehnutelnosti.sk/magazin-o-byvani/1431-8-najcastejsich-chyb-pri-zateplovani-rodinneho-domu\n\n#hausbau #bau #dämmung"
  },
  "hashtags": {
   "en": "#construction #housebuilding #insulation #howitsmade #engineering #architecture #homebuilding #3danimation",
-  "sk": "#stavba #rodinnydom #zateplenie #hydroizolacia #stavebnictvo #zaujimavosti #slovensko #3d"
+  "sk": "#stavba #rodinnydom #zateplenie #hydroizolacia #stavebnictvo #zaujimavosti #slovensko #3d",
+  "de": "#hausbau #bau #dämmung #sowirdsgemacht #technik #architektur #eigenheim #3danimation"
  },
  "thumb_text": {
   "en": "BEHIND THE|PLASTER",
-  "sk": "ČO JE POD|OMIETKOU"
+  "sk": "ČO JE POD|OMIETKOU",
+  "de": "HINTER DEM|PUTZ"
  },
  "question": {
   "en": "Which layer would you check first in your own home? Tell me in the comments.",
-  "sk": "Ktorú vrstvu by si vo svojom dome skontroloval ako prvú? Napíš to do komentárov."
+  "sk": "Ktorú vrstvu by si vo svojom dome skontroloval ako prvú? Napíš to do komentárov.",
+  "de": "Welche Schicht würdest du bei dir zu Hause zuerst prüfen? Schreib's in die Kommentare."
  },
  "thumb_at": 445.0,
  "chapters": [
@@ -33,70 +38,80 @@
    "beat": 0,
    "title": {
     "en": "What a house hides",
-    "sk": "Čo skrýva dom"
+    "sk": "Čo skrýva dom",
+    "de": "Was ein Haus versteckt"
    }
   },
   {
    "beat": 5,
    "title": {
     "en": "Plot and foundations",
-    "sk": "Pozemok a základy"
+    "sk": "Pozemok a základy",
+    "de": "Grundstück und Fundament"
    }
   },
   {
    "beat": 15,
    "title": {
     "en": "Waterproofing, radon and XPS",
-    "sk": "Hydroizolácia, radón a XPS"
+    "sk": "Hydroizolácia, radón a XPS",
+    "de": "Abdichtung, Radon und XPS"
    }
   },
   {
    "beat": 26,
    "title": {
     "en": "Walls",
-    "sk": "Steny"
+    "sk": "Steny",
+    "de": "Wände"
    }
   },
   {
    "beat": 35,
    "title": {
     "en": "Ring beam and ceiling",
-    "sk": "Veniec a strop"
+    "sk": "Veniec a strop",
+    "de": "Ringanker und Decke"
    }
   },
   {
    "beat": 45,
    "title": {
     "en": "Roof layers",
-    "sk": "Vrstvy strechy"
+    "sk": "Vrstvy strechy",
+    "de": "Dachschichten"
    }
   },
   {
    "beat": 56,
    "title": {
     "en": "Windows and installations",
-    "sk": "Okná a rozvody"
+    "sk": "Okná a rozvody",
+    "de": "Fenster und Installationen"
    }
   },
   {
    "beat": 64,
    "title": {
     "en": "Floors",
-    "sk": "Podlahy"
+    "sk": "Podlahy",
+    "de": "Böden"
    }
   },
   {
    "beat": 73,
    "title": {
     "en": "Facade insulation",
-    "sk": "Zateplenie fasády"
+    "sk": "Zateplenie fasády",
+    "de": "Fassadendämmung"
    }
   },
   {
    "beat": 83,
    "title": {
     "en": "Ending",
-    "sk": "Záver"
+    "sk": "Záver",
+    "de": "Schluss"
    }
   }
  ],
@@ -109,906 +124,1068 @@
    "at": 0.0,
    "text": {
     "en": "Under a new house's floor lies a shield against radioactive gas.",
-    "sk": "Pod podlahou nového domu leží štít proti rádioaktívnemu plynu."
+    "sk": "Pod podlahou nového domu leží štít proti rádioaktívnemu plynu.",
+    "de": "Unter dem Boden eines neuen Hauses liegt ein Schild gegen radioaktives Gas."
    },
    "label": {
     "en": "RADIOACTIVE GAS",
-    "sk": "RÁDIOAKTÍVNY PLYN"
+    "sk": "RÁDIOAKTÍVNY PLYN",
+    "de": "RADIOAKTIVES GAS"
    }
   },
   {
    "at": 5.0,
    "text": {
     "en": "Inside its walls, a hidden concrete belt holds the house together.",
-    "sk": "V stenách sa skrýva betónový opasok, ktorý drží dom pokope."
+    "sk": "V stenách sa skrýva betónový opasok, ktorý drží dom pokope.",
+    "de": "In seinen Wänden hält ein versteckter Betongürtel das Haus zusammen."
    },
    "label": {
     "en": "HIDDEN BELT",
-    "sk": "SKRYTÝ OPASOK"
+    "sk": "SKRYTÝ OPASOK",
+    "de": "VERSTECKTER GÜRTEL"
    }
   },
   {
    "at": 9.0,
    "text": {
     "en": "And once it's finished, you'll never see either.",
-    "sk": "A v hotovom dome neuvidíš ani jedno."
+    "sk": "A v hotovom dome neuvidíš ani jedno.",
+    "de": "Und wenn es fertig ist, siehst du keins von beiden."
    }
   },
   {
    "at": 13.0,
    "text": {
     "en": "Let's build one, step by step, from bare ground to the final render.",
-    "sk": "Postavme si jeden, krok za krokom, od holej zeme až po poslednú vrstvu omietky."
+    "sk": "Postavme si jeden, krok za krokom, od holej zeme až po poslednú vrstvu omietky.",
+    "de": "Bauen wir eins, Schritt für Schritt, vom nackten Boden bis zum letzten Putz."
    },
    "label": {
     "en": "STEP BY STEP",
-    "sk": "KROK ZA KROKOM"
+    "sk": "KROK ZA KROKOM",
+    "de": "SCHRITT FÜR SCHRITT"
    }
   },
   {
    "at": 18.0,
    "text": {
     "en": "At every step: what goes where, and what goes wrong without it.",
-    "sk": "Pri každom kroku uvidíš, čo kam patrí a čo sa pokazí, keď to chýba."
+    "sk": "Pri každom kroku uvidíš, čo kam patrí a čo sa pokazí, keď to chýba.",
+    "de": "Bei jedem Schritt: was wohin kommt und was ohne schiefgeht."
    },
    "label": {
     "en": "WHERE + WHY",
-    "sk": "KDE + PREČO"
+    "sk": "KDE + PREČO",
+    "de": "WO + WARUM"
    }
   },
   {
    "at": 23.0,
    "text": {
     "en": "First, a surveyor marks the corners of the house on the plot.",
-    "sk": "Najprv geodet vytýči na pozemku rohy domu."
+    "sk": "Najprv geodet vytýči na pozemku rohy domu.",
+    "de": "Zuerst steckt ein Vermesser die Hausecken auf dem Grundstück ab."
    },
    "label": {
     "en": "SETTING OUT",
-    "sk": "VYTÝČENIE"
+    "sk": "VYTÝČENIE",
+    "de": "ABSTECKEN"
    }
   },
   {
    "at": 28.0,
    "text": {
     "en": "Batter boards hold strings that show where every wall will stand.",
-    "sk": "Lavičky okolo rohov držia šnúry, ktoré ukazujú, kde bude stáť každá stena."
+    "sk": "Lavičky okolo rohov držia šnúry, ktoré ukazujú, kde bude stáť každá stena.",
+    "de": "Am Schnurgerüst hängen Schnüre, die zeigen, wo jede Wand steht."
    },
    "label": {
     "en": "BATTER BOARDS",
-    "sk": "LAVIČKY"
+    "sk": "LAVIČKY",
+    "de": "SCHNURGERÜST"
    }
   },
   {
    "at": 32.0,
    "text": {
     "en": "Ideally, radon in the soil air is measured too, about eighty centimetres down.",
-    "sk": "Najlepšie je zmerať aj radón v pôdnom vzduchu, asi osemdesiat centimetrov pod povrchom."
+    "sk": "Najlepšie je zmerať aj radón v pôdnom vzduchu, asi osemdesiat centimetrov pod povrchom.",
+    "de": "Am besten misst man auch das Radon in der Bodenluft, etwa achtzig Zentimeter tief."
    },
    "label": {
     "en": "0.8 m",
-    "sk": "0,8 m"
+    "sk": "0,8 m",
+    "de": "0,8 m"
    }
   },
   {
    "at": 38.0,
    "text": {
     "en": "Then the excavator digs the trenches for the foundations.",
-    "sk": "Potom bager vykope ryhy pre základy."
+    "sk": "Potom bager vykope ryhy pre základy.",
+    "de": "Dann hebt der Bagger die Gräben für das Fundament aus."
    },
    "label": {
     "en": "TRENCHES",
-    "sk": "RYHY"
+    "sk": "RYHY",
+    "de": "GRÄBEN"
    }
   },
   {
    "at": 42.0,
    "text": {
     "en": "They must go below the frost line: at least eighty centimetres, more in clay.",
-    "sk": "Musia ísť hlbšie, než kam v zime premŕza zem: aspoň osemdesiat centimetrov, v íle ešte hlbšie."
+    "sk": "Musia ísť hlbšie, než kam v zime premŕza zem: aspoň osemdesiat centimetrov, v íle ešte hlbšie.",
+    "de": "Sie müssen unter die Frostgrenze: mindestens achtzig Zentimeter, im Lehmboden mehr."
    },
    "label": {
     "en": "FROST LINE · min. 0.8 m",
-    "sk": "NEZÁMRZNA HĹBKA · min. 0,8 m"
+    "sk": "NEZÁMRZNA HĹBKA · min. 0,8 m",
+    "de": "FROSTGRENZE · min. 0,8 m"
    }
   },
   {
    "at": 47.0,
    "text": {
     "en": "Frozen ground can lift a house, and when it drops back, the walls crack.",
-    "sk": "Zamrznutá zem môže dom nadvihnúť, a keď dom klesne späť, steny popraskajú."
+    "sk": "Zamrznutá zem môže dom nadvihnúť, a keď dom klesne späť, steny popraskajú.",
+    "de": "Gefrorener Boden kann ein Haus anheben, und wenn er wieder absackt, reißen die Wände."
    },
    "label": {
     "en": "FROST HEAVE",
-    "sk": "MRAZ DVÍHA DOM"
+    "sk": "MRAZ DVÍHA DOM",
+    "de": "FROSTHEBUNG"
    }
   },
   {
    "at": 53.0,
    "text": {
     "en": "The trenches are filled with concrete: the foundation strips.",
-    "sk": "Ryhy sa zalejú betónom: to sú základové pásy."
+    "sk": "Ryhy sa zalejú betónom: to sú základové pásy.",
+    "de": "Die Gräben werden mit Beton gefüllt: die Streifenfundamente."
    },
    "label": {
     "en": "FOUNDATION STRIPS",
-    "sk": "ZÁKLADOVÉ PÁSY"
+    "sk": "ZÁKLADOVÉ PÁSY",
+    "de": "STREIFENFUNDAMENTE"
    }
   },
   {
    "at": 57.0,
    "text": {
     "en": "On top, hollow formwork blocks get steel and concrete, up to floor level.",
-    "sk": "Na pásy prídu debniace tvárnice, ktoré sa vystužia oceľou a zalejú betónom až po úroveň podlahy."
+    "sk": "Na pásy prídu debniace tvárnice, ktoré sa vystužia oceľou a zalejú betónom až po úroveň podlahy.",
+    "de": "Darauf bekommen hohle Schalsteine Stahl und Beton, bis auf Bodenhöhe."
    },
    "label": {
     "en": "FORMWORK BLOCKS",
-    "sk": "DEBNIACE TVÁRNICE"
+    "sk": "DEBNIACE TVÁRNICE",
+    "de": "SCHALSTEINE"
    }
   },
   {
    "at": 62.0,
    "text": {
     "en": "Inside, gravel is compacted in layers, and every pipe through the floor is laid now.",
-    "sk": "Dovnútra sa nasype štrk a zhutní sa po vrstvách. Hneď teraz sa uložia aj všetky rúry, ktoré pôjdu cez podlahu."
+    "sk": "Dovnútra sa nasype štrk a zhutní sa po vrstvách. Hneď teraz sa uložia aj všetky rúry, ktoré pôjdu cez podlahu.",
+    "de": "Innen wird Schotter lagenweise verdichtet, und jedes Rohr durch den Boden wird jetzt verlegt."
    },
    "label": {
     "en": "GRAVEL · PIPES",
-    "sk": "ŠTRK · RÚRY"
+    "sk": "ŠTRK · RÚRY",
+    "de": "SCHOTTER · ROHRE"
    }
   },
   {
    "at": 68.0,
    "text": {
     "en": "Then steel mesh, and a concrete slab poured over it.",
-    "sk": "Potom kari sieť a na ňu sa vybetónuje základová doska."
+    "sk": "Potom kari sieť a na ňu sa vybetónuje základová doska.",
+    "de": "Dann eine Bewehrungsmatte, und darüber wird die Bodenplatte betoniert."
    },
    "label": {
     "en": "STEEL MESH · SLAB",
-    "sk": "KARI SIEŤ · DOSKA"
+    "sk": "KARI SIEŤ · DOSKA",
+    "de": "BEWEHRUNG · BODENPLATTE"
    }
   },
   {
    "at": 73.0,
    "text": {
     "en": "Now the most underrated layer: waterproofing.",
-    "sk": "Teraz vrstva, ktorú ľudia najviac podceňujú: hydroizolácia."
+    "sk": "Teraz vrstva, ktorú ľudia najviac podceňujú: hydroizolácia.",
+    "de": "Jetzt die meistunterschätzte Schicht: die Abdichtung."
    },
    "label": {
     "en": "WATERPROOFING",
-    "sk": "HYDROIZOLÁCIA"
+    "sk": "HYDROIZOLÁCIA",
+    "de": "ABDICHTUNG"
    }
   },
   {
    "at": 75.0,
    "text": {
     "en": "Bitumen or plastic sheets cover the whole slab and continue down the outer face.",
-    "sk": "Asfaltové pásy alebo plastové fólie pokryjú celú dosku a pokračujú dolu po vonkajšej strane základov."
+    "sk": "Asfaltové pásy alebo plastové fólie pokryjú celú dosku a pokračujú dolu po vonkajšej strane základov.",
+    "de": "Bitumen- oder Kunststoffbahnen bedecken die ganze Platte und laufen außen nach unten weiter."
    },
    "label": {
     "en": "ONE CONTINUOUS LAYER",
-    "sk": "JEDNA SÚVISLÁ VRSTVA"
+    "sk": "JEDNA SÚVISLÁ VRSTVA",
+    "de": "EINE DURCHGEHENDE SCHICHT"
    }
   },
   {
    "at": 81.0,
    "text": {
     "en": "Overlaps are welded, because one open seam is enough to let water in.",
-    "sk": "Presahy sa zvaria, lebo stačí jeden nezvarený spoj a voda si cestu nájde."
+    "sk": "Presahy sa zvaria, lebo stačí jeden nezvarený spoj a voda si cestu nájde.",
+    "de": "Die Überlappungen werden verschweißt, denn eine offene Naht reicht, damit Wasser reinkommt."
    },
    "label": {
     "en": "WELDED SEAMS",
-    "sk": "ZVARENÉ SPOJE"
+    "sk": "ZVARENÉ SPOJE",
+    "de": "VERSCHWEISSTE NÄHTE"
    }
   },
   {
    "at": 86.0,
    "text": {
     "en": "Made of the right material, the same layer also stops radon, a radioactive gas from rock and soil.",
-    "sk": "Tá istá vrstva, ak je z vhodného materiálu, zastaví aj radón: rádioaktívny plyn, ktorý uniká z hornín a pôdy."
+    "sk": "Tá istá vrstva, ak je z vhodného materiálu, zastaví aj radón: rádioaktívny plyn, ktorý uniká z hornín a pôdy.",
+    "de": "Aus dem richtigen Material hält dieselbe Schicht auch Radon ab, ein radioaktives Gas aus Gestein und Boden."
    },
    "label": {
     "en": "RADON",
-    "sk": "RADÓN"
+    "sk": "RADÓN",
+    "de": "RADON"
    }
   },
   {
    "at": 94.0,
    "text": {
     "en": "It's the second leading cause of lung cancer, and it seeps in through cracks and gaps around pipes.",
-    "sk": "Radón je druhou najčastejšou príčinou rakoviny pľúc a do domu sa dostáva cez trhliny a škáry okolo rúr."
+    "sk": "Radón je druhou najčastejšou príčinou rakoviny pľúc a do domu sa dostáva cez trhliny a škáry okolo rúr.",
+    "de": "Es ist die zweithäufigste Ursache für Lungenkrebs und dringt durch Risse und Spalten an Rohren ein."
    },
    "label": {
     "en": "CRACKS · PIPE GAPS",
-    "sk": "TRHLINY · ŠKÁRY OKOLO RÚR"
+    "sk": "TRHLINY · ŠKÁRY OKOLO RÚR",
+    "de": "RISSE · ROHRSPALTE"
    }
   },
   {
    "at": 101.0,
    "text": {
     "en": "So every pipe gets a sealing collar welded to the membrane.",
-    "sk": "Preto dostane každá rúra tesniacu manžetu privarenú k hydroizolácii."
+    "sk": "Preto dostane každá rúra tesniacu manžetu privarenú k hydroizolácii.",
+    "de": "Deshalb bekommt jedes Rohr eine Dichtmanschette, die mit der Bahn verschweißt wird."
    },
    "label": {
     "en": "SEALING COLLAR",
-    "sk": "TESNIACA MANŽETA"
+    "sk": "TESNIACA MANŽETA",
+    "de": "DICHTMANSCHETTE"
    }
   },
   {
    "at": 105.0,
    "text": {
     "en": "Where there's a lot of radon, pipes under the house can also draw the gas away.",
-    "sk": "Kde je radónu veľa, uložia sa pod dom aj rúry, ktoré ho odsávajú."
+    "sk": "Kde je radónu veľa, uložia sa pod dom aj rúry, ktoré ho odsávajú.",
+    "de": "Wo viel Radon ist, können Rohre unter dem Haus das Gas auch absaugen."
    },
    "label": {
     "en": "SUB-SLAB VENTING",
-    "sk": "ODVETRANIE POD DOMOM"
+    "sk": "ODVETRANIE POD DOMOM",
+    "de": "RADONDRÄNAGE"
    }
   },
   {
    "at": 112.0,
    "text": {
     "en": "Slovakia's reference level for homes: three hundred becquerels per cubic metre, averaged over a year.",
-    "sk": "Referenčná úroveň pre obytné budovy je na Slovensku tristo becquerelov na kubický meter v ročnom priemere."
+    "sk": "Referenčná úroveň pre obytné budovy je na Slovensku tristo becquerelov na kubický meter v ročnom priemere.",
+    "de": "In Deutschland gilt für Wohnungen ein Referenzwert von dreihundert Becquerel pro Kubikmeter, im Jahresmittel."
    },
    "label": {
     "en": "300 Bq/m³ · YEARLY AVERAGE",
-    "sk": "300 Bq/m³ · ROČNÝ PRIEMER"
+    "sk": "300 Bq/m³ · ROČNÝ PRIEMER",
+    "de": "300 Bq/m³ · JAHRESMITTEL"
    }
   },
   {
    "at": 118.0,
    "text": {
     "en": "Around the foundations, below ground, go XPS boards.",
-    "sk": "Okolo základov sa pod zem lepia dosky z XPS."
+    "sk": "Okolo základov sa pod zem lepia dosky z XPS.",
+    "de": "Um das Fundament herum, unter der Erde, kommen XPS-Platten."
    },
    "label": {
     "en": "XPS",
-    "sk": "XPS"
+    "sk": "XPS",
+    "de": "XPS"
    }
   },
   {
    "at": 121.0,
    "text": {
     "en": "Unlike white foam, XPS has closed cells: it barely soaks up water and doesn't give under the soil.",
-    "sk": "XPS má na rozdiel od bieleho polystyrénu uzavreté póry: takmer nenasiakne vodou a vydrží tlak zeminy."
+    "sk": "XPS má na rozdiel od bieleho polystyrénu uzavreté póry: takmer nenasiakne vodou a vydrží tlak zeminy.",
+    "de": "Anders als weißes Styropor hat XPS geschlossene Zellen: Es nimmt kaum Wasser auf und gibt unter der Erde nicht nach."
    },
    "label": {
     "en": "CLOSED CELLS",
-    "sk": "UZAVRETÉ PÓRY"
+    "sk": "UZAVRETÉ PÓRY",
+    "de": "GESCHLOSSENE ZELLEN"
    }
   },
   {
    "at": 129.0,
    "text": {
     "en": "Some low-energy houses even stand on a slab over thick insulation, with no cold bridge into the walls.",
-    "sk": "Niektoré nízkoenergetické domy dokonca stoja na doske položenej na hrubej izolácii, aby medzi zemou a stenami nevznikol tepelný most."
+    "sk": "Niektoré nízkoenergetické domy dokonca stoja na doske položenej na hrubej izolácii, aby medzi zemou a stenami nevznikol tepelný most.",
+    "de": "Manche Niedrigenergiehäuser stehen sogar auf einer Platte über dicker Dämmung, ohne Wärmebrücke in die Wände."
    },
    "label": {
     "en": "COLD BRIDGE",
-    "sk": "TEPELNÝ MOST"
+    "sk": "TEPELNÝ MOST",
+    "de": "WÄRMEBRÜCKE"
    }
   },
   {
    "at": 136.0,
    "text": {
     "en": "Now the walls: here, often large clay blocks full of air chambers.",
-    "sk": "Teraz steny: u nás často z veľkých tehál plných vzduchových dutín."
+    "sk": "Teraz steny: u nás často z veľkých tehál plných vzduchových dutín.",
+    "de": "Jetzt die Wände: hier oft große Ziegel voller Luftkammern."
    },
    "label": {
     "en": "CLAY BLOCK",
-    "sk": "TEHLA"
+    "sk": "TEHLA",
+    "de": "ZIEGEL"
    }
   },
   {
    "at": 141.0,
    "text": {
     "en": "That air is part of the insulation.",
-    "sk": "Aj ten vzduch pomáha izolovať."
+    "sk": "Aj ten vzduch pomáha izolovať.",
+    "de": "Diese Luft ist Teil der Dämmung."
    }
   },
   {
    "at": 144.0,
    "text": {
     "en": "Everything depends on the first row, set level with a laser into at least a centimetre of mortar.",
-    "sk": "Všetko závisí od prvého radu: osádza sa podľa lasera do zakladacej malty, hrubej aspoň jeden centimeter."
+    "sk": "Všetko závisí od prvého radu: osádza sa podľa lasera do zakladacej malty, hrubej aspoň jeden centimeter.",
+    "de": "Alles hängt an der ersten Reihe: mit Laser waagerecht in mindestens einen Zentimeter Mörtel gesetzt."
    },
    "label": {
     "en": "FIRST ROW · min. 10 mm",
-    "sk": "PRVÝ RAD · min. 10 mm"
+    "sk": "PRVÝ RAD · min. 10 mm",
+    "de": "ERSTE REIHE · min. 10 mm"
    }
   },
   {
    "at": 152.0,
    "text": {
     "en": "Because the blocks above are ground flat at the factory and glued with a joint of about one millimetre.",
-    "sk": "Tehly vo vyšších radoch sú totiž vo fabrike zbrúsené do roviny a lepia sa na tenkú škáru, hrubú asi jeden milimeter."
+    "sk": "Tehly vo vyšších radoch sú totiž vo fabrike zbrúsené do roviny a lepia sa na tenkú škáru, hrubú asi jeden milimeter.",
+    "de": "Weil die Steine darüber im Werk plan geschliffen und mit etwa einem Millimeter Fuge geklebt werden."
    },
    "label": {
     "en": "1 mm JOINT",
-    "sk": "ŠKÁRA 1 mm"
+    "sk": "ŠKÁRA 1 mm",
+    "de": "1 mm FUGE"
    }
   },
   {
    "at": 159.0,
    "text": {
     "en": "A joint that thin hides nothing: a crooked first row means a crooked wall.",
-    "sk": "Taká tenká škára nič neskryje: krivý prvý rad znamená krivú stenu."
+    "sk": "Taká tenká škára nič neskryje: krivý prvý rad znamená krivú stenu.",
+    "de": "So eine dünne Fuge verzeiht nichts: Ist die erste Reihe schief, wird die Wand schief."
    }
   },
   {
    "at": 165.0,
    "text": {
     "en": "Some builders use adhesive foam from a can instead of mortar.",
-    "sk": "Niektorí murári namiesto malty používajú lepiacu penu z dózy."
+    "sk": "Niektorí murári namiesto malty používajú lepiacu penu z dózy.",
+    "de": "Manche Bauleute nehmen statt Mörtel Klebeschaum aus der Dose."
    },
    "label": {
     "en": "ADHESIVE FOAM",
-    "sk": "LEPIACA PENA"
+    "sk": "LEPIACA PENA",
+    "de": "KLEBESCHAUM"
    }
   },
   {
    "at": 170.0,
    "text": {
     "en": "The block ends need no mortar: they slot together, tongue and groove.",
-    "sk": "Zvislé škáry netreba maltovať: tehly do seba zapadnú na pero a drážku."
+    "sk": "Zvislé škáry netreba maltovať: tehly do seba zapadnú na pero a drážku.",
+    "de": "Die Stoßfugen brauchen keinen Mörtel: Die Steine greifen ineinander, mit Nut und Feder."
    },
    "label": {
     "en": "TONGUE + GROOVE",
-    "sk": "PERO + DRÁŽKA"
+    "sk": "PERO + DRÁŽKA",
+    "de": "NUT + FEDER"
    }
   },
   {
    "at": 175.0,
    "text": {
     "en": "Over every opening sits a lintel; a short one rests at least twelve and a half centimetres on each side.",
-    "sk": "Nad každým otvorom na okno alebo dvere je preklad. Krátky preklad musí na každej strane ležať na murive aspoň dvanásť a pol centimetra."
+    "sk": "Nad každým otvorom na okno alebo dvere je preklad. Krátky preklad musí na každej strane ležať na murive aspoň dvanásť a pol centimetra.",
+    "de": "Über jeder Öffnung liegt ein Sturz; ein kurzer liegt auf jeder Seite mindestens zwölfeinhalb Zentimeter auf."
    },
    "label": {
     "en": "LINTEL · min. 125 mm",
-    "sk": "PREKLAD · min. 125 mm"
+    "sk": "PREKLAD · min. 125 mm",
+    "de": "STURZ · min. 125 mm"
    }
   },
   {
    "at": 183.0,
    "text": {
     "en": "Longer ones need even more.",
-    "sk": "Dlhšie potrebujú ešte viac."
+    "sk": "Dlhšie potrebujú ešte viac.",
+    "de": "Längere brauchen noch mehr."
    },
    "label": {
     "en": "200–250 mm",
-    "sk": "200–250 mm"
+    "sk": "200–250 mm",
+    "de": "200–250 mm"
    }
   },
   {
    "at": 185.0,
    "text": {
     "en": "On top of the walls comes something few people have heard of: the ring beam.",
-    "sk": "Na vrch stien príde niečo, o čom počul málokto: veniec."
+    "sk": "Na vrch stien príde niečo, o čom počul málokto: veniec.",
+    "de": "Oben auf die Wände kommt etwas, von dem kaum jemand gehört hat: der Ringanker."
    },
    "label": {
     "en": "RING BEAM",
-    "sk": "VENIEC"
+    "sk": "VENIEC",
+    "de": "RINGANKER"
    }
   },
   {
    "at": 191.0,
    "text": {
     "en": "A band of reinforced concrete around the whole house, like a belt.",
-    "sk": "Železobetónový pás okolo celého domu, ako opasok."
+    "sk": "Železobetónový pás okolo celého domu, ako opasok.",
+    "de": "Ein Band aus Stahlbeton um das ganze Haus, wie ein Gürtel."
    },
    "label": {
     "en": "REINFORCED CONCRETE",
-    "sk": "ŽELEZOBETÓN"
+    "sk": "ŽELEZOBETÓN",
+    "de": "STAHLBETON"
    }
   },
   {
    "at": 196.0,
    "text": {
     "en": "Masonry handles pressure, but on its own it holds together poorly.",
-    "sk": "Murivo unesie veľký tlak, ale samo osebe zle drží pokope."
+    "sk": "Murivo unesie veľký tlak, ale samo osebe zle drží pokope.",
+    "de": "Mauerwerk hält Druck aus, aber allein hält es schlecht zusammen."
    }
   },
   {
    "at": 201.0,
    "text": {
     "en": "It ties the walls, carries the roof's forces, and helps prevent cracks when the ground settles unevenly.",
-    "sk": "Veniec spája steny, prenáša sily od strechy a pomáha predchádzať trhlinám, keď zem nerovnomerne sadá."
+    "sk": "Veniec spája steny, prenáša sily od strechy a pomáha predchádzať trhlinám, keď zem nerovnomerne sadá.",
+    "de": "Er verbindet die Wände, trägt die Kräfte vom Dach und verhindert Risse, wenn sich der Boden ungleichmäßig setzt."
    },
    "label": {
     "en": "TIES · CARRIES · PREVENTS CRACKS",
-    "sk": "SPÁJA · PRENÁŠA · CHRÁNI PRED TRHLINAMI"
+    "sk": "SPÁJA · PRENÁŠA · CHRÁNI PRED TRHLINAMI",
+    "de": "VERBINDET · TRÄGT · VERHINDERT RISSE"
    }
   },
   {
    "at": 207.0,
    "text": {
     "en": "But concrete leaks heat far more than clay blocks, so it gets a strip of insulation on the outside.",
-    "sk": "Betón však púšťa teplo oveľa viac ako tehly, preto dostane zvonka pás izolácie."
+    "sk": "Betón však púšťa teplo oveľa viac ako tehly, preto dostane zvonka pás izolácie.",
+    "de": "Aber Beton leitet Wärme viel stärker als Ziegel, deshalb bekommt er außen einen Dämmstreifen."
    },
    "label": {
     "en": "INSULATION STRIP",
-    "sk": "PÁS IZOLÁCIE"
+    "sk": "PÁS IZOLÁCIE",
+    "de": "DÄMMSTREIFEN"
    }
   },
   {
    "at": 215.0,
    "text": {
     "en": "The ceiling: often thin precast panels, five to seven centimetres, that act as formwork and stay in place.",
-    "sk": "Strop: často tenké filigránové dosky, hrubé päť až sedem centimetrov, ktoré slúžia ako debnenie a v strope zostanú."
+    "sk": "Strop: často tenké filigránové dosky, hrubé päť až sedem centimetrov, ktoré slúžia ako debnenie a v strope zostanú.",
+    "de": "Die Decke: oft dünne Fertigteilplatten, fünf bis sieben Zentimeter, die als Schalung dienen und drinbleiben."
    },
    "label": {
     "en": "FILIGREE PANELS · 5–7 cm",
-    "sk": "FILIGRÁNOVÉ DOSKY · 5–7 cm"
+    "sk": "FILIGRÁNOVÉ DOSKY · 5–7 cm",
+    "de": "FILIGRANPLATTEN · 5–7 cm"
    }
   },
   {
    "at": 222.0,
    "text": {
     "en": "More steel on top, then concrete over everything.",
-    "sk": "Navrch príde ďalšia výstuž a všetko sa zaleje betónom."
+    "sk": "Navrch príde ďalšia výstuž a všetko sa zaleje betónom.",
+    "de": "Obendrauf mehr Stahl, dann Beton über alles."
    },
    "label": {
     "en": "TOPPING CONCRETE",
-    "sk": "NADBETÓNOVANIE"
+    "sk": "NADBETÓNOVANIE",
+    "de": "AUFBETON"
    }
   },
   {
    "at": 226.0,
    "text": {
     "en": "Props stay underneath for about two weeks.",
-    "sk": "Stojky zostanú pod stropom asi dva týždne."
+    "sk": "Stojky zostanú pod stropom asi dva týždne.",
+    "de": "Darunter bleiben etwa zwei Wochen lang Stützen stehen."
    },
    "label": {
     "en": "≈ 14 DAYS",
-    "sk": "≈ 14 DNÍ"
+    "sk": "≈ 14 DNÍ",
+    "de": "≈ 14 TAGE"
    }
   },
   {
    "at": 229.0,
    "text": {
     "en": "Upstairs, it repeats: walls, lintels, and another ring beam under the roof.",
-    "sk": "Na poschodí sa to zopakuje: steny, preklady a pod strechou ďalší veniec."
+    "sk": "Na poschodí sa to zopakuje: steny, preklady a pod strechou ďalší veniec.",
+    "de": "Oben geht es von vorn los: Wände, Stürze und noch ein Ringanker unter dem Dach."
    }
   },
   {
    "at": 234.0,
    "text": {
     "en": "Quick thing: if you like seeing how things really work, subscribe. The next build is on its way.",
-    "sk": "Rýchlo jedna vec: ak ťa baví sledovať, ako veci naozaj fungujú, daj odber. Ďalšia stavba sa už chystá."
+    "sk": "Rýchlo jedna vec: ak ťa baví sledovať, ako veci naozaj fungujú, daj odber. Ďalšia stavba sa už chystá.",
+    "de": "Kurz noch: Wenn du gern siehst, wie Dinge wirklich funktionieren, abonnier den Kanal. Der nächste Bau kommt bald."
    },
    "label": {
     "en": "SUBSCRIBE",
-    "sk": "ODBERAŤ"
+    "sk": "ODBERAŤ",
+    "de": "ABONNIEREN"
    }
   },
   {
    "at": 241.0,
    "text": {
     "en": "The roof starts with the truss: rafters on a wall plate anchored to the ring beam.",
-    "sk": "Strecha začína krovom: krokvy ležia na pomúrnici ukotvenej do venca."
+    "sk": "Strecha začína krovom: krokvy ležia na pomúrnici ukotvenej do venca.",
+    "de": "Das Dach beginnt mit dem Dachstuhl: Sparren auf einer Fußpfette, die im Ringanker verankert ist."
    },
    "label": {
     "en": "WALL PLATE · RAFTERS",
-    "sk": "POMÚRNICA · KROKVY"
+    "sk": "POMÚRNICA · KROKVY",
+    "de": "FUSSPFETTE · SPARREN"
    }
   },
   {
    "at": 248.0,
    "text": {
     "en": "Now the roof layers, inside out. The order matters.",
-    "sk": "Teraz vrstvy strechy, zvnútra von. Na poradí záleží."
+    "sk": "Teraz vrstvy strechy, zvnútra von. Na poradí záleží.",
+    "de": "Jetzt die Dachschichten, von innen nach außen. Die Reihenfolge zählt."
    },
    "label": {
     "en": "INSIDE → OUTSIDE",
-    "sk": "ZVNÚTRA → VON"
+    "sk": "ZVNÚTRA → VON",
+    "de": "INNEN → AUSSEN"
    }
   },
   {
    "at": 251.0,
    "text": {
     "en": "Plasterboard first, then a vapour barrier: a foil with every joint taped.",
-    "sk": "Najprv sadrokartón, potom parozábrana: fólia, ktorej sa každý spoj prelepí páskou."
+    "sk": "Najprv sadrokartón, potom parozábrana: fólia, ktorej sa každý spoj prelepí páskou.",
+    "de": "Zuerst Gipskarton, dann eine Dampfbremse: eine Folie, jeder Stoß abgeklebt."
    },
    "label": {
     "en": "VAPOUR BARRIER",
-    "sk": "PAROZÁBRANA"
+    "sk": "PAROZÁBRANA",
+    "de": "DAMPFBREMSE"
    }
   },
   {
    "at": 256.0,
    "text": {
     "en": "Then about twenty centimetres of insulation between the rafters, and more beneath them.",
-    "sk": "Potom asi dvadsať centimetrov izolácie medzi krokvami a ďalšia vrstva pod nimi."
+    "sk": "Potom asi dvadsať centimetrov izolácie medzi krokvami a ďalšia vrstva pod nimi.",
+    "de": "Dann etwa zwanzig Zentimeter Dämmung zwischen den Sparren und noch mehr darunter."
    },
    "label": {
     "en": "≈ 20 cm + MORE",
-    "sk": "≈ 20 cm + ĎALŠIA VRSTVA"
+    "sk": "≈ 20 cm + ĎALŠIA VRSTVA",
+    "de": "≈ 20 cm + MEHR"
    }
   },
   {
    "at": 262.0,
    "text": {
     "en": "Why is the foil on the warm side? Warm room air carries water vapour.",
-    "sk": "Prečo je fólia na teplej strane? Teplý vzduch v izbách obsahuje vodnú paru."
+    "sk": "Prečo je fólia na teplej strane? Teplý vzduch v izbách obsahuje vodnú paru.",
+    "de": "Warum ist die Folie auf der warmen Seite? Warme Raumluft trägt Wasserdampf."
    },
    "label": {
     "en": "WARM SIDE",
-    "sk": "TEPLÁ STRANA"
+    "sk": "TEPLÁ STRANA",
+    "de": "WARME SEITE"
    }
   },
   {
    "at": 268.0,
    "text": {
     "en": "In the insulation it cools, turns to water, and in winter it can even freeze.",
-    "sk": "V izolácii sa ochladí, zmení sa na vodu a v zime môže aj zamrznúť."
+    "sk": "V izolácii sa ochladí, zmení sa na vodu a v zime môže aj zamrznúť.",
+    "de": "In der Dämmung kühlt er ab, wird zu Wasser und kann im Winter sogar gefrieren."
    },
    "label": {
     "en": "CONDENSATION · ICE",
-    "sk": "KONDENZÁCIA · ĽAD"
+    "sk": "KONDENZÁCIA · ĽAD",
+    "de": "KONDENSAT · EIS"
    }
   },
   {
    "at": 274.0,
    "text": {
     "en": "Wet insulation stops insulating, and the timber suffers.",
-    "sk": "Mokrá izolácia prestane izolovať a poškodzuje sa aj drevo krovu."
+    "sk": "Mokrá izolácia prestane izolovať a poškodzuje sa aj drevo krovu.",
+    "de": "Nasse Dämmung dämmt nicht mehr, und das Holz leidet."
    }
   },
   {
    "at": 277.0,
    "text": {
     "en": "Over the rafters, a diffusion membrane lets vapour out but stops water that gets under the tiles.",
-    "sk": "Na krokvách je difúzna fólia: paru pustí von, ale zastaví vodu, ktorá zatečie pod škridly."
+    "sk": "Na krokvách je difúzna fólia: paru pustí von, ale zastaví vodu, ktorá zatečie pod škridly.",
+    "de": "Über den Sparren lässt eine Unterspannbahn Dampf raus, hält aber Wasser auf, das unter die Ziegel gelangt."
    },
    "label": {
     "en": "DIFFUSION MEMBRANE",
-    "sk": "DIFÚZNA FÓLIA"
+    "sk": "DIFÚZNA FÓLIA",
+    "de": "UNTERSPANNBAHN"
    }
   },
   {
    "at": 284.0,
    "text": {
     "en": "Counter-battens leave an air gap that carries moisture away.",
-    "sk": "Kontralaty vytvoria vzduchovú medzeru, cez ktorú sa vlhkosť odvetrá."
+    "sk": "Kontralaty vytvoria vzduchovú medzeru, cez ktorú sa vlhkosť odvetrá.",
+    "de": "Die Konterlatten lassen einen Luftspalt, der Feuchtigkeit abführt."
    },
    "label": {
     "en": "COUNTER-BATTENS · AIR GAP",
-    "sk": "KONTRALATY · VZDUCHOVÁ MEDZERA"
+    "sk": "KONTRALATY · VZDUCHOVÁ MEDZERA",
+    "de": "KONTERLATTEN · LUFTSPALT"
    }
   },
   {
    "at": 288.0,
    "text": {
     "en": "Battens go across, and the tiles hang on them.",
-    "sk": "Krížom na ne sa pribijú laty a na laty sa zavesia škridly."
+    "sk": "Krížom na ne sa pribijú laty a na laty sa zavesia škridly.",
+    "de": "Quer kommen Dachlatten, und daran hängen die Ziegel."
    },
    "label": {
     "en": "BATTENS · TILES",
-    "sk": "LATY · ŠKRIDLY"
+    "sk": "LATY · ŠKRIDLY",
+    "de": "LATTEN · ZIEGEL"
    }
   },
   {
    "at": 292.0,
    "text": {
     "en": "Tight inside, open outside: that's the rule for the whole house.",
-    "sk": "Zvnútra tesne, zvonka otvorene: toto pravidlo platí pre celý dom."
+    "sk": "Zvnútra tesne, zvonka otvorene: toto pravidlo platí pre celý dom.",
+    "de": "Innen dicht, außen offen: Das ist die Regel fürs ganze Haus."
    },
    "label": {
     "en": "TIGHT INSIDE · OPEN OUTSIDE",
-    "sk": "ZVNÚTRA TESNE · ZVONKA OTVORENE"
+    "sk": "ZVNÚTRA TESNE · ZVONKA OTVORENE",
+    "de": "INNEN DICHT · AUSSEN OFFEN"
    }
   },
   {
    "at": 297.0,
    "text": {
     "en": "Windows too. In low-energy houses they're often set forward, in line with the insulation, on brackets.",
-    "sk": "Platí to aj pre okná. V nízkoenergetických domoch sa často osadzujú vysunuté dopredu, na konzoly, do roviny izolácie."
+    "sk": "Platí to aj pre okná. V nízkoenergetických domoch sa často osadzujú vysunuté dopredu, na konzoly, do roviny izolácie.",
+    "de": "Auch die Fenster. In Niedrigenergiehäusern sitzen sie oft vorgesetzt auf Konsolen, in der Dämmebene."
    },
    "label": {
     "en": "IN THE INSULATION PLANE",
-    "sk": "V ROVINE IZOLÁCIE"
+    "sk": "V ROVINE IZOLÁCIE",
+    "de": "IN DER DÄMMEBENE"
    }
   },
   {
    "at": 303.0,
    "text": {
     "en": "The insulation then wraps the frame, leaving no cold edge for mould.",
-    "sk": "Izolácia potom prekryje rám a nevznikne studený okraj, kde by rástla pleseň."
+    "sk": "Izolácia potom prekryje rám a nevznikne studený okraj, kde by rástla pleseň.",
+    "de": "Die Dämmung umhüllt dann den Rahmen und lässt keinen kalten Rand für Schimmel."
    },
    "label": {
     "en": "NO COLD EDGE",
-    "sk": "BEZ STUDENÉHO OKRAJA"
+    "sk": "BEZ STUDENÉHO OKRAJA",
+    "de": "KEIN KALTER RAND"
    }
   },
   {
    "at": 308.0,
    "text": {
     "en": "The gap gets foam, then tape: vapour-tight inside, vapour-open outside.",
-    "sk": "Škára sa vyplní penou a prelepí páskami: zvnútra parotesnou, zvonka paropriepustnou."
+    "sk": "Škára sa vyplní penou a prelepí páskami: zvnútra parotesnou, zvonka paropriepustnou.",
+    "de": "In die Fuge kommt Schaum, dann Band: innen dampfdicht, außen dampfoffen."
    },
    "label": {
     "en": "INSIDE TAPE · FOAM · OUTSIDE TAPE",
-    "sk": "VNÚTORNÁ PÁSKA · PENA · VONKAJŠIA PÁSKA"
+    "sk": "VNÚTORNÁ PÁSKA · PENA · VONKAJŠIA PÁSKA",
+    "de": "BAND INNEN · SCHAUM · BAND AUSSEN"
    }
   },
   {
    "at": 313.0,
    "text": {
     "en": "Without the inside tape, humid air gets into the foam and condenses there.",
-    "sk": "Bez vnútornej pásky sa vlhký vzduch dostane do peny a vlhkosť v nej skondenzuje."
+    "sk": "Bez vnútornej pásky sa vlhký vzduch dostane do peny a vlhkosť v nej skondenzuje.",
+    "de": "Ohne das Band innen kommt feuchte Luft in den Schaum und kondensiert dort."
    }
   },
   {
    "at": 319.0,
    "text": {
     "en": "Before plastering, electricians and plumbers bring cables, water, drains and heating.",
-    "sk": "Pred omietkami prídu elektrikári a inštalatéri a urobia rozvody elektriny, vody, odpadu a kúrenia."
+    "sk": "Pred omietkami prídu elektrikári a inštalatéri a urobia rozvody elektriny, vody, odpadu a kúrenia.",
+    "de": "Vor dem Putz verlegen Elektriker und Installateure Kabel, Wasser, Abwasser und Heizung."
    },
    "label": {
     "en": "BEFORE PLASTER",
-    "sk": "PRED OMIETKAMI"
+    "sk": "PRED OMIETKAMI",
+    "de": "VOR DEM PUTZ"
    }
   },
   {
    "at": 323.0,
    "text": {
     "en": "They run in wall grooves, mostly vertical, because horizontal ones weaken the wall more.",
-    "sk": "Rúry a káble idú v stenách v drážkach. Drážky sú hlavne zvislé, lebo vodorovné stenu oslabia viac."
+    "sk": "Rúry a káble idú v stenách v drážkach. Drážky sú hlavne zvislé, lebo vodorovné stenu oslabia viac.",
+    "de": "Sie laufen in Schlitzen in der Wand, meist senkrecht, weil waagerechte die Wand stärker schwächen."
    },
    "label": {
     "en": "VERTICAL ✓ HORIZONTAL ✗",
-    "sk": "ZVISLO ✓ VODOROVNE ✗"
+    "sk": "ZVISLO ✓ VODOROVNE ✗",
+    "de": "SENKRECHT ✓ WAAGERECHT ✗"
    }
   },
   {
    "at": 329.0,
    "text": {
     "en": "Pipes in the floor lie on the waterproofing downstairs, and on the slab upstairs.",
-    "sk": "Rozvody v podlahe ležia na prízemí na hydroizolácii a na poschodí na stropnej doske."
+    "sk": "Rozvody v podlahe ležia na prízemí na hydroizolácii a na poschodí na stropnej doske.",
+    "de": "Die Rohre im Boden liegen unten auf der Abdichtung und oben auf der Decke."
    }
   },
   {
    "at": 335.0,
    "text": {
     "en": "Then plaster hides it all. Tip: photograph every wall first.",
-    "sk": "Potom všetko skryje omietka. Tip: predtým odfoť každú stenu."
+    "sk": "Potom všetko skryje omietka. Tip: predtým odfoť každú stenu.",
+    "de": "Dann versteckt der Putz alles. Tipp: Fotografier vorher jede Wand."
    },
    "label": {
     "en": "PHOTO TIP",
-    "sk": "TIP: FOTKA"
+    "sk": "TIP: FOTKA",
+    "de": "FOTO-TIPP"
    }
   },
   {
    "at": 339.0,
    "text": {
     "en": "Now the floor: much thicker than it looks.",
-    "sk": "Teraz podlaha: je oveľa hrubšia, než sa zdá."
+    "sk": "Teraz podlaha: je oveľa hrubšia, než sa zdá.",
+    "de": "Jetzt der Boden: viel dicker, als er aussieht."
    },
    "label": {
     "en": "FLOOR BUILD-UP",
-    "sk": "SKLADBA PODLAHY"
+    "sk": "SKLADBA PODLAHY",
+    "de": "BODENAUFBAU"
    }
   },
   {
    "at": 342.0,
    "text": {
     "en": "Downstairs, insulation boards lie on the waterproofing: a big share of heat can escape downward.",
-    "sk": "Na prízemí ležia na hydroizolácii dosky tepelnej izolácie, lebo veľa tepla môže unikať do zeme."
+    "sk": "Na prízemí ležia na hydroizolácii dosky tepelnej izolácie, lebo veľa tepla môže unikať do zeme.",
+    "de": "Unten liegen Dämmplatten auf der Abdichtung: Viel Wärme kann nach unten verloren gehen."
    },
    "label": {
     "en": "FLOOR INSULATION",
-    "sk": "TEPELNÁ IZOLÁCIA"
+    "sk": "TEPELNÁ IZOLÁCIA",
+    "de": "BODENDÄMMUNG"
    }
   },
   {
    "at": 348.0,
    "text": {
     "en": "Upstairs, a softer layer dampens the noise of footsteps.",
-    "sk": "Na poschodí tlmí hluk krokov mäkšia kročajová izolácia."
+    "sk": "Na poschodí tlmí hluk krokov mäkšia kročajová izolácia.",
+    "de": "Oben dämpft eine weichere Schicht den Lärm von Schritten."
    },
    "label": {
     "en": "IMPACT SOUND",
-    "sk": "KROČAJOVÁ IZOLÁCIA"
+    "sk": "KROČAJOVÁ IZOLÁCIA",
+    "de": "TRITTSCHALL"
    }
   },
   {
    "at": 352.0,
    "text": {
     "en": "A foam edge strip runs along every wall, so the floor touches no wall.",
-    "sk": "Pozdĺž stien vedie penový okrajový pás, aby sa podlaha nedotýkala žiadnej steny."
+    "sk": "Pozdĺž stien vedie penový okrajový pás, aby sa podlaha nedotýkala žiadnej steny.",
+    "de": "An jeder Wand läuft ein Randdämmstreifen, damit der Boden keine Wand berührt."
    },
    "label": {
     "en": "EDGE STRIP",
-    "sk": "OKRAJOVÝ PÁS"
+    "sk": "OKRAJOVÝ PÁS",
+    "de": "RANDSTREIFEN"
    }
   },
   {
    "at": 358.0,
    "text": {
     "en": "It's a floating floor: it can move as it warms, and passes less sound into the walls.",
-    "sk": "Je to plávajúca podlaha: pri zohriatí sa môže hýbať a do stien prenáša menej zvuku."
+    "sk": "Je to plávajúca podlaha: pri zohriatí sa môže hýbať a do stien prenáša menej zvuku.",
+    "de": "Das ist ein schwimmender Estrich: Er kann sich beim Aufheizen bewegen und leitet weniger Schall in die Wände."
    },
    "label": {
     "en": "FLOATING FLOOR",
-    "sk": "PLÁVAJÚCA PODLAHA"
+    "sk": "PLÁVAJÚCA PODLAHA",
+    "de": "SCHWIMMENDER ESTRICH"
    }
   },
   {
    "at": 365.0,
    "text": {
     "en": "Then a foil, and heating pipes clipped down in loops.",
-    "sk": "Potom fólia a na ňu rúrky podlahového kúrenia, uložené v slučkách a pripnuté sponkami."
+    "sk": "Potom fólia a na ňu rúrky podlahového kúrenia, uložené v slučkách a pripnuté sponkami.",
+    "de": "Dann eine Folie, und die Heizrohre werden in Schleifen festgetackert."
    },
    "label": {
     "en": "UNDERFLOOR HEATING",
-    "sk": "PODLAHOVÉ KÚRENIE"
+    "sk": "PODLAHOVÉ KÚRENIE",
+    "de": "FUSSBODENHEIZUNG"
    }
   },
   {
    "at": 369.0,
    "text": {
     "en": "Screed covers them: typically at least four and a half centimetres of cement, or three and a half of anhydrite.",
-    "sk": "Zaleje ich poter: nad rúrkami zvyčajne aspoň štyri a pol centimetra cementového poteru alebo tri a pol centimetra anhydritového."
+    "sk": "Zaleje ich poter: nad rúrkami zvyčajne aspoň štyri a pol centimetra cementového poteru alebo tri a pol centimetra anhydritového.",
+    "de": "Darüber kommt Estrich: meist mindestens viereinhalb Zentimeter Zement oder dreieinhalb Anhydrit."
    },
    "label": {
     "en": "SCREED: ≥ 45 mm / ≥ 35 mm",
-    "sk": "POTER: ≥ 45 mm / ≥ 35 mm"
+    "sk": "POTER: ≥ 45 mm / ≥ 35 mm",
+    "de": "ESTRICH: ≥ 45 mm / ≥ 35 mm"
    }
   },
   {
    "at": 377.0,
    "text": {
     "en": "A cement screed waits about three weeks before the heating first goes on.",
-    "sk": "Pri cementovom potere treba počkať asi tri týždne, kým sa prvýkrát zapne kúrenie."
+    "sk": "Pri cementovom potere treba počkať asi tri týždne, kým sa prvýkrát zapne kúrenie.",
+    "de": "Ein Zementestrich wartet etwa drei Wochen, bevor die Heizung zum ersten Mal läuft."
    },
    "label": {
     "en": "≈ 21 DAYS",
-    "sk": "≈ 21 DNÍ"
+    "sk": "≈ 21 DNÍ",
+    "de": "≈ 21 TAGE"
    }
   },
   {
    "at": 383.0,
    "text": {
     "en": "Only then come tiles, wood or vinyl.",
-    "sk": "Až potom príde dlažba, drevo alebo vinyl."
+    "sk": "Až potom príde dlažba, drevo alebo vinyl.",
+    "de": "Erst dann kommen Fliesen, Holz oder Vinyl."
    },
    "label": {
     "en": "FINISHED FLOOR",
-    "sk": "HOTOVÁ PODLAHA"
+    "sk": "HOTOVÁ PODLAHA",
+    "de": "BODENBELAG"
    }
   },
   {
    "at": 386.0,
    "text": {
     "en": "Finally, the coat the whole house wears: the facade insulation.",
-    "sk": "A nakoniec kabát pre celý dom: zateplenie fasády."
+    "sk": "A nakoniec kabát pre celý dom: zateplenie fasády.",
+    "de": "Zum Schluss der Mantel, den das ganze Haus trägt: die Fassadendämmung."
    },
    "label": {
     "en": "FACADE INSULATION",
-    "sk": "ZATEPLENIE"
+    "sk": "ZATEPLENIE",
+    "de": "FASSADENDÄMMUNG"
    }
   },
   {
    "at": 390.0,
    "text": {
     "en": "At the base, where rain splashes, it's XPS again.",
-    "sk": "Pri sokli, kam strieka dážď, je opäť XPS."
+    "sk": "Pri sokli, kam strieka dážď, je opäť XPS.",
+    "de": "Am Sockel, wo der Regen hochspritzt, kommt wieder XPS."
    },
    "label": {
     "en": "PLINTH · XPS",
-    "sk": "SOKEL · XPS"
+    "sk": "SOKEL · XPS",
+    "de": "SOCKEL · XPS"
    }
   },
   {
    "at": 394.0,
    "text": {
     "en": "Above it, polystyrene or mineral wool, today usually fifteen to twenty centimetres thick.",
-    "sk": "Vyššie ide polystyrén alebo minerálna vlna, dnes zvyčajne v hrúbke pätnásť až dvadsať centimetrov."
+    "sk": "Vyššie ide polystyrén alebo minerálna vlna, dnes zvyčajne v hrúbke pätnásť až dvadsať centimetrov.",
+    "de": "Darüber Styropor oder Mineralwolle, heute meist fünfzehn bis zwanzig Zentimeter dick."
    },
    "label": {
     "en": "15–20 cm",
-    "sk": "15–20 cm"
+    "sk": "15–20 cm",
+    "de": "15–20 cm"
    }
   },
   {
    "at": 399.0,
    "text": {
     "en": "Adhesive goes around the edge plus a few dabs in the middle, never dabs alone.",
-    "sk": "Lepidlo sa nanáša pásom po obvode a pár terčmi v strede, nikdy nie len na terče."
+    "sk": "Lepidlo sa nanáša pásom po obvode a pár terčmi v strede, nikdy nie len na terče.",
+    "de": "Der Kleber kommt als Randwulst plus ein paar Punkte in die Mitte, nie nur Punkte."
    },
    "label": {
     "en": "EDGE STRIP + DABS",
-    "sk": "PÁS PO OBVODE + TERČE"
+    "sk": "PÁS PO OBVODE + TERČE",
+    "de": "RANDWULST + PUNKTE"
    }
   },
   {
    "at": 405.0,
    "text": {
     "en": "At minimum, roughly a third of the board must be glued.",
-    "sk": "Prilepená musí byť minimálne zhruba tretina dosky."
+    "sk": "Prilepená musí byť minimálne zhruba tretina dosky.",
+    "de": "Mindestens etwa ein Drittel der Platte muss verklebt sein."
    },
    "label": {
     "en": "≥ 30–40 %",
-    "sk": "≥ 30–40 %"
+    "sk": "≥ 30–40 %",
+    "de": "≥ 30–40 %"
    }
   },
   {
    "at": 410.0,
    "text": {
     "en": "Then the dowels, usually six per square metre.",
-    "sk": "Potom kotvy, zvyčajne šesť na štvorcový meter."
+    "sk": "Potom kotvy, zvyčajne šesť na štvorcový meter.",
+    "de": "Dann die Dübel, meist sechs pro Quadratmeter."
    },
    "label": {
     "en": "6 PER m²",
-    "sk": "6 NA m²"
+    "sk": "6 NA m²",
+    "de": "6 PRO m²"
    }
   },
   {
    "at": 413.0,
    "text": {
     "en": "Set badly, they later show through as spots, like a leopard.",
-    "sk": "Keď sú osadené zle, neskôr presvitnú na fasáde ako leopardie škvrny."
+    "sk": "Keď sú osadené zle, neskôr presvitnú na fasáde ako leopardie škvrny.",
+    "de": "Schlecht gesetzt, zeichnen sie sich später als Flecken ab, wie bei einem Leoparden."
    },
    "label": {
     "en": "'LEOPARD' SPOTS",
-    "sk": "LEOPARDIE ŠKVRNY"
+    "sk": "LEOPARDIE ŠKVRNY",
+    "de": "'LEOPARDEN'-FLECKEN"
    }
   },
   {
    "at": 418.0,
    "text": {
     "en": "Next, a few millimetres of base coat with fibreglass mesh pressed in, strips overlapping ten centimetres.",
-    "sk": "Ďalej príde pár milimetrov stierky a do nej sa vtlačí sklotextilná sieťka. Pásy sieťky sa prekrývajú o desať centimetrov."
+    "sk": "Ďalej príde pár milimetrov stierky a do nej sa vtlačí sklotextilná sieťka. Pásy sieťky sa prekrývajú o desať centimetrov.",
+    "de": "Dann ein paar Millimeter Unterputz mit eingedrücktem Glasfasergewebe, die Bahnen zehn Zentimeter überlappt."
    },
    "label": {
     "en": "MESH · 10 cm OVERLAP",
-    "sk": "SIEŤKA · PRESAH 10 cm"
+    "sk": "SIEŤKA · PRESAH 10 cm",
+    "de": "GEWEBE · 10 cm ÜBERLAPPUNG"
    }
   },
   {
    "at": 424.0,
    "text": {
     "en": "Window corners get an extra diagonal piece, so cracks don't start there.",
-    "sk": "Rohy okien dostanú ešte šikmý kus sieťky, aby sa od nich nerobili trhliny."
+    "sk": "Rohy okien dostanú ešte šikmý kus sieťky, aby sa od nich nerobili trhliny.",
+    "de": "Fensterecken bekommen ein extra Stück Gewebe schräg, damit dort keine Risse entstehen."
    },
    "label": {
     "en": "DIAGONAL MESH",
-    "sk": "ŠIKMÁ SIEŤKA"
+    "sk": "ŠIKMÁ SIEŤKA",
+    "de": "DIAGONALARMIERUNG"
    }
   },
   {
    "at": 429.0,
    "text": {
     "en": "Last, a primer and a thin coloured render: the face you see.",
-    "sk": "Nakoniec penetrácia a tenká farebná omietka: jediné, čo z fasády vidíš."
+    "sk": "Nakoniec penetrácia a tenká farebná omietka: jediné, čo z fasády vidíš.",
+    "de": "Zuletzt Grundierung und ein dünner farbiger Oberputz: das Gesicht, das du siehst."
    },
    "label": {
     "en": "PRIMER · RENDER",
-    "sk": "PENETRÁCIA · OMIETKA"
+    "sk": "PENETRÁCIA · OMIETKA",
+    "de": "GRUNDIERUNG · OBERPUTZ"
    }
   },
   {
    "at": 434.0,
    "text": {
     "en": "From the ground up: gravel, concrete, waterproofing, insulation, blocks, a concrete belt, foils, mesh and render.",
-    "sk": "Zdola nahor: štrk, betón, hydroizolácia, izolácia, tehly, betónový veniec, fólie, sieťka a omietka."
+    "sk": "Zdola nahor: štrk, betón, hydroizolácia, izolácia, tehly, betónový veniec, fólie, sieťka a omietka.",
+    "de": "Von unten nach oben: Schotter, Beton, Abdichtung, Dämmung, Steine, ein Betongürtel, Folien, Gewebe und Putz."
    }
   },
   {
    "at": 441.0,
    "text": {
     "en": "Once you move in, you see almost none of it, but every layer has a job.",
-    "sk": "Po nasťahovaní z toho takmer nič nevidno, no každá vrstva má svoju úlohu."
+    "sk": "Po nasťahovaní z toho takmer nič nevidno, no každá vrstva má svoju úlohu.",
+    "de": "Wenn du einziehst, siehst du fast nichts davon, aber jede Schicht hat eine Aufgabe."
    }
   },
   {
    "at": 447.0,
    "text": {
     "en": "Which layer would you check first in your own home? Tell me in the comments.",
-    "sk": "Ktorú vrstvu by si vo svojom dome skontroloval ako prvú? Napíš to do komentárov."
+    "sk": "Ktorú vrstvu by si vo svojom dome skontroloval ako prvú? Napíš to do komentárov.",
+    "de": "Welche Schicht würdest du bei dir zu Hause zuerst prüfen? Schreib's in die Kommentare."
    },
    "label": {
     "en": "WHICH LAYER?",
-    "sk": "KTORÁ VRSTVA?"
+    "sk": "KTORÁ VRSTVA?",
+    "de": "WELCHE SCHICHT?"
    }
   }
  ],
@@ -3548,59 +3725,73 @@
  "labelText": {
   "membrane": {
    "en": "WATERPROOFING · RADON",
-   "sk": "HYDROIZOLÁCIA · RADÓN"
+   "sk": "HYDROIZOLÁCIA · RADÓN",
+   "de": "ABDICHTUNG · RADON"
   },
   "xps": {
    "en": "XPS",
-   "sk": "XPS"
+   "sk": "XPS",
+   "de": "XPS"
   },
   "ring": {
    "en": "RING BEAM",
-   "sk": "VENIEC"
+   "sk": "VENIEC",
+   "de": "RINGANKER"
   },
   "floor": {
    "en": "FLOOR LAYERS",
-   "sk": "VRSTVY PODLAHY"
+   "sk": "VRSTVY PODLAHY",
+   "de": "BODENSCHICHTEN"
   },
   "etics": {
    "en": "FACADE INSULATION",
-   "sk": "ZATEPLENIE"
+   "sk": "ZATEPLENIE",
+   "de": "FASSADENDÄMMUNG"
   },
   "roof": {
    "en": "ROOF LAYERS",
-   "sk": "VRSTVY STRECHY"
+   "sk": "VRSTVY STRECHY",
+   "de": "DACHSCHICHTEN"
   },
   "gravel": {
    "en": "GRAVEL",
-   "sk": "ŠTRK"
+   "sk": "ŠTRK",
+   "de": "SCHOTTER"
   },
   "slab": {
    "en": "CONCRETE SLAB",
-   "sk": "ZÁKLADOVÁ DOSKA"
+   "sk": "ZÁKLADOVÁ DOSKA",
+   "de": "BODENPLATTE"
   },
   "blocks": {
    "en": "CLAY BLOCKS",
-   "sk": "TEHLY"
+   "sk": "TEHLY",
+   "de": "ZIEGEL"
   },
   "plaster": {
    "en": "PLASTER",
-   "sk": "OMIETKA"
+   "sk": "OMIETKA",
+   "de": "PUTZ"
   },
   "plasterboard": {
    "en": "VAPOUR-TIGHT INSIDE",
-   "sk": "ZVNÚTRA TESNE"
+   "sk": "ZVNÚTRA TESNE",
+   "de": "INNEN DAMPFDICHT"
   },
   "diffusion": {
    "en": "OPEN OUTSIDE",
-   "sk": "ZVONKA OTVORENE"
+   "sk": "ZVONKA OTVORENE",
+   "de": "AUSSEN OFFEN"
   },
   "upperfloor": {
    "en": "IMPACT-SOUND LAYER",
-   "sk": "KROČAJOVÁ IZOLÁCIA"
+   "sk": "KROČAJOVÁ IZOLÁCIA",
+   "de": "TRITTSCHALLDÄMMUNG"
   },
   "strip": {
    "en": "FOUNDATION STRIP",
-   "sk": "ZÁKLADOVÝ PÁS"
+   "sk": "ZÁKLADOVÝ PÁS",
+   "de": "STREIFENFUNDAMENT"
   }
  }
 }

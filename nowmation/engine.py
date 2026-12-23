@@ -11,8 +11,8 @@ from music import music, SR
 
 W, H, FPS = D.W, D.H, 30
 GY = 1360                         # ground line
-VOICES = {'en': os.environ.get('VOICE_EN', 'en-US-AndrewNeural'), 'sk': os.environ.get('VOICE_SK', 'sk-SK-LukasNeural')}
-RATE = {'en': '+8%', 'sk': '+8%'}
+VOICES = {'en': os.environ.get('VOICE_EN', 'en-US-AndrewNeural'), 'sk': os.environ.get('VOICE_SK', 'sk-SK-LukasNeural'), 'de': os.environ.get('VOICE_DE', 'de-DE-ConradNeural')}
+RATE = {'en': '+8%', 'sk': '+8%', 'de': '+8%'}
 FONT = os.environ.get('CAPTION_FONT', 'Montserrat')
 BRAND = 'story'
 
@@ -35,9 +35,9 @@ def decode(path):
     return np.frombuffer(raw, np.float32).copy()
 
 
-GOOGLE_VOICES = {'en': os.environ.get('GVOICE_EN', 'en-US-Chirp3-HD-Charon'), 'sk': os.environ.get('GVOICE_SK', 'sk-SK-Chirp3-HD-Charon')}
+GOOGLE_VOICES = {'en': os.environ.get('GVOICE_EN', 'en-US-Chirp3-HD-Charon'), 'sk': os.environ.get('GVOICE_SK', 'sk-SK-Chirp3-HD-Charon'), 'de': os.environ.get('GVOICE_DE', 'de-DE-Chirp3-HD-Charon')}
 SPEED = float(os.environ.get('VOICE_SPEED', '1.12'))      # 1.0 = normal, higher = faster
-GRATE = {'en': SPEED, 'sk': SPEED}
+GRATE = {'en': SPEED, 'sk': SPEED, 'de': SPEED}
 PAUSE = float(os.environ.get('PAUSE_SCALE', '0.75'))      # shorter / longer pauses between lines
 
 

@@ -7,7 +7,7 @@ on:
     inputs:
       episode: {description: "episode JSON", required: false, default: "build3d/episodes/houses_1975_2025.json"}
       send: {description: "yes = send to Telegram", required: false, default: "yes"}
-      langs: {description: "languages", required: false, default: "en,sk"}
+      langs: {description: "languages", required: false, default: "en,de"}   # owner 2026-12-23: new 3D channels in English + German only
       voice_only: {description: "yes = only voice + pronunciation check (no frames)", required: false, default: "no"}
 concurrency: build3d-${{ inputs.episode }}   # different episodes render in parallel
 permissions:
@@ -22,6 +22,10 @@ jobs:
     env:
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       GOOGLE_TTS_KEY: ${{ secrets.GOOGLE_TTS_KEY }}
+      # owner 2026-12-23: every channel/rubric its own narrator; 3D 'how it's made' = Sadaltager (knowledgeable, lively), a touch slower
+      GVOICE_EN: en-US-Chirp3-HD-Sadaltager
+      GVOICE_DE: de-DE-Chirp3-HD-Sadaltager
+      VOICE_SPEED: "1.06"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

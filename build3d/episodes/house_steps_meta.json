@@ -74,5 +74,42 @@
   "comment_question_short": "Koľko zo šiestich miest si poznal ešte pred videom?",
   "pinned_comment_long": "Prekvapil ťa radón? Referenčná úroveň na Slovensku je 300 Bq/m³ v ročnom priemere a jednoduchý detektor, ktorý necháš doma niekoľko mesiacov, ti ukáže, ako je na tom tvoj dom. Ktorú vrstvu by si skontroloval ako prvú?",
   "pinned_comment_short": "Celú stavbu od základov po fasádu, vrstvu po vrstve, nájdeš v dlhom videu na kanáli (keď budú obe verejné, nastav ho ako Súvisiace video)."
+ },
+ "de": {
+  "channel": "nowMation",
+  "title_long": "So wird ein Haus wirklich gebaut: Jede versteckte Schicht (3D)",
+  "title_short": "Wo steckt die Dämmung in deinem Haus? #shorts",
+  "description_long": "Unter dem Boden eines neuen Hauses liegt ein Schild gegen radioaktives Gas, und in seinen Wänden hält ein versteckter Betongürtel alles zusammen. Wir bauen ein modernes massives Einfamilienhaus in 3D, Schritt für Schritt: Fundament unter der Frostgrenze, Abdichtung und Radonschutz, Ziegelwände mit 1 mm Fugen, der Ringanker, jede Dachschicht von innen nach außen, Fenster in der Dämmebene, Bodenaufbau mit Fußbodenheizung und die Fassadendämmung Schicht für Schicht. Bei jedem Schritt: was wohin kommt und was ohne schiefgeht.\n\nKapitel:\n0:00 Was ein Haus versteckt\n0:22 Grundstück und Fundament\n1:12 Abdichtung, Radon und XPS\n2:16 Wände\n3:04 Ringanker und Decke\n4:01 Dachschichten\n4:56 Fenster und Installationen\n5:38 Böden\n6:25 Fassadendämmung\n7:14 Schluss\n\nTypische Werte; jedes Haus plant sein eigener Statiker, und es gilt das technische Datenblatt des Produkts.\n\nQuellen:\n- Vyhláška MZ SR 57/2024 Z. z. (radón, 300 Bq/m³): https://www.zakonypreludi.sk/zz/2024-57\n- ÚVZ SR – Národný akčný plán pre radón: https://uvzsr.sk/documents/d/uvz/narp_letak-pdf\n- IARC/WHO European Code Against Cancer – radon: https://cancer-code-europe.iarc.who.int/wp-content/uploads/2026/03/10-european-code-against-cancer-radon-exposure-factsheet.pdf\n- estav.cz – Základy pro rodinný dům (hloubka): https://www.estav.cz/cz/8688.zaklady-pro-rodinny-dum-hloubka-vyska-a-sirka-zakladoveho-pasu-1\n- estav.cz – Pozední železobetonový věnec: https://www.estav.cz/cz/10863.pozedni-zelezobetonovy-venec-k-cemu-slouzi-a-jaky-mel-vyvoj-na-co-si-dat-pozor\n- Wienerberger SK – Katalóg produktov Porotherm: https://www.wienerberger.sk/content/dam/wienerberger/slovakia/marketing/documents-magazines/brochures/catalogues/Katalog%20produktov%20Porotherm.pdf\n- estav.cz – Tepelně technické problémy podkroví: https://www.estav.cz/cz/1369.tepelne-technicke-problemy-podkrovi\n- estav.cz – Předsazená montáž oken: https://www.estav.cz/cz/12478.okno-montovane-mimo-zed-predsazena-montaz-oken-eliminuje-tepelne-mosty\n- Uponor – Tacker (podlahové kúrenie, SK): https://brandportal.uponor.com/m/42399ca8473aaf96/original/TI-Tacker-UFH-C-SK-1144000-v2.pdf\n- Sika – Thermocoat príručka (ETICS, SK): https://svk.sika.com/content/dam/dms/sk01/o/Sika_SK_priruckaA5_Thermocoat.pdf\n- nehnutelnosti.sk – 8 najčastejších chýb pri zatepľovaní: https://www.nehnutelnosti.sk/magazin-o-byvani/1431-8-najcastejsich-chyb-pri-zateplovani-rodinneho-domu\n\n#hausbau #bau #dämmung",
+  "description_short": "Wo steckt die Dämmung in einem Haus? An sechs Stellen, und eine versteckt sich außen am Ringanker aus Beton. Typisches modernes Massivhaus.\n\nQuellen:\n- estav.cz – Pozední železobetonový věnec: https://www.estav.cz/cz/10863.pozedni-zelezobetonovy-venec-k-cemu-slouzi-a-jaky-mel-vyvoj-na-co-si-dat-pozor\n- estav.cz – Tepelně technické problémy podkroví: https://www.estav.cz/cz/1369.tepelne-technicke-problemy-podkrovi\n- Sika – Thermocoat príručka (ETICS, SK): https://svk.sika.com/content/dam/dms/sk01/o/Sika_SK_priruckaA5_Thermocoat.pdf\n- kb.pl – XPS na fundamenty: https://kb.pl/aktualnosci/budowa-domu/styropian-xps-na-fundamenty/\n\n#shorts #hausbau #dämmung",
+  "youtube_hashtags_8": [
+   "#baustelle",
+   "#hausbau",
+   "#insulation",
+   "#sowirdsgemacht",
+   "#technik",
+   "#architektur",
+   "#eigenheim",
+   "#3danimation"
+  ],
+  "instagram_hashtags_5": [
+   "#baustelle",
+   "#hausbau",
+   "#insulation",
+   "#technik",
+   "#sowirdsgemacht"
+  ],
+  "tiktok_hashtags_5": [
+   "#baustelle",
+   "#hausbau",
+   "#insulation",
+   "#lernenmittiktok",
+   "#technik"
+  ],
+  "thumbnail_text_long": "BEHIND THE PLASTER",
+  "cover_text_short": "6 VERSTECKTE STELLEN",
+  "comment_question_long": "Welche Schicht würdest du bei dir zu Hause zuerst prüfen? Schreib's in die Kommentare.",
+  "comment_question_short": "Welche der sechs kanntest du schon?",
+  "pinned_comment_long": "Überrascht vom Radon? In Deutschland gilt für Wohnungen ein Referenzwert von 300 Bq/m³ im Jahresmittel. Ein einfaches Messgerät, das ein paar Monate in der Wohnung liegt, zeigt dir, wo dein Haus steht. Welche Schicht würdest du zuerst prüfen?",
+  "pinned_comment_short": "The whole build, from the foundations to the facade, layer by layer, is in the long video on our channel (set it as Related video once both are public)."
  }
 }
