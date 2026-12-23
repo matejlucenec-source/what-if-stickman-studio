@@ -1,0 +1,766 @@
+{
+ "slug": "super_hens",
+ "langs": [
+  "en",
+  "sk"
+ ],
+ "music": "Uprising",
+ "tempo": 1.14,
+ "cover_scene": 9,
+ "cover_u": 0.5,
+ "cover": {
+  "en": "9 best hens|only 3 survived",
+  "sk": "9 najlepších sliepok|prežili 3"
+ },
+ "scenes": [
+  {
+   "en": "A scientist put only the very best hens together. In the end, just three survived.",
+   "sk": "Vedec dal dokopy len tie najlepšie sliepky. Nakoniec z nich prežili len tri.",
+   "set": "barn",
+   "actors": [
+    {
+     "type": "hen",
+     "x": 0.3,
+     "y": 0.86,
+     "s": 0.62,
+     "face": 1,
+     "mood": "angry",
+     "peck": [
+      [
+       0,
+       0
+      ],
+      [
+       0.12,
+       1
+      ],
+      [
+       0.22,
+       0
+      ],
+      [
+       0.34,
+       1
+      ],
+      [
+       0.44,
+       0
+      ],
+      [
+       0.56,
+       1
+      ],
+      [
+       0.66,
+       0
+      ],
+      [
+       0.78,
+       1
+      ],
+      [
+       0.9,
+       0
+      ]
+     ]
+    },
+    {
+     "type": "hen",
+     "x": 0.5,
+     "y": 0.86,
+     "s": 0.62,
+     "face": -1,
+     "mood": "sad",
+     "lie": [
+      [
+       0,
+       0
+      ],
+      [
+       0.6,
+       0
+      ],
+      [
+       0.8,
+       1
+      ]
+     ]
+    },
+    {
+     "type": "hen",
+     "x": 0.7,
+     "y": 0.86,
+     "s": 0.62,
+     "face": -1,
+     "mood": "angry",
+     "peck": [
+      [
+       0,
+       0
+      ],
+      [
+       0.12,
+       1
+      ],
+      [
+       0.22,
+       0
+      ],
+      [
+       0.34,
+       1
+      ],
+      [
+       0.44,
+       0
+      ],
+      [
+       0.56,
+       1
+      ],
+      [
+       0.66,
+       0
+      ],
+      [
+       0.78,
+       1
+      ],
+      [
+       0.9,
+       0
+      ]
+     ]
+    }
+   ],
+   "tone": "fast, urgent hook, grabbing attention",
+   "cam": [
+    0.5,
+    0.72,
+    1.6
+   ],
+   "props": []
+  },
+  {
+   "en": "American scientist William Muir wanted hens that would lay more eggs.",
+   "sk": "Americký vedec William Muir chcel sliepky, ktoré by znášali viac vajec.",
+   "set": "barn",
+   "actors": [
+    {
+     "type": "person",
+     "x": 0.75,
+     "y": 0.86,
+     "s": 0.62,
+     "hair": "short",
+     "hair_col": "#555555",
+     "top": "#f2f2f2",
+     "pants": "#2c3e50",
+     "face": -1,
+     "talk": 1
+    },
+    {
+     "type": "hen",
+     "x": [
+      [
+       0,
+       0.12
+      ],
+      [
+       1,
+       0.38
+      ]
+     ],
+     "y": 0.86,
+     "s": 0.62,
+     "face": 1,
+     "walk": [
+      [
+       0,
+       1
+      ],
+      [
+       0.8,
+       1
+      ],
+      [
+       1,
+       0
+      ]
+     ]
+    }
+   ],
+   "tone": "brisk, curious storyteller",
+   "props": [],
+   "cam": [
+    0.5,
+    0.76,
+    1.6
+   ]
+  },
+  {
+   "en": "He took two cages and put nine hens in each.",
+   "sk": "Vzal dve klietky a do každej dal deväť sliepok.",
+   "set": "barn",
+   "actors": [
+    {
+     "type": "hen",
+     "x": 0.14,
+     "y": 0.86,
+     "s": 0.5,
+     "face": 1
+    },
+    {
+     "type": "hen",
+     "x": 0.34,
+     "y": 0.86,
+     "s": 0.5,
+     "face": -1
+    },
+    {
+     "type": "hen",
+     "x": 0.66,
+     "y": 0.86,
+     "s": 0.5,
+     "face": 1,
+     "mood": "angry"
+    },
+    {
+     "type": "hen",
+     "x": 0.86,
+     "y": 0.86,
+     "s": 0.5,
+     "face": -1,
+     "mood": "angry"
+    }
+   ],
+   "props": [
+    {
+     "type": "fence",
+     "x": 0.5,
+     "y": 0.88,
+     "s": 0.28
+    }
+   ],
+   "tone": "brisk, clear",
+   "cam": [
+    0.5,
+    0.76,
+    1.6
+   ]
+  },
+  {
+   "en": "In the first cage: ordinary hens that got along well.",
+   "sk": "V prvej klietke boli obyčajné sliepky, ktoré spolu dobre vychádzali.",
+   "set": "barn",
+   "actors": [
+    {
+     "type": "hen",
+     "x": 0.2,
+     "y": 0.86,
+     "s": 0.62,
+     "face": 1,
+     "mood": "happy"
+    },
+    {
+     "type": "hen",
+     "x": 0.42,
+     "y": 0.86,
+     "s": 0.62,
+     "face": -1,
+     "mood": "happy"
+    },
+    {
+     "type": "hen",
+     "x": 0.64,
+     "y": 0.86,
+     "s": 0.62,
+     "face": 1,
+     "mood": "happy"
+    }
+   ],
+   "tone": "light, friendly",
+   "cam": [
+    0.42,
+    0.74,
+    1.5
+   ],
+   "props": []
+  },
+  {
+   "en": "In the second were only the stars. He picked the hens that laid the most eggs.",
+   "sk": "V druhej boli len hviezdy. Zo všetkých sliepok vybral tie, ktoré zniesli najviac vajec.",
+   "set": "barn",
+   "actors": [
+    {
+     "type": "hen",
+     "x": 0.3,
+     "y": 0.86,
+     "s": 0.62,
+     "face": 1,
+     "flap": [
+      [
+       0,
+       0
+      ],
+      [
+       0.4,
+       1
+      ],
+      [
+       0.7,
+       0
+      ]
+     ],
+     "glow": true
+    },
+    {
+     "type": "hen",
+     "x": 0.52,
+     "y": 0.86,
+     "s": 0.62,
+     "face": -1
+    },
+    {
+     "type": "hen",
+     "x": 0.74,
+     "y": 0.86,
+     "s": 0.62,
+     "face": -1
+    }
+   ],
+   "tone": "proud, building up",
+   "counter": {
+    "label": {
+     "en": "EGGS",
+     "sk": "VAJCIA"
+    },
+    "value": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      300
+     ]
+    ]
+   },
+   "props": [],
+   "cam": [
+    0.5,
+    0.76,
+    1.6
+   ]
+  },
+  {
+   "en": "Then he repeated it with their chicks, generation after generation.",
+   "sk": "Potom to opakoval s ich kuriatkami, generáciu za generáciou.",
+   "set": "barn",
+   "actors": [
+    {
+     "type": "hen",
+     "x": 0.14,
+     "y": 0.86,
+     "s": 0.5,
+     "face": 1
+    },
+    {
+     "type": "hen",
+     "x": 0.34,
+     "y": 0.86,
+     "s": 0.5,
+     "face": -1
+    },
+    {
+     "type": "hen",
+     "x": 0.66,
+     "y": 0.86,
+     "s": 0.5,
+     "face": 1,
+     "mood": "angry"
+    },
+    {
+     "type": "hen",
+     "x": 0.86,
+     "y": 0.86,
+     "s": 0.5,
+     "face": -1,
+     "mood": "angry"
+    }
+   ],
+   "props": [
+    {
+     "type": "fence",
+     "x": 0.5,
+     "y": 0.88,
+     "s": 0.28
+    }
+   ],
+   "tone": "brisk, time passing",
+   "counter": {
+    "label": {
+     "en": "GENERATION",
+     "sk": "GENERÁCIA"
+    },
+    "value": [
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      6
+     ]
+    ]
+   },
+   "cam": [
+    0.5,
+    0.76,
+    1.6
+   ]
+  },
+  {
+   "en": "You would expect the stars to lay the most eggs.",
+   "sk": "Každý by čakal, že hviezdy znesú najviac vajec.",
+   "set": "barn",
+   "actors": [
+    {
+     "type": "person",
+     "x": 0.3,
+     "y": 0.86,
+     "s": 0.62,
+     "hair": "short",
+     "hair_col": "#555555",
+     "top": "#f2f2f2",
+     "pants": "#2c3e50",
+     "face": 1,
+     "mood": "happy",
+     "arms": "up"
+    },
+    {
+     "type": "hen",
+     "x": 0.72,
+     "y": 0.86,
+     "s": 0.62,
+     "face": -1
+    }
+   ],
+   "tone": "confident, then a hint of doubt",
+   "props": [],
+   "cam": [
+    0.5,
+    0.76,
+    1.6
+   ]
+  },
+  {
+   "en": "But in the cage with the stars, something went wrong.",
+   "sk": "Lenže v klietke s hviezdami sa niečo pokazilo.",
+   "set": "barn",
+   "actors": [
+    {
+     "type": "hen",
+     "x": 0.3,
+     "y": 0.86,
+     "s": 0.62,
+     "face": 1,
+     "mood": "angry"
+    },
+    {
+     "type": "hen",
+     "x": 0.52,
+     "y": 0.86,
+     "s": 0.62,
+     "face": -1,
+     "mood": "scared"
+    },
+    {
+     "type": "hen",
+     "x": 0.74,
+     "y": 0.86,
+     "s": 0.62,
+     "face": -1,
+     "mood": "angry"
+    }
+   ],
+   "tone": "tense, slowing down",
+   "cam": [
+    0.52,
+    0.74,
+    1.8
+   ],
+   "props": []
+  },
+  {
+   "en": "The best hens fought and pecked at each other.",
+   "sk": "Najlepšie sliepky sa totiž medzi sebou bili a ďobali.",
+   "set": "barn",
+   "actors": [
+    {
+     "type": "hen",
+     "x": 0.35,
+     "y": 0.86,
+     "s": 0.62,
+     "face": 1,
+     "mood": "angry",
+     "peck": [
+      [
+       0,
+       0
+      ],
+      [
+       0.12,
+       1
+      ],
+      [
+       0.22,
+       0
+      ],
+      [
+       0.34,
+       1
+      ],
+      [
+       0.44,
+       0
+      ],
+      [
+       0.56,
+       1
+      ],
+      [
+       0.66,
+       0
+      ],
+      [
+       0.78,
+       1
+      ],
+      [
+       0.9,
+       0
+      ]
+     ]
+    },
+    {
+     "type": "hen",
+     "x": 0.55,
+     "y": 0.86,
+     "s": 0.62,
+     "face": -1,
+     "mood": "scared",
+     "flap": 1
+    }
+   ],
+   "tone": "tense, dramatic",
+   "cam": [
+    0.45,
+    0.74,
+    2.2
+   ],
+   "props": []
+  },
+  {
+   "en": "Six of the nine died. The three that survived had almost all their feathers pecked out.",
+   "sk": "Šesť z deviatich uhynulo. Tie tri, ktoré prežili, mali skoro všetko perie vyďobané.",
+   "set": "barn",
+   "actors": [
+    {
+     "type": "hen",
+     "x": 0.27,
+     "y": 0.86,
+     "s": 0.5,
+     "face": 1,
+     "mood": "sad",
+     "lie": 1
+    },
+    {
+     "type": "hen",
+     "x": 0.43,
+     "y": 0.86,
+     "s": 0.5,
+     "face": -1,
+     "mood": "sad"
+    },
+    {
+     "type": "hen",
+     "x": 0.57,
+     "y": 0.86,
+     "s": 0.5,
+     "face": 1,
+     "mood": "sad"
+    },
+    {
+     "type": "hen",
+     "x": 0.73,
+     "y": 0.86,
+     "s": 0.5,
+     "face": -1,
+     "mood": "sad",
+     "lie": 1
+    }
+   ],
+   "cam": [
+    0.5,
+    0.76,
+    1.3
+   ],
+   "tone": "heavy, shocked",
+   "twist": true,
+   "hold": 0.6,
+   "counter": {
+    "label": {
+     "en": "ALIVE",
+     "sk": "NAŽIVE"
+    },
+    "value": [
+     [
+      0,
+      9
+     ],
+     [
+      1,
+      3
+     ]
+    ]
+   },
+   "props": []
+  },
+  {
+   "en": "And the cage with the ordinary hens? All were fine, and they laid more eggs with every generation.",
+   "sk": "A klietka s obyčajnými sliepkami? Všetky boli v poriadku a s každou generáciou znášali viac vajec.",
+   "set": "barn",
+   "actors": [
+    {
+     "type": "hen",
+     "x": 0.3,
+     "y": 0.86,
+     "s": 0.5,
+     "face": 1,
+     "mood": "happy"
+    },
+    {
+     "type": "hen",
+     "x": 0.5,
+     "y": 0.86,
+     "s": 0.5,
+     "face": -1,
+     "mood": "happy",
+     "flap": [
+      [
+       0,
+       0
+      ],
+      [
+       0.5,
+       1
+      ],
+      [
+       0.8,
+       0
+      ]
+     ]
+    },
+    {
+     "type": "hen",
+     "x": 0.7,
+     "y": 0.86,
+     "s": 0.5,
+     "face": 1,
+     "mood": "happy"
+    }
+   ],
+   "tone": "warm surprise",
+   "counter": {
+    "label": {
+     "en": "EGGS",
+     "sk": "VAJCIA"
+    },
+    "value": [
+     [
+      0,
+      150
+     ],
+     [
+      1,
+      400
+     ]
+    ]
+   },
+   "props": [],
+   "cam": [
+    0.5,
+    0.76,
+    1.6
+   ]
+  },
+  {
+   "en": "Alone, every star was the best. Together, they destroyed each other.",
+   "sk": "Každá hviezda bola sama osebe najlepšia. Spolu sa ale navzájom zničili.",
+   "set": "barn",
+   "actors": [
+    {
+     "type": "hen",
+     "x": 0.3,
+     "y": 0.86,
+     "s": 0.62,
+     "face": 1,
+     "mood": "sad",
+     "lie": 1
+    },
+    {
+     "type": "hen",
+     "x": 0.7,
+     "y": 0.86,
+     "s": 0.62,
+     "face": -1,
+     "mood": "sad"
+    }
+   ],
+   "props": [
+    {
+     "type": "fence",
+     "x": 0.5,
+     "y": 0.88,
+     "s": 0.28
+    }
+   ],
+   "tone": "slow, clear, the point of the story",
+   "cam": [
+    0.5,
+    0.72,
+    1.5
+   ]
+  }
+ ],
+ "reflection": [
+  {
+   "en": "At work we pick the stars and make them compete. But the best team is not the best people.",
+   "sk": "V práci vyberáme hviezdy a nechávame ich súťažiť. Lenže najlepší tím nie sú tí najlepší ľudia."
+  },
+  {
+   "en": "It is people who help each other.",
+   "sk": "Sú to ľudia, ktorí si navzájom pomáhajú."
+  }
+ ],
+ "question": {
+  "en": "Are you on a team of stars, or a team that helps? Tell me in the comments.",
+  "sk": "Si v tíme hviezd, alebo v tíme, ktorý si pomáha? Napíš to do komentárov."
+ },
+ "title": {
+  "en": "He put the 9 best hens together. Only 3 survived.",
+  "sk": "Dal dokopy 9 najlepších sliepok. Prežili len 3."
+ },
+ "description": {
+  "en": "Purdue scientist William Muir bred two groups of hens: an ordinary flock that got along, and a flock of only the most productive hens. After a few generations, six of the nine 'super hens' were dead and the three survivors were pecked bare; the ordinary flock thrived and laid more eggs every generation (published 1996, Poultry Science).\n\nSources: Purdue Alumnus, 'Down with the pecking order'; Margaret Heffernan, TED 2015 'Forget the pecking order at work'; Wikipedia: Super-chicken model.",
+  "sk": "Vedec William Muir z Purdueovej univerzity choval dve skupiny sliepok: obyčajné sliepky, ktoré spolu dobre vychádzali, a skupinu len z tých, ktoré znášali najviac vajec. Po niekoľkých generáciách šesť z deviatich „supersliepok“ uhynulo a tri, ktoré prežili, nemali takmer žiadne perie. Obyčajné sliepky sa mali dobre a s každou generáciou znášali viac vajec. Štúdia vyšla v roku 1996 v časopise Poultry Science.\n\nZdroje: Purdue Alumnus, „Down with the pecking order“; Margaret Heffernan, TED 2015; Wikipédia: Super-chicken model."
+ },
+ "hashtags": {
+  "en": "#psychology #teamwork #experiment #animation",
+  "sk": "#psychologia #praca #experiment #pribeh"
+ },
+ "cta": {
+  "en": "Send this to your boss.",
+  "sk": "Pošli to svojmu šéfovi."
+ }
+}

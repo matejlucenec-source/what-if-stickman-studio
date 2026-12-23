@@ -383,6 +383,7 @@ def main(story_path, out):
     else:
         SR = 48000
     for lang in st.get('langs', ['en', 'sk']):
+        if st.get('tempo'): os.environ['KTEMPO'] = str(st['tempo'])   # owner 2026-12-23: 'rozprávač nemusí byť pomalý', per story
         lines = [(sc[lang], i, sc.get('twist', False), False, sc.get('hold', 0.15)) for i, sc in enumerate(st['scenes'])]
         lines += [(r[lang], -1, False, True, 0) for r in st['reflection']] + [(st['question'][lang], -1, False, True, 0)]
         acted = None if prev else acted_lines([l[0] for l in lines], [(st['scenes'][l[1]].get('tone', 'calm storyteller') if l[1] >= 0 else ('slow, warm, thoughtful' if l[3] else 'calm')) for l in lines], lang, SR)
