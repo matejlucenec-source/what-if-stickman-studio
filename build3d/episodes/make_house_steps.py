@@ -66,6 +66,65 @@ def sec(name, hl=None, labels=None, assemble=None):
     return s
 
 
+def demo(name, mode=None, labels=None, marks=None, **kw):
+    s = dict(set='demo_' + name, cam0='default', labelSide='r')
+    if mode: s['mode'] = mode
+    if labels: s['labels'] = labels
+    if marks: s['marks'] = marks
+    s.update(kw); return s
+
+
+X = lambda x=0.12, y=0.2, at=2.0, **k: dict(type='x', x=x, y=y, at=at, **k)
+OK = lambda x=0.12, y=0.2, at=2.0, **k: dict(type='check', x=x, y=y, at=at, **k)
+
+
+def scene_map():
+    """explicit shot for every scene of the long script (scene number -> shot); built after the review 2026-12-23"""
+    A = lambda st, fr=0, to=1, t0=None, t1=None: [dict(stage=st, **{'from': fr, 'to': to}, **({'t0': t0} if t0 is not None else {}), **({'t1': t1} if t1 is not None else {}))]
+    PF = dict(SHELL, truss=1, roof=1, windows=1)
+    rev = []   # reverse time-lapse: the house un-builds stage by stage
+    for k, st in enumerate(['etics', 'roof', 'truss', 'ring2', 'upper', 'ceiling', 'ring', 'walls', 'backfill', 'xps', 'membrane', 'slab', 'gravel', 'base', 'strip']):
+        rev += A(st, 1, 0, t0=0.2 + k * 0.3, t1=0.5 + k * 0.3)
+    rev += A('undig', 0, 1, t0=4.7, t1=4.9)
+    return {
+        1: demo('radon', 'blocked', ['membrane']), 2: house(ALL, 'cut', cut=0.6, hl=[dict(id='ring', t0=0.4)], labels=['ring']), 3: house(ALL, 'wide', cut=[0.6, 99]),
+        4: house(dict(SHELL, truss=1, roof=1, windows=1, mep=1, plaster=1, floor=1, etics=1, propsOut=1), 'wide', anim=rev), 5: demo('corner', marks=[OK(0.3, 0.2, 0.8), X(0.7, 0.2, 1.2)]),
+        6: demo('tools', 'station'), 7: house(SITE, 'site', anim=A('site')), 8: demo('radon', 'probe', ['probe']), 9: house(dict(SITE, exc=1), 'dig', anim=A('undig', 1, 0)),
+        10: sec('foundation', 'frost', ['strip', 'frost']), 11: demo('frost', None, ['frost', 'shallow', 'deep'], marks=[X(0.3, 0.2, 3.2), OK(0.7, 0.2, 3.4)]),
+        12: house(dict(undig=0, site=1), 'found', anim=A('strip')), 13: house(dict(undig=0, site=1, strip=1), 'found', anim=A('base')),
+        14: house(dict(undig=0, site=1, strip=1, base=1, compactor=1), 'found', anim=A('gravel')), 15: house(dict(undig=0, site=1, strip=1, base=1, gravel=1), 'found', anim=A('slab')),
+        16: house(dict(DONE_FOUND, membrane=0, xps=0, backfill=0), 'found', anim=A('membrane')), 17: sec('foundation', 'membrane', ['membrane']),
+        18: demo('tools', 'torch'), 19: demo('radon', 'blocked', ['membrane', 'soil']), 20: demo('radon', 'leak', ['crack', 'pipe']),
+        21: demo('radon', 'collar', ['pipe']), 22: demo('radon', 'suction', ['vent', 'gravel']), 23: demo('radon', 'blocked', card={'text': '300 Bq/m³', 'at': 0.4}),
+        24: house(dict(DONE_FOUND, xps=0, backfill=0), 'found', anim=A('xps')), 25: sec('foundation', 'xps', ['xps']),
+        26: demo('facade', 'thermal-plinth', ['plinth']), 27: sec('wall', 'blocks', ['blocks']), 28: sec('wall', 'blocks', ['blocks']),
+        29: demo('tools', 'laser'), 30: demo('tools', 'roller'), 31: demo('tilt', None, ['first'], marks=[X(0.85, 0.2, 2.0, until=4.3), OK(0.85, 0.2, 4.6)]),
+        32: demo('tools', 'foam'), 33: house(DONE_FOUND, 'walls', anim=A('walls')), 34: sec('wall', 'lintel', ['lintel']), 35: sec('wall', 'lintel', ['lintel']),
+        36: house(dict(DONE_FOUND, walls=1), 'top', anim=A('ring', 0, 0.45)), 37: sec('wall', 'cage', ['cage', 'ring']),
+        38: house(dict(DONE_FOUND, walls=1, ring=1), 'top', hl=[dict(id='ring', t0=0.5)]), 39: house(dict(DONE_FOUND, walls=1, ring=1), 'cut', cut=0.6, hl=[dict(id='ring', t0=0.3)], labels=['ring']),
+        40: demo('facade', 'thermal-ring', ['ring']), 41: house(dict(DONE_FOUND, walls=1, ring=1, props=1), 'top', anim=A('ceiling', 0, 0.6)),
+        42: house(dict(DONE_FOUND, walls=1, ring=1, props=1), 'top', anim=A('ceiling', 0.6, 1)),
+        43: dict(house(dict(DONE_FOUND, walls=1, ring=1, ceiling=1, props=1), 'walls', anim=A('propsOut', 0, 1, t0=2.0, t1=2.6)), calendar={'days': 14, 'at': 0.2}),
+        44: house(dict(DONE_FOUND, walls=1, ring=1, ceiling=1, props=1, propsOut=1), 'walls', anim=A('upper') + A('ring2', 0, 1)), 45: house(SHELL, 'top'),
+        46: house(SHELL, 'roof', anim=A('truss')), 47: sec('roof', None, None), 48: sec('roof', 'vapour', ['plasterboard', 'vapour'], assemble=[0.12, 0.25]),
+        49: sec('roof', 'rafters', ['woolUnder', 'rafters'], assemble=[0.25, 0.5]), 50: demo('vapour', 'room', ['plasterboard']), 51: demo('vapour', 'nofoil', ['wool'], marks=[X(0.12, 0.2, 2.5)]),
+        52: demo('vapour', 'damage', ['plasterboard'], marks=[X(0.12, 0.2, 0.8)]), 53: demo('vapour', 'diffusion', ['vapour', 'diffusion'], marks=[OK(0.12, 0.2, 0.8)]),
+        54: demo('vapour', 'airgap', ['gap']), 55: house(dict(SHELL, truss=1), 'roof', anim=A('roof')),
+        56: house(PF, 'cut', cut=0.6, labels=['plasterboard', 'diffusion']), 57: house(dict(SHELL, truss=1, roof=1), 'window', anim=A('windows')),
+        58: demo('facade', 'thermal-window', ['edge']), 59: demo('window', 'build', ['tapeIn', 'foam', 'tapeOut']), 60: demo('window', 'notape', ['foam'], marks=[X(0.12, 0.2, 2.0)]),
+        61: demo('tools', 'chaser'), 62: demo('tools', 'chaser', marks=[OK(0.12, 0.2, 0.6)]), 63: house(dict(PF), 'cut', cut=0.6, anim=A('mep'), labels=['plaster']),
+        64: house(dict(PF, mep=1), 'cut', cut=0.6, anim=A('plaster')), 65: sec('floor', None, None, assemble=[0.15, 0.3]), 66: sec('floor', 'insulation', ['insulation'], assemble=[0.3, 0.45]),
+        67: house(dict(PF, mep=1, plaster=1), 'cut', cut=0.6, anim=A('floor', 0, 0.3), labels=['upperfloor']), 68: sec('floor', 'insulation', ['edge']), 69: sec('floor', 'screed', ['edge', 'screed']),
+        70: demo('tools', 'tacker'), 71: sec('floor', 'screed', ['screed'], assemble=[0.72, 0.86]), 72: dict(sec('floor', 'ufh', ['ufh']), calendar={'days': 21, 'at': 0.2}),
+        73: demo('tools', 'notched'), 74: house(PF, 'wide', anim=A('etics', 0, 0.5)), 75: sec('foundation', 'xps', ['xps']), 76: sec('etics', 'boards', ['boards']),
+        77: sec('etics', 'adhesive', ['adhesive']), 78: dict(sec('etics', 'adhesive', ['adhesive']), card={'text': '≥ 30–40 %', 'at': 0.4}), 79: sec('etics', 'dowels', ['dowels']),
+        80: demo('facade', 'leopard', ['dowel'], marks=[X(0.12, 0.2, 2.5)]), 81: sec('etics', 'basecoat', ['basecoat']), 82: sec('etics', 'basecoat', ['basecoat']),
+        83: house(PF, 'etics', anim=A('etics', 0.6, 1)),
+        84: house(ALL, 'cut', cut=0.6, labels=[dict(id=k, at=0.3 + 0.7 * j) for j, k in enumerate(['gravel', 'slab', 'membrane', 'xps', 'floor', 'blocks', 'ring', 'etics', 'roof'])]),
+        85: house(ALL, 'wide', cut=[0.6, 99]), 86: house(ALL, 'cut', cut=0.6, labels=['xps', 'membrane', 'floor', 'ring', 'etics', 'roof']),
+    }
+
+
 def pick(r):
     """scene -> shot (first matching rule wins)"""
     v = (r['vis'] + ' ' + r['len_']).lower(); n = r['n']
@@ -145,7 +204,7 @@ def build_long():
         b = dict(at=t0, text=D(r['en'], r['sk']))
         if r['len_'] not in ('–', '-', ''): b['label'] = D(r['len_'], r['lsk'])
         beats.append(b)
-        sh = pick(r)
+        sh = scene_map().get(r['n']) or pick(r)
         if sh is None: todo.append(r['n']); sh = house(ALL, 'wide')
         if sh['set'].startswith('sec_'): sh['camVar'] = i
         sh.update(t0=t0, t1=t1, scene=r['n']); shots.append(sh)
@@ -178,9 +237,9 @@ def build_short():
     sv = lambda name, hl, labels, asm=None: dict(set='sec_' + name, cam0='default', hl=[dict(id=hl, t0=0.2)], labels=labels, labelSide='r', **({'assemble': asm} if asm else {}))
     picks = {1: dict(set='house', P='all', cut=0.6, cam0=o([0.6, 2.6, 0], -55, 14, 34), cam1=o([0.6, 2.6, 0], -65, 12, 28), labels=['xps', 'floor', 'etics', 'ring', 'roof', 'window']),
              2: sv('foundation', 'xps', ['xps']), 3: sv('floor', 'insulation', ['insulation'], [0.2, 1]), 4: sv('etics', 'boards', ['adhesive', 'boards', 'dowels']),
-             5: sv('wall', 'ringstrip', ['ringstrip', 'ring']), 6: sv('roof', 'rafters', ['woolUnder', 'rafters']),
-             7: dict(set='house', P='all', cam0=o([2.1, 1.9, 4.3], 5, 8, 6), cam1=o([2.1, 1.9, 4.3], -12, 6, 5), labels=['window']),
-             8: sv('roof', 'vapour', ['vapour', 'woolUnder']),
+             5: dict(set='demo_facade', mode='thermal-ring', cam0='default', labels=['ring'], labelSide='r'), 6: sv('roof', 'rafters', ['woolUnder', 'rafters']),
+             7: dict(set='demo_window', mode='build', cam0='default', labels=['tapeIn', 'foam', 'tapeOut'], labelSide='r'),
+             8: dict(set='demo_vapour', mode='nofoil', cam0='default', labels=['wool'], labelSide='r', marks=[dict(type='x', x=0.2, y=0.3, at=2.5)]),
              9: dict(set='house', P='all', cut=0.6, cam0=o([0.6, 2.6, 0], -70, 12, 26), cam1=o([0.6, 2.6, 0], -55, 14, 34))}
     beats, shots = [], []
     for i, r in enumerate(rows):

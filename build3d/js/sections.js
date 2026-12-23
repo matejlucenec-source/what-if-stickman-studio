@@ -3,16 +3,16 @@
 // update(t, {assemble: 0..1, hl: id}) slides the layers in one by one (assemble) and lights one layer up (hl).
 import * as THREE from 'three';
 import { rng, cyl } from './util.js';
-import { brickMaps, mortarMaps, woodMaps, concreteMaps, beadMaps, woolMaps } from './tex.js';
+import { brickMaps, mortarMaps, woodMaps, concreteMaps, beadMaps, woolMaps, gravelMaps } from './tex.js';
 
 const S = (o) => new THREE.MeshStandardMaterial({ roughness: 0.85, ...o });
 const T = (maps, o = {}, bs = 1) => S({ map: maps.map, bumpMap: maps.bump, bumpScale: bs, ...o });
 let MM = null;
-function mats() {
+export function mats() {
   if (MM) return MM;
   MM = {
     soil: T(concreteMaps([122, 92, 62], [3, 3], false), { roughness: 1 }, 2), clay: T(concreteMaps([150, 120, 88], [3, 3], false), { roughness: 1 }, 2),
-    grass: S({ color: '#76a84a', roughness: 0.95 }), gravel: T(concreteMaps([150, 146, 138], [4, 4], true), { roughness: 1 }, 5),
+    grass: S({ color: '#76a84a', roughness: 0.95 }), gravel: T(gravelMaps([3, 3]), { roughness: 1 }, 6),
     concrete: T(concreteMaps([168, 166, 160], [2, 2], true), { roughness: 0.9 }, 1.2), shutter: T(concreteMaps([140, 140, 136], [2, 2], true), { roughness: 0.95 }, 1.5),
     rebar: S({ color: '#6a4a38', metalness: 0.6, roughness: 0.5 }), membrane: S({ color: '#1d1e20', roughness: 0.5 }),
     xps: T(beadMaps([2, 2], '#7fc8e8'), { roughness: 0.7 }, 0.3), eps: T(beadMaps([3, 3], '#f1f0ea'), { roughness: 0.85 }, 0.8), epsFloor: T(beadMaps([3, 3], '#e8e6df'), { roughness: 0.85 }, 0.8),
@@ -28,8 +28,8 @@ function mats() {
   };
   return MM;
 }
-const box = (w, h, d, m, x, y, z, parent) => { const o = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); o.position.set(x, y, z); o.castShadow = o.receiveShadow = true; parent.add(o); return o; };
-const D = (en, sk) => ({ en, sk });
+export const box = (w, h, d, m, x, y, z, parent) => { const o = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); o.position.set(x, y, z); o.castShadow = o.receiveShadow = true; parent.add(o); return o; };
+export const D = (en, sk) => ({ en, sk });
 
 // a clay block with its honeycomb of chambers (real holes), size l (x) x d (z) x h (y)
 export function clayBlockGeo(l = 0.248, d = 0.38, h = 0.249) {

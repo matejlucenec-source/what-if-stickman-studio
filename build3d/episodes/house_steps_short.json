@@ -249,16 +249,10 @@
    "scene": 4
   },
   {
-   "set": "sec_wall",
+   "set": "demo_facade",
+   "mode": "thermal-ring",
    "cam0": "default",
-   "hl": [
-    {
-     "id": "ringstrip",
-     "t0": 0.2
-    }
-   ],
    "labels": [
-    "ringstrip",
     "ring"
    ],
    "labelSide": "r",
@@ -285,51 +279,35 @@
    "scene": 6
   },
   {
-   "set": "house",
-   "P": "all",
-   "cam0": {
-    "target": [
-     2.1,
-     1.9,
-     4.3
-    ],
-    "az": 5,
-    "el": 8,
-    "dist": 6,
-    "fov": 30
-   },
-   "cam1": {
-    "target": [
-     2.1,
-     1.9,
-     4.3
-    ],
-    "az": -12,
-    "el": 6,
-    "dist": 5,
-    "fov": 30
-   },
+   "set": "demo_window",
+   "mode": "build",
+   "cam0": "default",
    "labels": [
-    "window"
+    "tapeIn",
+    "foam",
+    "tapeOut"
    ],
+   "labelSide": "r",
    "t0": 27.0,
    "t1": 32.0,
    "scene": 7
   },
   {
-   "set": "sec_roof",
+   "set": "demo_vapour",
+   "mode": "nofoil",
    "cam0": "default",
-   "hl": [
-    {
-     "id": "vapour",
-     "t0": 0.2
-    }
-   ],
    "labels": [
-    "vapour",
-    "woolUnder"
+    "wool"
    ],
    "labelSide": "r",
+   "marks": [
+    {
+     "type": "x",
+     "x": 0.2,
+     "y": 0.3,
+     "at": 2.5
+    }
+   ],
    "t0": 32.0,
    "t1": 40.0,
    "scene": 8

@@ -8,7 +8,7 @@
 // knee wall 3 courses, top ring beam to 4.17, wall plate, rafters 40 degrees, ETICS 0.15 m, XPS plinth 0.15 m.
 import * as THREE from 'three';
 import { rng, mat, sphere, cyl } from './util.js';
-import { brickMaps, mortarMaps, woodMaps, concreteMaps, flakeMaps, beadMaps, woolMaps } from './tex.js';
+import { brickMaps, mortarMaps, woodMaps, concreteMaps, flakeMaps, beadMaps, woolMaps, gravelMaps, chamberMaps } from './tex.js';
 import { excavator, tree, worker } from './props.js';
 
 export const DIM = { L: 11.0, B: 8.6, T: 0.38, E: 0.15, PITCH: 40 * Math.PI / 180 };
@@ -29,7 +29,7 @@ function mats() {
   M.soil = tex(concreteMaps([122, 92, 62], [1, 1], false), { roughness: 1 }, 2); M.soilDeep = tex(concreteMaps([104, 80, 58], [1, 1], false), { roughness: 1 }, 2);
   M.clay = tex(concreteMaps([150, 120, 88], [1, 1], false), { roughness: 1 }, 2);
   M.grass = S({ color: '#76a84a', roughness: 0.95 });
-  M.gravel = tex(concreteMaps([150, 146, 138], [1, 1], true), { roughness: 1 }, 4);
+  M.gravel = tex(gravelMaps([1, 1]), { roughness: 1 }, 6);
   M.concrete = tex(concreteMaps([168, 166, 160], [1, 1], true), { roughness: 0.9 }, 1.2);
   M.concreteFresh = new THREE.MeshPhysicalMaterial({ color: '#8a8883', roughness: 0.45, clearcoat: 0.5, clearcoatRoughness: 0.3 });
   M.shutter = tex(concreteMaps([140, 140, 136], [1, 1], true), { roughness: 0.95 }, 1.5);
@@ -45,7 +45,8 @@ function mats() {
   M.mortar = tex(mortarMaps([190, 184, 172], [1, 1]), { roughness: 1 }, 1.5);
   const blockSide = tex(brickMaps(300, [176, 92, 58]), { roughness: 0.95 }, 1.2);
   const blockTop = S({ map: honeycombTex(), roughness: 0.95 });
-  M.block = [blockSide, blockSide, blockTop, blockTop, blockSide, blockSide];
+  const blockEnd = S({ map: chamberMaps().map, roughness: 0.95 });
+  M.block = [blockEnd, blockEnd, blockTop, blockTop, blockSide, blockSide];   // x faces = cut ends (whole-house section shows the chambers)
   M.blockCut = S({ map: honeycombTex(), roughness: 0.95 });
   M.lintel = tex(brickMaps(305, [190, 110, 72]), { roughness: 0.9 }, 1);
   M.timber = tex(woodMaps([212, 176, 122], [1, 1], 17), { roughness: 0.75 }, 0.8);

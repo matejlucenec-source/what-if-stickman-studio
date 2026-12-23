@@ -78,3 +78,19 @@ export function rulerMap() { // yellow folding rule with cm marks
     for (let i = 0; i <= 200; i++) { const X = i / 200 * w; const L = i % 10 === 0 ? 26 : i % 5 === 0 ? 18 : 10; x.fillRect(X, 0, 2, L); x.fillRect(X, h - L, 2, L); if (i % 10 === 0 && i < 200) { x.font = 'bold 18px sans-serif'; x.fillText(String(i / 10 + 1), X + 3, 44); } }
     x.fillStyle = '#c0392b'; x.font = 'bold 18px sans-serif'; }, true);
 }
+export function gravelMaps(rep = [1, 1]) {   // loose stones: rounded grey pebbles with dark gaps (owner: gravel must not look like concrete)
+  const key = 'grav' + rep; if (cache[key]) return cache[key]; const R = rng(61);
+  const stones = Array.from({ length: 1400 }, () => [R() * 1024, R() * 1024, 9 + R() * 16, 0.6 + R() * 0.5, R() * 3, 120 + R() * 90 | 0, R()]);
+  const map = mk(1024, 1024, (x, w, h) => { x.fillStyle = '#3e3b37'; x.fillRect(0, 0, w, h);
+    for (const [cx, cy, r, e, a, g, t] of stones) { const c = t < 0.2 ? [g + 20, g + 8, g - 10] : [g, g, g - 6]; const gr = x.createRadialGradient(cx - r * 0.3, cy - r * 0.3, 1, cx, cy, r);
+      gr.addColorStop(0, `rgb(${c.map(v => Math.min(255, v + 45))})`); gr.addColorStop(1, `rgb(${c.map(v => v - 35)})`); x.fillStyle = gr; x.beginPath(); x.ellipse(cx, cy, r, r * e, a, 0, 7); x.fill(); } }, true, rep);
+  const bump = mk(1024, 1024, (x, w, h) => { x.fillStyle = '#202020'; x.fillRect(0, 0, w, h);
+    for (const [cx, cy, r, e, a] of stones) { const gr = x.createRadialGradient(cx, cy, 1, cx, cy, r); gr.addColorStop(0, '#f0f0f0'); gr.addColorStop(1, '#505050'); x.fillStyle = gr; x.beginPath(); x.ellipse(cx, cy, r, r * e, a, 0, 7); x.fill(); } }, false, rep);
+  return cache[key] = { map, bump };
+}
+export function chamberMaps() {   // a clay block cut across: thin vertical clay ribs and air chambers
+  if (cache.chamber) return cache.chamber;
+  const map = mk(256, 256, (x, w, h) => { x.fillStyle = '#b8603c'; x.fillRect(0, 0, w, h); x.fillStyle = '#4a2416';
+    const n = 11; for (let i = 0; i < n; i++) x.fillRect(i * w / n + w / n * 0.2, 0, w / n * 0.6, h); }, true);
+  return cache.chamber = { map, bump: map };
+}

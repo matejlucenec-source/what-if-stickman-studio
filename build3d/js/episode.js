@@ -11,6 +11,7 @@ import { makePost } from './post.js';
 import { rbox, mat, canvasTex, cyl, at } from './util.js';
 import { buildHouseSteps, ALL as HOUSE_ALL } from './house_steps.js';
 import { SECTIONS } from './sections.js';
+import { DEMOS } from './demos.js';
 
 const Q = new URLSearchParams(location.search);
 const SCALE = Number(Q.get('scale') || 1);
@@ -69,7 +70,7 @@ const DETAIL = { brick: detailBrick, found: detailFoundation, panel: detailPanel
 const sets = {};
 function getSet(name) {
   if (sets[name]) return sets[name];
-  if (name === 'house' || name.startsWith('sec_')) return sets[name] = buildStepSet(name);
+  if (name === 'house' || name.startsWith('sec_') || name.startsWith('demo_')) return sets[name] = buildStepSet(name);
   const scene = new THREE.Scene(); scene.environment = envTex;
   const camera = new THREE.PerspectiveCamera(30, W / H, SITE[name] ? 0.5 : 0.02, SITE[name] ? 300 : 120);   // sane near plane: no z-fighting stripes
   let S;
@@ -77,12 +78,12 @@ function getSet(name) {
     const C = SITE[name]; const world = C.build(); scene.add(world.root); scene.background = gradientBg(...C.bg); scene.environmentIntensity = C.env;
     lights(scene, C.sun, C.hemi, 18, 0.03);
     let cal = null; if (name === 'site75') { cal = calendar(); cal.position.set(3.4, 0, 7.6); cal.rotation.y = -0.45; world.root.add(cal); }
-    const post = makePost(renderer, scene, camera, RW, RH, { tint: C.tint, vignette: 0.28, blur: 7 * SCALE * SS, focusY: 0.5, band: 0.16 });
+    const post = () => makePost(renderer, scene, camera, RW, RH, { tint: C.tint, vignette: 0.28, blur: 7 * SCALE * SS, focusY: 0.5, band: 0.16 });
     S = { kind: 'site', scene, camera, post, world, cal, exposure: C.exposure };
   } else {
     const D = DETAIL[name](); scene.add(D.root); scene.background = gradientBg(...D.bg); scene.environmentIntensity = D.env;
     lights(scene, D.sun, D.hemi, D.shadow, D.nb ?? 0.012);
-    const post = makePost(renderer, scene, camera, RW, RH, { dof: { focus: 1, aperture: D.aperture, maxblur: D.maxblur }, bloom: D.bloom, aoRadius: D.ao[0], aoIntensity: D.ao[1], vignette: 0.24, tint: [1, 1, 1] });
+    const post = () => makePost(renderer, scene, camera, RW, RH, { dof: { focus: 1, aperture: D.aperture, maxblur: D.maxblur }, bloom: D.bloom, aoRadius: D.ao[0], aoIntensity: D.ao[1], vignette: 0.24, tint: [1, 1, 1] });
     S = { kind: 'detail', scene, camera, post, D, h: D.h || {}, exposure: 1.0 };
   }
   return sets[name] = S;
@@ -95,13 +96,13 @@ function buildStepSet(name) {
     const world = buildHouseSteps(); scene.add(world.root); scene.background = gradientBg('#bfe0f6', '#eef6fb'); scene.environmentIntensity = 0.35;
     lights(scene, ['#fff1de', 3.4, [-14, 18, 12]], ['#dcecff', '#7e7460', 0.9], 20, 0.03);
     const camera = new THREE.PerspectiveCamera(30, W / H, 0.3, 300);
-    const post = makePost(renderer, scene, camera, RW, RH, { tint: [1, 1, 1], vignette: 0.22, blur: 3 * SCALE * SS, focusY: 0.5, band: 0.3, aoRadius: 0.8, aoIntensity: 2.0 });
+    const post = () => makePost(renderer, scene, camera, RW, RH, { tint: [1, 1, 1], vignette: 0.22, blur: 3 * SCALE * SS, focusY: 0.5, band: 0.3, aoRadius: 0.8, aoIntensity: 2.0 });
     S = { kind: 'site', scene, camera, post, world, anchors: world.anchors, exposure: 1.0 };
   } else {
-    const D = SECTIONS[name.slice(4)](); scene.add(D.root); scene.background = gradientBg('#e9edf1', '#c9d2da'); scene.environmentIntensity = 0.6;
-    lights(scene, ['#fff4e6', 3.0, [2.5, 4, 3.5]], ['#f2f6ff', '#6b6458', 1.0], 3, 0.006);
-    const camera = new THREE.PerspectiveCamera(40, W / H, 0.02, 60);
-    const post = makePost(renderer, scene, camera, RW, RH, { dof: { focus: 2, aperture: 0.006, maxblur: 0.006 }, aoRadius: 0.06, aoIntensity: 1.8, vignette: 0.2, tint: [1, 1, 1] });
+    const D = name.startsWith('demo_') ? DEMOS[name.slice(5)]() : SECTIONS[name.slice(4)](); scene.add(D.root); scene.background = gradientBg('#e9edf1', '#c9d2da'); scene.environmentIntensity = 0.6;
+    lights(scene, ['#fff4e6', 3.0, [2.5, 4, 3.5]], ['#f2f6ff', '#6b6458', 1.0], name === 'demo_tools' ? 8 : 3.5, 0.006);
+    const camera = new THREE.PerspectiveCamera(40, W / H, 0.02, 80);
+    const post = () => makePost(renderer, scene, camera, RW, RH, { dof: { focus: 2, aperture: 0.006, maxblur: 0.006 }, bloom: D.bloom, aoRadius: 0.06, aoIntensity: 1.8, vignette: 0.2, tint: [1, 1, 1] });
     S = { kind: 'detail', scene, camera, post, D, h: {}, anchors: D.anchors, exposure: 1.0 };
   }
   return S;
@@ -118,7 +119,7 @@ function stepAct(name, S, shot, t) {
   } else {
     const as = shot.assemble; const asm = as === undefined ? 1 : Array.isArray(as) ? lerp(as[0], as[1], clamp01((lt - (as[2] ?? 0)) / Math.max(0.01, (as[3] ?? (shot.t1 - shot.t0)) - (as[2] ?? 0)))) : as;
     let hl = null; for (const h of shot.hl || []) if (lt >= h.t0 && lt < (h.t1 ?? 99)) hl = h.id;
-    S.D.update(t, { assemble: asm, hl });
+    S.D.update(t, { assemble: asm, hl, mode: shot.mode, lt });
   }
 }
 // label anchors of the current shot -> screen positions (make.py draws the text per language)
@@ -136,11 +137,17 @@ function projectLabels(S, shot, t) {
   return out_;
 }
 // label layout shared with make.py: labels go into a column on the side of their anchors, sorted by anchor height, never overlapping
+// labels stay between top (0.11 H) and the caption band (long: 0.76 H, Short: 0.6 H); same rules in make.py layout_labels
 export function layoutLabels(labels, W, H, fs) {
-  const out_ = labels.map(L => ({ ...L, px: L.x * W, py: L.y * H })); const gap = fs * 1.9;
-  for (const side of ['l', 'r']) { const col = out_.filter(L => L.side === side).sort((a, b) => a.py - b.py); let last = -1e9;
-    col.forEach(L => { L.ly = Math.max(L.py - fs * 0.6, last + gap); last = L.ly; });
-    const over = col.length ? col[col.length - 1].ly - (H - fs * 2) : 0; if (over > 0) col.forEach(L => L.ly -= over); }
+  const top = H * 0.11, bot = H * (LONG ? 0.76 : 0.6); const out_ = labels.map(L => ({ ...L, px: L.x * W, py: L.y * H }));
+  for (const side of ['l', 'r']) { const col = out_.filter(L => L.side === side).sort((a, b) => a.py - b.py); if (!col.length) continue;
+    const gap = Math.min(fs * 1.9, (bot - top) / Math.max(1, col.length - 1)); let last = -1e9;
+    col.forEach(L => { L.ly = Math.max(top, Math.min(bot, L.py - fs * 0.6), last + gap); last = L.ly; });
+    const over = col[col.length - 1].ly - bot; if (over > 0) col.forEach((L, i) => L.ly -= over * (i + 1) / col.length * 0 + over);
+    let prev = top - gap; col.forEach(L => { L.ly = Math.max(L.ly, prev + gap); prev = L.ly; });
+    const ex = side === 'r' ? W - 40 : 40; const ccw = (p, q, r) => (r[1] - p[1]) * (q[0] - p[0]) > (q[1] - p[1]) * (r[0] - p[0]);
+    const cross = (a, b) => { const A = [a.px, a.py], B = [ex, a.ly], C = [b.px, b.py], D_ = [ex, b.ly]; return ccw(A, C, D_) !== ccw(B, C, D_) && ccw(A, B, C) !== ccw(A, B, D_); };
+    for (let it = 0; it < 20; it++) { let sw = false; for (let i = 0; i < col.length; i++) for (let j = i + 1; j < col.length; j++) if (cross(col[i], col[j])) { const tmp = col[i].ly; col[i].ly = col[j].ly; col[j].ly = tmp; sw = true; } if (!sw) break; } }
   return out_;
 }
 function previewLabels(labels) {        // ?labels=sk : draw the labels into the frame (stills for review)
@@ -157,7 +164,7 @@ function previewLabels(labels) {        // ?labels=sk : draw the labels into the
 function setCamera(S, shot, t) {
   const u = ease((t - shot.t0) / Math.max(0.01, shot.t1 - shot.t0));
   let c0 = shot.cam0, c1 = shot.cam1 || shot.cam0; const cam = S.camera;
-  if (c0 === 'default') c0 = S.D.cam; if (c1 === 'default') c1 = S.D.cam;
+  const dc = S.D && S.D.camFor ? S.D.camFor(shot.mode) : S.D && S.D.cam; if (c0 === 'default') c0 = dc; if (c1 === 'default') c1 = dc;
   if (shot.camVar !== undefined && S.D) {        // variety for repeated section shots: orbit the default camera around its look point + slow push
     const k = shot.camVar, ang0 = ((k % 5) - 2) * 0.2, el0 = ((k % 3) - 1) * 0.12;
     const mk = (c, ang, el, push) => { const L = new THREE.Vector3(...c.look), P = new THREE.Vector3(...c.pos).sub(L); const r = P.length() * push;
@@ -216,9 +223,22 @@ function act(name, S, shot, t) {
   if (name === 'tools') { const u = ease(lt / 0.5); S.h.lines[0].scale.set(1, 1, Math.max(0.001, u)); S.h.lines[1].scale.set(Math.max(0.001, u), 1, 1); S.h.lines[2].scale.set(1, Math.max(0.001, u), 1); }
 }
 
+// GPU memory: only the 2 most recently used sets keep their post chain (full-res render targets);
+// the others are freed and rebuilt on demand (a long part touches many sets: WebGL ran out of memory)
+const POST_LRU = [];
+function usePost(name, S) {
+  if (!S.mkPost) { S.mkPost = S.post; S.post = null; }
+  if (!S.post) S.post = S.mkPost();
+  const i = POST_LRU.indexOf(name); if (i >= 0) POST_LRU.splice(i, 1); POST_LRU.push(name);
+  while (POST_LRU.length > 2) {
+    const old = sets[POST_LRU.shift()]; if (!old || !old.post) continue;
+    for (const p of old.post.composer.passes) { try { p.dispose && p.dispose(); } catch (e) {} }
+    old.post.composer.dispose(); old.post = null;
+  }
+}
 function renderSet(name, shot, t) {
-  const S = getSet(name); renderer.toneMappingExposure = S.exposure;
-  if (name === 'house' || name.startsWith('sec_')) stepAct(name, S, shot, t); else act(name, S, shot, t);
+  const S = getSet(name); usePost(name, S); renderer.toneMappingExposure = S.exposure;
+  if (name === 'house' || name.startsWith('sec_') || name.startsWith('demo_')) stepAct(name, S, shot, t); else act(name, S, shot, t);
   setCamera(S, shot, t); S.post.composer.render(); LAST_LABELS = projectLabels(S, shot, t);
 }
 
@@ -232,8 +252,30 @@ window.renderFrame = (t, fmt = 'image/jpeg', q = 0.93) => {
     }
     ctx.fillStyle = '#ffffff'; ctx.fillRect(0, half - Math.round(4 * SCALE), W, Math.round(8 * SCALE));
   } else { renderSet(shot.set, shot, t); ctx.drawImage(canvas, 0, 0, RW, RH, 0, 0, W, H); }
+  overlays(shot, t);
   if (LABEL_LANG && LAST_LABELS.length) previewLabels(LAST_LABELS);
   return out.toDataURL(fmt, q);
 };
 window.frameLabels = () => LAST_LABELS;
+// language-neutral overlays drawn into the frame: red X / green check marks, a flipping calendar, a number card
+function overlays(shot, t) {
+  const lt = t - shot.t0; const k = Math.min(W, H) / 1080;
+  for (const m of shot.marks || []) { const a = clamp01((lt - (m.at ?? 0)) / 0.2) * (1 - clamp01((lt - (m.until ?? 1e9)) / 0.2)); if (a <= 0) continue;
+    const x = m.x * W, y = m.y * H, r = (m.size || 90) * k * (0.8 + 0.2 * clamp01((lt - (m.at ?? 0)) / 0.25)); ctx.globalAlpha = a; ctx.lineCap = 'round';
+    ctx.fillStyle = 'rgba(255,255,255,0.92)'; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill();
+    ctx.lineWidth = r * 0.22; ctx.strokeStyle = m.type === 'x' ? '#e23b3b' : '#2fbf5a'; ctx.beginPath();
+    if (m.type === 'x') { ctx.moveTo(x - r * .45, y - r * .45); ctx.lineTo(x + r * .45, y + r * .45); ctx.moveTo(x + r * .45, y - r * .45); ctx.lineTo(x - r * .45, y + r * .45); }
+    else { ctx.moveTo(x - r * .45, y + r * .02); ctx.lineTo(x - r * .1, y + r * .38); ctx.lineTo(x + r * .5, y - r * .35); }
+    ctx.stroke(); ctx.globalAlpha = 1; }
+  if (shot.calendar) { const c = shot.calendar; const a = clamp01((lt - (c.at ?? 0.2)) / 0.3); const dur = Math.max(0.5, (shot.t1 - shot.t0) - (c.at ?? 0.2) - 0.8);
+    const day = Math.max(1, Math.min(c.days, Math.round(1 + (c.days - 1) * ease(clamp01((lt - (c.at ?? 0.2) - 0.3) / dur)))));
+    const w = 230 * k, h = 250 * k, x = W - w - 70 * k, y = 70 * k; ctx.globalAlpha = a;
+    ctx.fillStyle = '#f7f3ea'; ctx.beginPath(); ctx.roundRect(x, y, w, h, 18 * k); ctx.fill(); ctx.fillStyle = '#c9362b'; ctx.beginPath(); ctx.roundRect(x, y, w, 62 * k, [18 * k, 18 * k, 0, 0]); ctx.fill();
+    ctx.fillStyle = '#fff'; for (let i = 0; i < 5; i++) { ctx.beginPath(); ctx.arc(x + 32 * k + i * 42 * k, y + 31 * k, 8 * k, 0, 7); ctx.fill(); }
+    ctx.fillStyle = '#222'; ctx.font = `900 ${130 * k}px Montserrat, sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(String(day), x + w / 2, y + 62 * k + (h - 62 * k) / 2 + 6 * k);
+    ctx.globalAlpha = 1; }
+  if (shot.card) { const a = clamp01((lt - (shot.card.at ?? 0.3)) / 0.3); ctx.globalAlpha = a; const fs = 110 * k; ctx.font = `900 ${fs}px Montserrat, sans-serif`; const tw = ctx.measureText(shot.card.text).width;
+    const x = W / 2, y = H * 0.32; ctx.fillStyle = 'rgba(18,22,30,0.85)'; ctx.beginPath(); ctx.roundRect(x - tw / 2 - 50 * k, y - fs * 0.85, tw + 100 * k, fs * 1.7, 30 * k); ctx.fill();
+    ctx.fillStyle = '#ffb347'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(shot.card.text, x, y); ctx.globalAlpha = 1; }
+}
 window.ready = true;

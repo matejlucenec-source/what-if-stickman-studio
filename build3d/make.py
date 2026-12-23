@@ -58,13 +58,43 @@ def centered(text, size, cx, y, s):
     w = font(size).getlength(text); return cx - w / 2, y
 
 
+def fit(text, size, maxw):
+    """shrink a one-line title until it fits maxw (the 9:16 hook was cut off on both sides)"""
+    w = font(size).getlength(text); return size if w <= maxw else size * maxw / w
+
+
+SAY = {'sk': [(r'\bna m³', 'na meter kubický'), (r'\bbecquerel', 'bekerel'), (r'\bXPS\b', 'iks pé es'), (r'\bEPS\b', 'é pé es'), (r'\bm³', 'metrov kubických'), (r'\bBq\b', 'bekerelov')],
+       'en': [(r'\bXPS\b', 'X P S'), (r'\bEPS\b', 'E P S'), (r'\bBq/m³', 'becquerels per cubic metre')]}
+TENS = 'dvadsať|tridsať|štyridsať|päťdesiat|šesťdesiat|sedemdesiat|osemdesiat|deväťdesiat'
+UNITS = 'jeden|jedna|jedno|dva|dve|tri|štyri|päť|šesť|sedem|osem|deväť'
+
+
+def say(text, lang):
+    """spoken text: fixed pronunciations + Slovak long number words split into parts (TTS misreads 'päťdesiatjeden')"""
+    for a, b in SAY.get(lang, []): text = re.sub(a, b, text)
+    if lang == 'sk':
+        NUMW = rf'(?:{TENS}|{UNITS}|desať|\w+násť|dvesto|tristo|štyristo|päťsto|šesťsto|sedemsto|osemsto|deväťsto|sto)'
+        text = re.sub(rf'\b(dvesto|tristo|štyristo|päťsto|šesťsto|sedemsto|osemsto|deväťsto|sto)(?={NUMW})', r'\1 ', text)
+        text = re.sub(rf'\b(tisíc|dvetisíc)(?={NUMW})', r'\1 ', text)
+        text = re.sub(rf'\b({TENS})({UNITS})', r'\1 \2', text)
+
+    return text
+
+
 def voice_track(ep, lang, tmp, preview):
     beats = ep['beats']; starts, pcms, words = [], [], []; t_free = 0.0
     for i, b in enumerate(beats):
-        pcm, wb = E.voice((b.get('tts') or {}).get(lang) or b['text'][lang], lang, os.path.join(tmp, f'v{i}.mp3'), preview)
-        if (b.get('tts') or {}).get(lang) and len(wb) == len(b['text'][lang].split()):      # captions show the written words, timed by the spoken ones
+        spoken = (b.get('say') or b.get('tts') or {}).get(lang) or say(b['text'][lang], lang)
+        pcm, wb = E.voice(spoken, lang, os.path.join(tmp, f'v{i}.mp3'), preview)
+        cw = b['text'][lang].split()
+        if spoken != b['text'][lang] and wb and len(wb) != len(cw):          # captions keep the written words, timed proportionally on the spoken ones
+            ns, nc = len(wb), len(cw); wb = [(wb[j * ns // nc][0], wb[min(ns - 1, (j + 1) * ns // nc - 1)][1], cw[j]) for j in range(nc)]
+        if spoken != b['text'][lang] and len(wb) == len(b['text'][lang].split()):      # captions show the written words, timed by the spoken ones
             wb = [(a, e, w) for (a, e, _), w in zip(wb, b['text'][lang].split())]
         d = len(pcm) / SR if not preview else (wb[-1][1] if wb else 1)
+        if preview and wb and i + 1 < len(beats):                         # preview only: fake timings squeezed into the beat's slot
+            slot = beats[i + 1]['at'] - b['at'] - .25
+            if d > slot > .5: k = slot / d; wb = [(a * k, e * k, w) for a, e, w in wb]; d = slot
         st = max(b['at'], t_free)
         if st - b['at'] > .6: print(f'WARNING {lang} beat {i} late by {st - b["at"]:.1f}s: shorten the line', flush=True)
         starts.append(st); pcms.append(pcm); words.append([(st + a, st + e, w) for a, e, w in wb]); t_free = st + d + .12
@@ -120,11 +150,11 @@ def render_lang(ep, lang, framesdir, outdir, preview, fps_r, fps_o):
     def draw(img, t):
         acc = ACC25 if t >= t25 - .05 else ACC75; items = []
         if t < 2.5 and ep.get('hook'):                                         # hook text on frame 0
-            a = 1 - ease((t - 2.1) / .4); txt = ep['hook'][lang]; sz = 150 * s
+            a = 1 - ease((t - 2.1) / .4); txt = ep['hook'][lang]; sz = fit(txt, 150 * s, ow * 0.86)
             x, y = centered(txt, sz, ow / 2, 300 * s, s); items.append((x, y, txt, sz, (255, 255, 255), a))
         for i, b in enumerate(beats):                                          # beat tag, top area, 2.6 s
-            if b.get('tag') and starts[i] <= t < starts[i] + 2.6:
-                lt = t - starts[i]; a = ease(lt / .15) * (1 - ease((lt - 2.3) / .3)); txt = b['tag'][lang]; sz = 86 * s * (0.9 + 0.1 * ease(lt / .2))
+            if b.get('tag') and starts[i] <= t < starts[i] + 2.6 and not (ep.get('hook') and t < 2.5):   # never on top of the hook
+                lt = t - starts[i]; a = ease(lt / .15) * (1 - ease((lt - 2.3) / .3)); txt = b['tag'][lang]; sz = fit(txt, 86 * s, ow * 0.86) * (0.9 + 0.1 * ease(lt / .2))
                 x, y = centered(txt, sz, ow / 2, 300 * s, s)
                 bar = ImageDraw.Draw(img); bw = 120 * s; bar.rounded_rectangle([ow / 2 - bw / 2, y + sz * 1.18, ow / 2 + bw / 2, y + sz * 1.18 + 10 * s], 5 * s, fill=(*acc, int(255 * a)))
                 items.append((x, y, txt, sz, (255, 255, 255), a))
@@ -148,13 +178,15 @@ def render_lang(ep, lang, framesdir, outdir, preview, fps_r, fps_o):
     ff = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{ow}x{oh}', '-r', str(fps_o), '-i', '-',
                            '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', wav, '-c:v', 'libx264', '-preset', 'veryfast' if preview else 'slow', '-crf', '16', '-tune', 'animation',
                            '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '160k', '-shortest', '-movflags', '+faststart', out], stdin=subprocess.PIPE)
-    def base(t):
+    def base(t, with_labels=False):
         k = min(kmax, int(round(t * fps_r)))
         while k not in files and k > 0: k -= 1
-        im = Image.open(files[k]).convert('RGBA')
-        return im if im.size == (ow, oh) else im.resize((ow, oh), Image.LANCZOS)
+        im = Image.open(files[k]).convert('RGBA'); im = im if im.size == (ow, oh) else im.resize((ow, oh), Image.LANCZOS)
+        js = files[k].rsplit('.', 1)[0] + '.json'
+        if with_labels and os.path.exists(js): draw_labels(im, json.load(open(js)), ow, oh, s, lang, ep.get('labelText', {}), False)
+        return im
     for k in range(int(total * fps_o)):
-        t = k / fps_o; ff.stdin.write(draw(base(t), t).convert('RGB').tobytes())
+        t = k / fps_o; ff.stdin.write(draw(base(t, True), t).convert('RGB').tobytes())
     ff.stdin.close(); ff.wait()
     if ff.returncode: sys.exit('ffmpeg failed')
     fit_telegram(out, total)
@@ -225,14 +257,45 @@ def with_chapters(desc, chs, lang):
     parts = desc.split('\n\n'); parts.insert(1, head + '\n' + block); return '\n\n'.join(parts)
 
 
-def layout_labels(labs, W_, H_, fs):
-    """same layout as episode.js layoutLabels: a column per side, sorted by anchor height, no overlaps"""
-    out = [dict(L, px=L['x'] * W_, py=L['y'] * H_) for L in labs]; gap = fs * 1.9
+def layout_labels(labs, W_, H_, fs, long=True):
+    """same layout as episode.js layoutLabels: a column per side, sorted by anchor height, kept between the top and the caption band"""
+    top, bot = H_ * .11, H_ * (.76 if long else .6); out = [dict(L, px=L['x'] * W_, py=L['y'] * H_) for L in labs]
     for side in ('l', 'r'):
-        col = sorted([L for L in out if L['side'] == side], key=lambda L: L['py']); last = -1e9
-        for L in col: L['ly'] = max(L['py'] - fs * .6, last + gap); last = L['ly']
-        if col and col[-1]['ly'] > H_ - fs * 2.6: d = col[-1]['ly'] - (H_ - fs * 2.6); [L.__setitem__('ly', L['ly'] - d) for L in col]
+        col = sorted([L for L in out if L['side'] == side], key=lambda L: L['py'])
+        if not col: continue
+        gap = min(fs * 1.9, (bot - top) / max(1, len(col) - 1)); last = -1e9
+        for L in col: L['ly'] = max(top, min(bot, L['py'] - fs * .6), last + gap); last = L['ly']
+        over = col[-1]['ly'] - bot
+        if over > 0:
+            for L in col: L['ly'] -= over
+        prev = top - gap
+        for L in col: L['ly'] = max(L['ly'], prev + gap); prev = L['ly']
+        ex = W_ - 40 if side == 'r' else 40                       # leader lines must not cross: swap label slots until no pair intersects
+        def cross(a, b):
+            def ccw(p, q, r): return (r[1] - p[1]) * (q[0] - p[0]) > (q[1] - p[1]) * (r[0] - p[0])
+            A, B, C, D_ = (a['px'], a['py']), (ex, a['ly']), (b['px'], b['py']), (ex, b['ly'])
+            return ccw(A, C, D_) != ccw(B, C, D_) and ccw(A, B, C) != ccw(A, B, D_)
+        for _ in range(20):
+            sw = False
+            for i in range(len(col)):
+                for j in range(i + 1, len(col)):
+                    if cross(col[i], col[j]): col[i]['ly'], col[j]['ly'] = col[j]['ly'], col[i]['ly']; sw = True
+            if not sw: break
     return out
+
+
+def draw_labels(img, labs, ow, oh, s, lang, ltext, long=True):
+    """3D labels (anchors from render.js) in side columns with leader lines; drawn on a transparent layer"""
+    if not labs: return
+    ov = Image.new('RGBA', img.size, (0, 0, 0, 0)); d = ImageDraw.Draw(ov); fs = (30 if long else 34) * s
+    for L in layout_labels(labs, ow, oh, fs, long):
+        txt = (L.get('text') or ltext.get(L['id']) or {}).get(lang) or L['id']; tw = font(fs).getlength(txt); pw, ph = tw + 36 * s, fs * 1.6; a = L['a']
+        lx = ow - 40 * s - pw if L['side'] == 'r' else 40 * s; ly = L['ly'] - ph / 2
+        d.line([(L['px'], L['py']), (lx if L['side'] == 'r' else lx + pw, L['ly'])], fill=(255, 255, 255, int(230 * a)), width=max(1, int(3 * s)))
+        d.ellipse([L['px'] - 7 * s, L['py'] - 7 * s, L['px'] + 7 * s, L['py'] + 7 * s], fill=(255, 255, 255, int(255 * a)))
+        d.rounded_rectangle([lx, ly, lx + pw, ly + ph], ph * .3, fill=(18, 22, 30, int(215 * a)))
+        d.text((lx + 18 * s, ly + ph / 2), txt, font=font(fs), fill=(255, 255, 255, int(255 * a)), anchor='lm')
+    img.alpha_composite(ov)
 
 
 def render_long(ep, lang, framesdir, outdir, preview, fps_r, fps_o):
@@ -256,14 +319,7 @@ def render_long(ep, lang, framesdir, outdir, preview, fps_r, fps_o):
 
     def draw(img, t, labs):
         items = []; ov = Image.new('RGBA', img.size, (0, 0, 0, 0)); d = ImageDraw.Draw(ov)
-        # 3D labels (anchors from render.js), one column per side with leader lines
-        fs = 30 * s
-        for L in layout_labels(labs, ow, oh, fs):
-            txt = (L.get('text') or ltext.get(L['id']) or {}).get(lang) or L['id']; tw = font(fs).getlength(txt); pw, ph = tw + 36 * s, fs * 1.6; a = L['a']
-            lx = ow - 50 * s - pw if L['side'] == 'r' else 50 * s; ly = L['ly'] - ph / 2
-            d.line([(L['px'], L['py']), (lx if L['side'] == 'r' else lx + pw, L['ly'])], fill=(255, 255, 255, int(230 * a)), width=max(1, int(3 * s)))
-            d.ellipse([L['px'] - 7 * s, L['py'] - 7 * s, L['px'] + 7 * s, L['py'] + 7 * s], fill=(255, 255, 255, int(255 * a)))
-            pill(ov, lx, ly, pw, ph, a); d = ImageDraw.Draw(ov); d.text((lx + 18 * s, ly + ph / 2), txt, font=font(fs), fill=(255, 255, 255, int(255 * a)), anchor='lm')
+        draw_labels(img, labs, ow, oh, s, lang, ltext, True)
         # beat label (the script's one on-screen label), top left
         for i, b in enumerate(beats):
             lab = (b.get('label') or {}).get(lang)
