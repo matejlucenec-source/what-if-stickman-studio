@@ -5,5 +5,6 @@
  "hashtags": "#earthquake #earthquakealert #shakealert #android #seismology #earthquakesafety #dropcoverholdon #howitworks",
  "question": "Have you ever felt an earthquake? Did your phone warn you, or did the shaking come first?",
  "thumbtext": "PHONE BEATS QUAKE",
- "channel": "Get New Infos"
+ "channel": "Get New Infos",
+ "order": 1
 }

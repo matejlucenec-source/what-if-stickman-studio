@@ -1,1 +1,653 @@
-[{"slug":"steel_ship_floats","mood":"wonder","thumb_scene":0,"thumb_text":{"en":"Why steel ships do not SINK","sk":"Prečo sa oceľová loď NEPOTOPÍ"},"scenes":[{"bg":"ocean","items":[{"icon":"ship","x":0.5,"y":0.6,"size":0.44,"move":"float"}],"text":{"en":"A steel ship can weigh over a hundred thousand tons. Why doesn't it sink?","sk":"Oceľová loď môže vážiť vyše stotisíc ton. Prečo sa nepotopí?"},"emph":["sink?","nepotopí?"],"ground":0.68,"ground_color":"#0a3550"},{"bg":"ocean","items":[{"icon":"gear","x":0.5,"y":0.32,"size":0.12,"move":"sink"}],"text":{"en":"Throw a steel bolt into water... and it sinks straight away.","sk":"Hoď do vody oceľovú skrutku... a hneď klesne ku dnu."},"emph":["sinks","klesne"],"ground":0.68,"ground_color":"#0a3550"},{"bg":"sand","items":[{"icon":"bulb","x":0.5,"y":0.48,"size":0.32,"move":"pop"}],"text":{"en":"The answer was found more than two thousand years ago by Archimedes.","sk":"Odpoveď našiel pred viac ako dvetisíc rokmi Archimedes."},"emph":["Archimedes.","Archimedes."]},{"bg":"ocean","items":[{"icon":"boat","x":0.5,"y":0.56,"size":0.3,"move":"sink"}],"text":{"en":"Anything you put in water pushes some water out of the way.","sk":"Všetko, čo dáš do vody, vytlačí časť vody nabok."},"emph":["pushes","vytlačí"],"arrows":[{"x1":0.4,"y1":0.66,"x2":0.12,"y2":0.66,"color":"sky","flow":true,"bend":0.0},{"x1":0.6,"y1":0.66,"x2":0.88,"y2":0.66,"color":"sky","flow":true,"bend":0.0}],"ground":0.64,"ground_color":"#0a3550"},{"bg":"ocean","items":[{"icon":"boat","x":0.5,"y":0.52,"size":0.3,"move":"pop"}],"text":{"en":"And the water pushes back up, as hard as the weight of the water that was pushed away.","sk":"A voda tlačí späť nahor rovnako silno, ako váži voda, ktorú loď vytlačila."},"emph":["back","späť"],"arrows":[{"x1":0.5,"y1":0.82,"x2":0.5,"y2":0.62,"color":"green","flow":true,"bend":0.0,"label":{"en":"lift","sk":"vztlak"}}],"ground":0.64,"ground_color":"#0a3550"},{"bg":"navy","items":[{"icon":"ship","x":0.5,"y":0.55,"size":0.44,"move":"pop"},{"icon":"cloud","x":0.5,"y":0.5,"size":0.14,"move":"fade_in","at":0.4,"color":"white"}],"text":{"en":"But a ship is not a solid block of steel. Inside, it is mostly air.","sk":"Lenže loď nie je kus ocele. Vnútri je hlavne vzduch."},"emph":["air.","vzduch."]},{"bg":"ocean","items":[{"icon":"ship","x":0.5,"y":0.6,"size":0.44,"move":"float"}],"text":{"en":"So its huge hull pushes away a lot of water... more than the ship weighs.","sk":"Jej obrovský trup preto vytlačí veľa vody... viac, než loď sama váži."},"emph":["more","viac,"],"ground":0.68,"ground_color":"#0a3550"},{"bg":"ocean","items":[{"icon":"ship","x":0.5,"y":0.5,"size":0.34,"move":"fade_out"},{"icon":"gear","x":0.5,"y":0.4,"size":0.14,"move":"sink","at":0.5}],"text":{"en":"Squash the same ship into a steel ball... and it sinks like the bolt.","sk":"Stlač tú istú loď do oceľovej gule... a klesne ako skrutka."},"emph":["ball...","gule..."],"ground":0.68,"ground_color":"#0a3550"},{"bg":"ocean","items":[{"icon":"ship","x":0.45,"y":0.58,"size":0.4,"move":"sink"},{"icon":"warning","x":0.8,"y":0.35,"size":0.16,"move":"pop","at":0.3}],"text":{"en":"That is why a hole in the hull is so dangerous: water takes the place of the air.","sk":"Preto je diera v trupe taká nebezpečná: voda zaberie miesto vzduchu."},"emph":["dangerous:","nebezpečná:"],"ground":0.7,"ground_color":"#0a3550"},{"bg":"green","items":[{"icon":"ship","x":0.5,"y":0.55,"size":0.36,"move":"float"},{"icon":"check","x":0.8,"y":0.35,"size":0.16,"move":"pop","at":0.4}],"text":{"en":"Not weight, but shape decides if steel floats.","sk":"Či oceľ pláva, nerozhoduje váha, ale tvar."},"emph":["shape","tvar."]}],"ending":{"en":"Would you rather cross an ocean on a giant ship, or fly over it? Tell me in the comments.","sk":"Prešiel by si oceán radšej obrovskou loďou, alebo by si ho preletel? Napíš to do komentárov."},"post":{"en":{"title":"Why a 100,000 ton steel ship does not sink","description":"A steel bolt sinks, a giant steel ship floats. Archimedes explained it 2000 years ago. Ship or plane across the ocean?","hashtags":"#ships #physics #howitworks #archimedes #shorts"},"sk":{"title":"Prečo sa 100 000-tonová oceľová loď nepotopí","description":"Oceľová skrutka klesne, obrovská loď pláva. Archimedes to vysvetlil pred 2000 rokmi. Loďou alebo lietadlom cez oceán?","hashtags":"#lode #fyzika #akotofunguje #zaujimavosti #shorts"}}},{"slug":"car_in_sun","mood":"tension","thumb_scene":0,"thumb_text":{"en":"Inside your car: over 50 °C","sk":"V aute: vyše 50 °C"},"scenes":[{"bg":"sky","items":[{"icon":"car","x":0.45,"y":0.64,"size":0.36,"move":"pop"},{"icon":"sun","x":0.8,"y":0.25,"size":0.16,"move":"pop"},{"icon":"thermometer","x":0.82,"y":0.55,"size":0.2,"move":"pop","value":0.5,"color":"red","at":0.4}],"text":{"en":"Thirty degrees outside. Inside your parked car? Deadly heat.","sk":"Vonku tridsať stupňov. V zaparkovanom aute? Smrteľná horúčava."},"emph":["Deadly","Smrteľná"],"ground":0.72,"ground_color":"#3a3a3a"},{"bg":"sky","items":[{"icon":"car","x":0.45,"y":0.64,"size":0.36,"move":"pop"},{"icon":"sun","x":0.82,"y":0.22,"size":0.16,"move":"pop"}],"text":{"en":"Sunlight goes through the windows and hits the seats and the dashboard.","sk":"Slnečné svetlo prejde oknami a dopadne na sedadlá a palubnú dosku."},"emph":["windows","oknami"],"arrows":[{"x1":0.78,"y1":0.28,"x2":0.5,"y2":0.58,"color":"yellow","flow":true,"bend":0.0}],"ground":0.72,"ground_color":"#3a3a3a"},{"bg":"lava","items":[{"icon":"car","x":0.5,"y":0.62,"size":0.38,"move":"pop"},{"icon":"cross","x":0.8,"y":0.4,"size":0.14,"move":"pop","at":0.5}],"text":{"en":"They heat up, and that heat can't get out through the closed glass.","sk":"Tie sa zohrejú a to teplo cez zatvorené sklá neunikne."},"emph":["out","neunikne."],"ground":0.72,"ground_color":"#2a1a14"},{"bg":"lava","items":[{"icon":"thermometer","x":0.5,"y":0.5,"size":0.36,"move":"pop","value":0.3,"value_to":1.0,"color":"red"},{"icon":"clock","x":0.78,"y":0.4,"size":0.16,"move":"pop","at":0.3}],"text":{"en":"Within an hour, the air inside can climb past fifty degrees.","sk":"Za hodinu môže vzduch vnútri vystúpiť nad päťdesiat stupňov."},"emph":["fifty","päťdesiat"],"stat":{"en":"> 50 °C","sk":"> 50 °C"}},{"bg":"lava","items":[{"icon":"car","x":0.5,"y":0.62,"size":0.38,"move":"pop"},{"icon":"fire","x":0.5,"y":0.48,"size":0.12,"move":"pop","at":0.3}],"text":{"en":"The dashboard and the steering wheel get even hotter.","sk":"Palubná doska a volant sú ešte horúcejšie."},"emph":["hotter.","horúcejšie."],"ground":0.72,"ground_color":"#2a1a14"},{"bg":"navy","items":[{"icon":"car","x":0.45,"y":0.62,"size":0.36,"move":"pop"},{"icon":"cross","x":0.8,"y":0.4,"size":0.16,"move":"pop","at":0.4}],"text":{"en":"Leaving the window open a little barely helps.","sk":"Pootvorené okno takmer vôbec nepomôže."},"emph":["barely","nepomôže."],"ground":0.72,"ground_color":"#3a3a3a"},{"bg":"purple","items":[{"icon":"person","x":0.35,"y":0.6,"size":0.36,"move":"pop"},{"icon":"person","x":0.68,"y":0.64,"size":0.22,"move":"pop","color":"pink","at":0.3}],"text":{"en":"A small child heats up three to five times faster than an adult.","sk":"Malé dieťa sa prehrieva tri až päťkrát rýchlejšie ako dospelý."},"emph":["faster","rýchlejšie"],"stat":{"en":"3–5×","sk":"3–5×"}},{"bg":"navy","items":[{"icon":"heart","x":0.5,"y":0.5,"size":0.3,"move":"shake"}],"text":{"en":"Dogs barely sweat. They cool down mostly by panting.","sk":"Psy sa takmer nepotia. Ochladzujú sa hlavne rýchlym dýchaním."},"emph":["panting.","dýchaním."]},{"bg":"lava","items":[{"icon":"clock","x":0.38,"y":0.5,"size":0.26,"move":"pop"},{"icon":"warning","x":0.7,"y":0.5,"size":0.24,"move":"pop","at":0.4}],"text":{"en":"That is why even a few minutes in a parked car in summer can be dangerous.","sk":"Preto aj pár minút v zaparkovanom aute v lete môže byť nebezpečných."},"emph":["minutes","minút"]},{"bg":"navy","items":[{"icon":"car","x":0.5,"y":0.6,"size":0.34,"move":"pop"},{"icon":"cross","x":0.5,"y":0.42,"size":0.22,"move":"pop","at":0.3}],"text":{"en":"Never leave a child or a pet in the car. Not even for a moment.","sk":"Nikdy nenechávaj dieťa ani zviera v aute. Ani na chvíľu."},"emph":["Never","Nikdy"],"ground":0.7,"ground_color":"#3a3a3a"}],"ending":{"en":"Have you ever seen a dog locked in a hot car? What did you do? Tell me in the comments.","sk":"Videl si už psa zavretého v horúcom aute? Čo si urobil? Napíš to do komentárov."},"post":{"en":{"title":"How hot your parked car really gets","description":"On a 30 °C day the inside of a parked car can pass 50 °C within an hour. Share this before summer. Have you ever seen a dog locked in a hot car?","hashtags":"#carsafety #summer #heat #didyouknow #shorts"},"sk":{"title":"Ako horúco je naozaj v zaparkovanom aute","description":"Pri 30 °C vonku môže byť v aute za hodinu vyše 50 °C. Pošli to ďalej pred letom. Videl si už psa zavretého v horúcom aute?","hashtags":"#auto #leto #horucava #zaujimavosti #shorts"}}}]
+[
+ {
+  "slug": "steel_ship_floats",
+  "mood": "wonder",
+  "thumb_scene": 0,
+  "thumb_text": {
+   "en": "Why steel ships do not SINK",
+   "sk": "Prečo sa oceľová loď NEPOTOPÍ"
+  },
+  "scenes": [
+   {
+    "bg": "ocean",
+    "items": [
+     {
+      "icon": "ship",
+      "x": 0.5,
+      "y": 0.6,
+      "size": 0.44,
+      "move": "float"
+     }
+    ],
+    "text": {
+     "en": "A steel ship can weigh over a hundred thousand tons. Why doesn't it sink?",
+     "sk": "Oceľová loď môže vážiť vyše stotisíc ton. Prečo sa nepotopí?"
+    },
+    "emph": [
+     "sink?",
+     "nepotopí?"
+    ],
+    "ground": 0.68,
+    "ground_color": "#0a3550"
+   },
+   {
+    "bg": "ocean",
+    "items": [
+     {
+      "icon": "gear",
+      "x": 0.5,
+      "y": 0.32,
+      "size": 0.12,
+      "move": "sink"
+     }
+    ],
+    "text": {
+     "en": "Throw a steel bolt into water... and it sinks straight away.",
+     "sk": "Hoď do vody oceľovú skrutku... a hneď klesne ku dnu."
+    },
+    "emph": [
+     "sinks",
+     "klesne"
+    ],
+    "ground": 0.68,
+    "ground_color": "#0a3550"
+   },
+   {
+    "bg": "sand",
+    "items": [
+     {
+      "icon": "bulb",
+      "x": 0.5,
+      "y": 0.48,
+      "size": 0.32,
+      "move": "pop"
+     }
+    ],
+    "text": {
+     "en": "The answer was found more than two thousand years ago by Archimedes.",
+     "sk": "Odpoveď našiel pred viac ako dvetisíc rokmi Archimedes."
+    },
+    "emph": [
+     "Archimedes.",
+     "Archimedes."
+    ]
+   },
+   {
+    "bg": "ocean",
+    "items": [
+     {
+      "icon": "boat",
+      "x": 0.5,
+      "y": 0.56,
+      "size": 0.3,
+      "move": "sink"
+     }
+    ],
+    "text": {
+     "en": "Anything you put in water pushes some water out of the way.",
+     "sk": "Všetko, čo dáš do vody, vytlačí časť vody nabok."
+    },
+    "emph": [
+     "pushes",
+     "vytlačí"
+    ],
+    "arrows": [
+     {
+      "x1": 0.4,
+      "y1": 0.66,
+      "x2": 0.12,
+      "y2": 0.66,
+      "color": "sky",
+      "flow": true,
+      "bend": 0.0
+     },
+     {
+      "x1": 0.6,
+      "y1": 0.66,
+      "x2": 0.88,
+      "y2": 0.66,
+      "color": "sky",
+      "flow": true,
+      "bend": 0.0
+     }
+    ],
+    "ground": 0.64,
+    "ground_color": "#0a3550"
+   },
+   {
+    "bg": "ocean",
+    "items": [
+     {
+      "icon": "boat",
+      "x": 0.5,
+      "y": 0.52,
+      "size": 0.3,
+      "move": "pop"
+     }
+    ],
+    "text": {
+     "en": "And the water pushes back up, as hard as the weight of the water that was pushed away.",
+     "sk": "A voda tlačí späť nahor rovnako silno, ako váži voda, ktorú loď vytlačila."
+    },
+    "emph": [
+     "back",
+     "späť"
+    ],
+    "arrows": [
+     {
+      "x1": 0.5,
+      "y1": 0.82,
+      "x2": 0.5,
+      "y2": 0.62,
+      "color": "green",
+      "flow": true,
+      "bend": 0.0,
+      "label": {
+       "en": "lift",
+       "sk": "vztlak"
+      }
+     }
+    ],
+    "ground": 0.64,
+    "ground_color": "#0a3550"
+   },
+   {
+    "bg": "navy",
+    "items": [
+     {
+      "icon": "ship",
+      "x": 0.5,
+      "y": 0.55,
+      "size": 0.44,
+      "move": "pop"
+     },
+     {
+      "icon": "cloud",
+      "x": 0.5,
+      "y": 0.5,
+      "size": 0.14,
+      "move": "fade_in",
+      "at": 0.4,
+      "color": "white"
+     }
+    ],
+    "text": {
+     "en": "But a ship is not a solid block of steel. Inside, it is mostly air.",
+     "sk": "Lenže loď nie je kus ocele. Vnútri je hlavne vzduch."
+    },
+    "emph": [
+     "air.",
+     "vzduch."
+    ]
+   },
+   {
+    "bg": "ocean",
+    "items": [
+     {
+      "icon": "ship",
+      "x": 0.5,
+      "y": 0.6,
+      "size": 0.44,
+      "move": "float"
+     }
+    ],
+    "text": {
+     "en": "So its huge hull pushes away a lot of water... more than the ship weighs.",
+     "sk": "Jej obrovský trup preto vytlačí veľa vody... viac, než loď sama váži."
+    },
+    "emph": [
+     "more",
+     "viac,"
+    ],
+    "ground": 0.68,
+    "ground_color": "#0a3550"
+   },
+   {
+    "bg": "ocean",
+    "items": [
+     {
+      "icon": "ship",
+      "x": 0.5,
+      "y": 0.5,
+      "size": 0.34,
+      "move": "fade_out"
+     },
+     {
+      "icon": "gear",
+      "x": 0.5,
+      "y": 0.4,
+      "size": 0.14,
+      "move": "sink",
+      "at": 0.5
+     }
+    ],
+    "text": {
+     "en": "Squash the same ship into a steel ball... and it sinks like the bolt.",
+     "sk": "Stlač tú istú loď do oceľovej gule... a klesne ako skrutka."
+    },
+    "emph": [
+     "ball...",
+     "gule..."
+    ],
+    "ground": 0.68,
+    "ground_color": "#0a3550"
+   },
+   {
+    "bg": "ocean",
+    "items": [
+     {
+      "icon": "ship",
+      "x": 0.45,
+      "y": 0.58,
+      "size": 0.4,
+      "move": "sink"
+     },
+     {
+      "icon": "warning",
+      "x": 0.8,
+      "y": 0.35,
+      "size": 0.16,
+      "move": "pop",
+      "at": 0.3
+     }
+    ],
+    "text": {
+     "en": "That is why a hole in the hull is so dangerous: water takes the place of the air.",
+     "sk": "Preto je diera v trupe taká nebezpečná: voda zaberie miesto vzduchu."
+    },
+    "emph": [
+     "dangerous:",
+     "nebezpečná:"
+    ],
+    "ground": 0.7,
+    "ground_color": "#0a3550"
+   },
+   {
+    "bg": "green",
+    "items": [
+     {
+      "icon": "ship",
+      "x": 0.5,
+      "y": 0.55,
+      "size": 0.36,
+      "move": "float"
+     },
+     {
+      "icon": "check",
+      "x": 0.8,
+      "y": 0.35,
+      "size": 0.16,
+      "move": "pop",
+      "at": 0.4
+     }
+    ],
+    "text": {
+     "en": "Not weight, but shape decides if steel floats.",
+     "sk": "Či oceľ pláva, nerozhoduje váha, ale tvar."
+    },
+    "emph": [
+     "shape",
+     "tvar."
+    ]
+   }
+  ],
+  "ending": {
+   "en": "Would you rather cross an ocean on a giant ship, or fly over it? Tell me in the comments.",
+   "sk": "Prešiel by si oceán radšej obrovskou loďou, alebo by si ho preletel? Napíš to do komentárov."
+  },
+  "post": {
+   "en": {
+    "title": "Why a 100,000 ton steel ship does not sink",
+    "description": "A steel bolt sinks, a giant steel ship floats. Archimedes explained it 2000 years ago. Ship or plane across the ocean?",
+    "hashtags": "#ships #physics #howitworks #archimedes #shorts"
+   },
+   "sk": {
+    "title": "Prečo sa 100 000-tonová oceľová loď nepotopí",
+    "description": "Oceľová skrutka klesne, obrovská loď pláva. Archimedes to vysvetlil pred 2000 rokmi. Loďou alebo lietadlom cez oceán?",
+    "hashtags": "#lode #fyzika #akotofunguje #zaujimavosti #shorts"
+   }
+  }
+ },
+ {
+  "slug": "car_in_sun",
+  "mood": "tension",
+  "thumb_scene": 0,
+  "thumb_text": {
+   "en": "Inside your car: over 50 °C",
+   "sk": "V aute: vyše 50 °C"
+  },
+  "scenes": [
+   {
+    "bg": "sky",
+    "items": [
+     {
+      "icon": "car",
+      "x": 0.45,
+      "y": 0.64,
+      "size": 0.36,
+      "move": "pop"
+     },
+     {
+      "icon": "sun",
+      "x": 0.8,
+      "y": 0.25,
+      "size": 0.16,
+      "move": "pop"
+     },
+     {
+      "icon": "thermometer",
+      "x": 0.82,
+      "y": 0.55,
+      "size": 0.2,
+      "move": "pop",
+      "value": 0.5,
+      "color": "red",
+      "at": 0.4
+     }
+    ],
+    "text": {
+     "en": "Thirty degrees outside. Inside your parked car? Deadly heat.",
+     "sk": "Vonku tridsať stupňov. V zaparkovanom aute? Smrteľná horúčava."
+    },
+    "emph": [
+     "Deadly",
+     "Smrteľná"
+    ],
+    "ground": 0.72,
+    "ground_color": "#3a3a3a"
+   },
+   {
+    "bg": "sky",
+    "items": [
+     {
+      "icon": "car",
+      "x": 0.45,
+      "y": 0.64,
+      "size": 0.36,
+      "move": "pop"
+     },
+     {
+      "icon": "sun",
+      "x": 0.82,
+      "y": 0.22,
+      "size": 0.16,
+      "move": "pop"
+     }
+    ],
+    "text": {
+     "en": "Sunlight goes through the windows and hits the seats and the dashboard.",
+     "sk": "Slnečné svetlo prejde oknami a dopadne na sedadlá a palubnú dosku."
+    },
+    "emph": [
+     "windows",
+     "oknami"
+    ],
+    "arrows": [
+     {
+      "x1": 0.78,
+      "y1": 0.28,
+      "x2": 0.5,
+      "y2": 0.58,
+      "color": "yellow",
+      "flow": true,
+      "bend": 0.0
+     }
+    ],
+    "ground": 0.72,
+    "ground_color": "#3a3a3a"
+   },
+   {
+    "bg": "lava",
+    "items": [
+     {
+      "icon": "car",
+      "x": 0.5,
+      "y": 0.62,
+      "size": 0.38,
+      "move": "pop"
+     },
+     {
+      "icon": "cross",
+      "x": 0.8,
+      "y": 0.4,
+      "size": 0.14,
+      "move": "pop",
+      "at": 0.5
+     }
+    ],
+    "text": {
+     "en": "They heat up, and that heat can't get out through the closed glass.",
+     "sk": "Tie sa zohrejú a to teplo cez zatvorené sklá neunikne."
+    },
+    "emph": [
+     "out",
+     "neunikne."
+    ],
+    "ground": 0.72,
+    "ground_color": "#2a1a14"
+   },
+   {
+    "bg": "lava",
+    "items": [
+     {
+      "icon": "thermometer",
+      "x": 0.5,
+      "y": 0.5,
+      "size": 0.36,
+      "move": "pop",
+      "value": 0.3,
+      "value_to": 1.0,
+      "color": "red"
+     },
+     {
+      "icon": "clock",
+      "x": 0.78,
+      "y": 0.4,
+      "size": 0.16,
+      "move": "pop",
+      "at": 0.3
+     }
+    ],
+    "text": {
+     "en": "Within an hour, the air inside can climb past fifty degrees.",
+     "sk": "Za hodinu môže vzduch vnútri vystúpiť nad päťdesiat stupňov."
+    },
+    "emph": [
+     "fifty",
+     "päťdesiat"
+    ],
+    "stat": {
+     "en": "> 50 °C",
+     "sk": "> 50 °C"
+    }
+   },
+   {
+    "bg": "lava",
+    "items": [
+     {
+      "icon": "car",
+      "x": 0.5,
+      "y": 0.62,
+      "size": 0.38,
+      "move": "pop"
+     },
+     {
+      "icon": "fire",
+      "x": 0.5,
+      "y": 0.48,
+      "size": 0.12,
+      "move": "pop",
+      "at": 0.3
+     }
+    ],
+    "text": {
+     "en": "The dashboard and the steering wheel get even hotter.",
+     "sk": "Palubná doska a volant sú ešte horúcejšie."
+    },
+    "emph": [
+     "hotter.",
+     "horúcejšie."
+    ],
+    "ground": 0.72,
+    "ground_color": "#2a1a14"
+   },
+   {
+    "bg": "navy",
+    "items": [
+     {
+      "icon": "car",
+      "x": 0.45,
+      "y": 0.62,
+      "size": 0.36,
+      "move": "pop"
+     },
+     {
+      "icon": "cross",
+      "x": 0.8,
+      "y": 0.4,
+      "size": 0.16,
+      "move": "pop",
+      "at": 0.4
+     }
+    ],
+    "text": {
+     "en": "Leaving the window open a little barely helps.",
+     "sk": "Pootvorené okno takmer vôbec nepomôže."
+    },
+    "emph": [
+     "barely",
+     "nepomôže."
+    ],
+    "ground": 0.72,
+    "ground_color": "#3a3a3a"
+   },
+   {
+    "bg": "purple",
+    "items": [
+     {
+      "icon": "person",
+      "x": 0.35,
+      "y": 0.6,
+      "size": 0.36,
+      "move": "pop"
+     },
+     {
+      "icon": "person",
+      "x": 0.68,
+      "y": 0.64,
+      "size": 0.22,
+      "move": "pop",
+      "color": "pink",
+      "at": 0.3
+     }
+    ],
+    "text": {
+     "en": "A small child heats up three to five times faster than an adult.",
+     "sk": "Malé dieťa sa prehrieva tri až päťkrát rýchlejšie ako dospelý."
+    },
+    "emph": [
+     "faster",
+     "rýchlejšie"
+    ],
+    "stat": {
+     "en": "3–5×",
+     "sk": "3–5×"
+    }
+   },
+   {
+    "bg": "navy",
+    "items": [
+     {
+      "icon": "heart",
+      "x": 0.5,
+      "y": 0.5,
+      "size": 0.3,
+      "move": "shake"
+     }
+    ],
+    "text": {
+     "en": "Dogs barely sweat. They cool down mostly by panting.",
+     "sk": "Psy sa takmer nepotia. Ochladzujú sa hlavne rýchlym dýchaním."
+    },
+    "emph": [
+     "panting.",
+     "dýchaním."
+    ]
+   },
+   {
+    "bg": "lava",
+    "items": [
+     {
+      "icon": "clock",
+      "x": 0.38,
+      "y": 0.5,
+      "size": 0.26,
+      "move": "pop"
+     },
+     {
+      "icon": "warning",
+      "x": 0.7,
+      "y": 0.5,
+      "size": 0.24,
+      "move": "pop",
+      "at": 0.4
+     }
+    ],
+    "text": {
+     "en": "That is why even a few minutes in a parked car in summer can be dangerous.",
+     "sk": "Preto aj pár minút v zaparkovanom aute v lete môže byť nebezpečných."
+    },
+    "emph": [
+     "minutes",
+     "minút"
+    ]
+   },
+   {
+    "bg": "navy",
+    "items": [
+     {
+      "icon": "car",
+      "x": 0.5,
+      "y": 0.6,
+      "size": 0.34,
+      "move": "pop"
+     },
+     {
+      "icon": "cross",
+      "x": 0.5,
+      "y": 0.42,
+      "size": 0.22,
+      "move": "pop",
+      "at": 0.3
+     }
+    ],
+    "text": {
+     "en": "Never leave a child or a pet in the car. Not even for a moment.",
+     "sk": "Nikdy nenechávaj dieťa ani zviera v aute. Ani na chvíľu."
+    },
+    "emph": [
+     "Never",
+     "Nikdy"
+    ],
+    "ground": 0.7,
+    "ground_color": "#3a3a3a"
+   }
+  ],
+  "ending": {
+   "en": "Have you ever seen a dog locked in a hot car? What did you do? Tell me in the comments.",
+   "sk": "Videl si už psa zavretého v horúcom aute? Čo si urobil? Napíš to do komentárov."
+  },
+  "post": {
+   "en": {
+    "title": "How hot your parked car really gets",
+    "description": "On a 30 °C day the inside of a parked car can pass 50 °C within an hour. Share this before summer. Have you ever seen a dog locked in a hot car?",
+    "hashtags": "#carsafety #summer #heat #didyouknow #shorts"
+   },
+   "sk": {
+    "title": "Ako horúco je naozaj v zaparkovanom aute",
+    "description": "Pri 30 °C vonku môže byť v aute za hodinu vyše 50 °C. Pošli to ďalej pred letom. Videl si už psa zavretého v horúcom aute?",
+    "hashtags": "#auto #leto #horucava #zaujimavosti #shorts"
+   }
+  }
+ }
+]

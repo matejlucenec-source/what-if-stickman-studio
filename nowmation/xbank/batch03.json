@@ -1,1 +1,338 @@
-[{"slug":"chimney_draft","mood":"wonder","thumb_scene":0,"thumb_text":{"en":"Who pulls the smoke UP?","sk":"Kto ťahá dym HORE?"},"scenes":[{"bg":"night","items":[{"icon":"chimney","x":0.5,"y":0.6,"size":0.42,"move":"pop"},{"icon":"smoke","x":0.5,"y":0.26,"size":0.22,"move":"rise","at":0.2}],"text":{"en":"A chimney has no fan. So what pulls the smoke up?","sk":"Komín nemá žiadny ventilátor. Čo teda ťahá dym hore?"},"emph":["pulls","ťahá"],"ground":0.74,"ground_color":"#2a2420"},{"bg":"lava","items":[{"icon":"stove","x":0.5,"y":0.62,"size":0.34,"move":"pop"},{"icon":"fire","x":0.5,"y":0.58,"size":0.14,"move":"pop","at":0.2}],"text":{"en":"The fire heats up the air inside the stove.","sk":"Oheň zohreje vzduch v peci."},"emph":["heats","zohreje"],"ground":0.74,"ground_color":"#2a1a14"},{"bg":"night","items":[{"icon":"chimney","x":0.5,"y":0.6,"size":0.42,"move":"pop"}],"text":{"en":"Hot air is lighter than cold air, so it rises up the chimney.","sk":"Teplý vzduch je ľahší ako studený, takže stúpa komínom hore."},"emph":["lighter","ľahší"],"arrows":[{"x1":0.5,"y1":0.62,"x2":0.5,"y2":0.28,"color":"red","flow":true,"bend":0.0,"label":{"en":"hot air","sk":"teplý vzduch"}}],"ground":0.74,"ground_color":"#2a2420"},{"bg":"navy","items":[{"icon":"stove","x":0.55,"y":0.62,"size":0.34,"move":"pop"}],"text":{"en":"As it rises, it sucks fresh air into the stove from below.","sk":"Ako stúpa, nasáva zospodu do pece čerstvý vzduch."},"emph":["fresh","čerstvý"],"arrows":[{"x1":0.1,"y1":0.66,"x2":0.42,"y2":0.66,"color":"sky","flow":true,"bend":0.0,"label":{"en":"fresh air","sk":"čerstvý vzduch"}}],"ground":0.74,"ground_color":"#2a2420"},{"bg":"lava","items":[{"icon":"fire","x":0.5,"y":0.56,"size":0.24,"move":"grow"}],"text":{"en":"Fresh air brings oxygen, and the fire burns even stronger.","sk":"Čerstvý vzduch prinesie kyslík a oheň horí ešte silnejšie."},"emph":["oxygen,","kyslík"]},{"bg":"night","items":[{"icon":"chimney","x":0.35,"y":0.62,"size":0.3,"move":"pop"},{"icon":"chimney","x":0.68,"y":0.58,"size":0.48,"move":"grow","at":0.3}],"text":{"en":"This pull is called draft. The taller the chimney, the stronger it gets.","sk":"Tomuto ťahu sa hovorí komínový ťah. Čím vyšší komín, tým je silnejší."},"emph":["taller","vyšší"],"ground":0.74,"ground_color":"#2a2420"},{"bg":"sky","items":[{"icon":"factory","x":0.5,"y":0.62,"size":0.42,"move":"pop"}],"text":{"en":"That is why factory chimneys are so tall.","sk":"Preto sú továrenské komíny také vysoké."},"emph":["tall.","vysoké."],"ground":0.74,"ground_color":"#3a3a3a"},{"bg":"navy","items":[{"icon":"house","x":0.45,"y":0.62,"size":0.36,"move":"pop"},{"icon":"smoke","x":0.45,"y":0.6,"size":0.18,"move":"sink","at":0.3},{"icon":"warning","x":0.8,"y":0.35,"size":0.14,"move":"pop","at":0.5}],"text":{"en":"But a cold chimney works badly. Cold air inside pushes the smoke back into the room.","sk":"Studený komín ale ťahá zle. Studený vzduch v ňom vytlačí dym späť do izby."},"emph":["back","späť"],"ground":0.74,"ground_color":"#2a2420"},{"bg":"lava","items":[{"icon":"fire","x":0.5,"y":0.56,"size":0.16,"move":"grow"},{"icon":"chimney","x":0.78,"y":0.55,"size":0.24,"move":"pop"}],"text":{"en":"That is why people first burn a little paper, just to warm the chimney up.","sk":"Preto sa najprv zapáli kúsok papiera, len aby sa komín zohrial."},"emph":["warm","zohrial."]},{"bg":"night","items":[{"icon":"chimney","x":0.5,"y":0.6,"size":0.4,"move":"pop"},{"icon":"fire","x":0.5,"y":0.3,"size":0.14,"move":"pop","at":0.4},{"icon":"warning","x":0.8,"y":0.32,"size":0.14,"move":"pop","at":0.5}],"text":{"en":"And a dirty chimney is dangerous: the soot inside can catch fire.","sk":"A špinavý komín je nebezpečný: sadze v ňom môžu začať horieť."},"emph":["soot","sadze"],"ground":0.74,"ground_color":"#2a2420"}],"ending":{"en":"Wood stove or central heating: what keeps your home warm? Tell me in the comments.","sk":"Kachle na drevo, alebo ústredné kúrenie: čím kúrite doma vy? Napíš to do komentárov."},"post":{"en":{"title":"How a chimney pulls smoke without a fan","description":"No fan, no motor, and still the smoke goes up. The simple trick of every chimney. Wood stove or central heating at your place?","hashtags":"#chimney #fireplace #howitworks #physics #shorts"},"sk":{"title":"Ako komín ťahá dym bez ventilátora","description":"Žiadny motor, a dym aj tak ide hore. Jednoduchý trik každého komína. Kachle na drevo alebo ústredné kúrenie?","hashtags":"#komin #kachle #akotofunguje #zaujimavosti #shorts"}}},{"slug":"moon_disappeared","mood":"mystery","thumb_scene":0,"thumb_text":{"en":"What if the Moon VANISHED?","sk":"Čo keby zmizol MESIAC?"},"scenes":[{"bg":"night","items":[{"icon":"moon","x":0.5,"y":0.45,"size":0.32,"move":"fade_out","at":0.3},{"icon":"globe","x":0.5,"y":0.7,"size":0.2,"move":"pop"}],"text":{"en":"What if the Moon disappeared tonight?","sk":"Čo keby dnes v noci zmizol Mesiac?"},"emph":["tonight?","Mesiac?"],"chip":{"en":"What if...","sk":"Čo keby..."}},{"bg":"night","items":[{"icon":"house","x":0.5,"y":0.64,"size":0.3,"move":"pop"}],"text":{"en":"First, the nights would be much darker. No moonlight, only stars.","sk":"Najprv by boli noci oveľa tmavšie. Žiadne mesačné svetlo, len hviezdy."},"emph":["darker.","tmavšie."],"ground":0.72,"ground_color":"#10131f"},{"bg":"ocean","items":[{"icon":"wave","x":0.5,"y":0.62,"size":0.36,"move":"pop"},{"icon":"moon","x":0.5,"y":0.3,"size":0.16,"move":"pop"}],"text":{"en":"Then the oceans. The Moon's gravity is the main cause of the tides.","sk":"Potom oceány. Hlavnou príčinou prílivu a odlivu je príťažlivosť Mesiaca."},"emph":["tides.","odlivu"],"arrows":[{"x1":0.5,"y1":0.36,"x2":0.5,"y2":0.52,"color":"sky","flow":true,"bend":0.0,"label":{"en":"gravity","sk":"príťažlivosť"}}]},{"bg":"ocean","items":[{"icon":"wave","x":0.5,"y":0.62,"size":0.36,"move":"sink"},{"icon":"sun","x":0.82,"y":0.28,"size":0.14,"move":"pop"}],"text":{"en":"Without it, tides would shrink to about a third... made only by the Sun.","sk":"Bez neho by sa príliv zmenšil asi na tretinu... robilo by ho len Slnko."},"emph":["third...","tretinu..."],"stat":{"en":"≈ 1/3","sk":"≈ 1/3"}},{"bg":"sand","items":[{"icon":"water","x":0.5,"y":0.66,"size":0.4,"move":"pop","value":0.3},{"icon":"cross","x":0.78,"y":0.38,"size":0.14,"move":"pop","at":0.4}],"text":{"en":"Many sea creatures that live between high and low tide would lose their home.","sk":"Mnohé morské živočíchy, ktoré žijú medzi prílivom a odlivom, by prišli o domov."},"emph":["home.","domov."]},{"bg":"night","items":[{"icon":"moon","x":0.75,"y":0.28,"size":0.14,"move":"pop"},{"icon":"people","x":0.4,"y":0.62,"size":0.24,"move":"pop"}],"text":{"en":"Many animals use moonlight to hunt, to travel, or to know when to breed.","sk":"Mnohé zvieratá sa podľa mesačného svetla riadia pri love, cestovaní, aj rozmnožovaní."},"emph":["moonlight","mesačného"]},{"bg":"ocean","items":[{"icon":"moon","x":0.5,"y":0.28,"size":0.14,"move":"pop"},{"icon":"heart","x":0.5,"y":0.6,"size":0.2,"move":"pop","at":0.3}],"text":{"en":"Corals, for example, release their eggs in time with the Moon.","sk":"Napríklad koraly vypúšťajú vajíčka podľa Mesiaca."},"emph":["Corals,","koraly"]},{"bg":"night","items":[{"icon":"globe","x":0.5,"y":0.52,"size":0.36,"move":"shake"}],"text":{"en":"And over a very long time, Earth's tilt could wobble much more.","sk":"A za veľmi dlhý čas by sa sklon Zeme mohol oveľa viac kolísať."},"emph":["wobble","kolísať."]},{"bg":"purple","items":[{"icon":"sun","x":0.3,"y":0.45,"size":0.18,"move":"pop"},{"icon":"cloud","x":0.62,"y":0.5,"size":0.2,"move":"pop","at":0.3},{"icon":"thermometer","x":0.82,"y":0.5,"size":0.18,"move":"pop","value":0.2,"value_to":0.9,"at":0.4}],"text":{"en":"That could mean wild swings in seasons and climate... over millions of years.","sk":"To by mohlo znamenať divoké výkyvy ročných období a podnebia... počas miliónov rokov."},"emph":["millions","miliónov"]},{"bg":"night","items":[{"icon":"moon","x":0.35,"y":0.4,"size":0.2,"move":"fade_in"},{"icon":"globe","x":0.6,"y":0.6,"size":0.3,"move":"pop"}],"text":{"en":"The Moon is not just a lamp in the sky. It keeps our planet steady.","sk":"Mesiac nie je len lampa na oblohe. Drží našu planétu v rovnováhe."},"emph":["steady.","rovnováhe."]}],"ending":{"en":"Do you really sleep worse at full moon, or is that a myth? Tell me in the comments.","sk":"Spíš naozaj horšie pri splne, alebo je to len mýtus? Napíš to do komentárov."},"post":{"en":{"title":"What if the Moon disappeared tonight?","description":"Darker nights, tiny tides and a wobbling Earth. What the Moon really does for us. Do you sleep worse at full moon?","hashtags":"#moon #space #whatif #science #shorts"},"sk":{"title":"Čo keby dnes v noci zmizol Mesiac?","description":"Tmavšie noci, slabý príliv a kolísajúca Zem. Čo pre nás Mesiac naozaj robí. Spíš horšie pri splne?","hashtags":"#mesiac #vesmir #cokeby #zaujimavosti #shorts"}}}]
+[
+ {
+  "slug": "chimney_draft",
+  "mood": "wonder",
+  "thumb_scene": 0,
+  "thumb_text": {
+   "en": "Who pulls the smoke UP?",
+   "sk": "Kto ťahá dym HORE?"
+  },
+  "scenes": [
+   {
+    "bg": "night",
+    "items": [
+     {
+      "icon": "chimney",
+      "x": 0.5,
+      "y": 0.6,
+      "size": 0.42,
+      "move": "pop"
+     },
+     {
+      "icon": "smoke",
+      "x": 0.5,
+      "y": 0.26,
+      "size": 0.22,
+      "move": "rise",
+      "at": 0.2
+     }
+    ],
+    "text": {
+     "en": "A chimney has no fan. So what pulls the smoke up?",
+     "sk": "Komín nemá žiadny ventilátor. Čo teda ťahá dym hore?"
+    },
+    "emph": [
+     "pulls",
+     "ťahá"
+    ],
+    "ground": 0.74,
+    "ground_color": "#2a2420"
+   },
+   {
+    "bg": "lava",
+    "items": [
+     {
+      "icon": "stove",
+      "x": 0.5,
+      "y": 0.62,
+      "size": 0.34,
+      "move": "pop"
+     },
+     {
+      "icon": "fire",
+      "x": 0.5,
+      "y": 0.58,
+      "size": 0.14,
+      "move": "pop",
+      "at": 0.2
+     }
+    ],
+    "text": {
+     "en": "The fire heats up the air inside the stove.",
+     "sk": "Oheň zohreje vzduch v peci."
+    },
+    "emph": [
+     "heats",
+     "zohreje"
+    ],
+    "ground": 0.74,
+    "ground_color": "#2a1a14"
+   },
+   {
+    "bg": "night",
+    "items": [
+     {
+      "icon": "chimney",
+      "x": 0.5,
+      "y": 0.6,
+      "size": 0.42,
+      "move": "pop"
+     }
+    ],
+    "text": {
+     "en": "Hot air is lighter than cold air, so it rises up the chimney.",
+     "sk": "Teplý vzduch je ľahší ako studený, takže stúpa komínom hore."
+    },
+    "emph": [
+     "lighter",
+     "ľahší"
+    ],
+    "arrows": [
+     {
+      "x1": 0.5,
+      "y1": 0.62,
+      "x2": 0.5,
+      "y2": 0.28,
+      "color": "red",
+      "flow": true,
+      "bend": 0.0,
+      "label": {
+       "en": "hot air",
+       "sk": "teplý vzduch"
+      }
+     }
+    ],
+    "ground": 0.74,
+    "ground_color": "#2a2420"
+   },
+   {
+    "bg": "navy",
+    "items": [
+     {
+      "icon": "stove",
+      "x": 0.55,
+      "y": 0.62,
+      "size": 0.34,
+      "move": "pop"
+     }
+    ],
+    "text": {
+     "en": "As it rises, it sucks fresh air into the stove from below.",
+     "sk": "Ako stúpa, nasáva zospodu do pece čerstvý vzduch."
+    },
+    "emph": [
+     "fresh",
+     "čerstvý"
+    ],
+    "arrows": [
+     {
+      "x1": 0.1,
+      "y1": 0.66,
+      "x2": 0.42,
+      "y2": 0.66,
+      "color": "sky",
+      "flow": true,
+      "bend": 0.0,
+      "label": {
+       "en": "fresh air",
+       "sk": "čerstvý vzduch"
+      }
+     }
+    ],
+    "ground": 0.74,
+    "ground_color": "#2a2420"
+   },
+   {
+    "bg": "lava",
+    "items": [
+     {
+      "icon": "fire",
+      "x": 0.5,
+      "y": 0.56,
+      "size": 0.24,
+      "move": "grow"
+     }
+    ],
+    "text": {
+     "en": "Fresh air brings oxygen, and the fire burns even stronger.",
+     "sk": "Čerstvý vzduch prinesie kyslík a oheň horí ešte silnejšie."
+    },
+    "emph": [
+     "oxygen,",
+     "kyslík"
+    ]
+   },
+   {
+    "bg": "night",
+    "items": [
+     {
+      "icon": "chimney",
+      "x": 0.35,
+      "y": 0.62,
+      "size": 0.3,
+      "move": "pop"
+     },
+     {
+      "icon": "chimney",
+      "x": 0.68,
+      "y": 0.58,
+      "size": 0.48,
+      "move": "grow",
+      "at": 0.3
+     }
+    ],
+    "text": {
+     "en": "This pull is called draft. The taller the chimney, the stronger it gets.",
+     "sk": "Tomuto ťahu sa hovorí komínový ťah. Čím vyšší komín, tým je silnejší."
+    },
+    "emph": [
+     "taller",
+     "vyšší"
+    ],
+    "ground": 0.74,
+    "ground_color": "#2a2420"
+   },
+   {
+    "bg": "sky",
+    "items": [
+     {
+      "icon": "factory",
+      "x": 0.5,
+      "y": 0.62,
+      "size": 0.42,
+      "move": "pop"
+     }
+    ],
+    "text": {
+     "en": "That is why factory chimneys are so tall.",
+     "sk": "Preto sú továrenské komíny také vysoké."
+    },
+    "emph": [
+     "tall.",
+     "vysoké."
+    ],
+    "ground": 0.74,
+    "ground_color": "#3a3a3a"
+   },
+   {
+    "bg": "navy",
+    "items": [
+     {
+      "icon": "house",
+      "x": 0.45,
+      "y": 0.62,
+      "size": 0.36,
+      "move": "pop"
+     },
+     {
+      "icon": "smoke",
+      "x": 0.45,
+      "y": 0.6,
+      "size": 0.18,
+      "move": "sink",
+      "at": 0.3
+     },
+     {
+      "icon": "warning",
+      "x": 0.8,
+      "y": 0.35,
+      "size": 0.14,
+      "move": "pop",
+      "at": 0.5
+     }
+    ],
+    "text": {
+     "en": "But a cold chimney works badly. Cold air inside pushes the smoke back into the room.",
+     "sk": "Studený komín ale ťahá zle. Studený vzduch v ňom vytlačí dym späť do izby."
+    },
+    "emph": [
+     "back",
+     "späť"
+    ],
+    "ground": 0.74,
+    "ground_color": "#2a2420"
+   },
+   {
+    "bg": "lava",
+    "items": [
+     {
+      "icon": "fire",
+      "x": 0.5,
+      "y": 0.56,
+      "size": 0.16,
+      "move": "grow"
+     },
+     {
+      "icon": "chimney",
+      "x": 0.78,
+      "y": 0.55,
+      "size": 0.24,
+      "move": "pop"
+     }
+    ],
+    "text": {
+     "en": "That is why people first burn a little paper, just to warm the chimney up.",
+     "sk": "Preto sa najprv zapáli kúsok papiera, len aby sa komín zohrial."
+    },
+    "emph": [
+     "warm",
+     "zohrial."
+    ]
+   },
+   {
+    "bg": "night",
+    "items": [
+     {
+      "icon": "chimney",
+      "x": 0.5,
+      "y": 0.6,
+      "size": 0.4,
+      "move": "pop"
+     },
+     {
+      "icon": "fire",
+      "x": 0.5,
+      "y": 0.3,
+      "size": 0.14,
+      "move": "pop",
+      "at": 0.4
+     },
+     {
+      "icon": "warning",
+      "x": 0.8,
+      "y": 0.32,
+      "size": 0.14,
+      "move": "pop",
+      "at": 0.5
+     }
+    ],
+    "text": {
+     "en": "And a dirty chimney is dangerous: the soot inside can catch fire.",
+     "sk": "A špinavý komín je nebezpečný: sadze v ňom môžu začať horieť."
+    },
+    "emph": [
+     "soot",
+     "sadze"
+    ],
+    "ground": 0.74,
+    "ground_color": "#2a2420"
+   }
+  ],
+  "ending": {
+   "en": "Wood stove or central heating: what keeps your home warm? Tell me in the comments.",
+   "sk": "Kachle na drevo, alebo ústredné kúrenie: čím kúrite doma vy? Napíš to do komentárov."
+  },
+  "post": {
+   "en": {
+    "title": "How a chimney pulls smoke without a fan",
+    "description": "No fan, no motor, and still the smoke goes up. The simple trick of every chimney. Wood stove or central heating at your place?",
+    "hashtags": "#chimney #fireplace #howitworks #physics #shorts"
+   },
+   "sk": {
+    "title": "Ako komín ťahá dym bez ventilátora",
+    "description": "Žiadny motor, a dym aj tak ide hore. Jednoduchý trik každého komína. Kachle na drevo alebo ústredné kúrenie?",
+    "hashtags": "#komin #kachle #akotofunguje #zaujimavosti #shorts"
+   }
+  }
+ }
+]

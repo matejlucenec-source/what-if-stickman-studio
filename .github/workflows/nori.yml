@@ -46,7 +46,8 @@ jobs:
             S=$(python3 - "$KIND" <<'PY'
           import json, os, sys
           kind = sys.argv[1]; done = set(open('nori/done.txt').read().split())
-          for d in sorted(os.listdir('nori/videos')):
+          meta = lambda d: json.load(open(f'nori/videos/{d}/meta.json')) if os.path.exists(f'nori/videos/{d}/meta.json') else {}
+          for d in sorted(os.listdir('nori/videos'), key=lambda d: (meta(d).get('order', 99), d)):   # owner 2026-12-23: most interesting first (meta 'order')
               if not d.endswith('_en') or d[:-3] in done: continue
               long_ = bool(json.load(open(f'nori/videos/{d}/meta.json')).get('long'))
               if long_ == (kind == 'long'): print(d[:-3]); break

@@ -1,0 +1,2455 @@
+[
+ {
+  "slug": "christmas_tree_fire",
+  "mood": "tension",
+  "thumb_scene": 3,
+  "thumb_text": {
+   "en": "Dry tree: 7 SECONDS",
+   "sk": "Suchý stromček: 7 SEKÚND"
+  },
+  "scenes": [
+   {
+    "bg": "lava",
+    "items": [
+     {
+      "icon": "tree",
+      "x": 0.5,
+      "y": 0.64,
+      "size": 0.36,
+      "move": "shake"
+     },
+     {
+      "icon": "fire",
+      "x": 0.5,
+      "y": 0.6,
+      "size": 0.3,
+      "move": "grow",
+      "at": 0.25
+     }
+    ],
+    "text": {
+     "en": "A dry Christmas tree can burst into flames in less than seven seconds.",
+     "sk": "Suchý vianočný stromček môže vzbĺknuť za menej ako sedem sekúnd."
+    },
+    "emph": [
+     "seven",
+     "sedem"
+    ],
+    "ground": 0.72,
+    "ground_color": "#2a1a14"
+   },
+   {
+    "bg": "navy",
+    "items": [
+     {
+      "icon": "tree",
+      "x": 0.3,
+      "y": 0.62,
+      "size": 0.3,
+      "move": "pop"
+     },
+     {
+      "icon": "tree",
+      "x": 0.7,
+      "y": 0.62,
+      "size": 0.3,
+      "move": "pop",
+      "at": 0.3,
+      "color": "#6b8f3a"
+     },
+     {
+      "icon": "magnifier",
+      "x": 0.5,
+      "y": 0.32,
+      "size": 0.14,
+      "move": "pop",
+      "at": 0.5
+     }
+    ],
+    "text": {
+     "en": "US fire scientists tested two trees. One dry, one well watered.",
+     "sk": "Americkí vedci otestovali dva stromčeky. Jeden suchý a jeden dobre polievaný."
+    },
+    "emph": [
+     "two",
+     "dva"
+    ],
+    "ground": 0.72,
+    "ground_color": "#2a3346"
+   },
+   {
+    "bg": "ocean",
+    "items": [
+     {
+      "icon": "tree",
+      "x": 0.42,
+      "y": 0.62,
+      "size": 0.32,
+      "move": "pop"
+     },
+     {
+      "icon": "water",
+      "x": 0.42,
+      "y": 0.72,
+      "size": 0.12,
+      "move": "pop",
+      "value": 0.4
+     },
+     {
+      "icon": "check",
+      "x": 0.75,
+      "y": 0.4,
+      "size": 0.16,
+      "move": "pop",
+      "at": 0.5
+     }
+    ],
+    "text": {
+     "en": "The watered tree barely caught. The flame soon died.",
+     "sk": "Polievaný stromček sa skoro vôbec nechytil. Plameň rýchlo zhasol."
+    },
+    "emph": [
+     "died.",
+     "zhasol."
+    ]
+   },
+   {
+    "bg": "lava",
+    "items": [
+     {
+      "icon": "tree",
+      "x": 0.42,
+      "y": 0.64,
+      "size": 0.34,
+      "move": "pop",
+      "color": "#6b8f3a"
+     },
+     {
+      "icon": "fire",
+      "x": 0.42,
+      "y": 0.62,
+      "size": 0.36,
+      "move": "grow",
+      "at": 0.15
+     },
+     {
+      "icon": "clock",
+      "x": 0.78,
+      "y": 0.38,
+      "size": 0.16,
+      "move": "pop",
+      "at": 0.4
+     }
+    ],
+    "text": {
+     "en": "The dry one burned up in just over a minute.",
+     "sk": "Suchý zhorel celý za niečo vyše minúty."
+    },
+    "emph": [
+     "minute.",
+     "minúty"
+    ],
+    "stat": {
+     "en": "~1 min",
+     "sk": "~1 min"
+    },
+    "ground": 0.72,
+    "ground_color": "#2a1a14"
+   },
+   {
+    "bg": "sky",
+    "items": [
+     {
+      "icon": "tree",
+      "x": 0.5,
+      "y": 0.62,
+      "size": 0.34,
+      "move": "pop",
+      "color": "#6b8f3a"
+     },
+     {
+      "icon": "question",
+      "x": 0.8,
+      "y": 0.34,
+      "size": 0.12,
+      "move": "pop",
+      "at": 0.5
+     }
+    ],
+    "text": {
+     "en": "Why so fast? Thin needles, with air flowing between them. Dry, they burn like tissue paper.",
+     "sk": "Prečo tak rýchlo? Tenké ihlice a medzi nimi vzduch. Suché ihlice horia ako papierová vreckovka."
+    },
+    "emph": [
+     "paper.",
+     "vreckovka."
+    ],
+    "arrows": [
+     {
+      "x1": 0.15,
+      "y1": 0.6,
+      "x2": 0.45,
+      "y2": 0.5,
+      "color": "sky",
+      "flow": true,
+      "bend": 0.1
+     },
+     {
+      "x1": 0.85,
+      "y1": 0.62,
+      "x2": 0.55,
+      "y2": 0.52,
+      "color": "sky",
+      "flow": true,
+      "bend": -0.1,
+      "at": 0.2
+     }
+    ],
+    "ground": 0.72,
+    "ground_color": "#2a3346"
+   },
+   {
+    "bg": "lava",
+    "items": [
+     {
+      "icon": "tree",
+      "x": 0.5,
+      "y": 0.64,
+      "size": 0.36,
+      "move": "pop",
+      "color": "#6b8f3a"
+     },
+     {
+      "icon": "fire",
+      "x": 0.5,
+      "y": 0.7,
+      "size": 0.16,
+      "move": "pop"
+     },
+     {
+      "icon": "fire",
+      "x": 0.5,
+      "y": 0.5,
+      "size": 0.2,
+      "move": "pop",
+      "at": 0.35
+     },
+     {
+      "icon": "fire",
+      "x": 0.5,
+      "y": 0.36,
+      "size": 0.2,
+      "move": "pop",
+      "at": 0.6
+     }
+    ],
+    "text": {
+     "en": "Flames climb branch by branch, straight to the top.",
+     "sk": "Plamene šplhajú z konára na konár až na špičku."
+    },
+    "emph": [
+     "top.",
+     "špičku."
+    ],
+    "arrows": [
+     {
+      "x1": 0.5,
+      "y1": 0.7,
+      "x2": 0.5,
+      "y2": 0.3,
+      "color": "orange",
+      "flow": true,
+      "bend": 0.0
+     }
+    ],
+    "ground": 0.72,
+    "ground_color": "#2a1a14"
+   },
+   {
+    "bg": "ocean",
+    "items": [
+     {
+      "icon": "water",
+      "x": 0.36,
+      "y": 0.62,
+      "size": 0.22,
+      "move": "pop",
+      "value": 0.7
+     },
+     {
+      "icon": "fire",
+      "x": 0.72,
+      "y": 0.6,
+      "size": 0.16,
+      "move": "fade_out"
+     }
+    ],
+    "text": {
+     "en": "Water is the brake. A fresh, moist tree would not even light with a match. Testers needed a gas torch.",
+     "sk": "Zachrániť ho môže voda. Čerstvý, vlhký stromček sa nechytil ani od zápalky. Vedci naň museli vziať plynový horák."
+    },
+    "emph": [
+     "torch.",
+     "horák."
+    ]
+   },
+   {
+    "bg": "night",
+    "items": [
+     {
+      "icon": "house",
+      "x": 0.5,
+      "y": 0.64,
+      "size": 0.36,
+      "move": "pop"
+     },
+     {
+      "icon": "smoke",
+      "x": 0.5,
+      "y": 0.42,
+      "size": 0.3,
+      "move": "rise",
+      "at": 0.2
+     }
+    ],
+    "text": {
+     "en": "In a test room, a burning dry tree made the room completely dark in forty six seconds.",
+     "sk": "Keď horel suchý stromček, v skúšobnej izbe bola úplná tma už po štyridsiatich šiestich sekundách."
+    },
+    "emph": [
+     "dark",
+     "tma"
+    ],
+    "stat": {
+     "en": "46 s",
+     "sk": "46 s"
+    },
+    "ground": 0.72,
+    "ground_color": "#1d2230"
+   },
+   {
+    "bg": "navy",
+    "items": [
+     {
+      "icon": "tree",
+      "x": 0.38,
+      "y": 0.62,
+      "size": 0.3,
+      "move": "pop",
+      "color": "#8a7a3a"
+     },
+     {
+      "icon": "water",
+      "x": 0.7,
+      "y": 0.6,
+      "size": 0.14,
+      "move": "pop",
+      "at": 0.3,
+      "value": 0.5
+     },
+     {
+      "icon": "cross",
+      "x": 0.7,
+      "y": 0.36,
+      "size": 0.14,
+      "move": "pop",
+      "at": 0.6
+     }
+    ],
+    "text": {
+     "en": "And the catch: once a tree dries out, extra water won't bring it back.",
+     "sk": "Ale pozor: keď stromček raz vyschne, už mu nepomôže ani to, keď doleješ vodu."
+    },
+    "emph": [
+     "catch:",
+     "háčik:"
+    ]
+   },
+   {
+    "bg": "green",
+    "items": [
+     {
+      "icon": "tree",
+      "x": 0.42,
+      "y": 0.62,
+      "size": 0.32,
+      "move": "pop"
+     },
+     {
+      "icon": "water",
+      "x": 0.42,
+      "y": 0.72,
+      "size": 0.12,
+      "move": "pop",
+      "value": 0.4
+     },
+     {
+      "icon": "calendar",
+      "x": 0.76,
+      "y": 0.42,
+      "size": 0.16,
+      "move": "pop",
+      "at": 0.4
+     }
+    ],
+    "text": {
+     "en": "That's why fire experts say: check the water in the stand every day.",
+     "sk": "Preto odborníci na požiare radia: vodu v stojane kontroluj každý deň."
+    },
+    "emph": [
+     "every",
+     "každý"
+    ],
+    "ground": 0.72,
+    "ground_color": "#2b3a2a"
+   }
+  ],
+  "ending": {
+   "en": "Real tree or fake one at your place this year? Tell me in the comments.",
+   "sk": "Máš tento rok doma živý, alebo umelý stromček? Napíš to do komentárov."
+  },
+  "post": {
+   "en": {
+    "title": "Why a dry Christmas tree burns in seconds",
+    "description": "Fire scientists lit a dry tree and a watered one. One was gone in about a minute, the other barely caught. Real or fake tree this year?",
+    "hashtags": "#christmastree #firesafety #christmas #science #shorts"
+   },
+   "sk": {
+    "title": "Prečo suchý vianočný stromček zhorí za pár sekúnd",
+    "description": "Vedci zapálili suchý a polievaný stromček. Jeden zhorel asi za minútu, druhý sa skoro nechytil. Živý alebo umelý stromček?",
+    "hashtags": "#vianoce #stromcek #hasici #zaujimavosti #shorts"
+   }
+  }
+ },
+ {
+  "slug": "dartboard_order",
+  "mood": "mystery",
+  "thumb_scene": 2,
+  "trend": "2027 PDC World Darts Championship (Wikipedia EN 82,442 views, 2026-12-19)",
+  "thumb_text": {
+   "en": "MISS 20 = 1 POINT",
+   "sk": "MINIEŠ 20 = 1 BOD"
+  },
+  "scenes": [
+   {
+    "bg": "navy",
+    "items": [
+     {
+      "icon": "dartboard",
+      "x": 0.5,
+      "y": 0.45,
+      "size": 0.62,
+      "move": "pop",
+      "value": [
+       20,
+       1,
+       5
+      ]
+     }
+    ],
+    "text": {
+     "en": "On a dartboard, the top number is twenty. And right next to it? One and five.",
+     "sk": "Na terči na šípky je hore dvadsiatka. A hneď vedľa nej? Jednotka a päťka."
+    },
+    "emph": [
+     "One",
+     "five.",
+     "Jednotka",
+     "päťka."
+    ]
+   },
+   {
+    "bg": "purple",
+    "items": [
+     {
+      "icon": "dartboard",
+      "x": 0.5,
+      "y": 0.45,
+      "size": 0.62,
+      "move": "pop",
+      "value": 20
+     },
+     {
+      "icon": "question",
+      "x": 0.82,
+      "y": 0.2,
+      "size": 0.14,
+      "move": "pop",
+      "at": 0.4
+     }
+    ],
+    "text": {
+     "en": "That's not random. The order punishes a bad throw.",
+     "sk": "Nie je to náhoda. Toto poradie trestá zlý hod."
+    },
+    "emph": [
+     "punishes",
+     "trestá"
+    ]
+   },
+   {
+    "bg": "lava",
+    "items": [
+     {
+      "icon": "dartboard",
+      "x": 0.5,
+      "y": 0.45,
+      "size": 0.62,
+      "move": "pop",
+      "value": [
+       1,
+       5
+      ]
+     },
+     {
+      "icon": "dart",
+      "x": 0.15,
+      "y": 0.2,
+      "size": 0.3,
+      "move": "left_to_right",
+      "at": 0.1
+     }
+    ],
+    "text": {
+     "en": "Aim for twenty, miss a little, and you score just one or five.",
+     "sk": "Mieriš na dvadsiatku, trochu minieš a máš len jeden alebo päť bodov."
+    },
+    "emph": [
+     "one",
+     "five.",
+     "jeden",
+     "päť"
+    ],
+    "stat": {
+     "en": "1 / 5",
+     "sk": "1 / 5"
+    }
+   },
+   {
+    "bg": "navy",
+    "items": [
+     {
+      "icon": "dartboard",
+      "x": 0.5,
+      "y": 0.45,
+      "size": 0.62,
+      "move": "pop",
+      "value": [
+       19,
+       3,
+       7,
+       17,
+       2,
+       15
+      ]
+     }
+    ],
+    "text": {
+     "en": "Big numbers sit between small ones all the way around the board.",
+     "sk": "Veľké čísla sú po celom terči medzi malými."
+    },
+    "emph": [
+     "between",
+     "medzi"
+    ]
+   },
+   {
+    "bg": "green",
+    "items": [
+     {
+      "icon": "dartboard",
+      "x": 0.5,
+      "y": 0.47,
+      "size": 0.58,
+      "move": "pop",
+      "value": 20
+     },
+     {
+      "icon": "dart",
+      "x": 0.42,
+      "y": 0.2,
+      "size": 0.22,
+      "move": "sink",
+      "at": 0.2
+     },
+     {
+      "icon": "dart",
+      "x": 0.5,
+      "y": 0.19,
+      "size": 0.22,
+      "move": "sink",
+      "at": 0.4
+     },
+     {
+      "icon": "dart",
+      "x": 0.58,
+      "y": 0.2,
+      "size": 0.22,
+      "move": "sink",
+      "at": 0.6
+     }
+    ],
+    "text": {
+     "en": "Treble twenty is worth sixty. Three of them make the perfect one hundred eighty.",
+     "sk": "Trojitá dvadsiatka má hodnotu šesťdesiat. Tri šípky do nej dajú najvyšších možných sto osemdesiat."
+    },
+    "emph": [
+     "sixty.",
+     "eighty.",
+     "šesťdesiat.",
+     "osemdesiat."
+    ],
+    "stat": {
+     "en": "180",
+     "sk": "180"
+    }
+   },
+   {
+    "bg": "sand",
+    "items": [
+     {
+      "icon": "person",
+      "x": 0.35,
+      "y": 0.62,
+      "size": 0.3,
+      "move": "pop",
+      "value": "old_man"
+     },
+     {
+      "icon": "calendar",
+      "x": 0.72,
+      "y": 0.36,
+      "size": 0.2,
+      "move": "pop",
+      "at": 0.3
+     }
+    ],
+    "text": {
+     "en": "Many books say a carpenter named Brian Gamlin invented it in 1896.",
+     "sk": "Mnohé knihy tvrdia, že to vymyslel tesár Brian Gamlin v roku tisíc osemsto deväťdesiat šesť."
+    },
+    "emph": [
+     "Gamlin",
+     "Gamlin"
+    ],
+    "stat": {
+     "en": "1896",
+     "sk": "1896"
+    }
+   },
+   {
+    "bg": "night",
+    "items": [
+     {
+      "icon": "person",
+      "x": 0.35,
+      "y": 0.62,
+      "size": 0.3,
+      "move": "fade_out",
+      "value": "old_man"
+     },
+     {
+      "icon": "magnifier",
+      "x": 0.68,
+      "y": 0.4,
+      "size": 0.24,
+      "move": "pop",
+      "at": 0.2
+     },
+     {
+      "icon": "cross",
+      "x": 0.68,
+      "y": 0.4,
+      "size": 0.18,
+      "move": "pop",
+      "at": 0.6
+     }
+    ],
+    "text": {
+     "en": "But a darts historian found no record that Gamlin ever lived.",
+     "sk": "Lenže historik, ktorý skúma šípky, nenašiel žiadny dôkaz, že Gamlin vôbec žil."
+    },
+    "emph": [
+     "no",
+     "dôkaz,"
+    ]
+   },
+   {
+    "bg": "sky",
+    "items": [
+     {
+      "icon": "dartboard",
+      "x": 0.5,
+      "y": 0.45,
+      "size": 0.6,
+      "move": "pop",
+      "value": 20
+     },
+     {
+      "icon": "globe",
+      "x": 0.82,
+      "y": 0.2,
+      "size": 0.16,
+      "move": "pop",
+      "at": 0.3
+     }
+    ],
+    "text": {
+     "en": "Whoever made it, the same order is used at the World Championship.",
+     "sk": "Nech to vymyslel ktokoľvek, rovnaké poradie platí aj na majstrovstvách sveta."
+    },
+    "emph": [
+     "World",
+     "sveta."
+    ]
+   },
+   {
+    "bg": "lava",
+    "items": [
+     {
+      "icon": "dartboard",
+      "x": 0.5,
+      "y": 0.45,
+      "size": 0.62,
+      "move": "shake",
+      "value": [
+       1,
+       5
+      ]
+     },
+     {
+      "icon": "dart",
+      "x": 0.62,
+      "y": 0.3,
+      "size": 0.26,
+      "move": "sink",
+      "at": 0.2
+     }
+    ],
+    "text": {
+     "en": "So if you miss the twenty, the board makes sure you pay.",
+     "sk": "Takže keď minieš dvadsiatku, terč ťa za to potrestá."
+    },
+    "emph": [
+     "pay.",
+     "potrestá."
+    ]
+   }
+  ],
+  "ending": {
+   "en": "What's your best darts score? Tell me in the comments.",
+   "sk": "Aké je tvoje najlepšie skóre v šípkach? Napíš to do komentárov."
+  },
+  "post": {
+   "en": {
+    "title": "Why is 20 next to 1 and 5 on a dartboard?",
+    "description": "The standard 'clock' dartboard puts high numbers between low ones, so a slightly missed throw scores little: miss the 20 and you hit 1 or 5. Treble 20 is 60, three of them make the maximum 180. The order is often credited to Brian Gamlin (1896), but darts historian Patrick Chaplin found no record that he existed. Sources: Patrick Chaplin – Why are the numbers on a dartboard in the order they are?; Phys.org (2016) – Dartboard layout and bad players; Wikipedia – Darts.",
+    "hashtags": "#darts #pdc #dartboard #didyouknow #shorts"
+   },
+   "sk": {
+    "title": "Prečo je na terči 20 vedľa 1 a 5?",
+    "description": "Bežný terč na šípky má veľké čísla medzi malými, takže trochu nepresný hod trestá: minieš 20 a trafíš 1 alebo 5. Trojitá 20 má 60 bodov, tri také dajú maximum 180. Poradie sa pripisuje Brianovi Gamlinovi (1896), no historik šípok Patrick Chaplin nenašiel žiadny záznam, že by vôbec žil. Zdroje: Patrick Chaplin – Numbers on the dartboard; Phys.org (2016); Wikipedia – Darts.",
+    "hashtags": "#sipky #darts #zaujimavosti #fakty #shorts"
+   }
+  }
+ },
+ {
+  "slug": "moon_disappeared",
+  "mood": "mystery",
+  "thumb_scene": 0,
+  "thumb_text": {
+   "en": "What if the Moon VANISHED?",
+   "sk": "Čo keby zmizol MESIAC?"
+  },
+  "scenes": [
+   {
+    "bg": "night",
+    "items": [
+     {
+      "icon": "moon",
+      "x": 0.5,
+      "y": 0.45,
+      "size": 0.32,
+      "move": "fade_out",
+      "at": 0.3
+     },
+     {
+      "icon": "globe",
+      "x": 0.5,
+      "y": 0.7,
+      "size": 0.2,
+      "move": "pop"
+     }
+    ],
+    "text": {
+     "en": "What if the Moon disappeared tonight?",
+     "sk": "Čo keby dnes v noci zmizol Mesiac?"
+    },
+    "emph": [
+     "tonight?",
+     "Mesiac?"
+    ],
+    "chip": {
+     "en": "What if...",
+     "sk": "Čo keby..."
+    }
+   },
+   {
+    "bg": "night",
+    "items": [
+     {
+      "icon": "house",
+      "x": 0.5,
+      "y": 0.64,
+      "size": 0.3,
+      "move": "pop"
+     }
+    ],
+    "text": {
+     "en": "First, the nights would be much darker. No moonlight, only stars.",
+     "sk": "Najprv by boli noci oveľa tmavšie. Žiadne mesačné svetlo, len hviezdy."
+    },
+    "emph": [
+     "darker.",
+     "tmavšie."
+    ],
+    "ground": 0.72,
+    "ground_color": "#10131f"
+   },
+   {
+    "bg": "ocean",
+    "items": [
+     {
+      "icon": "wave",
+      "x": 0.5,
+      "y": 0.62,
+      "size": 0.36,
+      "move": "pop"
+     },
+     {
+      "icon": "moon",
+      "x": 0.5,
+      "y": 0.3,
+      "size": 0.16,
+      "move": "pop"
+     }
+    ],
+    "text": {
+     "en": "Then the oceans. The Moon's gravity is the main cause of the tides.",
+     "sk": "Potom oceány. Hlavnou príčinou prílivu a odlivu je príťažlivosť Mesiaca."
+    },
+    "emph": [
+     "tides.",
+     "odlivu"
+    ],
+    "arrows": [
+     {
+      "x1": 0.5,
+      "y1": 0.36,
+      "x2": 0.5,
+      "y2": 0.52,
+      "color": "sky",
+      "flow": true,
+      "bend": 0.0,
+      "label": {
+       "en": "gravity",
+       "sk": "príťažlivosť"
+      }
+     }
+    ]
+   },
+   {
+    "bg": "ocean",
+    "items": [
+     {
+      "icon": "wave",
+      "x": 0.5,
+      "y": 0.62,
+      "size": 0.36,
+      "move": "sink"
+     },
+     {
+      "icon": "sun",
+      "x": 0.82,
+      "y": 0.28,
+      "size": 0.14,
+      "move": "pop"
+     }
+    ],
+    "text": {
+     "en": "Without it, tides would shrink to about a third... made only by the Sun.",
+     "sk": "Bez neho by sa príliv zmenšil asi na tretinu... robilo by ho len Slnko."
+    },
+    "emph": [
+     "third...",
+     "tretinu..."
+    ],
+    "stat": {
+     "en": "≈ 1/3",
+     "sk": "≈ 1/3"
+    }
+   },
+   {
+    "bg": "sand",
+    "items": [
+     {
+      "icon": "water",
+      "x": 0.5,
+      "y": 0.66,
+      "size": 0.4,
+      "move": "pop",
+      "value": 0.3
+     },
+     {
+      "icon": "cross",
+      "x": 0.78,
+      "y": 0.38,
+      "size": 0.14,
+      "move": "pop",
+      "at": 0.4
+     }
+    ],
+    "text": {
+     "en": "Many sea creatures that live between high and low tide would lose their home.",
+     "sk": "Mnohé morské živočíchy, ktoré žijú medzi prílivom a odlivom, by prišli o domov."
+    },
+    "emph": [
+     "home.",
+     "domov."
+    ]
+   },
+   {
+    "bg": "night",
+    "items": [
+     {
+      "icon": "moon",
+      "x": 0.75,
+      "y": 0.28,
+      "size": 0.14,
+      "move": "pop"
+     },
+     {
+      "icon": "people",
+      "x": 0.4,
+      "y": 0.62,
+      "size": 0.24,
+      "move": "pop"
+     }
+    ],
+    "text": {
+     "en": "Many animals use moonlight to hunt, to travel, or to know when to breed.",
+     "sk": "Mnohé zvieratá sa podľa mesačného svetla riadia pri love, cestovaní, aj rozmnožovaní."
+    },
+    "emph": [
+     "moonlight",
+     "mesačného"
+    ]
+   },
+   {
+    "bg": "ocean",
+    "items": [
+     {
+      "icon": "moon",
+      "x": 0.5,
+      "y": 0.28,
+      "size": 0.14,
+      "move": "pop"
+     },
+     {
+      "icon": "heart",
+      "x": 0.5,
+      "y": 0.6,
+      "size": 0.2,
+      "move": "pop",
+      "at": 0.3
+     }
+    ],
+    "text": {
+     "en": "Corals, for example, release their eggs in time with the Moon.",
+     "sk": "Napríklad koraly vypúšťajú vajíčka podľa Mesiaca."
+    },
+    "emph": [
+     "Corals,",
+     "koraly"
+    ]
+   },
+   {
+    "bg": "night",
+    "items": [
+     {
+      "icon": "globe",
+      "x": 0.5,
+      "y": 0.52,
+      "size": 0.36,
+      "move": "shake"
+     }
+    ],
+    "text": {
+     "en": "And over a very long time, Earth's tilt could wobble much more.",
+     "sk": "A za veľmi dlhý čas by sa sklon Zeme mohol oveľa viac kolísať."
+    },
+    "emph": [
+     "wobble",
+     "kolísať."
+    ]
+   },
+   {
+    "bg": "purple",
+    "items": [
+     {
+      "icon": "sun",
+      "x": 0.3,
+      "y": 0.45,
+      "size": 0.18,
+      "move": "pop"
+     },
+     {
+      "icon": "cloud",
+      "x": 0.62,
+      "y": 0.5,
+      "size": 0.2,
+      "move": "pop",
+      "at": 0.3
+     },
+     {
+      "icon": "thermometer",
+      "x": 0.82,
+      "y": 0.5,
+      "size": 0.18,
+      "move": "pop",
+      "value": 0.2,
+      "value_to": 0.9,
+      "at": 0.4
+     }
+    ],
+    "text": {
+     "en": "That could mean wild swings in seasons and climate... over millions of years.",
+     "sk": "To by mohlo znamenať divoké výkyvy ročných období a podnebia... počas miliónov rokov."
+    },
+    "emph": [
+     "millions",
+     "miliónov"
+    ]
+   },
+   {
+    "bg": "night",
+    "items": [
+     {
+      "icon": "moon",
+      "x": 0.35,
+      "y": 0.4,
+      "size": 0.2,
+      "move": "fade_in"
+     },
+     {
+      "icon": "globe",
+      "x": 0.6,
+      "y": 0.6,
+      "size": 0.3,
+      "move": "pop"
+     }
+    ],
+    "text": {
+     "en": "The Moon is not just a lamp in the sky. It keeps our planet steady.",
+     "sk": "Mesiac nie je len lampa na oblohe. Drží našu planétu v rovnováhe."
+    },
+    "emph": [
+     "steady.",
+     "rovnováhe."
+    ]
+   }
+  ],
+  "ending": {
+   "en": "Do you really sleep worse at full moon, or is that a myth? Tell me in the comments.",
+   "sk": "Spíš naozaj horšie pri splne, alebo je to len mýtus? Napíš to do komentárov."
+  },
+  "post": {
+   "en": {
+    "title": "What if the Moon disappeared tonight?",
+    "description": "Darker nights, tiny tides and a wobbling Earth. What the Moon really does for us. Do you sleep worse at full moon?",
+    "hashtags": "#moon #space #whatif #science #shorts"
+   },
+   "sk": {
+    "title": "Čo keby dnes v noci zmizol Mesiac?",
+    "description": "Tmavšie noci, slabý príliv a kolísajúca Zem. Čo pre nás Mesiac naozaj robí. Spíš horšie pri splne?",
+    "hashtags": "#mesiac #vesmir #cokeby #zaujimavosti #shorts"
+   }
+  }
+ },
+ {
+  "slug": "can_humans_hibernate",
+  "mood": "mystery",
+  "thumb_scene": 3,
+  "trend": "Hacker News: 'Woman experienced hibernation-like state in winter for more than 30 years' (2026-12-20)",
+  "thumb_text": {
+   "en": "8 BEATS A MINUTE",
+   "sk": "8 ÚDEROV ZA MINÚTU"
+  },
+  "scenes": [
+   {
+    "bg": "night",
+    "items": [
+     {
+      "icon": "lemur",
+      "x": 0.5,
+      "y": 0.5,
+      "size": 0.5,
+      "move": "pop",
+      "value": "sleep"
+     },
+     {
+      "icon": "moon",
+      "x": 0.8,
+      "y": 0.2,
+      "size": 0.16,
+      "move": "pop",
+      "at": 0.3
+     }
+    ],
+    "text": {
+     "en": "One of our primate relatives sleeps through up to seven months a year. Could you?",
+     "sk": "Jeden náš zvierací príbuzný prespí až sedem mesiacov v roku. Zvládol by si to aj ty?"
+    },
+    "emph": [
+     "seven",
+     "sedem"
+    ],
+    "stat": {
+     "en": "7 months",
+     "sk": "7 mesiacov"
+    }
+   },
+   {
+    "bg": "green",
+    "items": [
+     {
+      "icon": "lemur",
+      "x": 0.5,
+      "y": 0.52,
+      "size": 0.5,
+      "move": "pop"
+     },
+     {
+      "icon": "pin",
+      "x": 0.78,
+      "y": 0.25,
+      "size": 0.16,
+      "move": "pop",
+      "at": 0.3
+     }
+    ],
+    "text": {
+     "en": "Meet the fat-tailed dwarf lemur from Madagascar.",
+     "sk": "Je to malý lemur z Madagaskaru s tučným chvostom."
+    },
+    "emph": [
+     "Madagascar.",
+     "Madagaskaru"
+    ]
+   },
+   {
+    "bg": "sand",
+    "items": [
+     {
+      "icon": "lemur",
+      "x": 0.5,
+      "y": 0.52,
+      "size": 0.55,
+      "move": "grow"
+     },
+     {
+      "icon": "food",
+      "x": 0.2,
+      "y": 0.3,
+      "size": 0.16,
+      "move": "pop",
+      "at": 0.2
+     }
+    ],
+    "text": {
+     "en": "Before winter, it stores fat in its tail, then lives off it.",
+     "sk": "Pred zimou si ukladá tuk do chvosta a potom z neho žije."
+    },
+    "emph": [
+     "tail,",
+     "chvosta"
+    ]
+   },
+   {
+    "bg": "lava",
+    "items": [
+     {
+      "icon": "heart",
+      "x": 0.5,
+      "y": 0.45,
+      "size": 0.36,
+      "move": "pop",
+      "value": 8
+     }
+    ],
+    "text": {
+     "en": "Its heart can slow to just eight beats a minute.",
+     "sk": "Srdce sa mu môže spomaliť až na osem úderov za minútu."
+    },
+    "emph": [
+     "eight",
+     "osem"
+    ],
+    "stat": {
+     "en": "8 / min",
+     "sk": "8 / min"
+    }
+   },
+   {
+    "bg": "night",
+    "items": [
+     {
+      "icon": "lemur",
+      "x": 0.5,
+      "y": 0.52,
+      "size": 0.5,
+      "move": "pop",
+      "value": "sleep"
+     },
+     {
+      "icon": "calendar",
+      "x": 0.8,
+      "y": 0.25,
+      "size": 0.16,
+      "move": "pop",
+      "at": 0.3
+     }
+    ],
+    "text": {
+     "en": "For up to eleven days at a time, it barely moves or breathes.",
+     "sk": "Až jedenásť dní v kuse sa takmer nehýbe a dýcha len veľmi zriedka."
+    },
+    "emph": [
+     "eleven",
+     "jedenásť"
+    ]
+   },
+   {
+    "bg": "navy",
+    "items": [
+     {
+      "icon": "bear",
+      "x": 0.56,
+      "y": 0.55,
+      "size": 0.6,
+      "move": "pop",
+      "value": "sleep"
+     }
+    ],
+    "text": {
+     "en": "Bears do it too: eight to ten heartbeats and about one breath a minute.",
+     "sk": "Vedia to aj medvede: srdce im bije osem až desaťkrát za minútu a nadýchnu sa asi raz za minútu."
+    },
+    "emph": [
+     "one",
+     "raz"
+    ]
+   },
+   {
+    "bg": "green",
+    "items": [
+     {
+      "icon": "bear",
+      "x": 0.56,
+      "y": 0.55,
+      "size": 0.55,
+      "move": "pop"
+     },
+     {
+      "icon": "check",
+      "x": 0.8,
+      "y": 0.28,
+      "size": 0.16,
+      "move": "pop",
+      "at": 0.5
+     }
+    ],
+    "text": {
+     "en": "They can lose up to a third of their weight, yet keep their muscles and bones.",
+     "sk": "Schudnú až tretinu váhy, no svaly aj kosti im ostanú."
+    },
+    "emph": [
+     "third",
+     "tretinu"
+    ],
+    "stat": {
+     "en": "-33 %",
+     "sk": "-33 %"
+    }
+   },
+   {
+    "bg": "purple",
+    "items": [
+     {
+      "icon": "person",
+      "x": 0.5,
+      "y": 0.62,
+      "size": 0.3,
+      "move": "sink"
+     },
+     {
+      "icon": "cross",
+      "x": 0.8,
+      "y": 0.28,
+      "size": 0.16,
+      "move": "pop",
+      "at": 0.5
+     }
+    ],
+    "text": {
+     "en": "You can't. Lie in bed for months, and your muscles and bones waste away.",
+     "sk": "Ty to nedokážeš. Keby si ležal mesiace v posteli, svaly by ti zoslabli a kosti by boli krehké."
+    },
+    "emph": [
+     "can't.",
+     "nedokážeš."
+    ]
+   },
+   {
+    "bg": "sky",
+    "items": [
+     {
+      "icon": "lemur",
+      "x": 0.3,
+      "y": 0.52,
+      "size": 0.38,
+      "move": "pop",
+      "value": "sleep"
+     },
+     {
+      "icon": "rocket",
+      "x": 0.72,
+      "y": 0.42,
+      "size": 0.3,
+      "move": "rise",
+      "at": 0.3
+     }
+    ],
+    "text": {
+     "en": "That's why scientists study these lemurs: for safer surgery, and maybe long trips to space.",
+     "sk": "Vedci preto skúmajú týchto lemurov. Dúfajú, že to pomôže pri bezpečnejších operáciách a možno aj pri dlhých letoch do vesmíru."
+    },
+    "emph": [
+     "space.",
+     "vesmíru."
+    ]
+   },
+   {
+    "bg": "night",
+    "items": [
+     {
+      "icon": "person",
+      "x": 0.5,
+      "y": 0.62,
+      "size": 0.3,
+      "move": "pop"
+     },
+     {
+      "icon": "moon",
+      "x": 0.8,
+      "y": 0.2,
+      "size": 0.16,
+      "move": "pop",
+      "at": 0.3
+     }
+    ],
+    "text": {
+     "en": "Your body isn't built for it. At least, not yet.",
+     "sk": "Tvoje telo na to nie je stavané. Aspoň zatiaľ."
+    },
+    "emph": [
+     "yet.",
+     "zatiaľ."
+    ]
+   }
+  ],
+  "ending": {
+   "en": "Would you sleep through winter if you could? Tell me in the comments.",
+   "sk": "Prespal by si zimu, keby sa dalo? Napíš to do komentárov."
+  },
+  "post": {
+   "en": {
+    "title": "Can humans hibernate?",
+    "description": "Our closest hibernating relative, the fat-tailed dwarf lemur, spends up to seven months a year in torpor, living off fat in its tail, with a heart rate as low as 8 beats a minute. Hibernating bears drop to 8-10 heartbeats and about 1 breath a minute and can lose up to a third of their weight without losing muscle or bone. Sources: Duke Lemur Center – Hibernating lemur; Duke Today (2021) – Hibernating lemurs; NPS Katmai – Hibernation in bears.",
+    "hashtags": "#hibernation #lemur #bears #science #shorts"
+   },
+   "sk": {
+    "title": "Dokáže človek prespať zimu?",
+    "description": "Náš najbližší príbuzný, ktorý zimuje, lemur tučnochvostý, prespí až sedem mesiacov v roku a žije z tuku v chvoste. Srdce mu bije len 8-krát za minútu. Medvede počas zimného spánku: 8 až 10 úderov srdca a asi 1 nádych za minútu, schudnú až tretinu váhy, no svaly a kosti si zachovajú. Zdroje: Duke Lemur Center; Duke Today (2021); NPS Katmai – Hibernation in bears.",
+    "hashtags": "#zviera #medved #zaujimavosti #veda #shorts"
+   }
+  }
+ },
+ {
+  "slug": "flu_winter_air",
+  "mood": "wonder",
+  "thumb_scene": 3,
+  "thumb_text": {
+   "en": "Flu LOVES dry air",
+   "sk": "Chrípka MILUJE suchý vzduch"
+  },
+  "scenes": [
+   {
+    "bg": "night",
+    "items": [
+     {
+      "icon": "virus",
+      "x": 0.5,
+      "y": 0.48,
+      "size": 0.3,
+      "move": "pop"
+     },
+     {
+      "icon": "thermometer",
+      "x": 0.82,
+      "y": 0.5,
+      "size": 0.2,
+      "move": "pop",
+      "at": 0.3,
+      "value": 0.6,
+      "value_to": 0.1,
+      "color": "blue"
+     }
+    ],
+    "text": {
+     "en": "Why does flu hit in winter and not in summer? The answer is in the air.",
+     "sk": "Prečo prichádza chrípka v zime, a nie v lete? Odpoveď je vo vzduchu."
+    },
+    "emph": [
+     "air.",
+     "vzduchu."
+    ]
+   },
+   {
+    "bg": "navy",
+    "items": [
+     {
+      "icon": "house",
+      "x": 0.3,
+      "y": 0.62,
+      "size": 0.26,
+      "move": "pop"
+     },
+     {
+      "icon": "house",
+      "x": 0.7,
+      "y": 0.62,
+      "size": 0.26,
+      "move": "pop",
+      "at": 0.2
+     },
+     {
+      "icon": "magnifier",
+      "x": 0.5,
+      "y": 0.32,
+      "size": 0.14,
+      "move": "pop",
+      "at": 0.4
+     }
+    ],
+    "text": {
+     "en": "In 2007, scientists put sick and healthy guinea pigs in cages side by side.",
+     "sk": "V roku 2007 dali vedci choré a zdravé morčatá do klietok vedľa seba."
+    },
+    "emph": [
+     "side",
+     "vedľa"
+    ],
+    "stat": {
+     "en": "2007",
+     "sk": "2007"
+    }
+   },
+   {
+    "bg": "sand",
+    "items": [
+     {
+      "icon": "house",
+      "x": 0.25,
+      "y": 0.62,
+      "size": 0.24,
+      "move": "pop"
+     },
+     {
+      "icon": "house",
+      "x": 0.75,
+      "y": 0.62,
+      "size": 0.24,
+      "move": "pop"
+     },
+     {
+      "icon": "virus",
+      "x": 0.5,
+      "y": 0.42,
+      "size": 0.14,
+      "move": "left_to_right",
+      "at": 0.2
+     }
+    ],
+    "text": {
+     "en": "In dry air, the flu jumped from cage to cage easily.",
+     "sk": "V suchom vzduchu chrípka ľahko preskakovala z klietky do klietky."
+    },
+    "emph": [
+     "easily.",
+     "ľahko"
+    ],
+    "stat": {
+     "en": "20–35 %",
+     "sk": "20 – 35 %"
+    }
+   },
+   {
+    "bg": "ocean",
+    "items": [
+     {
+      "icon": "house",
+      "x": 0.25,
+      "y": 0.62,
+      "size": 0.24,
+      "move": "pop"
+     },
+     {
+      "icon": "house",
+      "x": 0.75,
+      "y": 0.62,
+      "size": 0.24,
+      "move": "pop"
+     },
+     {
+      "icon": "water",
+      "x": 0.5,
+      "y": 0.5,
+      "size": 0.12,
+      "move": "pop",
+      "value": 0.6
+     },
+     {
+      "icon": "cross",
+      "x": 0.5,
+      "y": 0.3,
+      "size": 0.13,
+      "move": "pop",
+      "at": 0.5
+     }
+    ],
+    "text": {
+     "en": "In very humid air, at eighty percent, it did not spread at all.",
+     "sk": "Vo veľmi vlhkom vzduchu, pri osemdesiatich percentách, sa nešírila vôbec."
+    },
+    "emph": [
+     "all.",
+     "vôbec."
+    ],
+    "stat": {
+     "en": "80 %",
+     "sk": "80 %"
+    }
+   },
+   {
+    "bg": "sky",
+    "items": [
+     {
+      "icon": "thermometer",
+      "x": 0.38,
+      "y": 0.52,
+      "size": 0.28,
+      "move": "pop",
+      "value": 0.5,
+      "value_to": 0.15,
+      "color": "blue"
+     },
+     {
+      "icon": "virus",
+      "x": 0.7,
+      "y": 0.48,
+      "size": 0.2,
+      "move": "grow",
+      "at": 0.3
+     }
+    ],
+    "text": {
+     "en": "Cold helped too. At five degrees, sick animals spread the virus longer than at twenty.",
+     "sk": "Pomohol aj chlad. Pri piatich stupňoch šírili choré zvieratá vírus dlhšie ako pri dvadsiatich."
+    },
+    "emph": [
+     "longer",
+     "dlhšie"
+    ],
+    "stat": {
+     "en": "5 °C",
+     "sk": "5 °C"
+    }
+   },
+   {
+    "bg": "night",
+    "items": [
+     {
+      "icon": "cloud",
+      "x": 0.32,
+      "y": 0.36,
+      "size": 0.2,
+      "move": "pop"
+     },
+     {
+      "icon": "house",
+      "x": 0.62,
+      "y": 0.64,
+      "size": 0.3,
+      "move": "pop",
+      "at": 0.2
+     },
+     {
+      "icon": "thermometer",
+      "x": 0.86,
+      "y": 0.5,
+      "size": 0.16,
+      "move": "pop",
+      "at": 0.4,
+      "value": 0.2,
+      "value_to": 0.65
+     }
+    ],
+    "text": {
+     "en": "And winter air is dry. Heated indoors, it gets even drier.",
+     "sk": "A zimný vzduch je suchý. Keď ho doma ohrejeme, je ešte suchší."
+    },
+    "emph": [
+     "drier.",
+     "suchší."
+    ],
+    "arrows": [
+     {
+      "x1": 0.32,
+      "y1": 0.42,
+      "x2": 0.56,
+      "y2": 0.56,
+      "color": "sky",
+      "flow": true,
+      "bend": 0.15
+     }
+    ]
+   },
+   {
+    "bg": "purple",
+    "items": [
+     {
+      "icon": "person",
+      "x": 0.5,
+      "y": 0.66,
+      "size": 0.3,
+      "move": "pop"
+     },
+     {
+      "icon": "shield",
+      "x": 0.78,
+      "y": 0.42,
+      "size": 0.16,
+      "move": "pop",
+      "at": 0.3
+     }
+    ],
+    "text": {
+     "en": "Dry air weakens your defences too. Tiny hairs in your airways sweep mucus and viruses out.",
+     "sk": "Suchý vzduch oslabí aj tvoju obranu. Drobné chĺpky v dýchacích cestách vymetajú von hlien aj vírusy."
+    },
+    "emph": [
+     "hairs",
+     "chĺpky,"
+    ]
+   },
+   {
+    "bg": "sand",
+    "items": [
+     {
+      "icon": "shield",
+      "x": 0.4,
+      "y": 0.5,
+      "size": 0.26,
+      "move": "fade_out",
+      "color": "grey"
+     },
+     {
+      "icon": "virus",
+      "x": 0.66,
+      "y": 0.5,
+      "size": 0.2,
+      "move": "pop",
+      "at": 0.3
+     }
+    ],
+    "text": {
+     "en": "In 2019, scientists at Yale kept mice in dry air. Those little hairs stopped doing their job.",
+     "sk": "V roku 2019 vedci z Yale chovali myši v suchom vzduchu. Tie drobné chĺpky im prestali poriadne fungovať."
+    },
+    "emph": [
+     "stopped",
+     "prestali"
+    ],
+    "stat": {
+     "en": "10–20 %",
+     "sk": "10 – 20 %"
+    }
+   },
+   {
+    "bg": "green",
+    "items": [
+     {
+      "icon": "rain",
+      "x": 0.4,
+      "y": 0.42,
+      "size": 0.26,
+      "move": "pop"
+     },
+     {
+      "icon": "question",
+      "x": 0.76,
+      "y": 0.4,
+      "size": 0.14,
+      "move": "pop",
+      "at": 0.4
+     }
+    ],
+    "text": {
+     "en": "But in the tropics, flu often peaks in the humid, rainy season. Scientists can't fully explain that yet.",
+     "sk": "Lenže v trópoch má chrípka často vrchol v daždivom a vlhkom období. Vedci to zatiaľ nevedia celkom vysvetliť."
+    },
+    "emph": [
+     "tropics,",
+     "trópoch"
+    ],
+    "ground": 0.74,
+    "ground_color": "#1f3a2a"
+   },
+   {
+    "bg": "night",
+    "items": [
+     {
+      "icon": "cloud",
+      "x": 0.25,
+      "y": 0.45,
+      "size": 0.16,
+      "move": "pop"
+     },
+     {
+      "icon": "thermometer",
+      "x": 0.5,
+      "y": 0.5,
+      "size": 0.2,
+      "move": "pop",
+      "at": 0.2,
+      "value": 0.15,
+      "color": "blue"
+     },
+     {
+      "icon": "people",
+      "x": 0.76,
+      "y": 0.56,
+      "size": 0.16,
+      "move": "pop",
+      "at": 0.4,
+      "value": 3
+     }
+    ],
+    "text": {
+     "en": "So our winter gives flu three gifts: dry air, cold, and people packed indoors.",
+     "sk": "Naša zima teda chrípke dáva tri darčeky: suchý vzduch, chlad a ľudí natlačených v miestnostiach."
+    },
+    "emph": [
+     "three",
+     "tri"
+    ]
+   }
+  ],
+  "ending": {
+   "en": "Is the air in your home dry in winter? Tell me in the comments.",
+   "sk": "Máš doma v zime suchý vzduch? Napíš to do komentárov."
+  },
+  "post": {
+   "en": {
+    "title": "Why flu comes in winter (it is the air)",
+    "description": "Guinea pigs, dry air and tiny hairs in your airways: the science of the flu season. Science, not medical advice. Is your air dry in winter?",
+    "hashtags": "#flu #winter #science #humanbody #shorts"
+   },
+   "sk": {
+    "title": "Prečo chrípka prichádza v zime (je to vzduchom)",
+    "description": "Morčatá, suchý vzduch a drobné chĺpky v dýchacích cestách: veda o chrípkovej sezóne. Veda, nie lekárska rada. Máš doma suchý vzduch?",
+    "hashtags": "#chripka #zima #veda #zaujimavosti #shorts"
+   }
+  }
+ },
+ {
+  "slug": "greenhouse_warm",
+  "mood": "warm",
+  "thumb_scene": 1,
+  "thumb_text": {
+   "en": "Warm inside, NO heating",
+   "sk": "Teplo bez KÚRENIA"
+  },
+  "scenes": [
+   {
+    "bg": "sky",
+    "items": [
+     {
+      "icon": "house",
+      "x": 0.5,
+      "y": 0.62,
+      "size": 0.38,
+      "move": "pop",
+      "color": "sky"
+     },
+     {
+      "icon": "thermometer",
+      "x": 0.82,
+      "y": 0.45,
+      "size": 0.2,
+      "move": "pop",
+      "value": 0.15,
+      "value_to": 0.65,
+      "at": 0.3
+     }
+    ],
+    "text": {
+     "en": "It's freezing outside, but warm inside the greenhouse. With no heating at all.",
+     "sk": "Vonku mrzne, ale v skleníku je teplo. Úplne bez kúrenia."
+    },
+    "emph": [
+     "heating",
+     "kúrenia."
+    ],
+    "ground": 0.72,
+    "ground_color": "#2b3a2a"
+   },
+   {
+    "bg": "sky",
+    "items": [
+     {
+      "icon": "house",
+      "x": 0.5,
+      "y": 0.62,
+      "size": 0.38,
+      "move": "pop",
+      "color": "sky"
+     },
+     {
+      "icon": "sun",
+      "x": 0.8,
+      "y": 0.22,
+      "size": 0.16,
+      "move": "pop"
+     }
+    ],
+    "text": {
+     "en": "Sunlight shines through the glass.",
+     "sk": "Slnečné svetlo prejde cez sklo."
+    },
+    "emph": [
+     "glass.",
+     "sklo."
+    ],
+    "arrows": [
+     {
+      "x1": 0.76,
+      "y1": 0.27,
+      "x2": 0.52,
+      "y2": 0.56,
+      "color": "yellow",
+      "flow": true,
+      "bend": 0.0
+     }
+    ],
+    "ground": 0.72,
+    "ground_color": "#2b3a2a"
+   },
+   {
+    "bg": "green",
+    "items": [
+     {
+      "icon": "tree",
+      "x": 0.4,
+      "y": 0.62,
+      "size": 0.3,
+      "move": "pop"
+     },
+     {
+      "icon": "thermometer",
+      "x": 0.75,
+      "y": 0.5,
+      "size": 0.22,
+      "move": "pop",
+      "value": 0.3,
+      "value_to": 0.7
+     }
+    ],
+    "text": {
+     "en": "It warms the soil, the plants and the air inside.",
+     "sk": "Zohreje pôdu, rastliny aj vzduch vnútri."
+    },
+    "emph": [
+     "warms",
+     "Zohreje"
+    ],
+    "ground": 0.72,
+    "ground_color": "#3a2a1a"
+   },
+   {
+    "bg": "sky",
+    "items": [
+     {
+      "icon": "house",
+      "x": 0.5,
+      "y": 0.62,
+      "size": 0.38,
+      "move": "pop",
+      "color": "sky"
+     },
+     {
+      "icon": "cross",
+      "x": 0.5,
+      "y": 0.3,
+      "size": 0.12,
+      "move": "pop",
+      "at": 0.6
+     }
+    ],
+    "text": {
+     "en": "Warm air wants to rise and drift away... but the glass roof stops it.",
+     "sk": "Teplý vzduch chce stúpať a uniknúť... ale sklenená strecha ho zastaví."
+    },
+    "emph": [
+     "stops",
+     "zastaví."
+    ],
+    "arrows": [
+     {
+      "x1": 0.5,
+      "y1": 0.6,
+      "x2": 0.5,
+      "y2": 0.42,
+      "color": "red",
+      "flow": true,
+      "bend": 0.0
+     }
+    ],
+    "ground": 0.72,
+    "ground_color": "#2b3a2a"
+   },
+   {
+    "bg": "green",
+    "items": [
+     {
+      "icon": "shield",
+      "x": 0.5,
+      "y": 0.5,
+      "size": 0.32,
+      "move": "pop"
+     }
+    ],
+    "text": {
+     "en": "That is the main trick: the glass traps the warm air inside.",
+     "sk": "To je hlavný trik: sklo zadrží teplý vzduch vnútri."
+    },
+    "emph": [
+     "traps",
+     "zadrží"
+    ]
+   },
+   {
+    "bg": "night",
+    "items": [
+     {
+      "icon": "moon",
+      "x": 0.78,
+      "y": 0.25,
+      "size": 0.12,
+      "move": "pop"
+     },
+     {
+      "icon": "tree",
+      "x": 0.45,
+      "y": 0.62,
+      "size": 0.3,
+      "move": "pop"
+     }
+    ],
+    "text": {
+     "en": "The soil stores heat during the day and slowly gives it back at night.",
+     "sk": "Pôda cez deň ukladá teplo a v noci ho pomaly vracia."
+    },
+    "emph": [
+     "night.",
+     "noci"
+    ],
+    "arrows": [
+     {
+      "x1": 0.45,
+      "y1": 0.72,
+      "x2": 0.45,
+      "y2": 0.5,
+      "color": "orange",
+      "flow": true,
+      "bend": 0.0
+     }
+    ],
+    "ground": 0.72,
+    "ground_color": "#3a2a1a"
+   },
+   {
+    "bg": "ocean",
+    "items": [
+     {
+      "icon": "water",
+      "x": 0.5,
+      "y": 0.6,
+      "size": 0.3,
+      "move": "pop",
+      "value": 0.8
+     }
+    ],
+    "text": {
+     "en": "Gardeners add barrels of water. Water stores heat even better.",
+     "sk": "Záhradkári pridávajú sudy s vodou. Voda uchová teplo ešte lepšie."
+    },
+    "emph": [
+     "barrels",
+     "sudy"
+    ]
+   },
+   {
+    "bg": "lava",
+    "items": [
+     {
+      "icon": "thermometer",
+      "x": 0.4,
+      "y": 0.5,
+      "size": 0.3,
+      "move": "pop",
+      "value": 0.6,
+      "value_to": 1.0,
+      "color": "red"
+     },
+     {
+      "icon": "warning",
+      "x": 0.72,
+      "y": 0.45,
+      "size": 0.2,
+      "move": "pop",
+      "at": 0.4
+     }
+    ],
+    "text": {
+     "en": "On a sunny day it can get far too hot, so the windows must be opened.",
+     "sk": "Za slnečného dňa tam môže byť až príliš teplo, preto treba otvárať okná."
+    },
+    "emph": [
+     "too",
+     "príliš"
+    ]
+   },
+   {
+    "bg": "night",
+    "items": [
+     {
+      "icon": "cloud",
+      "x": 0.5,
+      "y": 0.35,
+      "size": 0.26,
+      "move": "pop"
+     },
+     {
+      "icon": "thermometer",
+      "x": 0.5,
+      "y": 0.62,
+      "size": 0.24,
+      "move": "pop",
+      "value": 0.6,
+      "value_to": 0.1,
+      "color": "blue"
+     }
+    ],
+    "text": {
+     "en": "On a cloudy winter night, without sun, it cools down almost like outside.",
+     "sk": "V zamračenej zimnej noci bez slnka vychladne takmer ako vonku."
+    },
+    "emph": [
+     "cools",
+     "vychladne"
+    ]
+   },
+   {
+    "bg": "green",
+    "items": [
+     {
+      "icon": "sun",
+      "x": 0.35,
+      "y": 0.4,
+      "size": 0.2,
+      "move": "pop"
+     },
+     {
+      "icon": "house",
+      "x": 0.6,
+      "y": 0.62,
+      "size": 0.32,
+      "move": "pop",
+      "color": "sky"
+     }
+    ],
+    "text": {
+     "en": "A greenhouse doesn't make heat. It just keeps the sun's heat longer.",
+     "sk": "Skleník teplo nevyrába. Len dlhšie udrží teplo zo slnka."
+    },
+    "emph": [
+     "keeps",
+     "udrží"
+    ],
+    "ground": 0.72,
+    "ground_color": "#2b3a2a"
+   }
+  ],
+  "ending": {
+   "en": "What would you grow first in your own greenhouse? Tell me in the comments.",
+   "sk": "Čo by si si ako prvé vypestoval vo vlastnom skleníku? Napíš to do komentárov."
+  },
+  "post": {
+   "en": {
+    "title": "How a greenhouse stays warm with no heating",
+    "description": "Freezing outside, warm inside, and no heater. The simple trick behind every greenhouse. What would you grow first?",
+    "hashtags": "#greenhouse #gardening #howitworks #garden #shorts"
+   },
+   "sk": {
+    "title": "Ako je v skleníku teplo bez kúrenia",
+    "description": "Vonku mrzne, vnútri teplo a žiadne kúrenie. Jednoduchý trik každého skleníka. Čo by si pestoval ako prvé?",
+    "hashtags": "#sklenik #zahrada #akotofunguje #zahradkar #shorts"
+   }
+  }
+ },
+ {
+  "slug": "smokehouse_secret",
+  "mood": "warm",
+  "thumb_scene": 1,
+  "thumb_text": {
+   "en": "Meat safe for MONTHS",
+   "sk": "Mäso vydrží MESIACE"
+  },
+  "scenes": [
+   {
+    "bg": "night",
+    "items": [
+     {
+      "icon": "smoke",
+      "x": 0.5,
+      "y": 0.35,
+      "size": 0.26,
+      "move": "rise"
+     },
+     {
+      "icon": "food",
+      "x": 0.5,
+      "y": 0.62,
+      "size": 0.26,
+      "move": "pop",
+      "at": 0.2
+     }
+    ],
+    "text": {
+     "en": "Smoke does more than add flavour. It once kept meat safe for months.",
+     "sk": "Dym mäsu nedáva len chuť. Kedysi ho udržal bezpečné celé mesiace."
+    },
+    "emph": [
+     "months.",
+     "mesiace."
+    ]
+   },
+   {
+    "bg": "lava",
+    "items": [
+     {
+      "icon": "fire",
+      "x": 0.5,
+      "y": 0.66,
+      "size": 0.16,
+      "move": "pop"
+     },
+     {
+      "icon": "smoke",
+      "x": 0.5,
+      "y": 0.42,
+      "size": 0.22,
+      "move": "rise",
+      "at": 0.2
+     }
+    ],
+    "text": {
+     "en": "In a smokehouse, the wood smoulders slowly instead of burning in big flames.",
+     "sk": "V údiarni drevo pomaly tleje a nehorí veľkým plameňom."
+    },
+    "emph": [
+     "smoulders",
+     "tleje"
+    ],
+    "ground": 0.76,
+    "ground_color": "#2a1a14"
+   },
+   {
+    "bg": "night",
+    "items": [
+     {
+      "icon": "food",
+      "x": 0.5,
+      "y": 0.32,
+      "size": 0.22,
+      "move": "pop"
+     },
+     {
+      "icon": "fire",
+      "x": 0.5,
+      "y": 0.7,
+      "size": 0.14,
+      "move": "pop"
+     }
+    ],
+    "text": {
+     "en": "The smoke rises up to the hanging meat.",
+     "sk": "Dym stúpa hore k zavesenému mäsu."
+    },
+    "emph": [
+     "hanging",
+     "zavesenému"
+    ],
+    "arrows": [
+     {
+      "x1": 0.5,
+      "y1": 0.64,
+      "x2": 0.5,
+      "y2": 0.42,
+      "color": "grey",
+      "flow": true,
+      "bend": 0.0
+     }
+    ]
+   },
+   {
+    "bg": "purple",
+    "items": [
+     {
+      "icon": "bacteria",
+      "x": 0.38,
+      "y": 0.5,
+      "size": 0.22,
+      "move": "fade_out",
+      "at": 0.3
+     },
+     {
+      "icon": "shield",
+      "x": 0.66,
+      "y": 0.5,
+      "size": 0.28,
+      "move": "pop"
+     }
+    ],
+    "text": {
+     "en": "Smoke contains substances that slow down bacteria and stop fat from going bad.",
+     "sk": "Dym obsahuje látky, ktoré brzdia baktérie a chránia tuk pred skazením."
+    },
+    "emph": [
+     "bacteria",
+     "baktérie"
+    ]
+   },
+   {
+    "bg": "sand",
+    "items": [
+     {
+      "icon": "food",
+      "x": 0.4,
+      "y": 0.52,
+      "size": 0.26,
+      "move": "pop"
+     },
+     {
+      "icon": "water",
+      "x": 0.72,
+      "y": 0.45,
+      "size": 0.1,
+      "move": "rise",
+      "at": 0.3
+     }
+    ],
+    "text": {
+     "en": "At the same time the meat slowly dries. And bacteria hate dry food.",
+     "sk": "Zároveň mäso pomaly vysychá. A baktérie suché jedlo neznášajú."
+    },
+    "emph": [
+     "dries.",
+     "vysychá."
+    ]
+   },
+   {
+    "bg": "sky",
+    "items": [
+     {
+      "icon": "thermometer",
+      "x": 0.38,
+      "y": 0.52,
+      "size": 0.3,
+      "move": "pop",
+      "value": 0.3,
+      "color": "blue"
+     },
+     {
+      "icon": "calendar",
+      "x": 0.7,
+      "y": 0.5,
+      "size": 0.22,
+      "move": "pop",
+      "at": 0.3
+     }
+    ],
+    "text": {
+     "en": "Cold smoking stays under about thirty degrees and can take days.",
+     "sk": "Studené údenie prebieha pod zhruba tridsiatimi stupňami a môže trvať aj dni."
+    },
+    "emph": [
+     "days.",
+     "dni."
+    ],
+    "stat": {
+     "en": "< 30 °C",
+     "sk": "< 30 °C"
+    }
+   },
+   {
+    "bg": "night",
+    "items": [
+     {
+      "icon": "food",
+      "x": 0.5,
+      "y": 0.55,
+      "size": 0.3,
+      "move": "pop"
+     }
+    ],
+    "text": {
+     "en": "That is how classic hams and long-lasting sausages are made.",
+     "sk": "Takto sa robia klasické šunky a trvanlivé klobásy."
+    },
+    "emph": [
+     "hams",
+     "šunky"
+    ]
+   },
+   {
+    "bg": "lava",
+    "items": [
+     {
+      "icon": "thermometer",
+      "x": 0.38,
+      "y": 0.52,
+      "size": 0.3,
+      "move": "pop",
+      "value": 0.5,
+      "value_to": 0.9,
+      "color": "red"
+     },
+     {
+      "icon": "fire",
+      "x": 0.7,
+      "y": 0.55,
+      "size": 0.18,
+      "move": "pop"
+     }
+    ],
+    "text": {
+     "en": "Hot smoking is much warmer, so the meat is smoked and cooked at the same time.",
+     "sk": "Teplé údenie je oveľa teplejšie, takže mäso sa naraz údi aj tepelne spracuje."
+    },
+    "emph": [
+     "cooked",
+     "naraz"
+    ]
+   },
+   {
+    "bg": "green",
+    "items": [
+     {
+      "icon": "tree",
+      "x": 0.35,
+      "y": 0.6,
+      "size": 0.3,
+      "move": "pop"
+     },
+     {
+      "icon": "tree",
+      "x": 0.68,
+      "y": 0.62,
+      "size": 0.26,
+      "move": "pop",
+      "at": 0.3
+     }
+    ],
+    "text": {
+     "en": "The wood matters too: beech, oak and fruit trees give the best flavour.",
+     "sk": "Záleží aj na dreve: buk, dub a ovocné stromy dávajú najlepšiu chuť."
+    },
+    "emph": [
+     "beech,",
+     "buk,"
+    ],
+    "ground": 0.74,
+    "ground_color": "#3a2a1a"
+   },
+   {
+    "bg": "navy",
+    "items": [
+     {
+      "icon": "house",
+      "x": 0.4,
+      "y": 0.6,
+      "size": 0.3,
+      "move": "pop"
+     },
+     {
+      "icon": "check",
+      "x": 0.72,
+      "y": 0.42,
+      "size": 0.18,
+      "move": "pop",
+      "at": 0.4
+     }
+    ],
+    "text": {
+     "en": "Before fridges existed, the smokehouse was the fridge.",
+     "sk": "Kým neexistovali chladničky, údiareň bola chladnička."
+    },
+    "emph": [
+     "fridge.",
+     "chladnička."
+    ],
+    "ground": 0.72,
+    "ground_color": "#2a2420"
+   }
+  ],
+  "ending": {
+   "en": "Smoked sausage, ham or fish: which one wins for you? Tell me in the comments.",
+   "sk": "Údená klobása, šunka, alebo ryba: čo u teba vyhráva? Napíš to do komentárov."
+  },
+  "post": {
+   "en": {
+    "title": "How a smokehouse kept meat safe for months",
+    "description": "Before fridges, smoke was the fridge. How smoking works and why the wood matters. Smoked sausage, ham or fish?",
+    "hashtags": "#smokehouse #bbq #howitworks #food #shorts"
+   },
+   "sk": {
+    "title": "Ako údiareň udržala mäso mesiace",
+    "description": "Kým neboli chladničky, dym bol chladnička. Ako funguje údenie a prečo záleží na dreve. Klobása, šunka alebo ryba?",
+    "hashtags": "#udiaren #udenie #akotofunguje #tradicie #shorts"
+   }
+  }
+ }
+]
