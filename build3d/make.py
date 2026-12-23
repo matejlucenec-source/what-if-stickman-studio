@@ -63,7 +63,11 @@ def fit(text, size, maxw):
     w = font(size).getlength(text); return size if w <= maxw else size * maxw / w
 
 
-SAY = {'sk': [(r'\bna m³', 'na meter kubický'), (r'\bbecquerel', 'bekerel'), (r'\bXPS\b', 'iks pé es'), (r'\bEPS\b', 'é pé es'), (r'\bm³', 'metrov kubických'), (r'\bBq\b', 'bekerelov')],
+SAY = {'sk': [(r'\b([Cc])entimet', r'\1entymet'), (r'\b([Mm])ilimet', r'\1ilymet'), (r'\b([Rr])ádioaktív', r'\1ádyoaktýv'), (r'\b([Dd])ifúzn', r'\1yfúzn'),
+              (r'\b([Ff])iligrán', r'\1ilygrán'), (r'energetick', 'energetyck'), (r'\b([Ss])klotextil', r'\1klotextyl'), (r'\b([Ll])eopardi', r'\1eopardy'),
+              (r'\bTip\b', 'Typ'), (r'\btip\b', 'typ'),
+              # ^ owner, 2026-12-23 ("rozlišuj D a Ď"): loan words with a HARD d/t/n/l before i/í are respelled with y/ý for the voice only
+(r'\bna m³', 'na meter kubický'), (r'\bbecquerel', 'bekerel'), (r'\bXPS\b', 'iks pé es'), (r'\bEPS\b', 'é pé es'), (r'\bm³', 'metrov kubických'), (r'\bBq\b', 'bekerelov')],
        'en': [(r'\bXPS\b', 'X P S'), (r'\bEPS\b', 'E P S'), (r'\bBq/m³', 'becquerels per cubic metre')]}
 TENS = 'dvadsať|tridsať|štyridsať|päťdesiat|šesťdesiat|sedemdesiat|osemdesiat|deväťdesiat'
 UNITS = 'jeden|jedna|jedno|dva|dve|tri|štyri|päť|šesť|sedem|osem|deväť'

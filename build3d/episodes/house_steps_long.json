@@ -215,7 +215,7 @@
    "at": 47.0,
    "text": {
     "en": "Frozen ground can lift a house, and when it drops back, the walls crack.",
-    "sk": "Zamrznutá zem môže dom nadvihnúť a keď dom klesne späť, steny popraskajú."
+    "sk": "Zamrznutá zem môže dom nadvihnúť, a keď dom klesne späť, steny popraskajú."
    },
    "label": {
     "en": "FROST HEAVE",
@@ -303,7 +303,7 @@
    "at": 86.0,
    "text": {
     "en": "Made of the right material, the same layer also stops radon, a radioactive gas from rock and soil.",
-    "sk": "Ak je z vhodného materiálu, tá istá vrstva zastaví aj radón: rádioaktívny plyn, ktorý uniká z hornín a pôdy."
+    "sk": "Tá istá vrstva, ak je z vhodného materiálu, zastaví aj radón: rádioaktívny plyn, ktorý uniká z hornín a pôdy."
    },
    "label": {
     "en": "RADON",
@@ -420,7 +420,7 @@
    "at": 152.0,
    "text": {
     "en": "Because the blocks above are ground flat at the factory and glued with a joint of about one millimetre.",
-    "sk": "Tehly vyššie sú totiž vo fabrike zbrúsené do roviny a lepia sa na tenkú škáru, hrubú asi jeden milimeter."
+    "sk": "Tehly vo vyšších radoch sú totiž vo fabrike zbrúsené do roviny a lepia sa na tenkú škáru, hrubú asi jeden milimeter."
    },
    "label": {
     "en": "1 mm JOINT",
@@ -460,7 +460,7 @@
    "at": 175.0,
    "text": {
     "en": "Over every opening sits a lintel; a short one rests at least twelve and a half centimetres on each side.",
-    "sk": "Nad každým otvorom na okno alebo dvere je preklad. Krátky musí na každej strane ležať na murive aspoň dvanásť a pol centimetra."
+    "sk": "Nad každým otvorom na okno alebo dvere je preklad. Krátky preklad musí na každej strane ležať na murive aspoň dvanásť a pol centimetra."
    },
    "label": {
     "en": "LINTEL · min. 125 mm",
@@ -606,7 +606,7 @@
    "at": 251.0,
    "text": {
     "en": "Plasterboard first, then a vapour barrier: a foil with every joint taped.",
-    "sk": "Najprv sadrokartón, potom parozábrana: fólia, ktorej každý spoj sa prelepí páskou."
+    "sk": "Najprv sadrokartón, potom parozábrana: fólia, ktorej sa každý spoj prelepí páskou."
    },
    "label": {
     "en": "VAPOUR BARRIER",
@@ -847,7 +847,7 @@
    "at": 369.0,
    "text": {
     "en": "Screed covers them: typically at least four and a half centimetres of cement, or three and a half of anhydrite.",
-    "sk": "Zaleje ich poter: nad rúrkami zvyčajne aspoň štyri a pol centimetra cementového alebo tri a pol centimetra anhydritového."
+    "sk": "Zaleje ich poter: nad rúrkami zvyčajne aspoň štyri a pol centimetra cementového poteru alebo tri a pol centimetra anhydritového."
    },
    "label": {
     "en": "SCREED: ≥ 45 mm / ≥ 35 mm",
@@ -923,8 +923,8 @@
   {
    "at": 405.0,
    "text": {
-    "en": "At least about a third of the board must be glued.",
-    "sk": "Prilepená musí byť aspoň asi tretina dosky."
+    "en": "At minimum, roughly a third of the board must be glued.",
+    "sk": "Prilepená musí byť minimálne zhruba tretina dosky."
    },
    "label": {
     "en": "≥ 30–40 %",
@@ -968,7 +968,7 @@
    "at": 424.0,
    "text": {
     "en": "Window corners get an extra diagonal piece, so cracks don't start there.",
-    "sk": "Rohy okien dostanú ešte šikmý kus sieťky, aby z nich nevybiehali trhliny."
+    "sk": "Rohy okien dostanú ešte šikmý kus sieťky, aby sa od nich nerobili trhliny."
    },
    "label": {
     "en": "DIAGONAL MESH",
