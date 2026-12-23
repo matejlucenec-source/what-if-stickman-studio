@@ -1,0 +1,728 @@
+{
+ "slug": "houses_1975_2025",
+ "video_seconds": 46.0,
+ "mood": "warm",
+ "thumb_at": 40.0,
+ "hook": {
+  "en": "1975 vs 2025",
+  "sk": "1975 vs 2025"
+ },
+ "ending": {
+  "en": "So which would you trust more: bricks, or a wall from a factory? Tell me in the comments.",
+  "sk": "Čomu by si veril viac: tehlám, alebo stene z fabriky? Napíš to do komentárov."
+ },
+ "compare_labels": {
+  "top": "1975",
+  "bottom": "2025"
+ },
+ "title": {
+  "en": "How Houses Were Built in 1975 vs Today (3D)",
+  "sk": "Ako sa stavali domy v roku 1975 a ako dnes (3D)"
+ },
+ "description": {
+  "en": "In 1975 many families built their own brick houses by hand, and work often stopped while they waited for materials. Today the walls can be made in a factory with the insulation inside, and a crane sets them in place: the shell of a panel house can go up in a few days and be weathertight in about two weeks.\n\nSources: self-build.co.uk – What's the quickest way to build a house?; estav.cz – Hrubá stavba za 5 dnů (2015); Hoření Samec et al., Svépomoc v bydlení (Sociologický ústav AV ČR); CNN Prima News – Šumperák si postavily tisíce rodin",
+  "sk": "V roku 1975 si veľa rodín stavalo murované domy samo, ručne, a práca často stála, lebo sa čakalo na materiál. Dnes môžu steny vyrobiť vo fabrike aj s izoláciou vnútri a žeriav ich osadí na miesto: hrubú stavbu montovaného domu postavia za pár dní a asi o dva týždne už dnu nezaprší.\n\nZdroje: self-build.co.uk; estav.cz (2015); Hoření Samec a kol., Svépomoc v bydlení (Sociologický ústav AV ČR); CNN Prima News – Šumperák"
+ },
+ "hashtags": {
+  "en": "#construction #housebuilding #prefab #bricklaying #howitsmade #architecture #engineering #shorts",
+  "sk": "#stavba #dom #murovanie #drevostavba #zaujimavosti #slovensko #stavebnictvo #shorts"
+ },
+ "thumb_text": {
+  "en": "BRICKS vs FACTORY",
+  "sk": "TEHLA vs FABRIKA"
+ },
+ "question": {
+  "en": "Bricks or a factory wall: which would you trust more?",
+  "sk": "Tehla, alebo stena z fabriky: čomu by si veril viac?"
+ },
+ "sfx_at": [
+  [
+   "thud",
+   7.85
+  ],
+  [
+   "pop",
+   8.9
+  ],
+  [
+   "rumble",
+   17.1
+  ],
+  [
+   "thud",
+   28.3
+  ],
+  [
+   "ding",
+   34.9
+  ],
+  [
+   "tick",
+   15.0
+  ],
+  [
+   "tick",
+   15.3125
+  ],
+  [
+   "tick",
+   15.625
+  ],
+  [
+   "tick",
+   15.9375
+  ],
+  [
+   "tick",
+   16.25
+  ],
+  [
+   "tick",
+   16.5625
+  ],
+  [
+   "tick",
+   16.875
+  ]
+ ],
+ "beats": [
+  {
+   "at": 0.0,
+   "text": {
+    "en": "In 1975, families built their own houses, brick by brick.",
+    "sk": "V roku 1975 si rodiny stavali domy samy, tehlu po tehle."
+   }
+  },
+  {
+   "at": 4.5,
+   "text": {
+    "en": "Mortar went on with a trowel, then every brick by hand.",
+    "sk": "Maltu nahodili lyžicou a každú tehlu uložili ručne."
+   },
+   "tag": {
+    "en": "MORTAR",
+    "sk": "MALTA"
+   }
+  },
+  {
+   "at": 9.0,
+   "text": {
+    "en": "A string and a plumb bob kept the walls straight.",
+    "sk": "O rovné steny sa postarala šnúra a olovnica."
+   },
+   "tag": {
+    "en": "PLUMB BOB",
+    "sk": "OLOVNICA"
+   }
+  },
+  {
+   "at": 13.0,
+   "text": {
+    "en": "And the work often stopped while they waited for materials.",
+    "sk": "A práca často stála, lebo sa čakalo na materiál."
+   },
+   "tag": {
+    "en": "WAITING",
+    "sk": "ČAKANIE"
+   }
+  },
+  {
+   "at": 17.0,
+   "text": {
+    "en": "Today it starts with a slab: insulation, steel mesh and pumped concrete.",
+    "sk": "Dnes sa začína doskou: izolácia, oceľová sieť a betón z čerpadla."
+   },
+   "tag": {
+    "en": "SLAB",
+    "sk": "DOSKA"
+   }
+  },
+  {
+   "at": 21.5,
+   "text": {
+    "en": "The walls are made in a factory, with the insulation already inside.",
+    "sk": "Steny vyrobia vo fabrike, aj s izoláciou vnútri."
+   },
+   "tag": {
+    "en": "FACTORY WALL",
+    "sk": "STENA Z FABRIKY"
+   }
+  },
+  {
+   "at": 26.0,
+   "text": {
+    "en": "A crane sets them in place, and a laser keeps them straight.",
+    "sk": "Žeriav ich osadí na miesto a laser stráži, aby boli rovné."
+   },
+   "tag": {
+    "en": "LASER",
+    "sk": "LASER"
+   }
+  },
+  {
+   "at": 30.5,
+   "text": {
+    "en": "The shell goes up in days, and in two weeks it keeps the rain out.",
+    "sk": "Hrubú stavbu postavia za pár dní. O dva týždne už dnu nezaprší."
+   },
+   "tag": {
+    "en": "A FEW DAYS",
+    "sk": "PÁR DNÍ"
+   }
+  }
+ ],
+ "shots": [
+  {
+   "t0": 0.0,
+   "t1": 2.4,
+   "set": "site75",
+   "action": "work",
+   "cam0": {
+    "target": [
+     0.2,
+     1.6,
+     0.9
+    ],
+    "az": 32,
+    "el": 34,
+    "dist": 58,
+    "fov": 26,
+    "shiftY": 140
+   },
+   "cam1": {
+    "target": [
+     0.2,
+     1.6,
+     0.9
+    ],
+    "az": 38,
+    "el": 34,
+    "dist": 50,
+    "fov": 26,
+    "shiftY": 140
+   }
+  },
+  {
+   "t0": 2.4,
+   "t1": 4.5,
+   "set": "site75",
+   "action": "work",
+   "cam0": {
+    "target": [
+     -1.0,
+     1.8,
+     4.6
+    ],
+    "az": 38,
+    "el": 22,
+    "dist": 15,
+    "fov": 26,
+    "shiftY": 0
+   },
+   "cam1": {
+    "target": [
+     -1.0,
+     1.8,
+     4.6
+    ],
+    "az": 30,
+    "el": 22,
+    "dist": 13,
+    "fov": 26,
+    "shiftY": 0
+   }
+  },
+  {
+   "t0": 4.5,
+   "t1": 6.6,
+   "set": "brick",
+   "action": "spread",
+   "cam0": {
+    "pos": [
+     0.55,
+     1.15,
+     1.1
+    ],
+    "look": [
+     0.1,
+     0.6,
+     0.0
+    ],
+    "fov": 50
+   },
+   "cam1": {
+    "pos": [
+     0.45,
+     1.02,
+     0.92
+    ],
+    "look": [
+     0.15,
+     0.64,
+     0.0
+    ],
+    "fov": 50
+   },
+   "focus": [
+    0.3,
+    0.68,
+    0.02
+   ]
+  },
+  {
+   "t0": 6.6,
+   "t1": 9.0,
+   "set": "brick",
+   "action": "set",
+   "cam0": {
+    "pos": [
+     0.42,
+     0.98,
+     0.78
+    ],
+    "look": [
+     0.1,
+     0.68,
+     0.0
+    ],
+    "fov": 48
+   },
+   "cam1": {
+    "pos": [
+     0.36,
+     0.92,
+     0.7
+    ],
+    "look": [
+     0.1,
+     0.68,
+     0.0
+    ],
+    "fov": 48
+   },
+   "focus": [
+    0.125,
+    0.72,
+    0.05
+   ]
+  },
+  {
+   "t0": 9.0,
+   "t1": 11.0,
+   "set": "brick",
+   "action": "plumb",
+   "cam0": {
+    "pos": [
+     0.12,
+     0.55,
+     0.85
+    ],
+    "look": [
+     -0.2,
+     0.38,
+     0.12
+    ],
+    "fov": 44
+   },
+   "cam1": {
+    "pos": [
+     0.05,
+     0.5,
+     0.72
+    ],
+    "look": [
+     -0.2,
+     0.38,
+     0.12
+    ],
+    "fov": 44
+   },
+   "focus": [
+    -0.2,
+    0.43,
+    0.13
+   ]
+  },
+  {
+   "t0": 11.0,
+   "t1": 13.0,
+   "set": "brick",
+   "action": "line",
+   "cam0": {
+    "pos": [
+     0.3,
+     0.98,
+     0.62
+    ],
+    "look": [
+     -0.2,
+     0.74,
+     0.07
+    ],
+    "fov": 48
+   },
+   "cam1": {
+    "pos": [
+     0.22,
+     0.94,
+     0.52
+    ],
+    "look": [
+     -0.25,
+     0.74,
+     0.07
+    ],
+    "fov": 48
+   },
+   "focus": [
+    0.0,
+    0.775,
+    0.075
+   ]
+  },
+  {
+   "t0": 13.0,
+   "t1": 15.0,
+   "set": "site75",
+   "action": "idle",
+   "cam0": {
+    "target": [
+     2.5,
+     1.0,
+     3.5
+    ],
+    "az": 52,
+    "el": 30,
+    "dist": 34,
+    "fov": 26,
+    "shiftY": 0
+   },
+   "cam1": {
+    "target": [
+     2.5,
+     1.0,
+     3.5
+    ],
+    "az": 46,
+    "el": 30,
+    "dist": 30,
+    "fov": 26,
+    "shiftY": 0
+   }
+  },
+  {
+   "t0": 15.0,
+   "t1": 17.0,
+   "set": "site75",
+   "action": "idle",
+   "cam0": {
+    "target": [
+     3.6,
+     1.4,
+     6.6
+    ],
+    "az": 20,
+    "el": 12,
+    "dist": 9,
+    "fov": 30,
+    "shiftY": 0
+   },
+   "cam1": {
+    "target": [
+     3.6,
+     1.4,
+     6.6
+    ],
+    "az": 14,
+    "el": 12,
+    "dist": 8,
+    "fov": 30,
+    "shiftY": 0
+   }
+  },
+  {
+   "t0": 17.0,
+   "t1": 19.3,
+   "set": "found",
+   "action": "pour",
+   "cam0": {
+    "pos": [
+     2.5,
+     2.1,
+     2.55
+    ],
+    "look": [
+     0.1,
+     0.1,
+     0.25
+    ],
+    "fov": 44
+   },
+   "cam1": {
+    "pos": [
+     2.2,
+     1.85,
+     2.3
+    ],
+    "look": [
+     0.1,
+     0.1,
+     0.25
+    ],
+    "fov": 44
+   },
+   "focus": [
+    0.3,
+    0.3,
+    0.3
+   ]
+  },
+  {
+   "t0": 19.3,
+   "t1": 21.5,
+   "set": "found",
+   "action": "front",
+   "cam0": {
+    "pos": [
+     1.0,
+     0.85,
+     1.5
+    ],
+    "look": [
+     0.1,
+     0.22,
+     0.3
+    ],
+    "fov": 46
+   },
+   "cam1": {
+    "pos": [
+     0.85,
+     0.75,
+     1.3
+    ],
+    "look": [
+     0.1,
+     0.22,
+     0.3
+    ],
+    "fov": 46
+   },
+   "focus": [
+    0.2,
+    0.3,
+    0.4
+   ]
+  },
+  {
+   "t0": 21.5,
+   "t1": 24.0,
+   "set": "panel",
+   "action": "layers",
+   "layersFrom": 21.5,
+   "cam0": {
+    "pos": [
+     0.75,
+     1.0,
+     3.0
+    ],
+    "look": [
+     0.2,
+     1.35,
+     0.4
+    ],
+    "fov": 60
+   },
+   "cam1": {
+    "pos": [
+     0.6,
+     0.95,
+     2.5
+    ],
+    "look": [
+     0.2,
+     1.3,
+     0.45
+    ],
+    "fov": 60
+   },
+   "focus": [
+    0.2,
+    1.2,
+    0.6
+   ]
+  },
+  {
+   "t0": 24.0,
+   "t1": 26.0,
+   "set": "panel",
+   "action": "layers",
+   "layersFrom": 21.5,
+   "cam0": {
+    "pos": [
+     0.62,
+     0.68,
+     1.85
+    ],
+    "look": [
+     0.2,
+     0.6,
+     0.6
+    ],
+    "fov": 50
+   },
+   "cam1": {
+    "pos": [
+     0.52,
+     0.6,
+     1.6
+    ],
+    "look": [
+     0.2,
+     0.6,
+     0.6
+    ],
+    "fov": 50
+   },
+   "focus": [
+    0.2,
+    0.6,
+    0.6
+   ]
+  },
+  {
+   "t0": 26.0,
+   "t1": 28.8,
+   "set": "panel",
+   "action": "lower",
+   "cam0": {
+    "pos": [
+     0.9,
+     1.1,
+     3.6
+    ],
+    "look": [
+     0.2,
+     1.75,
+     0.3
+    ],
+    "fov": 66
+   },
+   "cam1": {
+    "pos": [
+     0.8,
+     1.0,
+     3.3
+    ],
+    "look": [
+     0.2,
+     1.6,
+     0.3
+    ],
+    "fov": 66
+   },
+   "focus": [
+    0.2,
+    1.0,
+    0.6
+   ]
+  },
+  {
+   "t0": 28.8,
+   "t1": 30.5,
+   "set": "tools",
+   "action": "laser",
+   "cam0": {
+    "pos": [
+     0.1,
+     0.45,
+     0.3
+    ],
+    "look": [
+     0.4,
+     0.3,
+     -0.7
+    ],
+    "fov": 50
+   },
+   "cam1": {
+    "pos": [
+     0.12,
+     0.42,
+     0.15
+    ],
+    "look": [
+     0.4,
+     0.3,
+     -0.7
+    ],
+    "fov": 50
+   },
+   "focus": [
+    0.42,
+    0.3,
+    -0.6
+   ]
+  },
+  {
+   "t0": 30.5,
+   "t1": 35.5,
+   "set": "site25",
+   "action": "timelapse",
+   "cam0": {
+    "target": [
+     0.4,
+     1.6,
+     0.6
+    ],
+    "az": 22,
+    "el": 34,
+    "dist": 56,
+    "fov": 26,
+    "shiftY": 140
+   },
+   "cam1": {
+    "target": [
+     0.4,
+     1.6,
+     0.6
+    ],
+    "az": 56,
+    "el": 34,
+    "dist": 48,
+    "fov": 26,
+    "shiftY": 140
+   }
+  },
+  {
+   "t0": 35.5,
+   "t1": 46.0,
+   "set": "compare",
+   "action": "compare",
+   "cam0": {
+    "target": [
+     1.0,
+     1.7,
+     0.6
+    ],
+    "az": 40,
+    "el": 36,
+    "dist": 68,
+    "fov": 26,
+    "shiftY": 0
+   },
+   "cam1": {
+    "target": [
+     1.0,
+     1.7,
+     0.6
+    ],
+    "az": 44,
+    "el": 36,
+    "dist": 62,
+    "fov": 26,
+    "shiftY": 0
+   }
+  }
+ ]
+}

@@ -42,8 +42,11 @@ function placePanel(root, side, a0, a1, openings = []) {
   root.add(p); return p;
 }
 
-export function build2025() {
+function clearDispose(g) { for (const c of [...g.children]) { c.traverse(o => { if (o.geometry) o.geometry.dispose(); }); g.remove(c); } }
+export function build2025(opts = {}) {
+  const TL = !!opts.timelapse; const pieces = [];
   const root = new THREE.Group(); const R = rng(2025);
+  const place = (side, a0, a1, ops) => { const p = placePanel(root, side, a0, a1, ops); pieces.push(p); return p; };
   root.add(diorama({ size: 24, seed: 9, grassA: '#86b852', grassB: '#6fa046', areas: [
     { type: 'gravel', x0: -9.0, z0: -6.8, x1: 9.6, z1: 8.4, soft: 0.6 },
     { type: 'dirt', x0: 4.6, z0: -8.5, x1: 9.5, z1: -2.0, soft: 0.8 },
@@ -52,35 +55,38 @@ export function build2025() {
   root.add(at(rbox(2 * HW + 0.5, 0.18, 2 * HL + 0.5, mat('#cfd3d6', 0.9), 0.03), 0, 0.06, 0));
   root.add(at(rbox(2 * HW + 0.3, 0.16, 2 * HL + 0.3, mat('#a7aaab', 0.85), 0.04), 0, 0.22, 0));
   // back half: finished walls
-  placePanel(root, 'L', -HL, -2.0, [{ x0: 0.5, x1: 1.5, y0: 0.9, y1: 2.2 }]);
-  placePanel(root, 'L', -2.0, 0.0);
-  placePanel(root, 'R', -HL, -2.0); placePanel(root, 'R', -2.0, 0.0, [{ x0: 0.4, x1: 1.6, y0: 0.9, y1: 2.2 }]);
-  placePanel(root, 'B', -HW + T, HW - T, [{ x0: 2.1, x1: 3.7, y0: 0.0, y1: 2.3 }]);
+  place('L', -HL, -2.0, [{ x0: 0.5, x1: 1.5, y0: 0.9, y1: 2.2 }]);
+  place('L', -2.0, 0.0);
+  place('R', -HL, -2.0); place('R', -2.0, 0.0, [{ x0: 0.4, x1: 1.6, y0: 0.9, y1: 2.2 }]);
+  place('B', -HW + T, HW - T, [{ x0: 2.1, x1: 3.7, y0: 0.0, y1: 2.3 }]);
   // front half: right side done, left side one panel standing, one on the hook
-  placePanel(root, 'R', 0.0, 2.0);
-  placePanel(root, 'L', 0.0, 2.0, [{ x0: 0.5, x1: 1.5, y0: 0.9, y1: 2.2 }]); placePanel(root, 'L', 2.0, HL, [{ x0: 0.6, x1: 1.4, y0: 0.9, y1: 2.2 }]);
+  place('R', 0.0, 2.0);
+  place('L', 0.0, 2.0, [{ x0: 0.5, x1: 1.5, y0: 0.9, y1: 2.2 }]); place('L', 2.0, HL, [{ x0: 0.6, x1: 1.4, y0: 0.9, y1: 2.2 }]);
+  if (TL) { place('R', 2.0, HL, [{ x0: 0.5, x1: 1.5, y0: 0.9, y1: 2.2 }]);
+    place('F', -HW + T, 0.0, [{ x0: 0.9, x1: 1.9, y0: 0.0, y1: 2.2 }]); place('F', 0.0, HW - T, [{ x0: 0.8, x1: 2.2, y0: 0.9, y1: 2.2 }]); }
   // temporary props bracing the standing panel
-  for (const z of [0.6, 1.5]) root.add(shadowed(rod([HW - T - 0.05, FLOOR + 1.6, z], [HW - T - 1.0, FLOOR + 0.05, z], 0.03, mat('#5a6068', 0.4, 0.6), 8)));
+  if (!TL) for (const z of [0.6, 1.5]) root.add(shadowed(rod([HW - T - 0.05, FLOOR + 1.6, z], [HW - T - 1.0, FLOOR + 0.05, z], 0.03, mat('#5a6068', 0.4, 0.6), 8)));
   // gable at the back
   const top = FLOOR + WH; const rise = 2.3;
   const gshape = new THREE.Shape(); gshape.moveTo(-HW, 0); gshape.lineTo(HW, 0); gshape.lineTo(0, rise); gshape.closePath();
   const gable = new THREE.Mesh(new THREE.ExtrudeGeometry(gshape, { depth: T, bevelEnabled: true, bevelSize: 0.02, bevelThickness: 0.02, bevelSegments: 2 }), mat('#fbfaf7', 0.6));
-  gable.position.set(0, top, -HL); root.add(shadowed(gable));
+  gable.position.set(0, top, -HL); root.add(shadowed(gable)); pieces.push(gable);
+  if (TL) { const g2 = gable.clone(); g2.position.set(0, top, HL - T); root.add(g2); pieces.push(g2); }
   // roof over back half: layered (timber deck, yellow insulation, membrane, anthracite metal with seams)
   const slopeL = Math.hypot(HW + 0.45, rise + 0.3), ang = Math.atan2(rise + 0.3, HW + 0.45);
-  const z0 = -HL - 0.35, z1 = 0.25, len = z1 - z0;
+  const z0 = -HL - 0.35, z1 = TL ? HL + 0.35 : 0.25, len = z1 - z0;
   const roofLayers = [[0.06, '#d9b98a', 0.8, 0], [0.2, '#efc94c', 0.95, 0], [0.03, '#2d3136', 0.6, 0], [0.05, '#56606b', 0.42, 0.45]];
   for (const s of [-1, 1]) {
     const slope = new THREE.Group(); slope.position.set(0, top + rise + 0.05, (z0 + z1) / 2); slope.rotation.z = s * ang; root.add(slope);
     let off = 0; roofLayers.forEach(([th, col, ro, me], i) => { const r = rbox(slopeL, th, len - i * 0.06 * 0, mat(col, ro, me), 0.015, 2); r.position.set(-s * slopeL / 2, off + th / 2, 0); slope.add(r); off += th; });
     for (let i = 0; i < 16; i++) { const rib = rbox(slopeL, 0.04, 0.035, mat('#6a747f', 0.35, 0.5), 0.012); rib.position.set(-s * slopeL / 2, off + 0.02, -len / 2 + 0.15 + i * (len - 0.3) / 15); slope.add(rib); }
     if (s === 1) { // camera-facing slope (+x? no: s=1 slope goes down to -x) : solar panels
-      for (let r = 0; r < 2; r++) for (let c = 0; c < 4; c++) { const p = solarPanel(1.3, 0.95); p.position.set(-0.9 - r * 1.4, off + 0.12, -len / 2 + 0.55 + c * 1.02); slope.add(p); }
+      for (let r = 0; r < 2; r++) for (let c = 0; c < Math.min(7, Math.floor((len - 0.6) / 1.02)); c++) { const p = solarPanel(1.3, 0.95); p.position.set(-0.9 - r * 1.4, off + 0.12, -len / 2 + 0.55 + c * 1.02); slope.add(p); }
     }
-    shadowed(slope);
+    shadowed(slope); pieces.push(slope);
   }
   // ridge cap
-  root.add(at(rbox(0.3, 0.12, len, mat('#2f343a', 0.4, 0.5), 0.04), 0, top + rise + 0.4, (z0 + z1) / 2));
+  const ridge = at(rbox(0.3, 0.12, len, mat('#2f343a', 0.4, 0.5), 0.04), 0, top + rise + 0.4, (z0 + z1) / 2); root.add(ridge); pieces.push(ridge);
   const studM = mat('#d9b27c', 0.8); const part = new THREE.Group();
   for (let z = -2.6; z <= 0.01; z += 0.43) part.add(at(rbox(0.1, WH, 0.06, studM, 0.015), 0, WH / 2, z));
   part.add(at(rbox(0.12, 0.08, 2.75, studM, 0.02), 0, 0.04, -1.3)); part.add(at(rbox(0.12, 0.08, 2.75, studM, 0.02), 0, WH - 0.04, -1.3));
@@ -92,7 +98,7 @@ export function build2025() {
   ins.position.set(1.6, FLOOR, -2.8); ins.rotation.y = 0.3; root.add(shadowed(ins));
   // crane (front-right), lifts the next left panel
   const cr = crane(); cr.position.set(5.4, 0, 5.6); cr.rotation.y = 0.88; root.add(cr);
-  const hanging = panel(2.0, WH, [{ x0: 0.5, x1: 1.5, y0: 0.9, y1: 2.2 }]); root.add(hanging);
+  const hanging = panel(2.0, WH, [{ x0: 0.5, x1: 1.5, y0: 0.9, y1: 2.2 }]); root.add(hanging); hanging.visible = !TL;
   const slings = new THREE.Group(); root.add(slings);
   // excavator digging at back-right + dirt pile + trench
   const ex = excavator(); ex.position.set(6.6, 0, -6.4); ex.rotation.y = 2.0; root.add(ex);
@@ -118,14 +124,18 @@ export function build2025() {
   const vest = { shirt: '#3d4b5c', pants: '#2c3440', vest: '#ff7a1a', hat: '#ffffff' };
   const W = []; const mk = (o, x, y, z, ry) => { const w = worker(o); w.position.set(x, y, z); w.rotation.y = ry; root.add(w); W.push(w); return w; };
   const v1 = mk({ ...vest, skin: 0 }, 1.6, FLOOR, 2.0, 1.3);                       // guiding panel inside
-  const v2 = mk({ ...vest, hat: '#ffd23f', vest: '#c8f02a', skin: 2 }, 1.4, FLOOR, 4.6, 0.6); // tag line outside
+  const v2 = mk({ ...vest, hat: '#ffd23f', vest: '#c8f02a', skin: 2 }, TL ? -4.6 : 1.4, TL ? 0 : FLOOR, TL ? 5.2 : 4.6, 0.6); // tag line outside
   const v3 = mk({ ...vest, skin: 1, hat: '#ffd23f' }, 2.6, 0, 7.6, -0.7);                 // signaller near crane
   const v4 = mk({ ...vest, skin: 3, vest: '#c8f02a' }, -0.2, FLOOR, 0.2, 1.9);         // inside, screwing
   const tag = new THREE.Group(); root.add(tag);
+  const finals = pieces.map(p => p.position.clone());
+  const box3 = new THREE.Box3();
   return {
+    pieces,
     root,
-    update(t) {
+    update(t, o = {}) {
       const s = Math.sin(t * 2.0);
+      if (TL) return this.updateTL(t, o.progress ?? 1, s);
       // crane: aim at the left front panel spot, hang the panel 1.4 m above it, slowly swinging
       const target = new THREE.Vector3(HW - T / 2, 0, 3.0);
       cr.updateMatrixWorld(true); const piv = cr.userData.turret.getWorldPosition(new THREE.Vector3());
@@ -140,16 +150,35 @@ export function build2025() {
       hanging.updateMatrixWorld(true);
       const top1 = new THREE.Vector3(0.3, WH, 0.17).applyMatrix4(hanging.matrixWorld), top2 = new THREE.Vector3(1.7, WH, 0.17).applyMatrix4(hanging.matrixWorld);
       const hookP = new THREE.Vector3((top1.x + top2.x) / 2, top1.y + 1.2, (top1.z + top2.z) / 2);
-      slings.clear();
+      clearDispose(slings);
       slings.add(hookLine([tip.x, tip.y - 0.2, tip.z], [hookP.x, hookP.y, hookP.z]));
       slings.add(shadowed(rod(hookP.toArray(), top1.toArray(), 0.018, mat('#ff8a1e', 0.6), 6)));
       slings.add(shadowed(rod(hookP.toArray(), top2.toArray(), 0.018, mat('#ff8a1e', 0.6), 6)));
       const low = new THREE.Vector3(2.0, 0.3, 0.17).applyMatrix4(hanging.matrixWorld);
-      tag.clear(); tag.add(shadowed(rod(low.toArray(), [v2.position.x, v2.position.y + 1.45, v2.position.z], 0.012, mat('#f4e04d', 0.7), 6)));
+      clearDispose(tag); tag.add(shadowed(rod(low.toArray(), [v2.position.x, v2.position.y + 1.45, v2.position.z], 0.012, mat('#f4e04d', 0.7), 6)));
       v1.pose({ armL: [-2.4, 0.25], armR: [-2.2, -0.35], look: 0.45 });
       v2.pose({ armR: [-1.3, -0.1], armL: [-1.1, 0.2], bend: -0.1, look: 0.4, legL: 0.3, legR: -0.25 });
       v3.pose({ armR: [-2.9, -0.2], armL: [-0.2, 0.25], look: 0.35 + 0.05 * s });
       v4.pose({ armR: [-1.4 + 0.15 * s, -0.1], armL: [-1.2, 0.2], look: 0.1 });
+      ex.pose(0.25 * Math.sin(t * 0.5), 0.45 + 0.1 * Math.sin(t * 0.8), -1.6 + 0.2 * Math.sin(t * 0.8 + 1), -0.9 + 0.3 * Math.sin(t * 0.8 + 2));
+    },
+    updateTL(t, prog, s) {
+      const n = pieces.length; let cur = null;
+      pieces.forEach((p, i) => { const u = prog * n - i; const f = finals[i];
+        if (u <= 0) { p.visible = false; return; }
+        p.visible = true; const e = u >= 1 ? 1 : 1 - Math.pow(1 - u, 3);
+        p.position.set(f.x, f.y + 3.2 * (1 - e), f.z); if (u < 1) cur = p; });
+      clearDispose(slings); clearDispose(tag);
+      cr.updateMatrixWorld(true); const piv = cr.userData.turret.getWorldPosition(new THREE.Vector3());
+      let target = new THREE.Vector3(0, 6, 0);
+      if (cur) { root.updateMatrixWorld(true); box3.setFromObject(cur); target = box3.getCenter(new THREE.Vector3()); target.y = box3.max.y; }
+      const swing = Math.atan2(-(target.z - piv.z), target.x - piv.x) - cr.rotation.y;
+      const dist = Math.hypot(target.x - piv.x, target.z - piv.z); let best = 0.6, bd = 1e9;
+      for (let e = 0.3; e < 1.3; e += 0.01) { const tp = cr.pose(swing, e, 0.6); const d = Math.abs(Math.hypot(tp.x - piv.x, tp.z - piv.z) - dist); if (d < bd) { bd = d; best = e; } }
+      const tip = cr.pose(swing, best, 0.6);
+      if (cur && tip.y > target.y + 0.6) slings.add(hookLine([tip.x, tip.y - 0.2, tip.z], [target.x, target.y + 0.35, target.z]));
+      v1.pose({ armL: [-2.4, 0.25], armR: [-2.2, -0.35], look: 0.45 }); v2.pose({ armR: [-2.6, -0.1], armL: [-0.4, 0.2], look: 0.4 });
+      v3.pose({ armR: [-2.9, -0.2], armL: [-0.2, 0.25], look: 0.35 + 0.05 * s }); v4.pose({ armR: [-1.4 + 0.15 * s, -0.1], armL: [-1.2, 0.2], look: 0.1 });
       ex.pose(0.25 * Math.sin(t * 0.5), 0.45 + 0.1 * Math.sin(t * 0.8), -1.6 + 0.2 * Math.sin(t * 0.8 + 1), -0.9 + 0.3 * Math.sin(t * 0.8 + 2));
     }
   };

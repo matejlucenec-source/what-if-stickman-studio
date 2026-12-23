@@ -153,7 +153,17 @@ export function detailBrick() {
   // spirit level lying on the laid part
   const lv = spiritLevel(0.6); lv.position.set(-0.36, topOf(nC) + 0.028, 0.01); lv.rotation.y = 0.04; root.add(lv);
   // plumb bob on a string at the corner
-  const pb = plumbBob(); pb.position.set(-0.2, 0.43, 0.16); root.add(pb); root.add(rod([-0.2, 0.456, 0.16], [-0.2, 2.5, 0.16], 0.0007, M({ color: '#f2eee2', roughness: 1 }), 6));
+  const pivot = new THREE.Group(); pivot.position.set(-0.2, 2.5, 0.13); root.add(pivot);
+  const pb = plumbBob(); pb.position.set(0, -2.07, 0); pivot.add(pb); pivot.add(rod([0, -2.044, 0], [0, 0, 0], 0.0008, M({ color: '#f2eee2', roughness: 1 }), 6));
+  // mason's line along the next course, between two line blocks
+  const lineY = (nC + 1) * mod + 0.002, lineZ = brickD / 2 + 0.004;
+  root.add(rod([-1.15, lineY, lineZ], [1.35, lineY, lineZ], 0.0009, M({ color: '#ffd23a', roughness: 0.6, emissive: '#4a3a00', emissiveIntensity: 0.3 }), 6));
+  for (const x of [-1.15, 1.35]) root.add(at(box(0.05, 0.04, 0.03, texMat(woodMaps([190, 140, 85], [1, 1], 6)), 0.005), x, lineY, lineZ + 0.012));
+  // brick held by a gloved hand (for the 'set' action) + mortar squeezing out under it
+  const brickHand = new THREE.Group(); const hb = new THREE.Mesh(brickGeo, mats[3]); hb.castShadow = hb.receiveShadow = true; brickHand.add(hb);
+  const bh = glove('#8a6a4a', '#6b4f36', '#3b4b63', [-0.3, 0.75, 0.55]); bh.position.set(0.0, 0.05, 0.03); brickHand.add(bh); root.add(brickHand);
+  const setX = 0.125, setY = nC * mod + J + (mod - J) / 2;
+  const squeeze = []; for (let i = 0; i < 7; i++) { const sq = blob(0.012, bedM, 40 + i, 0.35, 2); sq.position.set(setX - 0.12 + i * 0.04, nC * mod + 0.006, brickD / 2 + 0.004); root.add(sq); squeeze.push(sq); }
   // behind: plank with mortar tub + brick stack (out of focus)
   const plank = box(2.6, 0.04, 0.3, texMat(woodMaps([200, 160, 110], [4, 1], 2, true)), 0.005); plank.position.set(0.2, 0.62, -0.45); root.add(plank);
   const tub = new THREE.Group(); tub.add(box(0.6, 0.22, 0.4, M({ color: '#26292d', roughness: 0.55 }), 0.03)); const ms = box(0.54, 0.02, 0.34, texMat(mortarMaps([170, 162, 148], [2, 2]), { roughness: 0.8 }, 2), 0.01); ms.position.y = 0.1; tub.add(ms);
@@ -163,6 +173,7 @@ export function detailBrick() {
   background(root, R, { gy: -1.25, ground: '#6f7d4a' });
   return { root, cam: { pos: [0.5, 1.12, 1.08], look: [0.0, 0.6, 0.0], fov: 50 }, focusAt: [0.12, 0.7, 0.02], aperture: 0.06, maxblur: 0.03,
     sun: ['#ffd2a0', 3.4, [-1.5, 2.6, 1.6]], shadow: 1.6, hemi: ['#ffe8cc', '#6d5a46', 0.8], env: 0.6, bg: ['#f3caa0', '#cfa27c'], ao: [0.06, 2.0],
+    h: { tg, brickHand, squeeze, pivot, setX, setY, topY: topOf(nC - 1) },
     title: 'MURIVO 1975', sub: 'tehla po tehle, malta lyžicou', acc: '#ffb347',
     labels: [{ text: 'murárska lyžica', pos: [0.1, 0.71, 0.03], dx: 160, dy: -250 }, { text: 'čerstvá malta', pos: [0.05, 0.665, 0.06], dx: 60, dy: 260 }, { text: 'vodováha', pos: [-0.3, 0.745, 0.03], dx: -60, dy: -200 }, { text: 'olovnica', pos: [-0.2, 0.42, 0.16], dx: -150, dy: 160 }],
     update() {} };
@@ -189,12 +200,14 @@ export function detailFoundation() {
   for (let a = -1.6; a < fx; a += 0.6) for (let b = -1.6; b < fz; b += 0.6) { const c = new THREE.Group(); for (const s of [-1, 1]) c.add(rod([s * 0.08, 0.16, 0], [s * 0.04, 0.29, 0], 0.005, rebarM, 6)); c.position.set(a + 0.07, 0, b + 0.07); root.add(c); }
   // poured concrete heightfield: full height on the left, front flowing to the right
   const geo = new THREE.PlaneGeometry(fx + 2.3, fz + 2.3, 260, 260); geo.rotateX(-Math.PI / 2); geo.translate((fx - 2.3) / 2, 0, (fz - 2.3) / 2); const p = geo.attributes.position;
-  const front = z => -0.05 + 0.12 * Math.sin(z * 2.7 + 1) + 0.05 * Math.sin(z * 7.3);
-  for (let i = 0; i < p.count; i++) { const x = p.getX(i), z = p.getZ(i); const d = x - front(z); const s = 1 / (1 + Math.exp(d / 0.07));
-    let y = 0.06 + (H - 0.06) * s - 0.003 + 0.004 * Math.sin(x * 23 + z * 17) * s;
-    const hx = 0.32, hz = 0.18; const hd = Math.hypot(x - hx, z - hz); y = Math.max(y, 0.06 + 0.2 * Math.exp(-Math.pow(hd / 0.32, 2)) * (0.95 + 0.05 * Math.sin(x * 19 + z * 13)));
-    p.setY(i, y); }
-  geo.computeVertexNormals();
+  const X0 = new Float32Array(p.count), Z0 = new Float32Array(p.count); for (let i = 0; i < p.count; i++) { X0[i] = p.getX(i); Z0[i] = p.getZ(i); }
+  const setFront = (off = 0, heap = 1) => { const front = z => -0.05 + off + 0.12 * Math.sin(z * 2.7 + 1) + 0.05 * Math.sin(z * 7.3);
+    for (let i = 0; i < p.count; i++) { const x = X0[i], z = Z0[i]; const d = x - front(z); const s = 1 / (1 + Math.exp(d / 0.07));
+      let y = 0.06 + (H - 0.06) * s - 0.003 + 0.004 * Math.sin(x * 23 + z * 17) * s;
+      const hx = 0.32, hz = 0.18; const hd = Math.hypot(x - hx, z - hz); y = Math.max(y, 0.06 + 0.2 * heap * Math.exp(-Math.pow(hd / 0.32, 2)) * (0.95 + 0.05 * Math.sin(x * 19 + z * 13)));
+      p.setY(i, y); }
+    p.needsUpdate = true; geo.computeVertexNormals(); geo.computeBoundingSphere(); };
+  setFront(0, 1);
   const wet = new THREE.MeshPhysicalMaterial({ color: '#7e7c77', roughness: 0.4, clearcoat: 0.65, clearcoatRoughness: 0.18, bumpMap: concreteMaps([140, 140, 140], [8, 8], false).bump, bumpScale: 0.3, map: concreteMaps([150, 148, 142], [3, 3], false).map });
   const conc = new THREE.Mesh(geo, wet); conc.receiveShadow = true; conc.castShadow = true; root.add(conc);
   // pump hose + concrete stream
@@ -207,11 +220,12 @@ export function detailFoundation() {
   stream.position.set(0.32, 0.52, 0.18); root.add(stream);
   // vibrator poker + its hose, held by a gloved hand
   const pk = cyl(0.024, 0.024, 0.42, steel(0.3), 20); pk.position.set(-0.55, 0.4, 0.45); pk.rotation.set(0.0, 0, 0.35); root.add(pk);
-  for (let i = 1; i < 4; i++) { const r = new THREE.Mesh(new THREE.TorusGeometry(0.04 + i * 0.045, 0.004, 6, 48), wet); r.rotation.x = Math.PI / 2; r.position.set(-0.53, H + 0.0, 0.45); root.add(r); }
+  const rings = []; for (let i = 1; i < 4; i++) { const r = new THREE.Mesh(new THREE.TorusGeometry(0.045, 0.004, 6, 48), wet); r.rotation.x = Math.PI / 2; r.position.set(-0.53, H + 0.0, 0.45); r.scale.setScalar(i); root.add(r); rings.push(r); }
   root.add(tube([[-0.63, 0.6, 0.45], [-0.75, 0.9, 0.6], [-0.7, 1.2, 0.85], [-0.4, 1.35, 1.25], [0.2, 1.3, 1.9]], 0.022, rubber));
   const gh = glove('#ff8a1e', '#2a2d31', '#3d4b5c', [0.3, 0.5, 0.8]); gh.position.set(-0.71, 1.17, 0.83); gh.rotation.set(0, 0.6, 1.1); root.add(gh);
   return { root, cam: { pos: [2.5, 2.1, 2.55], look: [0.1, 0.1, 0.25], fov: 44 }, focusAt: [0.3, 0.3, 0.3], aperture: 0.01, maxblur: 0.01,
     sun: ['#fff4e6', 3.4, [-2, 5, 3]], shadow: 3.0, nb: 0.03, hemi: ['#dceaff', '#7d7466', 0.9], env: 0.7, bg: ['#bfe1fb', '#e8f4fc'], ao: [0.15, 2.0],
+    h: { setFront, rings, stream },
     title: 'ZÁKLADOVÁ DOSKA', sub: 'dnes: doska na izolácii XPS', acc: '#5fd3ff',
     note: 'v roku 1975: pásy kopané ručne, betón z miešačky',
     labels: [{ text: 'hadica čerpadla', pos: [0.2, 1.3, -0.05], dx: 120, dy: -90 }, { text: 'čerstvý betón', pos: [-0.7, 0.35, -0.1], dx: 120, dy: 130 }, { text: 'ponorný vibrátor', pos: [-0.6, 0.48, 0.45], dx: -150, dy: 140 },
@@ -241,16 +255,15 @@ export function detailTools() {
   // 2025
   const ll = laserLevel(); ll.position.set(0.42, Y, -0.6); root.add(ll);
   const green = M({ color: '#4dff6a', emissive: '#3dff5a', emissiveIntensity: 6, toneMapped: false });
-  root.add(at(new THREE.Mesh(new THREE.BoxGeometry(0.004, 0.001, 1.35), green), 0.42, Y + 0.0015, 0.1));
-  root.add(at(new THREE.Mesh(new THREE.BoxGeometry(6, 0.004, 0.001), green), 0, 0.32, -0.948));
-  root.add(at(new THREE.Mesh(new THREE.BoxGeometry(0.004, 0.32, 0.001), green), 0.42, 0.16, -0.948));
+  const lines = [at(new THREE.Mesh(new THREE.BoxGeometry(0.004, 0.001, 1.35), green), 0.42, Y + 0.0015, 0.1), at(new THREE.Mesh(new THREE.BoxGeometry(6, 0.004, 0.001), green), 0, 0.32, -0.948), at(new THREE.Mesh(new THREE.BoxGeometry(0.004, 0.32, 0.001), green), 0.42, 0.16, -0.948)];
+  lines.forEach(l => root.add(l));
   const dr = drill(); dr.scale.setScalar(0.8); dr.rotation.x = -Math.PI / 2; dr.position.set(0.28, Y + 0.03, -0.15); dr.rotation.z = 0.3; root.add(dr);
   const ng = nailGun(); ng.scale.setScalar(0.8); ng.rotation.x = Math.PI / 2; ng.position.set(0.3, Y + 0.03, 0.28); ng.rotation.z = 0.35; root.add(ng);
   const dm = distanceMeter(); dm.position.set(0.22, Y + 0.013, 0.62); dm.rotation.y = 0.4; root.add(dm);
   const red = M({ color: '#ff3030', emissive: '#ff2020', emissiveIntensity: 4, toneMapped: false });
   return { root, cam: { pos: [0, 2.05, 1.25], look: [0, 0.0, -0.08], fov: 46 }, focusAt: [0, 0.02, 0.0], aperture: 0.004, maxblur: 0.006, bloom: true,
     sun: ['#fff2e0', 2.2, [-1.2, 2.5, 1.2]], shadow: 1.2, hemi: ['#f0f0ff', '#5a5048', 0.6], env: 0.6, bg: ['#2b3036', '#1d2126'], ao: [0.05, 1.8],
-    title: '', sub: '', heads: [['1975', '#ffb347', 270], ['2025', '#5fd3ff', 810]],
+    h: { lines }, title: '', sub: '', heads: [['1975', '#ffb347', 270], ['2025', '#5fd3ff', 810]],
     labels: [{ text: 'lyžica', pos: [-0.18, 0.01, -0.3], dx: 60, dy: -120 }, { text: 'vodováha', pos: [-0.47, 0.03, -0.1], dx: 40, dy: -70 }, { text: 'olovnica', pos: [-0.2, 0.02, -0.15], dx: 40, dy: 70 },
       { text: 'šnúra', pos: [-0.43, 0.05, 0.15], dx: 70, dy: 60 }, { text: 'kladivo', pos: [-0.3, 0.03, 0.4], dx: 40, dy: 90 }, { text: 'skladací meter', pos: [-0.45, 0.01, 0.72], dx: 60, dy: 110 },
       { text: 'krížový laser', pos: [0.42, 0.33, -0.6], dx: -220, dy: 60 }, { text: 'aku vŕtačka', pos: [0.3, 0.06, -0.1], dx: 60, dy: 80 }, { text: 'klincovačka', pos: [0.3, 0.06, 0.28], dx: 40, dy: 120 }, { text: 'laserový diaľkomer', pos: [0.22, 0.03, 0.62], dx: 20, dy: 120 }],
@@ -269,33 +282,34 @@ export function detailPanel() {
   for (const z of [-1.6, 0.0]) { root.add(at(cyl(0.008, 0.008, 0.1, steel(0.3), 12), 0.16, 0.08, z)); const n = cyl(0.016, 0.016, 0.012, steel(0.3), 6); n.position.set(0.16, 0.07, z); root.add(n); }
   // panel: inner face x=0 ... outer x=0.4025, z from -1.6 to 0.6, bottom y0
   const y0 = 0.16, Hh = 2.5, z0 = -1.6, z1 = 0.6, L = z1 - z0, zc = (z0 + z1) / 2;
-  const P = new THREE.Group(); root.add(P);
-  const layer = (x0, th, m, inset = 0) => { const b = box(th, Hh, L - inset, m, 0.0015, 1); b.geometry = new THREE.BoxGeometry(th, Hh, L - inset); b.position.set(x0 + th / 2, y0 + Hh / 2, zc - inset / 2); b.castShadow = b.receiveShadow = true; P.add(b); return b; };
+  const lift = new THREE.Group(); root.add(lift); const P = new THREE.Group(); lift.add(P); const HL = {}; const reg = (k, m) => { (HL[k] = HL[k] || []).push(m); return m; };
+  const layer = (x0, th, m, inset = 0, key = null) => { const b = box(th, Hh, L - inset, m.clone(), 0.0015, 1); if (key) reg(key, b); b.geometry = new THREE.BoxGeometry(th, Hh, L - inset); b.position.set(x0 + th / 2, y0 + Hh / 2, zc - inset / 2); b.castShadow = b.receiveShadow = true; P.add(b); return b; };
   const gyp = M({ color: '#e9e7e2', roughness: 0.9 }); const osbM = texMat(flakeMaps([2, 6]), { roughness: 0.8 }, 0.6);
-  let x = 0; layer(x, 0.0125, gyp); x += 0.0125;
+  let x = 0; layer(x, 0.0125, gyp, 0, 'gyp'); x += 0.0125;
   const instX = x; x += 0.05;                     // installation gap with battens
-  for (let y = y0 + 0.05; y < y0 + Hh; y += 0.4) { const b = box(0.05, 0.05, L, timber, 0.002); b.position.set(instX + 0.025, y, zc); P.add(b); }
-  layer(x, 0.015, osbM); x += 0.015;
-  const studX = x; layer(x, 0.16, texMat(woolMaps([2, 6]), { roughness: 1 }, 0.4), 0.0); x += 0.16;
-  for (const yy of [y0 + 0.03, y0 + Hh - 0.03]) { const b = box(0.16, 0.06, L + 0.002, timber, 0.002); b.position.set(studX + 0.08, yy, zc); P.add(b); }
+  for (let y = y0 + 0.05; y < y0 + Hh; y += 0.4) { const b = box(0.05, 0.05, L, timber.clone(), 0.002); b.position.set(instX + 0.025, y, zc); P.add(b); reg('inst', b); }
+  layer(x, 0.015, osbM, 0, 'osb2'); x += 0.015;
+  const studX = x; layer(x, 0.16, texMat(woolMaps([2, 6]), { roughness: 1 }, 0.4), 0.0, 'wool'); x += 0.16;
+  for (const yy of [y0 + 0.03, y0 + Hh - 0.03]) { const b = box(0.16, 0.06, L + 0.002, timber.clone(), 0.002); b.position.set(studX + 0.08, yy, zc); P.add(b); reg('wool', b); }
   for (let z = z1 - 0.15; z > z0; z -= 0.625) { const b = box(0.162, Hh - 0.12, 0.06, timber, 0.002); b.position.set(studX + 0.08, y0 + Hh / 2, z); P.add(b); }
-  layer(x, 0.015, osbM); x += 0.015;
-  layer(x, 0.14, texMat(beadMaps([3, 8], '#a3a8ad'), { roughness: 0.85 }, 0.8)); x += 0.14;
-  layer(x, 0.01, M({ color: '#fbfaf6', roughness: 0.7, bumpMap: mortarMaps([200, 200, 200], [4, 8]).bump, bumpScale: 0.5 })); x += 0.01;
+  layer(x, 0.015, osbM, 0, 'osb1'); x += 0.015;
+  layer(x, 0.14, texMat(beadMaps([3, 8], '#a3a8ad'), { roughness: 0.85 }, 0.8), 0, 'eps'); x += 0.14;
+  layer(x, 0.01, M({ color: '#fbfaf6', roughness: 0.7, bumpMap: mortarMaps([200, 200, 200], [4, 8]).bump, bumpScale: 0.5 }), 0, 'render'); x += 0.01;
   P.position.set(0, 0, 0); P.traverse(c => { if (c.isMesh) c.castShadow = c.receiveShadow = true; });
   // lifting loops + slings + hook
   const strapM = M({ color: '#ff8a1e', roughness: 0.8 }); const top = y0 + Hh; const hook = [0.2, 3.4, -0.2];
-  for (const z of [-0.6, 0.25]) { root.add(tube([[0.2, top, z], [0.2, top + 0.08, z], hook], 0.012, strapM, 20)); root.add(at(box(0.06, 0.03, 0.05, steel(0.3), 0.005), 0.2, top + 0.01, z)); }
+  for (const z of [-0.6, 0.25]) { lift.add(tube([[0.2, top, z], [0.2, top + 0.08, z], hook], 0.012, strapM, 20)); lift.add(at(box(0.06, 0.03, 0.05, steel(0.3), 0.005), 0.2, top + 0.01, z)); }
   const hk = new THREE.Group(); hk.add(at(box(0.18, 0.28, 0.1, M({ color: '#f2c41b', roughness: 0.4 }), 0.03), 0, 0.2, 0)); const h = new THREE.Mesh(new THREE.TorusGeometry(0.06, 0.018, 10, 24, Math.PI * 1.5), steel(0.35)); h.rotation.z = Math.PI * 0.75; hk.add(h);
-  hk.add(at(cyl(0.012, 0.012, 3, M({ color: '#2a2a2a', metalness: 0.6, roughness: 0.4 }), 8), 0, 1.8, 0)); hk.position.set(...hook); root.add(shadowed(hk));
+  hk.add(at(cyl(0.012, 0.012, 3, M({ color: '#2a2a2a', metalness: 0.6, roughness: 0.4 }), 8), 0, 1.8, 0)); hk.position.set(...hook); lift.add(shadowed(hk));
   // gloved hand + sleeve guiding the panel edge
-  const gl = glove('#5c6168', '#ff7a1a', '#ff7a1a', [0.55, -0.55, 0.65]); gl.position.set(0.45, 1.75, 0.5); gl.rotation.set(0, 0, 0); root.add(gl);
+  const gl = glove('#5c6168', '#ff7a1a', '#ff7a1a', [0.55, -0.55, 0.65]); gl.position.set(0.45, 1.75, 0.5); gl.rotation.set(0, 0, 0); lift.add(gl);
   background(root, R, { gy: -0.25, ground: '#9aa86a', far: true });
   const lx = (a, b) => (a + b) / 2;
   const lab = [['sadrokartón', 0.006], ['inštalačná medzera', instX + 0.025], ['OSB doska', studX - 0.007], ['rám + minerálna vata', studX + 0.08], ['OSB doska', studX + 0.167], ['polystyrén EPS', studX + 0.245], ['omietka', 0.3975]];
   const labels = lab.map(([t, xx], i) => ({ text: t, pos: [xx, 0.95, z1 + 0.001], dx: (i < 3 ? -1 : 1) * 1, dy: 0, stack: i }));
   return { root, cam: { pos: [0.9, 1.1, 3.6], look: [0.2, 1.8, 0.3], fov: 66 }, focusAt: [0.2, 1.0, 0.6], aperture: 0.012, maxblur: 0.02,
     sun: ['#fff4e6', 3.4, [2.5, 5, 3]], shadow: 3.5, hemi: ['#dceaff', '#7d7466', 0.9], env: 0.6, bg: ['#a9d4f5', '#e6f2fb'], ao: [0.08, 1.8],
+    h: { lift, HL, order: ['render', 'eps', 'osb1', 'wool', 'osb2', 'inst', 'gyp'], gl },
     title: 'PANEL V REZE', sub: '', acc: '#5fd3ff', labels, stackLabels: true,
     update() {} };
 }

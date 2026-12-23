@@ -126,7 +126,7 @@ export function build1975() {
   root.add(at(pile(1.5, 1.0, '#d8b880', 4), -7.6, 0, 1.6));
   root.add(at(pile(0.9, 0.55, '#8d8a83', 9), -7.4, 0, 4.7));
   const wb = wheelbarrow('#9b958a', '#3f6e8c'); wb.position.set(-2.6, 0, 6.9); wb.rotation.y = -2.26; root.add(wb);
-  for (const [x, z, ry] of [[4.9, 5.6, 0.1], [6.3, 5.4, -0.15], [5.4, 3.9, 0.05], [6.6, 2.2, 0.3]]) { const p = pallet('bricks', '#b4532e', Math.floor(x * 10)); p.position.set(x, 0, z); p.rotation.y = ry; root.add(p); }
+  const pals = []; for (const [x, z, ry] of [[4.9, 5.6, 0.1], [6.3, 5.4, -0.15], [5.4, 3.9, 0.05], [6.6, 2.2, 0.3]]) { const p = pallet('bricks', '#b4532e', Math.floor(x * 10)); p.position.set(x, 0, z); p.rotation.y = ry; root.add(p); pals.push(p); }
   const tk = truck('retro'); tk.position.set(-0.2, 0, 9.0); tk.rotation.y = -2.75; root.add(tk);
   for (const x of [-1.6, 0.1]) { const p = pallet('bricks', '#b4532e', 99 + x); p.position.set(x, 0.92, 0); p.scale.setScalar(0.9); tk.add(p); }
   // timber stack
@@ -150,8 +150,19 @@ export function build1975() {
   const trowel = rbox(0.14, 0.02, 0.22, mat('#9aa0a6', 0.3, 0.8), 0.01); trowel.position.set(0, -0.5, 0.08); w2.userData.arms[1].add(trowel);
   const rope = new THREE.Group(); root.add(rope);
   return {
-    root, bricks: 0,
-    update(t) {
+    root, bricks: 0, pals, workers: () => [w1, w2, w3, w4, w5, w6],
+    update(t, o = {}) {
+      const idle = o.mode === 'idle';
+      for (const p of pals) p.traverse(c => { if (c.isInstancedMesh) c.visible = !idle; });
+      for (const tk2 of [tk]) tk2.visible = !idle;
+      if (idle) {
+        const b = 0.02 * Math.sin(t * 1.3);
+        w1.pose({ armL: [0.1, 0.1], armR: [0.1, -0.1], look: 0.25 + b, turn: 0.4 }); w2.pose({ armL: [-0.4, 0.6], armR: [-0.4, -0.6], crouch: 0.0, look: 0.2 });
+        w3.pose({ armL: [-0.2, 0.5], armR: [-0.2, -0.5], look: 0.2 + b }); w4.pose({ armL: [0.05, 0.1], armR: [-0.3, -0.2], bend: 0.05, look: 0.3 });
+        w5.pose({ armL: [0, 0.1], armR: [0, -0.1], look: 0.2 }); w6.pose({ armL: [-0.5, 0.7], armR: [-0.5, -0.7], look: 0.15 + b });
+        lifting.position.set(0, TOP + 0.45, 0.85); lifting.rotation.set(-0.14, 0, 0.03);
+        return;
+      }
       const s = Math.sin(t * 2.2), c = Math.cos(t * 1.7);
       w1.pose({ armR: [-1.1 + 0.25 * s, 0.1], armL: [-0.7, -0.2], bend: 0.25 + 0.05 * s, look: -0.1 });
       w2.pose({ armR: [-1.2 + 0.2 * c, -0.1], armL: [-0.3, 0.3], bend: 0.45, crouch: 0.05, legL: 0.15, legR: -0.1 });
