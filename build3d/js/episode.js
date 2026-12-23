@@ -13,14 +13,16 @@ import { rbox, mat, canvasTex, cyl, at } from './util.js';
 const Q = new URLSearchParams(location.search);
 const SCALE = Number(Q.get('scale') || 1);
 const W = Math.round(1080 * SCALE), H = Math.round(1920 * SCALE);
+const SS = Number(Q.get('ss') || 1.5);                  // supersampling: render at SS x, downscale into the output canvas
+const RW = Math.round(W * SS), RH = Math.round(H * SS);
 const EP = await (await fetch(Q.get('ep'))).json();
 const SHOTS = EP.shots;
 
-const canvas = document.getElementById('gl'); canvas.width = W; canvas.height = H;
+const canvas = document.getElementById('gl'); canvas.width = RW; canvas.height = RH;
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, preserveDrawingBuffer: true });
-renderer.setPixelRatio(1); renderer.setSize(W, H, false);
+renderer.setPixelRatio(1); renderer.setSize(RW, RH, false);
 renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap;
-const out = document.getElementById('out'); out.width = W; out.height = H; const ctx = out.getContext('2d');
+const out = document.getElementById('out'); out.width = W; out.height = H; const ctx = out.getContext('2d'); ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
 const pmrem = new THREE.PMREMGenerator(renderer); const envTex = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
 
 const ease = x => x <= 0 ? 0 : x >= 1 ? 1 : 0.5 - 0.5 * Math.cos(Math.PI * x);
@@ -63,18 +65,18 @@ const sets = {};
 function getSet(name) {
   if (sets[name]) return sets[name];
   const scene = new THREE.Scene(); scene.environment = envTex;
-  const camera = new THREE.PerspectiveCamera(30, W / H, 0.01, 300);
+  const camera = new THREE.PerspectiveCamera(30, W / H, SITE[name] ? 0.5 : 0.02, SITE[name] ? 300 : 120);   // sane near plane: no z-fighting stripes
   let S;
   if (SITE[name]) {
     const C = SITE[name]; const world = C.build(); scene.add(world.root); scene.background = gradientBg(...C.bg); scene.environmentIntensity = C.env;
-    lights(scene, C.sun, C.hemi, 16, 0.025);
+    lights(scene, C.sun, C.hemi, 18, 0.03);
     let cal = null; if (name === 'site75') { cal = calendar(); cal.position.set(3.4, 0, 7.6); cal.rotation.y = -0.45; world.root.add(cal); }
-    const post = makePost(renderer, scene, camera, W, H, { tint: C.tint, vignette: 0.36, blur: 7 * SCALE, focusY: 0.5, band: 0.16 });
+    const post = makePost(renderer, scene, camera, RW, RH, { tint: C.tint, vignette: 0.28, blur: 7 * SCALE * SS, focusY: 0.5, band: 0.16 });
     S = { kind: 'site', scene, camera, post, world, cal, exposure: C.exposure };
   } else {
     const D = DETAIL[name](); scene.add(D.root); scene.background = gradientBg(...D.bg); scene.environmentIntensity = D.env;
     lights(scene, D.sun, D.hemi, D.shadow, D.nb ?? 0.012);
-    const post = makePost(renderer, scene, camera, W, H, { dof: { focus: 1, aperture: D.aperture, maxblur: D.maxblur }, bloom: D.bloom, aoRadius: D.ao[0], aoIntensity: D.ao[1], vignette: 0.3, tint: [1, 1, 1] });
+    const post = makePost(renderer, scene, camera, RW, RH, { dof: { focus: 1, aperture: D.aperture, maxblur: D.maxblur }, bloom: D.bloom, aoRadius: D.ao[0], aoIntensity: D.ao[1], vignette: 0.24, tint: [1, 1, 1] });
     S = { kind: 'detail', scene, camera, post, D, h: D.h || {}, exposure: 1.0 };
   }
   return sets[name] = S;
@@ -87,7 +89,7 @@ function setCamera(S, shot, t) {
   if (c0.target) {          // orbit camera (sites)
     const tg = lerpA(c0.target, c1.target, u), az = lerp(c0.az, c1.az, u) * Math.PI / 180, el = lerp(c0.el, c1.el, u) * Math.PI / 180, d = lerp(c0.dist, c1.dist, u);
     cam.position.set(tg[0] - Math.sin(az) * Math.cos(el) * d, tg[1] + Math.sin(el) * d, tg[2] + Math.cos(az) * Math.cos(el) * d); cam.lookAt(...tg);
-    const sy = lerp(c0.shiftY || 0, c1.shiftY || 0, u) * SCALE; if (sy) cam.setViewOffset(W, H, 0, sy, W, H); else cam.clearViewOffset();
+    const sy = lerp(c0.shiftY || 0, c1.shiftY || 0, u) * SCALE * SS; if (sy) cam.setViewOffset(RW, RH, 0, sy, RW, RH); else cam.clearViewOffset();
   } else { cam.position.set(...lerpA(c0.pos, c1.pos, u)); cam.lookAt(...lerpA(c0.look, c1.look, u)); cam.clearViewOffset(); }
   cam.updateProjectionMatrix(); cam.updateMatrixWorld(true);
   if (S.kind === 'detail') {
@@ -143,13 +145,13 @@ function renderSet(name, shot, t) {
 window.renderFrame = (t, fmt = 'image/jpeg', q = 0.93) => {
   const shot = SHOTS.find(s => t >= s.t0 && t < s.t1) || SHOTS[SHOTS.length - 1];
   if (shot.set === 'compare') {
-    const half = Math.round(H / 2), q4 = Math.round(H / 4);
+    const half = Math.round(H / 2), q4 = Math.round(RH / 4), rh = Math.round(RH / 2);
     for (const [k, nm] of [[0, 'site75'], [1, 'site25']]) {
       renderSet(nm, { ...shot, action: nm === 'site75' ? 'work' : 'done' }, t);
-      ctx.drawImage(canvas, 0, q4, W, half, 0, k * half, W, half);
+      ctx.drawImage(canvas, 0, q4, RW, rh, 0, k * half, W, half);
     }
     ctx.fillStyle = '#ffffff'; ctx.fillRect(0, half - Math.round(4 * SCALE), W, Math.round(8 * SCALE));
-  } else { renderSet(shot.set, shot, t); ctx.drawImage(canvas, 0, 0); }
+  } else { renderSet(shot.set, shot, t); ctx.drawImage(canvas, 0, 0, RW, RH, 0, 0, W, H); }
   return out.toDataURL(fmt, q);
 };
 window.ready = true;

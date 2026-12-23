@@ -1,4 +1,4 @@
-// Render the 3D frames of an episode (no captions): node render.js <episode.json> <framesdir> [--fps 30] [--from s] [--to s] [--scale 0.5] [--png]
+// Render the 3D frames of an episode (no captions): node render.js <episode.json> <framesdir> [--fps 30] [--from s] [--to s] [--scale 0.5] [--ss 1.5] [--png]
 // Frame k shows second k/fps and is written as <framesdir>/f_<k 5 digits>.jpg (or .png). Ranges can run in parallel on several machines.
 const { chromium } = require('playwright'); const http = require('http'); const fs = require('fs'); const path = require('path');
 const ROOT = __dirname; const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json' };
@@ -15,11 +15,11 @@ const args = process.argv.slice(2); const opt = (k, d) => { const i = args.index
   const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
   const page = await browser.newPage({ viewport: { width: Math.round(1080 * scale), height: Math.round(1920 * scale) } });
   page.on('pageerror', e => console.log('[pageerror]', e.message)); page.on('console', m => { if (m.type() === 'error') console.log('[page]', m.text()); });
-  await page.goto(`http://127.0.0.1:${srv.address().port}/episode.html?ep=/__episode.json&scale=${scale}`);
+  await page.goto(`http://127.0.0.1:${srv.address().port}/episode.html?ep=/__episode.json&scale=${scale}&ss=${opt('ss', 1.5)}`);
   await page.waitForFunction('window.ready === true', null, { timeout: 300000 }); await page.evaluate(() => document.fonts.ready);
   if (opt('times')) {                                  // stills: --times 1.0,7.9 -> t_1.0.jpg ...
-    for (const ts of opt('times').split(',')) { const t1 = Date.now(); const url = await page.evaluate(([t, f]) => window.renderFrame(t, f), [Number(ts), 'image/jpeg']);
-      fs.writeFileSync(path.join(dir, `t_${ts}.jpg`), Buffer.from(url.split(',')[1], 'base64')); console.log(`t=${ts} ${((Date.now() - t1) / 1000).toFixed(2)} s`); }
+    for (const ts of opt('times').split(',')) { const t1 = Date.now(); const url = await page.evaluate(([t, f]) => window.renderFrame(t, f), [Number(ts), 'image/png']);
+      fs.writeFileSync(path.join(dir, `t_${ts}.png`), Buffer.from(url.split(',')[1], 'base64')); console.log(`t=${ts} ${((Date.now() - t1) / 1000).toFixed(2)} s`); }
     await browser.close(); srv.close(); return;
   }
   const k0 = Math.round(from * fps), k1 = Math.min(Math.round(to * fps), Math.round((ep.video_seconds || 44) * fps));
@@ -27,7 +27,7 @@ const args = process.argv.slice(2); const opt = (k, d) => { const i = args.index
   for (let k = k0; k < k1; k++) {
     const file = path.join(dir, `f_${String(k).padStart(5, '0')}.${png ? 'png' : 'jpg'}`);
     if (fs.existsSync(file) && fs.statSync(file).size > 1000) continue;            // resume after a crash
-    const url = await page.evaluate(([t, f]) => window.renderFrame(t, f), [k / fps, png ? 'image/png' : 'image/jpeg']);
+    const url = await page.evaluate(([t, f]) => window.renderFrame(t, f, 0.98), [k / fps, png ? 'image/png' : 'image/jpeg']);
     fs.writeFileSync(file, Buffer.from(url.split(',')[1], 'base64')); n++;
     if (n % 25 === 0) console.log(`frame ${k}/${k1} (${((Date.now() - t0) / n / 1000).toFixed(2)} s/frame)`);
   }

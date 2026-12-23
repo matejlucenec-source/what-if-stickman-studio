@@ -24,7 +24,7 @@ const Grade = {
   float h(vec2 p){ return fract(sin(dot(p, vec2(12.9898,78.233)) + seed) * 43758.5453); }
   void main(){ vec4 c = texture2D(tDiffuse, vUv); vec2 q = vUv - 0.5; q.x *= 0.62;
     float v = 1.0 - strength * smoothstep(0.18, 0.62, length(q)); c.rgb *= v * tint;
-    c.rgb += (h(vUv * 1000.0) - 0.5) * 0.012; gl_FragColor = c; }`
+    gl_FragColor = c; }`
 };
 
 export function makePost(renderer, scene, camera, w, h, o = {}) {
@@ -32,7 +32,7 @@ export function makePost(renderer, scene, camera, w, h, o = {}) {
   let ao = null;
   if (o.ao !== false) {
     ao = new N8AOPass(scene, camera, w, h);
-    Object.assign(ao.configuration, { aoRadius: o.aoRadius ?? 1.2, distanceFalloff: 0.6, intensity: o.aoIntensity ?? 2.2, gammaCorrection: false, aoSamples: o.fast ? 8 : 16, denoiseSamples: o.fast ? 4 : 8, denoiseRadius: 10, halfRes: !!o.fast, color: new THREE.Color(o.aoColor ?? '#1a1410') });
+    Object.assign(ao.configuration, { aoRadius: o.aoRadius ?? 1.2, distanceFalloff: 0.6, intensity: o.aoIntensity ?? 2.2, gammaCorrection: false, aoSamples: o.fast ? 8 : (o.aoSamples ?? 32), denoiseSamples: o.fast ? 4 : 12, denoiseRadius: 10, halfRes: !!o.fast, color: new THREE.Color(o.aoColor ?? '#1a1410') });
     composer.addPass(ao);
   } else composer.addPass(new RenderPass(scene, camera));
   const t1 = new ShaderPass(TiltShift), t2 = new ShaderPass(TiltShift);

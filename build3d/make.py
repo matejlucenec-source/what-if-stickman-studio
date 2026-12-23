@@ -140,7 +140,7 @@ def render_lang(ep, lang, framesdir, outdir, preview, fps_r, fps_o):
 
     out = os.path.join(outdir, f'{slug}_{lang}.mp4')
     ff = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{ow}x{oh}', '-r', str(fps_o), '-i', '-',
-                           '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', wav, '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '20',
+                           '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', wav, '-c:v', 'libx264', '-preset', 'veryfast' if preview else 'slow', '-crf', '16', '-tune', 'animation',
                            '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '160k', '-shortest', '-movflags', '+faststart', out], stdin=subprocess.PIPE)
     def base(t):
         k = min(kmax, int(round(t * fps_r)))
@@ -151,6 +151,7 @@ def render_lang(ep, lang, framesdir, outdir, preview, fps_r, fps_o):
         t = k / fps_o; ff.stdin.write(draw(base(t), t).convert('RGB').tobytes())
     ff.stdin.close(); ff.wait()
     if ff.returncode: sys.exit('ffmpeg failed')
+    fit_telegram(out, total)
     # thumbnail: a strong frame + the thumb text big
     th = base(ep.get('thumb_at', 33.8)); s2 = th.size[0] / W; tt = ep['thumb_text'][lang]; parts = re.split(r'\s+vs\s+', tt)
     it = []
@@ -164,6 +165,26 @@ def render_lang(ep, lang, framesdir, outdir, preview, fps_r, fps_o):
     for k, v in (('title', ep['title']), ('description', ep['description']), ('hashtags', ep['hashtags']), ('question', ep['question']), ('thumbtext', ep['thumb_text'])):
         open(os.path.join(outdir, f'{slug}_{lang}_{k}.txt'), 'w', encoding='utf-8').write(v[lang])
     print('wrote', out, flush=True)
+
+
+LIMIT = 47e6   # nowmation/telegram_send.py re-encodes anything over 48 MB at crf 27 / 720p: stay under it ourselves
+
+
+def fit_telegram(path, total):
+    """If the crf-16 file is over ~47 MB, re-encode it 2-pass (preset slow, tune animation) at the highest bitrate that fits,
+    so Telegram gets our best-quality 1080x1920 file instead of telegram_send.py's crf-27 720p shrink."""
+    if os.path.getsize(path) <= LIMIT: return
+    big = path[:-4] + '_crf16.mp4'; os.replace(path, big); br = int(LIMIT * 8 / total / 1000 - 160 - 150)   # kbit/s video
+    for k in range(3):
+        for ps in (1, 2):
+            cmd = ['ffmpeg', '-v', 'error', '-y', '-i', big, '-c:v', 'libx264', '-preset', 'slow', '-tune', 'animation', '-b:v', f'{br}k',
+                   '-maxrate', f'{int(br * 1.5)}k', '-bufsize', f'{br * 2}k', '-pix_fmt', 'yuv420p', '-pass', str(ps), '-passlogfile', big + '.log']
+            cmd += ['-an', '-f', 'null', '/dev/null'] if ps == 1 else ['-c:a', 'copy', '-movflags', '+faststart', path]
+            subprocess.run(cmd, check=True)
+        if os.path.getsize(path) <= LIMIT: break
+        br = int(br * 0.9)
+    print(f'fit for Telegram: {os.path.getsize(path) / 1e6:.1f} MB at {br} kbit/s (crf-16 master kept as {os.path.basename(big)})', flush=True)
+    for f in glob.glob(big + '.log*'): os.remove(f)
 
 
 def main():

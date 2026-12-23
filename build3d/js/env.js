@@ -24,7 +24,7 @@ export function diorama({ size = 24, areas = [], grassA = '#7fb04f', grassB = '#
     }
   });
   const plane = new THREE.Mesh(new THREE.PlaneGeometry(S - 0.24, S - 0.24), new THREE.MeshStandardMaterial({ map: tex, roughness: 0.95 }));
-  plane.rotation.x = -Math.PI / 2; plane.position.y = 0.002; plane.receiveShadow = true; g.add(plane);
+  plane.rotation.x = -Math.PI / 2; plane.position.y = 0.008; plane.receiveShadow = true; g.add(plane);
   // grass tufts (instanced cones), skipping the areas
   const inArea = (x, z) => areas.some(a => x > a.x0 - 0.2 && x < a.x1 + 0.2 && z > a.z0 - 0.2 && z < a.z1 + 0.2);
   const cone = new THREE.ConeGeometry(0.05, 0.22, 5); cone.translate(0, 0.11, 0);
