@@ -43,6 +43,8 @@ def extent(it, u):
         return (x - 400 * s, y - (790 + 200 * kv(it.get('rear', 0), u)) * s, x + 400 * s, y)
     if it['type'] == 'scorpion': return (x - 260 * s, y - 290 * s, x + 330 * s, y)
     if it['type'] == 'frog': return (x - 230 * s, y - 330 * s, x + 230 * s, y)
+    if it['type'] == 'monkey': return (x - 230 * s, y - 400 * s, x + 260 * s, y)
+    if it['type'] == 'rodent': return (x - 330 * s, y - 190 * s, x + 230 * s, y)
     if it['type'] == 'person': return (x - 150 * s, y - 870 * s, x + 150 * s, y + 20)
     if it['type'] == 'car': return (x - 340 * s, y - 270 * s, x + 340 * s, y)
     if it['type'] == 'bus': return (x - 520 * s, y - 370 * s, x + 520 * s, y)

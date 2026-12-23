@@ -1187,3 +1187,202 @@ def water(cr, x, y, s=1.0, a=0.62, rip=None, t=0.0, left=None, right=None, **k):
 
 SETS['river'] = bg_river
 PROPS['water'] = water
+
+
+# ------------------------------------------------------------------ lab animals (owner 2026-12-23: Kennwerte experiments, monkeys + rats/mice)
+def _item(cr, kind, s=1.0):
+    """a small food item / token drawn at the origin (held in a hand, in a bowl or on the floor)"""
+    if kind == 'cucumber':
+        cr.save(); cr.rotate(-0.35); ell(cr, 0, 0, 62 * s, 20 * s); fill_ol(cr, '#4f9a3e', 5)
+        for j in range(-2, 3): ell(cr, j * 22 * s, -4 * s, 4 * s, 3 * s); cr.set_source_rgba(*hx('#9fd07a')); cr.fill()
+        cr.restore()
+    elif kind == 'grape':
+        for j, (gx, gy) in enumerate(((-16, -14), (0, -16), (16, -14), (-8, 0), (8, 0), (0, 15))):
+            cr.arc(gx * s, gy * s, 11 * s, 0, 2 * math.pi); fill_ol(cr, '#7b3fa0', 4)
+            cr.arc(gx * s - 3 * s, gy * s - 4 * s, 3 * s, 0, 2 * math.pi); cr.set_source_rgba(1, 1, 1, 0.55); cr.fill()
+        cr.move_to(0, -30 * s); cr.line_to(4 * s, -44 * s); cr.set_source_rgb(*OUT); cr.set_line_width(5); cr.stroke()
+    elif kind == 'stone':
+        ell(cr, 0, 0, 20 * s, 14 * s); fill_ol(cr, '#9a958c', 4)
+    elif kind == 'banana':
+        cr.move_to(-50 * s, -10 * s); cr.curve_to(-20 * s, 30 * s, 30 * s, 30 * s, 55 * s, -15 * s); cr.curve_to(30 * s, 5 * s, -15 * s, 8 * s, -50 * s, -10 * s); fill_ol(cr, '#f3cf3a', 5)
+    elif kind == 'pellet':
+        ell(cr, 0, 0, 12 * s, 9 * s); fill_ol(cr, '#c49a5a', 3)
+
+
+def monkey(cr, x, y, t, face=1, s=1.0, arm='rest', reach=0.0, throw=0.0, bang=0.0, eat=0.0, hold=None, mood='normal', look=None,
+           blink=None, tear_=False, talk=0.0, jump=0.0, **k):
+    """a sitting capuchin monkey (side view, facing right when face=1). arm: rest / reach (0..1 toward the front) / throw (0..1 the
+    arm swings forward and the held item flies) / bang (0..1 hits the floor, repeated) / eat (0..1 hand to the mouth). hold = item
+    in the front hand: cucumber, grape, stone, banana. jump 0..1 = bounces up (anger)"""
+    cr.save(); cr.translate(x, y - 120 * s * math.sin(math.pi * min(1, max(0, jump))) * (0.5 + 0.5 * abs(math.sin(t * 9)))); cr.scale(face * s, s)
+    br, fc, dk = '#7a4b2a', '#f0d2a8', '#4e2e19'
+    breath = 4 * math.sin(t * 2.4)
+    cr.move_to(-95, -40); cr.curve_to(-230, -30, -250, -200, -170, -260); cr.curve_to(-140, -280, -120, -250, -140, -235)   # tail
+    cr.set_source_rgb(*OUT); cr.set_line_width(30); cr.set_line_cap(cairo.LINE_CAP_ROUND); cr.stroke_preserve()
+    cr.set_source_rgba(*hx(SIL[0] or br)); cr.set_line_width(18); cr.stroke(); cr.set_line_cap(cairo.LINE_CAP_BUTT)
+    _limb(cr, [(-70, -70), (-10, -40), (-30, -6)], 46, dk)                                       # back leg (folded)
+    ell(cr, -20, -150 - breath, 105, 125, -0.15); fill_ol(cr, br)                                # body
+    ell(cr, 15, -120 - breath, 55, 80, -0.2); cr.set_source_rgba(*hx(SIL[0] or '#b07a4c')); cr.fill()   # chest
+    _limb(cr, [(-10, -60), (60, -40), (55, -8)], 46, br)                                         # front leg
+    ell(cr, 75, -8, 34, 14); fill_ol(cr, dk, 5)
+    # front arm: shoulder -> elbow -> hand, poses blended
+    sh = (40, -215 - breath)
+    rch, thr, bg, et = ease(reach), throw, bang, ease(eat)
+    sw = math.sin(math.pi * min(1, max(0, thr)))                                                  # throw: back, then forward
+    ang = -1.2 * sw if thr < 0.5 else lerp(-1.2, 1.4, min(1, (thr - 0.5) * 2.5))
+    hand = (lerp(95, 230, rch), lerp(-60, -190, rch))
+    if bg > 0: hand = (110, -20 - 70 * abs(math.sin(t * 11)))
+    if et > 0: hand = (lerp(hand[0], 125, et), lerp(hand[1], -300, et))
+    if thr > 0:
+        r = 150; hand = (sh[0] + r * math.sin(ang + 1.6), sh[1] - r * math.cos(ang + 1.6) * 0.8)
+    elbow = ((sh[0] + hand[0]) / 2 - 20, (sh[1] + hand[1]) / 2 + 30)
+    _limb(cr, [sh, elbow, hand], 36, br)
+    cr.arc(hand[0], hand[1], 20, 0, 2 * math.pi); fill_ol(cr, dk, 5)
+    if hold and not (thr > 0.62):
+        cr.save(); cr.translate(hand[0] + 10, hand[1] - 8); _item(cr, hold, 0.9); cr.restore()
+    # head: dark cap, cream face, small ears
+    hx_, hy_ = 95, -305 - breath
+    ell(cr, hx_ - 40, hy_ + 5, 26, 30); fill_ol(cr, fc, 5)                                        # ear
+    ell(cr, hx_, hy_, 82, 76); fill_ol(cr, br)
+    cr.save(); ell(cr, hx_, hy_, 82, 76); cr.clip(); ell(cr, hx_ - 10, hy_ - 70, 90, 50); cr.set_source_rgba(*hx(SIL[0] or '#2a1a10')); cr.fill(); cr.restore()   # cap
+    ell(cr, hx_ + 26, hy_ + 18, 60, 52); fill_ol(cr, fc, 5)                                       # face
+    ell(cr, hx_ + 60, hy_ + 36, 30, 22); fill_ol(cr, '#e9bf8e', 4)                               # muzzle
+    m = max(talk * abs(math.sin(t * 13)), 0.9 if mood == 'angry' else 0, et * abs(math.sin(t * 10)) * 0.6)
+    if m > 0.1:
+        ell(cr, hx_ + 66, hy_ + 50, 14, 6 + 12 * m); fill_ol(cr, '#7a2430', 4)
+        if mood == 'angry':
+            cr.rectangle(hx_ + 56, hy_ + 40, 20, 6); cr.set_source_rgb(1, 1, 1); cr.fill()
+    else:
+        mo = -1 if mood in ('sad', 'scared') else (1 if mood in ('happy',) else 0)
+        cr.move_to(hx_ + 52, hy_ + 52 - 2 * mo); cr.curve_to(hx_ + 62, hy_ + 52 + 6 * mo, hx_ + 72, hy_ + 52 + 6 * mo, hx_ + 82, hy_ + 50 - 2 * mo)
+        cr.set_source_rgb(*OUT); cr.set_line_width(5); cr.stroke()
+    bl = blink if blink is not None else ((t * 0.9 + 0.4) % 3.1 < 0.12)
+    lk = look if look is not None else (0.5, 0.0)
+    cr.save(); cr.translate(hx_ + 40, hy_ + 6); eye(cr, 0, 0, 19, lk, mood, bl)
+    if tear_: tear(cr, 4, 30 + (t * 60) % 40, 8)
+    cr.restore()
+    cr.restore()
+
+
+def rodent(cr, x, y, t, face=1, s=1.0, col='#9a9aa2', walk=0.0, sniff=1.0, lie=0.0, groom=0.0, mood='normal', look=None, blink=None,
+           tear_=False, bite=0.0, **k):
+    """a rat / mouse in side view (s ~0.5 for a mouse). walk = scurry, groom = cleans its face (the 'beautiful ones'), lie = lies on
+    its side, bite = lunges forward"""
+    cr.save(); cr.translate(x + face * 40 * s * math.sin(math.pi * min(1, max(0, bite))), y)
+    if lie > 0: cr.translate(0, -6 * lie); cr.rotate(-face * 0.25 * ease(lie))
+    cr.scale(face * s, s)
+    bob = abs(math.sin(t * 16)) * 6 * walk
+    cr.move_to(-150, -40); cr.curve_to(-260, -30, -300, -10, -360, -40)                          # tail
+    cr.set_source_rgb(*OUT); cr.set_line_width(16); cr.set_line_cap(cairo.LINE_CAP_ROUND); cr.stroke_preserve()
+    cr.set_source_rgba(*hx(SIL[0] or '#e7a6ad')); cr.set_line_width(9); cr.stroke(); cr.set_line_cap(cairo.LINE_CAP_BUTT)
+    for lx, ph in ((-90, 0), (60, math.pi)):                                                      # feet
+        kk = math.sin(t * 16 + ph) * walk
+        ell(cr, lx + 16 * kk, -8, 26, 10); fill_ol(cr, '#e7a6ad', 4)
+    cr.translate(0, -bob)
+    if groom > 0: cr.rotate(-0.35 * ease(groom))
+    def body_p():
+        cr.move_to(-160, -40); cr.curve_to(-170, -150, -40, -175, 60, -140); cr.curve_to(140, -115, 175, -80, 185, -55)   # body + head
+        cr.curve_to(150, -30, 60, -20, -20, -18); cr.curve_to(-100, -16, -155, -20, -160, -40); cr.close_path()
+    body_p(); fill_ol(cr, col)
+    _shade(cr, lambda: ell(cr, -20, -20, 170, 40), clip_path=body_p)
+    ell(cr, 70, -150, 34, 38); fill_ol(cr, col); ell(cr, 70, -150, 20, 24); cr.set_source_rgba(*hx(SIL[0] or '#e7a6ad')); cr.fill()   # ear
+    sn = sniff * math.sin(t * 20) * 3
+    cr.arc(188 + sn, -58, 11, 0, 2 * math.pi); fill_ol(cr, '#e07a87', 4)                          # nose
+    for j in (-1, 0, 1):                                                                            # whiskers
+        cr.move_to(170, -60); cr.line_to(235 + sn, -60 + 16 * j); cr.set_source_rgba(0.15, 0.1, 0.1, 0.7); cr.set_line_width(3); cr.stroke()
+    if groom > 0:
+        hy = -70 - 25 * abs(math.sin(t * 9)); ell(cr, 150, hy, 18, 12); fill_ol(cr, '#e7a6ad', 4)
+    bl = blink if blink is not None else ((t * 0.8 + 2.1) % 2.9 < 0.12) or lie > 0.7
+    lk = look if look is not None else (0.5, 0.0)
+    cr.save(); cr.translate(125, -95); eye(cr, 0, 0, 15, lk, mood, bl)
+    if tear_: tear(cr, 4, 24 + (t * 60) % 30, 7)
+    cr.restore()
+    cr.restore()
+
+
+def cage(cr, x, y, s=1.0, w=1.0, h=1.0, door=0.0, t=0.0, **k):
+    """wire cage (put it in props with "front": true so the bars are drawn over the animals). x, y = bottom centre"""
+    cw, ch = 360 * s * w, 420 * s * h
+    cr.rectangle(x - cw, y - 10 * s, 2 * cw, 20 * s); fill_ol(cr, '#8c8f96', 5)                  # tray
+    n = int(14 * w)
+    for j in range(n + 1):
+        xx = x - cw + 2 * cw * j / n
+        if door > 0 and abs(xx - x) < cw * 0.25: continue
+        cr.move_to(xx, y - 10 * s); cr.line_to(xx, y - ch); cr.set_source_rgb(*OUT); cr.set_line_width(7 * s); cr.stroke_preserve()
+        cr.set_source_rgba(*hx('#c9ccd2')); cr.set_line_width(3.5 * s); cr.stroke()
+    for yy in (y - ch, y - ch * 0.5):
+        cr.move_to(x - cw, yy); cr.line_to(x + cw, yy); cr.set_source_rgb(*OUT); cr.set_line_width(9 * s); cr.stroke_preserve()
+        cr.set_source_rgba(*hx('#c9ccd2')); cr.set_line_width(5 * s); cr.stroke()
+
+
+def hand(cr, x, y, s=1.0, side=1, hold=None, reach=1.0, sleeve='#f2f2f2', **k):
+    """a scientist's arm: x, y = where the hand stops (fingertips); the arm comes from the left edge (side=1) or the right edge
+    (side=-1); reach 0..1 slides it in (0 = out of the picture); hold = item in the hand"""
+    cr.save(); cr.translate(x, y); cr.scale(side * s, s); cr.translate(-700 * (1 - ease(reach)), 0)
+    cr.rectangle(-1400, -40, 1260, 80); fill_ol(cr, sleeve)
+    cr.rectangle(-150, -30, 90, 60); fill_ol(cr, '#f1c7a5')
+    ell(cr, -45, 0, 52, 40); fill_ol(cr, '#f1c7a5')
+    ell(cr, -14, -32, 22, 12, 0.3); fill_ol(cr, '#f1c7a5', 5)
+    if hold: cr.save(); cr.translate(5, -10); _item(cr, hold, 1.1); cr.restore()
+    cr.restore()
+
+
+def food(cr, x, y, s=1.0, kind='grape', n=1, **k):
+    """an item (or a small pile) lying on the floor / table"""
+    for j in range(max(1, int(n))):
+        cr.save(); cr.translate(x + (j % 4 - 1.5) * 50 * s * (1 if n > 1 else 0), y - 12 * s - (j // 4) * 30 * s); _item(cr, kind, s); cr.restore()
+
+
+def bowl(cr, x, y, s=1.0, kind='fruit', **k):
+    """a bowl piled with fruit (the Kennwerte 'mísa ovocia')"""
+    cr.save(); cr.translate(x, y); cr.scale(s, s)
+    for j, (fx, fy, it) in enumerate(((-90, -95, 'grape'), (0, -120, 'banana'), (85, -95, 'grape'), (-40, -70, 'grape'), (45, -75, 'banana'))):
+        cr.save(); cr.translate(fx, fy); _item(cr, it, 1.6); cr.restore()
+    for ax, col in ((-110, '#e5373b'), (110, '#f28c28')):
+        cr.arc(ax, -60, 36, 0, 2 * math.pi); fill_ol(cr, col, 5)
+    cr.move_to(-190, -60); cr.curve_to(-170, 30, 170, 30, 190, -60); cr.close_path(); fill_ol(cr, '#d9e4ec')
+    ell(cr, 0, -60, 190, 22); fill_ol(cr, '#eef4f8', 5)
+    cr.restore()
+
+
+def bg_lab(cr, t, night=0.0):
+    """a clean research lab: pale green wall, tiles, a long steel table at y = 0.80 H (animals and cages stand on it)"""
+    cr.rectangle(0, 0, W, H); cr.set_source_rgba(*hx('#cfe0d6')); cr.fill()
+    for j in range(0, int(H * 0.62), 80):
+        cr.move_to(0, j); cr.line_to(W, j); cr.set_source_rgba(1, 1, 1, 0.35); cr.set_line_width(3); cr.stroke()
+    for j in range(0, W, 120):
+        cr.move_to(j, 0); cr.line_to(j, H * 0.62); cr.set_source_rgba(1, 1, 1, 0.25); cr.set_line_width(3); cr.stroke()
+    cr.rectangle(W * 0.08, H * 0.12, W * 0.3, H * 0.2); fill_ol(cr, '#a9c9de'); cr.rectangle(W * 0.6, H * 0.18, W * 0.3, H * 0.1); fill_ol(cr, '#f3f1ea')
+    for j in range(5):
+        cr.arc(W * (0.65 + j * 0.05), H * 0.23, 18, 0, 2 * math.pi); fill_ol(cr, ('#e5373b', '#5fb36b', '#6cc3f0', '#f2a33a', '#7b3fa0')[j], 4)
+    cr.rectangle(0, H * 0.62, W, H * 0.38); cr.set_source_rgba(*hx('#8a9198')); cr.fill()
+    cr.rectangle(0, H * 0.8, W, 26); fill_ol(cr, '#c4cad0')                                     # table top edge
+    cr.rectangle(0, H * 0.8 + 26, W, H); cr.set_source_rgba(*hx('#5d646b')); cr.fill()
+    light = cairo.RadialGradient(W * 0.5, H * 0.2, 0, W * 0.5, H * 0.2, W * 0.9)
+    light.add_color_stop_rgba(0, 1, 1, 1, 0.18); light.add_color_stop_rgba(1, 0, 0, 0, 0.25)
+    cr.rectangle(0, 0, W, H); cr.set_source(light); cr.fill()
+    if night > 0: cr.rectangle(0, 0, W, H); cr.set_source_rgba(0.05, 0.05, 0.15, 0.6 * night); cr.fill()
+
+
+def bg_enclosure(cr, t, night=0.0, crowd=0.0):
+    """Calhoun's 'mouse utopia': a big square pen, walls with nest boxes, food hoppers; crowd 0..1 = dirty, packed floor"""
+    cr.rectangle(0, 0, W, H); cr.set_source_rgba(*hx('#3a4250')); cr.fill()
+    cr.rectangle(W * 0.04, H * 0.18, W * 0.92, H * 0.56); fill_ol(cr, '#d9cfb8')
+    for r in range(4):
+        for c in range(6):
+            bx, by = W * (0.08 + c * 0.145), H * (0.22 + r * 0.11)
+            cr.rectangle(bx, by, W * 0.1, H * 0.07); fill_ol(cr, '#b59f78', 5)
+            cr.arc(bx + W * 0.05, by + H * 0.045, 16, math.pi, 0); cr.set_source_rgb(*OUT); cr.fill()
+    cr.rectangle(0, H * 0.74, W, H); cr.set_source_rgba(*hx(lerp_col('#e9dfc6', '#9c8c6a', crowd))); cr.fill()
+    for j in range(int(30 * crowd)):
+        ell(cr, (j * 137) % W, H * (0.78 + (j * 31 % 20) / 100), 18, 6); cr.set_source_rgba(0.3, 0.22, 0.12, 0.5); cr.fill()
+    if night > 0: cr.rectangle(0, 0, W, H); cr.set_source_rgba(0.05, 0.05, 0.15, 0.6 * night); cr.fill()
+
+
+def lerp_col(a, b, u):
+    ca, cb = hx(a), hx(b); return '#%02x%02x%02x' % tuple(int(255 * lerp(ca[i], cb[i], u)) for i in range(3))
+
+
+CHARS.update({'monkey': monkey, 'rodent': rodent})
+PROPS.update({'cage': cage, 'hand': hand, 'food': food, 'bowl': bowl})
+SETS.update({'lab': bg_lab, 'enclosure': bg_enclosure})
