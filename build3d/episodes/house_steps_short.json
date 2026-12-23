@@ -1,0 +1,368 @@
+{
+ "slug": "house_steps_short",
+ "format": "short",
+ "fps": 30,
+ "video_seconds": 46.0,
+ "mood": "warm",
+ "thumb_at": 1.0,
+ "title": {
+  "en": "Where Is the Insulation in Your House? #shorts",
+  "sk": "Kde všade je v dome izolácia? #shorts"
+ },
+ "description": {
+  "en": "Where is the insulation in a house? In six places, and one hides on the outside of the concrete ring beam. Typical modern masonry house.\n\nSources:\n- estav.cz – Pozední železobetonový věnec: https://www.estav.cz/cz/10863.pozedni-zelezobetonovy-venec-k-cemu-slouzi-a-jaky-mel-vyvoj-na-co-si-dat-pozor\n- estav.cz – Tepelně technické problémy podkroví: https://www.estav.cz/cz/1369.tepelne-technicke-problemy-podkrovi\n- Sika – Thermocoat príručka (ETICS, SK): https://svk.sika.com/content/dam/dms/sk01/o/Sika_SK_priruckaA5_Thermocoat.pdf\n- kb.pl – XPS na fundamenty: https://kb.pl/aktualnosci/budowa-domu/styropian-xps-na-fundamenty/\n\n#shorts #construction #insulation",
+  "sk": "Kde všade je v dome izolácia? Na šiestich miestach a jedno je schované zvonka na betónovom venčeku. Bežný moderný murovaný dom.\n\nZdroje:\n- estav.cz – Pozední železobetonový věnec: https://www.estav.cz/cz/10863.pozedni-zelezobetonovy-venec-k-cemu-slouzi-a-jaky-mel-vyvoj-na-co-si-dat-pozor\n- estav.cz – Tepelně technické problémy podkroví: https://www.estav.cz/cz/1369.tepelne-technicke-problemy-podkrovi\n- Sika – Thermocoat príručka (ETICS, SK): https://svk.sika.com/content/dam/dms/sk01/o/Sika_SK_priruckaA5_Thermocoat.pdf\n- kb.pl – XPS na fundamenty: https://kb.pl/aktualnosci/budowa-domu/styropian-xps-na-fundamenty/\n\n#shorts #stavba #zateplenie"
+ },
+ "hashtags": {
+  "en": "#construction #housebuilding #insulation #howitsmade #engineering",
+  "sk": "#stavba #rodinnydom #zateplenie #hydroizolacia #stavebnictvo"
+ },
+ "thumb_text": {
+  "en": "6 HIDDEN PLACES",
+  "sk": "6 SKRYTÝCH MIEST"
+ },
+ "question": {
+  "en": "Which of the six did you know about before?",
+  "sk": "Koľko zo šiestich miest si poznal ešte pred videom?"
+ },
+ "hook": {
+  "en": "6 HIDDEN PLACES",
+  "sk": "6 SKRYTÝCH MIEST"
+ },
+ "labelText": {
+  "xps": {
+   "en": "XPS",
+   "sk": "XPS"
+  },
+  "floor": {
+   "en": "FLOOR",
+   "sk": "PODLAHA"
+  },
+  "etics": {
+   "en": "FACADE",
+   "sk": "FASÁDA"
+  },
+  "ring": {
+   "en": "RING BEAM",
+   "sk": "VENČEK"
+  },
+  "roof": {
+   "en": "ROOF",
+   "sk": "STRECHA"
+  },
+  "window": {
+   "en": "WINDOWS",
+   "sk": "OKNÁ"
+  }
+ },
+ "beats": [
+  {
+   "at": 0.0,
+   "text": {
+    "en": "Your house hides insulation in six places. Can you name them?",
+    "sk": "Tvoj dom skrýva izoláciu na šiestich miestach. Vieš ich vymenovať?"
+   },
+   "tag": {
+    "en": "6 HIDDEN PLACES",
+    "sk": "6 SKRYTÝCH MIEST"
+   }
+  },
+  {
+   "at": 4.0,
+   "text": {
+    "en": "Underground, around the foundations: hard boards that barely soak up water.",
+    "sk": "Pod zemou okolo základov: tvrdé dosky, ktoré takmer nenasiaknu vodou."
+   },
+   "tag": {
+    "en": "1 · XPS",
+    "sk": "1 · XPS"
+   }
+  },
+  {
+   "at": 9.0,
+   "text": {
+    "en": "In the floor, right on the waterproofing, under the screed.",
+    "sk": "V podlahe, priamo na hydroizolácii, pod poterom."
+   },
+   "tag": {
+    "en": "2 · FLOOR",
+    "sk": "2 · PODLAHA"
+   }
+  },
+  {
+   "at": 13.0,
+   "text": {
+    "en": "On the facade: boards fifteen to twenty centimetres thick, glued and doweled on.",
+    "sk": "Na fasáde: dosky hrubé pätnásť až dvadsať centimetrov, prilepené a prikotvené k stene."
+   },
+   "tag": {
+    "en": "3 · 15–20 cm",
+    "sk": "3 · 15–20 cm"
+   }
+  },
+  {
+   "at": 18.0,
+   "text": {
+    "en": "And the one you'd never guess: outside the concrete ring beam, because concrete leaks heat.",
+    "sk": "A toto by si nečakal: zvonka na betónovom venčeku, lebo betón púšťa teplo."
+   },
+   "tag": {
+    "en": "4 · RING BEAM",
+    "sk": "4 · VENČEK"
+   }
+  },
+  {
+   "at": 24.0,
+   "text": {
+    "en": "In the roof, between and under the rafters.",
+    "sk": "V streche, medzi krokvami aj pod nimi."
+   },
+   "tag": {
+    "en": "5 · ROOF",
+    "sk": "5 · STRECHA"
+   }
+  },
+  {
+   "at": 27.0,
+   "text": {
+    "en": "And around every window: foam in the gap, sealed with tape.",
+    "sk": "A okolo každého okna: pena v škáre, prelepená páskou."
+   },
+   "tag": {
+    "en": "6 · WINDOWS",
+    "sk": "6 · OKNÁ"
+   }
+  },
+  {
+   "at": 32.0,
+   "text": {
+    "en": "Skip the foil on the warm side, and steam from your rooms soaks the roof insulation. In winter, it can freeze.",
+    "sk": "Keď chýba fólia na teplej strane, para z izieb navlhčí izoláciu v streche. V zime v nej môže aj zamrznúť."
+   },
+   "tag": {
+    "en": "NO FOIL = ICE",
+    "sk": "BEZ FÓLIE = ĽAD"
+   }
+  },
+  {
+   "at": 40.0,
+   "text": {
+    "en": "So next time you look at a plain white wall, remember:",
+    "sk": "Takže keď nabudúce uvidíš obyčajnú bielu stenu, spomeň si:"
+   }
+  }
+ ],
+ "shots": [
+  {
+   "set": "house",
+   "P": "all",
+   "cut": 0.6,
+   "cam0": {
+    "target": [
+     0.6,
+     2.6,
+     0
+    ],
+    "az": -55,
+    "el": 14,
+    "dist": 34,
+    "fov": 30
+   },
+   "cam1": {
+    "target": [
+     0.6,
+     2.6,
+     0
+    ],
+    "az": -65,
+    "el": 12,
+    "dist": 28,
+    "fov": 30
+   },
+   "labels": [
+    "xps",
+    "floor",
+    "etics",
+    "ring",
+    "roof",
+    "window"
+   ],
+   "t0": 0.0,
+   "t1": 4.0,
+   "scene": 1
+  },
+  {
+   "set": "sec_foundation",
+   "cam0": "default",
+   "hl": [
+    {
+     "id": "xps",
+     "t0": 0.2
+    }
+   ],
+   "labels": [
+    "xps"
+   ],
+   "labelSide": "r",
+   "t0": 4.0,
+   "t1": 9.0,
+   "scene": 2
+  },
+  {
+   "set": "sec_floor",
+   "cam0": "default",
+   "hl": [
+    {
+     "id": "insulation",
+     "t0": 0.2
+    }
+   ],
+   "labels": [
+    "insulation"
+   ],
+   "labelSide": "r",
+   "assemble": [
+    0.2,
+    1
+   ],
+   "t0": 9.0,
+   "t1": 13.0,
+   "scene": 3
+  },
+  {
+   "set": "sec_etics",
+   "cam0": "default",
+   "hl": [
+    {
+     "id": "boards",
+     "t0": 0.2
+    }
+   ],
+   "labels": [
+    "adhesive",
+    "boards",
+    "dowels"
+   ],
+   "labelSide": "r",
+   "t0": 13.0,
+   "t1": 18.0,
+   "scene": 4
+  },
+  {
+   "set": "sec_wall",
+   "cam0": "default",
+   "hl": [
+    {
+     "id": "ringstrip",
+     "t0": 0.2
+    }
+   ],
+   "labels": [
+    "ringstrip",
+    "ring"
+   ],
+   "labelSide": "r",
+   "t0": 18.0,
+   "t1": 24.0,
+   "scene": 5
+  },
+  {
+   "set": "sec_roof",
+   "cam0": "default",
+   "hl": [
+    {
+     "id": "rafters",
+     "t0": 0.2
+    }
+   ],
+   "labels": [
+    "woolUnder",
+    "rafters"
+   ],
+   "labelSide": "r",
+   "t0": 24.0,
+   "t1": 27.0,
+   "scene": 6
+  },
+  {
+   "set": "house",
+   "P": "all",
+   "cam0": {
+    "target": [
+     2.1,
+     1.9,
+     4.3
+    ],
+    "az": 5,
+    "el": 8,
+    "dist": 6,
+    "fov": 30
+   },
+   "cam1": {
+    "target": [
+     2.1,
+     1.9,
+     4.3
+    ],
+    "az": -12,
+    "el": 6,
+    "dist": 5,
+    "fov": 30
+   },
+   "labels": [
+    "window"
+   ],
+   "t0": 27.0,
+   "t1": 32.0,
+   "scene": 7
+  },
+  {
+   "set": "sec_roof",
+   "cam0": "default",
+   "hl": [
+    {
+     "id": "vapour",
+     "t0": 0.2
+    }
+   ],
+   "labels": [
+    "vapour",
+    "woolUnder"
+   ],
+   "labelSide": "r",
+   "t0": 32.0,
+   "t1": 40.0,
+   "scene": 8
+  },
+  {
+   "set": "house",
+   "P": "all",
+   "cut": 0.6,
+   "cam0": {
+    "target": [
+     0.6,
+     2.6,
+     0
+    ],
+    "az": -70,
+    "el": 12,
+    "dist": 26,
+    "fov": 30
+   },
+   "cam1": {
+    "target": [
+     0.6,
+     2.6,
+     0
+    ],
+    "az": -55,
+    "el": 14,
+    "dist": 34,
+    "fov": 30
+   },
+   "t0": 40.0,
+   "t1": 45.0,
+   "scene": 9
+  }
+ ]
+}

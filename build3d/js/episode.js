@@ -9,13 +9,18 @@ import { detailBrick, detailFoundation, detailPanel, detailTools } from './detai
 import { gradientBg } from './env.js';
 import { makePost } from './post.js';
 import { rbox, mat, canvasTex, cyl, at } from './util.js';
+import { buildHouseSteps, ALL as HOUSE_ALL } from './house_steps.js';
+import { SECTIONS } from './sections.js';
 
 const Q = new URLSearchParams(location.search);
 const SCALE = Number(Q.get('scale') || 1);
-const W = Math.round(1080 * SCALE), H = Math.round(1920 * SCALE);
+const EP = await (await fetch(Q.get('ep'))).json();
+const LONG = EP.format === 'long';                      // 16:9 1920x1080 long video, else 9:16 Short
+const W = Math.round((LONG ? 1920 : 1080) * SCALE), H = Math.round((LONG ? 1080 : 1920) * SCALE);
+const LABEL_LANG = Q.get('labels') || '';               // preview only: draw the labels into the frame
 const SS = Number(Q.get('ss') || 1.5);                  // supersampling: render at SS x, downscale into the output canvas
 const RW = Math.round(W * SS), RH = Math.round(H * SS);
-const EP = await (await fetch(Q.get('ep'))).json();
+
 const SHOTS = EP.shots;
 
 const canvas = document.getElementById('gl'); canvas.width = RW; canvas.height = RH;
@@ -64,6 +69,7 @@ const DETAIL = { brick: detailBrick, found: detailFoundation, panel: detailPanel
 const sets = {};
 function getSet(name) {
   if (sets[name]) return sets[name];
+  if (name === 'house' || name.startsWith('sec_')) return sets[name] = buildStepSet(name);
   const scene = new THREE.Scene(); scene.environment = envTex;
   const camera = new THREE.PerspectiveCamera(30, W / H, SITE[name] ? 0.5 : 0.02, SITE[name] ? 300 : 120);   // sane near plane: no z-fighting stripes
   let S;
@@ -82,9 +88,82 @@ function getSet(name) {
   return sets[name] = S;
 }
 
+// the step-by-step house and its section close-ups
+function buildStepSet(name) {
+  const scene = new THREE.Scene(); scene.environment = envTex; let S;
+  if (name === 'house') {
+    const world = buildHouseSteps(); scene.add(world.root); scene.background = gradientBg('#bfe0f6', '#eef6fb'); scene.environmentIntensity = 0.35;
+    lights(scene, ['#fff1de', 3.4, [-14, 18, 12]], ['#dcecff', '#7e7460', 0.9], 20, 0.03);
+    const camera = new THREE.PerspectiveCamera(30, W / H, 0.3, 300);
+    const post = makePost(renderer, scene, camera, RW, RH, { tint: [1, 1, 1], vignette: 0.22, blur: 3 * SCALE * SS, focusY: 0.5, band: 0.3, aoRadius: 0.8, aoIntensity: 2.0 });
+    S = { kind: 'site', scene, camera, post, world, anchors: world.anchors, exposure: 1.0 };
+  } else {
+    const D = SECTIONS[name.slice(4)](); scene.add(D.root); scene.background = gradientBg('#e9edf1', '#c9d2da'); scene.environmentIntensity = 0.6;
+    lights(scene, ['#fff4e6', 3.0, [2.5, 4, 3.5]], ['#f2f6ff', '#6b6458', 1.0], 3, 0.006);
+    const camera = new THREE.PerspectiveCamera(40, W / H, 0.02, 60);
+    const post = makePost(renderer, scene, camera, RW, RH, { dof: { focus: 2, aperture: 0.006, maxblur: 0.006 }, aoRadius: 0.06, aoIntensity: 1.8, vignette: 0.2, tint: [1, 1, 1] });
+    S = { kind: 'detail', scene, camera, post, D, h: {}, anchors: D.anchors, exposure: 1.0 };
+  }
+  return S;
+}
+function stepAct(name, S, shot, t) {
+  const lt = t - shot.t0, u = clamp01(lt / Math.max(0.01, shot.t1 - shot.t0));
+  if (name === 'house') {
+    const P = { ...(shot.P === 'all' ? HOUSE_ALL : shot.P || {}) };
+    for (const a of shot.anim || []) { const v = clamp01((lt - (a.t0 ?? 0)) / Math.max(0.01, (a.t1 ?? (shot.t1 - shot.t0)) - (a.t0 ?? 0))); P[a.stage] = lerp(a.from ?? 0, a.to ?? 1, v); }
+    const c = shot.cut; S.world.setCut(c === undefined ? 99 : Array.isArray(c) ? lerp(c[0], c[1], ease(u)) : c);
+    S.world.update(P, t);
+    for (const id of Object.keys(S.world.byId)) S.world.highlight(id, 0);
+    for (const h of shot.hl || []) { const a = lt < h.t0 ? 0 : lt < h.t0 + 0.3 ? (lt - h.t0) / 0.3 : lt < (h.t1 ?? 99) ? 1 : 0; if (a > 0) S.world.highlight(h.id, 0.6 * a); }
+  } else {
+    const as = shot.assemble; const asm = as === undefined ? 1 : Array.isArray(as) ? lerp(as[0], as[1], clamp01((lt - (as[2] ?? 0)) / Math.max(0.01, (as[3] ?? (shot.t1 - shot.t0)) - (as[2] ?? 0)))) : as;
+    let hl = null; for (const h of shot.hl || []) if (lt >= h.t0 && lt < (h.t1 ?? 99)) hl = h.id;
+    S.D.update(t, { assemble: asm, hl });
+  }
+}
+// label anchors of the current shot -> screen positions (make.py draws the text per language)
+let LAST_LABELS = [];
+function projectLabels(S, shot, t) {
+  const lt = t - shot.t0; const out_ = [];
+  (shot.labels || []).forEach((L, i) => { const id = typeof L === 'string' ? L : L.id; const at0 = typeof L === 'string' ? 0.4 + i * 0.6 : (L.at ?? 0.4 + i * 0.6);
+    const a = clamp01((lt - at0) / 0.25) * (1 - clamp01((lt - (L.until ?? 1e9)) / 0.25)); if (a <= 0) return;
+    let p = (S.anchors && S.anchors[id]);
+    if (S.world && S.world.cut && S.world.cut() < 99 && S.world.anchorsCut[id]) { const [y, z] = S.world.anchorsCut[id]; p = new THREE.Vector3(S.world.cut() + 0.005, y, z); }
+    if (!p) return; const v = p.clone().project(S.camera); if (v.z > 1) return;
+    const sec = S.D && S.D.labels && S.D.labels.find(x => x.id === id);
+    const text = (typeof L === 'object' && L.text) || (sec && sec.text) || EP.labelText?.[id] || null;
+    out_.push({ id, x: (v.x * 0.5 + 0.5) / 1, y: (-v.y * 0.5 + 0.5), a: +a.toFixed(3), side: L.side || shot.labelSide || (v.x > 0.1 ? 'r' : 'l'), text }); });
+  return out_;
+}
+// label layout shared with make.py: labels go into a column on the side of their anchors, sorted by anchor height, never overlapping
+export function layoutLabels(labels, W, H, fs) {
+  const out_ = labels.map(L => ({ ...L, px: L.x * W, py: L.y * H })); const gap = fs * 1.9;
+  for (const side of ['l', 'r']) { const col = out_.filter(L => L.side === side).sort((a, b) => a.py - b.py); let last = -1e9;
+    col.forEach(L => { L.ly = Math.max(L.py - fs * 0.6, last + gap); last = L.ly; });
+    const over = col.length ? col[col.length - 1].ly - (H - fs * 2) : 0; if (over > 0) col.forEach(L => L.ly -= over); }
+  return out_;
+}
+function previewLabels(labels) {        // ?labels=sk : draw the labels into the frame (stills for review)
+  const textOf = (id) => { for (const S of Object.values(sets)) { const l = S.D && S.D.labels && S.D.labels.find(x => x.id === id); if (l) return l.text[LABEL_LANG]; } return (EP.labelText?.[id]?.[LABEL_LANG]) || id; };
+  const fs = Math.round((LONG ? 30 : 38) * SCALE); ctx.font = `800 ${fs}px Montserrat, sans-serif`; ctx.textBaseline = 'middle';
+  for (const L of layoutLabels(labels, W, H, fs)) { const txt = textOf(L.id); const tw = ctx.measureText(txt).width; const pw = tw + 36 * SCALE, ph = fs * 1.6;
+    const lx = L.side === 'r' ? W - 50 * SCALE - pw / 2 : 50 * SCALE + pw / 2; const ly = L.ly;
+    ctx.globalAlpha = L.a; ctx.strokeStyle = '#fff'; ctx.lineWidth = 3 * SCALE; ctx.beginPath(); ctx.moveTo(L.px, L.py); ctx.lineTo(L.side === 'r' ? lx - pw / 2 : lx + pw / 2, ly); ctx.stroke();
+    ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(L.px, L.py, 7 * SCALE, 0, 7); ctx.fill();
+    ctx.fillStyle = 'rgba(18,22,30,0.85)'; ctx.beginPath(); ctx.roundRect(lx - pw / 2, ly - ph / 2, pw, ph, 14 * SCALE); ctx.fill();
+    ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.fillText(txt, lx, ly); ctx.globalAlpha = 1; }
+}
+
 function setCamera(S, shot, t) {
   const u = ease((t - shot.t0) / Math.max(0.01, shot.t1 - shot.t0));
-  const c0 = shot.cam0, c1 = shot.cam1 || shot.cam0; const cam = S.camera;
+  let c0 = shot.cam0, c1 = shot.cam1 || shot.cam0; const cam = S.camera;
+  if (c0 === 'default') c0 = S.D.cam; if (c1 === 'default') c1 = S.D.cam;
+  if (shot.camVar !== undefined && S.D) {        // variety for repeated section shots: orbit the default camera around its look point + slow push
+    const k = shot.camVar, ang0 = ((k % 5) - 2) * 0.2, el0 = ((k % 3) - 1) * 0.12;
+    const mk = (c, ang, el, push) => { const L = new THREE.Vector3(...c.look), P = new THREE.Vector3(...c.pos).sub(L); const r = P.length() * push;
+      const az = Math.atan2(P.x, P.z) + ang, e = Math.asin(P.y / P.length()) + el; return { pos: [L.x + r * Math.cos(e) * Math.sin(az), L.y + r * Math.sin(e), L.z + r * Math.cos(e) * Math.cos(az)], look: c.look, fov: c.fov }; };
+    c0 = mk(c0, ang0, el0, 1.0); c1 = mk(c1, ang0 + 0.12, el0, 0.88);
+  }
   cam.fov = lerp(c0.fov ?? 30, c1.fov ?? c0.fov ?? 30, u);
   if (c0.target) {          // orbit camera (sites)
     const tg = lerpA(c0.target, c1.target, u), az = lerp(c0.az, c1.az, u) * Math.PI / 180, el = lerp(c0.el, c1.el, u) * Math.PI / 180, d = lerp(c0.dist, c1.dist, u);
@@ -93,7 +172,7 @@ function setCamera(S, shot, t) {
   } else { cam.position.set(...lerpA(c0.pos, c1.pos, u)); cam.lookAt(...lerpA(c0.look, c1.look, u)); cam.clearViewOffset(); }
   cam.updateProjectionMatrix(); cam.updateMatrixWorld(true);
   if (S.kind === 'detail') {
-    const f = shot.focus || S.D.focusAt; const bp = S.post.composer.passes.find(p => p.uniforms && p.uniforms.focus);
+    const f = shot.focus || S.D.focusAt || [0, 0, 0]; const bp = S.post.composer.passes.find(p => p.uniforms && p.uniforms.focus);
     if (bp) { bp.uniforms.focus.value = cam.position.distanceTo(new THREE.Vector3(...f)); if (shot.aperture) bp.uniforms.aperture.value = shot.aperture; }
   }
 }
@@ -139,7 +218,8 @@ function act(name, S, shot, t) {
 
 function renderSet(name, shot, t) {
   const S = getSet(name); renderer.toneMappingExposure = S.exposure;
-  act(name, S, shot, t); setCamera(S, shot, t); S.post.composer.render();
+  if (name === 'house' || name.startsWith('sec_')) stepAct(name, S, shot, t); else act(name, S, shot, t);
+  setCamera(S, shot, t); S.post.composer.render(); LAST_LABELS = projectLabels(S, shot, t);
 }
 
 window.renderFrame = (t, fmt = 'image/jpeg', q = 0.93) => {
@@ -152,6 +232,8 @@ window.renderFrame = (t, fmt = 'image/jpeg', q = 0.93) => {
     }
     ctx.fillStyle = '#ffffff'; ctx.fillRect(0, half - Math.round(4 * SCALE), W, Math.round(8 * SCALE));
   } else { renderSet(shot.set, shot, t); ctx.drawImage(canvas, 0, 0, RW, RH, 0, 0, W, H); }
+  if (LABEL_LANG && LAST_LABELS.length) previewLabels(LAST_LABELS);
   return out.toDataURL(fmt, q);
 };
+window.frameLabels = () => LAST_LABELS;
 window.ready = true;

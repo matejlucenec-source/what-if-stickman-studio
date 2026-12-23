@@ -1,4 +1,4 @@
-// Render the 3D frames of an episode (no captions): node render.js <episode.json> <framesdir> [--fps 30] [--from s] [--to s] [--scale 0.5] [--ss 1.5] [--png]
+// Render the 3D frames of an episode (no captions): node render.js <episode.json> <framesdir> [--fps 30] [--from s] [--to s] [--scale 0.5] [--ss 1.5] [--png] [--times 1,2] [--labels sk (preview: draw labels)]
 // Frame k shows second k/fps and is written as <framesdir>/f_<k 5 digits>.jpg (or .png). Ranges can run in parallel on several machines.
 const { chromium } = require('playwright'); const http = require('http'); const fs = require('fs'); const path = require('path');
 const ROOT = __dirname; const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json' };
@@ -13,9 +13,9 @@ const args = process.argv.slice(2); const opt = (k, d) => { const i = args.index
     if (!fs.existsSync(p) || fs.statSync(p).isDirectory()) { r.writeHead(404); return r.end(); }
     r.writeHead(200, { 'Content-Type': TYPES[path.extname(p)] || 'application/octet-stream' }); fs.createReadStream(p).pipe(r); }).listen(0);
   const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
-  const page = await browser.newPage({ viewport: { width: Math.round(1080 * scale), height: Math.round(1920 * scale) } });
+  const long = ep.format === 'long'; const page = await browser.newPage({ viewport: { width: Math.round((long ? 1920 : 1080) * scale), height: Math.round((long ? 1080 : 1920) * scale) } });
   page.on('pageerror', e => console.log('[pageerror]', e.message)); page.on('console', m => { if (m.type() === 'error') console.log('[page]', m.text()); });
-  await page.goto(`http://127.0.0.1:${srv.address().port}/episode.html?ep=/__episode.json&scale=${scale}&ss=${opt('ss', 1.5)}`);
+  await page.goto(`http://127.0.0.1:${srv.address().port}/episode.html?ep=/__episode.json&scale=${scale}&ss=${opt('ss', 1.5)}&labels=${opt('labels', '')}`);
   await page.waitForFunction('window.ready === true', null, { timeout: 300000 }); await page.evaluate(() => document.fonts.ready);
   if (opt('times')) {                                  // stills: --times 1.0,7.9 -> t_1.0.jpg ...
     for (const ts of opt('times').split(',')) { const t1 = Date.now(); const url = await page.evaluate(([t, f]) => window.renderFrame(t, f), [Number(ts), 'image/png']);
@@ -29,6 +29,8 @@ const args = process.argv.slice(2); const opt = (k, d) => { const i = args.index
     if (fs.existsSync(file) && fs.statSync(file).size > 1000) continue;            // resume after a crash
     const url = await page.evaluate(([t, f]) => window.renderFrame(t, f, 0.98), [k / fps, png ? 'image/png' : 'image/jpeg']);
     fs.writeFileSync(file, Buffer.from(url.split(',')[1], 'base64')); n++;
+    const labs = await page.evaluate(() => window.frameLabels ? window.frameLabels() : []);
+    if (labs.length) fs.writeFileSync(file.replace(/\.(jpg|png)$/, '.json'), JSON.stringify(labs));   // label anchors (0..1) for make.py
     if (n % 25 === 0) console.log(`frame ${k}/${k1} (${((Date.now() - t0) / n / 1000).toFixed(2)} s/frame)`);
   }
   console.log(`done: ${n} frames in ${((Date.now() - t0) / 1000).toFixed(0)} s (${n ? ((Date.now() - t0) / n / 1000).toFixed(2) : 0} s/frame)`);

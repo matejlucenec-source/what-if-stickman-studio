@@ -5,7 +5,7 @@ The 3D frames have no text; this script draws (PIL): hook text on frame 0, beat 
 white bold Montserrat + soft shadow, the spoken word in the accent colour, never the Nori yellow box), the 1975/2025 labels on the
 split-screen ending. Beats start at their fixed 'at' time (the 3D cuts are timed to them), like nowmation/rt60.py.
 Writes <slug>_<lang>.mp4, _thumb.jpg, _title/_description/_hashtags/_question/_thumbtext.txt for nowmation/telegram_send.py."""
-import argparse, glob, json, os, re, subprocess, sys
+import argparse, glob, json, math, os, re, subprocess, sys
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
@@ -61,12 +61,18 @@ def centered(text, size, cx, y, s):
 def voice_track(ep, lang, tmp, preview):
     beats = ep['beats']; starts, pcms, words = [], [], []; t_free = 0.0
     for i, b in enumerate(beats):
-        pcm, wb = E.voice(b['text'][lang], lang, os.path.join(tmp, f'v{i}.mp3'), preview)
+        pcm, wb = E.voice((b.get('tts') or {}).get(lang) or b['text'][lang], lang, os.path.join(tmp, f'v{i}.mp3'), preview)
+        if (b.get('tts') or {}).get(lang) and len(wb) == len(b['text'][lang].split()):      # captions show the written words, timed by the spoken ones
+            wb = [(a, e, w) for (a, e, _), w in zip(wb, b['text'][lang].split())]
         d = len(pcm) / SR if not preview else (wb[-1][1] if wb else 1)
         st = max(b['at'], t_free)
         if st - b['at'] > .6: print(f'WARNING {lang} beat {i} late by {st - b["at"]:.1f}s: shorten the line', flush=True)
         starts.append(st); pcms.append(pcm); words.append([(st + a, st + e, w) for a, e, w in wb]); t_free = st + d + .12
     comp = next((s for s in ep['shots'] if s['set'] == 'compare'), None)
+    if not ep.get('ending'):                                             # long videos: the ending is a normal beat
+        total = t_free + ep.get('tail', 6.0)
+        if total > ep.get('video_seconds', 1e9): print(f'WARNING {lang}: {total:.1f}s is longer than the rendered {ep["video_seconds"]}s; cut', flush=True); total = ep['video_seconds']
+        return starts, pcms, words, total
     end_start = max((comp['t0'] + .3) if comp else 0, t_free + .2)
     epcm, ewb = E.voice(ep['ending'][lang], lang, os.path.join(tmp, 'vend.mp3'), preview)
     edur = len(epcm) / SR if not preview else (ewb[-1][1] if ewb else 2)
@@ -187,13 +193,159 @@ def fit_telegram(path, total):
     for f in glob.glob(big + '.log*'): os.remove(f)
 
 
+# ------------------------------------------------------------------ LONG video (16:9, 1920x1080)
+LW, LH = 1920, 1080
+CH_NAME = {'en': 'nowMation', 'sk': 'Príbehobox'}
+SUB = {'en': 'SUBSCRIBE', 'sk': 'ODBERAŤ'}; CHAP = {'en': 'CHAPTER', 'sk': 'KAPITOLA'}
+
+
+def fmt_ts(t): t = int(t); return f'{t // 60}:{t % 60:02d}'
+
+
+def chapter_times(ep, starts):
+    """[(seconds, title)] from ep['chapters'] = [{beat: i, title: {en, sk}}]; the first chapter is always 0:00 (YouTube rule)"""
+    out = []
+    for i, c in enumerate(ep.get('chapters', [])):
+        out.append((0.0 if i == 0 else starts[min(c['beat'], len(starts) - 1)], c['title']))
+    return out
+
+
+def with_chapters(desc, chs, lang):
+    """replace the 'Chapters:' / 'Kapitoly:' block of the description with the real voice-over times"""
+    block = '\n'.join(f'{fmt_ts(t)} {ti[lang]}' for t, ti in chs)
+    head = {'en': 'Chapters:', 'sk': 'Kapitoly:'}[lang]
+    lines = desc.split('\n')
+    if any(l.strip().startswith(head) for l in lines):
+        out, skip = [], False
+        for l in lines:
+            if l.strip().startswith(head): out.append(head); out.append(block); skip = True; continue
+            if skip and re.match(r'^\s*\d+:\d\d', l): continue
+            skip = False; out.append(l)
+        return '\n'.join(out)
+    parts = desc.split('\n\n'); parts.insert(1, head + '\n' + block); return '\n\n'.join(parts)
+
+
+def layout_labels(labs, W_, H_, fs):
+    """same layout as episode.js layoutLabels: a column per side, sorted by anchor height, no overlaps"""
+    out = [dict(L, px=L['x'] * W_, py=L['y'] * H_) for L in labs]; gap = fs * 1.9
+    for side in ('l', 'r'):
+        col = sorted([L for L in out if L['side'] == side], key=lambda L: L['py']); last = -1e9
+        for L in col: L['ly'] = max(L['py'] - fs * .6, last + gap); last = L['ly']
+        if col and col[-1]['ly'] > H_ - fs * 2.6: d = col[-1]['ly'] - (H_ - fs * 2.6); [L.__setitem__('ly', L['ly'] - d) for L in col]
+    return out
+
+
+def render_long(ep, lang, framesdir, outdir, preview, fps_r, fps_o):
+    slug = ep['slug']; tmp = os.path.join(outdir, f'tmp_{lang}'); os.makedirs(tmp, exist_ok=True)
+    starts, pcms, words, total = voice_track(ep, lang, tmp, preview)
+    print(f'{lang}: long {total:.1f}s', flush=True)
+    sub = ep.get('subscribe'); sub_t = starts[sub['beat']] + sub.get('offset', 0.3) if sub else None
+    if sub_t is not None: ep = dict(ep, sfx_at=list(ep.get('sfx_at', [])) + [['pop', sub_t + .9], ['ding', sub_t + 1.0]])
+    chs = chapter_times(ep, starts)
+    wav = os.path.join(tmp, 'mix.f32'); mix_audio(ep, starts, pcms, total, wav)
+    files = frame_files(framesdir); kmax = max(files)
+    first = Image.open(files[min(files)]); ow, oh = (first.size if preview else (LW, LH)); s = ow / LW
+    allw = [w for grp in words for w in grp]; phs = []
+    for grp in words:
+        if grp: phs += [(a, b, [allw.index(grp[i]) for i in idx]) for a, b, idx in E.phrases(grp, maxw=4)]
+    beats = ep['beats']; acc = tuple(int(ep.get('accent', '#ffb347')[i:i + 2], 16) for i in (1, 3, 5))
+    ltext = ep.get('labelText', {})
+
+    def pill(ov, x, y, w, h, a, fill=(18, 22, 30), alpha=.85):
+        d = ImageDraw.Draw(ov); d.rounded_rectangle([x, y, x + w, y + h], h * .3, fill=(*fill, int(255 * alpha * a)))
+
+    def draw(img, t, labs):
+        items = []; ov = Image.new('RGBA', img.size, (0, 0, 0, 0)); d = ImageDraw.Draw(ov)
+        # 3D labels (anchors from render.js), one column per side with leader lines
+        fs = 30 * s
+        for L in layout_labels(labs, ow, oh, fs):
+            txt = (L.get('text') or ltext.get(L['id']) or {}).get(lang) or L['id']; tw = font(fs).getlength(txt); pw, ph = tw + 36 * s, fs * 1.6; a = L['a']
+            lx = ow - 50 * s - pw if L['side'] == 'r' else 50 * s; ly = L['ly'] - ph / 2
+            d.line([(L['px'], L['py']), (lx if L['side'] == 'r' else lx + pw, L['ly'])], fill=(255, 255, 255, int(230 * a)), width=max(1, int(3 * s)))
+            d.ellipse([L['px'] - 7 * s, L['py'] - 7 * s, L['px'] + 7 * s, L['py'] + 7 * s], fill=(255, 255, 255, int(255 * a)))
+            pill(ov, lx, ly, pw, ph, a); d = ImageDraw.Draw(ov); d.text((lx + 18 * s, ly + ph / 2), txt, font=font(fs), fill=(255, 255, 255, int(255 * a)), anchor='lm')
+        # beat label (the script's one on-screen label), top left
+        for i, b in enumerate(beats):
+            lab = (b.get('label') or {}).get(lang)
+            if lab and starts[i] <= t < starts[i] + 3.2:
+                lt = t - starts[i]; a = ease(lt / .2) * (1 - ease((lt - 2.9) / .3)); sz = 46 * s; tw = font(sz).getlength(lab)
+                pill(ov, 60 * s, 56 * s, tw + 60 * s, sz * 1.7, a); d = ImageDraw.Draw(ov)
+                d.rounded_rectangle([60 * s, 56 * s, 70 * s, 56 * s + sz * 1.7], 4 * s, fill=(*acc, int(255 * a)))
+                d.text((95 * s, 56 * s + sz * .85), lab, font=font(sz), fill=(255, 255, 255, int(255 * a)), anchor='lm')
+        # chapter card
+        for k, (ct, ti) in enumerate(chs):
+            if k > 0 and ct <= t < ct + 2.8:
+                lt = t - ct; a = ease(lt / .3) * (1 - ease((lt - 2.4) / .4))
+                band = Image.new('RGBA', img.size, (0, 0, 0, 0)); bd = ImageDraw.Draw(band); bd.rectangle([0, oh * .36, ow, oh * .64], fill=(12, 14, 18, int(170 * a))); img.alpha_composite(band)
+                items.append((*centered(f'{CHAP[lang]} {k}', 40 * s, ow / 2, oh * .39, s), f'{CHAP[lang]} {k}', 40 * s, acc, a))
+                items.append((*centered(ti[lang].upper(), 88 * s, ow / 2, oh * .45, s), ti[lang].upper(), 88 * s, (255, 255, 255), a))
+        # mid-video subscribe gag (the channel's own look): a red button pops in, gets pressed, the bell rings
+        if sub_t is not None and sub_t <= t < sub_t + 3.0:
+            lt = t - sub_t; a = ease(lt / .25) * (1 - ease((lt - 2.6) / .4)); press = 1 - .08 * max(0, 1 - abs(lt - .95) / .15)
+            sz = 54 * s * press; txt = SUB[lang] + ' 🔔'.replace(' 🔔', ''); tw = font(sz).getlength(txt); bw, bh = tw + 110 * s, sz * 1.9
+            bx, by = ow / 2 - bw / 2, oh * .2
+            pill(ov, bx, by, bw, bh, a, fill=(214, 40, 40), alpha=1); d = ImageDraw.Draw(ov)
+            d.text((bx + 40 * s, by + bh / 2), txt, font=font(sz), fill=(255, 255, 255, int(255 * a)), anchor='lm')
+            cx, cy, r = bx + bw - 45 * s, by + bh / 2, 16 * s * press; sw = .35 * math.sin(lt * 30) if 1.0 < lt < 1.8 else 0
+            d.pieslice([cx - r, cy - r, cx + r, cy + r * 1.3], 180 + sw * 57, 360 + sw * 57, fill=(255, 255, 255, int(255 * a)))
+            d.ellipse([cx - 4 * s, cy + r * .9, cx + 4 * s, cy + r * .9 + 8 * s], fill=(255, 255, 255, int(255 * a)))
+        # end card: the last 6 s, channel name + the comment question
+        if t > total - 6.0 and ep.get('question'):
+            a = ease((t - (total - 6.0)) / .6)
+            band = Image.new('RGBA', img.size, (0, 0, 0, 0)); ImageDraw.Draw(band).rectangle([0, 0, ow, oh], fill=(10, 12, 16, int(120 * a))); img.alpha_composite(band)
+            items.append((*centered(CH_NAME[lang], 64 * s, ow / 2, oh * .2, s), CH_NAME[lang], 64 * s, acc, a))
+            q = ep['question'][lang]; qs = 60 * s
+            while font(qs).getlength(q) > ow * .84 and qs > 30 * s: qs -= 2 * s
+            items.append((*centered(q, qs, ow / 2, oh * .34, s), q, qs, (255, 255, 255), a))
+        # captions: lower third, max 4 words, spoken word in the accent colour
+        cp = [p for p in phs if p[0] - .05 <= t <= p[1] + .3]
+        if cp:
+            a0, a1, idx = cp[-1]; a = ease((t - a0 + .05) / .12) * (1 - ease((t - a1 - .25) / .12)); sz = 60 * s
+            toks = [allw[i][2] for i in idx]; sp = font(sz).getlength(' ')
+            full = sum(font(sz).getlength(w) for w in toks) + sp * (len(toks) - 1)
+            if full > ow * .8: sz *= ow * .8 / full; sp = font(sz).getlength(' '); full = sum(font(sz).getlength(w) for w in toks) + sp * (len(toks) - 1)
+            x = (ow - full) / 2; y = oh * .84
+            for i, w in zip(idx, toks):
+                said = t >= allw[i][0] - .02; cur = said and t <= allw[i][1] + .05
+                items.append((x, y, w, sz, acc if cur else (255, 255, 255), a * (1 if said else .6))); x += font(sz).getlength(w) + sp
+        img.alpha_composite(ov); shadow_text(img, items, s)
+        return img
+
+    out = os.path.join(outdir, f'{slug}_{lang}.mp4')
+    ff = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{ow}x{oh}', '-r', str(fps_o), '-i', '-',
+                           '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', wav, '-c:v', 'libx264', '-preset', 'veryfast' if preview else 'slow', '-crf', '18', '-tune', 'animation',
+                           '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '160k', '-shortest', '-movflags', '+faststart', out], stdin=subprocess.PIPE)
+    def base(t):
+        k = min(kmax, int(round(t * fps_r)))
+        while k not in files and k > 0: k -= 1
+        im = Image.open(files[k]).convert('RGBA'); js = files[k].rsplit('.', 1)[0] + '.json'
+        labs = json.load(open(js)) if os.path.exists(js) else []
+        return (im if im.size == (ow, oh) else im.resize((ow, oh), Image.LANCZOS)), labs
+    for k in range(int(total * fps_o)):
+        t = k / fps_o; im, labs = base(t); ff.stdin.write(draw(im, t, labs).convert('RGB').tobytes())
+    ff.stdin.close(); ff.wait()
+    if ff.returncode: sys.exit('ffmpeg failed')
+    # YouTube thumbnail 1280x720: a strong frame + 2 lines of big text (thumb_text, '|' = line break)
+    th, _ = base(ep.get('thumb_at', total * .5)); th = th.resize((1280, 720), Image.LANCZOS); s2 = 1280 / LW
+    lines = ep['thumb_text'][lang].split('|'); it = []
+    for j, ln in enumerate(lines):
+        sz = 150 * s2
+        while font(sz).getlength(ln) > 1280 * .6 and sz > 40: sz -= 4
+        it.append((60, 90 + j * sz * 1.12, ln, sz, acc if j == len(lines) - 1 else (255, 255, 255), 1))
+    shadow_text(th, it, s2 * 1.5, blur=14, sh_a=220); th.convert('RGB').save(os.path.join(outdir, f'{slug}_{lang}_thumb.jpg'), quality=92)
+    desc = with_chapters(ep['description'][lang], chs, lang)
+    for k, v in (('title', ep['title'][lang]), ('description', desc), ('hashtags', ep['hashtags'][lang]), ('question', ep.get('question', {}).get(lang, '')), ('thumbtext', ep['thumb_text'][lang])):
+        open(os.path.join(outdir, f'{slug}_{lang}_{k}.txt'), 'w', encoding='utf-8').write(v)
+    print('wrote', out, '| chapters:', ', '.join(fmt_ts(t) for t, _ in chs), flush=True)
+
+
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('episode'); ap.add_argument('frames'); ap.add_argument('out')
     ap.add_argument('--langs', default='en,sk'); ap.add_argument('--preview', action='store_true')
     ap.add_argument('--fps', type=float, default=30, help='fps the frames were rendered at'); ap.add_argument('--out-fps', type=float, default=None)
     a = ap.parse_args(); ep = json.load(open(a.episode, encoding='utf-8')); os.makedirs(a.out, exist_ok=True)
     for lang in a.langs.split(','):
-        render_lang(ep, lang, a.frames, a.out, a.preview, a.fps, a.out_fps or a.fps)
+        (render_long if ep.get('format') == 'long' else render_lang)(ep, lang, a.frames, a.out, a.preview, a.fps, a.out_fps or a.fps)
 
 
 if __name__ == '__main__':

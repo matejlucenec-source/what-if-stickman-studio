@@ -1,6 +1,6 @@
 name: 3D how-it's-built Short (nowMation EN + Príbehobox SK)
 # Free 3D pipeline (owner approved the look 2026-12-22): Three.js in headless Chromium (software WebGL, no GPU) renders the
-# caption-free frames in 10 parallel chunks (build3d/render.js), then build3d/make.py voices every beat, draws captions, mixes
+# caption-free frames in parallel chunks (10 for a Short, 20 for a long video; 'parts' in the episode overrides) (build3d/render.js), then build3d/make.py voices every beat, draws captions, mixes
 # music + sfx and encodes one mp4 per language; nowmation/telegram_send.py sends them when send=yes.
 on:
   workflow_dispatch:
@@ -12,13 +12,28 @@ concurrency: build3d
 permissions:
   contents: write
 jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs: {parts: "${{ steps.p.outputs.parts }}", n: "${{ steps.p.outputs.n }}", fps: "${{ steps.p.outputs.fps }}", long: "${{ steps.p.outputs.long }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        run: |
+          python3 - <<'PY'
+          import json, os
+          ep = json.load(open('${{ inputs.episode }}')); long = ep.get('format') == 'long'
+          n = int(ep.get('parts', 20 if long else 10)); fps = ep.get('fps', 24 if long else 30)   # long videos: 20 parallel parts
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as f:
+              f.write(f'parts={json.dumps(list(range(n)))}\nn={n}\nfps={fps}\nlong={"yes" if long else "no"}\n')
+          PY
   frames:
+    needs: plan
     runs-on: ubuntu-latest
     timeout-minutes: 300
     strategy:
       fail-fast: true
       matrix:
-        part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]   # ~7 s per frame on a runner: 10 parts = ~15 min
+        part: ${{ fromJSON(needs.plan.outputs.parts) }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -29,13 +44,14 @@ jobs:
           npm ci --legacy-peer-deps
           npx playwright install --with-deps chromium
           sudo apt-get install -y -qq fonts-montserrat >/dev/null
-      - name: Render frames (part ${{ matrix.part }} of 10)
+      - name: Render frames (part ${{ matrix.part }} of ${{ needs.plan.outputs.n }})
         working-directory: build3d
         run: |
+          N=${{ needs.plan.outputs.n }}; FPS=${{ needs.plan.outputs.fps }}
           SEC=$(python3 -c "import json;print(json.load(open('../${{ inputs.episode }}'))['video_seconds'])")
-          FROM=$(python3 -c "print(round($SEC*${{ matrix.part }}/10, 3))"); TO=$(python3 -c "print(round($SEC*(${{ matrix.part }}+1)/10, 3))")
-          echo "part ${{ matrix.part }}: $FROM s .. $TO s"
-          node render.js "../${{ inputs.episode }}" ../frames --fps 30 --from $FROM --to $TO
+          FROM=$(python3 -c "print(round($SEC*${{ matrix.part }}/$N, 3))"); TO=$(python3 -c "print(round($SEC*(${{ matrix.part }}+1)/$N, 3))")
+          echo "part ${{ matrix.part }}: $FROM s .. $TO s at $FPS fps"
+          node render.js "../${{ inputs.episode }}" ../frames --fps $FPS --from $FROM --to $TO
       - uses: actions/upload-artifact@v4
         with:
           name: frames-${{ matrix.part }}
@@ -43,9 +59,9 @@ jobs:
           retention-days: 2
           compression-level: 0
   make:
-    needs: frames
+    needs: [plan, frames]
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 240
     env:
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       GOOGLE_TTS_KEY: ${{ secrets.GOOGLE_TTS_KEY }}
@@ -77,14 +93,15 @@ jobs:
       - name: Voice, captions, music, encode
         run: |
           ls frames | wc -l
-          python3 build3d/make.py "${{ inputs.episode }}" frames out --langs "${{ inputs.langs }}"
+          python3 build3d/make.py "${{ inputs.episode }}" frames out --langs "${{ inputs.langs }}" --fps ${{ needs.plan.outputs.fps }}
           SLUG=$(python3 -c "import json;print(json.load(open('${{ inputs.episode }}'))['slug'])"); echo "SLUG=$SLUG" >> $GITHUB_ENV
           for f in out/*.mp4; do ffmpeg -v error -y -i "$f" -vf "fps=1/4,scale=216:384,tile=6x2" -frames:v 1 "${f%.mp4}_sheet.jpg"; done
           ls -la out
       - name: Send to Telegram
         if: inputs.send == 'yes'
         working-directory: nowmation
-        run: python3 telegram_send.py ../out "$SLUG" "nowMation" "Príbehobox"
+        run: |
+          if [ "${{ needs.plan.outputs.long }}" = "yes" ]; then python3 telegram_send.py --long ../out "$SLUG" "nowMation" "Príbehobox"; else python3 telegram_send.py ../out "$SLUG" "nowMation" "Príbehobox"; fi
       - name: Review stills to the preview branch
         if: always()
         run: |
