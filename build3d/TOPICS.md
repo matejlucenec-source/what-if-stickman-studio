@@ -1,0 +1,34 @@
+# 3D "How it's made / how it works" – topic bank (EN + DE), ranked by proven demand
+
+Research 2026-12-23 (owner: "niečo, čo ľudí zaujíma, pozri Reddit, Google, YouTube"). Numbers are lifetime views of existing videos on
+the same subject, from tracker sites (OutlierKit, vidIQ, dittk), not re-checked on YouTube. Proof the format works now: Inside Machines-TK
+(3D mechanical Shorts only, started Aug 2026) reached 17.4M views by 9 Dec 2026, seven Shorts from Nov/Dec 2026 over 500k.
+German demand could not be measured (DE titles are translations, not tested keywords). ★ = 3D cutaway especially strong.
+
+| # | EN | DE | Evidence |
+|---|---|---|---|
+| 1 ★ | How an Electric Motor Really Spins | Wie ein Elektromotor wirklich funktioniert | Jared Owen 25M |
+| 2 ★ | What's Hidden Inside the Titanic | Was im Inneren der Titanic steckt | Jared Owen 22M |
+| 3 ★ | How the Space Shuttle Actually Worked | Wie das Space Shuttle wirklich funktionierte | Jared Owen 21M + 16M |
+| 4 ★ | Inside a Car Engine: Every Hidden Part | Im Automotor: jedes versteckte Teil | Animagraffs 19.8M; Inside Machines valve Short 1.35M (Nov 2026) |
+| 5 ★ | How a Jet Airliner Stays in the Sky | Wie ein Passagierjet wirklich fliegt | Animagraffs 19.5M |
+| 6 ★ | What's Under the Escalator Steps | Was unter der Rolltreppe passiert | Jared Owen 19M |
+| 7 ★ | Inside a 1700s Sailing Warship (life aboard) | Im Inneren eines Segelschiffs von 1765 | Animagraffs HMS Victory 15.1M (ship and life aboard, not the guns) |
+| 8 ★ | What's Inside the Statue of Liberty | Was in der Freiheitsstatue steckt | Jared Owen 14M |
+| 9 ★ | How the Enigma Machine Scrambled Secrets | Wie die Enigma Nachrichten verschlüsselte | Jared Owen 14M (strong for DE) |
+| 10 ★ | How a Microchip Is Made | Wie ein Computerchip hergestellt wird | Branch Education 12.0M; 2026 memory-chip shortage |
+| 11 ★ | How a Steam Locomotive Works | Wie eine Dampflok funktioniert | Animagraffs Big Boy 10.7M |
+| 12 | How Starlink Beams Internet From Space | Wie Starlink Internet aus dem All liefert | Branch Education 9.9M |
+| 13 | How Bluetooth Sends Sound Through Air | Wie Bluetooth funktioniert | Branch Education 8.3M |
+| 14 ★ | Inside a Graphics Card | Was in einer Grafikkarte steckt | Branch Education 7.96M |
+| 15 ★ | How Your Phone Stores Photos | Wie ein Speicherchip Daten speichert | Branch Education 5.66M |
+| 16 | How Video Game Graphics Are Made | Wie Videospielgrafik entsteht | Branch Education 5.46M |
+| 17 | How GPS Knows Exactly Where You Are (owner's pick) | Wie GPS weiß, wo du bist | Real Engineering 4.7M; Reddit ELI5 "How is GPS free?" 11.1k upvotes. Angle: free + needs Einstein |
+| 18 ★ | How a Car Clutch and Gearbox Work | Wie Kupplung und Getriebe funktionieren | Inside Machines Shorts 859k / 685k / 460k (Nov 2026) |
+| 19 | What Your Exhaust Smoke Color Means | Was die Farbe deiner Abgase verrät | Inside Machines Shorts 1.03M + 763k (Short only) |
+| 20 ★ | What Makes an Elevator Safe | Warum ein Aufzug nicht abstürzt | Jared Owen elevator video (views not verified) |
+
+Made: house_steps (How a house is really built, every hidden layer; EN + DE texts added 2026-12-23).
+Trend angles without numbers: folding-phone hinge (foldable iPhone, Oct 2026); winter: snow cannons, ski lifts, ice resurfacer.
+Left out on purpose: weapons (tank 64M, military helicopter 17M).
+Never copy those channels' videos or looks: the subject is shared, the story and the 3D are ours.
