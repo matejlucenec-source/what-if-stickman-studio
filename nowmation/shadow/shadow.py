@@ -264,7 +264,14 @@ def render(it, out, lang, fmt, preview=False, stills=None):
     if stills:
         for s in stills: Image.fromarray(frame(s)).save(os.path.join(out, f'still_{s:05.1f}.jpg'), quality=88)
         return T
-    produce(it, pcms, hits, total, frame, W, H, out, lang, seed, tmp); return T
+    global _FR; _FR = frame; cv2.setNumThreads(1); n = int(total * FPS60)      # 60 pictures a second on all processors (owner 2026-12-24: "sekané")
+    from multiprocessing import get_context
+    with get_context('fork').Pool(os.cpu_count()) as pool: it_ = pool.imap(_one, range(n), chunksize=6); produce(it, pcms, hits, total, lambda t: next(it_), W, H, out, lang, seed, tmp, FPS60)
+    return T
+
+
+FPS60 = 60; _FR = None
+def _one(k): return _FR(k / FPS60)
 
 
 def thumbnail(it, out, lang, W, H):
