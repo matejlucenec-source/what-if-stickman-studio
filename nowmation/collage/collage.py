@@ -201,7 +201,7 @@ def produce(it, pcms, hits, total, frame, W, H, out, lang, seed, tmp, sfps=SFPS)
     vt = vt[:N]; env = np.convolve(np.abs(vt), np.ones(SR // 4) / (SR // 4), 'same'); env = np.clip(env / max(1e-6, env.max()) * 4, 0, 1); mus = music(total, it.get('mood', 'tension'), seed)[:N]; mix = vt.copy(); mix[:len(mus)] += mus * (.30 - .19 * env[:len(mus)])
     for a, name, g in hits: s = sfx(name) * g; k = int(a * SR); s = s[:max(0, N - k)]; mix[k:k + len(s)] += s
     wav = os.path.join(tmp, 'mix.f32'); mix.astype(np.float32).tofile(wav); mp4 = os.path.join(out, f"{it['slug']}_{lang}.mp4")
-    ff = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(sfps), '-i', '-', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', wav, '-af', 'loudnorm=I=-15:TP=-1.5:LRA=9', '-r', str(FPS),
+    ff = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(sfps), '-i', '-', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', wav, '-af', 'loudnorm=I=-15:TP=-1.5:LRA=9', '-r', str(max(FPS, sfps)),
                            '-c:v', 'libx264', '-preset', 'medium', '-crf', '20', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-shortest', '-movflags', '+faststart', mp4], stdin=subprocess.PIPE)
     for k in range(int(total * sfps)): ff.stdin.write(frame(k / sfps).tobytes())
     ff.stdin.close()

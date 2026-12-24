@@ -9,7 +9,7 @@ except ImportError: import cairocffi as cairo
 import cv2, numpy as np
 from PIL import Image, ImageDraw, ImageFont
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE); sys.path[:0] = [ROOT, os.path.join(ROOT, 'collage')]
-PI = math.pi; FPS = 30
+PI = math.pi; FPS = 60
 E = lambda u: (lambda x: x * x * (3 - 2 * x))(min(1, max(0, u)))
 L = lambda a, b, u: a + (b - a) * u
 hexc = lambda h: tuple(int(h[i:i + 2], 16) / 255 for i in (1, 3, 5))
@@ -219,6 +219,20 @@ class World:
             sw = (math.sin(t * 1.7 + x * .09) * .9 + math.sin(t * 3.1 + ph) * .35) * h / 6; w = .42 + .05 * h; rgb(c, T['blade'][k]); c.move_to(x - w, .9); c.curve_to(x - w * .6, -h * .5, x + b * .5 + sw * .5, -h * .8, x + b + sw, -h); c.curve_to(x + b * .5 + sw * .5 + w, -h * .7, x + w, -h * .4, x + w, .9); c.close_path(); c.fill()
 
 
+class Take:
+    """one continuous film: story time in seconds, words found by (scene, word)"""
+    def __init__(s, world, T, W, H): s.world, s.T_, s.W, s.H, s.T = world, T, W, H, 0
+    def at(s, i, word=None, d=0):
+        from collage import at_time
+        a, dur, wb = s.T_[i]; return a + d + (at_time('@' + word, wb) if word else 0)
+    def end(s, i): a, d, _ = s.T_[i]; return a + d
+
+
+def track(K, n, sm=.4):
+    """[(time, value), ...] -> smooth curve on every frame: no jerk at the start or the end of a move"""
+    t = np.arange(-FPS * 2, n + FPS * 2) / FPS; v = np.interp(t, [k[0] for k in K], [k[1] for k in K]); r = int(sm * FPS * 3); g = np.exp(-(np.arange(-r, r + 1) / (sm * FPS)) ** 2 / 2); g /= g.sum(); v = np.convolve(np.pad(v, r, 'edge'), g, 'valid'); return v[FPS * 2:FPS * 2 + n]
+
+
 class Shot:
     """what a scene function gets: time, words, world, format"""
     def __init__(s, w, words, dur, W, H, t): s.world, s.words, s.dur, s.W, s.H, s.T = w, words, dur, W, H, t
@@ -266,8 +280,9 @@ def render(M, out, fmt, preview, stills):
         pcm, wb = EN.voice(sc['say'], lang, f'{tmp}/v{i}.mp3', preview); d = (len(pcm) / SR if not preview else wb[-1][1]) + sc.get('hold', .1); T.append((t, d, wb)); pcms.append((t, pcm)); hits += [(t + at_time(w, wb), n, .7) for n, w in sc.get('sfx', [])]; t += d
     total = t + .5; world = M.world(); hot = {k: tuple(int(255 * q) for q in hexc(v)) for k, v in it.get('hot', {}).items()}; yy, xx = np.mgrid[0:H, 0:W]; r = np.hypot((xx - W / 2) / (W * .72), (yy - H * .47) / (H * .62)); VIG = (256 * (1 - .5 * np.clip(r - .5, 0, 1) ** 1.4)).clip(0, 256).astype(np.uint16)[..., None]
     caps = [[(a, b, text_img(x.split(), int(H * (.045 if H > W else .07)), hot, W)) for a, b, x in phrases(wb, 3)] for _, _, wb in T]; print(fmt, len(T), 'scenes', round(total, 1), 's', flush=True)
+    TK = Take(world, T, W, H); n_all = int(total * FPS); M.prepare(TK, n_all)
     def frame(tt):
-        i = next((k for k, (a, d, _) in enumerate(T) if tt < a + d), len(T) - 1); a, d, wb = T[i]; lt = max(0, tt - a); s = cairo.ImageSurface(cairo.FORMAT_RGB24, W, H); c = cairo.Context(s); M.SCENES[i]['draw'](c, Shot(world, wb, d, W, H, tt), lt); s.flush(); f = np.frombuffer(s.get_data(), np.uint8).reshape(H, W, 4)[..., 2::-1].copy(); f = (f.astype(np.uint16) * VIG >> 8).astype(np.uint8)
+        i = next((k for k, (a, d, _) in enumerate(T) if tt < a + d), len(T) - 1); lt = max(0, tt - T[i][0]); s = cairo.ImageSurface(cairo.FORMAT_RGB24, W, H); c = cairo.Context(s); TK.T = tt; M.take(c, TK, tt, min(n_all - 1, int(round(tt * FPS)))); s.flush(); f = np.frombuffer(s.get_data(), np.uint8).reshape(H, W, 4)[..., 2::-1].copy(); f = (f.astype(np.uint16) * VIG >> 8).astype(np.uint8)
         q = next((q for q in caps[i] if q[0] <= lt <= q[1] + .3), None)
         if q: k = 1 + .12 * max(0, 1 - (lt - q[0]) / .12); blend(f, q[2], W / 2, H * (.7 if H > W else .88), 0, k)
         return f
@@ -275,8 +290,16 @@ def render(M, out, fmt, preview, stills):
         ts = [a + d * u for a, d, _ in T for u in (.12, .5, .9)] if stills == 'auto' else [float(x) for x in stills.split(',')]
         for x in ts: Image.fromarray(frame(x)).save(f'{out}/still_{x:06.2f}.jpg', quality=90)
         return T
-    if it.get('mood'): pass
-    produce(it, pcms, hits, total, frame, W, H, out, lang, 7, tmp); return T
+    hits += [(TK.at(*q[1:]), q[0], q[4] if len(q) > 4 else .7) for q in getattr(M, 'SOUNDS', [])]
+    from multiprocessing import get_context
+    global _FR; _FR = frame; cv2.setNumThreads(1)
+    with get_context('fork').Pool(os.cpu_count()) as pool:
+        it_ = pool.imap(_one, range(n_all), chunksize=6); produce(it, pcms, hits, total, lambda t: next(it_), W, H, out, lang, 7, tmp, FPS)
+    return T
+
+
+_FR = None
+def _one(k): return _FR(k / FPS)
 
 
 if __name__ == '__main__':
