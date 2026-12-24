@@ -89,6 +89,23 @@ def main():
         if m: continue
         for b2, s2, t2 in made:
             if (b2, s2) != (b, s) and close(s + ' ' + t, s2 + ' ' + t2): bad.append(f'{b}/{s} ~ already made {b2}/{s2} ({t2})')
+    # owner 2026-12-24: every number needs a source: a waiting item with numbers in its text but no source at all is flagged
+    for bank in ('kbank', 'wbank', 'rbank', 'xbank', 'lbank'):
+        for f in sorted(glob.glob(os.path.join(HERE, bank, '*.json'))):
+            raw = open(f, encoding='utf-8').read(); low = raw.lower()
+            try: data = json.loads(raw)
+            except Exception: continue
+            for d in (data if isinstance(data, list) else [data]):
+                if not isinstance(d, dict) or not d.get('slug') or any(d['slug'] == s_ and m for b_, s_, t_, m in its): continue
+                spoken = []
+                def grab(o, key=None):
+                    if isinstance(o, dict): [grab(v, k) for k, v in o.items() if k not in ('description', 'post', 'sources', 'hashtags')]
+                    elif isinstance(o, list): [grab(v, key) for v in o]
+                    elif isinstance(o, str) and key in ('en', 'say', 'text', 'line'): spoken.append(o)
+                grab(d.get('scenes', d.get('beats', d.get('chapters', d.get('segments', [])))))
+                sub = json.dumps(d, ensure_ascii=False).lower()
+                if re.search(r'\d', ' '.join(spoken)) and not any(k in sub for k in ('source', 'zdroj', 'http')):
+                    bad.append(f'{bank}/{d["slug"]}: numbers without any source')
     print('\n'.join(bad) or 'no duplicates'); sys.exit(1 if bad else 0)
 
 
