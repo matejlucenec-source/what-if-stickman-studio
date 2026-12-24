@@ -1,0 +1,27 @@
+name: Topic check (no topic twice across our banks)
+on:
+  push:
+    branches: [main]
+    paths: ["nowmation/kbank/**", "nowmation/wbank/**", "nowmation/rbank/**", "nowmation/xbank/**", "nowmation/lbank/**", "nori/videos/**", "build3d/episodes/**"]
+  workflow_dispatch: {}
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+    defaults:
+      run:
+        working-directory: nowmation
+    steps:
+      - uses: actions/checkout@v4
+      - name: Look for waiting items that repeat a topic we already made
+        run: |
+          if ! python3 topics.py check > /tmp/dup.txt; then
+            cat /tmp/dup.txt
+            [ -n "$TELEGRAM_BOT_TOKEN" ] && python3 telegram_send.py --text "⚠️ Opakovaná téma v zásobníku (už sme ju robili): $(head -c 900 /tmp/dup.txt). Claude ju pri najbližšom behu vyradí." || true
+            exit 1
+          fi

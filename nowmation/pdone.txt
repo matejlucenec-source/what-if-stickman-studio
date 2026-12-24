@@ -9,3 +9,5 @@ cobra_hen
 asch_lines
 asch_lines
 fence_nails
+cracked_pot
+lost_horse
