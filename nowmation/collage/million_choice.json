@@ -1,0 +1,512 @@
+{
+ "slug": "million_choice",
+ "only": "en",
+ "pair": "million",
+ "mood": "tension",
+ "scenes": [
+  {
+   "say": "Seven a.m. Your phone buzzes.",
+   "bg": [
+    "cream",
+    "red",
+    "bottom"
+   ],
+   "items": [
+    {
+     "img": "clock",
+     "x": 0.5,
+     "y": 0.36,
+     "h": 0.36,
+     "rot": -6,
+     "at": 0,
+     "idle": "shake",
+     "burst": "yellow"
+    },
+    {
+     "img": "phone",
+     "x": 0.54,
+     "y": 0.66,
+     "h": 0.66,
+     "rot": 6,
+     "in": "up",
+     "at": "@phone"
+    }
+   ],
+   "labels": [
+    {
+     "t": "7:00",
+     "x": 0.5,
+     "y": 0.11,
+     "size": 0.095,
+     "style": "white",
+     "rot": -4,
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": "Plus one million euros.",
+   "bg": [
+    "yellow",
+    "navy",
+    "bottom"
+   ],
+   "items": [
+    {
+     "img": "coins",
+     "x": 0.14,
+     "y": 0.7,
+     "h": 0.2,
+     "in": "drop",
+     "at": "@one",
+     "n": 12,
+     "spread": 0.95,
+     "spready": 0.3,
+     "gap": 0.06,
+     "bw": false
+    }
+   ],
+   "labels": [
+    {
+     "t": "€{}",
+     "from": 0,
+     "to": 1000000,
+     "dur": 0.9,
+     "x": 0.5,
+     "y": 0.3,
+     "size": 0.072,
+     "style": "red",
+     "rot": -5,
+     "at": 0,
+     "burst": "cream"
+    },
+    {
+     "t": "is yours.",
+     "x": 0.62,
+     "y": 0.4,
+     "size": 0.05,
+     "style": "type",
+     "rot": 4,
+     "at": "@euros"
+    }
+   ],
+   "hold": 0.3
+  },
+  {
+   "say": "You quit your job before breakfast.",
+   "bg": [
+    "teal",
+    "cream",
+    "bottom"
+   ],
+   "items": [
+    {
+     "img": "phone",
+     "x": 0.45,
+     "y": 0.42,
+     "h": 0.62,
+     "rot": -5,
+     "in": "left",
+     "at": 0
+    },
+    {
+     "img": "car",
+     "x": 0.52,
+     "y": 0.68,
+     "h": 0.19,
+     "in": "right",
+     "at": "@before",
+     "bw": false
+    }
+   ],
+   "labels": [
+    {
+     "t": "I QUIT.",
+     "x": 0.44,
+     "y": 0.33,
+     "size": 0.06,
+     "style": "red",
+     "rot": -9,
+     "at": "@quit"
+    },
+    {
+     "t": "Sorry, boss.",
+     "x": 0.64,
+     "y": 0.13,
+     "size": 0.05,
+     "style": "type",
+     "rot": 5,
+     "at": "@job"
+    }
+   ]
+  },
+  {
+   "say": "But everyone on Earth got the same message.",
+   "bg": [
+    "ink",
+    "pink",
+    "bottom"
+   ],
+   "items": [
+    {
+     "img": "phone",
+     "x": 0.2,
+     "y": 0.3,
+     "h": 0.34,
+     "rot": -8,
+     "in": "left",
+     "at": 0.1
+    },
+    {
+     "img": "phone",
+     "x": 0.52,
+     "y": 0.26,
+     "h": 0.34,
+     "rot": 3,
+     "in": "down",
+     "at": "@everyone"
+    },
+    {
+     "img": "phone",
+     "x": 0.84,
+     "y": 0.32,
+     "h": 0.34,
+     "rot": 9,
+     "in": "right",
+     "at": "@earth"
+    },
+    {
+     "img": "phone",
+     "x": 0.32,
+     "y": 0.6,
+     "h": 0.36,
+     "rot": 5,
+     "in": "left",
+     "at": "@got"
+    },
+    {
+     "img": "phone",
+     "x": 0.72,
+     "y": 0.6,
+     "h": 0.36,
+     "rot": -6,
+     "in": "right",
+     "at": "@same"
+    }
+   ],
+   "labels": [
+    {
+     "t": "+1M",
+     "x": 0.18,
+     "y": 0.25,
+     "size": 0.034,
+     "style": "yellow",
+     "rot": -8,
+     "at": 0.3
+    },
+    {
+     "t": "+1M",
+     "x": 0.5,
+     "y": 0.21,
+     "size": 0.034,
+     "style": "yellow",
+     "rot": 3,
+     "at": "@on"
+    },
+    {
+     "t": "+1M",
+     "x": 0.82,
+     "y": 0.27,
+     "size": 0.034,
+     "style": "yellow",
+     "rot": 9,
+     "at": "@got"
+    },
+    {
+     "t": "+1M",
+     "x": 0.3,
+     "y": 0.55,
+     "size": 0.038,
+     "style": "yellow",
+     "rot": 5,
+     "at": "@the"
+    },
+    {
+     "t": "+1M",
+     "x": 0.7,
+     "y": 0.55,
+     "size": 0.038,
+     "style": "yellow",
+     "rot": -6,
+     "at": "@message"
+    }
+   ],
+   "hold": 0.25
+  },
+  {
+   "say": "Eight o'clock. The café is closed. Nobody came to work.",
+   "bg": [
+    "teal",
+    "ink",
+    "bottom"
+   ],
+   "items": [
+    {
+     "img": "coffee",
+     "x": 0.45,
+     "y": 0.42,
+     "h": 0.36,
+     "rot": 8,
+     "at": 0.1,
+     "burst": "cream"
+    }
+   ],
+   "labels": [
+    {
+     "t": "8:00",
+     "x": 0.3,
+     "y": 0.12,
+     "size": 0.08,
+     "style": "white",
+     "rot": -4,
+     "at": 0
+    },
+    {
+     "t": "CLOSED",
+     "x": 0.5,
+     "y": 0.42,
+     "size": 0.085,
+     "style": "red",
+     "rot": -10,
+     "at": "@closed"
+    },
+    {
+     "t": "Gone.|Got a million.",
+     "x": 0.5,
+     "y": 0.65,
+     "size": 0.05,
+     "style": "type",
+     "rot": 3,
+     "at": "@nobody"
+    }
+   ],
+   "marks": [
+    {
+     "type": "cross",
+     "x": 0.5,
+     "y": 0.42,
+     "r": 0.15,
+     "at": "@closed",
+     "col": "red"
+    }
+   ],
+   "hold": 0.2
+  },
+  {
+   "say": "By noon, the shelves are empty.",
+   "bg": [
+    "cream",
+    "navy",
+    "bottom"
+   ],
+   "items": [
+    {
+     "img": "shelf",
+     "x": 0.5,
+     "y": 0.44,
+     "h": 0.44,
+     "rot": 4,
+     "in": "right",
+     "at": 0,
+     "bw": "print"
+    }
+   ],
+   "labels": [
+    {
+     "t": "12:00",
+     "x": 0.3,
+     "y": 0.13,
+     "size": 0.08,
+     "style": "black",
+     "rot": -4,
+     "at": "@noon"
+    }
+   ],
+   "marks": [
+    {
+     "type": "circle",
+     "x": 0.5,
+     "y": 0.44,
+     "r": 0.15,
+     "at": "@empty",
+     "col": "yellow"
+    }
+   ]
+  },
+  {
+   "say": "By evening, a loaf of bread costs five thousand.",
+   "bg": [
+    "yellow",
+    "red",
+    "bottom"
+   ],
+   "items": [
+    {
+     "img": "bread",
+     "x": 0.5,
+     "y": 0.38,
+     "h": 0.27,
+     "rot": -8,
+     "at": 0.15,
+     "bw": false,
+     "burst": "red"
+    }
+   ],
+   "labels": [
+    {
+     "t": "19:00",
+     "x": 0.3,
+     "y": 0.12,
+     "size": 0.08,
+     "style": "black",
+     "rot": 4,
+     "at": 0
+    },
+    {
+     "t": "€{}",
+     "from": 2,
+     "to": 5000,
+     "dur": 0.8,
+     "x": 0.5,
+     "y": 0.62,
+     "size": 0.1,
+     "style": "white",
+     "rot": -5,
+     "at": "@costs"
+    }
+   ],
+   "marks": [
+    {
+     "type": "under",
+     "x": 0.2,
+     "y": 0.69,
+     "x2": 0.82,
+     "y2": 0.675,
+     "at": "@thousand",
+     "col": "ink"
+    }
+   ],
+   "hold": 0.2
+  },
+  {
+   "say": "You are a millionaire. And you are hungry.",
+   "bg": [
+    "ink",
+    "red",
+    "bottom"
+   ],
+   "items": [
+    {
+     "img": "coins",
+     "x": 0.12,
+     "y": 0.67,
+     "h": 0.24,
+     "in": "drop",
+     "at": 0,
+     "n": 7,
+     "dx": 0.13,
+     "gap": 0.06,
+     "bw": false
+    }
+   ],
+   "labels": [
+    {
+     "t": "MILLIONAIRE",
+     "x": 0.5,
+     "y": 0.2,
+     "size": 0.052,
+     "style": "yellow",
+     "rot": -3,
+     "at": "@millionaire"
+    },
+    {
+     "t": "HUNGRY",
+     "x": 0.5,
+     "y": 0.4,
+     "size": 0.09,
+     "style": "white",
+     "rot": 5,
+     "at": "@hungry"
+    }
+   ],
+   "hold": 0.3
+  },
+  {
+   "say": "So what do you take? The million, or the bread?",
+   "bg": [
+    "navy",
+    "yellow",
+    "bottom"
+   ],
+   "items": [
+    {
+     "img": "coins",
+     "x": 0.27,
+     "y": 0.3,
+     "h": 0.32,
+     "rot": -5,
+     "in": "left",
+     "at": "@million",
+     "bw": false
+    },
+    {
+     "img": "bread",
+     "x": 0.62,
+     "y": 0.62,
+     "h": 0.27,
+     "rot": 6,
+     "in": "right",
+     "at": "@bread",
+     "bw": false
+    }
+   ],
+   "labels": [
+    {
+     "t": "A",
+     "x": 0.7,
+     "y": 0.24,
+     "size": 0.13,
+     "style": "red",
+     "rot": 5,
+     "at": "@million"
+    },
+    {
+     "t": "OR",
+     "x": 0.5,
+     "y": 0.46,
+     "size": 0.06,
+     "style": "white",
+     "rot": -4,
+     "at": "@or"
+    },
+    {
+     "t": "B",
+     "x": 0.18,
+     "y": 0.62,
+     "size": 0.13,
+     "style": "red",
+     "rot": -5,
+     "at": "@bread"
+    }
+   ],
+   "hold": 0.9
+  }
+ ],
+ "post": {
+  "en": {
+   "title": "€1,000,000 or a loaf of bread?",
+   "description": "",
+   "hashtags": "#whatif"
+  }
+ }
+}

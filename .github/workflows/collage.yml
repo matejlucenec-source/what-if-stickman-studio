@@ -1,9 +1,10 @@
-name: Collage engine (Get New Infos)
+name: New engines - sample (collage = Get New Infos, shadow = Príbehobox)
 on:
   workflow_dispatch:
     inputs:
-      item: {description: "item in nowmation/collage", required: true, default: "million_sample.json"}
-      fmt: {description: "16x9 or 9x16", required: false, default: "16x9"}
+      engine: {description: "collage or shadow", required: true, default: "collage"}
+      item: {description: "item file in that folder", required: true, default: "million_choice.json"}
+      fmt: {description: "16x9 or 9x16", required: false, default: "9x16"}
       send: {description: "yes = send to Telegram as a sample", required: false, default: "no"}
 permissions: {contents: write}
 jobs:
@@ -13,6 +14,8 @@ jobs:
     env:
       GOOGLE_TTS_KEY: ${{ secrets.GOOGLE_TTS_KEY }}
       GVOICE_EN: en-US-Chirp3-HD-Achird
+      GVOICE_SK: sk-SK-Chirp3-HD-Enceladus
+      ENG: ${{ inputs.engine }}
       TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
       TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
       ITEM: ${{ inputs.item }}
@@ -27,7 +30,7 @@ jobs:
       - run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-montserrat libcairo2 >/dev/null
           pip install -q cairocffi numpy scipy edge-tts faster-whisper pillow opencv-python-headless "rembg[cpu]"
-          python3 collage/collage.py "collage/$ITEM" out --fmt "$FMT"
+          python3 "$ENG/$ENG.py" "$ENG/$ITEM" out --fmt "$FMT"
           ls -la out
       - name: Review frames (no video stored)
         run: |
@@ -36,16 +39,16 @@ jobs:
           from faster_whisper import WhisperModel
           import wave, numpy as np
           w = wave.open('rv/a.wav'); a = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float32) / 32768
-          s, _ = WhisperModel('small', compute_type='int8').transcribe(a, language='en')
+          s, _ = WhisperModel('small', compute_type='int8').transcribe(a, language='sk' if __import__('os').environ['ENG'] == 'shadow' else 'en')
           open('rv/t.txt', 'w').write(''.join('%5.1f-%5.1f %s\n' % (x.start, x.end, x.text) for x in s))
           PY
-          rm rv/a.wav; cd rv && git init -q && git checkout -q -b review-collage && git add . && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm r && git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" review-collage
+          rm rv/a.wav; [ -f rv/t.txt ]; cd rv && git init -q && git checkout -q -b review-$ENG && git add . && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm r && git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" review-$ENG
       - name: Telegram sample
         if: inputs.send == 'yes'
         run: |
           python3 - <<'PY'
           import glob, sys
           sys.path.insert(0, '.'); import telegram_send as t
-          t.text('━━━━━━━━━━━━━━\n📺 <b>GET NEW INFOS</b> 🇬🇧\nUKÁŽKA nového vzhľadu. Ešte nezverejňuj.\n━━━━━━━━━━━━━━')
-          v = t.shrink(glob.glob('out/*.mp4')[0]); t.post('sendVideo', {'supports_streaming': 'true'}, [('video', v)])
+          t.text('━━━━━━━━━━━━━━\n📺 <b>' + ('PRÍBEHOBOX</b> 🇸🇰' if __import__('os').environ['ENG'] == 'shadow' else 'GET NEW INFOS</b> 🇬🇧') + '\nUKÁŽKA nového vzhľadu. Ešte nezverejňuj.\n━━━━━━━━━━━━━━')
+          v = glob.glob('out/*.mp4')[0]; assert __import__('os').path.getsize(v) < 49e6; t.post('sendVideo', {'supports_streaming': 'true', **({'width': 1080, 'height': 1920} if __import__('os').environ['FMT'] == '9x16' else {'width': 1920, 'height': 1080})}, [('video', v)])
           PY

@@ -37,7 +37,7 @@ def torn_mask(w, h, side, frac, seed):
 
 
 def background(w, h, bg, seed):
-    base, sheet, side = (list(bg) + ['right'])[:3]; im = Image.fromarray(paper(w, h, PAPER[base], seed)); m = torn_mask(w, h, side, .5 if side in ('left', 'right') else .3, seed)
+    base, sheet, side = (list(bg) + ['right'])[:3]; im = Image.fromarray(paper(w, h, PAPER[base], seed)); m = torn_mask(w, h, side, .5 if side in ('left', 'right') else (.42 if h > w else .3), seed)
     im.paste((0, 0, 0), (0, 0), m.filter(ImageFilter.GaussianBlur(16)).point(lambda v: v * 4 // 10)); im.paste((255, 253, 247), (0, 0), m.filter(ImageFilter.MaxFilter(13))); im.paste(Image.fromarray(paper(w, h, PAPER[sheet], seed + 9)), (0, 0), m)
     return np.asarray(im).copy()
 
@@ -129,7 +129,7 @@ def phrases(words, n=5):
     out, cur = [], []
     for w in words:
         cur.append(w)
-        if len(cur) >= n or re.search(r'[.!?:…]$', w[2]) or (len(cur) >= 3 and w[2].endswith(',')): out.append(cur); cur = []
+        if len(cur) >= n or (sum(len(x[2]) for x in cur) > 17 and n < 5) or re.search(r'[.!?:…]$', w[2]) or (len(cur) >= 3 and w[2].endswith(',')): out.append(cur); cur = []
     if cur: out[-1 if out and len(cur) == 1 else len(out):] = [out[-1] + cur] if out and len(cur) == 1 else [cur]
     return [(p[0][0], p[-1][1], ' '.join(x[2] for x in p)) for p in out]
 
@@ -152,12 +152,14 @@ def sprites(it, W, H, photos):
 
 def draw(it, S, i, lt, dur, W, H, words, bgs, caps, seed):
     sc = it['scenes'][i]; f = bgs[i].copy(); n = int(lt * SFPS); jit = random.Random(n // 3 * 31 + i)
-    for q, sp in zip(sc.get('items', []), S[i][0]):
+    for q in sc.get('items', []) + sc.get('labels', []):
+        if q.get('burst'): burst(f, q['x'] * W, q['y'] * H, max(W, H) * .8, PAPER[q['burst']], lt - at_time(q.get('at'), words), n * .012)
+    for qi, (q, sp) in enumerate(zip(sc.get('items', []), S[i][0])):
         t0 = at_time(q.get('at'), words)
         for k in range(q.get('n', 1)):
             e = enter(q.get('in', 'slam'), lt - t0 - k * q.get('gap', .09), W, H)
             if not e: continue
-            r = q.get('rot', 0) + jit.uniform(-.7, .7) + (random.Random(k * 7 + 1).uniform(-14, 14) if k else 0); jx = jit.uniform(-9, 9) if q.get('idle') == 'shake' else 0
+            r = q.get('rot', 0) + jit.uniform(-.7, .7) + (random.Random(k * 7 + 1).uniform(-14, 14) if k else 0); jx = jit.uniform(-14, 14) if q.get('idle') == 'shake' else 0; r += 2.2 * math.sin(lt * 1.9 + qi * 2 + k); e = (e[0], e[1] + H * .006 * math.sin(lt * 2.3 + qi + k), e[2] * (1 + q.get('grow', .05) * min(1, max(0, lt - t0) / 2.5)), e[3])
             blend(f, sp, q['x'] * W + k * q.get('dx', 0) * W + (random.Random(k).uniform(-.5, .5) * q.get('spread', 0) * W if k else 0) + e[0] + jx, q['y'] * H + k * q.get('dy', 0) * H + (random.Random(k + 50).uniform(-.5, .5) * q.get('spready', 0) * H if k else 0) + e[1], r + e[3], e[2])
     for j, mk in enumerate(sc.get('marks', [])): marker(f, mk, lt - at_time(mk.get('at'), words), W, H, n // 3 + j)
     for j, (q, sp) in enumerate(zip(sc.get('labels', []), S[i][1])):
@@ -166,10 +168,23 @@ def draw(it, S, i, lt, dur, W, H, words, bgs, caps, seed):
         if sp is None: p = min(1, u / q.get('dur', 1.4)); p = 1 - (1 - p) ** 3; v = q['from'] + (q['to'] - q['from']) * p; sp = label_sprite(q['t'].replace('{}', format(int(round(v)), ',')), q['size'] * H, q.get('style', 'white'), H, i * 7 + j)
         hw = sp.shape[1] / 2 * 1.02 - H * .02; lx = min(max(q['x'] * W, hw + W * .02), W * .98 - hw) if hw * 2 < W * .96 else W / 2      # a label is never cut by the frame
         blend(f, sp, lx + e[0], q['y'] * H + e[1], q.get('rot', 0) + jit.uniform(-.4, .4) + e[3], e[2])
-    z = 1 + .05 * lt / max(.1, dur); M = np.float32([[z, 0, W / 2 * (1 - z)], [0, z, H * .45 * (1 - z)]]); f = cv2.warpAffine(f, M, (W, H), borderMode=cv2.BORDER_REPLICATE)
+    pz = 0                                              # the camera flinches at every hit
+    for q in sc.get('items', []) + sc.get('labels', []):
+        v = lt - at_time(q.get('at'), words) - .1
+        if q.get('in', 'slam') in ('slam', 'drop') and 0 <= v < .3: pz = max(pz, (1 - v / .3) ** 2)
+    z = 1 + .06 * lt / max(.1, dur) + .035 * pz; M = np.float32([[z, 0, W / 2 * (1 - z) + pz * jit.uniform(-9, 9)], [0, z, H * .45 * (1 - z) + pz * jit.uniform(-9, 9)]]); f = cv2.warpAffine(f, M, (W, H), borderMode=cv2.BORDER_REPLICATE)
     c = next((c for c in caps if c[0] <= lt <= c[1] + .35), None)
-    if c: blend(f, c[3], W / 2, H * (.925 if W > H else .82), 0, 1)
+    if c: blend(f, c[3], W / 2, H * (.925 if W > H else .775), 0, 1)
     return f
+
+
+def burst(frame, cx, cy, R, col, u, turn, n=18):
+    """paper sunburst behind the main thing"""
+    if u < 0: return
+    k = min(1, u / .3); k = (1 - (1 - k) ** 3) * R; S = 8; lay = np.zeros(frame.shape[:2], np.uint8)
+    for i in range(n):
+        a = 2 * math.pi * i / n + turn; pts = np.int32([[cx * S, cy * S]] + [[(cx + k * math.cos(a + d)) * S, (cy + k * math.sin(a + d)) * S] for d in (-.085, .085)]); cv2.fillPoly(lay, [pts], 255, cv2.LINE_AA, 3)
+    al = (lay.astype(np.uint16) * 215 // 255)[..., None]; frame[:] = ((np.array(col, np.uint16) * al + frame.astype(np.uint16) * (255 - al)) // 255).astype(np.uint8)
 
 
 def wipe(a, b, u, W, H, k):
@@ -177,10 +192,25 @@ def wipe(a, b, u, W, H, k):
     e = 1 - (1 - u) ** 3; m = np.float32([[1, 0, (1 - e) * W * (1 if k % 2 else -1)], [0, 1, 0]]); out = a.copy(); s = cv2.warpAffine(b, m, (W, H)); al = cv2.warpAffine(np.full((H, W), 255, np.uint8), m, (W, H)); sh = cv2.GaussianBlur(al, (0, 0), 18); out = (out.astype(np.uint16) * (255 - (sh // 3)[..., None]) // 255).astype(np.uint8); out[al > 0] = s[al > 0]; return out
 
 
-def render(it, out, lang, fmt, photos, preview=False, stills=None):
-    import engine as E
+def produce(it, pcms, hits, total, frame, W, H, out, lang, seed, tmp, sfps=SFPS):
+    """voice + ducked music + paper hits + frames -> mp4 (shared by the collage and the shadow theatre)"""
     from music import music, SR
     from longform import sfx
+    N = int(total * SR); vt = np.zeros(N + SR * 3, np.float32)
+    for a, p in pcms: k = int(a * SR); vt[k:k + len(p)] += p
+    vt = vt[:N]; env = np.convolve(np.abs(vt), np.ones(SR // 4) / (SR // 4), 'same'); env = np.clip(env / max(1e-6, env.max()) * 4, 0, 1); mus = music(total, it.get('mood', 'tension'), seed)[:N]; mix = vt.copy(); mix[:len(mus)] += mus * (.30 - .19 * env[:len(mus)])
+    for a, name, g in hits: s = sfx(name) * g; k = int(a * SR); s = s[:max(0, N - k)]; mix[k:k + len(s)] += s
+    wav = os.path.join(tmp, 'mix.f32'); mix.astype(np.float32).tofile(wav); mp4 = os.path.join(out, f"{it['slug']}_{lang}.mp4")
+    ff = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(sfps), '-i', '-', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', wav, '-af', 'loudnorm=I=-15:TP=-1.5:LRA=9', '-r', str(FPS),
+                           '-c:v', 'libx264', '-preset', 'medium', '-crf', '20', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-shortest', '-movflags', '+faststart', mp4], stdin=subprocess.PIPE)
+    for k in range(int(total * sfps)): ff.stdin.write(frame(k / sfps).tobytes())
+    ff.stdin.close()
+    if ff.wait(): raise SystemExit('ffmpeg failed')
+
+
+def render(it, out, lang, fmt, photos, preview=False, stills=None):
+    import engine as E
+    from music import SR
     W, H = (1920, 1080) if fmt == '16x9' else (1080, 1920); seed = sum(map(ord, it['slug'])); tmp = os.path.join(out, 'tmp'); os.makedirs(tmp, exist_ok=True); T = [];
     t, pcms, hits = .15, [], []
     for i, sc in enumerate(it['scenes']):
@@ -191,7 +221,7 @@ def render(it, out, lang, fmt, photos, preview=False, stills=None):
         if i: hits.append((t - .05, 'whoosh', .9))
         t += d
     total = t + .5; print(f'{lang} {fmt}: {len(T)} scenes, {total:.1f} s', flush=True); S = sprites(it, W, H, photos); bgs = [background(W, H, sc.get('bg', ['cream', 'red']), seed + i) for i, sc in enumerate(it['scenes'])]
-    caps = [[(a, b, x, label_sprite(x, H * (.045 if W > H else .03), 'black', H, 5)) for a, b, x in phrases(wb, 6 if W > H else 4)] for _, _, wb in T]
+    caps = [[(a, b, x, label_sprite(x, H * (.045 if W > H else .04), 'black', H, 5)) for a, b, x in phrases(wb, 6 if W > H else 3)] for _, _, wb in T]
     def frame(tt):
         i = next((k for k, (a, d, _) in enumerate(T) if tt < a + d), len(T) - 1); a, d, wb = T[i]; lt = max(0, tt - a); f = draw(it, S, i, lt, d, W, H, wb, bgs, caps[i], seed)
         if i and lt < .22: pa, pd, pw = T[i - 1]; f = wipe(draw(it, S, i - 1, pd, pd, W, H, pw, bgs, [], seed), f, lt / .22, W, H, i)
@@ -199,16 +229,7 @@ def render(it, out, lang, fmt, photos, preview=False, stills=None):
     if stills:
         for s in stills: Image.fromarray(frame(s)).save(os.path.join(out, f'still_{s:05.1f}.jpg'), quality=88)
         return T, total
-    N = int(total * SR); vt = np.zeros(N + SR * 3, np.float32)
-    for a, p in pcms: k = int(a * SR); vt[k:k + len(p)] += p
-    vt = vt[:N]; env = np.convolve(np.abs(vt), np.ones(SR // 4) / (SR // 4), 'same'); env = np.clip(env / max(1e-6, env.max()) * 4, 0, 1); mus = music(total, it.get('mood', 'tension'), seed)[:N]; mix = vt.copy(); mix[:len(mus)] += mus * (.30 - .19 * env[:len(mus)])
-    for a, name, g in hits: s = sfx(name) * g; k = int(a * SR); s = s[:max(0, N - k)]; mix[k:k + len(s)] += s
-    wav = os.path.join(tmp, 'mix.f32'); mix.astype(np.float32).tofile(wav); mp4 = os.path.join(out, f"{it['slug']}_{lang}.mp4")
-    ff = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(SFPS), '-i', '-', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', wav, '-af', 'loudnorm=I=-15:TP=-1.5:LRA=9', '-r', str(FPS),
-                           '-c:v', 'libx264', '-preset', 'medium', '-crf', '20', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-shortest', '-movflags', '+faststart', mp4], stdin=subprocess.PIPE)
-    for k in range(int(total * SFPS)): ff.stdin.write(frame(k / SFPS).tobytes())
-    ff.stdin.close()
-    if ff.wait(): raise SystemExit('ffmpeg failed')
+    produce(it, pcms, hits, total, frame, W, H, out, lang, seed, tmp)
     return T, total
 
 

@@ -1,0 +1,224 @@
+#!/usr/bin/env python3
+"""Shadow theatre engine: the look of PRÍBEHOBOX only (owner 2026-12-24: every channel its own engine).
+    python3 shadow.py item.json out [--fmt 9x16|16x9] [--preview] [--stills 1.0,...]
+Paper scenery in layers with a lantern behind it, jointed black puppets with a warm rim, ONE red thing that matters.
+Item: {"slug","mood","post":{"sk":{..}},"scenes":[{"say","set":"town|tavern|church|night|room|gate","cam":[x,y,zoom0,zoom1],
+  "puppets":[{"kind":"kat|richtar|zena|chlapec|muz","x","s","face":-1|1,"from":x0,"at","arm":[a0,a1],"arm_at","lean","walk":true,"hold":"sword|purse|lantern|bread"}],
+  "red":{"x","y","kind":"purse|heart|candle|door"}, "sfx":[["knock","@word"]]}]}      x in frame widths, s = puppet height in frame heights"""
+import argparse, json, math, os, random, sys
+import cairocffi as cairo, cv2, numpy as np
+from PIL import Image, ImageDraw, ImageFont
+HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE); sys.path[:0] = [ROOT, os.path.join(ROOT, 'collage')]
+from collage import at_time, blend, finish, paper, phrases, produce, SFPS
+PI = math.pi
+DARK = (20, 7, 9)
+MOOD = {'dusk': ((255, 190, 84), (150, 50, 16)), 'night': ((150, 190, 235), (18, 30, 66)), 'fire': ((255, 176, 70), (96, 24, 12)), 'holy': ((255, 224, 160), (72, 40, 84))}
+
+
+def surf(W, H): s = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H); c = cairo.Context(s); return s, c
+def arr(s): s.flush(); return np.frombuffer(bytes(s.get_data()), np.uint8).reshape(s.get_height(), s.get_width(), 4)[:, :, [2, 1, 0, 3]].copy()
+def poly(c, pts, close=True): c.move_to(*pts[0]); [c.line_to(*p) for p in pts[1:]]; close and c.close_path()
+def fill(c, pts): poly(c, pts); c.fill()
+
+
+# ------------------------------------------------------------------ puppets: unit = 1/100 of the body height, feet at (0, 0), looking LEFT
+def head(c, x, y, r, nose=.3, chin=.1):
+    c.move_to(x + r * .2, y - r); c.curve_to(x - r * .7, y - r * 1.05, x - r * .95, y - r * .5, x - r * .9, y - r * .12); c.line_to(x - r * (1 + nose), y + r * .24); c.line_to(x - r * .92, y + r * .36)
+    c.line_to(x - r, y + r * .5); c.line_to(x - r * .9, y + r * .58); c.curve_to(x - r * (.95 + chin), y + r * .95, x - r * .5, y + r * 1.1, x - r * .1, y + r * .95); c.line_to(x - r * .1, y + r * 1.7); c.line_to(x + r * .85, y + r * 1.7)
+    c.curve_to(x + r * .7, y + r * .9, x + r * 1.15, y + r * .3, x + r * 1.05, y - r * .2); c.curve_to(x + r * .95, y - r * .8, x + r * .6, y - r, x + r * .2, y - r); c.close_path(); c.fill()
+
+
+def limb(c, x, y, a, b, l1, l2, w1, w2, hand=True):
+    """two-joint arm: a, b = angles (0 = hanging down, + = forward / left); returns the hand position"""
+    ex, ey = x - math.sin(a) * l1, y + math.cos(a) * l1; hx, hy = ex - math.sin(a + b) * l2, ey + math.cos(a + b) * l2; c.set_line_cap(cairo.LINE_CAP_ROUND); c.set_line_join(cairo.LINE_JOIN_ROUND)
+    c.set_line_width(w1); c.move_to(x, y); c.line_to(ex, ey); c.stroke(); c.set_line_width(w2); c.move_to(ex, ey); c.line_to(hx, hy); c.stroke()
+    if hand:
+        for d in (-.35, 0, .35): c.set_line_width(1.5); c.move_to(hx, hy); c.line_to(hx - math.sin(a + b + d) * 4.6, hy + math.cos(a + b + d) * 4.6); c.stroke()
+    return hx, hy
+
+
+def legs(c, walk, t, y=-42, w=6.5):
+    st = math.sin(t * 7) * .38 if walk else .1; c.set_line_cap(cairo.LINE_CAP_ROUND); c.set_line_width(w)
+    for s in (st, -st):
+        kx, ky = -math.sin(s) * 20, y + math.cos(s) * 20; k = s - (.45 * max(0, -math.sin(t * 7)) if walk else 0); fx, fy = kx - math.sin(k) * 20, ky + math.cos(k) * 19; c.move_to(0, y); c.line_to(kx, ky); c.line_to(fx, fy); c.stroke(); c.move_to(fx + 1, fy + 1); c.line_to(fx - 6, fy + 1.5); c.stroke()
+
+
+def puppet(c, p, t, a, b):
+    k = p['kind']; hold = p.get('hold'); sw = math.sin(t * 1.7) * 1.2
+    if k == 'kat':
+        c.move_to(-9, -80); c.curve_to(-16, -60, -19, -30, -24 + sw, 0); c.line_to(25 + sw, 0); c.curve_to(20, -30, 18, -60, 11, -82); c.close_path(); c.fill()          # cloak
+        for i in range(5): fill(c, [(-22 + i * 10 + sw, -1), (-17 + i * 10 + sw, 3.5), (-12 + i * 10 + sw, -1)])
+        head(c, 0, -90, 7, .28, .15); c.move_to(-7.4, -92); c.curve_to(-7, -101, 0, -104, 7, -104); c.curve_to(16, -106, 24, -102, 30, -93); c.curve_to(22, -97, 16, -95, 13, -90); c.curve_to(12, -84, 14, -80, 20, -73); c.line_to(16, -66); c.line_to(11, -70); c.line_to(6, -64.5); c.line_to(1, -69.5); c.line_to(-4, -64.5); c.line_to(-9, -69); c.line_to(-14, -66); c.line_to(-13, -75); c.curve_to(-8, -79, -4, -80, -1.5, -81); c.curve_to(3, -85, 1, -91, -7.4, -92); c.close_path(); c.fill()   # hood
+        h = limb(c, -4, -76, a, b, 17, 17, 8, 6)
+        if hold == 'sword':
+            c.save(); c.translate(*h); c.rotate(p.get('sword', 0)); fill(c, [(-1.7, 0), (1.7, 0), (1.7, 58), (0, 63), (-1.7, 58)]); fill(c, [(-10, -1), (10, -1), (10, 1.6), (-10, 1.6)]); fill(c, [(-1.3, -13), (1.3, -13), (1.3, 0), (-1.3, 0)]); c.arc(0, -14, 2.6, 0, 2 * PI); c.fill(); c.restore()
+    elif k == 'richtar':
+        legs(c, p.get('walk'), t, -34, 7); c.move_to(-7, -81); c.curve_to(-24, -70, -27, -46, -19, -28); c.line_to(15, -26); c.curve_to(19, -50, 17, -70, 9, -82); c.close_path(); c.fill()       # belly and coat
+        for i in range(7): c.arc(-9 + i * 3.1, -80 + abs(i - 3) * .4, 2.6, 0, 2 * PI); c.fill()                                                                            # ruff
+        head(c, 0, -90, 7, .42, .05); fill(c, [(-15, -96), (15, -96), (13, -93.5), (-13, -93.5)]); fill(c, [(-7, -96), (8, -96), (6, -108), (-5, -107)])                        # hat
+        c.set_line_width(2.2); c.move_to(5, -100); c.curve_to(16, -112, 22, -108, 27, -100); c.stroke(); h = limb(c, -6, -74, a, b, 16, 15, 8, 6)
+    elif k == 'zena':
+        c.move_to(-6, -78); c.curve_to(-9, -66, -7, -56, -6, -52); c.curve_to(-16, -34, -20, -14, -23 + sw, 0); c.line_to(23 + sw, 0); c.curve_to(18, -20, 12, -40, 7, -53); c.curve_to(9, -66, 9, -72, 7, -78); c.close_path(); c.fill()
+        head(c, 0, -87, 6.4, .25, 0); c.move_to(-6.5, -91); c.curve_to(-3, -99, 8, -97, 9, -88); c.line_to(15, -76); c.line_to(3, -80); c.close_path(); c.fill(); h = limb(c, -3, -73, a, b, 14, 14, 5.5, 4.4)
+    else:
+        legs(c, p.get('walk'), t, -42, 6); c.move_to(-7, -80); c.curve_to(-11, -64, -10, -50, -11, -36); c.line_to(11, -36); c.curve_to(10, -52, 11, -66, 8, -81); c.close_path(); c.fill()
+        head(c, 0, -89, 8.6 if k == 'chlapec' else 7, .25, 0)
+        if k == 'chlapec': [fill(c, [(-6 + i * 3, -95), (-5 + i * 3.4, -101 - i % 2 * 2), (-2 + i * 3, -95)]) for i in range(5)]
+        else: c.arc(1, -93, 8, PI * .98, PI * 2.02); c.fill(); fill(c, [(-11, -93), (2, -95), (2, -92)])
+        h = limb(c, -3, -74, a, b, 15, 15, 6, 4.8)
+    if hold == 'purse': c.arc(h[0], h[1] + 7, 5.2, 0, 2 * PI); c.fill(); fill(c, [(h[0] - 3, h[1] + 3), (h[0] + 3, h[1] + 3), (h[0] + 4, h[1] - 1), (h[0] - 4, h[1] - 1)])
+    if hold == 'cane': c.set_line_width(2.4); c.move_to(*h); c.line_to(h[0] - 1, 0); c.stroke()
+    return h
+
+
+# ------------------------------------------------------------------ paper sets: list of (colour 0..1 between glow and dark, draw function)
+def house(c, x, y, w, h, win, r):
+    fill(c, [(x, y), (x, y - h), (x - w * .08, y - h), (x + w / 2, y - h - w * .62), (x + w * 1.08, y - h), (x + w, y - h), (x + w, y)]); fill(c, [(x + w * .7, y - h - w * .1), (x + w * .7, y - h - w * .55), (x + w * .82, y - h - w * .55), (x + w * .82, y - h - w * .05)])
+    if win:
+        c.set_operator(cairo.OPERATOR_CLEAR)
+        for i in range(2):
+            for j in range(max(1, int(h / (w * .55)))):
+                if r.random() < .62: c.rectangle(x + w * (.2 + .4 * i), y - h + w * (.18 + .52 * j), w * .17, w * .26); c.fill()
+        c.set_operator(cairo.OPERATOR_OVER)
+
+
+def L_town(y, seed, wmin, wmax, hmin, hmax, win, tower=None):
+    def f(c, W, H):
+        r = random.Random(seed); x = -.1 * W; c.rectangle(-W, y * H, 3 * W, H); c.fill()
+        while x < W * 1.1: w = r.uniform(wmin, wmax) * H; house(c, x, y * H + 2, w, r.uniform(hmin, hmax) * H, win, r); x += w * r.uniform(.94, 1.12)
+        if tower: X, w, h = tower[0] * W, tower[1] * H, tower[2] * H; fill(c, [(X, y * H), (X, y * H - h), (X - w * .1, y * H - h), (X + w / 2, y * H - h - w * 2.1), (X + w * 1.1, y * H - h), (X + w, y * H - h), (X + w, y * H)]); c.set_line_width(w * .06); c.move_to(X + w / 2, y * H - h - w * 2.6); c.rel_line_to(0, w * .6); c.move_to(X + w * .35, y * H - h - w * 2.4); c.rel_line_to(w * .3, 0); c.stroke()
+    return f
+def L_ground(y):
+    def f(c, W, H): c.move_to(-W, H * 1.2); c.line_to(-W, y * H); [c.line_to(x, y * H + math.sin(x * .011) * H * .006 + math.sin(x * .031) * H * .002) for x in range(-W // 8, W + W // 8, 10)]; c.line_to(2 * W, H * 1.2); c.close_path(); c.fill()
+    return f
+def L_arches(n, y, col=False):
+    def f(c, W, H):
+        c.rectangle(-W, -H, 3 * W, H * (1 + y)); c.fill(); c.set_operator(cairo.OPERATOR_CLEAR); w = W / n
+        for i in range(n): X = i * w; c.move_to(X + w * .16, y * H); c.line_to(X + w * .16, H * .34); c.curve_to(X + w * .16, H * .22, X + w * .42, H * .17, X + w / 2, H * .13); c.curve_to(X + w * .58, H * .17, X + w * .84, H * .22, X + w * .84, H * .34); c.line_to(X + w * .84, y * H); c.close_path(); c.fill()
+        c.set_operator(cairo.OPERATOR_OVER)
+        for i in range(n):
+            c.set_line_width(w * .035); X = i * w + w / 2; c.move_to(X, H * .1); c.line_to(X, y * H); [(c.move_to(X - w * .4, H * q), c.line_to(X + w * .4, H * q)) for q in (.3, .42, .54)]; c.stroke()
+    return f
+def L_beams(c, W, H):
+    c.rectangle(-W, -H, 3 * W, H * 1.09); c.fill(); [fill(c, [(x * W, H * .08), ((x + .05) * W, H * .08), ((x + .05) * W, H * .76), (x * W, H * .76)]) for x in (-.02, .97)]
+    c.set_line_width(H * .012); [(c.move_to(W * x, H * .2), c.line_to(W * x2, H * .08), c.stroke()) for x, x2 in ((.03, .16), (.97, .84))]
+    c.set_line_width(3); c.move_to(W * .5, H * .08); c.line_to(W * .5, H * .17); c.stroke(); fill(c, [(W * .5 - H * .025, H * .19), (W * .5, H * .165), (W * .5 + H * .025, H * .19)]); fill(c, [(W * .5 - H * .022, H * .232), (W * .5 + H * .022, H * .232), (W * .5 + H * .022, H * .238), (W * .5 - H * .022, H * .238)])
+def L_table(x0, x1, y):
+    def f(c, W, H): fill(c, [(x0 * W, y * H), (x1 * W, y * H), (x1 * W, y * H + H * .014), (x0 * W, y * H + H * .014)]); [fill(c, [(q * W, y * H), (q * W + H * .012, y * H), (q * W + H * .012, H * .82), (q * W, H * .82)]) for q in (x0 + .03, x1 - .06)]
+    return f
+def L_mugs(xs, y):
+    def f(c, W, H):
+        for x in xs: X = x * W; c.rectangle(X, y * H - H * .026, H * .017, H * .026); c.fill(); c.set_line_width(3); c.arc(X + H * .018, y * H - H * .014, H * .007, -PI / 2, PI / 2); c.stroke()
+    return f
+def L_pews(y, xs, s):
+    def f(c, W, H):
+        for x in xs: c.save(); c.translate(x * W, y * H + s * H * .62); c.scale(s * H / 100, s * H / 100); puppet(c, {'kind': random.Random(x).choice(['zena', 'muz', 'zena'])}, 0, .5, 1.2); c.restore()
+        fill(c, [(min(xs) * W - H * .06, y * H + H * .01), (W * 1.1, y * H + H * .01), (W * 1.1, H * 1.2), (min(xs) * W - H * .06, H * 1.2)])
+    return f
+def L_door(open_):
+    def f(c, W, H):
+        c.rectangle(-W, -H, 3 * W, 3 * H); c.fill(); c.set_operator(cairo.OPERATOR_CLEAR); c.move_to(W * .5, H * .795); c.line_to(W * .5, H * .36); c.curve_to(W * .5, H * .27, W * .92, H * .27, W * .92, H * .36); c.line_to(W * .92, H * .795); c.close_path(); c.fill(); c.set_operator(cairo.OPERATOR_OVER)
+        if open_: fill(c, [(W * .92, H * .3), (W * 1.02, H * .27), (W * 1.02, H * .84), (W * .92, H * .795)])
+    return f
+def L_window(c, W, H):
+    c.rectangle(-W, -H, 3 * W, H * 1.8); c.fill(); c.set_operator(cairo.OPERATOR_CLEAR); c.rectangle(W * .13, H * .2, W * .3, H * .2); c.fill(); c.set_operator(cairo.OPERATOR_OVER); c.set_line_width(H * .008); c.move_to(W * .28, H * .2); c.rel_line_to(0, H * .2); c.move_to(W * .13, H * .3); c.rel_line_to(W * .3, 0); c.stroke()
+def L_shelf(c, W, H):
+    r = random.Random(3); fill(c, [(W * .55, H * .33), (W * .97, H * .33), (W * .97, H * .34), (W * .55, H * .34)]); fill(c, [(W * .55, H * .45), (W * .97, H * .45), (W * .97, H * .46), (W * .55, H * .46)])
+    for y in (.33, .45):
+        x = .57
+        while x < .93: w = r.uniform(.03, .055); h = r.uniform(.025, .05); c.rectangle(W * x, H * (y - h), W * w, H * h); c.fill(); c.rectangle(W * (x + w * .3), H * (y - h - .012), W * w * .4, H * .014); c.fill(); x += w + r.uniform(.015, .03)
+
+
+SETS = {'town': ('dusk', (.62, .36), [(.42, L_town(.66, 3, .05, .08, .05, .1, 0, (.68, .05, .2))), (.68, L_town(.73, 8, .08, .12, .08, .14, 1)), (.93, L_ground(.795))]),
+        'gate': ('dusk', (.5, .5), [(.4, L_town(.62, 5, .05, .07, .04, .08, 0)), (.8, L_arches(1, .8)), (.94, L_ground(.795))]),
+        'tavern': ('fire', (.5, .27), [(.72, L_beams), (.93, L_ground(.795))]),
+        'church': ('holy', (.5, .3), [(.74, L_arches(2, .62)), (.94, L_ground(.795))]),
+        'night': ('night', (.72, .5), [(.4, L_town(.7, 11, .06, .1, .06, .12, 1)), (.9, L_door(True)), (.96, L_ground(.795))]),
+        'room': ('fire', (.52, .52), [(.6, L_window), (.82, L_shelf), (.94, L_ground(.795))])}
+EXTRA = {'tavern': [(.97, L_table(.06, .4, .655)), (.97, L_mugs((.14,), .655))], 'church': [(.95, L_pews(.665, (.72, .86, 1.0), .2))], 'room': []}
+
+
+def build_set(name, W, H, seed):
+    mood, (lx, ly), layers = SETS[name]; hi, lo = MOOD[mood]; yy, xx = np.mgrid[0:H, 0:W].astype(np.float32); rad = np.exp(-(((xx - lx * W) / (H * .3)) ** 2 + ((yy - ly * H) / (H * .3)) ** 2))[..., None]
+    bg = np.clip(paper(W, H, (0, 0, 0), seed, 1).astype(np.float32) * 0 + np.array(lo, np.float32) * (1 - rad) + np.array(hi, np.float32) * rad + (paper(W, H, (128, 128, 128), seed, 9).astype(np.float32) - 128), 0, 255).astype(np.uint8)
+    if name == 'church':                                        # stained glass
+        r = random.Random(2)
+        for i in range(2):
+            for j in range(9):
+                for k in range(4): c = r.choice([(214, 60, 44), (60, 110, 200), (240, 180, 60), (90, 160, 110)]); x0, y0 = int((i * .5 + .08 + k * .085) * W), int((.13 + j * .055) * H); roi = bg[y0:y0 + int(.055 * H), x0:x0 + int(.085 * W)]; roi[:] = (roi * .45 + np.array(c) * .55 * np.clip(rad[y0:y0 + roi.shape[0], x0:x0 + roi.shape[1]] + .35, 0, 1)).astype(np.uint8)
+    out = [(bg, 0.0)]; lo_ = np.array(DARK, np.float32); mid = np.array(hi, np.float32) * .45 + np.array(lo, np.float32) * .55
+    def add(shade, f, depth):
+        s, c = surf(W, H); c.set_source_rgb(0, 0, 0); f(c, W, H); m = arr(s)[..., 3]; col = mid * (1 - shade) + lo_ * shade; tex = np.clip(paper(W, H, tuple(col), seed + int(shade * 99), 4), 0, 255); out.append((np.dstack([tex, m]), depth))
+    for i, (sh, f) in enumerate(layers): add(sh, f, .3 + .35 * i)
+    return out, [(lambda q: (lambda s, c: (c.set_source_rgb(0, 0, 0), q[1](c, W, H), arr(s)[..., 3])[2])(*surf(W, H)))(e) for e in EXTRA.get(name, [])], (hi, lx, ly)
+
+
+def shade(frame, m, dy, k):
+    q = cv2.GaussianBlur(cv2.resize(m, None, fx=.2, fy=.2, interpolation=cv2.INTER_AREA), (0, 0), 3.2); q = cv2.resize(q, (m.shape[1], m.shape[0])); q = np.roll(q, dy, 0); frame[:] = (frame.astype(np.uint16) * (255 - (q.astype(np.uint16) * k // 100))[..., None] // 255).astype(np.uint8)
+
+
+def over(frame, rgb, m): a = m.astype(np.uint16)[..., None]; frame[:] = ((rgb.astype(np.uint16) if rgb.ndim == 3 else np.array(rgb, np.uint16)) * a + frame.astype(np.uint16) * (255 - a)) // 255 if True else 0
+
+
+def solid(frame, m, col, hi):
+    """puppet: warm paper rim from the lantern + dark body"""
+    rim = cv2.dilate(m, np.ones((5, 5), np.uint8)); a = (rim.astype(np.uint16) * 150 // 255)[..., None]; frame[:] = ((np.array(hi, np.uint16) * a + frame.astype(np.uint16) * (255 - a)) // 255).astype(np.uint8); over(frame, np.array(col), m)
+
+
+def red(frame, q, W, H, lt, hi):
+    x, y = q['x'] * W, q['y'] * H; R = H * .13 * (1 + .06 * math.sin(lt * 6)); x0, x1, y0, y1 = int(max(0, x - R)), int(min(W, x + R)), int(max(0, y - R)), int(min(H, y + R)); yy, xx = np.mgrid[y0:y1, x0:x1]; g = (np.clip(1 - np.hypot(xx - x, yy - y) / R, 0, 1) ** 1.6 * 175).astype(np.uint16)[..., None]
+    roi = frame[y0:y1, x0:x1]; roi[:] = ((np.array((255, 196, 96), np.uint16) * g + roi.astype(np.uint16) * (255 - g)) // 255).astype(np.uint8); s, c = surf(W, H); c.translate(x, y); u = H / 1920; c.scale(u, u); c.set_source_rgb(.86, .13, .1); k = q['kind']
+    if k == 'purse': c.arc(0, 18, 42, 0, 2 * PI); c.fill(); fill(c, [(-24, -14), (24, -14), (34, -46), (-34, -46)]); c.set_source_rgb(.45, .04, .04); c.set_line_width(8); c.move_to(-26, -16); c.line_to(26, -16); c.stroke()
+    elif k == 'candle': c.rectangle(-16, 0, 32, 92); c.fill(); c.set_source_rgb(1, .86, .4); c.move_to(0, -58 - 8 * math.sin(lt * 17)); c.curve_to(24, -20, 16, -4, 0, -4); c.curve_to(-16, -4, -24, -20, 0, -58 - 8 * math.sin(lt * 17)); c.fill()
+    elif k == 'heart': c.scale(1 + .08 * abs(math.sin(lt * 4)), 1 + .08 * abs(math.sin(lt * 4))); c.move_to(0, 52); c.curve_to(-88, -10, -46, -72, 0, -28); c.curve_to(46, -72, 88, -10, 0, 52); c.fill()
+    m = arr(s); over(frame, m[..., :3], m[..., 3])
+
+
+def draw(sc, st, lt, dur, W, H, words, cap, t):
+    layers, extra, (hi, lx, ly) = st; cam = sc.get('cam', [.5, .5, 1.0, 1.12]); u = lt / max(.1, dur); u = u * u * (3 - 2 * u) * .6 + u * .4; drift = math.sin(t * .5) * W * .006 + (u - .5) * W * .03; f = layers[0][0].copy(); fl = 1 + .035 * math.sin(t * 11) + .025 * math.sin(t * 17.3)
+    f = cv2.convertScaleAbs(f, alpha=fl)
+    for rgba, dep in layers[1:]:
+        dx = drift * dep * 2; M = np.float32([[1.04, 0, -.02 * W + dx], [0, 1.04, -.02 * H]]); r = cv2.warpAffine(rgba, M, (W, H), borderMode=cv2.BORDER_REPLICATE); shade(f, r[..., 3], -int(H * .006), 42); over(f, r[..., :3], r[..., 3])
+    for m in extra: solid(f, m, DARK, hi)
+    for i, p in enumerate(sc.get('puppets', [])):
+        t0 = at_time(p.get('at'), words); v = lt - t0
+        if v < 0: continue
+        e = 1 - (1 - min(1, v / p.get('dur', .8))) ** 3; x = p.get('from', p['x']) + (p['x'] - p.get('from', p['x'])) * e; mov = e < .97 and 'from' in p; aa = p.get('arm', [.3, .5]); t1 = at_time(p.get('arm_at'), words); k = min(1, max(0, (lt - t1) / .35)); k = k * k * (3 - 2 * k); a2 = p.get('arm2', aa)
+        a, b = aa[0] + (a2[0] - aa[0]) * k, aa[1] + (a2[1] - aa[1]) * k; a += .05 * math.sin(t * 2.2 + i) + p.get('beat', 0) * abs(math.sin(lt * 9)) * (1 if k > .5 or 'arm_at' not in p else 0)
+        s, c = surf(W, H); sc_ = p['s'] * H / 100; bob = abs(math.sin(t * 7)) * 1.2 if mov else .3 * math.sin(t * 1.9 + i); c.translate(x * W, (p.get('y', .802)) * H - bob * sc_); c.rotate((p.get('lean', 0) + .012 * math.sin(t * 1.6 + i * 2)) * (1 if p.get('face', -1) < 0 else -1)); c.scale(sc_ * (1 if p.get('face', -1) < 0 else -1), sc_); c.set_source_rgb(0, 0, 0); q = dict(p); q['walk'] = mov and p.get('walk', True)
+        puppet(c, q, t, a, b); m = arr(s)[..., 3]; solid(f, m, DARK, hi)
+    if sc.get('red') and lt >= at_time(sc['red'].get('at'), words): red(f, sc['red'], W, H, t, hi)
+    z = cam[2] + (cam[3] - cam[2]) * u; cx = min(max(cam[0] * W, W / 2 / z), W - W / 2 / z); cy = min(max(cam[1] * H, H / 2 / z), H - H / 2 / z); f = cv2.warpAffine(f, np.float32([[z, 0, W / 2 - cx * z], [0, z, H / 2 - cy * z]]), (W, H), borderMode=cv2.BORDER_REPLICATE)
+    f = (f.astype(np.uint16) * VIG[0] >> 8).astype(np.uint8); c = next((c for c in cap if c[0] <= lt <= c[1] + .35), None)
+    if c: blend(f, c[3], W / 2, H * (.9 if W > H else .775))
+    return f
+
+
+VIG = [None]
+def caption(text, H, tall):
+    f = ImageFont.truetype(os.path.join(ROOT, 'fonts', 'CrimsonText-Bold.ttf'), int(H * (.05 if tall else .072))); w = int(f.getlength(text)) + 60; h = int(f.size * 1.6); im = Image.new('RGBA', (w, h)); d = ImageDraw.Draw(im); d.text((w / 2, h / 2), text, font=f, fill=(255, 240, 208, 255), anchor='mm', stroke_width=max(4, int(H * .005)), stroke_fill=(18, 5, 7, 255)); a = np.asarray(im).copy(); a[a[..., 3] == 0] = 0; return a
+
+
+def render(it, out, lang, fmt, preview=False, stills=None):
+    import engine as E
+    from music import SR
+    W, H = (1920, 1080) if fmt == '16x9' else (1080, 1920); seed = sum(map(ord, it['slug'])); tmp = os.path.join(out, 'tmp'); os.makedirs(tmp, exist_ok=True); yy, xx = np.mgrid[0:H, 0:W]; r = np.hypot((xx - W / 2) / (W * .62), (yy - H * .48) / (H * .6)); VIG[0] = (256 * (1 - .78 * np.clip(r - .45, 0, 1) ** 1.3)).clip(0, 256).astype(np.uint16)[..., None]
+    T, pcms, hits, t = [], [], [], .1
+    for i, sc in enumerate(it['scenes']):
+        pcm, wb = E.voice(sc['say'], lang, os.path.join(tmp, f'v{i}.mp3'), preview); d = (len(pcm) / SR if not preview else wb[-1][1]) + sc.get('hold', .15); T.append((t, d, wb)); pcms.append((t, pcm))
+        for n, w in sc.get('sfx', []): t0 = t + at_time(w, wb); hits += [(t0 + k * .2, 'hit', 1.0) for k in range(3)] if n == 'knock' else [(t0, n, .8)]
+        if i: hits.append((t - .1, 'whoosh', .45))
+        t += d
+    total = t + .6; print(f'{lang} {fmt}: {len(T)} scenes, {total:.1f} s', flush=True); sets = {n: build_set(n, W, H, seed + k) for k, n in enumerate(sorted({s['set'] for s in it['scenes']}))}; caps = [[(a, b, x, caption(x, H, H > W)) for a, b, x in phrases(wb, 6 if W > H else 4)] for _, _, wb in T]
+    def frame(tt):
+        i = next((k for k, (a, d, _) in enumerate(T) if tt < a + d), len(T) - 1); a, d, wb = T[i]; lt = max(0, tt - a); f = draw(it['scenes'][i], sets[it['scenes'][i]['set']], lt, d, W, H, wb, caps[i], tt)
+        k = min(1, lt / .22) if i else min(1, .55 + lt / .3); k = min(k, max(0, (total - tt) / .25)); return cv2.convertScaleAbs(f, alpha=k) if k < 1 else f      # the lantern dims between the pictures
+    if stills:
+        for s in stills: Image.fromarray(frame(s)).save(os.path.join(out, f'still_{s:05.1f}.jpg'), quality=88)
+        return
+    produce(it, pcms, hits, total, frame, W, H, out, lang, seed, tmp)
+
+
+if __name__ == '__main__':
+    ap = argparse.ArgumentParser(); ap.add_argument('item'); ap.add_argument('out'); ap.add_argument('--lang', default='sk'); ap.add_argument('--fmt', default='9x16'); ap.add_argument('--preview', action='store_true'); ap.add_argument('--stills', default=''); a = ap.parse_args(); it = json.load(open(a.item, encoding='utf-8')); os.makedirs(a.out, exist_ok=True)
+    render(it, a.out, a.lang, a.fmt, a.preview, [float(x) for x in a.stills.split(',') if x])

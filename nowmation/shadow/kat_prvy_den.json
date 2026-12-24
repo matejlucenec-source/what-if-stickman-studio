@@ -1,0 +1,432 @@
+{
+ "slug": "kat_prvy_den",
+ "only": "sk",
+ "mood": "tension",
+ "scenes": [
+  {
+   "say": "Ráno ti mesto dá dom, plat a meč.",
+   "set": "town",
+   "cam": [
+    0.5,
+    0.55,
+    1.0,
+    1.12
+   ],
+   "puppets": [
+    {
+     "kind": "richtar",
+     "x": 0.74,
+     "s": 0.36,
+     "face": -1,
+     "arm": [
+      0.5,
+      0.6
+     ],
+     "arm2": [
+      1.25,
+      0.25
+     ],
+     "arm_at": "@dá"
+    },
+    {
+     "kind": "kat",
+     "x": 0.3,
+     "s": 0.42,
+     "face": 1,
+     "from": -0.2,
+     "arm": [
+      0.6,
+      0.7
+     ],
+     "hold": "sword",
+     "sword": 0.1
+    }
+   ],
+   "red": {
+    "x": 0.55,
+    "y": 0.575,
+    "kind": "purse",
+    "at": "@plat"
+   }
+  },
+  {
+   "say": "Od dnes si kat. A nikto sa ťa už nedotkne.",
+   "set": "gate",
+   "cam": [
+    0.42,
+    0.5,
+    1.05,
+    1.3
+   ],
+   "puppets": [
+    {
+     "kind": "kat",
+     "x": 0.42,
+     "s": 0.5,
+     "face": -1,
+     "arm": [
+      0.35,
+      0.5
+     ],
+     "hold": "sword",
+     "sword": -0.05
+    },
+    {
+     "kind": "zena",
+     "x": 1.15,
+     "from": 0.72,
+     "s": 0.34,
+     "face": 1,
+     "at": "@nikto",
+     "dur": 1.6,
+     "arm": [
+      0.9,
+      1.0
+     ]
+    },
+    {
+     "kind": "chlapec",
+     "x": 1.25,
+     "from": 0.88,
+     "s": 0.24,
+     "face": 1,
+     "at": "@nikto",
+     "dur": 1.5,
+     "arm": [
+      1.4,
+      0.2
+     ]
+    }
+   ],
+   "hold": 0.2
+  },
+  {
+   "say": "V krčme sedíš sám.",
+   "set": "tavern",
+   "cam": [
+    0.4,
+    0.55,
+    1.05,
+    1.18
+   ],
+   "puppets": [
+    {
+     "kind": "kat",
+     "x": 0.22,
+     "s": 0.36,
+     "y": 0.8,
+     "face": 1,
+     "arm": [
+      0.9,
+      1.1
+     ]
+    },
+    {
+     "kind": "muz",
+     "x": 0.66,
+     "s": 0.35,
+     "face": 1,
+     "arm": [
+      1.5,
+      0.5
+     ],
+     "beat": 0.15
+    },
+    {
+     "kind": "richtar",
+     "x": 0.88,
+     "s": 0.35,
+     "face": -1,
+     "arm": [
+      1.4,
+      0.5
+     ],
+     "beat": 0.15
+    }
+   ]
+  },
+  {
+   "say": "V kostole stojíš až vzadu.",
+   "set": "church",
+   "cam": [
+    0.55,
+    0.5,
+    1.0,
+    1.14
+   ],
+   "puppets": [
+    {
+     "kind": "kat",
+     "x": 0.27,
+     "s": 0.36,
+     "face": 1,
+     "arm": [
+      0.8,
+      1.6
+     ]
+    }
+   ]
+  },
+  {
+   "say": "Ani tvoj syn nemá veľmi na výber. Raz ten meč zdvihne on.",
+   "set": "town",
+   "cam": [
+    0.4,
+    0.55,
+    1.0,
+    1.25
+   ],
+   "puppets": [
+    {
+     "kind": "kat",
+     "x": 0.3,
+     "s": 0.42,
+     "face": 1,
+     "arm": [
+      0.7,
+      0.4
+     ],
+     "arm2": [
+      1.2,
+      0.2
+     ],
+     "arm_at": "@meč",
+     "hold": "sword",
+     "sword": -1.0
+    },
+    {
+     "kind": "chlapec",
+     "x": 0.56,
+     "from": 1.1,
+     "s": 0.25,
+     "face": -1,
+     "arm": [
+      0.3,
+      0.3
+     ],
+     "arm2": [
+      1.9,
+      0.3
+     ],
+     "arm_at": "@zdvihne"
+    }
+   ],
+   "hold": 0.25
+  },
+  {
+   "say": "Lenže potom sa zotmie. A niekto ti klope na dvere.",
+   "set": "night",
+   "cam": [
+    0.66,
+    0.55,
+    1.0,
+    1.28
+   ],
+   "puppets": [
+    {
+     "kind": "richtar",
+     "x": 0.75,
+     "from": 1.15,
+     "s": 0.38,
+     "face": -1,
+     "at": "@niekto",
+     "arm": [
+      0.8,
+      0.9
+     ],
+     "arm2": [
+      1.5,
+      0.7
+     ],
+     "arm_at": "@klope",
+     "beat": 0.3
+    }
+   ],
+   "sfx": [
+    [
+     "knock",
+     "@klope"
+    ]
+   ],
+   "hold": 0.45
+  },
+  {
+   "say": "Je to richtár. Bolí ho chrbát a prosí ťa o pomoc.",
+   "set": "room",
+   "cam": [
+    0.5,
+    0.55,
+    1.05,
+    1.22
+   ],
+   "puppets": [
+    {
+     "kind": "richtar",
+     "x": 0.66,
+     "s": 0.36,
+     "face": -1,
+     "lean": -0.16,
+     "arm": [
+      1.0,
+      1.3
+     ],
+     "arm2": [
+      1.7,
+      0.3
+     ],
+     "arm_at": "@prosí"
+    },
+    {
+     "kind": "kat",
+     "x": 0.28,
+     "s": 0.43,
+     "face": 1,
+     "arm": [
+      0.4,
+      0.6
+     ],
+     "arm2": [
+      1.35,
+      0.2
+     ],
+     "arm_at": "@pomoc"
+    }
+   ],
+   "red": {
+    "x": 0.47,
+    "y": 0.7,
+    "kind": "candle"
+   }
+  },
+  {
+   "say": "Lebo ľudské kosti tu nikto nepozná lepšie než ty.",
+   "set": "room",
+   "cam": [
+    0.45,
+    0.52,
+    1.25,
+    1.5
+   ],
+   "puppets": [
+    {
+     "kind": "richtar",
+     "x": 0.7,
+     "s": 0.36,
+     "face": 1,
+     "lean": 0.3,
+     "arm": [
+      0.8,
+      0.9
+     ]
+    },
+    {
+     "kind": "kat",
+     "x": 0.27,
+     "s": 0.44,
+     "face": 1,
+     "arm": [
+      1.3,
+      0.25
+     ],
+     "beat": 0.18
+    }
+   ],
+   "red": {
+    "x": 0.46,
+    "y": 0.6,
+    "kind": "candle"
+   },
+   "hold": 0.2
+  },
+  {
+   "say": "Cez deň sa ti ľudia vyhýbajú. V noci ťa prosia o pomoc.",
+   "set": "town",
+   "cam": [
+    0.5,
+    0.55,
+    1.05,
+    1.25
+   ],
+   "puppets": [
+    {
+     "kind": "kat",
+     "x": 0.28,
+     "s": 0.44,
+     "face": 1,
+     "arm": [
+      0.4,
+      0.4
+     ],
+     "arm2": [
+      0.95,
+      0.25
+     ],
+     "arm_at": "@prosia"
+    },
+    {
+     "kind": "zena",
+     "x": 0.62,
+     "from": 1.15,
+     "s": 0.32,
+     "face": -1,
+     "lean": -0.12,
+     "at": "@noci",
+     "arm": [
+      1.4,
+      0.5
+     ]
+    },
+    {
+     "kind": "richtar",
+     "x": 0.88,
+     "from": 1.4,
+     "s": 0.33,
+     "face": -1,
+     "lean": -0.12,
+     "at": "@prosia",
+     "arm": [
+      1.3,
+      0.4
+     ]
+    }
+   ],
+   "hold": 0.2
+  },
+  {
+   "say": "A komu sa vyhýbame my?",
+   "set": "gate",
+   "cam": [
+    0.5,
+    0.52,
+    1.0,
+    1.45
+   ],
+   "puppets": [
+    {
+     "kind": "kat",
+     "x": 0.5,
+     "s": 0.46,
+     "face": -1,
+     "arm": [
+      0.3,
+      0.4
+     ],
+     "hold": "sword",
+     "sword": 0
+    }
+   ],
+   "red": {
+    "x": 0.52,
+    "y": 0.5,
+    "kind": "heart",
+    "at": "@vyhýbame"
+   },
+   "hold": 1.0
+  }
+ ],
+ "post": {
+  "sk": {
+   "title": "Tvoj prvý deň ako kat"
+  }
+ }
+}
