@@ -71,8 +71,53 @@ def close(a, b):
     return len(wa & wb) / len(wa | wb) >= 0.5
 
 
+def _raw():
+    """(bank, slug) -> the item's own dict, for the optional key 'pair' (= slug of the LONG video this Short belongs to)"""
+    out = {}
+    for bank in ('kbank', 'wbank', 'rbank', 'xbank', 'lbank'):
+        for f in sorted(glob.glob(os.path.join(HERE, bank, '*.json'))):
+            try: data = json.load(open(f, encoding='utf-8'))
+            except Exception: continue
+            for d in (data if isinstance(data, list) else [data]):
+                if isinstance(d, dict) and d.get('slug'): out[bank, d['slug']] = d
+    for m in glob.glob(os.path.join(ROOT, 'nori', 'videos', '*_en', 'meta.json')):
+        out['nori', os.path.basename(os.path.dirname(m))[:-3]] = json.load(open(m, encoding='utf-8'))
+    return out
+
+
+def repeats(bank, slug):
+    """the already made item this waiting one repeats, or '' (a Short may share the topic of its own long video = 'pair')"""
+    its = items(); raw = _raw(); pair = raw.get((bank, slug), {}).get('pair')
+    me = next((s + ' ' + t for b, s, t, m in its if (b, s) == (bank, slug)), slug)
+    for b, s, t, m in its:
+        if m and (b, s) != (bank, slug) and s != pair and close(me, s + ' ' + t): return f'{b}/{s}'
+    return ''
+
+
+def pick(bank, slugs):
+    """next Short: first the one that belongs to the newest long video, never one that repeats a made topic (owner 2026-12-24)"""
+    raw = _raw(); order = []
+    for f in ('ldone.txt', '../nori/done.txt'):
+        p = os.path.join(HERE, f); order += open(p).read().split()[-4:] if os.path.exists(p) else []
+    slugs = sorted(slugs, key=lambda s: 0 if raw.get((bank, s), {}).get('pair') in order and raw.get((bank, s), {}).get('pair') else 1)
+    for s in slugs:
+        r = repeats(bank, s)
+        if not r: return s
+        print(f'skip {bank}/{s}: repeats {r}', file=sys.stderr)
+    return ''
+
+
+def pair_title(slug, lang):
+    """title of the long video that belongs to this Short ('' = none)"""
+    raw = _raw(); pair = next((d.get('pair') for (b, s), d in raw.items() if s == slug and d.get('pair')), None)
+    if not pair: return ''
+    if ('lbank', pair) in raw: return raw['lbank', pair].get('post', {}).get(lang, {}).get('title', '')
+    p = os.path.join(ROOT, 'nori', 'videos', f'{pair}_{lang}', 'meta.json')
+    return json.load(open(p, encoding='utf-8')).get('title', '') if os.path.exists(p) else ''
+
+
 def main():
-    its = items()
+    its = items(); raw = _raw()
     if len(sys.argv) > 1 and sys.argv[1] == 'list':
         lines = ['# Všetky témy (vyrobené ✓ / čakajú ·), generuje topics.py', '']
         for bank in sorted({i[0] for i in its}):
@@ -88,7 +133,7 @@ def main():
     for b, s, t, m in its:
         if m: continue
         for b2, s2, t2 in made:
-            if (b2, s2) != (b, s) and close(s + ' ' + t, s2 + ' ' + t2): bad.append(f'{b}/{s} ~ already made {b2}/{s2} ({t2})')
+            if (b2, s2) != (b, s) and s2 != raw.get((b, s), {}).get('pair') and close(s + ' ' + t, s2 + ' ' + t2): bad.append(f'{b}/{s} ~ already made {b2}/{s2} ({t2})')
     # owner 2026-12-24: every number needs a source: a waiting item with numbers in its text but no source at all is flagged
     for bank in ('kbank', 'wbank', 'rbank', 'xbank', 'lbank'):
         for f in sorted(glob.glob(os.path.join(HERE, bank, '*.json'))):

@@ -1,15 +1,15 @@
 name: Nori Short (Get New Infos EN + Naučíme sa SK) -> Telegram
 on:
   schedule:
-    # owner 2026-12-22: Nori SHORT every second day (odd day number; Get New Infos' xbank explainer Short, gni.yml, takes the even days),
-    # Nori LONG every Monday (the second GNI long of the week is lbank on Thursday, long.yml). GitHub starts crons hours late: three
-    # tries a day; each run makes at most one kind that is due today and not yet sent today (git log "nori <kind>:").
-    - cron: "23 11 * * *"
-    - cron: "23 14 * * *"
-    - cron: "23 17 * * *"
+    # Days: nowmation/plan.py (owner 2026-12-24: long on Monday, its Short on Tuesday). GitHub starts crons 5-7 hours late, so the
+    # tries start early in the morning; each run makes at most one kind due today and not yet sent today (git log "nori <kind>:").
+    - cron: "23 4 * * *"
+    - cron: "23 7 * * *"
+    - cron: "23 10 * * *"
   workflow_dispatch:
     inputs:
       slug: {description: "video slug in nori/videos (<slug>_en, <slug>_sk); empty = next unused", required: false, default: ""}
+      kind: {description: "short or long (used when slug is empty)", required: false, default: "short"}
       send: {description: "yes = send to Telegram", required: false, default: "yes"}
       langs: {description: "languages to make and send (e.g. sk to resend only Slovak)", required: false, default: "en sk"}
 concurrency: nori
@@ -33,10 +33,10 @@ jobs:
         with: {fetch-depth: 80}
       - name: Pick the episode
         run: |
-          S="${{ inputs.slug }}"; KIND=short; touch nori/done.txt
+          S="${{ inputs.slug }}"; KIND="${{ inputs.kind || 'short' }}"; touch nori/done.txt
           if [ "${{ github.event_name }}" = "schedule" ]; then
             TODAY=$(TZ=Europe/Zurich date +%F); KIND=""
-            DUE=$(python3 -c "import datetime as d;t=d.date.fromisoformat('$TODAY');print(('long ' if t.isoweekday()==1 else '')+('short' if t.toordinal()%2==1 else ''))")
+            DUE=$(python3 nowmation/plan.py today | tr ' ' '\n' | sed -n 's/^nori_//p' | tr '\n' ' ')
             for k in $DUE; do
               if [ -z "$(git fetch -q --depth=80 origin main 2>/dev/null; git log origin/main --since="$TODAY 00:00 +0100" --grep="^nori $k:" --format=%h | head -1)" ]; then KIND=$k; break; fi
             done
@@ -45,12 +45,14 @@ jobs:
           if [ -z "$S" ] && [ -n "$KIND" ]; then
             S=$(python3 - "$KIND" <<'PY'
           import json, os, sys
-          kind = sys.argv[1]; done = set(open('nori/done.txt').read().split())
+          sys.path.insert(0, 'nowmation'); import topics
+          kind = sys.argv[1]; left = []; done = set(open('nori/done.txt').read().split())
           meta = lambda d: json.load(open(f'nori/videos/{d}/meta.json')) if os.path.exists(f'nori/videos/{d}/meta.json') else {}
           for d in sorted(os.listdir('nori/videos'), key=lambda d: (meta(d).get('order', 99), d)):   # owner 2026-12-23: most interesting first (meta 'order')
               if not d.endswith('_en') or d[:-3] in done: continue
               long_ = bool(json.load(open(f'nori/videos/{d}/meta.json')).get('long'))
-              if long_ == (kind == 'long'): print(d[:-3]); break
+              if long_ == (kind == 'long'): left.append(d[:-3])
+          print(topics.pick('nori', left))
           PY
           )
             if [ -z "$S" ] && [ -n "$TELEGRAM_BOT_TOKEN" ]; then
@@ -96,6 +98,9 @@ jobs:
             echo $SLUG >> nori/done.txt && git add nori/done.txt && git commit -qm "nori $KIND: $SLUG sent" && git push -q origin HEAD:main && break
             sleep 5
           done
+      - name: Telegram alert on failure
+        if: failure()
+        run: cd nowmation && python3 telegram_send.py --text "❌ Nori ($SLUG) dnes zlyhal - ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" || true
       - name: Review stills to the preview branch
         if: always()
         run: |

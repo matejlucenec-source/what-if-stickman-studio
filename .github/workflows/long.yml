@@ -1,15 +1,14 @@
-name: LONG videos (16:9, EN + SK) - nowMation/Príbehobox Tue, Get New Infos/Naučíme sa Thu
+name: LONG videos (16:9, EN + SK) - nowMation/Príbehobox Tue + Fri, Get New Infos/Naučíme sa Thu
 # Owner, 2026-12-17: 1-2 long videos (5-10 min) a week on every channel, made automatically from reviewed items in
 # nowmation/lbank/<YYYY-MM-DD>_<brand>_<slug>.json (written + fact-checked by Claude). An item is due when its date <= today.
 # Nothing is stored on GitHub: the Telegram copy (shrunk under 50 MB when needed) is the delivery.
 on:
   schedule:
-    # owner 2026-12-22: nowMation + Príbehobox long EVERY SECOND DAY (even day number), Get New Infos + Naučíme sa long on THURSDAY
-    # (the second GNI long of the week is Nori's long episode on Monday, nori.yml). GitHub starts crons hours late: three tries a day,
+    # Days: nowmation/plan.py (owner 2026-12-24). GitHub starts crons 5-7 hours late, so the tries start early in the morning;
     # each run makes at most one brand that is due today and not yet made today (git log "long <brand>:").
+    - cron: "23 4 * * *"
+    - cron: "23 7 * * *"
     - cron: "23 10 * * *"
-    - cron: "23 13 * * *"
-    - cron: "23 16 * * *"
   workflow_dispatch:
     inputs:
       file:
@@ -61,7 +60,7 @@ jobs:
           else
             if [ "${{ github.event_name }}" = "schedule" ]; then
               TODAY=$(TZ=Europe/Zurich date +%F); BRAND=""
-              DUE=$(python3 -c "import datetime as d;t=d.date.fromisoformat('$TODAY');print(('story ' if t.toordinal()%2==0 else '')+('gni' if t.isoweekday()==4 else ''))")
+              DUE=$(python3 plan.py today | tr ' ' '\n' | sed -n -e '/^story_long$/s/_long//p' -e '/^gni_long$/s/_long//p' | tr '\n' ' ')
               for b in $DUE; do
                 if [ -z "$(git fetch -q --depth=80 origin main 2>/dev/null; git log origin/main --since="$TODAY 00:00 +0100" --grep="^long $b:" --format=%h | head -1)" ]; then BRAND=$b; break; fi
               done
@@ -71,12 +70,12 @@ jobs:
             else BRAND="${BRAND_IN:-gni}"; fi
             F=$(python3 - "$BRAND" <<'PY'
           import datetime, json, os, sys
-          brand = sys.argv[1]; today = (datetime.datetime.utcnow() + datetime.timedelta(hours=1)).date().isoformat()
+          sys.path.insert(0, '.'); import topics; brand = sys.argv[1]; today = (datetime.datetime.utcnow() + datetime.timedelta(hours=1)).date().isoformat()
           done = set(open('ldone.txt').read().split()) if os.path.exists('ldone.txt') else set()
           for f in sorted(os.listdir('lbank')):
               if not f.endswith('.json'): continue
               d = json.load(open('lbank/' + f, encoding='utf-8'))
-              if d.get('brand') == brand and d['slug'] not in done and d.get('date', '0') <= today: print('lbank/' + f); break
+              if d.get('brand') == brand and d['slug'] not in done and d.get('date', '0') <= today and not topics.repeats('lbank', d['slug']): print('lbank/' + f); break
           PY
           )
           fi
@@ -87,6 +86,8 @@ jobs:
           echo "no long item due"
           if [ -n "$TELEGRAM_BOT_TOKEN" ] && [ "${{ github.event_name }}" = "schedule" ] && [ -z "$SKIPDAY" ]; then
             [ "$BRAND_PICK" = "story" ] && CH="nowMation + Príbehobox" || CH="Get New Infos + Naučíme sa"
+            NEXT=$(BRAND_PICK="$BRAND_PICK" python3 -c "import glob,json,os;done=set(open('ldone.txt').read().split());print(min([d['date'] for d in (json.load(open(f)) for f in glob.glob('lbank/*.json')) if d.get('brand')==os.environ['BRAND_PICK'] and d['slug'] not in done] or ['']))")
+            [ -n "$NEXT" ] && { echo "next long: $NEXT, no alert"; exit 0; }     # owner 2026-12-24: no false alarm while the next one is ready
             python3 telegram_send.py --text "⏸ Dlhé video ($CH): v zásobníku (nowmation/lbank) dnes nie je žiadne skontrolované dlhé video. Napíš Claudovi: doplň dlhé videá." || true
           fi
       - uses: actions/setup-python@v5

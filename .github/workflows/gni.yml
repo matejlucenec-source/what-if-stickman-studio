@@ -1,10 +1,9 @@
-name: Get New Infos + Naučíme sa (every 2nd day, EN + SK)
+name: Get New Infos + Naučíme sa (Friday Short, EN + SK)
 on:
   schedule:
-    # owner 2026-12-22: every second day = EVEN day number (Nori's Short takes the odd days, nori.yml); two tries a day because
-    # GitHub starts crons hours late; the gate below makes at most one a day.
-    - cron: "17 12 * * *"
-    - cron: "17 15 * * *"
+    # Day: nowmation/plan.py (owner 2026-12-24: long on Thursday, its Short on Friday). Early tries: GitHub starts crons 5-7 h late.
+    - cron: "17 4 * * *"
+    - cron: "17 7 * * *"
   workflow_dispatch:
     inputs:
       script:
@@ -36,12 +35,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: {fetch-depth: 80}
-      - name: Gate - scheduled runs only on even day numbers, once a day
+      - name: Gate - only on the planned day, once a day
         run: |
           TODAY=$(TZ=Europe/Zurich date +%F)
-          EVEN=$(python3 -c "import datetime as d;print(d.date.fromisoformat('$TODAY').toordinal()%2==0)")
+          DUE=$(python3 plan.py due gni_short)
           MADE=$(git fetch -q --depth=80 origin main 2>/dev/null; git log origin/main --since="$TODAY 00:00 +0100" --grep="^GNI:" --format=%h | head -1)
-          if [ "${{ github.event_name }}" = "schedule" ] && { [ "$EVEN" != "True" ] || [ -n "$MADE" ]; }; then echo "SKIP=1" >> $GITHUB_ENV; echo "skip: even=$EVEN made=$MADE"; fi
+          if [ "${{ github.event_name }}" = "schedule" ] && { [ "$DUE" != "yes" ] || [ -n "$MADE" ]; }; then echo "SKIP=1" >> $GITHUB_ENV; echo "skip: due=$DUE made=$MADE"; fi
       - uses: actions/setup-python@v5
         if: env.SKIP != '1'
         with: { python-version: "3.12" }
@@ -70,7 +69,9 @@ jobs:
               if f.endswith('.json'):
                   d = json.load(open('xbank/' + f, encoding='utf-8'))
                   left += [s for s in (d if isinstance(d, list) else [d]) if s.get('slug') and s['slug'] not in done]
-          if not left: sys.exit('xbank is empty - send new scripts')
+          sys.path.insert(0, '.'); import topics
+          ok = topics.pick('xbank', [x['slug'] for x in left]); left = [x for x in left if x['slug'] == ok] + [x for x in left if x['slug'] != ok]
+          if not ok: sys.exit('xbank is empty - send new scripts')
           json.dump(left[0], open('script.json', 'w', encoding='utf-8'), ensure_ascii=False)
           open('pick.txt', 'w').write(left[0]['slug']); print('script:', left[0]['slug'], '| left after this:', len(left) - 1)
           "; fi

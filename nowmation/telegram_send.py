@@ -24,7 +24,7 @@ def post(method, fields, files=()):
         try:
             req = urllib.request.Request(f'https://api.telegram.org/bot{TOKEN}/{method}', data=body,
                                          headers={'Content-Type': 'multipart/form-data; boundary=' + b})
-            r = json.load(urllib.request.urlopen(req, timeout=300))
+            r = json.load(urllib.request.urlopen(req, timeout=900))
             if r.get('ok'): return r
             err = str(r)[:200]
         except Exception as e:
@@ -84,6 +84,10 @@ def send_video(od, slug, lang, channel):
     qa_note(v)
     post('sendPhoto', {'caption': f'{flag} {channel}'}, [('photo', th)])
     post('sendVideo', {'width': 1080, 'height': 1920, 'supports_streaming': 'true'}, [('video', v), ('thumbnail', th)])
+    try:                                                       # owner 2026-12-24: the long video goes up first, its Short links to it
+        import topics; pt = topics.pair_title(slug, lang)
+        if pt: text(f'🔗 Najprv zverejni dlhé video „{html.escape(pt)}“. Pri tomto Shorte ho potom nastav ako Súvisiace video.')
+    except Exception as e: print('pair note failed', e)
     # owner 2026-12-22: the same five tap-to-copy boxes in every bot: title / YouTube description+hashtags / YouTube tags /
     # Instagram caption (5 hashtags) / TikTok caption (5 hashtags)
     from copyblocks import make

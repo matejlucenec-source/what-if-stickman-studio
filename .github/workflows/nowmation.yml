@@ -1,9 +1,10 @@
-name: nowMation + Príbehobox (daily, EN + SK)
+name: nowMation + Príbehobox (Short, Wed + Sat, EN + SK)
 on:
   schedule:
-    - cron: "7 6 * * *"        # 7:07 Zurich (winter)
-    - cron: "15 8 * * *"     # backup: GitHub sometimes drops/delays cron runs
-    - cron: "15 11 * * *"     # backup: GitHub sometimes drops/delays cron runs
+    # Days: nowmation/plan.py (owner 2026-12-24). Early tries: GitHub starts crons 5-7 h late.
+    - cron: "7 4 * * *"
+    - cron: "7 6 * * *"
+    - cron: "7 9 * * *"
   workflow_dispatch:
     inputs:
       story:
@@ -32,7 +33,7 @@ jobs:
         run: |
           TODAY=$(TZ=Europe/Zurich date +%F)
           MADE=$(git fetch -q --depth=80 origin main 2>/dev/null; git log origin/main --since="$TODAY 00:00 +0100" --grep="nowMation:" --grep="what-if:" --format=%h | head -1)
-          if [ "${{ github.event_name }}" = "schedule" ] && [ -n "$MADE" ]; then echo "run=no" >> "$GITHUB_OUTPUT"; echo "already made today ($MADE)"; else echo "run=yes" >> "$GITHUB_OUTPUT"; fi
+          if [ "${{ github.event_name }}" = "schedule" ] && { [ -n "$MADE" ] || [ "$(python3 nowmation/plan.py due story_short)" != "yes" ]; }; then echo "run=no" >> "$GITHUB_OUTPUT"; echo "not planned today or already made ($MADE)"; else echo "run=yes" >> "$GITHUB_OUTPUT"; fi
   make:
     needs: gate
     if: needs.gate.outputs.run == 'yes'
@@ -81,12 +82,15 @@ jobs:
           manual = bool(os.environ.get('STORY') or os.environ.get('TOPIC'))
           pdone = set(open('pdone.txt').read().split()) if os.path.exists('pdone.txt') else set()
           pleft = [f for f in sorted(glob.glob('kbank/*.json')) if json.load(open(f))['slug'] not in pdone]   # vector world only (owner 2026-12-20: same look in every video)
+          import sys; sys.path.insert(0, '.'); import topics     # skip repeats, first the Short of the newest long
+          bys = {json.load(open(f))['slug']: f for f in pleft}; ok = topics.pick('kbank', list(bys)); pleft = [bys[ok]] if ok else []
           left = []   # owner 2026-12-23: 'Čo sa stane, keď...' stopped ("kktiny témy"); the bank wbank/ stays, nothing is made from it
           if os.environ.get('PARABLE'): pleft, left, manual = [os.environ['PARABLE']], [], False
           # owner 2026-12-20: Kennwerte-style parables (AI pictures, piano, reflection); what-if every second day while episodes last
           # owner 2026-12-21: never the old 'story' engine (two figures that do nothing); Kennwerte parables and what-if alternate
           mode = 'whatif' if left and (day % 2 == 0 or not pleft) else ('parable' if pleft else ('whatif' if left else 'story'))
           if manual and pleft: mode = 'parable'
+          if mode == 'story' and not manual: raise SystemExit('kbank is empty: no unused parable')
           with open(os.environ['GITHUB_ENV'], 'a') as f:
               f.write(f'MODE={mode}\n')
               if mode == 'whatif': f.write(f'WFILE={left[0]}\n')
