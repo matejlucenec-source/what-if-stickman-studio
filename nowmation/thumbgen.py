@@ -29,7 +29,7 @@ def _cf(model, fields, multipart):
 
 def klein(p, tall, seed): return _cf('@cf/black-forest-labs/flux-2-klein-4b', dict(prompt=p, width=768 if tall else 1344, height=1344 if tall else 768, seed=seed), True)
 def klein9(p, tall, seed): return _cf('@cf/black-forest-labs/flux-2-klein-9b', dict(prompt=p, width=768 if tall else 1344, height=1344 if tall else 768, seed=seed), True)
-def schnell(p, tall, seed): return _cf('@cf/black-forest-labs/flux-1-schnell', dict(prompt=p, steps=8, seed=seed), False)
+def schnell(p, tall, seed): return _cf('@cf/black-forest-labs/flux-1-schnell', dict(prompt=p, steps=8), False)
 def pol(p, tall, seed):
     w, h = (768, 1344) if tall else (1344, 768)
     u = 'https://image.pollinations.ai/prompt/' + urllib.parse.quote(p[:900]) + f'?width={w}&height={h}&model=flux&nologo=true&seed={seed}'
@@ -39,7 +39,7 @@ def pol(p, tall, seed):
 MODELS = {'klein9': klein9, 'klein': klein, 'schnell': schnell, 'pol': pol}
 
 
-def generate(prompt, tall=False, seed=1, models=('klein9', 'klein', 'schnell', 'pol')):
+def generate(prompt, tall=False, seed=1, models=('klein', 'schnell', 'pol')):       # klein9 eats the free daily quota after ~14 pictures (2026-12-24)
     for m in models:
         try: return MODELS[m](prompt, tall, seed), m
         except Exception as e: print('  ', m, str(e)[:220], flush=True)
@@ -50,5 +50,5 @@ if __name__ == '__main__':
     os.makedirs(sys.argv[2], exist_ok=True)
     for j in json.load(open(sys.argv[1], encoding='utf-8')):
         for k in range(j.get('n', 2)):
-            im, m = generate(j['prompt'], j.get('tall'), 101 + 57 * k, j.get('models', ('klein9', 'klein', 'schnell', 'pol')))
+            im, m = generate(j['prompt'], j.get('tall'), 101 + 57 * k, j.get('models', ('klein', 'schnell', 'pol')))
             if im: im.save(os.path.join(sys.argv[2], f"{j['name']}_{k}.jpg"), quality=92); print(j['name'], k, m, im.size, flush=True)

@@ -213,9 +213,11 @@ def run_dir(d, style):
         if not p.get('prompt'): print('no plan, old thumbnail stays:', slug); continue
         pr = p['prompt'].rstrip('. ') + '. ' + LOOK[style][0] + '. No text, no letters, no watermark.'
         if tall: pr = pr.replace('RIGHT half', 'LOWER two thirds').replace('right half', 'lower half').replace('the left third', 'the upper third').replace('on the left', 'at the top').replace('on the right', 'in the lower half')
-        ims, v = [], {}
-        for rnd in (0, 1):
-            new = [thumbgen.generate(pr, tall, 11 + 97 * k + 1000 * rnd)[0] for k in range(3)]; ims = [i for i in new if i]
+        ims, v = [], {}; ready = os.path.join(HERE, 'thumbassets', 'ready', slug + '.jpg')
+        if not all(good_words(p.get(l) or '') for l in files): print('no good words, old thumbnail stays:', slug); continue
+        if os.path.exists(ready) and not tall: ims, v = [Image.open(ready).convert('RGB')], {'best': 0}     # picture already chosen by hand
+        for rnd in (0, 1) if not ims else ():
+            new = [thumbgen.generate(pr, tall, 11 + 97 * k + 1000 * rnd)[0] for k in range(2 if tall else 3)]; ims = [i for i in new if i]
             if not ims: break
             v = judge(ims, titles) or {'best': 0}
             if int(v.get('best', 0)) >= 0: break
@@ -223,8 +225,7 @@ def run_dir(d, style):
         b = min(int(v.get('best', 0)), len(ims) - 1); tg = p.get('target') or ([float(v['x']), float(v['y'])] if v.get('x') and v.get('y') else None)
         if tg and not tall and tg[0] < .5: tg = None                # subject on the text side: no arrow
         for l, f in files.items():
-            w = p.get(l) or ''
-            if not good_words(w): w = star(rd(slug, l, 'thumbtext') or ' '.join(rd(slug, l, 'title').split()[:3]))
+            w = p[l]
             for k, im in enumerate([ims[b]] + [x for i, x in enumerate(ims) if i != b][:0 if tall else 2]):
                 compose(im, star(w), style, size, nori=p.get('nori') if p.get('nori') in ('wow', 'sad', 'smug', 'happy') else 'wow', target=tg if k == 0 else None).save(f if k == 0 else f.replace('_thumb.jpg', f'_thumb{k + 1}.jpg'), quality=93)
             print('thumb', slug, l, w)
