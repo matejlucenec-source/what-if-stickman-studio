@@ -60,7 +60,7 @@ def items():
     return out
 
 
-RARE = {'panama', 'titanic', 'xmas', 'moon', 'gps', 'elevator', 'escalator', 'skeleton', 'aurora', 'earthquake', 'avalanche', 'lightning', 'seawater',
+RARE = {'panama', 'titanic', 'moon', 'gps', 'elevator', 'escalator', 'skeleton', 'aurora', 'earthquake', 'avalanche', 'lightning', 'seawater',
         'desert', 'microsleep', 'capuchin', 'hen', 'horse', 'starfish', 'scorpion', 'pot', 'fence', 'asch', 'milgram', 'marshmallow', 'decompression'}
 
 
