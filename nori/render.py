@@ -356,6 +356,15 @@ def draw_accessories(cr, x, y, R, spec, t, lw):
     elif hat == 'hardhat':
         cr.arc(x, y - R * 0.55, R * 0.85, math.pi, 2 * math.pi); cr.close_path(); cr.set_source_rgba(*hexc('#ffbe0b')); cr.fill_preserve(); ink_stroke(cr, lw)
         cr.rectangle(x - R * 1.0, y - R * 0.6, R * 2.0, R * 0.14); cr.set_source_rgba(*hexc('#ffbe0b')); cr.fill_preserve(); ink_stroke(cr, lw)
+    elif hat == 'santa':   # red Santa hat with white trim and a bobble flopping to the side
+        cr.move_to(x - R * 1.0, y - R * 0.62); cr.curve_to(x - R * 0.6, y - R * 1.9, x + R * 0.9, y - R * 1.7, x + R * 1.35, y - R * 0.9 + math.sin(t * 3) * R * 0.05)
+        cr.curve_to(x + R * 0.7, y - R * 1.05, x + R * 0.5, y - R * 0.9, x + R * 1.0, y - R * 0.62); cr.close_path(); cr.set_source_rgba(*hexc('#d62828')); cr.fill_preserve(); ink_stroke(cr, lw)
+        round_rect(cr, x - R * 1.08, y - R * 0.78, R * 2.16, R * 0.3, R * 0.14); cr.set_source_rgba(1, 1, 1, 1); cr.fill_preserve(); ink_stroke(cr, lw * 0.8)
+        cr.arc(x + R * 1.38, y - R * 0.88 + math.sin(t * 3) * R * 0.05, R * 0.2, 0, 2 * math.pi); cr.set_source_rgba(1, 1, 1, 1); cr.fill_preserve(); ink_stroke(cr, lw * 0.8)
+    elif hat == 'mitre':   # a bishop's mitre (Saint Nicholas): tall pointed hat with a gold cross
+        cr.move_to(x - R * 0.75, y - R * 0.6); cr.line_to(x - R * 0.7, y - R * 1.6); cr.line_to(x, y - R * 2.2); cr.line_to(x + R * 0.7, y - R * 1.6); cr.line_to(x + R * 0.75, y - R * 0.6); cr.close_path()
+        cr.set_source_rgba(*hexc(spec.get('hat_color', '#f8f9fa'))); cr.fill_preserve(); ink_stroke(cr, lw)
+        cr.move_to(x, y - R * 1.75); cr.line_to(x, y - R * 1.05); cr.move_to(x - R * 0.22, y - R * 1.45); cr.line_to(x + R * 0.22, y - R * 1.45); cr.set_source_rgba(*hexc('#ffbe0b')); cr.set_line_width(lw * 1.6); cr.stroke()
     elif hat == 'bandana':
         cr.arc(x, y - R * 0.2, R * 1.0, math.pi * 1.05, math.pi * 1.95); cr.close_path(); cr.set_source_rgba(*hexc(spec.get('hat_color', '#e63946'))); cr.fill_preserve(); ink_stroke(cr, lw)
         for i in range(5): cr.arc(x - R * 0.6 + i * R * 0.3, y - R * 0.6 - (i % 2) * R * 0.15, R * 0.05, 0, 2 * math.pi); cr.set_source_rgba(1, 1, 1, 0.9); cr.fill()

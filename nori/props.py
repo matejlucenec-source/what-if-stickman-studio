@@ -105,6 +105,18 @@ Item types (scenes.json, like any other item; x, y = centre, s = size as a fract
   teakettle electric kettle on its base, height s   color; kf boil 0..1 (rattles, lid jumps, steam from the spout, blue light)
   windturbine wind turbine, (x, y) = tower foot, height s   phase; kf spin 0..1 (rotor speed, integrated: slows to a stop without spinning back)
   solarpanel tilted solar panel on legs, width s   kf shine 0..1 (glint sweeps over the cells)
+  (added for Nori 'Who invented Christmas?', 2026-12-24)
+  xmastree  decorated fir, (x, y) = foot, height s          style modern (balls + electric lights) / old (1605: apples, paper roses, sweets) / candles; gifts (bool); kf lights, star
+  gift      wrapped present, width s                        color, ribbon; kf open 0..1 (lid flies off, sparkles), shake
+  candle    wax candle, height s                            color; kf lit
+  wreath    advent wreath                                   kind classic (4 candles) / wheel (Wichern 1839 cart wheel, red + white candles); kf lit 0..4
+  xcard     1843-style Christmas card                       text; kf open
+  datepage  tear-off calendar page                          text (month), day, color; kf flip
+  sleigh    Santa's sleigh + reindeer                       n, rednose (bool), facing; kf fly
+  carp      carp, length s                                  facing; kf swim, flop
+  bathtub   bathtub with water (carp in front)              kf water
+  soupbowl  steaming soup bowl (kapustnica)                 color
+  church    village church with tower                       snow (bool)
 Demo of every prop: examples/props_demo_scenes.json (render with --still ... --sheet, format long, silent). Thumbnail item lists: examples/thumb_items/.
 Scene-level camera: scene key 'cam': {'x': [(at, dx)], 'y': [(at, dy)], 'z': [(at, zoom)]} pans (fractions of the frame) and zooms.
 """
@@ -122,7 +134,8 @@ ITEMS = {'space', 'planet', 'globe', 'probe', 'rocket', 'ship', 'sea', 'rain', '
          'arm', 'cactus', 'mosquito', 'skinlayers', 'rhino', 'bathscale',
          'hand', 'ropes', 'puppet', 'piano', 'violin',
          'paintpot', 'mixbowl', 'easel', 'brush', 'fruit',
-         'pumpmountain', 'powerline', 'battgauge', 'teakettle', 'windturbine', 'solarpanel'}
+         'pumpmountain', 'powerline', 'battgauge', 'teakettle', 'windturbine', 'solarpanel',
+         'xmastree', 'gift', 'candle', 'wreath', 'xcard', 'datepage', 'sleigh', 'carp', 'bathtub', 'soupbowl', 'church'}
 FULLFRAME = {'space', 'sea', 'rain', 'room', 'hills', 'city'}   # sets: no pop-in sound, fade in
 
 def _R():
@@ -2128,4 +2141,193 @@ def draw(cr, it, t, x, y, s, W, H, kfv, t_in):
                 u = (tt * 0.5) % 1.0; gx = -w / 2 + w * u
                 cr.save(); cr.move_to(-w / 2, -h * 0.2); cr.line_to(w / 2, -h * 0.45); cr.line_to(w * 0.45, h * 0.35); cr.line_to(-w * 0.45, h * 0.5); cr.close_path(); cr.clip()
                 cr.move_to(gx - w * 0.06, -h); cr.line_to(gx + w * 0.02, -h); cr.line_to(gx - w * 0.06, h); cr.line_to(gx - w * 0.14, h); cr.close_path(); cr.set_source_rgba(1, 1, 1, 0.45 * sh); cr.fill(); cr.restore()
+        cr.restore()
+
+    elif k in ('xmastree', 'gift', 'candle', 'wreath', 'xcard', 'datepage', 'sleigh', 'carp', 'bathtub', 'soupbowl', 'church'):   # Nori 'Who invented Christmas?' (2026-12-24)
+        L = s; tt = t - t_in; cr.save()
+        RED, GREEN, GOLD = '#e63946', '#2d6a4f', '#ffd166'
+        def candle_at(cx, cy, h, w, c='#f8f9fa', lit=1.0, seed=0):
+            R.round_rect(cr, cx - w / 2, cy - h, w, h, w * 0.2); col(c); cr.fill_preserve(); ink(lw * 0.8)
+            if lit > 0.05:
+                fl = 1 + 0.12 * math.sin(tt * 13 + seed)
+                gl = cairo.RadialGradient(cx, cy - h - w * 0.9, 0, cx, cy - h - w * 0.9, w * 2.6); gl.add_color_stop_rgba(0, 1, 0.85, 0.4, 0.55 * lit); gl.add_color_stop_rgba(1, 1, 0.85, 0.4, 0)
+                cr.arc(cx, cy - h - w * 0.9, w * 2.6, 0, 2 * math.pi); cr.set_source(gl); cr.fill()
+                cr.move_to(cx, cy - h - w * 1.6 * fl * lit); cr.curve_to(cx + w * 0.45, cy - h - w * 0.8, cx + w * 0.3, cy - h - w * 0.1, cx, cy - h - w * 0.1)
+                cr.curve_to(cx - w * 0.3, cy - h - w * 0.1, cx - w * 0.45, cy - h - w * 0.8, cx, cy - h - w * 1.6 * fl * lit); col('#ffba08', lit); cr.fill()
+                cr.save(); cr.translate(cx, cy - h - w * 0.45); cr.scale(w * 0.14, w * 0.3); cr.arc(0, 0, 1, 0, 2 * math.pi); cr.restore(); col('#fff3b0', lit); cr.fill()
+        if k == 'xmastree':   # decorated fir, (x, y) = foot, height s; kf lights 0..1 (bulbs twinkle), star 0..1 (glowing star on top);
+            # style 'modern' (balls + electric lights) / 'old' (1605 Strasbourg: apples, paper roses, sweets) / 'candles' (wax candles)
+            st = it.get('style', 'modern'); lights = R.clamp(kfv('lights', 1.0)); star = R.clamp(kfv('star', 1.0 if st == 'modern' else 0.0)); cr.translate(x, y)
+            h = L; w = L * 0.62
+            cr.rectangle(-w * 0.07, -h * 0.12, w * 0.14, h * 0.12); col('#7f5539'); cr.fill_preserve(); ink(lw)
+            tiers = [(0.12, 1.0), (0.38, 0.78), (0.6, 0.56), (0.8, 0.34)]
+            for j, (b, ww) in enumerate(tiers):
+                yb, yt = -h * b, -h * (b + 0.32 if j < 3 else 1.0 - 0.02)
+                sw_ = math.sin(tt * 1.2 + j) * w * 0.006
+                cr.move_to(-w * ww / 2, yb); cr.line_to(sw_, yt); cr.line_to(w * ww / 2, yb); cr.curve_to(w * ww / 4, yb + h * 0.03, -w * ww / 4, yb + h * 0.03, -w * ww / 2, yb); cr.close_path()
+                col(it.get('color', '#2d6a4f')); cr.fill_preserve(); ink(lw * 1.2)
+                cr.move_to(-w * ww / 2 * 0.95, yb); cr.line_to(sw_, yt); cr.line_to(-w * ww / 8, yb); cr.close_path(); col('#1b4332', 0.35); cr.fill()
+            rs = np.random.RandomState(it.get('seed', 5)); pts = []
+            for j, (b, ww) in enumerate(tiers):
+                for i in range(5 - j):
+                    u = (i + 0.5) / (5 - j); pts.append(((u - 0.5) * w * ww * 0.78, -h * (b + 0.06 + 0.12 * rs.rand())))
+            if st in ('modern', 'old'):
+                for i, (px, py) in enumerate(pts):
+                    if st == 'modern':
+                        c = (RED, GOLD, '#4cc9f0', '#f72585', '#ffffff')[i % 5]; r = L * 0.028
+                        cr.arc(px, py, r, 0, 2 * math.pi); col(c); cr.fill_preserve(); ink(lw * 0.7)
+                        cr.arc(px - r * 0.35, py - r * 0.35, r * 0.3, 0, 2 * math.pi); cr.set_source_rgba(1, 1, 1, 0.6); cr.fill()
+                    else:
+                        if i % 3 == 0: cr.arc(px, py, L * 0.03, 0, 2 * math.pi); col(RED); cr.fill_preserve(); ink(lw * 0.7)   # apple
+                        elif i % 3 == 1:   # paper rose
+                            for q in range(5): cr.arc(px + math.cos(q * 1.26) * L * 0.012, py + math.sin(q * 1.26) * L * 0.012, L * 0.014, 0, 2 * math.pi); col('#ffccd5'); cr.fill()
+                        else: R.round_rect(cr, px - L * 0.02, py - L * 0.01, L * 0.04, L * 0.02, L * 0.006); col('#f4a261'); cr.fill_preserve(); ink(lw * 0.5)   # wafer / sweet
+            if st == 'candles':
+                for i, (px, py) in enumerate(pts[::2]): candle_at(px, py, L * 0.05, L * 0.014, '#fefae0', lights, i)
+            if st == 'modern' and lights > 0.02:   # garland of twinkling bulbs
+                for j, (b, ww) in enumerate(tiers):
+                    for i in range(7 - j):
+                        u = (i + 0.5) / (7 - j); px = (u - 0.5) * w * ww * 0.85; py = -h * (b + 0.02) - h * 0.05 * math.sin(u * math.pi)
+                        on = 0.5 + 0.5 * math.sin(tt * 4 + i * 1.7 + j)
+                        c = R.hexc(('#ffd60a', '#ff4d6d', '#4cc9f0', '#80ffdb')[(i + j) % 4])
+                        cr.arc(px, py, L * 0.012, 0, 2 * math.pi); cr.set_source_rgba(c[0], c[1], c[2], (0.35 + 0.65 * on) * lights); cr.fill()
+            if star > 0.02:
+                sy = -h * 1.0; r = L * 0.06 * (0.8 + 0.2 * star)
+                gl = cairo.RadialGradient(0, sy, 0, 0, sy, r * 3); gl.add_color_stop_rgba(0, 1, 0.9, 0.4, 0.6 * star); gl.add_color_stop_rgba(1, 1, 0.9, 0.4, 0)
+                cr.arc(0, sy, r * 3, 0, 2 * math.pi); cr.set_source(gl); cr.fill()
+                for i in range(10):
+                    a = -math.pi / 2 + i * math.pi / 5; rr = r if i % 2 == 0 else r * 0.45
+                    (cr.move_to if i == 0 else cr.line_to)(math.cos(a) * rr, sy + math.sin(a) * rr)
+                cr.close_path(); col(GOLD, star); cr.fill_preserve(); ink(lw)
+            if it.get('gifts'):
+                for gx, gc, gw in ((-0.38, RED, 0.2), (0.32, '#4361ee', 0.17), (-0.08, GOLD, 0.15)):
+                    bw = L * gw; cr.rectangle(gx * L - bw / 2, -bw * 0.8, bw, bw * 0.8); col(gc); cr.fill_preserve(); ink(lw)
+                    cr.rectangle(gx * L - bw * 0.07, -bw * 0.8, bw * 0.14, bw * 0.8); col('#ffffff', 0.85); cr.fill()
+        elif k == 'gift':   # wrapped present, width s; color, ribbon; kf open 0..1 (lid lifts off, sparkles burst), shake 0..1
+            op = R.clamp(kfv('open', 0.0)); sh = R.clamp(kfv('shake', 0.0)); cr.translate(x + math.sin(tt * 30) * L * 0.02 * sh, y)
+            c, rb = it.get('color', RED), it.get('ribbon', GOLD); w = L; hh = L * 0.75
+            cr.rectangle(-w / 2, -hh, w, hh); col(c); cr.fill_preserve(); ink(lw * 1.2)
+            cr.rectangle(-w * 0.07, -hh, w * 0.14, hh); col(rb); cr.fill()
+            if op > 0.02:
+                for i in range(8):
+                    a = -math.pi / 2 + (i - 3.5) * 0.3; d = L * (0.2 + 0.8 * op)
+                    cr.arc(math.cos(a) * d * 0.6, -hh + math.sin(a) * d, L * 0.025 * (1 - op * 0.5), 0, 2 * math.pi); col(('#ffd60a', '#ffffff', '#ff4d6d')[i % 3], 1 - op * 0.6); cr.fill()
+            cr.save(); cr.translate(op * L * 0.35, -hh - op * L * 0.5); cr.rotate(op * 0.6)
+            cr.rectangle(-w * 0.55, -L * 0.16, w * 1.1, L * 0.16); col(c); cr.fill_preserve(); ink(lw * 1.2)
+            cr.rectangle(-w * 0.07, -L * 0.16, w * 0.14, L * 0.16); col(rb); cr.fill()
+            for sgn in (-1, 1):
+                cr.save(); cr.translate(sgn * w * 0.1, -L * 0.2); cr.rotate(sgn * 0.5); cr.scale(L * 0.13, L * 0.07); cr.arc(0, 0, 1, 0, 2 * math.pi); cr.restore(); col(rb); cr.fill_preserve(); ink(lw * 0.8)
+            cr.restore()
+        elif k == 'candle':   # wax candle, height s; color; kf lit 0..1
+            candle_at(x, y, L, L * 0.22, it.get('color', '#fefae0'), R.clamp(kfv('lit', 1.0)), it.get('seed', 0))
+        elif k == 'wreath':   # kind 'classic' (fir wreath, 4 candles) / 'wheel' (Wichern 1839: a cart wheel, small red candles + 4 big white); kf lit 0..n
+            lit = kfv('lit', 4); kind = it.get('kind', 'classic'); cr.translate(x, y)
+            if kind == 'wheel':
+                cr.save(); cr.scale(1, 0.32); cr.arc(0, 0, L * 0.5, 0, 2 * math.pi); cr.restore(); cr.set_source_rgba(*R.INK, 1); cr.set_line_width(L * 0.05); cr.stroke_preserve() if False else None
+                cr.save(); cr.scale(1, 0.32); cr.arc(0, 0, L * 0.5, 0, 2 * math.pi); cr.restore(); col('#9c6644'); cr.set_line_width(L * 0.035); cr.stroke()
+                for i in range(6):
+                    a = i * math.pi / 3; cr.move_to(0, 0); cr.line_to(math.cos(a) * L * 0.5, math.sin(a) * L * 0.16); col('#7f5539'); cr.set_line_width(L * 0.012); cr.stroke()
+                n = 24
+                for i in range(n):
+                    a = 2 * math.pi * i / n + math.pi / 2; px, py = math.cos(a) * L * 0.5, math.sin(a) * L * 0.16
+                    big = i % 6 == 0; candle_at(px, py, L * (0.12 if big else 0.07), L * (0.035 if big else 0.02), '#ffffff' if big else RED, 1.0 if i < lit * 6 else 0.0, i)
+            else:
+                for i in range(40):
+                    a = 2 * math.pi * i / 40; cr.save(); cr.translate(math.cos(a) * L * 0.42, math.sin(a) * L * 0.14); cr.rotate(a)
+                    cr.scale(L * 0.07, L * 0.03); cr.arc(0, 0, 1, 0, 2 * math.pi); cr.restore(); col(('#2d6a4f', '#40916c')[i % 2]); cr.fill()
+                for i in range(4):
+                    a = math.pi * (0.25 + 0.5 * i); candle_at(math.cos(a) * L * 0.42, math.sin(a) * L * 0.14, L * 0.22, L * 0.06, '#9d4edd' if i != 2 else '#ffafcc', 1.0 if i < lit else 0.0, i)
+        elif k == 'xcard':   # Christmas card (Cole / Horsley 1843 look): a family toasting in a vine frame + 'A Merry Christmas'; kf open 0..1
+            op = R.clamp(kfv('open', 1.0)); cr.translate(x, y); w, hh = L, L * 0.7
+            R.round_rect(cr, -w / 2, -hh / 2, w, hh, L * 0.02); col('#fdf0d5'); cr.fill_preserve(); ink(lw * 1.2)
+            R.round_rect(cr, -w * 0.44, -hh * 0.42, w * 0.88, hh * 0.62, L * 0.02); col('#f4d9a6'); cr.fill_preserve(); ink(lw * 0.7)
+            for i in range(5):
+                px = -w * 0.3 + i * w * 0.15; py = -hh * 0.05
+                cr.arc(px, py - L * 0.06, L * 0.035, 0, 2 * math.pi); col('#f1c7a5'); cr.fill_preserve(); ink(lw * 0.6)
+                R.round_rect(cr, px - L * 0.04, py - L * 0.025, L * 0.08, L * 0.1, L * 0.02); col(('#9d0208', '#264653', '#6a4c93', '#2a9d8f', '#bc6c25')[i]); cr.fill_preserve(); ink(lw * 0.6)
+            for sgn in (-1, 1):
+                for j in range(6): cr.arc(sgn * w * (0.4 - 0.02 * (j % 2)), -hh * 0.35 + j * hh * 0.11, L * 0.018, 0, 2 * math.pi); col('#2d6a4f'); cr.fill()
+            cr.select_font_face('Georgia', cairo.FONT_SLANT_ITALIC, cairo.FONT_WEIGHT_BOLD); cr.set_font_size(L * 0.075)
+            txt = it.get('text', 'A Merry Christmas'); e = cr.text_extents(txt); cr.move_to(-e.width / 2 - e.x_bearing, hh * 0.38); col('#9d0208'); cr.show_text(txt)
+            if op < 0.98:
+                cr.rectangle(-w / 2, -hh / 2, w * (1 - op), hh); col('#e9c46a'); cr.fill_preserve(); ink(lw)
+        elif k == 'datepage':   # tear-off calendar page: month band + big day; text (month), day; kf flip 0..1 (page flips away)
+            fl = R.clamp(kfv('flip', 0.0)); cr.translate(x, y); w, hh = L, L * 1.1
+            R.round_rect(cr, -w / 2, -hh / 2, w, hh, L * 0.05); col('#ffffff'); cr.fill_preserve(); ink(lw * 1.3)
+            cr.save(); R.round_rect(cr, -w / 2, -hh / 2, w, hh * 0.28, L * 0.05); cr.clip(); cr.rectangle(-w / 2, -hh / 2, w, hh * 0.28); col(it.get('color', RED)); cr.fill(); cr.restore()
+            for sgn in (-1, 1): cr.arc(sgn * w * 0.25, -hh / 2, L * 0.035, 0, 2 * math.pi); col('#adb5bd'); cr.fill_preserve(); ink(lw * 0.6)
+            cr.select_font_face('Montserrat', cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD)
+            cr.set_font_size(L * 0.16); m = str(it.get('text', 'DEC')); e = cr.text_extents(m); cr.move_to(-e.width / 2 - e.x_bearing, -hh / 2 + hh * 0.2); col('#ffffff'); cr.show_text(m)
+            d = str(it.get('day', '25')); cr.set_font_size(L * 0.55 * min(1.0, 2.2 / max(1, len(d)))); e = cr.text_extents(d); cr.move_to(-e.width / 2 - e.x_bearing, hh * 0.32); col('#212529'); cr.show_text(d)
+            if fl > 0.01:
+                cr.save(); cr.translate(0, -hh / 2); cr.scale(1, max(0.02, 1 - fl)); cr.rotate(-0.3 * fl)
+                R.round_rect(cr, -w / 2, 0, w, hh, L * 0.05); col('#f8f9fa', 1 - fl * 0.5); cr.fill_preserve(); ink(lw); cr.restore()
+        elif k == 'sleigh':   # Santa's sleigh pulled by reindeer, width s; n (reindeer), rednose (bool: first one glows), facing; kf fly 0..1 (bobs + sparkle trail)
+            fly = R.clamp(kfv('fly', 1.0)); fc = it.get('facing', 1); cr.translate(x, y + math.sin(tt * 3) * L * 0.02 * fly); cr.scale(fc, 1)
+            n = int(it.get('n', 4))
+            for i in range(n):   # reindeer in a line in front of the sleigh
+                rx = L * (0.25 + 0.2 * i); ry = -L * 0.02 + math.sin(tt * 6 + i) * L * 0.015 * fly
+                cr.save(); cr.translate(rx, ry)
+                cr.save(); cr.scale(L * 0.09, L * 0.05); cr.arc(0, 0, 1, 0, 2 * math.pi); cr.restore(); col('#9c6644'); cr.fill_preserve(); ink(lw * 0.8)
+                for lx in (-0.06, 0.05):
+                    cr.move_to(lx * L, L * 0.03); cr.line_to(lx * L + math.sin(tt * 10 + i + lx * 20) * L * 0.025, L * 0.1); cr.set_source_rgba(*R.INK, 1); cr.set_line_width(lw * 1.6); cr.stroke()
+                cr.arc(L * 0.11, -L * 0.07, L * 0.04, 0, 2 * math.pi); col('#9c6644'); cr.fill_preserve(); ink(lw * 0.8)
+                for ax in (0.09, 0.12): cr.move_to(ax * L, -L * 0.1); cr.line_to((ax - 0.02) * L, -L * 0.17); cr.line_to((ax + 0.02) * L, -L * 0.2); cr.set_source_rgba(*R.hexc('#6f4518')); cr.set_line_width(lw); cr.stroke()
+                nose = RED if (it.get('rednose') and i == n - 1) else '#3d2b1f'
+                if nose == RED:
+                    gl = cairo.RadialGradient(L * 0.15, -L * 0.06, 0, L * 0.15, -L * 0.06, L * 0.06); gl.add_color_stop_rgba(0, 1, 0.2, 0.2, 0.7); gl.add_color_stop_rgba(1, 1, 0.2, 0.2, 0)
+                    cr.arc(L * 0.15, -L * 0.06, L * 0.06, 0, 2 * math.pi); cr.set_source(gl); cr.fill()
+                cr.arc(L * 0.15, -L * 0.065, L * 0.014, 0, 2 * math.pi); col(nose); cr.fill()
+                cr.restore()
+            cr.move_to(-L * 0.05, -L * 0.04); cr.line_to(L * (0.25 + 0.2 * (n - 1)), -L * 0.04); cr.set_source_rgba(*R.hexc('#6f4518')); cr.set_line_width(lw); cr.stroke()
+            cr.move_to(-L * 0.42, -L * 0.15); cr.line_to(-L * 0.1, -L * 0.15); cr.curve_to(-L * 0.02, -L * 0.15, 0, -L * 0.02, -L * 0.1, 0); cr.line_to(-L * 0.38, 0)
+            cr.curve_to(-L * 0.45, 0, -L * 0.48, -L * 0.08, -L * 0.42, -L * 0.15); cr.close_path(); col(RED); cr.fill_preserve(); ink(lw * 1.2)
+            cr.move_to(-L * 0.45, L * 0.04); cr.line_to(-L * 0.02, L * 0.04); cr.curve_to(L * 0.04, L * 0.04, L * 0.05, -L * 0.02, L * 0.02, -L * 0.03); col(GOLD); cr.set_line_width(lw * 1.5); cr.stroke()
+            cr.rectangle(-L * 0.38, -L * 0.24, L * 0.16, L * 0.1); col('#4361ee'); cr.fill_preserve(); ink(lw * 0.8)   # sack of gifts
+            if fly > 0.05:
+                for i in range(10):
+                    u = ((tt * 0.8 + i * 0.1) % 1.0); cr.arc(-L * (0.45 + u * 0.6), L * 0.02 + math.sin(u * 9 + i) * L * 0.03, L * 0.01 * (1 - u), 0, 2 * math.pi); col('#ffd60a', (1 - u) * fly); cr.fill()
+        elif k == 'carp':   # a carp, length s; facing; kf swim 0..1 (tail wags, fins), flop 0..1 (jumps)
+            sw = R.clamp(kfv('swim', 1.0)); fp = R.clamp(kfv('flop', 0.0)); fc = it.get('facing', 1)
+            cr.translate(x, y - abs(math.sin(tt * 6)) * L * 0.2 * fp); cr.scale(fc, 1); cr.rotate(math.sin(tt * 6) * 0.3 * fp)
+            wag = math.sin(tt * 7) * 0.25 * sw
+            cr.save(); cr.translate(-L * 0.4, 0); cr.rotate(wag); cr.move_to(0, 0); cr.line_to(-L * 0.2, -L * 0.15); cr.curve_to(-L * 0.14, 0, -L * 0.14, 0, -L * 0.2, L * 0.15); cr.close_path(); col('#b08968'); cr.fill_preserve(); ink(lw); cr.restore()
+            cr.save(); cr.scale(L * 0.45, L * 0.2); cr.arc(0, 0, 1, 0, 2 * math.pi); cr.restore(); col('#c8a26b'); cr.fill_preserve(); ink(lw * 1.2)
+            for i in range(4):
+                for j in range(2): cr.arc(-L * 0.2 + i * L * 0.12, -L * 0.04 + j * L * 0.08, L * 0.035, math.pi * 0.1, math.pi * 0.9); col('#9c6644', 0.6); cr.set_line_width(lw * 0.6); cr.stroke()
+            cr.move_to(-L * 0.05, -L * 0.18); cr.line_to(L * 0.12, -L * 0.3); cr.line_to(L * 0.2, -L * 0.17); col('#b08968'); cr.fill_preserve(); ink(lw * 0.8)
+            cr.arc(L * 0.3, -L * 0.04, L * 0.035, 0, 2 * math.pi); col('#ffffff'); cr.fill_preserve(); ink(lw * 0.6); cr.arc(L * 0.31, -L * 0.04, L * 0.017, 0, 2 * math.pi); col('#212529'); cr.fill()
+            cr.move_to(L * 0.43, L * 0.02); cr.line_to(L * 0.5, L * 0.08); cr.set_source_rgba(*R.INK, 1); cr.set_line_width(lw); cr.stroke()   # barbel
+        elif k == 'bathtub':   # white bathtub with water (put a carp in front of it), width s; kf water 0..1, ripple
+            wl = R.clamp(kfv('water', 0.8)); cr.translate(x, y); w, hh = L, L * 0.38
+            for lx in (-0.38, 0.38): cr.arc(lx * w, hh * 0.05, L * 0.03, 0, 2 * math.pi); col('#adb5bd'); cr.fill()
+            cr.move_to(-w / 2, -hh); cr.line_to(w / 2, -hh); cr.curve_to(w / 2, 0, w * 0.4, 0, w * 0.3, 0); cr.line_to(-w * 0.3, 0); cr.curve_to(-w * 0.4, 0, -w / 2, 0, -w / 2, -hh); cr.close_path()
+            col('#f8f9fa'); cr.fill_preserve(); ink(lw * 1.3)
+            cr.save(); cr.translate(0, -hh); cr.scale(w * 0.48, hh * 0.18); cr.arc(0, 0, 1, 0, 2 * math.pi); cr.restore(); col('#48cae4', 0.85 * wl); cr.fill_preserve(); ink(lw * 0.8)
+            for i in range(3):
+                rr = ((tt * 0.6 + i / 3) % 1.0); cr.save(); cr.translate(w * 0.1, -hh); cr.scale(w * 0.3 * rr, hh * 0.06 * rr); cr.arc(0, 0, 1, 0, 2 * math.pi); cr.restore(); cr.set_source_rgba(1, 1, 1, 0.6 * (1 - rr)); cr.set_line_width(lw * 0.6); cr.stroke()
+            cr.move_to(w * 0.42, -hh); cr.line_to(w * 0.42, -hh * 1.45); cr.line_to(w * 0.3, -hh * 1.45); cr.set_source_rgba(*R.hexc('#adb5bd')); cr.set_line_width(lw * 2); cr.stroke()
+        elif k == 'soupbowl':   # bowl of soup (kapustnica) with steam, width s; color
+            cr.translate(x, y); w = L
+            for i in range(3):
+                ph = tt * 1.5 + i * 2.1; sx = (i - 1) * w * 0.18
+                cr.move_to(sx, -w * 0.25); cr.curve_to(sx + math.sin(ph) * w * 0.08, -w * 0.4, sx - math.sin(ph) * w * 0.08, -w * 0.5, sx + math.sin(ph + 1) * w * 0.06, -w * 0.62)
+                cr.set_source_rgba(1, 1, 1, 0.55); cr.set_line_width(lw * 1.4); cr.stroke()
+            cr.move_to(-w / 2, -w * 0.2); cr.curve_to(-w * 0.45, w * 0.12, w * 0.45, w * 0.12, w / 2, -w * 0.2); cr.close_path(); col('#f8f9fa'); cr.fill_preserve(); ink(lw * 1.2)
+            cr.save(); cr.translate(0, -w * 0.2); cr.scale(w * 0.5, w * 0.08); cr.arc(0, 0, 1, 0, 2 * math.pi); cr.restore(); col(it.get('color', '#e76f51')); cr.fill_preserve(); ink(lw * 0.8)
+            for i in range(6): cr.arc(-w * 0.3 + i * w * 0.12, -w * 0.2 + (i % 2) * w * 0.02, w * 0.025, 0, 2 * math.pi); col(('#fefae0', '#9c6644')[i % 2]); cr.fill()
+        elif k == 'church':   # small village church with a tower and a glowing window, width s; (x, y) = foot; snow (bool)
+            cr.translate(x, y); w = L
+            cr.rectangle(-w * 0.45, -w * 0.45, w * 0.6, w * 0.45); col('#f1e3d3'); cr.fill_preserve(); ink(lw * 1.2)
+            cr.move_to(-w * 0.5, -w * 0.45); cr.line_to(-w * 0.15, -w * 0.72); cr.line_to(w * 0.2, -w * 0.45); cr.close_path(); col('#9d0208'); cr.fill_preserve(); ink(lw * 1.2)
+            cr.rectangle(w * 0.15, -w * 0.8, w * 0.3, w * 0.8); col('#e9d8c4'); cr.fill_preserve(); ink(lw * 1.2)
+            cr.move_to(w * 0.12, -w * 0.8); cr.line_to(w * 0.3, -w * 1.15); cr.line_to(w * 0.48, -w * 0.8); cr.close_path(); col('#6a040f'); cr.fill_preserve(); ink(lw * 1.2)
+            cr.move_to(w * 0.3, -w * 1.15); cr.line_to(w * 0.3, -w * 1.3); cr.move_to(w * 0.25, -w * 1.24); cr.line_to(w * 0.35, -w * 1.24); cr.set_source_rgba(*R.INK, 1); cr.set_line_width(lw * 1.4); cr.stroke()
+            gl = 0.7 + 0.3 * math.sin(tt * 2)
+            for wx in (-w * 0.33, -w * 0.08):
+                R.round_rect(cr, wx - w * 0.05, -w * 0.33, w * 0.1, w * 0.18, w * 0.05); col('#ffd166', gl); cr.fill_preserve(); ink(lw * 0.7)
+            cr.arc(w * 0.3, -w * 0.58, w * 0.06, 0, 2 * math.pi); col('#ffd166', gl); cr.fill_preserve(); ink(lw * 0.7)
+            R.round_rect(cr, w * 0.24, -w * 0.2, w * 0.12, w * 0.2, w * 0.05); col('#6f4518'); cr.fill_preserve(); ink(lw * 0.8)
+            if it.get('snow', True):
+                cr.move_to(-w * 0.5, -w * 0.45); cr.line_to(-w * 0.15, -w * 0.72); cr.line_to(-w * 0.1, -w * 0.67); cr.line_to(-w * 0.45, -w * 0.42); cr.close_path(); col('#ffffff'); cr.fill()
         cr.restore()
