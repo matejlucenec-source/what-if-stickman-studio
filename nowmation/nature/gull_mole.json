@@ -1,0 +1,166 @@
+{
+ "slug": "gull_mole",
+ "kind": "long",
+ "only": "en",
+ "date": "2026-12-25",
+ "story": "stories/gull.py",
+ "promise": "Who the dancing gull is pretending to be (answered at 85 %).",
+ "better_than": "Clips of dancing gulls only show the dance; ours follows the mole below in one unbroken shot and makes the viewer solve the riddle.",
+ "title5": [
+  "Why Gulls Dance on Grass (It's Not What You Think)",
+  "The Gull That Plays a Mole",
+  "Every Worm Here Is Terrified of Him",
+  "The Worst Hallway a Worm Can Fall Into",
+  "This Bird Is Doing an Impression"
+ ],
+ "turns": [
+  1,
+  2,
+  6,
+  8,
+  13,
+  16,
+  18,
+  22,
+  25,
+  28,
+  30
+ ],
+ "choice": 24,
+ "payoff": 29,
+ "objection": 15,
+ "sources": [
+  "https://doi.org/10.1371/journal.pone.0003472",
+  "https://mammal.org.uk/british-mammals/mole",
+  "https://gwct.org.uk/wildlife/species-of-the-month/2010/february/",
+  "https://rspca.org.uk/documents/1494935/9042554/Living%20with%20-%20moles%20-%20formatted%20(V1.2)%20-%202017.pdf"
+ ],
+ "thumb": {
+  "t": "scene 2"
+ },
+ "shorts": [
+  "mole_hallway"
+ ],
+ "review": [
+  {
+   "who": "fakty",
+   "hook": 8.3,
+   "twist": 8.4,
+   "tension": 7.2,
+   "truth": 8.4,
+   "weakest": "scenes 19-21: the lecture about worm grunting leaves the mole"
+  }
+ ],
+ "post": {
+  "en": {
+   "title": "Why Gulls Dance on Grass (It's Not What You Think)",
+   "description": "see story file",
+   "hashtags": "#nature #animals #gull #mole #wildlife",
+   "question": "Have you ever seen a gull do this dance?"
+  }
+ },
+ "scenes": [
+  {
+   "say": "There's a gull on this lawn. And it's dancing."
+  },
+  {
+   "say": "It isn't happy. It isn't crazy. It's pretending to be someone."
+  },
+  {
+   "say": "Someone who lives right under its feet. And every worm in this field is terrified of him."
+  },
+  {
+   "say": "To meet him, you have to go down. Past the grass. Past the roots. Into a tunnel he dug himself."
+  },
+  {
+   "say": "This is a mole. He weighs about a hundred grams. And he can push with many times his own weight."
+  },
+  {
+   "say": "He can dig up to twenty meters in a single day. Alone. In the dark."
+  },
+  {
+   "say": "But this tunnel is not just a home. It's a trap."
+  },
+  {
+   "say": "This worm is about to find out. It pushes through the soil, like every night. And then, the soil ends."
+  },
+  {
+   "say": "It falls into someone's hallway."
+  },
+  {
+   "say": "Far down the tunnel, the mole feels it land. And he comes running."
+  },
+  {
+   "say": "His fur has no direction. It lies flat both ways. So he can race through here forward, or backward."
+  },
+  {
+   "say": "One bite. But he doesn't eat it. That bite leaves the worm alive, but unable to move."
+  },
+  {
+   "say": "Why wait? Because a mole needs about half his own weight in food. Every single day."
+  },
+  {
+   "say": "So he drags it down here. To the others."
+  },
+  {
+   "say": "One pantry held four hundred and seventy worms. Most of them still alive."
+  },
+  {
+   "say": "You'd think worms never learn. They did."
+  },
+  {
+   "say": "When a mole digs, the ground trembles. And worms know that feeling. So they do the only thing that works."
+  },
+  {
+   "say": "They go up. Out of the soil, onto the grass, where a mole rarely follows."
+  },
+  {
+   "say": "It's a perfect escape. Unless somebody up there has noticed."
+  },
+  {
+   "say": "In the American South, people push a wooden stake into the ground. They rub it with a flat piece of iron. And they wait."
+  },
+  {
+   "say": "Worms come out of the earth by the hundreds. People sell them as bait. And for a long time, nobody could say why it works."
+  },
+  {
+   "say": "In 2008, a scientist recorded both. The iron, and a digging mole. The worms reacted to both in the same way. They ran."
+  },
+  {
+   "say": "Meanwhile, back in the tunnel, the light changes."
+  },
+  {
+   "say": "Something has broken in. A stoat. Thin enough to follow him home."
+  },
+  {
+   "say": "The mole can barely see. But he can sense that light. So what would you do? Protect four hundred and seventy worms? Or run?"
+  },
+  {
+   "say": "He doesn't wait. He digs."
+  },
+  {
+   "say": "The stoat came for a mole. And all it finds is worms."
+  },
+  {
+   "say": "But his digging makes the ground tremble. And above him, a worm feels it. It knows what that means. Go. Up. Now."
+  },
+  {
+   "say": "And that's when it meets the gull."
+  },
+  {
+   "say": "Now look at the dance again. Tiny feet, as fast as they can go. The gull seems to be playing a mole."
+  },
+  {
+   "say": "So the worm that runs from the mole runs straight into a beak."
+  },
+  {
+   "say": "And the worm that stays falls into a hallway."
+  },
+  {
+   "say": "Down there, the mole has no idea that somebody is doing an impression of him."
+  },
+  {
+   "say": "So next time you see a gull dancing on the grass, look down. Who do you think is really there?"
+  }
+ ]
+}

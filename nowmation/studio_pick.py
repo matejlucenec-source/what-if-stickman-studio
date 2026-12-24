@@ -5,7 +5,7 @@ Get New Infos = collage (EN), Príbehobox = shadow (SK). A LONG only when qc.py 
 import datetime, glob, json, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import plan, qc
-CH = {'collage': ('gni', 'en'), 'shadow': ('story', 'sk')}
+CH = {'collage': ('gni', 'en'), 'shadow': ('story', 'sk'), 'nature': ('story', 'en')}
 
 
 def done(): p = os.path.join(HERE, 'studio_done.txt'); return [l.split()[1] for l in open(p) if len(l.split()) > 1] if os.path.exists(p) else []

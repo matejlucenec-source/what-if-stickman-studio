@@ -2,10 +2,10 @@
 mammal.org.uk (up to 470 live worms in one chamber), RSPCA 'Living with moles' (moles are sensitive to changes in light and detect when a predator has broken into the tunnels; stoats take moles)."""
 import math, random
 from nature import *
-META = dict(slug='mole_pantry', only='en', mood='tension', hot={'worm': '#ffd23c', 'mistake': '#ff5a4f', 'mole': '#ffd23c', 'running': '#ff5a4f', 'bite': '#ff5a4f', 'alive': '#7ddb5a', 'worms': '#ffd23c', 'light': '#ffd23c', 'broken': '#ff5a4f', 'digs': '#7ddb5a', 'others': '#ff5a4f'},
-            post=dict(en=dict(title='The Worst Hallway a Worm Can Fall Into', description='', hashtags='#nature #animals #mole #wildlife', question='')))
-SCENES = [dict(say="This worm just made a terrible mistake. It fell into someone's hallway."), dict(say="Far down the tunnel, a mole feels it land. And he comes running."), dict(say="One bite. But he doesn't eat it. His spit paralyzes the worm. Alive, but it can't move."),
-          dict(say="Then he drags it down here. To the others."), dict(say="One pantry held four hundred and seventy worms. All alive.", hold=.25), dict(say="But then, the light changes. Something has broken into his tunnel."), dict(say="He can barely see. But he can sense that light. So he digs."),
+META = dict(slug='mole_hallway', only='en', mood='tension', hot={'worm': '#ffd23c', 'mistake': '#ff5a4f', 'mole': '#ffd23c', 'running': '#ff5a4f', 'bite': '#ff5a4f', 'alive': '#7ddb5a', 'worms': '#ffd23c', 'light': '#ffd23c', 'broken': '#ff5a4f', 'digs': '#7ddb5a', 'others': '#ff5a4f'},
+            post=dict(en=dict(title='The Worst Hallway a Worm Can Fall Into', description='A mole tunnel is a worm trap. What the mole keeps in his pantry, and what happens when something breaks in. The whole story, with a dancing gull, is in the long video. The animals are real, this night is a story.', hashtags='#nature #animals #mole #wildlife', question='Would you leave 470 worms behind?')))
+SCENES = [dict(say="This worm just made a terrible mistake. It fell into someone's hallway."), dict(say="Far down the tunnel, a mole feels it land. And he comes running."), dict(say="One bite. But he doesn't eat it. That bite leaves the worm alive, but unable to move."),
+          dict(say="Then he drags it down here. To the others."), dict(say="One pantry held four hundred and seventy worms. Most of them still alive.", hold=.25), dict(say="But then, the light changes. Something has broken into his tunnel."), dict(say="He can barely see. But he can sense that light. So he digs."),
           dict(say="The hunter came for a mole. And all it finds is worms."), dict(say="And right above them, another worm is about to make", hold=.35)]
 SOUNDS = [('pop', 0, 'fell'), ('hit', 1, 'land'), ('whoosh', 1, 'running'), ('hit', 2, 'bite'), ('whoosh', 3, 'others'), ('hit', 5, 'broken'), ('whoosh', 6, 'digs')]
 RUN = Path([(-170, 24), (-110, 30), (-60, 25), (-10, 31), (40, 27), (90, 32), (150, 27), (230, 31)]); DOWN = Path([(48, 28), (56, 38), (52, 50), (60, 64), (66, 74)]); UP = Path([(8, -2), (6, 8), (0, 18), (-8, 30)]); PC = (70, 82, 21, 14)
@@ -66,3 +66,4 @@ def take(c, S, t, k):
     v = E((t - S.at(4, 'four', -.1)) / 1.0); o = 1 - E((t - S.end(4) - .1) / .3)
     if v > 0 and o > .02: tag(c, 70, 54, 70, 71, f'{int(470 * v)} worms', o, s=1.25)
     c.restore()
+def THUMB(S): return S.at(2, 'bite', .5), ['WRONG', '*HALLWAY*'], .5

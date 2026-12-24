@@ -145,6 +145,20 @@ def weasel(c, pts, t, run=0, s=1, side=1, mouth=0, look=0, legs=None):
     c.restore(); c.new_path()
 
 
+def gull(c, x, y, t, s=1, face=-1, dance=0, peck=0, look=0):
+    """herring gull standing at x, y (feet on the ground); dance = feet paddling"""
+    c.save(); c.translate(x, y); c.scale(-face * -s, s); bob = -.5 * abs(math.sin(t * 22)) * dance; c.set_line_cap(cairo.LINE_CAP_ROUND)
+    for i, lx in ((0, -1.2), (1, 1.4)):
+        up = max(0, math.sin(t * 22 + i * PI)) * 1.9 * dance; rgb(c, '#e9a39a' if i else '#cf8880'); c.set_line_width(.75); c.move_to(lx, -8 + bob); c.line_to(lx - .5, -4 - up * .7); c.line_to(lx, -.5 - up); c.stroke(); c.move_to(lx - .4, -.7 - up); c.line_to(lx + 2.7, .1 - up); c.line_to(lx - .6, .35 - up); c.close_path(); c.fill()
+    c.translate(0, bob); pk = E(peck); c.save(); c.translate(0, -8); c.rotate(.62 * pk)
+    c.move_to(-14, .2); c.curve_to(-9, 1.6, -4, 2.6, 2, 2); c.curve_to(7, 1.2, 8.4, -2, 7.6, -6); c.curve_to(6, -9, 0, -8.6, -5, -5.6); c.curve_to(-9, -3.2, -12, -1.6, -14, .2); rgb(c, '#ffffff'); c.fill_preserve(); c.save(); c.clip(); ell(c, 0, 3.2, 12, 3.4); rgb(c, '#b9c6d6', .7); c.fill(); c.restore(); c.new_path()
+    c.move_to(5, -5.6); c.curve_to(1, -7.6, -5, -5.8, -9, -3); c.curve_to(-12, -1.2, -15, -.6, -18, -.4); c.curve_to(-13, 1.2, -6, 1.4, 0, -.2); c.curve_to(3.4, -1.2, 5.4, -3, 5, -5.6); rgb(c, '#9fb0c4'); c.fill(); c.move_to(-9.4, -2.7); c.curve_to(-12, -1.3, -15, -.6, -18.4, -.4); c.curve_to(-15, .8, -12, .9, -9, .6); c.close_path(); rgb(c, '#20242c'); c.fill()
+    for i in range(3): ell(c, -11.5 - i * 2, -.4 + i * .1, .5, .4); rgb(c, (1, 1, 1)); c.fill()
+    c.save(); c.translate(6, -6.4); c.rotate(.9 * pk + look); c.move_to(-3.6, 3.4); c.curve_to(-3, -1, -2, -5, .2, -7.4); c.line_to(4.2, -4.4); c.curve_to(3.6, -1, 2.6, 1.4, 2, 4); c.close_path(); rgb(c, '#ffffff'); c.fill(); ell(c, 2.1, -7, 3.4, 3); c.fill(); g = .55 * E(peck - .6)
+    c.move_to(4.7, -8); c.curve_to(7.5, -8.2, 9.8, -7.4, 10.4, -5.7); c.curve_to(9.6, -5.9, 8, -6.2, 5, -6.4); c.close_path(); rgb(c, '#f5b82e'); c.fill(); c.move_to(4.9, -6.4); c.line_to(9.6, -5.7 + g); c.curve_to(8.6, -5 + g, 6.4, -5.2 + g, 4.8, -5.7); c.close_path(); rgb(c, '#dd9c1e'); c.fill(); ell(c, 8.3, -5.6 + g * .8, .7, .45); rgb(c, '#d8382c'); c.fill()
+    ell(c, 3.1, -7.6, .85, .85); rgb(c, '#f3d04a'); c.fill(); ell(c, 3.2, -7.6, .45, .45); rgb(c, '#1b1512'); c.fill(); ell(c, 3.05, -7.8, .15, .15); rgb(c, (1, 1, 1)); c.fill(); rgb(c, '#3a3f49', .8); c.set_line_width(.28); c.move_to(2.1, -8.6); c.line_to(4.1, -8.1); c.stroke(); c.restore(); c.restore(); c.restore(); c.new_path()
+
+
 # ---------------- world ----------------
 TOD = {'day': dict(sky=('#5aa7dd', '#cfeaf0'), tree=('#a9cfae', '#6fa67c', '#3f7a52'), field=('#a9cf6a', '#5f9a3c'), blade=('#2f6b2a', '#4f9a35', '#86c24a'), tint=None, sun=('#fff6d2', .95)),
        'dusk': dict(sky=('#f0a45e', '#fbdcae'), tree=('#c4a778', '#7f8a56', '#4b6539'), field=('#bdb35a', '#6c8a36'), blade=('#3b5f24', '#66872c', '#a5a744'), tint=((.98, .55, .2), .12), sun=('#fff0c0', 1)),
@@ -286,6 +300,10 @@ def render(M, out, fmt, preview, stills):
         q = next((q for q in caps[i] if q[0] <= lt <= q[1] + .3), None)
         if q: k = 1 + .12 * max(0, 1 - (lt - q[0]) / .12); blend(f, q[2], W / 2, H * (.7 if H > W else .88), 0, k)
         return f
+    if hasattr(M, 'THUMB'):                              # one moment of the film without captions + huge words
+        tt, words, side = M.THUMB(TK); keep = list(caps); caps[:] = [[] for _ in caps]; f = np.ascontiguousarray(frame(tt)); caps[:] = keep; y = H * (.2 if W > H else .13)
+        for w_ in words: key = ''.join(q for q in w_.lower() if q.isalnum()); im = text_img([w_.strip('*')], int(H * (.2 if W > H else .1)), {key: (255, 214, 0)} if w_.startswith('*') else {}, int(W * (.55 if W > H else 1))); blend(f, im, W * side if W > H else W / 2, y); y += im.shape[0] * .72
+        Image.fromarray(f).resize((1280, 720) if W > H else (1080, 1920), Image.LANCZOS).save(f"{out}/{it['slug']}_{lang}_thumb.jpg", quality=93)
     if stills:
         ts = [a + d * u for a, d, _ in T for u in (.12, .5, .9)] if stills == 'auto' else [float(x) for x in stills.split(',')]
         for x in ts: Image.fromarray(frame(x)).save(f'{out}/still_{x:06.2f}.jpg', quality=90)
@@ -304,4 +322,7 @@ def _one(k): return _FR(k / FPS)
 
 if __name__ == '__main__':
     ap = argparse.ArgumentParser(); ap.add_argument('item'); ap.add_argument('out'); ap.add_argument('--lang', default='en'); ap.add_argument('--fmt', default='9x16'); ap.add_argument('--preview', action='store_true'); ap.add_argument('--stills'); a = ap.parse_args(); os.makedirs(a.out, exist_ok=True); sys.modules['nature'] = sys.modules['__main__']
-    sp = importlib.util.spec_from_file_location('story', a.item); M = importlib.util.module_from_spec(sp); sp.loader.exec_module(M); render(M, a.out, a.fmt, a.preview, a.stills)
+    J = json.load(open(a.item)) if a.item.endswith('.json') else None; src = os.path.join(HERE, J['story']) if J else a.item      # the .json next to it is only the card for qc.py and studio_pick.py
+    sp = importlib.util.spec_from_file_location('story', src); M = importlib.util.module_from_spec(sp); sp.loader.exec_module(M); T = render(M, a.out, a.fmt, a.preview, a.stills)
+    from collage import texts
+    texts(dict(M.META, scenes=M.SCENES), a.out, M.META['only'], T, a.fmt == '16x9')

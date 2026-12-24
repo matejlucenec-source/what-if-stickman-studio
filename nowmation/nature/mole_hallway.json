@@ -1,0 +1,46 @@
+{
+ "slug": "mole_hallway",
+ "kind": "short",
+ "only": "en",
+ "angle": "shock",
+ "pair": "gull_mole",
+ "story": "stories/mole.py",
+ "date": "2026-12-25",
+ "post": {
+  "en": {
+   "title": "The Worst Hallway a Worm Can Fall Into",
+   "description": "x",
+   "hashtags": "#nature #animals #mole",
+   "question": "x?"
+  }
+ },
+ "scenes": [
+  {
+   "say": "This worm just made a terrible mistake. It fell into someone's hallway."
+  },
+  {
+   "say": "Far down the tunnel, a mole feels it land. And he comes running."
+  },
+  {
+   "say": "One bite. But he doesn't eat it. That bite leaves the worm alive, but unable to move."
+  },
+  {
+   "say": "Then he drags it down here. To the others."
+  },
+  {
+   "say": "One pantry held four hundred and seventy worms. Most of them still alive."
+  },
+  {
+   "say": "But then, the light changes. Something has broken into his tunnel."
+  },
+  {
+   "say": "He can barely see. But he can sense that light. So he digs."
+  },
+  {
+   "say": "The hunter came for a mole. And all it finds is worms."
+  },
+  {
+   "say": "And right above them, another worm is about to make"
+  }
+ ]
+}

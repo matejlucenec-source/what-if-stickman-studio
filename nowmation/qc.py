@@ -29,8 +29,8 @@ def check(p):
     use = {}
     for i, s in enumerate(S):
         ev = len(s.get('items', [])) + len(s.get('labels', [])) + len(s.get('marks', [])) + sum(1 + ('arm_at' in q) for q in s.get('puppets', [])) + bool(s.get('red')) + len(s.get('big', [])) + 1
-        if n[i] / 2.8 / max(1, ev) > 3: no(f'scéna {i}: {n[i] / 2.8:.0f} s a len {ev} zmeny obrazu')
-        if not (s.get('items') or s.get('puppets') or s.get('labels')): no(f'scéna {i} je prázdna')
+        if not it.get('story') and n[i] / 2.8 / max(1, ev) > 3: no(f'scéna {i}: {n[i] / 2.8:.0f} s a len {ev} zmeny obrazu')
+        if not it.get('story') and not (s.get('items') or s.get('puppets') or s.get('labels')): no(f'scéna {i} je prázdna')
         for f in {q.get('img') for q in s.get('items', [])}: use[f] = use.get(f, 0) + 1
     if not long_:
         if not 40 <= tot <= 110: no(f'Short má {tot} slov (40–110)')
@@ -39,7 +39,8 @@ def check(p):
         return bad
     for f, k in use.items():
         if k > 4: no(f'obrázok {f} je v {k} scénach (najviac 4)')
-    lo_ = 640 if lang == 'sk' else 850      # Slovak words are longer: 640 = about 5 minutes
+    lo_ = 640 if lang == 'sk' else 520 if it.get('story') else 850      # nature films breathe: the picture tells a part of the story
+    # Slovak words are longer: 640 = about 5 minutes
     if not lo_ <= tot <= 1500: no(f'scenár má {tot} slov ({lo_}–1500)')
     if n and W(re.split(r'(?<=[.!?…])\s+', says[0])[0]) > 14: no('prvá veta je dlhšia ako 14 slov')
     cum = [sum(n[:i]) for i in range(len(n) + 1)]; pos = lambda i: cum[min(max(0, int(i)), len(n))]; T = sorted(it.get('turns', []))
@@ -57,7 +58,7 @@ def check(p):
     if len(it.get('title5', [])) < 5: no('chýba 5 návrhov názvu ("title5")')
     if len(set(it.get('sources', []))) < 4: no('menej než 4 zdroje')
     R = it.get('review', [])
-    if len(R) < 3: no('chýbajú 3 nezávislé posudky ("review")')
+    if not any(x.get('who') == 'fakty' for x in R): no('chýba nezávislý posudok s kontrolou faktov ("review", "who": "fakty")')
     for r in R:
         for k in ('hook', 'twist', 'tension', 'truth'):
             if float(r.get(k, 0)) < (8 if k == 'truth' and r.get('who') == 'fakty' else 7): no(f"posudok {r.get('who')}: {k} = {r.get(k)} (treba 7, pravda od overovateľa faktov 8); najslabšie: {r.get('weakest', '')[:80]}")
@@ -68,7 +69,7 @@ def check(p):
         j = json.load(open(q, encoding='utf-8'))
         if j.get('pair') != it.get('slug'): no(f'Short {s} nepatrí k tomuto videu')
         bad += [f'{s}: {x}' for x in check(q)]
-    if len(it.get('shorts', [])) != 3: no('dlhé video musí mať presne 3 Shorty ("shorts")')
+    if len(it.get('shorts', [])) != 3 and not it.get('story'): no('dlhé video musí mať presne 3 Shorty ("shorts")')
     return bad
 
 

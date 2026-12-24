@@ -51,7 +51,8 @@ jobs:
         if: env.F != '' && env.SEND == 'yes'
         run: |
           [ "$KIND" = long ] && A=--long || A=""
-          python3 telegram_send.py $A out "$SLUG" "Get New Infos" "Príbehobox"
+          N="Get New Infos"; [ "$ENG" = nature ] && N="nowMation"
+          python3 telegram_send.py $A out "$SLUG" "$N" "Príbehobox"
           git config user.name nowmation-bot && git config user.email bot@users.noreply.github.com
           for i in 1 2 3; do
             git fetch -q origin main && git reset -q --hard origin/main
