@@ -9,6 +9,17 @@ if __name__ == '__main__':
     q, out = json.load(open(sys.argv[1])), sys.argv[2]; os.makedirs(out, exist_ok=True); cred = {}
     for key, words in q.items():
         n = 0
+        if words.startswith('commons:'):                 # old public-domain paintings from Wikimedia Commons (nowMation)
+            try:
+                R = json.loads(get('https://commons.wikimedia.org/w/api.php?' + urllib.parse.urlencode(dict(action='query', format='json', generator='search', gsrnamespace=6, gsrlimit=8, gsrsearch=words[8:] + ' filetype:bitmap', prop='imageinfo', iiprop='url|extmetadata|size', iiurlwidth=1600))))['query']['pages'].values()
+            except Exception as e: print(key, str(e)[:120]); continue
+            for it in sorted(R, key=lambda x: x['index']):
+                ii = it['imageinfo'][0]; em = ii['extmetadata']; lic = em.get('LicenseShortName', {}).get('value', '')
+                if n >= 3 or not ('public domain' in lic.lower() or 'cc0' in lic.lower() or lic.startswith('PD')) or min(ii['width'], ii['height']) < 700: continue
+                try: im = Image.open(io.BytesIO(get(ii.get('thumburl') or ii['url']))).convert('RGB'); im.thumbnail((1600, 1600)); im.save(f'{out}/{key}_{n}.jpg', quality=90); cred[f'{key}_{n}'] = dict(title=it['title'], license=lic, page=ii['descriptionurl']); n += 1
+                except Exception as e: print(key, str(e)[:80])
+                time.sleep(2)
+            print(key, n, flush=True); continue
         for extra in ('', '&page=2'):
             if n >= 5: break
             try: r = json.loads(get('https://api.openverse.org/v1/images/?' + urllib.parse.urlencode(dict(q=words, license='cc0,pdm', page_size=14, mature='false')) + extra))['results']
