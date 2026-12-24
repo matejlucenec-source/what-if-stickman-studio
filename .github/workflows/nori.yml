@@ -58,7 +58,7 @@ jobs:
           )
             if [ -z "$S" ] && [ "$KIND" = long ] && [ -n "$TELEGRAM_BOT_TOKEN" ]; then
               [ "$KIND" = "long" ] && W="dlhá" || W="krátka"
-              curl -s "https://api.telegram.org/bot$TELEGRAM_BOT_TOKEN/sendMessage" --data-urlencode chat_id="$TELEGRAM_CHAT_ID" --data-urlencode text="⏸ Nori: v zásobníku nie je žiadna nepoužitá $W epizóda. Napíš Claudovi: doplň Nori." >/dev/null || true
+              echo "no unused $W Nori episode"
             fi
           fi
           [ -n "$S" ] && KIND=$(python3 -c "import json;print('long' if json.load(open('nori/videos/${S}_$L1/meta.json')).get('long') else 'short')")

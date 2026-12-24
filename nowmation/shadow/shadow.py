@@ -57,6 +57,9 @@ def puppet(c, p, t, a, b):
         for i in range(7): c.arc(-9 + i * 3.1, -80 + abs(i - 3) * .4, 2.6, 0, 2 * PI); c.fill()                                                                            # ruff
         head(c, 0, -90, 7, .42, .05); fill(c, [(-15, -96), (15, -96), (13, -93.5), (-13, -93.5)]); fill(c, [(-7, -96), (8, -96), (6, -108), (-5, -107)])                        # hat
         c.set_line_width(2.2); c.move_to(5, -100); c.curve_to(16, -112, 22, -108, 27, -100); c.stroke(); h = limb(c, -6, -74, a, b, 16, 15, 8, 6)
+    elif k == 'cisar':
+        c.move_to(-7, -80); c.curve_to(-20, -60, -26, -30, -30 + sw, 0); c.line_to(30 + sw, 0); c.curve_to(24, -30, 18, -60, 9, -82); c.close_path(); c.fill(); head(c, 0, -90, 7, .32, .1); c.move_to(-6, -86); c.curve_to(-10, -78, -8, -70, -4, -67); c.curve_to(0, -72, 1, -78, 0, -84); c.close_path(); c.fill()
+        fill(c, [(-8, -95), (-10, -107), (-5, -102), (-2, -110), (2, -102), (6, -110), (8, -101), (12, -106), (9, -94)]); h = limb(c, -5, -75, a, b, 16, 16, 9, 6)
     elif k == 'zena':
         c.move_to(-6, -78); c.curve_to(-9, -66, -7, -56, -6, -52); c.curve_to(-16, -34, -20, -14, -23 + sw, 0); c.line_to(23 + sw, 0); c.curve_to(18, -20, 12, -40, 7, -53); c.curve_to(9, -66, 9, -72, 7, -78); c.close_path(); c.fill()
         head(c, 0, -87, 6.4, .25, 0); c.move_to(-6.5, -91); c.curve_to(-3, -99, 8, -97, 9, -88); c.line_to(15, -76); c.line_to(3, -80); c.close_path(); c.fill(); h = limb(c, -3, -73, a, b, 14, 14, 5.5, 4.4)
@@ -123,6 +126,26 @@ def L_door(open_):
     return f
 def L_window(c, W, H):
     c.rectangle(-W, -H, 3 * W, H * 1.8); c.fill(); c.set_operator(cairo.OPERATOR_CLEAR); c.rectangle(W * .13, H * .2, W * .3, H * .2); c.fill(); c.set_operator(cairo.OPERATOR_OVER); c.set_line_width(H * .008); c.move_to(W * .28, H * .2); c.rel_line_to(0, H * .2); c.move_to(W * .13, H * .3); c.rel_line_to(W * .3, 0); c.stroke()
+def L_stage(c, W, H):                                    # wooden platform on the square, seen from the crowd
+    fill(c, [(W * .22, H * .655), (W * .8, H * .655), (W * .8, H * .675), (W * .22, H * .675)]); [fill(c, [(W * x, H * .67), (W * x + H * .014, H * .67), (W * x + H * .014, H * .9), (W * x, H * .9)]) for x in (.25, .5, .75)]
+def L_crowd(y, s, n, seed):
+    def f(c, W, H):
+        r = random.Random(seed)
+        for i in range(n if H > W else int(n * 2.4)):
+            x = (i + r.uniform(.1, .7)) / (n if H > W else int(n * 2.4)) * W * 1.1 - W * .03; c.save(); c.translate(x, y * H + s * H * r.uniform(.5, .62)); k = s * H / 100; c.scale(k * r.choice((1, -1)), k); puppet(c, {'kind': r.choice(['zena', 'muz', 'richtar', 'muz'])}, 0, .4, .9); c.restore()
+        c.rectangle(-W, (y + s * .4) * H, 3 * W, H); c.fill()
+    return f
+def L_desk(c, W, H):
+    fill(c, [(W * .3, H * .655), (W * 1.1, H * .655), (W * 1.1, H * .672), (W * .3, H * .672)]); fill(c, [(W * .36, H * .67), (W * .4, H * .67), (W * .4, H * .82), (W * .36, H * .82)])
+    fill(c, [(W * .52, H * .654), (W * .56, H * .635), (W * .66, H * .648), (W * .76, H * .635), (W * .8, H * .654)])
+def L_council(c, W, H):
+    fill(c, [(W * .42, H * .665), (W * 1.1, H * .665), (W * 1.1, H * .82), (W * .42, H * .82)])
+    for i, x in enumerate((.56, .74, .92)): c.save(); c.translate(x * W, H * .85); k = .3 * H / 100; c.scale(k, k); puppet(c, {'kind': 'richtar'}, i, .8, 1.3); c.restore()
+def L_throne(c, W, H):
+    fill(c, [(W * .66, H * .8), (W * .66, H * .36), (W * .7, H * .32), (W * .78, H * .3), (W * .86, H * .32), (W * .9, H * .36), (W * .9, H * .8)]); [fill(c, [(W * x, H * y), (W * (x + .5), H * y), (W * (x + .5), H * .84), (W * x, H * .84)]) for x, y in ((.52, .77), (.58, .745))]
+    c.set_line_width(H * .006); [(c.move_to(W * x, 0), c.curve_to(W * (x + .06), H * .2, W * (x - .03), H * .5, W * (x + .02), H * .8), c.stroke()) for x in (.04, .09, .14)]
+
+
 def L_shelf(c, W, H):
     r = random.Random(3); fill(c, [(W * .55, H * .33), (W * .97, H * .33), (W * .97, H * .34), (W * .55, H * .34)]); fill(c, [(W * .55, H * .45), (W * .97, H * .45), (W * .97, H * .46), (W * .55, H * .46)])
     for y in (.33, .45):
@@ -132,18 +155,22 @@ def L_shelf(c, W, H):
 
 SETS = {'town': ('dusk', (.62, .36), [(.42, L_town(.66, 3, .05, .08, .05, .1, 0, (.68, .05, .2))), (.68, L_town(.73, 8, .08, .12, .08, .14, 1)), (.93, L_ground(.795))]),
         'townnight': ('night', (.62, .3), [(.42, L_town(.66, 3, .05, .08, .05, .1, 1, (.68, .05, .2))), (.68, L_town(.73, 8, .08, .12, .08, .14, 1)), (.93, L_ground(.795))]),
+        'square': ('dusk', (.5, .4), [(.42, L_town(.6, 21, .06, .1, .08, .14, 1, (.14, .06, .2))), (.8, L_stage), (.95, L_ground(.86))]),
+        'council': ('holy', (.5, .36), [(.7, L_arches(2, .62)), (.94, L_ground(.795))]),
+        'desk': ('fire', (.6, .52), [(.6, L_window), (.94, L_ground(.795))]),
+        'throne': ('holy', (.6, .38), [(.7, L_arches(2, .62)), (.88, L_throne), (.95, L_ground(.81))]),
         'gate': ('dusk', (.5, .5), [(.4, L_town(.62, 5, .05, .07, .04, .08, 0)), (.8, L_arches(1, .8)), (.94, L_ground(.795))]),
         'tavern': ('fire', (.5, .27), [(.72, L_beams), (.93, L_ground(.795))]),
         'church': ('holy', (.5, .3), [(.74, L_arches(2, .62)), (.94, L_ground(.795))]),
         'night': ('night', (.72, .5), [(.4, L_town(.7, 11, .06, .1, .06, .12, 1)), (.9, L_door(True)), (.96, L_ground(.795))]),
         'room': ('fire', (.52, .52), [(.6, L_window), (.82, L_shelf), (.94, L_ground(.795))])}
-EXTRA = {'tavern': [(.97, L_table(.06, .4, .655)), (.97, L_mugs((.14,), .655))], 'church': [(.95, L_pews(.665, (.72, .86, 1.0), .2))], 'room': []}
+EXTRA = {'square': [(.97, L_crowd(.74, .3, 6, 5))], 'council': [(.96, L_council)], 'desk': [(.97, L_desk)], 'tavern': [(.97, L_table(.06, .4, .655)), (.97, L_mugs((.14,), .655))], 'church': [(.95, L_pews(.665, (.72, .86, 1.0), .2))], 'room': []}
 
 
 def build_set(name, W, H, seed):
     mood, (lx, ly), layers = SETS[name]; hi, lo = MOOD[mood]; yy, xx = np.mgrid[0:H, 0:W].astype(np.float32); rad = np.exp(-(((xx - lx * W) / (H * .3)) ** 2 + ((yy - ly * H) / (H * .3)) ** 2))[..., None]
     bg = np.clip(paper(W, H, (0, 0, 0), seed, 1).astype(np.float32) * 0 + np.array(lo, np.float32) * (1 - rad) + np.array(hi, np.float32) * rad + (paper(W, H, (128, 128, 128), seed, 9).astype(np.float32) - 128), 0, 255).astype(np.uint8)
-    if name == 'church':                                        # stained glass
+    if name in ('church', 'council', 'throne'):                                        # stained glass
         r = random.Random(2)
         nw = 2 if H > W else 5
         for i in range(nw):
@@ -171,7 +198,10 @@ def solid(frame, m, col, hi):
 def red(frame, q, W, H, lt, hi):
     x, y = q['x'] * W, q['y'] * H; R = H * .13 * (1 + .06 * math.sin(lt * 6)); x0, x1, y0, y1 = int(max(0, x - R)), int(min(W, x + R)), int(max(0, y - R)), int(min(H, y + R)); yy, xx = np.mgrid[y0:y1, x0:x1]; g = (np.clip(1 - np.hypot(xx - x, yy - y) / R, 0, 1) ** 1.6 * 175).astype(np.uint16)[..., None]
     roi = frame[y0:y1, x0:x1]; roi[:] = ((np.array((255, 196, 96), np.uint16) * g + roi.astype(np.uint16) * (255 - g)) // 255).astype(np.uint8); s, c = surf(W, H); c.translate(x, y); u = H / 1920; c.scale(u, u); c.set_source_rgb(.86, .13, .1); k = q['kind']
-    if k == 'purse': c.arc(0, 18, 42, 0, 2 * PI); c.fill(); fill(c, [(-24, -14), (24, -14), (34, -46), (-34, -46)]); c.set_source_rgb(.45, .04, .04); c.set_line_width(8); c.move_to(-26, -16); c.line_to(26, -16); c.stroke()
+    if k == 'letter': fill(c, [(-62, -40), (62, -40), (62, 40), (-62, 40)]); c.set_source_rgb(1, .9, .7); c.set_line_width(5); c.move_to(-62, -40); c.line_to(0, 8); c.line_to(62, -40); c.stroke()
+    elif k == 'glove': [fill(c, [(x, -50 + abs(x + 6) * .5), (x + 15, -50 + abs(x + 6) * .5), (x + 15, 10), (x, 10)]) for x in (-34, -16, 2, 20)]; fill(c, [(-36, 0), (36, 0), (30, 62), (-30, 62)]); fill(c, [(34, 4), (58, -20), (66, -8), (34, 36)])
+    elif k == 'bone': c.save(); c.rotate(-.6); c.rectangle(-46, -9, 92, 18); c.fill(); [(c.arc(x, y, 15, 0, 2 * PI), c.fill()) for x in (-48, 48) for y in (-10, 10)]; c.restore()
+    elif k == 'purse': c.arc(0, 18, 42, 0, 2 * PI); c.fill(); fill(c, [(-24, -14), (24, -14), (34, -46), (-34, -46)]); c.set_source_rgb(.45, .04, .04); c.set_line_width(8); c.move_to(-26, -16); c.line_to(26, -16); c.stroke()
     elif k == 'candle': c.rectangle(-16, 0, 32, 92); c.fill(); c.set_source_rgb(1, .86, .4); c.move_to(0, -58 - 8 * math.sin(lt * 17)); c.curve_to(24, -20, 16, -4, 0, -4); c.curve_to(-16, -4, -24, -20, 0, -58 - 8 * math.sin(lt * 17)); c.fill()
     elif k == 'heart': c.scale(1 + .08 * abs(math.sin(lt * 4)), 1 + .08 * abs(math.sin(lt * 4))); c.move_to(0, 52); c.curve_to(-88, -10, -46, -72, 0, -28); c.curve_to(46, -72, 88, -10, 0, 52); c.fill()
     m = arr(s); over(frame, m[..., :3], m[..., 3])
@@ -192,12 +222,25 @@ def draw(sc, st, lt, dur, W, H, words, cap, t):
         puppet(c, q, t, a, b); m = arr(s)[..., 3]; solid(f, m, DARK, hi)
     if sc.get('red') and lt >= at_time(sc['red'].get('at'), words): red(f, sc['red'], W, H, t, hi)
     z = cam[2] + (cam[3] - cam[2]) * u; cx = min(max(cam[0] * W, W / 2 / z), W - W / 2 / z); cy = min(max(cam[1] * H, H / 2 / z), H - H / 2 / z); f = cv2.warpAffine(f, np.float32([[z, 0, W / 2 - cx * z], [0, z, H / 2 - cy * z]]), (W, H), borderMode=cv2.BORDER_REPLICATE)
-    f = (f.astype(np.uint16) * VIG[0] >> 8).astype(np.uint8); c = next((c for c in cap if c[0] <= lt <= c[1] + .35), None)
+    f = (f.astype(np.uint16) * VIG[0] >> 8).astype(np.uint8)
+    for b in sc.get('big', []):                              # a number or two words cut out of red paper, popping in on its own word
+        v = lt - at_time(b.get('at'), words)
+        if v < 0: continue
+        key = (b['t'], H, W > H)
+        if key not in BIG: BIG[key] = bigtext(b['t'], W, H)
+        k = 1 + .45 * max(0, 1 - v / .16) ** 2; m = cv2.resize(BIG[key], None, fx=k, fy=k); blend(f, m, b.get('x', .5) * W, b.get('y', .2) * H)
+    c = next((c for c in cap if c[0] <= lt <= c[1] + .35), None)
     if c: blend(f, c[3], W / 2, H * (.9 if W > H else .775))
     return f
 
 
-VIG = [None]
+VIG = [None]; BIG = {}
+def bigtext(t, W, H):
+    p = os.path.join(ROOT, 'fonts', 'CrimsonText-Bold.ttf'); z = int(H * (.12 if H > W else .2))
+    while ImageFont.truetype(p, z).getlength(t) > W * .8: z -= 4
+    f = ImageFont.truetype(p, z); im = Image.new('RGBA', (int(f.getlength(t)) + 80, int(z * 1.4))); ImageDraw.Draw(im).text((im.width / 2, im.height / 2), t, font=f, fill=(226, 40, 28, 255), anchor='mm', stroke_width=max(5, z // 16), stroke_fill=(255, 236, 196, 255)); a = np.asarray(im).copy(); a[a[..., 3] == 0] = 0; return a
+
+
 def caption(text, H, tall):
     f = ImageFont.truetype(os.path.join(ROOT, 'fonts', 'CrimsonText-Bold.ttf'), int(H * (.05 if tall else .072))); w = int(f.getlength(text)) + 60; h = int(f.size * 1.6); im = Image.new('RGBA', (w, h)); d = ImageDraw.Draw(im); d.text((w / 2, h / 2), text, font=f, fill=(255, 240, 208, 255), anchor='mm', stroke_width=max(4, int(H * .005)), stroke_fill=(18, 5, 7, 255)); a = np.asarray(im).copy(); a[a[..., 3] == 0] = 0; return a
 

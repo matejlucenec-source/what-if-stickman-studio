@@ -12,11 +12,13 @@ def done(): p = os.path.join(HERE, 'studio_done.txt'); return [l.split()[1] for 
 
 
 def main():
+    """No weekdays: a long goes out as soon as it is ready and the last one is at least 6 days old; every other day one of its Shorts."""
     day = datetime.date.fromisoformat(sys.argv[1]) if len(sys.argv) > 1 else plan.today(); dn = done(); p = os.path.join(HERE, 'studio_done.txt')
-    today = {l.split()[2] for l in open(p) if l.startswith(str(day))} if os.path.exists(p) else set()
+    log = [l.split() for l in open(p) if len(l.split()) > 2] if os.path.exists(p) else []
     for eng, (br, lang) in CH.items():
-        for kind in ('long', 'short'):
-            if not plan.due(f'{br}_{kind}', day) or plan.lang(f'{br}_{kind}', day) != lang or f'{eng}-{kind}' in today: continue
+        if any(l[0] == str(day) and l[2].startswith(eng) for l in log): continue
+        last = max((l[0] for l in log if l[2] == f'{eng}-long'), default=None); age = (day - datetime.date.fromisoformat(last)).days if last else 99
+        for kind in (('long', 'short') if age >= 6 else ('short',)):
             its = []
             for f in sorted(glob.glob(os.path.join(HERE, eng, '*.json'))):
                 try: d = json.load(open(f, encoding='utf-8'))

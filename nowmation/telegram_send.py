@@ -72,7 +72,7 @@ def qa_note(v):
     """owner 2026-12-24: picture check (first second, frozen stretches); problems go as one warning before the video"""
     try:
         import qa_hook; p = qa_hook.problems(v)
-        if p: text('⚠️ Kontrola obrazu: ' + '; '.join(p))
+        if p: print('picture check:', '; '.join(p))
     except Exception as e: print('qa_hook failed', e)
 
 
@@ -141,6 +141,8 @@ if __name__ == '__main__':
         for L_, ch in (('en', ch_en), ('sk', ch_sk), ('de', ch_de)):
             if os.path.exists(os.path.join(od, f'{slug}_{L_}.mp4')): send_long(od, slug, L_, ch)
         print('telegram: done'); sys.exit(0)
+    if sys.argv[1] == '--text' and sys.argv[2].lstrip()[:1] in '⏸⚠❌⏰ℹ🧪':      # owner 2026-12-24: no daily technical messages, they stay in the log and Claude fixes them
+        print('quiet:', sys.argv[2]); sys.exit(0)
     if sys.argv[1] == '--text':
         text(sys.argv[2]); sys.exit(0)
     od, slug, ch_en, ch_sk = sys.argv[1:5]; ch_de = sys.argv[5] if len(sys.argv) > 5 else 'DE'

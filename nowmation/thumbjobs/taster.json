@@ -1,0 +1,29 @@
+[
+ {
+  "name": "taster_a",
+  "prompt": "Hand-inked graphic novel panel, bold black ink outlines, flat cel colors, limited palette of deep teal shadows and burning orange candlelight, dramatic cinematic low light, high detail, no text, no letters. The same hero: a skinny young man with messy ginger hair, big worried green eyes, freckles, a too large mustard-yellow medieval tunic with a white napkin tied around his neck. He sits at a huge royal banquet table and lifts a silver spoon of dark soup to his trembling lips, sweat on his forehead, behind him an enormous bearded king on a golden throne leans in and watches him closely, guards in the dark. Close-up, faces fill the frame.",
+  "tall": true,
+  "n": 2,
+  "models": [
+   "klein"
+  ]
+ },
+ {
+  "name": "taster_b",
+  "prompt": "Hand-inked graphic novel panel, bold black ink outlines, flat cel colors, limited palette of deep teal shadows and burning orange candlelight, dramatic cinematic low light, high detail, no text, no letters. The same hero: a skinny young man with messy ginger hair, big worried green eyes, freckles, a too large mustard-yellow medieval tunic with a white napkin tied around his neck. Extreme close-up of his terrified face, cheeks full of food, eyes wide open, one drop of sweat, the king's huge ringed hand on his shoulder.",
+  "tall": true,
+  "n": 2,
+  "models": [
+   "klein"
+  ]
+ },
+ {
+  "name": "taster_c",
+  "prompt": "Hand-inked graphic novel panel, bold black ink outlines, flat cel colors, limited palette of deep teal shadows and burning orange candlelight, dramatic cinematic low light, high detail, no text, no letters. The same hero: a skinny young man with messy ginger hair, big worried green eyes, freckles, a too large mustard-yellow medieval tunic with a white napkin tied around his neck. He stands alone in a dark castle kitchen in front of a grinning cook who offers him a perfect golden roasted chicken on a plate, long shadow of the cook on the wall shaped like a skull.",
+  "tall": true,
+  "n": 2,
+  "models": [
+   "klein"
+  ]
+ }
+]
