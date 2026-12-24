@@ -9,10 +9,10 @@ if __name__ == '__main__':
     q, out = json.load(open(sys.argv[1])), sys.argv[2]; os.makedirs(out, exist_ok=True); cred = {}
     for key, words in q.items():
         n = 0
-        for extra in ('&category=photograph', ''):
+        for extra in ('', '&page=2'):
             if n >= 5: break
             try: r = json.loads(get('https://api.openverse.org/v1/images/?' + urllib.parse.urlencode(dict(q=words, license='cc0,pdm', page_size=14, mature='false')) + extra))['results']
-            except Exception as e: print(key, 'search', str(e)[:120]); time.sleep(5); continue
+            except Exception as e: print(key, 'search', str(e)[:120]); time.sleep(65); continue
             for it in r:
                 if n >= 5: break
                 try:
@@ -20,6 +20,6 @@ if __name__ == '__main__':
                     if min(im.size) < 500: continue
                     im.thumbnail((1500, 1500)); im.save(f'{out}/{key}_{n}.jpg', quality=88); cred[f'{key}_{n}'] = dict(title=it.get('title'), by=it.get('creator'), license=it.get('license'), page=it.get('foreign_landing_url')); n += 1
                 except Exception as e: print(key, str(e)[:80])
-            time.sleep(3)
+            time.sleep(9)
         print(key, n, flush=True)
     json.dump(cred, open(f'{out}/credits.json', 'w'), indent=1, ensure_ascii=False)
