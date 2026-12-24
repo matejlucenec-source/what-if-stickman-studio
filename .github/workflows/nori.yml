@@ -11,7 +11,7 @@ on:
       slug: {description: "video slug in nori/videos (<slug>_en, <slug>_sk); empty = next unused", required: false, default: ""}
       kind: {description: "short or long (used when slug is empty)", required: false, default: "short"}
       send: {description: "yes = send to Telegram", required: false, default: "yes"}
-      langs: {description: "languages to make and send (e.g. sk to resend only Slovak)", required: false, default: "en sk"}
+      langs: {description: "languages to make and send (en, sk; auto = the channel whose turn it is, plan.py)", required: false, default: "auto"}
 concurrency: nori
 permissions:
   contents: write
@@ -42,17 +42,18 @@ jobs:
             done
             echo "due today: ${DUE:-nothing}, making: ${KIND:-nothing}"
           fi
+          LANGS="${{ inputs.langs || 'auto' }}"; [ "$LANGS" = auto ] && LANGS=$(python3 nowmation/plan.py lang nori_${KIND:-short}); L1=${LANGS%% *}; echo "LANGS=$LANGS" >> $GITHUB_ENV
           if [ -z "$S" ] && [ -n "$KIND" ]; then
-            S=$(python3 - "$KIND" <<'PY'
+            S=$(python3 - "$KIND" "$L1" <<'PY'
           import json, os, sys
           sys.path.insert(0, 'nowmation'); import topics
-          kind = sys.argv[1]; left = []; done = set(open('nori/done.txt').read().split())
+          kind, L = sys.argv[1:3]; left = []; done = set(open('nori/done.txt').read().split())
           meta = lambda d: json.load(open(f'nori/videos/{d}/meta.json')) if os.path.exists(f'nori/videos/{d}/meta.json') else {}
           for d in sorted(os.listdir('nori/videos'), key=lambda d: (meta(d).get('order', 99), d)):   # owner 2026-12-23: most interesting first (meta 'order')
-              if not d.endswith('_en') or d[:-3] in done: continue
+              if not d.endswith('_' + L) or d[:-3] in done: continue
               long_ = bool(json.load(open(f'nori/videos/{d}/meta.json')).get('long'))
               if long_ == (kind == 'long'): left.append(d[:-3])
-          print(topics.pick('nori', left))
+          print(topics.pick('nori', left, L))
           PY
           )
             if [ -z "$S" ] && [ -n "$TELEGRAM_BOT_TOKEN" ]; then
@@ -60,7 +61,7 @@ jobs:
               curl -s "https://api.telegram.org/bot$TELEGRAM_BOT_TOKEN/sendMessage" --data-urlencode chat_id="$TELEGRAM_CHAT_ID" --data-urlencode text="⏸ Nori: v zásobníku nie je žiadna nepoužitá $W epizóda. Napíš Claudovi: doplň Nori." >/dev/null || true
             fi
           fi
-          [ -n "$S" ] && KIND=$(python3 -c "import json;print('long' if json.load(open('nori/videos/${S}_en/meta.json')).get('long') else 'short')")
+          [ -n "$S" ] && KIND=$(python3 -c "import json;print('long' if json.load(open('nori/videos/${S}_$L1/meta.json')).get('long') else 'short')")
           echo "KIND=$KIND" >> $GITHUB_ENV
           if [ -z "$S" ]; then echo "no Nori episode today"; echo "SLUG=" >> $GITHUB_ENV; else echo "SLUG=$S" >> $GITHUB_ENV; fi
       - uses: actions/cache@v4
@@ -75,7 +76,7 @@ jobs:
       - name: Voice + render
         run: |
           [ -n "$SLUG" ] || exit 0; cd nori; S=$SLUG; mkdir -p ../out
-          for L in ${{ inputs.langs || 'en sk' }}; do
+          for L in $LANGS; do
             P=videos/${S}_$L
             python3 voice.py $P --lang $L
             python3 examples/${S}_scenes.py $L
@@ -89,7 +90,7 @@ jobs:
       - name: Telegram
         if: env.SLUG != '' && (github.event_name == 'schedule' || inputs.send == 'yes')
         run: |
-          LONG=$(python3 -c "import json;print('--long' if json.load(open('nori/videos/${SLUG}_en/meta.json')).get('long') else '')")
+          LONG=$(python3 -c "import json;print('--long' if json.load(open('nori/videos/${SLUG}_${LANGS%% *}/meta.json')).get('long') else '')")
           cd nowmation && python3 telegram_send.py $LONG ../out $SLUG "Get New Infos" "Naučíme sa"
           cd .. && git config user.name nowmation-bot && git config user.email bot@users.noreply.github.com
           git stash -q -u || true      # voice/render leftovers must not block the pull (2026-12-22: "Committer identity unknown" in autostash)

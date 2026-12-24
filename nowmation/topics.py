@@ -27,7 +27,8 @@ def en_title(d):
         if isinstance(v, list): v = ' '.join(map(str, v))
         if isinstance(v, str) and v.strip(): return v
     p = d.get('post', {})
-    if isinstance(p, dict) and isinstance(p.get('en'), dict): return p['en'].get('title', '')
+    for l_ in ('en', 'sk'):
+        if isinstance(p, dict) and isinstance(p.get(l_), dict): return p[l_].get('title', '')
     return ''
 
 
@@ -46,7 +47,7 @@ def items():
             for d in (data if isinstance(data, list) else [data]):
                 if isinstance(d, dict) and d.get('slug'): out.append((bank, d['slug'], en_title(d), d['slug'] in ds))
     nd = set(open(os.path.join(ROOT, 'nori', 'done.txt')).read().split()) if os.path.exists(os.path.join(ROOT, 'nori', 'done.txt')) else set()
-    for m in sorted(glob.glob(os.path.join(ROOT, 'nori', 'videos', '*_en', 'meta.json'))):
+    for m in sorted(glob.glob(os.path.join(ROOT, 'nori', 'videos', '*_*', 'meta.json'))):
         slug = os.path.basename(os.path.dirname(m))[:-3]
         try: out.append(('nori', slug, json.load(open(m, encoding='utf-8')).get('title', ''), slug in nd))
         except Exception: pass
@@ -80,7 +81,7 @@ def _raw():
             except Exception: continue
             for d in (data if isinstance(data, list) else [data]):
                 if isinstance(d, dict) and d.get('slug'): out[bank, d['slug']] = d
-    for m in glob.glob(os.path.join(ROOT, 'nori', 'videos', '*_en', 'meta.json')):
+    for m in glob.glob(os.path.join(ROOT, 'nori', 'videos', '*_*', 'meta.json')):
         out['nori', os.path.basename(os.path.dirname(m))[:-3]] = json.load(open(m, encoding='utf-8'))
     return out
 
@@ -94,9 +95,12 @@ def repeats(bank, slug):
     return ''
 
 
-def pick(bank, slugs):
+def allowed(d, lang): return d.get('only') in (None, '', lang)      # optional key 'only': 'en' | 'sk'
+
+
+def pick(bank, slugs, lang=None):
     """next Short: first the one that belongs to the newest long video, never one that repeats a made topic (owner 2026-12-24)"""
-    raw = _raw(); order = []
+    raw = _raw(); order = []; slugs = [s for s in slugs if not lang or allowed(raw.get((bank, s), {}), lang)]
     for f in ('ldone.txt', '../nori/done.txt'):
         p = os.path.join(HERE, f); order += open(p).read().split()[-4:] if os.path.exists(p) else []
     slugs = sorted(slugs, key=lambda s: 0 if raw.get((bank, s), {}).get('pair') in order and raw.get((bank, s), {}).get('pair') else 1)

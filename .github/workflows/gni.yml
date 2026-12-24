@@ -70,7 +70,7 @@ jobs:
                   d = json.load(open('xbank/' + f, encoding='utf-8'))
                   left += [s for s in (d if isinstance(d, list) else [d]) if s.get('slug') and s['slug'] not in done]
           sys.path.insert(0, '.'); import topics
-          ok = topics.pick('xbank', [x['slug'] for x in left]); left = [x for x in left if x['slug'] == ok] + [x for x in left if x['slug'] != ok]
+          ok = topics.pick('xbank', [x['slug'] for x in left], __import__('plan').lang('gni_short')); left = [x for x in left if x['slug'] == ok] + [x for x in left if x['slug'] != ok]
           if not ok: sys.exit('xbank is empty - send new scripts')
           json.dump(left[0], open('script.json', 'w', encoding='utf-8'), ensure_ascii=False)
           open('pick.txt', 'w').write(left[0]['slug']); print('script:', left[0]['slug'], '| left after this:', len(left) - 1)
@@ -78,7 +78,7 @@ jobs:
           echo "SLUG=$(python3 -c "import json;print(json.load(open('script.json'))['slug'])")" >> $GITHUB_ENV
       - name: Render EN + SK
         if: env.SKIP != '1'
-        run: python3 explainer.py script.json out
+        run: python3 explainer.py script.json out --langs $(python3 plan.py lang gni_short)
       - name: Send to Telegram
         if: env.SKIP != '1'
         run: |

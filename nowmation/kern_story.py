@@ -390,7 +390,7 @@ def main(story_path, out):
         from music import music, SR
     else:
         SR = 48000
-    for lang in st.get('langs', ['en', 'sk']):
+    for lang in (os.environ.get('LANGS', '').replace(',', ' ').split() or st.get('langs', ['en', 'sk'])):
         if st.get('tempo'): os.environ['KTEMPO'] = str(st['tempo'])   # owner 2026-12-23: 'rozprávač nemusí byť pomalý', per story
         lines = [(sc[lang], i, sc.get('twist', False), False, sc.get('hold', 0.15)) for i, sc in enumerate(st['scenes'])]
         lines += [(r[lang], -1, False, True, 0) for r in st['reflection']] + [(st['question'][lang], -1, False, True, 0)]

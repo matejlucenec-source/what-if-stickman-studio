@@ -26,7 +26,7 @@ on:
       langs:
         description: "Languages"
         required: false
-        default: "en,sk"
+        default: "auto"
 permissions:
   contents: write
 concurrency: long-${{ github.event.inputs.file || 'scheduled' }}   # scheduled runs one after another, never in parallel (no double videos)
@@ -75,7 +75,7 @@ jobs:
           for f in sorted(os.listdir('lbank')):
               if not f.endswith('.json'): continue
               d = json.load(open('lbank/' + f, encoding='utf-8'))
-              if d.get('brand') == brand and d['slug'] not in done and d.get('date', '0') <= today and not topics.repeats('lbank', d['slug']): print('lbank/' + f); break
+              if d.get('brand') == brand and d['slug'] not in done and d.get('date', '0') <= today and topics.allowed(d, __import__('plan').lang(brand + '_long')) and not topics.repeats('lbank', d['slug']): print('lbank/' + f); break
           PY
           )
           fi
@@ -110,7 +110,8 @@ jobs:
           # owner 2026-12-23: every rubric its own narrator: long explainers (Get New Infos / Naučíme sa) Iapetus, long stories (nowMation / Príbehobox) Enceladus
           if [ "$(python3 -c "import json;print(json.load(open('$FILE')).get('brand'))")" = "gni" ]; then V=Iapetus; else V=Enceladus; fi
           export GVOICE_EN=en-US-Chirp3-HD-$V GVOICE_SK=sk-SK-Chirp3-HD-$V
-          python3 longform.py "$FILE" out --langs "${{ github.event.inputs.langs || 'en,sk' }}"
+          LG="${{ github.event.inputs.langs || 'auto' }}"; [ "$LG" = auto ] && LG=$(python3 plan.py lang $(python3 -c "import json;print(json.load(open('$FILE')).get('brand','gni'))")_long)
+          python3 longform.py "$FILE" out --langs "$LG"
           echo "SLUG=$(python3 -c "import json;print(json.load(open('$FILE'))['slug'])")" >> $GITHUB_ENV
           echo "BRAND=$(python3 -c "import json;print(json.load(open('$FILE')).get('brand','gni'))")" >> $GITHUB_ENV
           cat out/result.json; ls -la out

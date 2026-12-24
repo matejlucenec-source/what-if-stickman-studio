@@ -83,7 +83,7 @@ jobs:
           pdone = set(open('pdone.txt').read().split()) if os.path.exists('pdone.txt') else set()
           pleft = [f for f in sorted(glob.glob('kbank/*.json')) if json.load(open(f))['slug'] not in pdone]   # vector world only (owner 2026-12-20: same look in every video)
           import sys; sys.path.insert(0, '.'); import topics     # skip repeats, first the Short of the newest long
-          bys = {json.load(open(f))['slug']: f for f in pleft}; ok = topics.pick('kbank', list(bys)); pleft = [bys[ok]] if ok else []
+          bys = {json.load(open(f))['slug']: f for f in pleft}; ok = topics.pick('kbank', list(bys), __import__('plan').lang('story_short')); pleft = [bys[ok]] if ok else []
           left = []   # owner 2026-12-23: 'Čo sa stane, keď...' stopped ("kktiny témy"); the bank wbank/ stays, nothing is made from it
           if os.environ.get('PARABLE'): pleft, left, manual = [os.environ['PARABLE']], [], False
           # owner 2026-12-20: Kennwerte-style parables (AI pictures, piano, reflection); what-if every second day while episodes last
@@ -121,16 +121,17 @@ jobs:
         run: |
           pip install -q opencv-python-headless "rembg[cpu]"
           mkdir -p ~/.local/share/fonts && cp ../krause/engine/fonts/*.ttf ~/.local/share/fonts/ && fc-cache -f >/dev/null
+          export LANGS=$(python3 plan.py lang story_short)      # one channel only (owner 2026-12-24)
           case "$PFILE" in kbank/*) python3 kern_story.py "$PFILE" out ;; *) if grep -q '"cast"' "$PFILE"; then python3 anim_parable.py "$PFILE" out; else python3 parable.py "$PFILE" out; fi ;; esac
           SLUG=$(python3 -c "import json;print(json.load(open('$PFILE'))['slug'])")
           python3 thumbpro.py dir out story || true      # owner 2026-12-24: own look, AI picture, checked
           python3 telegram_send.py out "$SLUG" "nowMation" "Príbehobox"
           # review copy for Claude: frames every 2 s + the audio, overwritten each time (branch review-parable)
-          mkdir -p rv && for L in en sk; do ffmpeg -v error -i out/${SLUG}_$L.mp4 -vf "fps=1/2,scale=270:480" rv/${L}_%03d.jpg; ffmpeg -v error -i out/${SLUG}_$L.mp4 -vn -ac 1 -ar 16000 rv/$L.wav; done
+          mkdir -p rv && for L in $LANGS; do ffmpeg -v error -i out/${SLUG}_$L.mp4 -vf "fps=1/2,scale=270:480" rv/${L}_%03d.jpg; ffmpeg -v error -i out/${SLUG}_$L.mp4 -vn -ac 1 -ar 16000 rv/$L.wav; done
           python3 -c "
           from faster_whisper import WhisperModel
           m = WhisperModel('small', compute_type='int8')
-          for L in ('en', 'sk'):
+          for L in __import__('os').environ['LANGS'].split():
               import wave, numpy as np; w = wave.open('rv/%s.wav' % L); a = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float32) / 32768
               segs, _ = m.transcribe(a, language=L, word_timestamps=False)
               open('rv/%s.txt' % L, 'w').write(''.join('%6.1f-%6.1f %s\\n' % (x.start, x.end, x.text) for x in segs))

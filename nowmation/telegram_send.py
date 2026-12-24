@@ -62,6 +62,12 @@ def _unused_tags_social(tags):
     return ' '.join(t + ['#fyp'])
 
 
+def header(channel, lang, kind, title):
+    """owner 2026-12-24: first the name of the ONE channel this video belongs to, below it the video and everything else"""
+    flag = {'en': '🇬🇧', 'sk': '🇸🇰', 'de': '🇩🇪'}[lang]
+    text(f'━━━━━━━━━━━━━━\n📺 <b>{html.escape(channel.upper())}</b> {flag}\n{kind}\nNahraj iba na tento kanál.\n━━━━━━━━━━━━━━')
+
+
 def qa_note(v):
     """owner 2026-12-24: picture check (first second, frozen stretches); problems go as one warning before the video"""
     try:
@@ -81,7 +87,7 @@ def send_video(od, slug, lang, channel):
         subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', v, '-vf', 'scale=720:1280', '-crf', '27', '-c:a', 'copy', small], check=True); v = small
     title, desc, tags, q, cta = rd('title'), rd('description'), rd('hashtags'), rd('question'), rd('cta')
     credit = open('/tmp/music_credit.txt').read().strip() if os.path.exists('/tmp/music_credit.txt') else ''
-    qa_note(v)
+    header(channel, lang, 'SHORT', title); qa_note(v)
     post('sendPhoto', {'caption': f'{flag} {channel}'}, [('photo', th)])
     post('sendVideo', {'width': 1080, 'height': 1920, 'supports_streaming': 'true'}, [('video', v), ('thumbnail', th)])
     try:                                                       # owner 2026-12-24: the long video goes up first, its Short links to it
@@ -115,7 +121,7 @@ def send_long(od, slug, lang, channel):
     flag = {'en': '🇬🇧', 'sk': '🇸🇰', 'de': '🇩🇪'}[lang]
     rd = lambda k: open(os.path.join(od, f'{slug}_{lang}_{k}.txt'), encoding='utf-8').read().strip()
     v = shrink(os.path.join(od, f'{slug}_{lang}.mp4'))
-    qa_note(v)
+    header(channel, lang, 'DLHÉ VIDEO', rd('title')); qa_note(v)
     post('sendPhoto', {'caption': f'{flag} {channel} – DLHÉ VIDEO (miniatúra na YouTube)'}, [('photo', os.path.join(od, f'{slug}_{lang}_thumb.jpg'))])
     for k_ in (2, 3):                                          # extra variants for YouTube 'Test & compare' (owner 2026-12-24)
         tp = os.path.join(od, f'{slug}_{lang}_thumb{k_}.jpg')
