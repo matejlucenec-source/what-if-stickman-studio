@@ -236,10 +236,40 @@ function usePost(name, S) {
     old.post.composer.dispose(); old.post = null;
   }
 }
+// owner 2026-12-24 (best 3D explainer channels): two reveal effects any shot can use, applied on top of the set for this frame only
+//   "explode": 0.6 or [from, to] (0 = together, 1 = the layers lifted apart by 60 % of the object's height, eased over the shot)
+//   "xray": 0.15 or [from, to] (opacity of the outer shell: every part NOT named in "keep" turns see-through), "keep": ["id", ...]
+function fxAmount(v, u) { return v === undefined ? null : Array.isArray(v) ? lerp(v[0], v[1], ease(u)) : v; }
+function applyFx(S, shot, t) {
+  const root = S.world ? S.world.root : S.D && S.D.root; if (!root) return null;
+  const u = clamp01((t - shot.t0) / Math.max(0.01, shot.t1 - shot.t0)); const undo = [];
+  const ex = fxAmount(shot.explode, u);
+  if (ex) {
+    // classic exploded view: the layers lift apart vertically (each part by its height above the bottom), so the stack stays readable
+    const box = new THREE.Box3().setFromObject(root), y0 = box.min.y, hgt = Math.max(0.01, box.max.y - box.min.y);
+    for (const ch of root.children) {
+      if (!ch.visible) continue;
+      const cy = new THREE.Box3().setFromObject(ch).getCenter(new THREE.Vector3()).y;
+      const off = new THREE.Vector3(0, ((cy - y0) / hgt) * hgt * 0.6 * ex, 0); undo.push(() => ch.position.sub(off)); ch.position.add(off);
+    }
+  }
+  const xr = fxAmount(shot.xray, u);
+  if (xr !== null && xr < 1) {
+    const keep = new Set(shot.keep || []);
+    root.traverse(o => {
+      if (!o.isMesh || !o.material) return; let p = o, kept = false; while (p) { if (keep.has(p.name) || keep.has(p.userData && p.userData.id)) { kept = true; break; } p = p.parent; }
+      if (kept) return; const mats = Array.isArray(o.material) ? o.material : [o.material];
+      for (const m of mats) { const st = [m.transparent, m.opacity, m.depthWrite]; m.transparent = true; m.opacity = st[1] * xr; m.depthWrite = false; undo.push(() => { m.transparent = st[0]; m.opacity = st[1]; m.depthWrite = st[2]; }); }
+    });
+  }
+  return undo;
+}
 function renderSet(name, shot, t) {
   const S = getSet(name); usePost(name, S); renderer.toneMappingExposure = S.exposure;
   if (name === 'house' || name.startsWith('sec_') || name.startsWith('demo_')) stepAct(name, S, shot, t); else act(name, S, shot, t);
+  const undo = (shot.explode !== undefined || shot.xray !== undefined) ? applyFx(S, shot, t) : null;
   setCamera(S, shot, t); S.post.composer.render(); LAST_LABELS = projectLabels(S, shot, t);
+  if (undo) for (const f of undo.reverse()) f();
 }
 
 window.renderFrame = (t, fmt = 'image/jpeg', q = 0.93) => {
