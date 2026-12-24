@@ -164,7 +164,8 @@ def draw(it, S, i, lt, dur, W, H, words, bgs, caps, seed):
         u = lt - at_time(q.get('at'), words); e = enter(q.get('in', 'slam'), u, W, H)
         if not e: continue
         if sp is None: p = min(1, u / q.get('dur', 1.4)); p = 1 - (1 - p) ** 3; v = q['from'] + (q['to'] - q['from']) * p; sp = label_sprite(q['t'].replace('{}', format(int(round(v)), ',')), q['size'] * H, q.get('style', 'white'), H, i * 7 + j)
-        blend(f, sp, q['x'] * W + e[0], q['y'] * H + e[1], q.get('rot', 0) + jit.uniform(-.4, .4) + e[3], e[2])
+        hw = sp.shape[1] / 2 * 1.02 - H * .02; lx = min(max(q['x'] * W, hw + W * .02), W * .98 - hw) if hw * 2 < W * .96 else W / 2      # a label is never cut by the frame
+        blend(f, sp, lx + e[0], q['y'] * H + e[1], q.get('rot', 0) + jit.uniform(-.4, .4) + e[3], e[2])
     z = 1 + .05 * lt / max(.1, dur); M = np.float32([[z, 0, W / 2 * (1 - z)], [0, z, H * .45 * (1 - z)]]); f = cv2.warpAffine(f, M, (W, H), borderMode=cv2.BORDER_REPLICATE)
     c = next((c for c in caps if c[0] <= lt <= c[1] + .35), None)
     if c: blend(f, c[3], W / 2, H * (.925 if W > H else .82), 0, 1)

@@ -197,7 +197,7 @@
      "t": "NEIGHBOUR",
      "x": 0.5,
      "y": 0.15,
-     "size": 0.075,
+     "size": 0.06,
      "style": "white",
      "rot": 2,
      "at": "@neighbour"
@@ -206,7 +206,7 @@
      "t": "HIS DOG WALKER",
      "x": 0.8,
      "y": 0.16,
-     "size": 0.055,
+     "size": 0.045,
      "style": "red",
      "rot": -3,
      "at": "@same"
@@ -509,7 +509,7 @@
      "dur": 1.0,
      "x": 0.26,
      "y": 0.4,
-     "size": 0.2,
+     "size": 0.17,
      "style": "white",
      "rot": -4,
      "at": "@five"
@@ -518,10 +518,10 @@
    "marks": [
     {
      "type": "arrow",
-     "x": 0.4,
-     "y": 0.5,
+     "x": 0.44,
+     "y": 0.56,
      "x2": 0.53,
-     "y2": 0.55,
+     "y2": 0.6,
      "at": "@thousand",
      "col": "ink"
     }
@@ -542,7 +542,7 @@
      "y": 0.6,
      "h": 0.6,
      "in": "drop",
-     "at": 0.35,
+     "at": 0.05,
      "n": 3,
      "dx": 0.2,
      "gap": 0.2
