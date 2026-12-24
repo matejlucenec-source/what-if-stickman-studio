@@ -333,7 +333,8 @@ def draw_labels(img, labs, ow, oh, s, lang, ltext, long=True):
     ov = Image.new('RGBA', img.size, (0, 0, 0, 0)); d = ImageDraw.Draw(ov); fs = (30 if long else 34) * s
     for L in layout_labels(labs, ow, oh, fs, long):
         tdict = (L.get('text') or ltext.get(L['id']) or {}); txt = tdict.get(lang) or (LABEL_DE.get(tdict.get('en', ''), tdict.get('en')) if lang == 'de' else None) or L['id']
-        if lang == 'en': txt = LABEL_EN.get(txt, txt); tw = font(fs).getlength(txt); pw, ph = tw + 36 * s, fs * 1.6; a = L['a']
+        if lang == 'en': txt = LABEL_EN.get(txt, txt)
+        tw = font(fs).getlength(txt); pw, ph = tw + 36 * s, fs * 1.6; a = L['a']
         lx = ow - 40 * s - pw if L['side'] == 'r' else 40 * s; ly = L['ly'] - ph / 2
         d.line([(L['px'], L['py']), (lx if L['side'] == 'r' else lx + pw, L['ly'])], fill=(255, 255, 255, int(230 * a)), width=max(1, int(3 * s)))
         d.ellipse([L['px'] - 7 * s, L['py'] - 7 * s, L['px'] + 7 * s, L['py'] + 7 * s], fill=(255, 255, 255, int(255 * a)))
