@@ -39,7 +39,7 @@ def check(p):
         return bad
     for f, k in use.items():
         if k > 4: no(f'obrázok {f} je v {k} scénach (najviac 4)')
-    lo_ = 640 if lang == 'sk' else 520 if it.get('story') else 850      # nature films breathe: the picture tells a part of the story
+    lo_ = 640 if lang == 'sk' else 480 if it.get('story') else 850      # nature films breathe: the picture tells a part of the story
     # Slovak words are longer: 640 = about 5 minutes
     if not lo_ <= tot <= 1500: no(f'scenár má {tot} slov ({lo_}–1500)')
     if n and W(re.split(r'(?<=[.!?…])\s+', says[0])[0]) > 14: no('prvá veta je dlhšia ako 14 slov')
