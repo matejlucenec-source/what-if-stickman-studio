@@ -462,6 +462,8 @@ def render_long(ep, lang, framesdir, outdir, preview, fps_r, fps_o, vdir=None):
         it.append((60, 90 + j * sz * 1.12, ln, sz, acc if j == len(lines) - 1 else (255, 255, 255), 1))
     import thumbstyle
     thumbstyle.compose(base(ep.get('thumb_at', total * .5))[0].resize((1280, 720), Image.LANCZOS).convert('RGB'), ep['thumb_text'][lang], 'build').save(os.path.join(outdir, f'{slug}_{lang}_thumb.jpg'), quality=92)
+    for k_, tt_ in ((2, total * .3), (3, total * .72)):       # owner 2026-12-24: 3 variants for YouTube 'Test & compare'
+        thumbstyle.compose(base(tt_)[0].resize((1280, 720), Image.LANCZOS).convert('RGB'), ep['thumb_text'][lang], 'build').save(os.path.join(outdir, f'{slug}_{lang}_thumb{k_}.jpg'), quality=92)
     desc = with_chapters(ep['description'][lang], chs, lang)
     for k, v in (('title', ep['title'][lang]), ('description', desc), ('hashtags', ep['hashtags'][lang]), ('question', ep.get('question', {}).get(lang, '')), ('thumbtext', ep['thumb_text'][lang])):
         open(os.path.join(outdir, f'{slug}_{lang}_{k}.txt'), 'w', encoding='utf-8').write(v)

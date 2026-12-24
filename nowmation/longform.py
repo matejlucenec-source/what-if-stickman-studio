@@ -331,6 +331,11 @@ def render(script, lang, out, preview=False, stills=None):
     ff.stdin.close()
     if ff.wait(): raise SystemExit('ffmpeg failed')
     thumb(script, lang, os.path.join(out, f'{slug}_{lang}_thumb.jpg'), seed)
+    chs = script.get('chapters', [])                     # owner 2026-12-24: 2 more variants (other chapters' key scenes) for 'Test & compare'
+    for k_, ci_ in ((2, len(chs) // 3), (3, (2 * len(chs)) // 3)):
+        if ci_ < len(chs) and chs[ci_].get('scenes') and [ci_, 0] != script.get('thumb_scene', [0, 0]):
+            try: thumb(dict(script, thumb_scene=[ci_, min(1, len(chs[ci_]['scenes']) - 1)]), lang, os.path.join(out, f'{slug}_{lang}_thumb{k_}.jpg'), seed)
+            except Exception as e: print('thumb variant failed', e)
     open(os.path.join(out, f'{slug}_{lang}_thumbtext.txt'), 'w', encoding='utf-8').write(T(script['thumb_text'], lang))   # hand-written words for the AI thumbnail
     return mp4, total, segs
 

@@ -113,6 +113,9 @@ def send_long(od, slug, lang, channel):
     v = shrink(os.path.join(od, f'{slug}_{lang}.mp4'))
     qa_note(v)
     post('sendPhoto', {'caption': f'{flag} {channel} – DLHÉ VIDEO (miniatúra na YouTube)'}, [('photo', os.path.join(od, f'{slug}_{lang}_thumb.jpg'))])
+    for k_ in (2, 3):                                          # extra variants for YouTube 'Test & compare' (owner 2026-12-24)
+        tp = os.path.join(od, f'{slug}_{lang}_thumb{k_}.jpg')
+        if os.path.exists(tp): post('sendPhoto', {'caption': f'{flag} variant {k_} pre Test a porovnanie'}, [('photo', tp)])
     post('sendVideo', {'width': 1280, 'height': 720, 'supports_streaming': 'true'}, [('video', v)])
     credit = open('/tmp/music_credit.txt').read().strip() if os.path.exists('/tmp/music_credit.txt') else ''
     rdo = lambda k: rd(k) if os.path.exists(os.path.join(od, f'{slug}_{lang}_{k}.txt')) else ''
