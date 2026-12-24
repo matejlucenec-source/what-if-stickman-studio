@@ -1,19 +1,46 @@
-# Hypotetické dlhé videá (majiteľ, 24. 12. 2026: „naše videá sú príliš všeobecné, musíme robiť veľmi zaujímavé hypotetické videá“)
-Každé NOVÉ dlhé video pre Get New Infos / Naučíme sa (Nori aj lbank gni) a Atlas je hypotetické. Už hotové epizódy sa dorobia, nové všeobecné vysvetľovačky sa nepíšu.
-Skúška témy (musia sedieť všetky štyri):
-1. **Nikto nepozná odpoveď hneď.** Ak bežný človek uhádne pointu z názvu, téma sa zahodí.
-2. **Týka sa to diváka:** jeho peňazí, rodiny, domu, práce, tela.
-3. **Jedna presná zmena, jeden presný čas** („zajtra o 7:00“), nie „čo keby bolo menej vody“.
-4. **Dôsledky idú za sebou:** každý ďalší je horší alebo zvláštnejší a každý stojí na skutočnom čísle so zdrojom.
-Stavba: jeden vymyslený človek, ktorému fandíme → hodina 1 → deň 1 → týždeň 1 → rok 1 → koniec, ktorý divák nečakal. Vždy jasne povedať, čo je fakt a čo odhad. Neutrálne, bez politickej strany.
-Ako NIE: „Čo sa stane, keď nespíš“, „Čo keby zmizlo Slnko“ (videl to každý).
-## Poradie tém (overiť cez topics.py a na YouTube, či ich nemá každý)
-1. Čo keby zajtra dostal každý človek na Zemi milión eur?
-2. Čo keby nikto na svete nedokázal 24 hodín klamať?
-3. Čo keby zajtra všetci prestali splácať hypotéku?
-4. Čo keby malo Slovensko more? (SK; EN: What if Switzerland had a coastline?) – Atlas / Naučíme sa
-5. Čo keby si nad každým človekom videl, koľko dní mu zostáva?
-6. Čo keby ľudia už nikdy nemuseli spať?
-7. Čo keby sa celé ľudstvo presťahovalo do jedného mesta? – Atlas
-8. Čo keby sa od zajtra nedalo platiť ničím, len hotovosťou?
-Quietly Legendary (EN): alternatívna história pri skutočnom príbehu, napr. „What if Arkhipov had said yes?“
+# Nápady na videá podľa prieskumu (24. 12. 2026) – povinné čítanie pred každým novým dlhým videom
+Čo naozaj funguje malým kanálom bez tváre (outlierkit.com, december 2026):
+- **Ifverse** (60 tis. odberateľov, 32 videí): „What If Your Reaction Time Was 10x Faster?“ 4,6 mil., „What If You Had 500 IQ?“ 1,4 mil., „What If One Second Felt Like Ten?“ 690 tis.
+- **Hypothetically** (332 tis., len 39 videí): „What It's Like to Be a Black Market Surgeon“ 6,3 mil., „POV: You're a Trillionaire“ 3 mil., „Your Life as Every Rank in the Italian Mafia“ 2,9 mil.
+- **The Infographics Show**: „What if the AI Bubble Bursts (Day by Day)“ 4,7 mil.
+- Naopak **Que pasaría si...**: 129 všeobecných „čo keby“ o planétach a vesmíre, bežné video má 43 pozretí.
+**Záver:** nefunguje „čo keby“ o svete. Funguje **TY + jedna nemožná zmena alebo zakázaná rola + stupňovanie + cena, ktorú zaplatíš**.
+Pravidlá: druhá osoba od prvej vety; objav → zneužitie → cena → zvrat; hodina po hodine alebo deň po dni; názov do 55 znakov; nikdy nekopírovať názov ani scenár cudzieho kanála; čo je fakt a čo odhad povedať nahlas; žiadne rady o peniazoch, zdraví ani práve; nič neoslavuje zločin.
+Skúška: 1. pointu neuhádneš z názvu, 2. týka sa to diváka, 3. jedna presná zmena v jeden presný čas, 4. aspoň 5 stupňov, každý prekvapivejší. Téma, ktorá neprejde, sa zahodí.
+
+## Get New Infos (EN) – papierová koláž: jedna zmena, celý svet sa zosype
+1. Everyone on Earth Gets €1,000,000. By Dinner, You're Hungry.
+2. Your Bank Balance Floats Above Your Head
+3. Money Now Expires After 30 Days
+4. For 24 Hours, Nobody Can Lie
+5. You're the Only Person Who Doesn't Need Sleep
+6. Every Password on Earth Stops Working at Noon
+## Naučíme sa (SK) – Nori: jedna schopnosť, ktorá sa zvrtne
+1. Raz za deň môžeš vrátiť čas o 10 sekúnd
+2. Čo keby si už nikdy nič nezabudol?
+3. Čo keby malo Slovensko zajtra more?
+4. Čo keby ti zvieratá jeden deň rozumeli každé slovo?
+5. Čo keby si každý mesiac omladol o rok?
+## nowMation (EN) – ilustrovaný film: ty v role, ktorú by si neprežil
+1. Your First Day as the King's Food Taster
+2. You Look Exactly Like the King. That's the Problem.
+3. You're the Last Lighthouse Keeper. Something Answers.
+4. Your Job: Cry at Strangers' Funerals
+## Príbehobox (SK) – tieňové divadlo: temné príbehy odtiaľto, vždy s otázkou o nás
+1. Tvoj prvý deň ako kat
+2. Strážiš bránu mesta. Vonku je mor.
+3. Si zbojník. Zradil ťa brat.
+4. Baník, ktorý počul klopanie
+## Atlas (EN) – mapa sa zmení cez noc
+1. Switzerland Wakes Up With a Coastline
+2. All 8 Billion of Us Move Into One City
+3. Someone Closes the Mediterranean
+4. Your Country Is Sold. You Live in It.
+## Quietly Legendary (EN) – skutočný príbeh a jedna iná sekunda
+1. What If Arkhipov Had Said Yes?
+2. The Titanic Turns 30 Seconds Earlier
+
+## 3 Shorty ku každému dlhému (25–35 s, vlastné obrazy, nie výstrižok)
+1. **Šok:** najsilnejší moment ako samostatný príbeh.
+2. **Voľba:** divák musí rozhodnúť („Vezmeš si peniaze, alebo chlieb?“), odpoveď je v dlhom videu.
+3. **Číslo:** jeden údaj, ktorému neuveríš, a prečo platí.

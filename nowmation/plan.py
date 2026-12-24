@@ -8,17 +8,21 @@ Weekdays: 1 = Monday ... 7 = Sunday. Every workflow and the watchdog read this t
 import datetime, sys
 from zoneinfo import ZoneInfo
 
-PLAN = {'nori_long': 1, 'nori_short': 2, 'gni_long': 4, 'gni_short': 5,          # Get New Infos + Naučíme sa
-        'story_long': (2, 5), 'story_short': (3, 6)}                              # nowMation + Príbehobox
+# owner 2026-12-24: every channel its own engine and its own videos; a week = 1 LONG + 3 SHORTS about that long video
+PLAN = {'nori_long': 1, 'nori_short': (2, 3, 4),                 # Naučíme sa (SK): Nori, only here
+        'gni_long': 4, 'gni_short': (5, 6, 7),                   # Get New Infos (EN): paper collage
+        'story_long': (2, 5), 'story_short': (3, 4, 5, 6, 7, 1)}  # Tue long + Wed-Fri: nowMation (EN); Fri long + Sat-Mon: Príbehobox (SK)
 
 
 def days(kind): v = PLAN[kind]; return v if isinstance(v, tuple) else (v,)
 def today(): return datetime.datetime.now(ZoneInfo('Europe/Zurich')).date()
 def lang(kind, day=None):
-    """Each pair of channels shares the week: one long + its Short for one channel, the other long + its Short for the other;
-    they swap every week, so both get every format."""
-    d = day or today(); first = kind.startswith('nori') or (kind.startswith('story') and d.isoweekday() < 5)
-    return 'en' if first == (((d.toordinal() - 1) // 7) % 2 == 1) else 'sk'
+    """the one channel (language) this kind belongs to on that day"""
+    d = (day or today()).isoweekday()
+    if kind.startswith('nori'): return 'sk'
+    if kind.startswith('gni'): return 'en'
+    if kind == 'story_long': return 'en' if d < 5 else 'sk'
+    return 'en' if d in (3, 4, 5) else 'sk'
 def due(kind, day=None): return (day or today()).isoweekday() in days(kind)
 
 

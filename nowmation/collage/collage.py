@@ -63,7 +63,7 @@ def cutout(path):
             ff = np.where(g > 236, 255, 0).astype(np.uint8); fm = np.zeros((g.shape[0] + 2, g.shape[1] + 2), np.uint8)
             for x_, y_ in [(x, 0) for x in range(0, g.shape[1], 9)] + [(0, y) for y in range(0, g.shape[0], 9)] + [(g.shape[1] - 1, y) for y in range(0, g.shape[0], 9)]:
                 if ff[y_, x_] == 255: cv2.floodFill(ff, fm, (x_, y_), 128)
-            o.putalpha(Image.fromarray(np.where(ff == 128, 0, 255).astype(np.uint8)).filter(ImageFilter.MinFilter(3)))
+            o = im.convert('RGBA'); o.putalpha(Image.fromarray(np.where(ff == 128, 0, 255).astype(np.uint8)).filter(ImageFilter.MinFilter(3)))
         a = np.asarray(o.split()[3]); n, lab, st, _ = cv2.connectedComponentsWithStats((a > 110).astype(np.uint8)); keep = [i for i in range(1, n) if st[i, 4] > .04 * st[1:, 4].max()] if n > 1 else []
         o.putalpha(Image.fromarray(np.where(np.isin(lab, keep), a, 0).astype(np.uint8))); o.crop(o.getbbox()).save(c)
     return Image.open(c)

@@ -628,7 +628,7 @@
      "size": 0.13,
      "style": "white",
      "rot": -3,
-     "at": "@day"
+     "at": 0
     },
     {
      "t": "WHO?",
