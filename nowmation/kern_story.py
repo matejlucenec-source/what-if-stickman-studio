@@ -109,6 +109,10 @@ def draw_scene(cr, sc, u, t, flash=0.0, lang='en'):
     cam = kv(sc['cam'], u)
     if not (isinstance(sc['cam'], list) and sc['cam'] and isinstance(sc['cam'][0], list)):   # owner 2026-12-23 (best channels): the camera never
         cam = [cam[0], cam[1], cam[2] * (1 + 0.06 * u)]                                       # stands still: a slow push-in on every still shot
+        g_it = next((q for q in sc.get('props', []) + sc.get('actors', []) if q.get('glow')), None)
+        if g_it is not None:                                     # the thing that matters ('glow'): the camera drifts toward it and closes in
+            gx, gy = kv(g_it.get('x', 0.5), u), kv(g_it.get('y', 0.8), u) - 0.08; e_ = K.ease(min(1.0, u * 1.4))
+            cam = [cam[0] + (gx - cam[0]) * 0.55 * e_, cam[1] + (gy - cam[1]) * 0.35 * e_, cam[2] * (1 + 0.14 * e_)]
     cr.save()
     cx, cy, z = cam[0] * W, cam[1] * H, max(1.0, cam[2])
     if K.LONG:
