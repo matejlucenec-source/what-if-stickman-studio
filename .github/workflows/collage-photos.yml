@@ -1,0 +1,18 @@
+name: Collage photo candidates (nothing published)
+on:
+  workflow_dispatch:
+    inputs:
+      queries: {description: "json in nowmation/collage", required: true, default: "million_q.json"}
+jobs:
+  f:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions: {contents: write}
+    env: {Q: "${{ inputs.queries }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          pip -q install pillow
+          python3 nowmation/collage/fetch.py "nowmation/collage/$Q" /tmp/pv
+          cd /tmp/pv && git init -q && git checkout -q -b preview-collage && git add . && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm r
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" preview-collage
