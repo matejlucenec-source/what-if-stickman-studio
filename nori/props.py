@@ -117,6 +117,12 @@ Item types (scenes.json, like any other item; x, y = centre, s = size as a fract
   bathtub   bathtub with water (carp in front)              kf water
   soupbowl  steaming soup bowl (kapustnica)                 color
   church    village church with tower                       snow (bool)
+  (added for Nori 'How can one balloon knock out power?', 2026-12-24)
+  foilballoon shiny foil party balloon on a string, width s, (x, y) = balloon centre   shape round / heart / star, color; kf zap 0..1
+            (sparks round it, it scorches dark and crumples), bob (default 1: gentle float); a light glint sweeps over the foil
+  utilpole  wooden utility pole, (x, y) = foot, height s: crossarm, 3 insulators, transformer can, 3 wires out to both frame edges
+            kf arc 0..1 (blue-white arc jumps between two wires, sparks fly, glow), fire 0..1 (flames on the crossarm), dead 0..1 (wires go grey)
+  city      also kf dark 0..1 (the lit windows go out: blackout)
 Demo of every prop: examples/props_demo_scenes.json (render with --still ... --sheet, format long, silent). Thumbnail item lists: examples/thumb_items/.
 Scene-level camera: scene key 'cam': {'x': [(at, dx)], 'y': [(at, dy)], 'z': [(at, zoom)]} pans (fractions of the frame) and zooms.
 """
@@ -135,7 +141,8 @@ ITEMS = {'space', 'planet', 'globe', 'probe', 'rocket', 'ship', 'sea', 'rain', '
          'hand', 'ropes', 'puppet', 'piano', 'violin',
          'paintpot', 'mixbowl', 'easel', 'brush', 'fruit',
          'pumpmountain', 'powerline', 'battgauge', 'teakettle', 'windturbine', 'solarpanel',
-         'xmastree', 'gift', 'candle', 'wreath', 'xcard', 'datepage', 'sleigh', 'carp', 'bathtub', 'soupbowl', 'church'}
+         'xmastree', 'gift', 'candle', 'wreath', 'xcard', 'datepage', 'sleigh', 'carp', 'bathtub', 'soupbowl', 'church',
+         'foilballoon', 'utilpole'}
 FULLFRAME = {'space', 'sea', 'rain', 'room', 'hills', 'city'}   # sets: no pop-in sound, fade in
 
 def _R():
@@ -367,7 +374,7 @@ def draw(cr, it, t, x, y, s, W, H, kfv, t_in):
             while xx < W * 1.05:
                 bw = W * (0.05 + 0.07 * rs.rand()); bh = H * (0.15 + 0.3 * rs.rand()) * (1.2 - 0.3 * row); top = y - bh + row * H * 0.05
                 cr.rectangle(xx, top, bw, H * 1.2); cr.set_source_rgba(*c); cr.fill_preserve(); R.ink_stroke(cr, W * 0.002, 0.6)
-                if row == it.get('rows', 2) - 1: window_grid(xx + bw * 0.08, top + bh * 0.06, bw * 0.84, bh * 0.85, max(2, int(bw / (W * 0.018))), max(3, int(bh / (H * 0.04))), seed=abs(int(xx)) % 99991)
+                if row == it.get('rows', 2) - 1: window_grid(xx + bw * 0.08, top + bh * 0.06, bw * 0.84, bh * 0.85, max(2, int(bw / (W * 0.018))), max(3, int(bh / (H * 0.04))), seed=abs(int(xx)) % 99991, lit_c='#2b2d42' if R.clamp(kfv('dark', 0.0)) > 0.5 else '#ffe066')
                 xx += bw + W * 0.004
 
     elif k == 'factory':
@@ -2330,4 +2337,78 @@ def draw(cr, it, t, x, y, s, W, H, kfv, t_in):
             R.round_rect(cr, w * 0.24, -w * 0.2, w * 0.12, w * 0.2, w * 0.05); col('#6f4518'); cr.fill_preserve(); ink(lw * 0.8)
             if it.get('snow', True):
                 cr.move_to(-w * 0.5, -w * 0.45); cr.line_to(-w * 0.15, -w * 0.72); cr.line_to(-w * 0.1, -w * 0.67); cr.line_to(-w * 0.45, -w * 0.42); cr.close_path(); col('#ffffff'); cr.fill()
+        cr.restore()
+
+    if k in ('foilballoon', 'utilpole'):   # Nori 'How can one balloon knock out power?' (2026-12-24)
+        L = s; tt = t - t_in; cr.save()
+        if k == 'foilballoon':
+            zap = R.clamp(kfv('zap', 0.0)); bob = it.get('bob', 1.0)
+            cx = x + math.sin(tt * 1.1) * L * 0.04 * bob; cy = y + math.sin(tt * 1.7) * L * 0.05 * bob
+            if zap > 0: cx += math.sin(tt * 47) * L * 0.03 * zap
+            cr.move_to(cx, cy + L * 0.5)
+            cr.curve_to(cx + L * 0.12, cy + L * 0.8, cx - L * 0.12, cy + L * 1.0, cx + math.sin(tt) * L * 0.05, cy + L * 1.35)
+            cr.set_source_rgba(*R.INK, 0.8); cr.set_line_width(lw * 0.8); cr.stroke()
+            c = R.hexc(it.get('color', '#c0c7d0')); dk = 1 - 0.75 * zap
+            shape = it.get('shape', 'round'); r = L * 0.5; sq = 1 - 0.35 * zap
+            cr.save(); cr.translate(cx, cy); cr.scale(1, sq); cr.rotate(math.sin(tt * 0.9) * 0.08)
+            def path():
+                cr.new_path()
+                if shape == 'heart':
+                    cr.move_to(0, r * 0.95); cr.curve_to(-r * 1.25, r * 0.1, -r * 0.9, -r * 1.05, 0, -r * 0.45); cr.curve_to(r * 0.9, -r * 1.05, r * 1.25, r * 0.1, 0, r * 0.95); cr.close_path()
+                elif shape == 'star':
+                    for i in range(10):
+                        a = -math.pi / 2 + i * math.pi / 5; rr = r if i % 2 == 0 else r * 0.48
+                        (cr.move_to if i == 0 else cr.line_to)(math.cos(a) * rr, math.sin(a) * rr)
+                    cr.close_path()
+                else:
+                    cr.arc(0, 0, r, 0, 2 * math.pi)
+            path(); g = cairo.LinearGradient(-r, -r, r, r)
+            g.add_color_stop_rgba(0, min(1, c[0] * dk + 0.25 * dk), min(1, c[1] * dk + 0.25 * dk), min(1, c[2] * dk + 0.25 * dk), 1)
+            g.add_color_stop_rgba(0.5, c[0] * dk, c[1] * dk, c[2] * dk, 1); g.add_color_stop_rgba(1, c[0] * dk * 0.6, c[1] * dk * 0.6, c[2] * dk * 0.6, 1)
+            cr.set_source(g); cr.fill_preserve(); ink(lw * 1.3)
+            if zap < 0.6:   # glint sweeps over the foil
+                path(); cr.save(); cr.clip(); u = ((tt * 0.5) % 1.6) - 0.3
+                cr.move_to(-r + u * 2 * r, -r); cr.line_to(-r + u * 2 * r + r * 0.35, -r); cr.line_to(-r + u * 2 * r - r * 0.25, r); cr.line_to(-r + u * 2 * r - r * 0.6, r); cr.close_path()
+                cr.set_source_rgba(1, 1, 1, 0.55 * (1 - zap)); cr.fill(); cr.restore()
+                ellipse(-r * 0.35, -r * 0.4, r * 0.16, r * 0.09); cr.set_source_rgba(1, 1, 1, 0.8 * (1 - zap)); cr.fill()
+            cr.move_to(-r * 0.1, r * (0.95 if shape == 'heart' else 1.0)); cr.line_to(r * 0.1, r * (0.95 if shape == 'heart' else 1.0)); cr.line_to(0, r * 1.12); cr.close_path(); col('#adb5bd'); cr.fill_preserve(); ink(lw * 0.6)
+            cr.restore()
+            if zap > 0.02:   # sparks
+                for i in range(12):
+                    a = i * 2 * math.pi / 12 + tt * 3; d = L * (0.45 + 0.35 * ((tt * 4 + i * 0.37) % 1.0))
+                    cr.move_to(cx + math.cos(a) * d * 0.8, cy + math.sin(a) * d * 0.8); cr.line_to(cx + math.cos(a) * d, cy + math.sin(a) * d)
+                    cr.set_source_rgba(*R.hexc(('#fff3b0', '#8ecae6', '#ffffff')[i % 3], min(1, zap * 1.5))); cr.set_line_width(lw * 1.2); cr.stroke()
+        else:   # utilpole
+            arc = R.clamp(kfv('arc', 0.0)); fire = R.clamp(kfv('fire', 0.0)); dead = R.clamp(kfv('dead', 0.0))
+            top = y - L; arm_y = top + L * 0.1; aw = L * 0.42
+            wire_c = R.mix('#212529', 1.0) if dead < 0.5 else None
+            ys = (arm_y - L * 0.02, arm_y - L * 0.02, top - L * 0.02)
+            xs_ = (x - aw * 0.85, x + aw * 0.85, x)
+            for wx, wy in zip(xs_, ys):   # wires out to both edges, sagging
+                for side in (-1, 1):
+                    ex = -W * 0.1 if side < 0 else W * 1.1
+                    cr.move_to(wx, wy); cr.curve_to(wx + (ex - wx) * 0.3, wy + L * 0.08, wx + (ex - wx) * 0.7, wy + L * 0.08, ex, wy)
+                    cr.set_source_rgba(*R.hexc('#212529' if dead < 0.5 else '#6c757d')); cr.set_line_width(lw * 1.1); cr.stroke()
+            cr.rectangle(x - L * 0.03, top, L * 0.06, L); col('#8d5a35'); cr.fill_preserve(); ink(lw * 1.2)
+            for i in range(5): cr.move_to(x - L * 0.02, top + L * (0.25 + i * 0.15)); cr.line_to(x + L * 0.015, top + L * (0.27 + i * 0.15)); cr.set_source_rgba(*R.INK, 0.35); cr.set_line_width(lw * 0.6); cr.stroke()
+            cr.rectangle(x - aw, arm_y, aw * 2, L * 0.035); col('#7f5539'); cr.fill_preserve(); ink(lw * 1.1)
+            for wx, wy in zip(xs_, ys):
+                R.round_rect(cr, wx - L * 0.018, wy, L * 0.036, L * 0.05, L * 0.01); col('#90e0ef' if wy != ys[2] else '#adb5bd'); cr.fill_preserve(); ink(lw * 0.7)
+            R.round_rect(cr, x + L * 0.035, top + L * 0.2, L * 0.11, L * 0.16, L * 0.02); col('#adb5bd'); cr.fill_preserve(); ink(lw * 1.0)
+            cr.rectangle(x + L * 0.035, top + L * 0.2, L * 0.11, L * 0.025); col('#6c757d'); cr.fill()
+            if arc > 0.02:
+                ax0, ax1, ay = xs_[0] + aw * 0.1, x - L * 0.04, ys[0] - L * 0.01
+                rs = np.random.RandomState(int(tt * 30))
+                for lay, (cc, ww) in enumerate((('#4cc9f0', 6), ('#ffffff', 2.5))):
+                    cr.move_to(ax0, ay)
+                    for j in range(1, 9): cr.line_to(ax0 + (ax1 - ax0) * j / 8, ay + (rs.rand() - 0.5) * L * 0.08 * arc - L * 0.03 * math.sin(math.pi * j / 8))
+                    cr.set_source_rgba(*R.hexc(cc, arc)); cr.set_line_width(lw * ww); cr.stroke()
+                rg = cairo.RadialGradient((ax0 + ax1) / 2, ay, 0, (ax0 + ax1) / 2, ay, L * 0.35); rg.add_color_stop_rgba(0, 0.8, 0.95, 1, 0.75 * arc); rg.add_color_stop_rgba(1, 0.8, 0.95, 1, 0)
+                cr.arc((ax0 + ax1) / 2, ay, L * 0.35, 0, 2 * math.pi); cr.set_source(rg); cr.fill()
+                for i in range(14):
+                    u = (tt * 1.8 + i * 0.13) % 1.0; a = i * 0.9
+                    px = (ax0 + ax1) / 2 + math.cos(a) * L * 0.3 * u; py = ay + math.sin(a) * L * 0.12 * u + u * u * L * 0.4
+                    cr.arc(px, py, L * 0.008 * (1 - u) + 1, 0, 2 * math.pi); cr.set_source_rgba(*R.hexc('#ffd166', arc * (1 - u))); cr.fill()
+            if fire > 0.02:
+                flames(x - aw * 0.4, arm_y, L * 0.16 * fire, seed=1); flames(x + aw * 0.2, arm_y, L * 0.12 * fire, seed=4)
         cr.restore()

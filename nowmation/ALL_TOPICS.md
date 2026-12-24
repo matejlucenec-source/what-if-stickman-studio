@@ -10,7 +10,7 @@
 - ✓ cobra_hen: She saved the cobra. Then it bit her.
 - ✓ asch_lines: He knew the right answer. Then he said the wrong one.
 - ✓ fence_nails: He pulled out every nail. The holes stayed.
-- · super_hens: He put the 9 best hens together. Only 3 survived.
+- ✓ super_hens: He put the 9 best hens together. Only 3 survived.
 - ✓ cracked_pot: The cracked pot was ashamed. Then it saw the path.
 - · capuchin_pay: Same work, a worse reward. Watch what the monkey does.
 - · starfish: You cannot save them all. The boy did not care.
@@ -18,6 +18,7 @@
 - · empty_pot: Every child brought a flower. He brought an empty pot.
 - ✓ lost_horse: His horse ran away. "Maybe good, maybe bad."
 - · scorpion_frog: He promised not to sting her. Halfway across, he did.
+- · sand_stone: He wrote the slap in sand. And the rescue in stone.
 
 ## lbank
 - ✓ clever_hans: This Horse Could Do Math. Then One Student Found Out How
@@ -40,6 +41,7 @@
 
 ## nori
 - · aurora: Northern Lights: What Really Happens Up There (and Where to See Them)
+- · balloonpower: How can one party balloon knock out power for 1,500 homes?
 - ✓ batterycold: Why does your car battery die in the cold? (It's not just the battery)
 - ✓ deice: Why planes get sprayed orange before winter takeoff
 - ✓ earworm: How to get a song out of your head (science says: gum)
@@ -52,6 +54,9 @@
 - ✓ snowwhite: Why is snow white if ice is clear?
 - · spacewater: Astronauts drink recycled pee: how the ISS does it
 - · sunclose: You're closer to the Sun in winter. So why is it cold?
+- ✓ xmaseve: Who invented Christmas, and why do presents come on the 24th?
+- ✓ xmaslong: Who Invented Christmas? The Real Story Behind 25 December, the Tree and Santa
+- ✓ xmasshort: Who picked December 25th? (Nobody knows Jesus's birthday)
 
 ## rbank
 - ✓ icewater60: You fall through the ice: your first 60 seconds

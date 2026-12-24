@@ -1390,3 +1390,74 @@ def lerp_col(a, b, u):
 CHARS.update({'monkey': monkey, 'rodent': rodent})
 PROPS.update({'cage': cage, 'hand': hand, 'food': food, 'bowl': bowl})
 SETS.update({'lab': bg_lab, 'enclosure': bg_enclosure})
+
+
+# ------------------------------------------------------------------ fable 'Sand and stone' (2026-12-24)
+def _fit_lines(cr, lines, maxw, size):
+    cr.set_font_size(size)
+    wmax = max(cr.text_extents(l)[2] for l in lines) if lines else 1
+    if wmax > maxw: size *= maxw / wmax; cr.set_font_size(size)
+    return size
+
+
+def sandtext(cr, x, y, s=1.0, text='', reveal=1.0, erase=0.0, t=0.0, **k):
+    """words written with a finger in smooth sand, (x, y) = centre on the ground; reveal 0..1 (written letter by letter, left to
+    right), erase 0..1 (wind: the letters fade, sand grains and streaks blow away to the right); text lines split by '|'"""
+    cr.save(); cr.translate(x, y)
+    ell(cr, 0, 0, 470 * s, 120 * s); g = cairo.RadialGradient(0, 0, 0, 0, 0, 470 * s)
+    g.add_color_stop_rgba(0, *hx('#d9a36e')); g.add_color_stop_rgba(0.75, *hx('#c48655')); g.add_color_stop_rgba(1, *hx('#a86d45', 0.0)); cr.set_source(g); cr.fill()
+    lines = [l for l in str(text).split('|') if l]
+    cr.select_font_face(CAP_FONT, cairo.FONT_SLANT_ITALIC, cairo.FONT_WEIGHT_BOLD)
+    size = _fit_lines(cr, lines, 860 * s, 112 * s); lh = size * 1.0
+    total = sum(len(l) for l in lines); shown = int(round(total * max(0.0, min(1.0, reveal)))); a_ = 1.0 - max(0.0, min(1.0, erase))
+    cr.save(); cr.scale(1, 0.72)
+    y0 = -(len(lines) - 1) * lh / 2
+    for i, l in enumerate(lines):
+        part = l[:max(0, shown)]; shown -= len(l)
+        if not part: continue
+        ext = cr.text_extents(l); lx = -ext[2] / 2; ly = (y0 + i * lh) / 0.72 + size * 0.35
+        dx = erase * erase * 260 * s
+        cr.move_to(lx + dx + 3, ly + 4); cr.text_path(part); cr.set_source_rgba(1, 0.88, 0.68, 0.5 * a_); cr.fill()
+        cr.move_to(lx + dx, ly); cr.text_path(part); cr.set_source_rgba(*hx('#5a3220', 0.92 * a_)); cr.fill()
+    cr.restore()
+    if erase > 0.01:
+        for j in range(26):                                        # grains + wind streaks
+            u = (t * 0.9 + j * 0.173) % 1.0; gx = -420 * s + 900 * s * u + erase * 120 * s; gy = -90 * s + (j * 37 % 180) * s - u * 60 * s
+            cr.arc(gx, gy, (3 + j % 3 * 2) * s, 0, 2 * math.pi); cr.set_source_rgba(*hx('#e3b07a', min(1, erase * 1.6) * (1 - u))); cr.fill()
+            if j % 4 == 0:
+                cr.move_to(gx - 120 * s, gy - 40 * s); cr.line_to(gx + 60 * s, gy - 40 * s); cr.set_source_rgba(1, 0.95, 0.85, 0.35 * min(1, erase * 2) * (1 - u))
+                cr.set_line_width(6 * s); cr.set_line_cap(cairo.LINE_CAP_ROUND); cr.stroke()
+    cr.restore()
+
+
+def stone(cr, x, y, s=1.0, text='', carve=1.0, t=0.0, **k):
+    """a big boulder with a flat face, (x, y) = bottom centre; carve 0..1 = the words appear letter by letter as if chiselled
+    (a spark at the current letter); text lines split by '|'"""
+    cr.save(); cr.translate(x, y)
+    cr.move_to(-330 * s, 0); cr.curve_to(-360 * s, -170 * s, -300 * s, -380 * s, -120 * s, -420 * s); cr.curve_to(60 * s, -450 * s, 300 * s, -400 * s, 340 * s, -230 * s)
+    cr.curve_to(370 * s, -110 * s, 350 * s, -30 * s, 320 * s, 0); cr.close_path(); fill_ol(cr, '#8d8f96')
+    cr.move_to(-260 * s, -40 * s); cr.curve_to(-280 * s, -200 * s, -230 * s, -330 * s, -90 * s, -350 * s); cr.curve_to(80 * s, -370 * s, 250 * s, -330 * s, 270 * s, -190 * s)
+    cr.curve_to(285 * s, -100 * s, 270 * s, -50 * s, 250 * s, -40 * s); cr.close_path(); cr.set_source_rgba(*hx('#a9abb1')); cr.fill()
+    for (cx_, cy_, rr) in ((-200, -100, 30), (190, -300, 22), (230, -90, 26)):
+        ell(cr, cx_ * s, cy_ * s, rr * s, rr * 0.5 * s); cr.set_source_rgba(0, 0, 0, 0.12); cr.fill()
+    lines = [l for l in str(text).split('|') if l]
+    cr.select_font_face(CAP_FONT, cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD)
+    size = _fit_lines(cr, lines, 470 * s, 66 * s); lh = size * 1.15
+    total = sum(len(l) for l in lines); shown = int(round(total * max(0.0, min(1.0, carve)))); y0 = -200 * s - (len(lines) - 1) * lh / 2
+    spark = None
+    for i, l in enumerate(lines):
+        part = l[:max(0, shown)]; full = shown >= len(l); shown -= len(l)
+        if not part: continue
+        ext = cr.text_extents(l); lx = -ext[2] / 2; ly = y0 + i * lh + size * 0.35
+        cr.move_to(lx + 2, ly + 3); cr.text_path(part); cr.set_source_rgba(1, 1, 1, 0.35); cr.fill()
+        cr.move_to(lx, ly); cr.text_path(part); cr.set_source_rgba(*hx('#3b3d44')); cr.fill()
+        if not full: spark = (lx + cr.text_extents(part)[4], ly - size * 0.3)
+    if spark and 0 < carve < 1:
+        for j in range(8):
+            a = j * math.pi / 4 + t * 7; d = (14 + 10 * abs(math.sin(t * 13 + j))) * s
+            cr.move_to(spark[0], spark[1]); cr.line_to(spark[0] + math.cos(a) * d, spark[1] + math.sin(a) * d)
+            cr.set_source_rgba(1, 0.9, 0.5, 0.9); cr.set_line_width(4 * s); cr.stroke()
+    cr.restore()
+
+
+PROPS.update({'sandtext': sandtext, 'stone': stone})

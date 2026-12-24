@@ -1,0 +1,1101 @@
+{
+ "slug": "sand_stone",
+ "langs": [
+  "en",
+  "sk"
+ ],
+ "music": "Penumbra",
+ "cover_scene": 8,
+ "cover_u": 0.95,
+ "cover": {
+  "en": "He wrote it in sand|then in *stone*",
+  "sk": "Napísal to do piesku|potom do *kameňa*"
+ },
+ "scenes": [
+  {
+   "en": "Two friends were walking through the desert.",
+   "sk": "Dvaja priatelia kráčali púšťou.",
+   "set": "desert",
+   "actors": [
+    {
+     "type": "person",
+     "s": 0.62,
+     "hair": "short",
+     "hair_col": "#1b1b1b",
+     "top": "#2e86c1",
+     "x": [
+      [
+       0,
+       0.1
+      ],
+      [
+       1,
+       0.42
+      ]
+     ],
+     "y": 0.86,
+     "face": 1,
+     "walk": 1
+    },
+    {
+     "type": "person",
+     "s": 0.62,
+     "hair": "short",
+     "hair_col": "#7a4a1e",
+     "top": "#c0392b",
+     "x": [
+      [
+       0,
+       0.32
+      ],
+      [
+       1,
+       0.66
+      ]
+     ],
+     "y": 0.86,
+     "face": 1,
+     "walk": 1,
+     "talk": [
+      [
+       0,
+       1
+      ],
+      [
+       0.5,
+       0
+      ]
+     ]
+    }
+   ],
+   "props": [],
+   "tone": "calm, setting the scene",
+   "cam": [
+    [
+     0,
+     [
+      0.4,
+      0.7,
+      1.35
+     ]
+    ],
+    [
+     1,
+     [
+      0.52,
+      0.7,
+      1.5
+     ]
+    ]
+   ]
+  },
+  {
+   "en": "They got into an argument, and one of them slapped the other.",
+   "sk": "Pohádali sa a jeden z nich dal druhému facku.",
+   "set": "desert",
+   "actors": [
+    {
+     "type": "person",
+     "s": 0.62,
+     "hair": "short",
+     "hair_col": "#1b1b1b",
+     "top": "#2e86c1",
+     "x": 0.38,
+     "y": 0.86,
+     "face": 1,
+     "mood": "angry",
+     "talk": [
+      [
+       0,
+       1
+      ],
+      [
+       0.4,
+       0
+      ]
+     ],
+     "arms": [
+      [
+       0,
+       "talk"
+      ],
+      [
+       0.5,
+       "out"
+      ],
+      [
+       0.7,
+       "down"
+      ]
+     ]
+    },
+    {
+     "type": "person",
+     "s": 0.62,
+     "hair": "short",
+     "hair_col": "#7a4a1e",
+     "top": "#c0392b",
+     "x": [
+      [
+       0,
+       0.62
+      ],
+      [
+       0.5,
+       0.62
+      ],
+      [
+       0.58,
+       0.68
+      ]
+     ],
+     "y": 0.86,
+     "face": -1,
+     "mood": [
+      [
+       0,
+       "angry"
+      ],
+      [
+       0.55,
+       "sad"
+      ]
+     ],
+     "talk": [
+      [
+       0,
+       1
+      ],
+      [
+       0.4,
+       0
+      ]
+     ],
+     "rot": [
+      [
+       0,
+       0
+      ],
+      [
+       0.5,
+       0
+      ],
+      [
+       0.56,
+       0.14
+      ],
+      [
+       0.8,
+       0.05
+      ]
+     ],
+     "tear": [
+      [
+       0,
+       false
+      ],
+      [
+       0.6,
+       true
+      ]
+     ]
+    }
+   ],
+   "props": [],
+   "tone": "tense, then a sharp hit",
+   "cam": [
+    0.5,
+    0.68,
+    1.75
+   ]
+  },
+  {
+   "en": "The one who got slapped said nothing. He just wrote in the sand:",
+   "sk": "Ten, ktorý dostal facku, nepovedal nič. Iba napísal do piesku:",
+   "set": "desert",
+   "actors": [
+    {
+     "type": "person",
+     "s": 0.62,
+     "hair": "short",
+     "hair_col": "#7a4a1e",
+     "top": "#c0392b",
+     "x": 0.74,
+     "y": 0.86,
+     "face": -1,
+     "mood": "sad",
+     "rot": [
+      [
+       0,
+       0
+      ],
+      [
+       0.5,
+       -0.18
+      ]
+     ],
+     "arms": [
+      [
+       0,
+       "down"
+      ],
+      [
+       0.5,
+       "point"
+      ]
+     ]
+    }
+   ],
+   "props": [
+    {
+     "type": "sandtext",
+     "x": 0.42,
+     "y": 0.9,
+     "s": 0.6,
+     "text": {
+      "en": "Today my best friend|slapped me.",
+      "sk": "Dnes mi najlepší|priateľ dal facku."
+     },
+     "reveal": [
+      [
+       0,
+       0
+      ],
+      [
+       0.6,
+       0
+      ],
+      [
+       1,
+       0.08
+      ]
+     ],
+     "front": true
+    }
+   ],
+   "tone": "quiet, a little sad",
+   "cam": [
+    0.55,
+    0.76,
+    1.4
+   ]
+  },
+  {
+   "en": "Today my best friend slapped me.",
+   "sk": "Dnes mi najlepší priateľ dal facku.",
+   "set": "desert",
+   "actors": [
+    {
+     "type": "person",
+     "s": 0.62,
+     "hair": "short",
+     "hair_col": "#7a4a1e",
+     "top": "#c0392b",
+     "x": 0.88,
+     "y": 0.86,
+     "face": -1,
+     "mood": "sad",
+     "rot": -0.18,
+     "arms": "point"
+    }
+   ],
+   "props": [
+    {
+     "type": "sandtext",
+     "x": 0.5,
+     "y": 0.9,
+     "s": 0.62,
+     "text": {
+      "en": "Today my best friend|slapped me.",
+      "sk": "Dnes mi najlepší|priateľ dal facku."
+     },
+     "reveal": [
+      [
+       0,
+       0.08
+      ],
+      [
+       0.9,
+       1
+      ]
+     ],
+     "front": true
+    }
+   ],
+   "tone": "quiet, reading the words slowly",
+   "cam": [
+    0.55,
+    0.82,
+    1.5
+   ]
+  },
+  {
+   "en": "They walked on until they reached a river, and they went for a swim.",
+   "sk": "Kráčali ďalej, až prišli k rieke, a išli sa okúpať.",
+   "set": "river",
+   "set_args": {
+    "left": 0.55,
+    "right": 1.3
+   },
+   "actors": [
+    {
+     "type": "person",
+     "s": 0.62,
+     "hair": "short",
+     "hair_col": "#1b1b1b",
+     "top": "#2e86c1",
+     "x": [
+      [
+       0,
+       0.05
+      ],
+      [
+       0.7,
+       0.4
+      ]
+     ],
+     "y": 0.755,
+     "face": 1,
+     "walk": [
+      [
+       0,
+       1
+      ],
+      [
+       0.68,
+       1
+      ],
+      [
+       0.72,
+       0
+      ]
+     ]
+    },
+    {
+     "type": "person",
+     "s": 0.62,
+     "hair": "short",
+     "hair_col": "#7a4a1e",
+     "top": "#c0392b",
+     "x": [
+      [
+       0,
+       0.2
+      ],
+      [
+       0.6,
+       0.5
+      ],
+      [
+       0.9,
+       0.7
+      ]
+     ],
+     "y": [
+      [
+       0,
+       0.755
+      ],
+      [
+       0.6,
+       0.755
+      ],
+      [
+       0.9,
+       0.9
+      ]
+     ],
+     "face": 1,
+     "walk": [
+      [
+       0,
+       1
+      ],
+      [
+       0.6,
+       1
+      ],
+      [
+       0.65,
+       0
+      ]
+     ],
+     "mood": "happy"
+    }
+   ],
+   "props": [
+    {
+     "type": "water",
+     "x": 0.5,
+     "y": 0.8,
+     "front": true,
+     "left": 0.55,
+     "right": 1.3
+    }
+   ],
+   "tone": "warm, lively storyteller",
+   "cam": [
+    [
+     0,
+     [
+      0.35,
+      0.72,
+      1.4
+     ]
+    ],
+    [
+     1,
+     [
+      0.5,
+      0.74,
+      1.5
+     ]
+    ]
+   ]
+  },
+  {
+   "en": "Suddenly the current caught him, and he started to drown.",
+   "sk": "Zrazu toho, čo dostal facku, strhol prúd a začal sa topiť.",
+   "set": "river",
+   "set_args": {
+    "left": 0.55,
+    "right": 1.3
+   },
+   "actors": [
+    {
+     "type": "person",
+     "s": 0.62,
+     "hair": "short",
+     "hair_col": "#7a4a1e",
+     "top": "#c0392b",
+     "x": [
+      [
+       0,
+       0.7
+      ],
+      [
+       1,
+       0.84
+      ]
+     ],
+     "y": [
+      [
+       0,
+       0.9
+      ],
+      [
+       0.5,
+       0.96
+      ],
+      [
+       0.7,
+       0.92
+      ],
+      [
+       1,
+       0.98
+      ]
+     ],
+     "face": 1,
+     "mood": "sad",
+     "arms": "up",
+     "tear": true
+    },
+    {
+     "type": "person",
+     "s": 0.62,
+     "hair": "short",
+     "hair_col": "#1b1b1b",
+     "top": "#2e86c1",
+     "x": 0.47,
+     "y": 0.755,
+     "face": 1,
+     "mood": [
+      [
+       0,
+       "normal"
+      ],
+      [
+       0.5,
+       "sad"
+      ]
+     ],
+     "look": [
+      0.6,
+      0.4
+     ]
+    }
+   ],
+   "props": [
+    {
+     "type": "water",
+     "x": 0.5,
+     "y": 0.8,
+     "front": true,
+     "left": 0.55,
+     "right": 1.3,
+     "rip": [
+      [
+       0,
+       0.7
+      ],
+      [
+       1,
+       0.84
+      ]
+     ]
+    }
+   ],
+   "tone": "urgent, frightened",
+   "cam": [
+    0.62,
+    0.78,
+    1.5
+   ]
+  },
+  {
+   "en": "His friend jumped in and pulled him out.",
+   "sk": "Jeho priateľ skočil do vody a vytiahol ho von.",
+   "set": "river",
+   "set_args": {
+    "left": 0.55,
+    "right": 1.3
+   },
+   "actors": [
+    {
+     "type": "person",
+     "s": 0.62,
+     "hair": "short",
+     "hair_col": "#1b1b1b",
+     "top": "#2e86c1",
+     "x": [
+      [
+       0,
+       0.4
+      ],
+      [
+       0.2,
+       0.6
+      ],
+      [
+       0.35,
+       0.76
+      ],
+      [
+       0.9,
+       0.45
+      ]
+     ],
+     "y": [
+      [
+       0,
+       0.755
+      ],
+      [
+       0.2,
+       0.755
+      ],
+      [
+       0.35,
+       0.93
+      ],
+      [
+       0.7,
+       0.93
+      ],
+      [
+       0.9,
+       0.755
+      ]
+     ],
+     "face": [
+      [
+       0,
+       1
+      ],
+      [
+       0.5,
+       -1
+      ]
+     ],
+     "arms": [
+      [
+       0,
+       "out"
+      ],
+      [
+       0.3,
+       "up"
+      ],
+      [
+       0.6,
+       "out"
+      ]
+     ],
+     "walk": [
+      [
+       0,
+       1
+      ],
+      [
+       0.2,
+       0
+      ],
+      [
+       0.7,
+       1
+      ],
+      [
+       0.9,
+       0
+      ]
+     ]
+    },
+    {
+     "type": "person",
+     "s": 0.62,
+     "hair": "short",
+     "hair_col": "#7a4a1e",
+     "top": "#c0392b",
+     "x": [
+      [
+       0,
+       0.84
+      ],
+      [
+       0.35,
+       0.84
+      ],
+      [
+       0.9,
+       0.55
+      ]
+     ],
+     "y": [
+      [
+       0,
+       0.97
+      ],
+      [
+       0.35,
+       0.95
+      ],
+      [
+       0.7,
+       0.93
+      ],
+      [
+       0.9,
+       0.755
+      ]
+     ],
+     "face": -1,
+     "arms": [
+      [
+       0,
+       "up"
+      ],
+      [
+       0.6,
+       "down"
+      ]
+     ],
+     "mood": "sad"
+    }
+   ],
+   "props": [
+    {
+     "type": "water",
+     "x": 0.5,
+     "y": 0.8,
+     "front": true,
+     "left": 0.55,
+     "right": 1.3,
+     "rip": 0.8
+    }
+   ],
+   "tone": "fast, brave, relieved",
+   "cam": [
+    0.62,
+    0.76,
+    1.5
+   ]
+  },
+  {
+   "en": "When he could breathe again, he carved into a stone:",
+   "sk": "Keď sa vydýchal, vytesal do kameňa:",
+   "set": "river",
+   "set_args": {
+    "left": 0.55,
+    "right": 1.3
+   },
+   "actors": [
+    {
+     "type": "person",
+     "s": 0.62,
+     "hair": "short",
+     "hair_col": "#7a4a1e",
+     "top": "#c0392b",
+     "x": [
+      [
+       0,
+       0.12
+      ],
+      [
+       0.4,
+       0.18
+      ]
+     ],
+     "y": 0.755,
+     "face": 1,
+     "mood": "normal",
+     "rot": [
+      [
+       0,
+       -0.1
+      ],
+      [
+       0.5,
+       0.15
+      ]
+     ],
+     "arms": [
+      [
+       0,
+       "down"
+      ],
+      [
+       0.45,
+       "point"
+      ]
+     ]
+    }
+   ],
+   "props": [
+    {
+     "type": "stone",
+     "x": 0.38,
+     "y": 0.77,
+     "s": 0.55,
+     "text": {
+      "en": "Today my best friend|saved my life.",
+      "sk": "Dnes mi najlepší|priateľ zachránil život."
+     },
+     "carve": [
+      [
+       0,
+       0
+      ],
+      [
+       0.6,
+       0
+      ],
+      [
+       1,
+       0.06
+      ]
+     ]
+    },
+    {
+     "type": "water",
+     "x": 0.5,
+     "y": 0.8,
+     "front": true,
+     "left": 0.55,
+     "right": 1.3
+    }
+   ],
+   "tone": "calm, grateful",
+   "cam": [
+    0.3,
+    0.68,
+    1.8
+   ]
+  },
+  {
+   "en": "Today my best friend saved my life.",
+   "sk": "Dnes mi najlepší priateľ zachránil život.",
+   "set": "river",
+   "set_args": {
+    "left": 0.55,
+    "right": 1.3
+   },
+   "actors": [
+    {
+     "type": "person",
+     "s": 0.62,
+     "hair": "short",
+     "hair_col": "#7a4a1e",
+     "top": "#c0392b",
+     "x": 0.1,
+     "y": 0.755,
+     "face": 1,
+     "mood": "happy",
+     "rot": 0.15,
+     "arms": "point"
+    }
+   ],
+   "props": [
+    {
+     "type": "stone",
+     "x": 0.38,
+     "y": 0.77,
+     "s": 0.75,
+     "text": {
+      "en": "Today my best friend|saved my life.",
+      "sk": "Dnes mi najlepší|priateľ zachránil život."
+     },
+     "carve": [
+      [
+       0,
+       0.06
+      ],
+      [
+       0.9,
+       1
+      ]
+     ],
+     "glow": true
+    },
+    {
+     "type": "water",
+     "x": 0.5,
+     "y": 0.8,
+     "front": true,
+     "left": 0.55,
+     "right": 1.3
+    }
+   ],
+   "tone": "warm, moved",
+   "cam": [
+    0.36,
+    0.64,
+    1.9
+   ]
+  },
+  {
+   "en": "Why did you write in the sand before, and now in stone? asked his friend.",
+   "sk": "Prečo si to predtým napísal do piesku a teraz vytesal do kameňa? spýtal sa ho priateľ.",
+   "set": "river",
+   "set_args": {
+    "left": 0.55,
+    "right": 1.3
+   },
+   "actors": [
+    {
+     "type": "person",
+     "s": 0.62,
+     "hair": "short",
+     "hair_col": "#1b1b1b",
+     "top": "#2e86c1",
+     "x": 0.62,
+     "y": 0.755,
+     "face": -1,
+     "talk": [
+      [
+       0,
+       1
+      ],
+      [
+       0.75,
+       0
+      ]
+     ],
+     "arms": "talk",
+     "look": [
+      -0.5,
+      0.2
+     ]
+    },
+    {
+     "type": "person",
+     "s": 0.62,
+     "hair": "short",
+     "hair_col": "#7a4a1e",
+     "top": "#c0392b",
+     "x": 0.14,
+     "y": 0.755,
+     "face": 1
+    }
+   ],
+   "props": [
+    {
+     "type": "stone",
+     "x": 0.38,
+     "y": 0.77,
+     "s": 0.55,
+     "text": {
+      "en": "Today my best friend|saved my life.",
+      "sk": "Dnes mi najlepší|priateľ zachránil život."
+     },
+     "carve": 1
+    },
+    {
+     "type": "water",
+     "x": 0.5,
+     "y": 0.8,
+     "front": true,
+     "left": 0.55,
+     "right": 1.3
+    }
+   ],
+   "tone": "curious",
+   "cam": [
+    0.38,
+    0.68,
+    1.45
+   ]
+  },
+  {
+   "en": "He answered: When someone hurts us, we should write it in sand, where the wind can wipe it away.",
+   "sk": "Odpovedal: Keď nám niekto ublíži, máme to napísať do piesku, kde to vietor zotrie.",
+   "set": "desert",
+   "actors": [],
+   "props": [
+    {
+     "type": "sandtext",
+     "x": 0.5,
+     "y": 0.88,
+     "s": 0.9,
+     "text": {
+      "en": "Today my best friend|slapped me.",
+      "sk": "Dnes mi najlepší|priateľ dal facku."
+     },
+     "reveal": 1,
+     "erase": [
+      [
+       0,
+       0
+      ],
+      [
+       0.45,
+       0
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "front": true
+    }
+   ],
+   "tone": "slow, wise",
+   "twist": true,
+   "cam": [
+    0.5,
+    0.82,
+    1.9
+   ]
+  },
+  {
+   "en": "But when someone does something good for us, we should carve it in stone, where no wind can ever erase it.",
+   "sk": "Ale keď pre nás niekto urobí niečo dobré, máme to vytesať do kameňa, kde to už žiadny vietor nezotrie.",
+   "set": "river",
+   "set_args": {
+    "left": 0.55,
+    "right": 1.3
+   },
+   "actors": [
+    {
+     "type": "person",
+     "s": 0.62,
+     "hair": "short",
+     "hair_col": "#7a4a1e",
+     "top": "#c0392b",
+     "x": 0.14,
+     "y": 0.755,
+     "face": 1,
+     "mood": "happy",
+     "talk": [
+      [
+       0,
+       1
+      ],
+      [
+       0.9,
+       0
+      ]
+     ]
+    },
+    {
+     "type": "person",
+     "s": 0.62,
+     "hair": "short",
+     "hair_col": "#1b1b1b",
+     "top": "#2e86c1",
+     "x": 0.62,
+     "y": 0.755,
+     "face": -1,
+     "mood": "happy"
+    }
+   ],
+   "props": [
+    {
+     "type": "stone",
+     "x": 0.38,
+     "y": 0.77,
+     "s": 0.6,
+     "text": {
+      "en": "Today my best friend|saved my life.",
+      "sk": "Dnes mi najlepší|priateľ zachránil život."
+     },
+     "carve": 1,
+     "glow": true
+    },
+    {
+     "type": "water",
+     "x": 0.5,
+     "y": 0.8,
+     "front": true,
+     "left": 0.55,
+     "right": 1.3
+    }
+   ],
+   "tone": "slow, warm, thoughtful",
+   "cam": [
+    [
+     0,
+     [
+      0.38,
+      0.68,
+      1.45
+     ]
+    ],
+    [
+     1,
+     [
+      0.38,
+      0.66,
+      2.0
+     ]
+    ]
+   ]
+  }
+ ],
+ "reflection": [
+  {
+   "en": "Most of us do the opposite. We carve every insult in stone, and write every kindness in sand.",
+   "sk": "Väčšina z nás to robí naopak. Každú urážku vytesáme do kameňa a všetko dobré napíšeme len do piesku."
+  }
+ ],
+ "question": {
+  "en": "What are you still keeping in stone that belongs in the sand? Tell me in the comments.",
+  "sk": "Čo máš ešte stále vytesané v kameni, a pritom to patrí do piesku? Napíš to do komentárov."
+ },
+ "title": {
+  "en": "He wrote the slap in sand. And the rescue in stone.",
+  "sk": "Facku napísal do piesku. Záchranu vytesal do kameňa."
+ },
+ "description": {
+  "en": "An old fable about two friends, a slap in the desert and a rescue at the river. Its exact origin is unknown. About what we choose to remember.",
+  "sk": "Stará bájka o dvoch priateľoch, facke na púšti a záchrane pri rieke. Odkiaľ presne pochádza, nevie nikto. O tom, čo si zapamätáme a čo pustíme z hlavy."
+ },
+ "hashtags": {
+  "en": "#lifelessons #storytime #friendship #animation",
+  "sk": "#zivotnamudrost #pribeh #priatelstvo #slovensko"
+ },
+ "cta": {
+  "en": "Send this to the friend who once pulled you out.",
+  "sk": "Pošli to kamarátovi, ktorý ťa už raz vytiahol z kaše."
+ }
+}
