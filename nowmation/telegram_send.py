@@ -62,6 +62,14 @@ def _unused_tags_social(tags):
     return ' '.join(t + ['#fyp'])
 
 
+def qa_note(v):
+    """owner 2026-12-24: picture check (first second, frozen stretches); problems go as one warning before the video"""
+    try:
+        import qa_hook; p = qa_hook.problems(v)
+        if p: text('⚠️ Kontrola obrazu: ' + '; '.join(p))
+    except Exception as e: print('qa_hook failed', e)
+
+
 def send_video(od, slug, lang, channel):
     flag = {'en': '🇬🇧', 'sk': '🇸🇰', 'de': '🇩🇪'}[lang]
     v = os.path.join(od, f'{slug}_{lang}.mp4'); th = os.path.join(od, f'{slug}_{lang}_thumb.jpg')
@@ -73,6 +81,7 @@ def send_video(od, slug, lang, channel):
         subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', v, '-vf', 'scale=720:1280', '-crf', '27', '-c:a', 'copy', small], check=True); v = small
     title, desc, tags, q, cta = rd('title'), rd('description'), rd('hashtags'), rd('question'), rd('cta')
     credit = open('/tmp/music_credit.txt').read().strip() if os.path.exists('/tmp/music_credit.txt') else ''
+    qa_note(v)
     post('sendPhoto', {'caption': f'{flag} {channel}'}, [('photo', th)])
     post('sendVideo', {'width': 1080, 'height': 1920, 'supports_streaming': 'true'}, [('video', v), ('thumbnail', th)])
     # owner 2026-12-22: the same five tap-to-copy boxes in every bot: title / YouTube description+hashtags / YouTube tags /
@@ -102,6 +111,7 @@ def send_long(od, slug, lang, channel):
     flag = {'en': '🇬🇧', 'sk': '🇸🇰', 'de': '🇩🇪'}[lang]
     rd = lambda k: open(os.path.join(od, f'{slug}_{lang}_{k}.txt'), encoding='utf-8').read().strip()
     v = shrink(os.path.join(od, f'{slug}_{lang}.mp4'))
+    qa_note(v)
     post('sendPhoto', {'caption': f'{flag} {channel} – DLHÉ VIDEO (miniatúra na YouTube)'}, [('photo', os.path.join(od, f'{slug}_{lang}_thumb.jpg'))])
     post('sendVideo', {'width': 1280, 'height': 720, 'supports_streaming': 'true'}, [('video', v)])
     credit = open('/tmp/music_credit.txt').read().strip() if os.path.exists('/tmp/music_credit.txt') else ''
