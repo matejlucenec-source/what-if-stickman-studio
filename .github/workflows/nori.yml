@@ -56,7 +56,7 @@ jobs:
           print(topics.pick('nori', left, L))
           PY
           )
-            if [ -z "$S" ] && [ -n "$TELEGRAM_BOT_TOKEN" ]; then
+            if [ -z "$S" ] && [ "$KIND" = long ] && [ -n "$TELEGRAM_BOT_TOKEN" ]; then
               [ "$KIND" = "long" ] && W="dlhá" || W="krátka"
               curl -s "https://api.telegram.org/bot$TELEGRAM_BOT_TOKEN/sendMessage" --data-urlencode chat_id="$TELEGRAM_CHAT_ID" --data-urlencode text="⏸ Nori: v zásobníku nie je žiadna nepoužitá $W epizóda. Napíš Claudovi: doplň Nori." >/dev/null || true
             fi

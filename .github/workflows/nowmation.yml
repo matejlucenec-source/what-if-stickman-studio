@@ -33,7 +33,7 @@ jobs:
         run: |
           TODAY=$(TZ=Europe/Zurich date +%F)
           MADE=$(git fetch -q --depth=80 origin main 2>/dev/null; git log origin/main --since="$TODAY 00:00 +0100" --grep="nowMation:" --grep="what-if:" --format=%h | head -1)
-          if [ "${{ github.event_name }}" = "schedule" ] && { [ -n "$MADE" ] || [ "$(python3 nowmation/plan.py due story_short)" != "yes" ]; }; then echo "run=no" >> "$GITHUB_OUTPUT"; echo "not planned today or already made ($MADE)"; else echo "run=yes" >> "$GITHUB_OUTPUT"; fi
+          if [ "${{ github.event_name }}" = "schedule" ] && { [ -n "$MADE" ] || [ "$(python3 nowmation/plan.py due story_short)" != "yes" ] || [ "$(python3 nowmation/plan.py lang story_short)" != "en" ]; }; then echo "run=no" >> "$GITHUB_OUTPUT"; echo "not planned today or already made ($MADE)"; else echo "run=yes" >> "$GITHUB_OUTPUT"; fi
   make:
     needs: gate
     if: needs.gate.outputs.run == 'yes'
@@ -90,7 +90,7 @@ jobs:
           # owner 2026-12-21: never the old 'story' engine (two figures that do nothing); Kennwerte parables and what-if alternate
           mode = 'whatif' if left and (day % 2 == 0 or not pleft) else ('parable' if pleft else ('whatif' if left else 'story'))
           if manual and pleft: mode = 'parable'
-          if mode == 'story' and not manual: raise SystemExit('kbank is empty: no unused parable')
+          if mode == 'story' and not manual: mode = 'none'; print('no Short that belongs to a finished long video')
           with open(os.environ['GITHUB_ENV'], 'a') as f:
               f.write(f'MODE={mode}\n')
               if mode == 'whatif': f.write(f'WFILE={left[0]}\n')

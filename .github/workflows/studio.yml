@@ -1,0 +1,62 @@
+name: Studio - Get New Infos (collage) + Príbehobox (shadow theatre)
+# owner 2026-12-24: long first, its 3 Shorts only after it was sent; a long that fails qc.py is never made. Days: nowmation/plan.py
+on:
+  schedule:
+    - cron: "37 3 * * *"
+    - cron: "37 5 * * *"
+    - cron: "37 7 * * *"
+    - cron: "37 10 * * *"
+  workflow_dispatch:
+    inputs:
+      file: {description: "item, e.g. collage/million.json (empty = what is due today)", required: false, default: ""}
+      send: {description: "yes = send to Telegram and mark done", required: false, default: "yes"}
+permissions: {contents: write}
+concurrency: studio
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    env:
+      GOOGLE_TTS_KEY: ${{ secrets.GOOGLE_TTS_KEY }}
+      GVOICE_EN: en-US-Chirp3-HD-Achird
+      GVOICE_SK: sk-SK-Chirp3-HD-Enceladus
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      FILE: ${{ inputs.file }}
+      SEND: ${{ inputs.send || 'yes' }}
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+    defaults: {run: {working-directory: nowmation}}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pick (plan + order + quality gate)
+        run: |
+          git fetch -q origin main && git reset -q --hard origin/main
+          if [ -n "$FILE" ]; then python3 qc.py "$FILE"; L=$(python3 -c "import json,sys;f=sys.argv[1];d=json.load(open(f));print(f.split('/')[0],f,'16x9' if d['kind']=='long' else '9x16',d['kind'],d['only'],d['slug'])" "$FILE")
+          else L=$(python3 studio_pick.py); fi
+          echo "today: ${L:-nothing}"; read -r ENG F FMT KIND LG SLUG <<< "$L" || true
+          for v in ENG F FMT KIND LG SLUG; do echo "$v=${!v}" >> $GITHUB_ENV; done
+      - uses: actions/setup-python@v5
+        if: env.F != ''
+        with: {python-version: "3.12"}
+      - uses: actions/cache@v4
+        if: env.F != ''
+        with: {path: "~/.cache/huggingface", key: whisper-small-v1}
+      - name: Make
+        if: env.F != ''
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-montserrat libcairo2 >/dev/null
+          pip install -q cairocffi numpy scipy edge-tts faster-whisper pillow opencv-python-headless "rembg[cpu]"
+          python3 "$ENG/$ENG.py" "$F" out --lang "$LG" --fmt "$FMT"; ls -la out
+      - name: Send, then mark as sent
+        if: env.F != '' && env.SEND == 'yes'
+        run: |
+          [ "$KIND" = long ] && A=--long || A=""
+          python3 telegram_send.py $A out "$SLUG" "Get New Infos" "Príbehobox"
+          git config user.name nowmation-bot && git config user.email bot@users.noreply.github.com
+          for i in 1 2 3; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            echo "$(TZ=Europe/Zurich date +%F) $SLUG $ENG-$KIND" >> studio_done.txt; git add studio_done.txt; git commit -qm "studio: $SLUG sent"; git push -q origin HEAD:main && break; sleep 5
+          done
+      - name: Telegram alert on failure
+        if: failure()
+        run: python3 telegram_send.py --text "❌ Get New Infos / Príbehobox ($SLUG) zlyhalo - $RUN_URL" || true

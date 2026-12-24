@@ -442,7 +442,7 @@
    "hold": 0.3
   },
   {
-   "say": "So what do you take? The million, or the bread?",
+   "say": "So what do you take? The million, or the bread? One of them is a trap. The full week is in the long video.",
    "bg": [
     "navy",
     "yellow",
@@ -497,6 +497,15 @@
      "style": "red",
      "rot": -5,
      "at": "@bread"
+    },
+    {
+     "t": "FULL VIDEO",
+     "x": 0.5,
+     "y": 0.86,
+     "size": 0.045,
+     "style": "white",
+     "rot": -2,
+     "at": "@full"
     }
    ],
    "hold": 0.9
@@ -505,8 +514,66 @@
  "post": {
   "en": {
    "title": "€1,000,000 or a loaf of bread?",
-   "description": "",
-   "hashtags": "#whatif"
+   "description": "Everyone on Earth just got one million euros. By evening, one loaf of bread costs five thousand. A hypothetical story, not financial advice.",
+   "hashtags": "#whatif #money #thoughtexperiment #economics",
+   "question": "A or B: the million or the bread?"
   }
+ },
+ "kind": "short",
+ "angle": "choice",
+ "thumb": {
+  "say": "By evening, a loaf of bread costs five thousand.",
+  "bg": [
+   "yellow",
+   "red",
+   "bottom"
+  ],
+  "items": [
+   {
+    "img": "bread",
+    "x": 0.5,
+    "y": 0.38,
+    "h": 0.27,
+    "rot": -8,
+    "at": 0.15,
+    "bw": false,
+    "burst": "red"
+   }
+  ],
+  "labels": [
+   {
+    "t": "19:00",
+    "x": 0.3,
+    "y": 0.12,
+    "size": 0.08,
+    "style": "black",
+    "rot": 4,
+    "at": 0
+   },
+   {
+    "t": "€{}",
+    "from": 2,
+    "to": 5000,
+    "dur": 0.8,
+    "x": 0.5,
+    "y": 0.62,
+    "size": 0.1,
+    "style": "white",
+    "rot": -5,
+    "at": "@costs"
+   }
+  ],
+  "marks": [
+   {
+    "type": "under",
+    "x": 0.2,
+    "y": 0.69,
+    "x2": 0.82,
+    "y2": 0.675,
+    "at": "@thousand",
+    "col": "ink"
+   }
+  ],
+  "hold": 0.2
  }
 }

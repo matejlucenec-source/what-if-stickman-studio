@@ -60,7 +60,7 @@ jobs:
           else
             if [ "${{ github.event_name }}" = "schedule" ]; then
               TODAY=$(TZ=Europe/Zurich date +%F); BRAND=""
-              DUE=$(python3 plan.py today | tr ' ' '\n' | sed -n -e '/^story_long$/s/_long//p' -e '/^gni_long$/s/_long//p' | tr '\n' ' ')
+              DUE=$([ "$(python3 plan.py due story_long)" = yes ] && [ "$(python3 plan.py lang story_long)" = en ] && echo story || true)      # nowMation only; the rest is studio.yml
               for b in $DUE; do
                 if [ -z "$(git fetch -q --depth=80 origin main 2>/dev/null; git log origin/main --since="$TODAY 00:00 +0100" --grep="^long $b:" --format=%h | head -1)" ]; then BRAND=$b; break; fi
               done

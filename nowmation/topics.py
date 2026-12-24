@@ -102,9 +102,10 @@ def pick(bank, slugs, lang=None):
     """next Short: first the one that belongs to the newest long video, never one that repeats a made topic (owner 2026-12-24)"""
     raw = _raw(); order = []; slugs = [s for s in slugs if not lang or allowed(raw.get((bank, s), {}), lang)]
     for f in ('ldone.txt', '../nori/done.txt'):
-        p = os.path.join(HERE, f); order += open(p).read().split()[-4:] if os.path.exists(p) else []
+        p = os.path.join(HERE, f); order += open(p).read().split()[-6:] if os.path.exists(p) else []
     slugs = sorted(slugs, key=lambda s: 0 if raw.get((bank, s), {}).get('pair') in order and raw.get((bank, s), {}).get('pair') else 1)
     for s in slugs:
+        if raw.get((bank, s), {}).get('pair') not in order and not (bank == 'nori' and raw.get((bank, s), {}).get('long')): continue      # owner 2026-12-24: a Short only after its long video
         r = repeats(bank, s)
         if not r: return s
         print(f'skip {bank}/{s}: repeats {r}', file=sys.stderr)

@@ -33,11 +33,10 @@ jobs:
             else echo "ok: $1"; fi
           }
           for K in $(python3 nowmation/plan.py today); do case $K in      # the weekly plan (nowmation/plan.py)
-            story_short) check nowmation.yml '^(what-if|nowMation):' "nowMation/Príbehobox Short" ;;
-            story_long)  check long.yml '^long story:' "nowMation/Príbehobox dlhé" "-f inputs[brand]=story" ;;
-            gni_short)   check gni.yml '^GNI:' "Get New Infos Short" ;;
-            gni_long)    check long.yml '^long gni:' "Get New Infos dlhé" "-f inputs[brand]=gni" ;;
-            nori_short)  check nori.yml '^nori short:' "Nori Short" "-f inputs[kind]=short" ;;
+            story_short|story_long|gni_short|gni_long)
+              [ "$(cd nowmation && python3 studio_pick.py)" ] && check studio.yml '^studio: today' "Get New Infos / Príbehobox"
+              true; [ "$K" = story_long ] && [ "$(python3 nowmation/plan.py lang story_long)" = en ] && check long.yml '^long story:' "nowMation dlhé" "-f inputs[brand]=story" ;;
+            nori_short)  true ;;      # nori.yml makes it by itself when the long video is out
             nori_long)   check nori.yml '^nori long:' "Nori dlhé" "-f inputs[kind]=long" ;;
           esac; done
           if [ -n "$started" ] && [ -n "$TELEGRAM_BOT_TOKEN" ]; then

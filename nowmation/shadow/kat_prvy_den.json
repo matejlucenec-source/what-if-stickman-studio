@@ -461,7 +461,68 @@
  ],
  "post": {
   "sk": {
-   "title": "Tvoj prvý deň ako kat"
+   "title": "Tvoj prvý deň ako kat",
+   "description": "Cez deň sa ho všetci boja, v noci k nemu chodia po pomoc. Hypotetický príbeh podľa skutočného života katov v 17. storočí.",
+   "question": "Podal by si katovi ruku?",
+   "hashtags": "#história #stredovek #kat #príbeh"
   }
+ },
+ "kind": "short",
+ "angle": "shock",
+ "pair": "kat",
+ "thumb": {
+  "say": "Od dnes si kat. A nikto sa ťa už nedotkne.",
+  "set": "gate",
+  "cam": [
+   0.5,
+   0.55,
+   1,
+   1
+  ],
+  "puppets": [
+   {
+    "kind": "kat",
+    "x": 0.42,
+    "s": 0.43,
+    "face": -1,
+    "arm": [
+     0.35,
+     0.5
+    ],
+    "hold": "sword",
+    "sword": -0.05
+   },
+   {
+    "kind": "zena",
+    "x": 1.15,
+    "from": 0.72,
+    "s": 0.34,
+    "face": 1,
+    "at": "@nikto",
+    "dur": 1.6,
+    "arm": [
+     0.9,
+     1.0
+    ]
+   },
+   {
+    "kind": "chlapec",
+    "x": 1.25,
+    "from": 0.88,
+    "s": 0.24,
+    "face": 1,
+    "at": "@nikto",
+    "dur": 1.5,
+    "arm": [
+     1.4,
+     0.2
+    ]
+   }
+  ],
+  "hold": 0.2,
+  "words": [
+   "Nikto sa ťa",
+   "*nedotkne*"
+  ]
  }
 }

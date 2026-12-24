@@ -1,9 +1,6 @@
 name: Get New Infos + Naučíme sa (Friday Short, EN + SK)
 on:
-  schedule:
-    # Day: nowmation/plan.py (owner 2026-12-24: long on Thursday, its Short on Friday). Early tries: GitHub starts crons 5-7 h late.
-    - cron: "17 4 * * *"
-    - cron: "17 7 * * *"
+  # owner 2026-12-24: Get New Infos is made by studio.yml (paper collage); this old engine runs only by hand
   workflow_dispatch:
     inputs:
       script:

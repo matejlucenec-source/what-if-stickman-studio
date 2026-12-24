@@ -233,8 +233,27 @@ def render(it, out, lang, fmt, photos, preview=False, stills=None):
     return T, total
 
 
+def texts(it, out, lang, T, long_):
+    """title / description (+ chapters and sources) / hashtags / question for telegram_send.py"""
+    p = it.get('post', {}).get(lang, {}); d = p.get('description', '').strip()
+    if long_:
+        ch = [(a, sc['chapter']) for (a, _, _), sc in zip(T, it['scenes']) if sc.get('chapter')]
+        if ch: ch[0] = (0, ch[0][1]); d += '\n\n' + '\n'.join(f'{int(a) // 60}:{int(a) % 60:02d} {n}' for a, n in ch)
+        if it.get('sources'): d += '\n\n' + ('Zdroje:' if lang == 'sk' else 'Sources:') + '\n' + '\n'.join(it['sources'])
+    for k, v in dict(p, description=d).items(): open(os.path.join(out, f"{it['slug']}_{lang}_{k}.txt"), 'w', encoding='utf-8').write(v)
+
+
+def thumbnail(it, out, lang, W, H, photos):
+    """the thumbnail is a picture of the video's own world: item key "thumb" = one scene without captions"""
+    sc = it.get('thumb') or max(it['scenes'], key=lambda s: len(s.get('items', [])) + len(s.get('labels', []))); one = {'scenes': [json.loads(json.dumps(sc))]}
+    for q in one['scenes'][0].get('items', []) + one['scenes'][0].get('labels', []) + one['scenes'][0].get('marks', []): q['at'] = 0; q.pop('idle', None)
+    f = draw(one, sprites(one, W, H, photos), 0, 8.0, 8.0, W, H, [], [background(W, H, sc.get('bg', ['yellow', 'red']), 5)], [], 5); size = (1280, 720) if W > H else (1080, 1920)
+    Image.fromarray(f).resize(size, Image.LANCZOS).save(os.path.join(out, f"{it['slug']}_{lang}_thumb.jpg"), quality=93)
+
+
 if __name__ == '__main__':
     ap = argparse.ArgumentParser(); ap.add_argument('item'); ap.add_argument('out'); ap.add_argument('--lang', default='en'); ap.add_argument('--fmt', default='16x9'); ap.add_argument('--preview', action='store_true'); ap.add_argument('--stills', default=''); a = ap.parse_args()
     it = json.load(open(a.item, encoding='utf-8')); os.makedirs(a.out, exist_ok=True); d = os.path.join(HERE, 'photos'); ph = {q['img']: os.path.join(d, q['img'] + '.jpg') for sc in it['scenes'] for q in sc.get('items', [])}
-    T, total = render(it, a.out, a.lang, a.fmt, ph, a.preview, [float(x) for x in a.stills.split(',') if x])
-    for k, v in it.get('post', {}).get(a.lang, {}).items(): open(os.path.join(a.out, f"{it['slug']}_{a.lang}_{k}.txt"), 'w', encoding='utf-8').write(v)
+    if it.get('thumb'): ph.update({q['img']: os.path.join(d, q['img'] + '.jpg') for q in it['thumb'].get('items', [])})
+    T, total = render(it, a.out, a.lang, a.fmt, ph, a.preview, [float(x) for x in a.stills.split(',') if x]); W_, H_ = (1920, 1080) if a.fmt == '16x9' else (1080, 1920)
+    thumbnail(it, a.out, a.lang, W_, H_, ph); texts(it, a.out, a.lang, T, a.fmt == '16x9')

@@ -9,7 +9,7 @@ import argparse, json, math, os, random, sys
 import cairocffi as cairo, cv2, numpy as np
 from PIL import Image, ImageDraw, ImageFont
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE); sys.path[:0] = [ROOT, os.path.join(ROOT, 'collage')]
-from collage import at_time, blend, finish, paper, phrases, produce, SFPS
+from collage import at_time, blend, paper, phrases, produce, texts
 PI = math.pi
 DARK = (20, 7, 9)
 MOOD = {'dusk': ((255, 190, 84), (150, 50, 16)), 'night': ((150, 190, 235), (18, 30, 66)), 'fire': ((255, 176, 70), (96, 24, 12)), 'holy': ((255, 224, 160), (72, 40, 84))}
@@ -91,8 +91,9 @@ def L_town(y, seed, wmin, wmax, hmin, hmax, win, tower=None):
 def L_ground(y):
     def f(c, W, H): c.move_to(-W, H * 1.2); c.line_to(-W, y * H); [c.line_to(x, y * H + math.sin(x * .011) * H * .006 + math.sin(x * .031) * H * .002) for x in range(-W // 8, W + W // 8, 10)]; c.line_to(2 * W, H * 1.2); c.close_path(); c.fill()
     return f
-def L_arches(n, y, col=False):
+def L_arches(n_, y, col=False):
     def f(c, W, H):
+        n = n_ if H > W else n_ * 2 + 1
         c.rectangle(-W, -H, 3 * W, H * (1 + y)); c.fill(); c.set_operator(cairo.OPERATOR_CLEAR); w = W / n
         for i in range(n): X = i * w; c.move_to(X + w * .16, y * H); c.line_to(X + w * .16, H * .34); c.curve_to(X + w * .16, H * .22, X + w * .42, H * .17, X + w / 2, H * .13); c.curve_to(X + w * .58, H * .17, X + w * .84, H * .22, X + w * .84, H * .34); c.line_to(X + w * .84, y * H); c.close_path(); c.fill()
         c.set_operator(cairo.OPERATOR_OVER)
@@ -144,9 +145,10 @@ def build_set(name, W, H, seed):
     bg = np.clip(paper(W, H, (0, 0, 0), seed, 1).astype(np.float32) * 0 + np.array(lo, np.float32) * (1 - rad) + np.array(hi, np.float32) * rad + (paper(W, H, (128, 128, 128), seed, 9).astype(np.float32) - 128), 0, 255).astype(np.uint8)
     if name == 'church':                                        # stained glass
         r = random.Random(2)
-        for i in range(2):
+        nw = 2 if H > W else 5
+        for i in range(nw):
             for j in range(9):
-                for k in range(4): c = r.choice([(214, 60, 44), (60, 110, 200), (240, 180, 60), (90, 160, 110)]); x0, y0 = int((i * .5 + .08 + k * .085) * W), int((.13 + j * .055) * H); roi = bg[y0:y0 + int(.055 * H), x0:x0 + int(.085 * W)]; roi[:] = (roi * .45 + np.array(c) * .55 * np.clip(rad[y0:y0 + roi.shape[0], x0:x0 + roi.shape[1]] + .35, 0, 1)).astype(np.uint8)
+                for k in range(4): c = r.choice([(214, 60, 44), (60, 110, 200), (240, 180, 60), (90, 160, 110)]); x0, y0 = int((i + .16 + k * .17) / nw * W), int((.13 + j * .055) * H); roi = bg[y0:y0 + int(.055 * H), x0:x0 + int(.17 / nw * W) + 1]; roi[:] = (roi * .45 + np.array(c) * .55 * np.clip(rad[y0:y0 + roi.shape[0], x0:x0 + roi.shape[1]] + .35, 0, 1)).astype(np.uint8)
     out = [(bg, 0.0)]; lo_ = np.array(DARK, np.float32); mid = np.array(hi, np.float32) * .45 + np.array(lo, np.float32) * .55
     def add(shade, f, depth):
         s, c = surf(W, H); c.set_source_rgb(0, 0, 0); f(c, W, H); m = arr(s)[..., 3]; col = mid * (1 - shade) + lo_ * shade; tex = np.clip(paper(W, H, tuple(col), seed + int(shade * 99), 4), 0, 255); out.append((np.dstack([tex, m]), depth))
@@ -216,10 +218,24 @@ def render(it, out, lang, fmt, preview=False, stills=None):
         k = min(1, lt / .22) if i else min(1, .55 + lt / .3); k = min(k, max(0, (total - tt) / .25)); return cv2.convertScaleAbs(f, alpha=k) if k < 1 else f      # the lantern dims between the pictures
     if stills:
         for s in stills: Image.fromarray(frame(s)).save(os.path.join(out, f'still_{s:05.1f}.jpg'), quality=88)
-        return
-    produce(it, pcms, hits, total, frame, W, H, out, lang, seed, tmp)
+        return T
+    produce(it, pcms, hits, total, frame, W, H, out, lang, seed, tmp); return T
+
+
+def thumbnail(it, out, lang, W, H):
+    """own world, own letters: item key "thumb" = one scene + "words": ["bielo", "*červeno*"]"""
+    sc = json.loads(json.dumps(it.get('thumb') or it['scenes'][0]))
+    for p in sc.get('puppets', []): p.pop('from', None); p['at'] = -9; p['arm'] = p.get('arm2', p.get('arm', [.3, .5]))
+    if sc.get('red'): sc['red']['at'] = -9
+    f = Image.fromarray(draw(sc, build_set(sc['set'], W, H, 7), 6.0, 6.0, W, H, [], [], 6.0)); d = ImageDraw.Draw(f); tall = H > W; ws = sc.get('words') or []; y = H * (.07 if tall else .1)
+    for w in ws:
+        hot = w.startswith('*'); w = w.strip('*'); z = int(H * (.11 if tall else .24))
+        while z > 30 and ImageFont.truetype(os.path.join(ROOT, 'fonts', 'CrimsonText-Bold.ttf'), z).getlength(w) > W * (.88 if tall else .52): z -= 4
+        d.text((W / 2 if tall else W * .045, y), w, font=ImageFont.truetype(os.path.join(ROOT, 'fonts', 'CrimsonText-Bold.ttf'), z), fill=(238, 44, 30) if hot else (255, 240, 208), anchor='ma' if tall else 'la', stroke_width=max(4, z // 18), stroke_fill=(18, 5, 7)); y += z * 1.02
+    f.resize((1280, 720) if not tall else (1080, 1920), Image.LANCZOS).save(os.path.join(out, f"{it['slug']}_{lang}_thumb.jpg"), quality=93)
 
 
 if __name__ == '__main__':
     ap = argparse.ArgumentParser(); ap.add_argument('item'); ap.add_argument('out'); ap.add_argument('--lang', default='sk'); ap.add_argument('--fmt', default='9x16'); ap.add_argument('--preview', action='store_true'); ap.add_argument('--stills', default=''); a = ap.parse_args(); it = json.load(open(a.item, encoding='utf-8')); os.makedirs(a.out, exist_ok=True)
-    render(it, a.out, a.lang, a.fmt, a.preview, [float(x) for x in a.stills.split(',') if x])
+    T = render(it, a.out, a.lang, a.fmt, a.preview, [float(x) for x in a.stills.split(',') if x])
+    W_, H_ = (1920, 1080) if a.fmt == '16x9' else (1080, 1920); thumbnail(it, a.out, a.lang, W_, H_); texts(it, a.out, a.lang, T, a.fmt == '16x9')
