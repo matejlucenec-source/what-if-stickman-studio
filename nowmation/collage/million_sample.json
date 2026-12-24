@@ -1,0 +1,663 @@
+{
+ "slug": "million_sample",
+ "mood": "tension",
+ "scenes": [
+  {
+   "say": "Seven a.m. Your phone buzzes.",
+   "bg": [
+    "cream",
+    "red",
+    "right"
+   ],
+   "items": [
+    {
+     "img": "clock",
+     "x": 0.27,
+     "y": 0.5,
+     "h": 0.72,
+     "rot": -6,
+     "at": 0,
+     "idle": "shake"
+    },
+    {
+     "img": "phone",
+     "x": 0.74,
+     "y": 0.56,
+     "h": 0.95,
+     "rot": 5,
+     "in": "up",
+     "at": "@phone"
+    }
+   ],
+   "labels": [
+    {
+     "t": "7:00 AM",
+     "x": 0.29,
+     "y": 0.14,
+     "size": 0.11,
+     "style": "white",
+     "rot": 3,
+     "at": "@seven"
+    }
+   ]
+  },
+  {
+   "say": "Plus one million euros.",
+   "bg": [
+    "yellow",
+    "navy",
+    "right"
+   ],
+   "items": [
+    {
+     "img": "phone",
+     "x": 0.75,
+     "y": 0.56,
+     "h": 0.95,
+     "rot": -4,
+     "in": "up",
+     "at": 0
+    },
+    {
+     "img": "coins",
+     "x": 0.12,
+     "y": 0.74,
+     "h": 0.36,
+     "rot": 0,
+     "in": "drop",
+     "at": "@million",
+     "n": 5,
+     "dx": 0.1,
+     "gap": 0.12,
+     "bw": false
+    }
+   ],
+   "labels": [
+    {
+     "t": "+ €{}",
+     "from": 0,
+     "to": 1000000,
+     "dur": 1.1,
+     "x": 0.36,
+     "y": 0.33,
+     "size": 0.13,
+     "style": "white",
+     "rot": -3,
+     "at": "@plus"
+    }
+   ],
+   "marks": [
+    {
+     "type": "arrow",
+     "x": 0.5,
+     "y": 0.47,
+     "x2": 0.64,
+     "y2": 0.55,
+     "at": "@euros",
+     "col": "red"
+    }
+   ],
+   "hold": 0.35
+  },
+  {
+   "say": "You quit your job before breakfast.",
+   "bg": [
+    "cream",
+    "teal",
+    "left"
+   ],
+   "items": [
+    {
+     "img": "phone",
+     "x": 0.26,
+     "y": 0.56,
+     "h": 0.95,
+     "rot": 4,
+     "in": "left",
+     "at": 0
+    },
+    {
+     "img": "car",
+     "x": 0.71,
+     "y": 0.7,
+     "h": 0.36,
+     "in": "right",
+     "at": "@before",
+     "bw": false
+    }
+   ],
+   "labels": [
+    {
+     "t": "I QUIT.",
+     "x": 0.265,
+     "y": 0.45,
+     "size": 0.1,
+     "style": "red",
+     "rot": -8,
+     "at": "@quit"
+    },
+    {
+     "t": "Sorry, boss.",
+     "x": 0.7,
+     "y": 0.26,
+     "size": 0.085,
+     "style": "type",
+     "rot": 3,
+     "at": "@job"
+    }
+   ]
+  },
+  {
+   "say": "But your neighbour got the same message.",
+   "bg": [
+    "pink",
+    "ink",
+    "right"
+   ],
+   "items": [
+    {
+     "img": "phone",
+     "x": 0.2,
+     "y": 0.6,
+     "h": 0.72,
+     "rot": -6,
+     "in": "up",
+     "at": 0
+    },
+    {
+     "img": "phone",
+     "x": 0.5,
+     "y": 0.6,
+     "h": 0.72,
+     "rot": 3,
+     "in": "up",
+     "at": "@neighbour"
+    },
+    {
+     "img": "phone",
+     "x": 0.8,
+     "y": 0.6,
+     "h": 0.72,
+     "rot": 8,
+     "in": "up",
+     "at": "@same"
+    }
+   ],
+   "labels": [
+    {
+     "t": "YOU",
+     "x": 0.2,
+     "y": 0.15,
+     "size": 0.08,
+     "style": "yellow",
+     "rot": -3,
+     "at": 0.1
+    },
+    {
+     "t": "NEIGHBOUR",
+     "x": 0.5,
+     "y": 0.15,
+     "size": 0.075,
+     "style": "white",
+     "rot": 2,
+     "at": "@neighbour"
+    },
+    {
+     "t": "HIS DOG WALKER",
+     "x": 0.8,
+     "y": 0.16,
+     "size": 0.055,
+     "style": "red",
+     "rot": -3,
+     "at": "@same"
+    },
+    {
+     "t": "+1M",
+     "x": 0.2,
+     "y": 0.5,
+     "size": 0.075,
+     "style": "yellow",
+     "rot": -6,
+     "at": 0.25
+    },
+    {
+     "t": "+1M",
+     "x": 0.5,
+     "y": 0.5,
+     "size": 0.075,
+     "style": "yellow",
+     "rot": 3,
+     "at": "@got"
+    },
+    {
+     "t": "+1M",
+     "x": 0.8,
+     "y": 0.5,
+     "size": 0.075,
+     "style": "yellow",
+     "rot": 8,
+     "at": "@message"
+    }
+   ]
+  },
+  {
+   "say": "So did every single person on Earth.",
+   "bg": [
+    "ink",
+    "navy",
+    "left"
+   ],
+   "items": [
+    {
+     "img": "earth",
+     "x": 0.7,
+     "y": 0.55,
+     "h": 1.0,
+     "in": "right",
+     "at": 0,
+     "bw": false
+    }
+   ],
+   "labels": [
+    {
+     "t": "{} people",
+     "from": 1,
+     "to": 8300000000,
+     "dur": 1.6,
+     "x": 0.27,
+     "y": 0.3,
+     "size": 0.07,
+     "style": "white",
+     "rot": -2,
+     "at": "@every"
+    },
+    {
+     "t": "× €1,000,000",
+     "x": 0.27,
+     "y": 0.52,
+     "size": 0.095,
+     "style": "yellow",
+     "rot": 2,
+     "at": "@earth"
+    }
+   ],
+   "hold": 0.3
+  },
+  {
+   "say": "That is more than fifty times all the money that exists today.",
+   "bg": [
+    "red",
+    "cream",
+    "bottom"
+   ],
+   "items": [
+    {
+     "img": "coins",
+     "x": 0.12,
+     "y": 0.67,
+     "h": 0.3,
+     "in": "drop",
+     "at": 0,
+     "bw": false
+    },
+    {
+     "img": "coins",
+     "x": 0.36,
+     "y": 0.62,
+     "h": 0.42,
+     "in": "drop",
+     "at": "@fifty",
+     "n": 14,
+     "spread": 0.62,
+     "spready": 0.42,
+     "gap": 0.07,
+     "bw": false
+    }
+   ],
+   "labels": [
+    {
+     "t": "ALL MONEY TODAY",
+     "x": 0.16,
+     "y": 0.36,
+     "size": 0.042,
+     "style": "white",
+     "rot": -3,
+     "at": 0.3
+    },
+    {
+     "t": "50 × MORE",
+     "x": 0.62,
+     "y": 0.2,
+     "size": 0.15,
+     "style": "black",
+     "rot": -3,
+     "at": "@fifty"
+    }
+   ],
+   "hold": 0.25
+  },
+  {
+   "say": "Eight o'clock. You want a coffee to celebrate.",
+   "bg": [
+    "teal",
+    "cream",
+    "right"
+   ],
+   "items": [
+    {
+     "img": "coffee",
+     "x": 0.68,
+     "y": 0.52,
+     "h": 0.62,
+     "rot": 8,
+     "at": 0.35
+    }
+   ],
+   "labels": [
+    {
+     "t": "8:00 AM",
+     "x": 0.24,
+     "y": 0.2,
+     "size": 0.11,
+     "style": "white",
+     "rot": -3,
+     "at": 0
+    },
+    {
+     "t": "Treat yourself.",
+     "x": 0.25,
+     "y": 0.46,
+     "size": 0.075,
+     "style": "type",
+     "rot": 3,
+     "at": "@celebrate"
+    }
+   ]
+  },
+  {
+   "say": "The café is closed. Nobody came to work. Would you?",
+   "bg": [
+    "teal",
+    "ink",
+    "right"
+   ],
+   "items": [
+    {
+     "img": "coffee",
+     "x": 0.68,
+     "y": 0.52,
+     "h": 0.62,
+     "rot": 8,
+     "at": -1
+    }
+   ],
+   "labels": [
+    {
+     "t": "CLOSED",
+     "x": 0.68,
+     "y": 0.5,
+     "size": 0.15,
+     "style": "red",
+     "rot": -9,
+     "at": "@closed"
+    },
+    {
+     "t": "Gone. Got a million.",
+     "x": 0.26,
+     "y": 0.4,
+     "size": 0.075,
+     "style": "type",
+     "rot": 3,
+     "at": "@nobody"
+    },
+    {
+     "t": "WOULD YOU?",
+     "x": 0.26,
+     "y": 0.66,
+     "size": 0.085,
+     "style": "yellow",
+     "rot": -2,
+     "at": "@would"
+    }
+   ],
+   "marks": [
+    {
+     "type": "cross",
+     "x": 0.68,
+     "y": 0.52,
+     "r": 0.24,
+     "at": "@closed",
+     "col": "red"
+    }
+   ],
+   "hold": 0.3
+  },
+  {
+   "say": "By noon, the shelves are empty.",
+   "bg": [
+    "cream",
+    "navy",
+    "bottom"
+   ],
+   "items": [
+    {
+     "img": "shelf",
+     "x": 0.58,
+     "y": 0.45,
+     "h": 0.74,
+     "rot": 3,
+     "in": "right",
+     "at": 0,
+     "bw": "print"
+    }
+   ],
+   "labels": [
+    {
+     "t": "12:00",
+     "x": 0.17,
+     "y": 0.2,
+     "size": 0.13,
+     "style": "black",
+     "rot": -4,
+     "at": "@noon"
+    }
+   ],
+   "marks": [
+    {
+     "type": "circle",
+     "x": 0.6,
+     "y": 0.42,
+     "r": 0.24,
+     "at": "@empty",
+     "col": "yellow"
+    }
+   ]
+  },
+  {
+   "say": "By evening, someone sells you his last loaf of bread. For five thousand euros.",
+   "bg": [
+    "yellow",
+    "red",
+    "left"
+   ],
+   "items": [
+    {
+     "img": "bread",
+     "x": 0.66,
+     "y": 0.56,
+     "h": 0.5,
+     "rot": -6,
+     "in": "slam",
+     "at": 0.3,
+     "bw": false
+    }
+   ],
+   "labels": [
+    {
+     "t": "7:00 PM",
+     "x": 0.2,
+     "y": 0.17,
+     "size": 0.1,
+     "style": "black",
+     "rot": 3,
+     "at": 0
+    },
+    {
+     "t": "€{}",
+     "from": 2,
+     "to": 5000,
+     "dur": 1.0,
+     "x": 0.26,
+     "y": 0.4,
+     "size": 0.2,
+     "style": "white",
+     "rot": -4,
+     "at": "@five"
+    }
+   ],
+   "marks": [
+    {
+     "type": "arrow",
+     "x": 0.4,
+     "y": 0.5,
+     "x2": 0.53,
+     "y2": 0.55,
+     "at": "@thousand",
+     "col": "ink"
+    }
+   ],
+   "hold": 0.35
+  },
+  {
+   "say": "Day three. Nobody collects the trash.",
+   "bg": [
+    "cream",
+    "ink",
+    "right"
+   ],
+   "items": [
+    {
+     "img": "trash",
+     "x": 0.3,
+     "y": 0.6,
+     "h": 0.6,
+     "in": "drop",
+     "at": 0.35,
+     "n": 3,
+     "dx": 0.2,
+     "gap": 0.2
+    }
+   ],
+   "labels": [
+    {
+     "t": "DAY 3",
+     "x": 0.18,
+     "y": 0.17,
+     "size": 0.12,
+     "style": "red",
+     "rot": -3,
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": "You are a millionaire. And you are hungry.",
+   "bg": [
+    "ink",
+    "red",
+    "right"
+   ],
+   "items": [
+    {
+     "img": "coins",
+     "x": 0.18,
+     "y": 0.66,
+     "h": 0.44,
+     "in": "drop",
+     "at": 0,
+     "n": 4,
+     "dx": 0.12,
+     "bw": false
+    }
+   ],
+   "labels": [
+    {
+     "t": "MILLIONAIRE",
+     "x": 0.4,
+     "y": 0.24,
+     "size": 0.13,
+     "style": "yellow",
+     "rot": -2,
+     "at": "@millionaire"
+    },
+    {
+     "t": "HUNGRY",
+     "x": 0.8,
+     "y": 0.55,
+     "size": 0.13,
+     "style": "white",
+     "rot": 5,
+     "at": "@hungry"
+    }
+   ],
+   "hold": 0.6
+  },
+  {
+   "say": "But on day ten, somebody becomes truly rich. And it is not who you think.",
+   "bg": [
+    "navy",
+    "yellow",
+    "right"
+   ],
+   "items": [
+    {
+     "img": "bread",
+     "x": 0.74,
+     "y": 0.55,
+     "h": 0.46,
+     "rot": 8,
+     "at": 0.3,
+     "bw": false
+    }
+   ],
+   "labels": [
+    {
+     "t": "DAY 10",
+     "x": 0.2,
+     "y": 0.22,
+     "size": 0.13,
+     "style": "white",
+     "rot": -3,
+     "at": "@day"
+    },
+    {
+     "t": "WHO?",
+     "x": 0.24,
+     "y": 0.55,
+     "size": 0.2,
+     "style": "red",
+     "rot": 4,
+     "at": "@somebody"
+    }
+   ],
+   "marks": [
+    {
+     "type": "circle",
+     "x": 0.74,
+     "y": 0.55,
+     "r": 0.3,
+     "at": "@not",
+     "col": "red"
+    }
+   ],
+   "hold": 0.9
+  }
+ ],
+ "post": {
+  "en": {
+   "title": "Everyone on Earth Gets €1,000,000. By Dinner, You're Hungry.",
+   "description": "Sample of the new collage engine (not for publishing).",
+   "hashtags": "#whatif"
+  }
+ }
+}
