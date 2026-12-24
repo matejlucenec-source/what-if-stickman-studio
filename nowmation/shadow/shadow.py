@@ -197,7 +197,7 @@ def solid(frame, m, col, hi):
 
 def red(frame, q, W, H, lt, hi):
     x, y = q['x'] * W, q['y'] * H; R = H * .13 * (1 + .06 * math.sin(lt * 6)); x0, x1, y0, y1 = int(max(0, x - R)), int(min(W, x + R)), int(max(0, y - R)), int(min(H, y + R)); yy, xx = np.mgrid[y0:y1, x0:x1]; g = (np.clip(1 - np.hypot(xx - x, yy - y) / R, 0, 1) ** 1.6 * 175).astype(np.uint16)[..., None]
-    roi = frame[y0:y1, x0:x1]; roi[:] = ((np.array((255, 196, 96), np.uint16) * g + roi.astype(np.uint16) * (255 - g)) // 255).astype(np.uint8); s, c = surf(W, H); c.translate(x, y); u = H / 1920; c.scale(u, u); c.set_source_rgb(.86, .13, .1); k = q['kind']
+    roi = frame[y0:y1, x0:x1]; roi[:] = ((np.array((255, 196, 96), np.uint16) * g + roi.astype(np.uint16) * (255 - g)) // 255).astype(np.uint8); s, c = surf(W, H); c.translate(x, y); u = H / 1920 * (1 if H > W else 1.8); c.scale(u, u); c.set_source_rgb(.86, .13, .1); k = q['kind']
     if k == 'letter': fill(c, [(-62, -40), (62, -40), (62, 40), (-62, 40)]); c.set_source_rgb(1, .9, .7); c.set_line_width(5); c.move_to(-62, -40); c.line_to(0, 8); c.line_to(62, -40); c.stroke()
     elif k == 'glove': [fill(c, [(x, -50 + abs(x + 6) * .5), (x + 15, -50 + abs(x + 6) * .5), (x + 15, 10), (x, 10)]) for x in (-34, -16, 2, 20)]; fill(c, [(-36, 0), (36, 0), (30, 62), (-30, 62)]); fill(c, [(34, 4), (58, -20), (66, -8), (34, 36)])
     elif k == 'bone': c.save(); c.rotate(-.6); c.rectangle(-46, -9, 92, 18); c.fill(); [(c.arc(x, y, 15, 0, 2 * PI), c.fill()) for x in (-48, 48) for y in (-10, 10)]; c.restore()
@@ -242,7 +242,9 @@ def bigtext(t, W, H):
 
 
 def caption(text, H, tall):
-    f = ImageFont.truetype(os.path.join(ROOT, 'fonts', 'CrimsonText-Bold.ttf'), int(H * (.05 if tall else .072))); w = int(f.getlength(text)) + 60; h = int(f.size * 1.6); im = Image.new('RGBA', (w, h)); d = ImageDraw.Draw(im); d.text((w / 2, h / 2), text, font=f, fill=(255, 240, 208, 255), anchor='mm', stroke_width=max(4, int(H * .005)), stroke_fill=(18, 5, 7, 255)); a = np.asarray(im).copy(); a[a[..., 3] == 0] = 0; return a
+    f = ImageFont.truetype(os.path.join(ROOT, 'fonts', 'CrimsonText-Bold.ttf'), int(H * (.05 if tall else .072))); mx = H * (.53 if tall else 1.6)
+    while f.getlength(text) + 60 > mx: f = f.font_variant(size=f.size - 2)
+    w = int(f.getlength(text)) + 60; h = int(f.size * 1.6); im = Image.new('RGBA', (w, h)); d = ImageDraw.Draw(im); d.text((w / 2, h / 2), text, font=f, fill=(255, 240, 208, 255), anchor='mm', stroke_width=max(4, int(H * .005)), stroke_fill=(18, 5, 7, 255)); a = np.asarray(im).copy(); a[a[..., 3] == 0] = 0; return a
 
 
 def render(it, out, lang, fmt, preview=False, stills=None):

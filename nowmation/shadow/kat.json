@@ -1,0 +1,2619 @@
+{
+ "review": [
+  {
+   "who": "fakty",
+   "hook": 8.5,
+   "twist": 8,
+   "tension": 8,
+   "truth": 9,
+   "weakest": "scény 32-35: po poprave povinnosti namiesto hrozby"
+  },
+  {
+   "who": "divák",
+   "hook": 8.3,
+   "twist": 7.5,
+   "tension": 7.2,
+   "truth": 7.5,
+   "weakest": "scény 33-35"
+  },
+  {
+   "who": "scenárista",
+   "hook": 8.6,
+   "twist": 8.0,
+   "tension": 8.0,
+   "truth": 8.2,
+   "weakest": "suchá príhoda z Chlumca po emotívnom vrchole (presunutá)"
+  }
+ ],
+ "slug": "kat",
+ "kind": "long",
+ "only": "sk",
+ "date": "2026-12-25",
+ "mood": "tension",
+ "promise": "Dve čísla zo života skutočného kata; druhé obráti celý príbeh.",
+ "better_than": "Cudzie videá vymenúvajú kruté tresty; naše je jeden deň v tvojej koži a končí overeným číslom, ktoré kata obráti na liečiteľa.",
+ "title5": [
+  "Si kat. Cez deň ťa nenávidia, v noci ťa volajú",
+  "Prečo mesto v noci klopalo na katove dvere",
+  "394 popravených. To druhé číslo nečakáš",
+  "Tvoj prvý deň ako kat (a prvá noc)",
+  "Nikto mu nepodal ruku. Potom sa zotmelo"
+ ],
+ "turns": [
+  1,
+  4,
+  7,
+  14,
+  16,
+  20,
+  22,
+  26,
+  31,
+  34,
+  38,
+  41,
+  45,
+  49,
+  52
+ ],
+ "choice": 29,
+ "payoff": 48,
+ "objection": 17,
+ "shorts": [
+  "kat_prvy_den",
+  "kat_volba",
+  "kat_cislo"
+ ],
+ "sources": [
+  "https://news.vanderbilt.edu/2013/06/12/torturer-killer-honorable-life",
+  "https://en.wikipedia.org/wiki/Franz_Schmidt_(executioner)",
+  "https://www.executedtoday.com/tag/steinach/",
+  "https://www.history-of-emotions.mpg.de/texts/the-executioner-as-tabloid-author",
+  "https://www.novinky.cz/clanek/historie-kati-nejen-stinali-hlavy-dokonce-i-lecili-40341267"
+ ],
+ "thumb": {
+  "say": "x",
+  "set": "town",
+  "cam": [
+   0.5,
+   0.5,
+   1.05,
+   1.05
+  ],
+  "puppets": [
+   {
+    "kind": "kat",
+    "x": 0.62,
+    "s": 0.72,
+    "face": -1,
+    "arm": [
+     0.35,
+     0.5
+    ],
+    "hold": "sword",
+    "sword": 0.05
+   },
+   {
+    "kind": "zena",
+    "x": 0.93,
+    "s": 0.46,
+    "face": 1,
+    "arm": [
+     0.9,
+     1.0
+    ]
+   }
+  ],
+  "words": [
+   "Nikto mu",
+   "nepodal",
+   "*ruku*"
+  ]
+ },
+ "post": {
+  "sk": {
+   "title": "Si kat. Cez deň ťa nenávidia, v noci ťa volajú",
+   "description": "Tvoj prvý deň ako mestský kat: meč, trh, námestie a zaklopanie o polnoci. Rámec príbehu je hypotetický (muž pri dverách je vymyslený), čísla a mestá sú skutočné. Frantz Schmidt popravil 394 ľudí a podľa vlastného odhadu mal okolo 15 000 pacientov.",
+   "question": "Povedal by si nahlas, kto ťa v noci prosil o pomoc? Alebo by si mlčal?",
+   "hashtags": "#história #stredovek #kat #príbeh"
+  }
+ },
+ "scenes": [
+  {
+   "say": "Je polnoc. Na dvere ti búcha muž, ktorý ti ráno napľul pod nohy.",
+   "set": "night",
+   "cam": [
+    0.62,
+    0.5,
+    1.1,
+    1.35
+   ],
+   "puppets": [
+    {
+     "kind": "muz",
+     "x": 0.72,
+     "s": 0.56,
+     "face": -1,
+     "arm": [
+      0.8,
+      0.9
+     ],
+     "arm2": [
+      1.5,
+      0.7
+     ],
+     "arm_at": "@búcha",
+     "at": 0.2,
+     "from": 1.1,
+     "beat": 0.3
+    }
+   ],
+   "hold": 0.12,
+   "sfx": [
+    [
+     "knock",
+     "@búcha"
+    ]
+   ]
+  },
+  {
+   "say": "Neprišiel sa ospravedlniť. Chce, aby si sa ho dotkol.",
+   "set": "room",
+   "cam": [
+    0.5,
+    0.5,
+    1.25,
+    1.02
+   ],
+   "puppets": [
+    {
+     "kind": "muz",
+     "x": 0.62,
+     "s": 0.54,
+     "face": -1,
+     "arm": [
+      1.0,
+      1.2
+     ],
+     "arm2": [
+      1.7,
+      0.3
+     ],
+     "arm_at": "@dotkol",
+     "lean": -0.14
+    },
+    {
+     "kind": "kat",
+     "x": 0.3,
+     "s": 0.6,
+     "face": 1,
+     "arm": [
+      0.4,
+      0.6
+     ],
+     "arm2": [
+      1.2,
+      0.2
+     ],
+     "arm_at": "@dotkol"
+    }
+   ],
+   "hold": 0.12,
+   "red": {
+    "kind": "candle",
+    "x": 0.47,
+    "y": 0.62,
+    "at": 0
+   }
+  },
+  {
+   "say": "A pritom ráno pred tebou celé mesto cúvalo.",
+   "set": "town",
+   "cam": [
+    0.5,
+    0.5,
+    1.0,
+    1.12
+   ],
+   "puppets": [
+    {
+     "kind": "kat",
+     "x": 0.35,
+     "s": 0.6,
+     "face": 1,
+     "arm": [
+      0.4,
+      0.6
+     ],
+     "hold": "sword",
+     "sword": 0.05
+    },
+    {
+     "kind": "zena",
+     "x": 1.1,
+     "s": 0.48,
+     "face": 1,
+     "arm": [
+      0.9,
+      1.0
+     ],
+     "at": "@celé",
+     "from": 0.62,
+     "dur": 1.4
+    },
+    {
+     "kind": "chlapec",
+     "x": 1.2,
+     "s": 0.34,
+     "face": 1,
+     "arm": [
+      1.4,
+      0.2
+     ],
+     "at": "@mesto",
+     "from": 0.75,
+     "dur": 1.4
+    }
+   ],
+   "hold": 0.12
+  },
+  {
+   "say": "Dnes je tvoj prvý deň v práci. Si mestský kat.",
+   "set": "gate",
+   "cam": [
+    0.5,
+    0.5,
+    1.0,
+    1.35
+   ],
+   "puppets": [
+    {
+     "kind": "kat",
+     "x": 0.4,
+     "s": 0.6,
+     "face": 1,
+     "arm": [
+      0.35,
+      0.5
+     ],
+     "arm2": [
+      1.1,
+      0.3
+     ],
+     "arm_at": "@kat",
+     "hold": "sword",
+     "sword": 0.05
+    }
+   ],
+   "hold": 0.12,
+   "big": [
+    {
+     "t": "KAT",
+     "at": "@kat",
+     "x": 0.8,
+     "y": 0.25
+    }
+   ]
+  },
+  {
+   "say": "Na konci ti ukážem dve čísla zo života skutočného kata. To druhé by si od kata nikdy nečakal.",
+   "set": "desk",
+   "cam": [
+    0.35,
+    0.5,
+    1.05,
+    1.35
+   ],
+   "puppets": [
+    {
+     "kind": "kat",
+     "x": 0.24,
+     "s": 0.6,
+     "face": 1,
+     "arm": [
+      0.8,
+      1.0
+     ],
+     "arm2": [
+      1.2,
+      0.4
+     ],
+     "arm_at": "@druhé"
+    }
+   ],
+   "hold": 0.12,
+   "red": {
+    "kind": "candle",
+    "x": 0.62,
+    "y": 0.5,
+    "at": 0
+   },
+   "big": [
+    {
+     "t": "1.",
+     "at": "@dve",
+     "x": 0.42,
+     "y": 0.22
+    },
+    {
+     "t": "2.",
+     "at": "@druhé",
+     "x": 0.6,
+     "y": 0.22
+    }
+   ]
+  },
+  {
+   "say": "Šesť hodín ráno. Mestská rada ti podpisuje zmluvu.",
+   "set": "council",
+   "cam": [
+    0.5,
+    0.5,
+    1.25,
+    1.02
+   ],
+   "puppets": [
+    {
+     "kind": "kat",
+     "x": 0.2,
+     "s": 0.6,
+     "face": 1,
+     "arm": [
+      0.3,
+      0.4
+     ],
+     "from": -0.15
+    }
+   ],
+   "hold": 0.12,
+   "big": [
+    {
+     "t": "6:00",
+     "at": "@šesť",
+     "x": 0.5,
+     "y": 0.13
+    }
+   ]
+  },
+  {
+   "say": "Dostaneš dom. Dostaneš plat. A dostaneš meč.",
+   "set": "town",
+   "cam": [
+    0.5,
+    0.5,
+    1.0,
+    1.12
+   ],
+   "puppets": [
+    {
+     "kind": "richtar",
+     "x": 0.68,
+     "s": 0.54,
+     "face": -1,
+     "arm": [
+      0.5,
+      0.6
+     ],
+     "arm2": [
+      1.25,
+      0.25
+     ],
+     "arm_at": "@plat"
+    },
+    {
+     "kind": "kat",
+     "x": 0.32,
+     "s": 0.6,
+     "face": 1,
+     "arm": [
+      0.4,
+      0.6
+     ],
+     "arm2": [
+      1.0,
+      0.5
+     ],
+     "arm_at": "@meč",
+     "hold": "sword",
+     "sword": 0.1
+    }
+   ],
+   "hold": 0.12,
+   "red": {
+    "kind": "purse",
+    "x": 0.52,
+    "y": 0.52,
+    "at": "@plat"
+   }
+  },
+  {
+   "say": "Potom ti richtár podá pero. Nie ruku. Iba pero.",
+   "set": "council",
+   "cam": [
+    0.35,
+    0.5,
+    1.05,
+    1.35
+   ],
+   "puppets": [
+    {
+     "kind": "kat",
+     "x": 0.22,
+     "s": 0.6,
+     "face": 1,
+     "arm": [
+      0.6,
+      0.6
+     ],
+     "arm2": [
+      1.3,
+      0.2
+     ],
+     "arm_at": "@ruku"
+    },
+    {
+     "kind": "richtar",
+     "x": 0.46,
+     "s": 0.5,
+     "face": -1,
+     "arm": [
+      0.5,
+      0.6
+     ],
+     "arm2": [
+      1.2,
+      0.3
+     ],
+     "arm_at": "@podá"
+    }
+   ],
+   "hold": 0.12
+  },
+  {
+   "say": "Meč musíš nosiť aj po ulici. Nie na ochranu.",
+   "set": "townnight",
+   "cam": [
+    0.5,
+    0.5,
+    1.0,
+    1.12
+   ],
+   "puppets": [
+    {
+     "kind": "kat",
+     "x": 0.75,
+     "s": 0.6,
+     "face": 1,
+     "arm": [
+      0.4,
+      0.6
+     ],
+     "from": 0.1,
+     "dur": 2.4,
+     "hold": "sword",
+     "sword": 0.05
+    },
+    {
+     "kind": "richtar",
+     "x": 0.95,
+     "s": 0.48,
+     "face": -1,
+     "arm": [
+      0.4,
+      0.5
+     ],
+     "arm2": [
+      1.4,
+      0.2
+     ],
+     "arm_at": "@ochranu"
+    }
+   ],
+   "hold": 0.12
+  },
+  {
+   "say": "Ale preto, aby ťa každý spoznal už z diaľky. V Libáni to katovi v roku šestnásťstošestnásť nariadili výslovne.",
+   "set": "town",
+   "cam": [
+    0.5,
+    0.5,
+    1.0,
+    1.12
+   ],
+   "puppets": [
+    {
+     "kind": "kat",
+     "x": 0.3,
+     "s": 0.6,
+     "face": 1,
+     "arm": [
+      0.4,
+      0.6
+     ],
+     "hold": "sword",
+     "sword": 0.05
+    },
+    {
+     "kind": "zena",
+     "x": 1.12,
+     "s": 0.46,
+     "face": 1,
+     "arm": [
+      0.9,
+      1.0
+     ],
+     "at": "@diaľky",
+     "from": 0.66,
+     "dur": 1.4
+    },
+    {
+     "kind": "richtar",
+     "x": 0.8,
+     "s": 0.5,
+     "face": -1,
+     "arm": [
+      0.4,
+      0.6
+     ],
+     "arm2": [
+      1.5,
+      0.2
+     ],
+     "arm_at": "@nariadili",
+     "at": "@libáni",
+     "from": 1.2
+    }
+   ],
+   "hold": 0.12,
+   "big": [
+    {
+     "t": "1616",
+     "at": "@šestnásťstošestnásť",
+     "x": 0.55,
+     "y": 0.13
+    }
+   ]
+  },
+  {
+   "say": "Tvoj nový dom je pekný. Stojí až za hradbami.",
+   "set": "gate",
+   "cam": [
+    0.65,
+    0.5,
+    1.05,
+    1.35
+   ],
+   "puppets": [
+    {
+     "kind": "kat",
+     "x": 0.62,
+     "s": 0.6,
+     "face": 1,
+     "arm": [
+      0.4,
+      0.5
+     ],
+     "from": -0.1,
+     "dur": 2.2
+    },
+    {
+     "kind": "richtar",
+     "x": -0.2,
+     "s": 0.5,
+     "face": 1,
+     "arm": [
+      0.9,
+      0.9
+     ],
+     "at": "@až",
+     "from": 0.3,
+     "dur": 1.6
+    }
+   ],
+   "hold": 0.12
+  },
+  {
+   "say": "Osem hodín. Ideš na trh kúpiť chlieb.",
+   "set": "town",
+   "cam": [
+    0.5,
+    0.5,
+    1.0,
+    1.12
+   ],
+   "puppets": [
+    {
+     "kind": "kat",
+     "x": 0.4,
+     "s": 0.6,
+     "face": 1,
+     "arm": [
+      0.4,
+      0.6
+     ],
+     "from": -0.15,
+     "dur": 1.8
+    },
+    {
+     "kind": "zena",
+     "x": 0.82,
+     "s": 0.48,
+     "face": -1,
+     "arm": [
+      0.9,
+      0.8
+     ]
+    },
+    {
+     "kind": "muz",
+     "x": 0.68,
+     "s": 0.5,
+     "face": -1,
+     "arm": [
+      0.6,
+      0.8
+     ]
+    }
+   ],
+   "hold": 0.12,
+   "big": [
+    {
+     "t": "8:00",
+     "at": "@osem",
+     "x": 0.15,
+     "y": 0.13
+    }
+   ]
+  },
+  {
+   "say": "Pekár ti ho nepodá do ruky. Položí ho na dosku a ustúpi.",
+   "set": "tavern",
+   "cam": [
+    0.5,
+    0.5,
+    1.25,
+    1.02
+   ],
+   "puppets": [
+    {
+     "kind": "kat",
+     "x": 0.62,
+     "s": 0.6,
+     "face": -1,
+     "arm": [
+      1.1,
+      0.3
+     ]
+    },
+    {
+     "kind": "muz",
+     "x": 0.16,
+     "s": 0.52,
+     "face": 1,
+     "arm": [
+      1.3,
+      0.3
+     ],
+     "arm2": [
+      0.4,
+      0.5
+     ],
+     "arm_at": "@ustúpi"
+    }
+   ],
+   "hold": 0.12
+  },
+  {
+   "say": "Žena vedľa teba si pritiahne dieťa. A jej muž ti napľuje pod nohy. Zapamätaj si ho.",
+   "set": "town",
+   "cam": [
+    0.5,
+    0.5,
+    1.0,
+    1.12
+   ],
+   "puppets": [
+    {
+     "kind": "kat",
+     "x": 0.26,
+     "s": 0.6,
+     "face": 1,
+     "arm": [
+      0.4,
+      0.5
+     ]
+    },
+    {
+     "kind": "muz",
+     "x": 0.5,
+     "s": 0.52,
+     "face": -1,
+     "arm": [
+      0.6,
+      0.8
+     ],
+     "arm2": [
+      1.3,
+      0.1
+     ],
+     "arm_at": "@napľuje",
+     "at": "@muž",
+     "from": 0.7,
+     "dur": 0.5,
+     "lean": -0.08
+    },
+    {
+     "kind": "zena",
+     "x": 0.78,
+     "s": 0.5,
+     "face": 1,
+     "arm": [
+      0.9,
+      1.0
+     ],
+     "arm2": [
+      1.2,
+      0.6
+     ],
+     "arm_at": "@pritiahne"
+    },
+    {
+     "kind": "chlapec",
+     "x": 0.87,
+     "s": 0.34,
+     "face": 1,
+     "arm": [
+      0.4,
+      0.6
+     ],
+     "at": "@dieťa",
+     "from": 0.62,
+     "dur": 0.7
+    }
+   ],
+   "hold": 0.12
+  },
+  {
+   "say": "Verili totiž, že hanba sa prenáša. Dotykom. Pohárom. Aj spoločným stolom.",
+   "set": "tavern",
+   "cam": [
+    0.5,
+    0.5,
+    1.0,
+    1.12
+   ],
+   "puppets": [
+    {
+     "kind": "kat",
+     "x": 0.24,
+     "s": 0.6,
+     "face": 1,
+     "arm": [
+      0.9,
+      1.1
+     ],
+     "arm2": [
+      1.4,
+      0.3
+     ],
+     "arm_at": "@dotykom"
+    },
+    {
+     "kind": "muz",
+     "x": 0.7,
+     "s": 0.5,
+     "face": 1,
+     "arm": [
+      1.5,
+      0.5
+     ],
+     "arm2": [
+      0.6,
+      0.9
+     ],
+     "arm_at": "@pohárom"
+    },
+    {
+     "kind": "richtar",
+     "x": 0.88,
+     "s": 0.5,
+     "face": -1,
+     "arm": [
+      1.4,
+      0.5
+     ]
+    }
+   ],
+   "hold": 0.12
+  },
+  {
+   "say": "Zdá sa ti to prehnané? V Novom Meste nad Metují si jeden muž zahral s katom kolky.",
+   "set": "square",
+   "cam": [
+    0.5,
+    0.5,
+    1.0,
+    1.12
+   ],
+   "puppets": [
+    {
+     "kind": "kat",
+     "x": 0.42,
+     "s": 0.5,
+     "face": 1,
+     "arm": [
+      0.4,
+      0.5
+     ],
+     "arm2": [
+      1.5,
+      0.2
+     ],
+     "arm_at": "@kolky",
+     "y": 0.655
+    },
+    {
+     "kind": "muz",
+     "x": 0.6,
+     "s": 0.45,
+     "face": -1,
+     "arm": [
+      0.5,
+      0.7
+     ],
+     "arm2": [
+      1.4,
+      0.3
+     ],
+     "arm_at": "@zahral",
+     "y": 0.655
+    }
+   ],
+   "hold": 0.12,
+   "big": [
+    {
+     "t": "1746",
+     "at": "@meste",
+     "x": 0.5,
+     "y": 0.1
+    }
+   ]
+  },
+  {
+   "say": "Za jednu hru skončil na pár dní vo väzení.",
+   "set": "night",
+   "cam": [
+    0.65,
+    0.5,
+    1.05,
+    1.35
+   ],
+   "puppets": [
+    {
+     "kind": "muz",
+     "x": 0.72,
+     "s": 0.54,
+     "face": 1,
+     "arm": [
+      1.2,
+      0.9
+     ],
+     "at": 0.1,
+     "from": 0.4
+    },
+    {
+     "kind": "richtar",
+     "x": 0.5,
+     "s": 0.54,
+     "face": 1,
+     "arm": [
+      1.3,
+      0.2
+     ],
+     "at": 0.1,
+     "from": 0.2
+    }
+   ],
+   "hold": 0.12
+  },
+  {
+   "say": "Teraz si možno hovoríš: tak tú prácu nemal brať.",
+   "set": "gate",
+   "cam": [
+    0.5,
+    0.5,
+    1.25,
+    1.02
+   ],
+   "puppets": [
+    {
+     "kind": "kat",
+     "x": 0.5,
+     "s": 0.66,
+     "face": 1,
+     "arm": [
+      0.35,
+      0.5
+     ],
+     "arm2": [
+      0.8,
+      1.2
+     ],
+     "arm_at": "@prácu"
+    }
+   ],
+   "hold": 0.12
+  },
+  {
+   "say": "Máš pravdu. Lenže drevorubač Heinrich Schmidt ju tiež nechcel.",
+   "set": "town",
+   "cam": [
+    0.35,
+    0.5,
+    1.05,
+    1.35
+   ],
+   "puppets": [
+    {
+     "kind": "muz",
+     "x": 0.4,
+     "s": 0.58,
+     "face": 1,
+     "arm": [
+      0.6,
+      0.8
+     ],
+     "arm2": [
+      1.4,
+      0.4
+     ],
+     "arm_at": "@nechcel"
+    }
+   ],
+   "hold": 0.12
+  },
+  {
+   "say": "Stál v dave a pozeral sa. Mesto nemalo vlastného kata.",
+   "set": "square",
+   "cam": [
+    0.5,
+    0.5,
+    1.0,
+    1.12
+   ],
+   "puppets": [
+    {
+     "kind": "richtar",
+     "x": 0.55,
+     "s": 0.42,
+     "face": -1,
+     "arm": [
+      0.4,
+      0.6
+     ],
+     "arm2": [
+      1.2,
+      0.2
+     ],
+     "arm_at": "@kata",
+     "y": 0.655
+    }
+   ],
+   "hold": 0.12
+  },
+  {
+   "say": "Vtom naňho knieža ukázalo prstom. Ty. Ty ich obesíš. Ak odmietneš, budeš visieť vedľa nich.",
+   "set": "square",
+   "cam": [
+    0.5,
+    0.45,
+    1.05,
+    1.4
+   ],
+   "puppets": [
+    {
+     "kind": "cisar",
+     "x": 0.42,
+     "s": 0.48,
+     "face": 1,
+     "arm": [
+      0.6,
+      0.6
+     ],
+     "arm2": [
+      1.55,
+      0.05
+     ],
+     "arm_at": "@ukázalo",
+     "y": 0.655
+    },
+    {
+     "kind": "muz",
+     "x": 0.7,
+     "s": 0.42,
+     "face": -1,
+     "arm": [
+      0.4,
+      0.5
+     ],
+     "arm2": [
+      1.7,
+      0.6
+     ],
+     "arm_at": "@odmietneš",
+     "y": 0.655
+    }
+   ],
+   "hold": 0.12,
+   "big": [
+    {
+     "t": "TY.",
+     "at": "@ty",
+     "x": 0.56,
+     "y": 0.14
+    }
+   ]
+  },
+  {
+   "say": "Jeden prst. A celá rodina prišla o česť.",
+   "set": "town",
+   "cam": [
+    0.5,
+    0.5,
+    1.0,
+    1.12
+   ],
+   "puppets": [
+    {
+     "kind": "muz",
+     "x": 0.3,
+     "s": 0.56,
+     "face": 1,
+     "arm": [
+      0.3,
+      0.3
+     ],
+     "lean": 0.1
+    },
+    {
+     "kind": "zena",
+     "x": 0.5,
+     "s": 0.5,
+     "face": 1,
+     "arm": [
+      0.8,
+      1.0
+     ],
+     "at": "@celá",
+     "from": 0.3
+    },
+    {
+     "kind": "chlapec",
+     "x": 0.64,
+     "s": 0.34,
+     "face": 1,
+     "arm": [
+      0.4,
+      0.6
+     ],
+     "at": "@rodina",
+     "from": 0.4
+    }
+   ],
+   "hold": 0.12
+  },
+  {
+   "say": "Jeho syn Frantz sa už nemohol vyučiť poctivému remeslu. Zostal mu iba otcov meč.",
+   "set": "room",
+   "cam": [
+    0.45,
+    0.5,
+    1.0,
+    1.3
+   ],
+   "puppets": [
+    {
+     "kind": "muz",
+     "x": 0.3,
+     "s": 0.56,
+     "face": 1,
+     "arm": [
+      0.8,
+      0.5
+     ],
+     "arm2": [
+      1.3,
+      0.2
+     ],
+     "arm_at": "@meč",
+     "hold": "sword",
+     "sword": -0.8
+    },
+    {
+     "kind": "chlapec",
+     "x": 0.58,
+     "s": 0.36,
+     "face": -1,
+     "arm": [
+      0.4,
+      0.4
+     ],
+     "arm2": [
+      1.8,
+      0.3
+     ],
+     "arm_at": "@meč"
+    }
+   ],
+   "hold": 0.12
+  },
+  {
+   "say": "Ty dnes stojíš na Frantzovom mieste. A blíži sa poludnie.",
+   "set": "gate",
+   "cam": [
+    0.5,
+    0.5,
+    1.4,
+    1.0
+   ],
+   "puppets": [
+    {
+     "kind": "kat",
+     "x": 0.5,
+     "s": 0.66,
+     "face": 1,
+     "arm": [
+      0.35,
+      0.5
+     ],
+     "arm2": [
+      0.9,
+      0.3
+     ],
+     "arm_at": "@blíži",
+     "hold": "sword",
+     "sword": 0.05
+    }
+   ],
+   "hold": 0.12,
+   "big": [
+    {
+     "t": "12:00",
+     "at": "@poludnie",
+     "x": 0.24,
+     "y": 0.13
+    }
+   ]
+  },
+  {
+   "say": "Námestie je plné. Prišli všetci, čo sa ti ráno vyhýbali.",
+   "set": "square",
+   "cam": [
+    0.5,
+    0.55,
+    1.0,
+    1.2
+   ],
+   "puppets": [
+    {
+     "kind": "kat",
+     "x": 0.48,
+     "s": 0.48,
+     "face": 1,
+     "arm": [
+      0.35,
+      0.5
+     ],
+     "from": 0.2,
+     "y": 0.655,
+     "hold": "sword",
+     "sword": 0.05
+    }
+   ],
+   "hold": 0.12
+  },
+  {
+   "say": "Na popravisku kľačí odsúdený. Trasú sa ti ruky. A celé námestie to vidí.",
+   "set": "square",
+   "cam": [
+    0.5,
+    0.45,
+    1.1,
+    1.5
+   ],
+   "puppets": [
+    {
+     "kind": "kat",
+     "x": 0.42,
+     "s": 0.48,
+     "face": 1,
+     "arm": [
+      0.6,
+      0.5
+     ],
+     "arm2": [
+      1.0,
+      0.4
+     ],
+     "arm_at": "@trasú",
+     "y": 0.655,
+     "hold": "sword",
+     "sword": 0.05
+    },
+    {
+     "kind": "muz",
+     "x": 0.62,
+     "s": 0.4,
+     "face": -1,
+     "arm": [
+      0.9,
+      1.4
+     ],
+     "y": 0.7,
+     "lean": 0.25
+    }
+   ],
+   "hold": 0.12
+  },
+  {
+   "say": "Lebo dnes nesúdia iba jeho. Súdia aj teba.",
+   "set": "square",
+   "cam": [
+    0.48,
+    0.42,
+    1.2,
+    1.7
+   ],
+   "puppets": [
+    {
+     "kind": "kat",
+     "x": 0.48,
+     "s": 0.48,
+     "face": 1,
+     "arm": [
+      0.35,
+      0.5
+     ],
+     "arm2": [
+      0.9,
+      0.2
+     ],
+     "arm_at": "@teba",
+     "y": 0.655,
+     "hold": "sword",
+     "sword": 0.05
+    }
+   ],
+   "hold": 0.12
+  },
+  {
+   "say": "V Prahe kat v roku tisícpäťstodeväť zle zasiahol. Druhý to musel dokončiť. Dav ukameňoval oboch.",
+   "set": "townnight",
+   "cam": [
+    0.5,
+    0.5,
+    1.0,
+    1.12
+   ],
+   "puppets": [
+    {
+     "kind": "kat",
+     "x": 0.3,
+     "s": 0.54,
+     "face": 1,
+     "arm": [
+      1.5,
+      0.9
+     ],
+     "lean": -0.15
+    },
+    {
+     "kind": "muz",
+     "x": 0.78,
+     "s": 0.52,
+     "face": -1,
+     "arm": [
+      0.6,
+      0.6
+     ],
+     "arm2": [
+      2.0,
+      0.3
+     ],
+     "arm_at": "@dav",
+     "at": "@dav",
+     "from": 1.15,
+     "beat": 0.3
+    },
+    {
+     "kind": "richtar",
+     "x": 0.92,
+     "s": 0.52,
+     "face": -1,
+     "arm": [
+      0.6,
+      0.6
+     ],
+     "arm2": [
+      2.1,
+      0.3
+     ],
+     "arm_at": "@ukameňoval",
+     "at": "@dav",
+     "from": 1.3,
+     "beat": 0.3
+    }
+   ],
+   "hold": 0.12,
+   "big": [
+    {
+     "t": "1509",
+     "at": "@tisícpäťstodeväť",
+     "x": 0.55,
+     "y": 0.13
+    }
+   ]
+  },
+  {
+   "say": "Aj plzenského kata v Kladruboch zabil dav. Predtým ešte sám musel vykopať hrob odsúdenému.",
+   "set": "night",
+   "cam": [
+    0.65,
+    0.5,
+    1.05,
+    1.35
+   ],
+   "puppets": [
+    {
+     "kind": "kat",
+     "x": 0.72,
+     "s": 0.54,
+     "face": -1,
+     "arm": [
+      0.9,
+      0.4
+     ],
+     "arm2": [
+      1.3,
+      0.6
+     ],
+     "arm_at": "@vykopať",
+     "beat": 0.2,
+     "lean": 0.1
+    }
+   ],
+   "hold": 0.12
+  },
+  {
+   "say": "Máš teda jeden pokus. Meč v ruke a celé mesto za chrbtom. Čo urobíš? Zdvihneš ho, alebo utečieš?",
+   "set": "square",
+   "cam": [
+    0.48,
+    0.45,
+    1.0,
+    1.55
+   ],
+   "puppets": [
+    {
+     "kind": "kat",
+     "x": 0.48,
+     "s": 0.5,
+     "face": 1,
+     "arm": [
+      0.6,
+      0.4
+     ],
+     "arm2": [
+      1.6,
+      0.2
+     ],
+     "arm_at": "@zdvihneš",
+     "y": 0.655,
+     "hold": "sword",
+     "sword": 0.05
+    },
+    {
+     "kind": "muz",
+     "x": 0.64,
+     "s": 0.38,
+     "face": -1,
+     "arm": [
+      0.9,
+      1.4
+     ],
+     "y": 0.7,
+     "lean": 0.25
+    }
+   ],
+   "hold": 0.9,
+   "big": [
+    {
+     "t": "MEČ",
+     "at": "@zdvihneš",
+     "x": 0.22,
+     "y": 0.2
+    },
+    {
+     "t": "ÚTEK",
+     "at": "@utečieš",
+     "x": 0.8,
+     "y": 0.13
+    }
+   ]
+  },
+  {
+   "say": "Doma ťa čaká syn. Raz bude stáť presne tu.",
+   "set": "room",
+   "cam": [
+    0.5,
+    0.55,
+    1.0,
+    1.4
+   ],
+   "puppets": [
+    {
+     "kind": "chlapec",
+     "x": 0.5,
+     "s": 0.42,
+     "face": -1,
+     "arm": [
+      0.4,
+      0.4
+     ],
+     "arm2": [
+      1.6,
+      0.3
+     ],
+     "arm_at": "@raz"
+    }
+   ],
+   "hold": 0.12,
+   "red": {
+    "kind": "candle",
+    "x": 0.68,
+    "y": 0.55,
+    "at": 0
+   }
+  },
+  {
+   "say": "Zatajíš dych. Meč dopadne. A ty čakáš na prvý kameň. Nepriletí.",
+   "set": "gate",
+   "cam": [
+    0.5,
+    0.5,
+    1.25,
+    1.02
+   ],
+   "puppets": [
+    {
+     "kind": "kat",
+     "x": 0.5,
+     "s": 0.66,
+     "face": 1,
+     "arm": [
+      1.8,
+      0.2
+     ],
+     "arm2": [
+      0.4,
+      0.3
+     ],
+     "arm_at": "@dopadne",
+     "hold": "sword",
+     "sword": 0.1
+    }
+   ],
+   "hold": 0.7
+  },
+  {
+   "say": "Prežil si. Lenže tvoj deň sa ešte neskončil.",
+   "set": "town",
+   "cam": [
+    0.5,
+    0.5,
+    1.0,
+    1.12
+   ],
+   "puppets": [
+    {
+     "kind": "kat",
+     "x": 0.3,
+     "s": 0.6,
+     "face": 1,
+     "arm": [
+      0.4,
+      0.5
+     ]
+    },
+    {
+     "kind": "richtar",
+     "x": 0.66,
+     "s": 0.54,
+     "face": -1,
+     "arm": [
+      0.5,
+      0.6
+     ],
+     "arm2": [
+      1.3,
+      0.2
+     ],
+     "arm_at": "@neskončil",
+     "at": 0.2,
+     "from": 1.1
+    }
+   ],
+   "hold": 0.12,
+   "big": [
+    {
+     "t": "15:00",
+     "at": 0,
+     "x": 0.5,
+     "y": 0.18
+    }
+   ]
+  },
+  {
+   "say": "Popoludní ťa čaká žumpa. Potom mršiny. Potom túlavé psy.",
+   "set": "townnight",
+   "cam": [
+    0.5,
+    0.5,
+    1.0,
+    1.12
+   ],
+   "puppets": [
+    {
+     "kind": "kat",
+     "x": 0.5,
+     "s": 0.6,
+     "face": 1,
+     "arm": [
+      0.9,
+      0.5
+     ],
+     "arm2": [
+      1.3,
+      0.3
+     ],
+     "arm_at": "@túlavé",
+     "from": 0.2,
+     "lean": 0.12
+    }
+   ],
+   "hold": 0.12,
+   "red": {
+    "kind": "bone",
+    "x": 0.66,
+    "y": 0.66,
+    "at": "@mršiny"
+   }
+  },
+  {
+   "say": "A výplata? Pražský kat Mydlář popravil dvadsaťsedem pánov za jediné dopoludnie. O deväť rokov stále čakal na doplatok.",
+   "set": "council",
+   "cam": [
+    0.35,
+    0.5,
+    1.05,
+    1.35
+   ],
+   "puppets": [
+    {
+     "kind": "kat",
+     "x": 0.2,
+     "s": 0.6,
+     "face": 1,
+     "arm": [
+      0.4,
+      0.5
+     ],
+     "arm2": [
+      1.5,
+      0.2
+     ],
+     "arm_at": "@čakal",
+     "hold": "sword",
+     "sword": 0.05
+    }
+   ],
+   "hold": 0.12,
+   "red": {
+    "kind": "purse",
+    "x": 0.4,
+    "y": 0.42,
+    "at": "@doplatok"
+   },
+   "big": [
+    {
+     "t": "27",
+     "at": "@dvadsaťsedem",
+     "x": 0.4,
+     "y": 0.13
+    },
+    {
+     "t": "+ 9 rokov",
+     "at": "@deväť",
+     "x": 0.7,
+     "y": 0.13
+    }
+   ]
+  },
+  {
+   "say": "V Libáni musel kat na Nový rok dať mestskej rade dar. Rukavice. Dotknúť sa ho nechceli. Rukavice si vzali.",
+   "set": "council",
+   "cam": [
+    0.35,
+    0.5,
+    1.05,
+    1.35
+   ],
+   "puppets": [
+    {
+     "kind": "kat",
+     "x": 0.2,
+     "s": 0.6,
+     "face": 1,
+     "arm": [
+      1.2,
+      0.2
+     ]
+    },
+    {
+     "kind": "richtar",
+     "x": 0.46,
+     "s": 0.5,
+     "face": -1,
+     "arm": [
+      0.5,
+      0.6
+     ],
+     "arm2": [
+      1.3,
+      0.2
+     ],
+     "arm_at": "@vzali",
+     "at": "@dotknúť",
+     "from": 0.7
+    }
+   ],
+   "hold": 0.12,
+   "red": {
+    "kind": "glove",
+    "x": 0.33,
+    "y": 0.46,
+    "at": "@rukavice"
+   }
+  },
+  {
+   "say": "Sedem hodín večer. Vojdeš do krčmy a smiech stíchne.",
+   "set": "tavern",
+   "cam": [
+    0.5,
+    0.5,
+    1.0,
+    1.12
+   ],
+   "puppets": [
+    {
+     "kind": "kat",
+     "x": 0.2,
+     "s": 0.6,
+     "face": 1,
+     "arm": [
+      0.4,
+      0.5
+     ],
+     "from": -0.15
+    },
+    {
+     "kind": "muz",
+     "x": 0.7,
+     "s": 0.5,
+     "face": 1,
+     "arm": [
+      1.5,
+      0.5
+     ],
+     "arm2": [
+      0.5,
+      0.8
+     ],
+     "arm_at": "@stíchne"
+    },
+    {
+     "kind": "richtar",
+     "x": 0.88,
+     "s": 0.5,
+     "face": -1,
+     "arm": [
+      1.4,
+      0.5
+     ],
+     "arm2": [
+      0.5,
+      0.8
+     ],
+     "arm_at": "@stíchne"
+    }
+   ],
+   "hold": 0.12,
+   "big": [
+    {
+     "t": "19:00",
+     "at": "@sedem",
+     "x": 0.45,
+     "y": 0.14
+    }
+   ]
+  },
+  {
+   "say": "Máš tam vlastné miesto. Nikto iný si naň nesadne. V kostole je to rovnaké.",
+   "set": "church",
+   "cam": [
+    0.5,
+    0.5,
+    1.0,
+    1.12
+   ],
+   "puppets": [
+    {
+     "kind": "kat",
+     "x": 0.24,
+     "s": 0.6,
+     "face": 1,
+     "arm": [
+      0.8,
+      1.6
+     ],
+     "arm2": [
+      0.4,
+      0.5
+     ],
+     "arm_at": "@rovnaké"
+    },
+    {
+     "kind": "zena",
+     "x": 1.12,
+     "s": 0.46,
+     "face": 1,
+     "arm": [
+      0.9,
+      1.0
+     ],
+     "at": "@nikto",
+     "from": 0.5,
+     "dur": 1.5
+    }
+   ],
+   "hold": 0.12
+  },
+  {
+   "say": "Ľahneš si. A vtedy sa ozve to búchanie.",
+   "set": "night",
+   "cam": [
+    0.66,
+    0.5,
+    1.0,
+    1.4
+   ],
+   "puppets": [
+    {
+     "kind": "muz",
+     "x": 0.74,
+     "s": 0.56,
+     "face": -1,
+     "arm": [
+      0.8,
+      0.9
+     ],
+     "arm2": [
+      1.5,
+      0.7
+     ],
+     "arm_at": "@búchanie",
+     "at": "@vtedy",
+     "from": 1.1,
+     "beat": 0.3
+    }
+   ],
+   "hold": 0.4,
+   "sfx": [
+    [
+     "knock",
+     "@búchanie"
+    ]
+   ]
+  },
+  {
+   "say": "Je to on. Muž, ktorý ti ráno napľul pod nohy. Drží sa za plece a zatína zuby.",
+   "set": "room",
+   "cam": [
+    0.65,
+    0.5,
+    1.05,
+    1.35
+   ],
+   "puppets": [
+    {
+     "kind": "muz",
+     "x": 0.64,
+     "s": 0.54,
+     "face": -1,
+     "arm": [
+      0.6,
+      1.4
+     ],
+     "arm2": [
+      1.0,
+      1.9
+     ],
+     "arm_at": "@drží",
+     "at": 0.1,
+     "from": 1.1,
+     "lean": -0.12
+    },
+    {
+     "kind": "kat",
+     "x": 0.28,
+     "s": 0.6,
+     "face": 1,
+     "arm": [
+      0.4,
+      0.5
+     ],
+     "arm2": [
+      0.8,
+      0.3
+     ],
+     "arm_at": "@plece"
+    }
+   ],
+   "hold": 0.12,
+   "red": {
+    "kind": "candle",
+    "x": 0.47,
+    "y": 0.62,
+    "at": 0
+   }
+  },
+  {
+   "say": "Obzrie sa, či ho nikto nevidí. A potom povie jediné slovo. Prosím.",
+   "set": "room",
+   "cam": [
+    0.6,
+    0.45,
+    1.1,
+    1.6
+   ],
+   "puppets": [
+    {
+     "kind": "muz",
+     "x": 0.62,
+     "s": 0.54,
+     "face": 1,
+     "arm": [
+      0.6,
+      1.4
+     ],
+     "arm2": [
+      0.9,
+      1.4
+     ],
+     "arm_at": "@potom",
+     "lean": 0.05
+    },
+    {
+     "kind": "kat",
+     "x": 0.28,
+     "s": 0.6,
+     "face": 1,
+     "arm": [
+      0.4,
+      0.5
+     ],
+     "arm2": [
+      0.7,
+      0.3
+     ],
+     "arm_at": "@prosím"
+    }
+   ],
+   "hold": 0.12,
+   "red": {
+    "kind": "candle",
+    "x": 0.47,
+    "y": 0.62,
+    "at": 0
+   }
+  },
+  {
+   "say": "Prečo prišiel práve za tebou? Lebo kosti pozná najlepšie ten, kto ich láme.",
+   "set": "room",
+   "cam": [
+    0.35,
+    0.5,
+    1.05,
+    1.35
+   ],
+   "puppets": [
+    {
+     "kind": "kat",
+     "x": 0.32,
+     "s": 0.66,
+     "face": 1,
+     "arm": [
+      0.5,
+      0.6
+     ],
+     "arm2": [
+      1.3,
+      0.25
+     ],
+     "arm_at": "@láme"
+    },
+    {
+     "kind": "muz",
+     "x": 0.66,
+     "s": 0.52,
+     "face": 1,
+     "arm": [
+      0.6,
+      1.4
+     ],
+     "lean": 0.2
+    }
+   ],
+   "hold": 0.12,
+   "red": {
+    "kind": "bone",
+    "x": 0.5,
+    "y": 0.42,
+    "at": "@kosti"
+   }
+  },
+  {
+   "say": "Kati naprávali kĺby, liečili zlomeniny a miešali masti.",
+   "set": "room",
+   "cam": [
+    0.5,
+    0.5,
+    1.0,
+    1.12
+   ],
+   "puppets": [
+    {
+     "kind": "kat",
+     "x": 0.32,
+     "s": 0.6,
+     "face": 1,
+     "arm": [
+      1.1,
+      0.3
+     ],
+     "arm2": [
+      1.3,
+      0.7
+     ],
+     "arm_at": "@miešali",
+     "beat": 0.15
+    },
+    {
+     "kind": "muz",
+     "x": 0.62,
+     "s": 0.52,
+     "face": 1,
+     "arm": [
+      0.6,
+      1.2
+     ],
+     "lean": 0.25
+    }
+   ],
+   "hold": 0.12,
+   "red": {
+    "kind": "candle",
+    "x": 0.47,
+    "y": 0.6,
+    "at": 0
+   }
+  },
+  {
+   "say": "Nebolo to nič výnimočné. V Chlumci sa felčiar sťažoval, že mu kat berie robotu. Susedia sa však zastali kata.",
+   "set": "council",
+   "cam": [
+    0.35,
+    0.5,
+    1.05,
+    1.35
+   ],
+   "puppets": [
+    {
+     "kind": "muz",
+     "x": 0.24,
+     "s": 0.54,
+     "face": 1,
+     "arm": [
+      0.6,
+      0.8
+     ],
+     "arm2": [
+      1.5,
+      0.2
+     ],
+     "arm_at": "@sťažoval"
+    },
+    {
+     "kind": "kat",
+     "x": 0.08,
+     "s": 0.52,
+     "face": 1,
+     "arm": [
+      0.4,
+      0.6
+     ],
+     "at": "@kata",
+     "from": -0.2
+    }
+   ],
+   "hold": 0.12,
+   "big": [
+    {
+     "t": "1684",
+     "at": "@chlumci",
+     "x": 0.5,
+     "y": 0.13
+    }
+   ]
+  },
+  {
+   "say": "Chytíš ho za plece. Trhneš. A bolesť povolí. Prvýkrát za celý deň ti niekto stisne ruku.",
+   "set": "room",
+   "cam": [
+    0.46,
+    0.45,
+    1.05,
+    1.6
+   ],
+   "puppets": [
+    {
+     "kind": "kat",
+     "x": 0.32,
+     "s": 0.6,
+     "face": 1,
+     "arm": [
+      0.6,
+      0.4
+     ],
+     "arm2": [
+      1.35,
+      0.15
+     ],
+     "arm_at": "@chytíš"
+    },
+    {
+     "kind": "muz",
+     "x": 0.6,
+     "s": 0.54,
+     "face": -1,
+     "arm": [
+      0.6,
+      1.4
+     ],
+     "arm2": [
+      1.35,
+      0.15
+     ],
+     "arm_at": "@stisne"
+    }
+   ],
+   "hold": 0.4,
+   "red": {
+    "kind": "heart",
+    "x": 0.46,
+    "y": 0.36,
+    "at": "@stisne"
+   }
+  },
+  {
+   "say": "Potom sa jeho ruka rýchlo stiahne. Obráti sa a zmizne v tme. Ani nepoďakuje.",
+   "set": "townnight",
+   "cam": [
+    0.5,
+    0.5,
+    1.0,
+    1.12
+   ],
+   "puppets": [
+    {
+     "kind": "kat",
+     "x": 0.34,
+     "s": 0.6,
+     "face": 1,
+     "arm": [
+      1.2,
+      0.2
+     ],
+     "arm2": [
+      0.4,
+      0.4
+     ],
+     "arm_at": "@zmizne"
+    },
+    {
+     "kind": "muz",
+     "x": 1.15,
+     "s": 0.52,
+     "face": 1,
+     "arm": [
+      0.4,
+      0.5
+     ],
+     "at": 0.5,
+     "from": 0.56,
+     "dur": 2.2
+    }
+   ],
+   "hold": 0.12
+  },
+  {
+   "say": "A teraz tie dve čísla. Frantz Schmidt bol katom štyridsaťpäť rokov. A viedol si denník.",
+   "set": "desk",
+   "cam": [
+    0.5,
+    0.5,
+    1.0,
+    1.12
+   ],
+   "puppets": [
+    {
+     "kind": "kat",
+     "x": 0.24,
+     "s": 0.6,
+     "face": 1,
+     "arm": [
+      0.8,
+      1.0
+     ],
+     "arm2": [
+      1.25,
+      0.4
+     ],
+     "arm_at": "@denník",
+     "beat": 0.05
+    }
+   ],
+   "hold": 0.12,
+   "red": {
+    "kind": "candle",
+    "x": 0.62,
+    "y": 0.5,
+    "at": 0
+   },
+   "big": [
+    {
+     "t": "45 rokov",
+     "at": "@štyridsaťpäť",
+     "x": 0.55,
+     "y": 0.13
+    }
+   ]
+  },
+  {
+   "say": "Prvé číslo. Popravil tristodeväťdesiatštyri ľudí.",
+   "set": "square",
+   "cam": [
+    0.48,
+    0.45,
+    1.0,
+    1.3
+   ],
+   "puppets": [
+    {
+     "kind": "kat",
+     "x": 0.48,
+     "s": 0.48,
+     "face": 1,
+     "arm": [
+      0.35,
+      0.5
+     ],
+     "arm2": [
+      0.9,
+      0.3
+     ],
+     "arm_at": "@popravil",
+     "y": 0.655,
+     "hold": "sword",
+     "sword": 0.05
+    }
+   ],
+   "hold": 0.6,
+   "big": [
+    {
+     "t": "394",
+     "at": "@tristodeväťdesiatštyri",
+     "x": 0.76,
+     "y": 0.13
+    }
+   ]
+  },
+  {
+   "say": "Druhé číslo. Podľa vlastného odhadu liečil pätnásťtisíc.",
+   "set": "room",
+   "cam": [
+    0.5,
+    0.5,
+    1.0,
+    1.12
+   ],
+   "puppets": [
+    {
+     "kind": "kat",
+     "x": 0.3,
+     "s": 0.6,
+     "face": 1,
+     "arm": [
+      0.6,
+      0.5
+     ],
+     "arm2": [
+      1.3,
+      0.2
+     ],
+     "arm_at": "@liečil"
+    },
+    {
+     "kind": "zena",
+     "x": 0.6,
+     "s": 0.48,
+     "face": -1,
+     "arm": [
+      1.2,
+      0.5
+     ],
+     "at": "@odhadu",
+     "from": 1.1
+    },
+    {
+     "kind": "muz",
+     "x": 0.78,
+     "s": 0.5,
+     "face": -1,
+     "arm": [
+      1.1,
+      0.5
+     ],
+     "at": "@liečil",
+     "from": 1.2
+    }
+   ],
+   "hold": 0.8,
+   "big": [
+    {
+     "t": "15 000",
+     "at": "@pätnásťtisíc",
+     "x": 0.5,
+     "y": 0.13
+    }
+   ]
+  },
+  {
+   "say": "Na jedného, ktorého popravil, pripadá takmer štyridsať, ktorým sa snažil pomôcť. Mesto však videlo iba meč.",
+   "set": "townnight",
+   "cam": [
+    0.5,
+    0.5,
+    1.0,
+    1.12
+   ],
+   "puppets": [
+    {
+     "kind": "kat",
+     "x": 0.24,
+     "s": 0.6,
+     "face": 1,
+     "arm": [
+      0.4,
+      0.5
+     ],
+     "arm2": [
+      0.9,
+      0.3
+     ],
+     "arm_at": "@videlo",
+     "hold": "sword",
+     "sword": 0.05
+    },
+    {
+     "kind": "zena",
+     "x": 0.6,
+     "s": 0.46,
+     "face": -1,
+     "arm": [
+      1.3,
+      0.4
+     ],
+     "at": "@takmer",
+     "from": 1.1
+    },
+    {
+     "kind": "muz",
+     "x": 0.74,
+     "s": 0.5,
+     "face": -1,
+     "arm": [
+      1.3,
+      0.4
+     ],
+     "at": "@štyridsať",
+     "from": 1.2
+    },
+    {
+     "kind": "richtar",
+     "x": 0.9,
+     "s": 0.5,
+     "face": -1,
+     "arm": [
+      1.3,
+      0.4
+     ],
+     "at": "@snažil",
+     "from": 1.3
+    }
+   ],
+   "hold": 0.12,
+   "big": [
+    {
+     "t": "1 : 38",
+     "at": "@štyridsať",
+     "x": 0.5,
+     "y": 0.18
+    }
+   ]
+  },
+  {
+   "say": "Frantz sa s tým nezmieril. Ako asi sedemdesiatročný napísal list samotnému cisárovi.",
+   "set": "desk",
+   "cam": [
+    0.35,
+    0.5,
+    1.05,
+    1.35
+   ],
+   "puppets": [
+    {
+     "kind": "kat",
+     "x": 0.24,
+     "s": 0.58,
+     "face": 1,
+     "arm": [
+      0.9,
+      1.0
+     ],
+     "arm2": [
+      1.25,
+      0.3
+     ],
+     "arm_at": "@list",
+     "lean": 0.08
+    }
+   ],
+   "hold": 0.12,
+   "red": {
+    "kind": "letter",
+    "x": 0.55,
+    "y": 0.42,
+    "at": "@list"
+   }
+  },
+  {
+   "say": "Nežiadal peniaze. Žiadal späť česť. Tú, o ktorú rodinu pripravil jeden prst.",
+   "set": "throne",
+   "cam": [
+    0.5,
+    0.5,
+    1.0,
+    1.12
+   ],
+   "puppets": [
+    {
+     "kind": "kat",
+     "x": 0.28,
+     "s": 0.52,
+     "face": 1,
+     "arm": [
+      0.6,
+      0.6
+     ],
+     "arm2": [
+      1.3,
+      0.2
+     ],
+     "arm_at": "@česť",
+     "lean": 0.12
+    },
+    {
+     "kind": "cisar",
+     "x": 0.76,
+     "s": 0.5,
+     "face": -1,
+     "arm": [
+      0.4,
+      0.6
+     ],
+     "arm2": [
+      1.4,
+      0.1
+     ],
+     "arm_at": "@prst",
+     "y": 0.75
+    }
+   ],
+   "hold": 0.12,
+   "red": {
+    "kind": "letter",
+    "x": 0.45,
+    "y": 0.42,
+    "at": 0
+   }
+  },
+  {
+   "say": "A cisár povedal áno.",
+   "set": "throne",
+   "cam": [
+    0.6,
+    0.45,
+    1.1,
+    1.45
+   ],
+   "puppets": [
+    {
+     "kind": "kat",
+     "x": 0.28,
+     "s": 0.52,
+     "face": 1,
+     "arm": [
+      0.4,
+      0.5
+     ],
+     "arm2": [
+      1.9,
+      0.2
+     ],
+     "arm_at": "@áno"
+    },
+    {
+     "kind": "cisar",
+     "x": 0.76,
+     "s": 0.5,
+     "face": -1,
+     "arm": [
+      0.5,
+      0.6
+     ],
+     "arm2": [
+      1.3,
+      0.2
+     ],
+     "arm_at": "@áno",
+     "y": 0.75
+    }
+   ],
+   "hold": 0.5,
+   "big": [
+    {
+     "t": "1624",
+     "at": "@povedal",
+     "x": 0.4,
+     "y": 0.18
+    }
+   ]
+  },
+  {
+   "say": "Muža, ktorý ti v noci búchal na dvere, som si vymyslel. Tých pätnásťtisíc nie.",
+   "set": "night",
+   "cam": [
+    0.65,
+    0.5,
+    1.0,
+    1.25
+   ],
+   "puppets": [
+    {
+     "kind": "muz",
+     "x": 0.72,
+     "s": 0.54,
+     "face": -1,
+     "arm": [
+      0.8,
+      0.9
+     ],
+     "arm2": [
+      1.5,
+      0.7
+     ],
+     "arm_at": "@búchal",
+     "beat": 0.2
+    },
+    {
+     "kind": "zena",
+     "x": 0.9,
+     "s": 0.48,
+     "face": -1,
+     "arm": [
+      0.8,
+      0.8
+     ],
+     "at": "@tých",
+     "from": 1.2
+    }
+   ],
+   "hold": 0.12,
+   "big": [
+    {
+     "t": "15 000",
+     "at": "@pätnásťtisíc",
+     "x": 0.4,
+     "y": 0.18
+    }
+   ]
+  },
+  {
+   "say": "Zajtra ho stretneš na trhu. Pred všetkými ti znova napľuje pod nohy. Povieš nahlas, kto ťa v noci prosil o pomoc? Alebo budeš mlčať?",
+   "set": "town",
+   "cam": [
+    0.45,
+    0.5,
+    1.0,
+    1.4
+   ],
+   "puppets": [
+    {
+     "kind": "kat",
+     "x": 0.32,
+     "s": 0.6,
+     "face": 1,
+     "arm": [
+      0.4,
+      0.5
+     ],
+     "arm2": [
+      1.4,
+      0.2
+     ],
+     "arm_at": "@povieš",
+     "hold": "sword",
+     "sword": 0.05
+    },
+    {
+     "kind": "muz",
+     "x": 0.8,
+     "s": 0.52,
+     "face": 1,
+     "arm": [
+      0.8,
+      0.9
+     ],
+     "at": 0.2,
+     "from": 0.52,
+     "dur": 2.5
+    },
+    {
+     "kind": "zena",
+     "x": 0.94,
+     "s": 0.46,
+     "face": 1,
+     "arm": [
+      0.9,
+      1.0
+     ],
+     "at": "@pred",
+     "from": 0.7,
+     "dur": 1.2
+    }
+   ],
+   "hold": 1.4
+  }
+ ]
+}
