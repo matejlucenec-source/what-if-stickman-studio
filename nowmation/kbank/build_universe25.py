@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Writes kbank/05c_universe25.json: John Calhoun's 'mouse utopia' Universe 25 (1968-1973), Kennwerte style
+"""Writes kbank/07a_universe25.json: John Calhoun's 'mouse utopia' Universe 25 (1968-1973), Kennwerte style
 (owner 2026-12-23: "alebo potkany, ktoré sú v klietke"; the real experiment used mice, so the story says mice)."""
 import json, os
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -66,10 +66,12 @@ sc = [
          set="enclosure", set_args={"crowd": 1}, actors=[], props=[dict(pellets, x=0.5, glow=True, n=12)],
          tone="slow, clear, the point of the story", cam=[0.5, 0.76, 1.7]),
 ]
+DROP = ['Calhoun called them the beautiful ones.', 'But then, something strange began.']   # owner 2026-12-24: shorter stories (about 45-55 s)
+sc = [s for s in sc if s['en'] not in DROP]
 for s in sc: s.setdefault('actors', []); s.setdefault('props', []); s.setdefault('cam', [0.5, 0.74, 1.25])
 
 st = dict(
-    slug="universe25", langs=["en", "sk"], music="Uprising", tempo=1.14, cover_scene=0, cover_u=0.7,
+    slug="universe25", langs=["en", "sk"], music="Uprising", tempo=1.18, cover_scene=0, cover_u=0.7,
     cover={"en": "They had everything.|And they all *died*", "sk": "Mali všetko.|A všetky *vymreli*"},
     scenes=sc,
     reflection=[{"en": "Food delivered to the door, a soft sofa, a phone full of fun. Comfort is not the same as a good life.",
@@ -90,5 +92,5 @@ st = dict(
               "Zdroje: Science History Institute, „Mouse Heaven or Mouse Hell?“; Smithsonian Magazine; Calhoun, J. B. (1973), „Death squared“."},
     hashtags={"en": "#psychology #experiment #history #animation", "sk": "#psychologia #experiment #historia #pribeh"},
     cta={"en": "Send this to someone who needs a reason to get up.", "sk": "Pošli to niekomu, kto potrebuje dôvod vstať z gauča."})
-json.dump(st, open(os.path.join(HERE, '05c_universe25.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+json.dump(st, open(os.path.join(HERE, '07a_universe25.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 print('ok')

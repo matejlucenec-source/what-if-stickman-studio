@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Writes kbank/05b_capuchin.json: Brosnan & de Waal's 'unequal pay' capuchin experiment (Nature 2003), Kennwerte style
+"""Writes kbank/06a_capuchin.json: Brosnan & de Waal's 'unequal pay' capuchin experiment (Nature 2003), Kennwerte style
 (owner 2026-12-23: "2 opice v klietke vedľa seba... na konci vysvetlenie prenesené na človeka: 3000 € kým nezistíš, že kolega má 3700 €")."""
 import json, os
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -81,10 +81,12 @@ sc = [
          set="lab", actors=[], props=[{"type": "food", "kind": "cucumber", "x": 0.38, "y": 0.8, "s": 2.4}, {"type": "food", "kind": "grape", "x": 0.64, "y": 0.8, "s": 2.4, "glow": True}],
          tone="slow, clear, the point of the story", cam=[0.5, 0.72, 1.8]),
 ]
+DROP = ['The same cucumber it had happily eaten a minute ago.', 'Capuchins like grapes far more than cucumber.']   # owner 2026-12-24: shorter stories (about 45-55 s)
+sc = [s for s in sc if s['en'] not in DROP]
 for s in sc: s.setdefault('actors', []); s.setdefault('props', []); s.setdefault('cam', [0.5, 0.72, 1.25])
 
 st = dict(
-    slug="capuchin_pay", langs=["en", "sk"], music="Uprising", tempo=1.14, cover_scene=9, cover_u=0.6,
+    slug="capuchin_pay", langs=["en", "sk"], music="Uprising", tempo=1.18, cover_scene=8, cover_u=0.6,
     cover={"en": "Less pay.|Watch her *revenge*", "sk": "Menej peňazí.|Pozri jej *pomstu*"},
     scenes=sc,
     reflection=[{"en": "You are happy with 3000 euros a month. Until you find out your colleague gets 3700.",
@@ -106,5 +108,5 @@ st = dict(
               "Zdroje: Brosnan & de Waal, „Monkeys reject unequal pay“, Nature 425 (2003); Emory Report, 29. 9. 2003; Frans de Waal, TED 2011."},
     hashtags={"en": "#psychology #experiment #money #animation", "sk": "#psychologia #experiment #peniaze #pribeh"},
     cta={"en": "Send this to the colleague who always compares salaries.", "sk": "Pošli to kolegovi, ktorý stále porovnáva platy."})
-json.dump(st, open(os.path.join(HERE, '05b_capuchin.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+json.dump(st, open(os.path.join(HERE, '06a_capuchin.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 print('ok')

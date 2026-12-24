@@ -59,6 +59,7 @@ jobs:
       - name: Install
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-montserrat libcairo2 >/dev/null
+          mkdir -p ~/.local/share/fonts; cp fonts/*.ttf ~/.local/share/fonts/ 2>/dev/null || true; cp nowmation/fonts/*.ttf ~/.local/share/fonts/ 2>/dev/null || true; fc-cache -f >/dev/null || true
           pip install -q cairocffi numpy scipy edge-tts faster-whisper pillow
       - name: Cache speech recogniser (caption timing)
         uses: actions/cache@v4

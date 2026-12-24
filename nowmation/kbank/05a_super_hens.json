@@ -5,8 +5,8 @@
   "sk"
  ],
  "music": "Uprising",
- "tempo": 1.14,
- "cover_scene": 9,
+ "tempo": 1.18,
+ "cover_scene": 8,
  "cover_u": 0.5,
  "cover": {
   "en": "They put the best together.|Only *3* survived",
@@ -420,40 +420,6 @@
    ]
   },
   {
-   "en": "You would expect the stars to lay the most eggs.",
-   "sk": "Každý by čakal, že hviezdy znesú najviac vajec.",
-   "set": "barn",
-   "actors": [
-    {
-     "type": "person",
-     "x": 0.3,
-     "y": 0.86,
-     "s": 0.62,
-     "hair": "short",
-     "hair_col": "#555555",
-     "top": "#f2f2f2",
-     "pants": "#2c3e50",
-     "face": 1,
-     "mood": "happy",
-     "arms": "up"
-    },
-    {
-     "type": "hen",
-     "x": 0.72,
-     "y": 0.86,
-     "s": 0.62,
-     "face": -1
-    }
-   ],
-   "tone": "confident, then a hint of doubt",
-   "props": [],
-   "cam": [
-    0.5,
-    0.76,
-    1.6
-   ]
-  },
-  {
    "en": "But in the cage with the stars, something went wrong.",
    "sk": "Lenže v klietke s hviezdami sa niečo pokazilo.",
    "set": "barn",
@@ -739,8 +705,8 @@
    "sk": "Rovnako je to v športe. Futbalové alebo hokejové mužstvo plné hviezd často prehrá s tímom, ktorý hrá spolu."
   },
   {
-   "en": "And at work? The best team is not the best people. It is people who help each other.",
-   "sk": "A v práci? Najlepší tím nie sú tí najlepší ľudia. Sú to ľudia, ktorí si navzájom pomáhajú."
+   "en": "And at work? The best team is not the best people, but the ones who help each other.",
+   "sk": "A v práci? Najlepší tím nie sú najlepší ľudia, ale tí, čo si pomáhajú."
   }
  ],
  "question": {

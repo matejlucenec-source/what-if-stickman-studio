@@ -5,8 +5,8 @@
   "sk"
  ],
  "music": "Uprising",
- "tempo": 1.14,
- "cover_scene": 9,
+ "tempo": 1.18,
+ "cover_scene": 8,
  "cover_u": 0.6,
  "cover": {
   "en": "Less pay.|Watch her *revenge*",
@@ -501,30 +501,6 @@
    ]
   },
   {
-   "en": "Capuchins like grapes far more than cucumber.",
-   "sk": "Hrozno majú kapucínky oveľa radšej ako uhorku.",
-   "set": "lab",
-   "actors": [
-    {
-     "type": "monkey",
-     "x": 0.72,
-     "y": 0.8,
-     "s": 1.0,
-     "face": -1,
-     "hold": "grape",
-     "eat": 1,
-     "mood": "happy"
-    }
-   ],
-   "props": [],
-   "tone": "playful",
-   "cam": [
-    0.72,
-    0.68,
-    2.0
-   ]
-  },
-  {
    "en": "The first monkey handed over its stone, and got cucumber again.",
    "sk": "Prvá opica podala kamienok a znova dostala uhorku.",
    "set": "lab",
@@ -706,38 +682,6 @@
    "cam": [
     0.45,
     0.68,
-    1.6
-   ]
-  },
-  {
-   "en": "The same cucumber it had happily eaten a minute ago.",
-   "sk": "Tú istú uhorku, ktorú pred chvíľou s radosťou jedla.",
-   "set": "lab",
-   "actors": [
-    {
-     "type": "monkey",
-     "x": 0.28,
-     "y": 0.8,
-     "s": 1.0,
-     "face": 1,
-     "mood": "angry",
-     "bang": 1
-    }
-   ],
-   "props": [
-    {
-     "type": "food",
-     "kind": "cucumber",
-     "x": 0.62,
-     "y": 0.8,
-     "s": 1.5,
-     "glow": true
-    }
-   ],
-   "tone": "ironic, slower",
-   "cam": [
-    0.42,
-    0.7,
     1.6
    ]
   },

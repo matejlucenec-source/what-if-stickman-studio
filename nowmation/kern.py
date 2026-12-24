@@ -259,8 +259,12 @@ def hen(cr, x, y, t, face=1, s=1.0, walk=0.0, flap=0.0, mood='normal', look=None
 CHARS = {'snake': snake, 'hen': hen}
 
 
-def caption(cr, word, y=600, size=88, col=(1, 1, 1), left=None):
-    cr.select_font_face('Poppins', cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD); cr.set_font_size(size)
+CAP_FONT = os.environ.get('KFONT', 'Crimson Text')     # owner 2026-12-24: the stories' own caption look (serif, cream), like their thumbnails
+
+
+def caption(cr, word, y=600, size=88, col=(1, 0.96, 0.88), left=None):
+    if CAP_FONT != 'Poppins': size *= 1.18                # a serif needs a little more size to read as well
+    cr.select_font_face(CAP_FONT, cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD); cr.set_font_size(size)
     xb, yb, ew, eh, *_ = cr.text_extents(word)
     if left is None and ew > W * 0.92: size *= W * 0.92 / ew; cr.set_font_size(size); xb, yb, ew, eh, *_ = cr.text_extents(word)
     x = W / 2 - ew / 2 - xb if left is None else left - xb

@@ -69,16 +69,18 @@ sc = [
          set="barn", actors=[hen(0.3, mood='sad', lie=1), hen(0.7, face=-1, mood='sad')], props=[fence],
          tone="slow, clear, the point of the story", cam=[0.5, 0.72, 1.5]),
 ]
+DROP = ['You would expect the stars to lay the most eggs.']   # owner 2026-12-24: shorter stories (about 45-55 s)
+sc = [s for s in sc if s['en'] not in DROP]
 for s in sc: s.setdefault('actors', []); s.setdefault('props', []); s.setdefault('cam', [0.5, 0.76, 1.6])
 
 st = dict(
-    slug="super_hens", langs=["en", "sk"], music="Uprising", tempo=1.14, cover_scene=9, cover_u=0.5,
+    slug="super_hens", langs=["en", "sk"], music="Uprising", tempo=1.18, cover_scene=8, cover_u=0.5,
     cover={"en": "They put the best together.|Only *3* survived", "sk": "Dali dokopy najlepšie.|Prežili len *3*"},
     scenes=sc,
     reflection=[{"en": "It is the same in sport. A football or hockey team full of stars often loses to a team that plays together.",
                  "sk": "Rovnako je to v športe. Futbalové alebo hokejové mužstvo plné hviezd často prehrá s tímom, ktorý hrá spolu."},
-                {"en": "And at work? The best team is not the best people. It is people who help each other.",
-                 "sk": "A v práci? Najlepší tím nie sú tí najlepší ľudia. Sú to ľudia, ktorí si navzájom pomáhajú."}],
+                {"en": "And at work? The best team is not the best people, but the ones who help each other.",
+                 "sk": "A v práci? Najlepší tím nie sú najlepší ľudia, ale tí, čo si pomáhajú."}],
     question={"en": "Have you ever seen a team of stars fall apart? Tell me in the comments.",
               "sk": "Videl si už, ako sa tím plný hviezd rozpadol? Napíš to do komentárov."},
     title={"en": "He put the 9 best hens together. Only 3 survived.", "sk": "Dal dokopy 9 najlepších sliepok. Prežili len 3."},
