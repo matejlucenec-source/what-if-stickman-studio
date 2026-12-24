@@ -456,7 +456,7 @@
      "h": 0.32,
      "rot": -5,
      "in": "left",
-     "at": "@million",
+     "at": 0,
      "bw": false
     },
     {
@@ -478,7 +478,7 @@
      "size": 0.13,
      "style": "red",
      "rot": 5,
-     "at": "@million"
+     "at": "@take"
     },
     {
      "t": "OR",

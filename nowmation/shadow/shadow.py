@@ -2,7 +2,7 @@
 """Shadow theatre engine: the look of PRÍBEHOBOX only (owner 2026-12-24: every channel its own engine).
     python3 shadow.py item.json out [--fmt 9x16|16x9] [--preview] [--stills 1.0,...]
 Paper scenery in layers with a lantern behind it, jointed black puppets with a warm rim, ONE red thing that matters.
-Item: {"slug","mood","post":{"sk":{..}},"scenes":[{"say","set":"town|tavern|church|night|room|gate","cam":[x,y,zoom0,zoom1],
+Item: {"slug","mood","post":{"sk":{..}},"scenes":[{"say","set":"town|townnight|tavern|church|night|room|gate","cam":[x,y,zoom0,zoom1],
   "puppets":[{"kind":"kat|richtar|zena|chlapec|muz","x","s","face":-1|1,"from":x0,"at","arm":[a0,a1],"arm_at","lean","walk":true,"hold":"sword|purse|lantern|bread"}],
   "red":{"x","y","kind":"purse|heart|candle|door"}, "sfx":[["knock","@word"]]}]}      x in frame widths, s = puppet height in frame heights"""
 import argparse, json, math, os, random, sys
@@ -130,6 +130,7 @@ def L_shelf(c, W, H):
 
 
 SETS = {'town': ('dusk', (.62, .36), [(.42, L_town(.66, 3, .05, .08, .05, .1, 0, (.68, .05, .2))), (.68, L_town(.73, 8, .08, .12, .08, .14, 1)), (.93, L_ground(.795))]),
+        'townnight': ('night', (.62, .3), [(.42, L_town(.66, 3, .05, .08, .05, .1, 1, (.68, .05, .2))), (.68, L_town(.73, 8, .08, .12, .08, .14, 1)), (.93, L_ground(.795))]),
         'gate': ('dusk', (.5, .5), [(.4, L_town(.62, 5, .05, .07, .04, .08, 0)), (.8, L_arches(1, .8)), (.94, L_ground(.795))]),
         'tavern': ('fire', (.5, .27), [(.72, L_beams), (.93, L_ground(.795))]),
         'church': ('holy', (.5, .3), [(.74, L_arches(2, .62)), (.94, L_ground(.795))]),

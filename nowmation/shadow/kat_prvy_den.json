@@ -339,8 +339,43 @@
    "hold": 0.2
   },
   {
-   "say": "Cez deň sa ti ľudia vyhýbajú. V noci ťa prosia o pomoc.",
+   "say": "Cez deň sa ti ľudia vyhýbajú.",
    "set": "town",
+   "cam": [
+    0.45,
+    0.55,
+    1.05,
+    1.15
+   ],
+   "puppets": [
+    {
+     "kind": "kat",
+     "x": 0.3,
+     "s": 0.44,
+     "face": 1,
+     "arm": [
+      0.5,
+      0.6
+     ]
+    },
+    {
+     "kind": "zena",
+     "x": 1.2,
+     "from": 0.66,
+     "s": 0.33,
+     "face": 1,
+     "at": 0.1,
+     "dur": 1.5,
+     "arm": [
+      0.9,
+      1.0
+     ]
+    }
+   ]
+  },
+  {
+   "say": "V noci ťa prosia o pomoc.",
+   "set": "townnight",
    "cam": [
     0.5,
     0.55,
@@ -370,7 +405,7 @@
      "s": 0.32,
      "face": -1,
      "lean": -0.12,
-     "at": "@noci",
+     "at": 0,
      "arm": [
       1.4,
       0.5
