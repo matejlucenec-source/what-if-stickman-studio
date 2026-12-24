@@ -32,6 +32,9 @@ def problems(path):
         still = still + 1 if v < 0.15 else 0
         if still > worst: worst, at = still, (i + 1) / 4.0
     if worst * 0.25 >= 1.5: out.append(f'obraz stojí {worst * 0.25:.1f} s (okolo {at:.0f}. sekundy)')
+    dd = np.abs(np.diff(f, axis=0)).mean(axis=(1, 2)); dur = len(f) / 4.0      # pacing: big picture changes (cuts) per minute
+    cuts = int(((dd > 18) & (np.r_[0, dd[:-1]] <= 18)).sum()); cpm = cuts / max(dur / 60, 0.1)
+    if dur > 20 and cpm < 8: out.append(f'málo nových záberov ({cpm:.0f} za minútu, najlepšie kanály majú 10 až 30)')
     return out
 
 
