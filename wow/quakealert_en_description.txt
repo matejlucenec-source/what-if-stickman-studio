@@ -1,0 +1,24 @@
+How does your phone warn you about an earthquake before the shaking reaches you? It doesn't predict anything: it wins a race. Every earthquake sends out fast, gentle P waves first and slower, damaging S waves after them, and an alert flying at nearly the speed of light can beat the S waves. Nori explains how ShakeAlert's sensors on the US West Coast work, how Google turned Android phones into mini seismometers (Science, 2025: over 11,000 earthquakes detected, alerts in 98 countries, only 3 false alarms among nearly 1,300 alerted quakes), where the system failed in Türkiye in 2023, why there's a late alert zone near the epicentre where no warning arrives in time, and what to do with the few seconds you get: Drop, Cover, Hold On. Plus Myth or Fact: is a doorway the safest place?
+
+Chapters:
+0:00 Your phone knows first
+0:33 P waves and S waves
+1:37 ShakeAlert: catch the messenger
+2:28 Phones become earthquake sensors
+4:10 Where the system failed: Türkiye 2023
+4:47 The late alert zone
+5:34 Drop, Cover, Hold On
+5:58 Myth or Fact: the doorway
+6:34 So how does your phone know?
+
+Sources:
+USGS, Earthquake Early Warning overview / ShakeAlert (P waves ~6 km/s, S waves ~4 km/s; how ShakeAlert works; apps, Android, Wireless Emergency Alerts; trains slow, valves close; Drop, Cover, Hold On): https://www.usgs.gov/programs/earthquake-hazards/science/earthquake-early-warning-overview
+British Geological Survey, Seismic waves (P 6-7 km/s, S 3.5-4 km/s in the crust): https://earthquakes.bgs.ac.uk/education/eq_guide/eq_booklet_seismic_waves.htm
+California Earthquake Early Warning (Cal OES), How it works: https://earthquake.ca.gov/how-it-works/
+ShakeAlert.org, Northridge scenario (the late alert zone near the epicentre): https://www.shakealert.org/wp-content/uploads/2024/01/Northridge_ShakeAlertOrg_FINAL_a_20240116.pdf
+Allen et al., Global earthquake detection and warning using Android phones, Science 389, 254-259 (17 July 2025), doi:10.1126/science.ads4779: https://rallen.berkeley.edu/pub/2025AllenBarski/AllenEtAl-AndroidEarthquakeAlerts-Science-2025.pdf
+Google Research, Android Earthquake Alerts: a global system for early warning (2025): https://research.google/blog/android-earthquake-alerts-a-global-system-for-early-warning/
+Live Science, Google has turned 2 billion smartphones into a global earthquake warning system (2025): https://www.livescience.com/technology/communications/google-has-turned-2-billion-smartphones-into-a-global-earthquake-warning-system-its-as-effective-as-seismometers-tests-show
+CDC, Safety guidelines: during an earthquake (Drop, Cover, Hold On; doorways; don't run outside; in bed): https://www.cdc.gov/earthquakes/safety/stay-safe-during-an-earthquake.html
+
+Icons: Twemoji (CC-BY 4.0)
