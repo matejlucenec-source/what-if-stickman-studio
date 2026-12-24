@@ -1,0 +1,37 @@
+[
+ {
+  "name": "panama",
+  "prompt": "Photorealistic, seen from very low front angle: one gigantic red cargo ship loaded with colourful containers squeezed between the two tall concrete walls of a canal lock, only centimetres of space on each side, huge bow filling the right two thirds of the frame, one tiny worker in an orange vest looking up at it for scale, bright blue sky, vivid saturated colours, crisp daylight, empty sky on the left, no text",
+  "n": 2
+ },
+ {
+  "name": "cards",
+  "prompt": "Bold 2D cartoon illustration with thick dark outlines, dark warm background: extreme close-up of a shocked postman-like middle-aged man, face filling half of the frame on the right, huge white eyes and open mouth, almost buried up to the chin in an avalanche of hundreds of red and white Christmas card envelopes, one warm light cone from above, dramatic shadows, empty dark area on the left, no text, no letters",
+  "n": 2
+ },
+ {
+  "name": "fox",
+  "prompt": "Bold 2D cartoon illustration with thick dark outlines, dark blue night background: extreme close-up of a wild red fox face on the right looking straight at the viewer with huge soft puppy eyes, tongue out like a happy dog, wearing a dog collar, a snowy cage door open behind it, one warm light cone from above, empty dark area on the left, no text",
+  "n": 2
+ },
+ {
+  "name": "plane",
+  "prompt": "Photorealistic: an enormous white four-engine double-decker passenger jet seen head-on from below, filling the frame, hanging above a tiny crowd of people on the ground, held up by one single thin rope from the sky, bright blue sky, vivid saturated colours, absurd scale, empty sky on the left, no text",
+  "n": 2
+ },
+ {
+  "name": "quake",
+  "prompt": "Photorealistic: close-up of a hand holding a smartphone with a glowing red warning screen, behind it out of focus a city street with buildings cracking and tilting, dust, dramatic daylight, vivid saturated colours, phone on the right side, no text",
+  "n": 2
+ },
+ {
+  "name": "house",
+  "prompt": "Clean bright 3D render, isometric cutaway of a modern family house sliced in half like a cake, showing all layers: orange insulation, concrete foundation, pipes red and blue, wooden roof beams, floating on a plain light grey studio background, sharp, technical, house on the right, empty space on the left, no text",
+  "n": 2
+ },
+ {
+  "name": "russia",
+  "prompt": "Photorealistic aerial photo: one tiny wooden house with a single lit window alone in an endless snow-covered Siberian forest stretching to the horizon, blue dusk, the house small on the right, breathtaking emptiness, no text",
+  "n": 2
+ }
+]
