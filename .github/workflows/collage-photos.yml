@@ -6,13 +6,13 @@ on:
 jobs:
   f:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 75
     permissions: {contents: write}
     env: {Q: "${{ inputs.queries }}"}
     steps:
       - uses: actions/checkout@v4
       - run: |
           pip -q install pillow
-          python3 nowmation/collage/fetch.py "nowmation/collage/$Q" /tmp/pv
+          timeout 3900 python3 nowmation/collage/fetch.py "nowmation/collage/$Q" /tmp/pv || true
           cd /tmp/pv && git init -q && git checkout -q -b preview-collage && git add . && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm r
           git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" preview-collage
