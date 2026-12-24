@@ -2,7 +2,7 @@ name: New engines - sample (collage = Get New Infos, shadow = Príbehobox)
 on:
   workflow_dispatch:
     inputs:
-      engine: {description: "collage or shadow", required: true, default: "collage"}
+      engine: {description: "collage, shadow or nature", required: true, default: "collage"}
       item: {description: "item file in that folder", required: true, default: "million_choice.json"}
       fmt: {description: "16x9 or 9x16", required: false, default: "9x16"}
       send: {description: "yes = send to Telegram as a sample", required: false, default: "no"}
@@ -49,6 +49,6 @@ jobs:
           python3 - <<'PY'
           import glob, sys
           sys.path.insert(0, '.'); import telegram_send as t
-          t.text('━━━━━━━━━━━━━━\n📺 <b>' + ('PRÍBEHOBOX</b> 🇸🇰' if __import__('os').environ['ENG'] == 'shadow' else 'GET NEW INFOS</b> 🇬🇧') + '\nUKÁŽKA nového vzhľadu. Ešte nezverejňuj.\n━━━━━━━━━━━━━━')
+          t.text('━━━━━━━━━━━━━━\n📺 <b>' + {'shadow': 'PRÍBEHOBOX</b> 🇸🇰', 'nature': 'NOWMATION</b> 🇬🇧'}.get(__import__('os').environ['ENG'], 'GET NEW INFOS</b> 🇬🇧') + '\nUKÁŽKA nového vzhľadu. Ešte nezverejňuj.\n━━━━━━━━━━━━━━')
           v = glob.glob('out/*.mp4')[0]; assert __import__('os').path.getsize(v) < 49e6; t.post('sendVideo', {'supports_streaming': 'true', **({'width': 1080, 'height': 1920} if __import__('os').environ['FMT'] == '9x16' else {'width': 1920, 'height': 1080})}, [('video', v)])
           PY
