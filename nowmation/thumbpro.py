@@ -69,6 +69,9 @@ def wow(im, text, nori='wow', target=None, flip=False, **k):
             d.text((x, y), w, font=f, fill=YEL if hl else WHITE, stroke_width=int(s * .085), stroke_fill=INK); x += f.getlength(w) + s * .24
         y += s * 1.02
     L = L.rotate(3 if not tall else 2.5, Image.BICUBIC, center=(W * .3, H * .3)); im.paste(L, (0, 0), L)
+    if not nori:                                         # Nori lives only on Naučíme sa (owner 2026-12-24)
+        if target: arrow(im, (W * .2, H * (.5 if tall else .74)), (W * target[0], H * target[1]), W * (.032 if tall else .026), bend=-.22)
+        return im
     n = Image.open(os.path.join(HERE, 'thumbassets', f'nori_{nori}.png')); nh = int(H * (.27 if tall else .56)); n = n.resize((int(n.width * nh / n.height), nh), Image.LANCZOS)
     nx, ny = int(-n.width * .06), H - nh + int(nh * .16); 
     if tall: ny -= int(H * .1)
@@ -227,7 +230,7 @@ def run_dir(d, style):
         for l, f in files.items():
             w = p[l]
             for k, im in enumerate([ims[b]] + [x for i, x in enumerate(ims) if i != b][:0 if tall else 2]):
-                compose(im, star(w), style, size, nori=p.get('nori') if p.get('nori') in ('wow', 'sad', 'smug', 'happy') else 'wow', target=tg if k == 0 else None).save(f if k == 0 else f.replace('_thumb.jpg', f'_thumb{k + 1}.jpg'), quality=93)
+                compose(im, star(w), style, size, nori=None if l != 'sk' else p.get('nori') if p.get('nori') in ('wow', 'sad', 'smug', 'happy') else 'wow', target=tg if k == 0 else None).save(f if k == 0 else f.replace('_thumb.jpg', f'_thumb{k + 1}.jpg'), quality=93)
             print('thumb', slug, l, w)
 
 

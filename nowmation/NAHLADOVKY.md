@@ -11,7 +11,7 @@ Zdroje: vidIQ (500 najúspešnejších náhľadoviek, jún 2026), GitHub: sergeb
 
 | Kanál | Štýl (thumbpro.py) | Podľa čoho ho spoznáš |
 |---|---|---|
-| Get New Infos / Naučíme sa | `wow` | jasná fotka obrej veci, šikmé bielo-žlté písmo, Nori reaguje, červená šípka |
+| Get New Infos / Naučíme sa | `wow` | jasná fotka obrej veci, šikmé bielo-žlté písmo, červená šípka; Nori iba na Naučíme sa |
 | nowMation / Príbehobox | `story` | tmavá kreslená tvár zblízka, knižné písmo, jedno červené slovo |
 | Atlas | `map` | satelitná mapa, vysoké úzke písmo, žltý pás, červený krúžok fixkou |
 | Quietly Legendary | `legend` | čiernobiela archívna fotka, zlaté písmo, červený roztrhnutý pás, pečiatka s dátumom |
