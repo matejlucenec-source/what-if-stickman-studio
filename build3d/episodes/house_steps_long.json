@@ -13,9 +13,9 @@
   "de": "So wird ein Haus wirklich gebaut: Jede versteckte Schicht (3D)"
  },
  "description": {
-  "en": "Under the floor of a new house lies a shield against radioactive gas, and inside its walls a hidden concrete belt holds everything together. We build a modern masonry family house in 3D, step by step: foundations below the frost line, waterproofing and radon protection, clay-block walls with 1 mm joints, the ring beam, every roof layer from the inside out, windows set into the insulation, floor layers with underfloor heating, and the facade insulation layer by layer. At every step: what goes where, and what goes wrong without it.\n\nChapters:\n0:00 What a house hides\n0:22 Plot and foundations\n1:12 Waterproofing, radon and XPS\n2:16 Walls\n3:04 Ring beam and ceiling\n4:01 Roof layers\n4:56 Windows and installations\n5:38 Floors\n6:25 Facade insulation\n7:14 Ending\n\nTypical values; every house is designed by its own engineer and the product's technical sheet decides.\n\nSources:\n- Vyhláška MZ SR 57/2024 Z. z. (radón, 300 Bq/m³): https://www.zakonypreludi.sk/zz/2024-57\n- ÚVZ SR – Národný akčný plán pre radón: https://uvzsr.sk/documents/d/uvz/narp_letak-pdf\n- IARC/WHO European Code Against Cancer – radon: https://cancer-code-europe.iarc.who.int/wp-content/uploads/2026/03/10-european-code-against-cancer-radon-exposure-factsheet.pdf\n- estav.cz – Základy pro rodinný dům (hloubka): https://www.estav.cz/cz/8688.zaklady-pro-rodinny-dum-hloubka-vyska-a-sirka-zakladoveho-pasu-1\n- estav.cz – Pozední železobetonový věnec: https://www.estav.cz/cz/10863.pozedni-zelezobetonovy-venec-k-cemu-slouzi-a-jaky-mel-vyvoj-na-co-si-dat-pozor\n- Wienerberger SK – Katalóg produktov Porotherm: https://www.wienerberger.sk/content/dam/wienerberger/slovakia/marketing/documents-magazines/brochures/catalogues/Katalog%20produktov%20Porotherm.pdf\n- estav.cz – Tepelně technické problémy podkroví: https://www.estav.cz/cz/1369.tepelne-technicke-problemy-podkrovi\n- estav.cz – Předsazená montáž oken: https://www.estav.cz/cz/12478.okno-montovane-mimo-zed-predsazena-montaz-oken-eliminuje-tepelne-mosty\n- Uponor – Tacker (podlahové kúrenie, SK): https://brandportal.uponor.com/m/42399ca8473aaf96/original/TI-Tacker-UFH-C-SK-1144000-v2.pdf\n- Sika – Thermocoat príručka (ETICS, SK): https://svk.sika.com/content/dam/dms/sk01/o/Sika_SK_priruckaA5_Thermocoat.pdf\n- nehnutelnosti.sk – 8 najčastejších chýb pri zatepľovaní: https://www.nehnutelnosti.sk/magazin-o-byvani/1431-8-najcastejsich-chyb-pri-zateplovani-rodinneho-domu\n\n#construction #housebuilding #insulation",
+  "en": "Under the floor of a new house lies a shield against radioactive gas, and inside its walls a hidden concrete belt holds everything together. We build a modern masonry family house in 3D, step by step: foundations below the frost line, waterproofing and radon protection, clay-block walls with 1 mm joints, the ring beam, every roof layer from the inside out, windows set into the insulation, floor layers with underfloor heating, and the facade insulation layer by layer. At every step: what goes where, and what goes wrong without it.\n\nChapters:\n0:00 What a house hides\n0:22 Plot and foundations\n1:12 Waterproofing, radon and XPS\n2:16 Walls\n3:04 Ring beam and ceiling\n4:01 Roof layers\n4:56 Windows and installations\n5:38 Floors\n6:25 Facade insulation\n7:14 Ending\n\nTypical values; every house is designed by its own engineer and the product's technical sheet decides.\n\nSources:\n- WHO fact sheet – Radon and health: https://www.who.int/news-room/fact-sheets/detail/radon-and-health\n- IARC/WHO European Code Against Cancer – radon: https://cancer-code-europe.iarc.who.int/wp-content/uploads/2026/03/10-european-code-against-cancer-radon-exposure-factsheet.pdf\n- Directive 2013/59/Euratom, Art. 74 (reference level max. 300 Bq/m³): https://www.legislation.gov.uk/eudr/2013/59/article/74\n- BfS (Germany) – radon in soil air, 1 m deep: https://www.bfs.de/EN/topics/ion/environment/radon/maps/soil-air.html\n- EPA Ireland – radon for builders: https://www.epa.ie/environment-and-you/radon/builders/\n- DuPont – XPS vs EPS: https://www.dupont.com/building/XPS-vs-EPS.html\n- Wienerberger UK – how to lay clay blocks: https://wienerberger.co.uk/tips-and-advice/blockwork/how-do-you-lay-clay-blocks.html\n- Elematic – half slab (filigree): https://www.elematic.com/precast-products/half-slab/\n- GreenSpec – ventilated roof insulation: https://greenspec.co.uk/building-design/ventilated-roof-insulation/\n- illbruck – windows tighter inside than out: https://www.illbruck.com/en-gb/expert-insights/expert-advice/breathing-buildings-why-windows-need-to-be-tighter-inside-than-out/\n- Passive House Institute – windows in the insulation layer: https://passiv.de/downloads/05_windows_step_by_step_retrofit.pdf\n- EAE European Guideline for ETICS Application: https://www.inca-ltd.org.uk/wp-content/uploads/2016/09/EAE_European_Guidelines_ETICS_Application_2011.pdf\n- Frost depth, lintel bearing, ring beam (German practice): Wienerberger Poroton handbook https://www.wienerberger.de/content/dam/wienerberger/germany/marketing/documents-magazines/instructions-guidelines/wall/Poroton_Broschuere_Planungs-und-Verarbeitungshandbuch_2026-07.pdf\n\n#construction #housebuilding #insulation",
   "sk": "Pod podlahou nového domu leží štít proti rádioaktívnemu plynu a v stenách sa skrýva betónový opasok, ktorý drží dom pokope. V 3D postavíme moderný murovaný rodinný dom krok za krokom: základy pod nezámrznou hĺbkou, hydroizolácia a ochrana pred radónom, steny z brúsených tehál so škárou 1 mm, veniec, všetky vrstvy strechy zvnútra von, okná v rovine izolácie, skladba podlahy s podlahovým kúrením a zateplenie vrstvu po vrstve. Pri každom kroku: čo kam patrí a čo sa pokazí, keď to chýba.\n\nKapitoly:\n0:00 Čo skrýva dom\n0:22 Pozemok a základy\n1:12 Hydroizolácia, radón a XPS\n2:16 Steny\n3:04 Veniec a strop\n4:01 Vrstvy strechy\n4:56 Okná a rozvody\n5:38 Podlahy\n6:25 Zateplenie fasády\n7:14 Záver\n\nUvádzame bežné hodnoty. Každý dom navrhuje projektant so statikom a pri materiáloch platí technický list výrobku.\n\nZdroje:\n- Vyhláška MZ SR 57/2024 Z. z. (radón, 300 Bq/m³): https://www.zakonypreludi.sk/zz/2024-57\n- ÚVZ SR – Národný akčný plán pre radón: https://uvzsr.sk/documents/d/uvz/narp_letak-pdf\n- IARC/WHO European Code Against Cancer – radon: https://cancer-code-europe.iarc.who.int/wp-content/uploads/2026/03/10-european-code-against-cancer-radon-exposure-factsheet.pdf\n- estav.cz – Základy pro rodinný dům (hloubka): https://www.estav.cz/cz/8688.zaklady-pro-rodinny-dum-hloubka-vyska-a-sirka-zakladoveho-pasu-1\n- estav.cz – Pozední železobetonový věnec: https://www.estav.cz/cz/10863.pozedni-zelezobetonovy-venec-k-cemu-slouzi-a-jaky-mel-vyvoj-na-co-si-dat-pozor\n- Wienerberger SK – Katalóg produktov Porotherm: https://www.wienerberger.sk/content/dam/wienerberger/slovakia/marketing/documents-magazines/brochures/catalogues/Katalog%20produktov%20Porotherm.pdf\n- estav.cz – Tepelně technické problémy podkroví: https://www.estav.cz/cz/1369.tepelne-technicke-problemy-podkrovi\n- estav.cz – Předsazená montáž oken: https://www.estav.cz/cz/12478.okno-montovane-mimo-zed-predsazena-montaz-oken-eliminuje-tepelne-mosty\n- Uponor – Tacker (podlahové kúrenie, SK): https://brandportal.uponor.com/m/42399ca8473aaf96/original/TI-Tacker-UFH-C-SK-1144000-v2.pdf\n- Sika – Thermocoat príručka (ETICS, SK): https://svk.sika.com/content/dam/dms/sk01/o/Sika_SK_priruckaA5_Thermocoat.pdf\n- nehnutelnosti.sk – 8 najčastejších chýb pri zatepľovaní: https://www.nehnutelnosti.sk/magazin-o-byvani/1431-8-najcastejsich-chyb-pri-zateplovani-rodinneho-domu\n\n#stavba #rodinnydom #zateplenie",
-  "de": "Unter dem Boden eines neuen Hauses liegt ein Schild gegen radioaktives Gas, und in seinen Wänden hält ein versteckter Betongürtel alles zusammen. Wir bauen ein modernes massives Einfamilienhaus in 3D, Schritt für Schritt: Fundament unter der Frostgrenze, Abdichtung und Radonschutz, Ziegelwände mit 1 mm Fugen, der Ringanker, jede Dachschicht von innen nach außen, Fenster in der Dämmebene, Bodenaufbau mit Fußbodenheizung und die Fassadendämmung Schicht für Schicht. Bei jedem Schritt: was wohin kommt und was ohne schiefgeht.\n\nKapitel:\n0:00 Was ein Haus versteckt\n0:22 Grundstück und Fundament\n1:12 Abdichtung, Radon und XPS\n2:16 Wände\n3:04 Ringanker und Decke\n4:01 Dachschichten\n4:56 Fenster und Installationen\n5:38 Böden\n6:25 Fassadendämmung\n7:14 Schluss\n\nTypische Werte; jedes Haus plant sein eigener Statiker, und es gilt das technische Datenblatt des Produkts.\n\nQuellen:\n- Vyhláška MZ SR 57/2024 Z. z. (radón, 300 Bq/m³): https://www.zakonypreludi.sk/zz/2024-57\n- ÚVZ SR – Národný akčný plán pre radón: https://uvzsr.sk/documents/d/uvz/narp_letak-pdf\n- IARC/WHO European Code Against Cancer – radon: https://cancer-code-europe.iarc.who.int/wp-content/uploads/2026/03/10-european-code-against-cancer-radon-exposure-factsheet.pdf\n- estav.cz – Základy pro rodinný dům (hloubka): https://www.estav.cz/cz/8688.zaklady-pro-rodinny-dum-hloubka-vyska-a-sirka-zakladoveho-pasu-1\n- estav.cz – Pozední železobetonový věnec: https://www.estav.cz/cz/10863.pozedni-zelezobetonovy-venec-k-cemu-slouzi-a-jaky-mel-vyvoj-na-co-si-dat-pozor\n- Wienerberger SK – Katalóg produktov Porotherm: https://www.wienerberger.sk/content/dam/wienerberger/slovakia/marketing/documents-magazines/brochures/catalogues/Katalog%20produktov%20Porotherm.pdf\n- estav.cz – Tepelně technické problémy podkroví: https://www.estav.cz/cz/1369.tepelne-technicke-problemy-podkrovi\n- estav.cz – Předsazená montáž oken: https://www.estav.cz/cz/12478.okno-montovane-mimo-zed-predsazena-montaz-oken-eliminuje-tepelne-mosty\n- Uponor – Tacker (podlahové kúrenie, SK): https://brandportal.uponor.com/m/42399ca8473aaf96/original/TI-Tacker-UFH-C-SK-1144000-v2.pdf\n- Sika – Thermocoat príručka (ETICS, SK): https://svk.sika.com/content/dam/dms/sk01/o/Sika_SK_priruckaA5_Thermocoat.pdf\n- nehnutelnosti.sk – 8 najčastejších chýb pri zatepľovaní: https://www.nehnutelnosti.sk/magazin-o-byvani/1431-8-najcastejsich-chyb-pri-zateplovani-rodinneho-domu\n\n#hausbau #bau #dämmung"
+  "de": "Unter dem Boden eines neuen Hauses liegt ein Schild gegen radioaktives Gas, und in seinen Wänden hält ein versteckter Betongürtel alles zusammen. Wir bauen ein modernes massives Einfamilienhaus in 3D, Schritt für Schritt: Fundament unter der Frostgrenze, Abdichtung und Radonschutz, Ziegelwände mit 1 mm Fugen, der Ringanker, jede Dachschicht von innen nach außen, Fenster in der Dämmebene, Bodenaufbau mit Fußbodenheizung und die Fassadendämmung Schicht für Schicht. Bei jedem Schritt: was wohin kommt und was ohne schiefgeht.\n\nKapitel:\n0:00 Was ein Haus versteckt\n0:22 Grundstück und Fundament\n1:12 Abdichtung, Radon und XPS\n2:16 Wände\n3:04 Ringanker und Decke\n4:01 Dachschichten\n4:56 Fenster und Installationen\n5:38 Böden\n6:25 Fassadendämmung\n7:14 Schluss\n\nTypische Werte; jedes Haus plant sein eigener Statiker, und es gilt das technische Datenblatt des Produkts.\n\nQuellen:\n- Strahlenschutzgesetz §124 (Radon-Referenzwert 300 Bq/m³): https://www.gesetze-im-internet.de/strlschg/__124.html\n- Strahlenschutzgesetz §123 (Radonschutz im Neubau): https://www.gesetze-im-internet.de/strlschg/__123.html\n- BfS – Gesundheitliche Wirkungen von Radon: https://www.bfs.de/DE/themen/ion/umwelt/radon/wirkungen/wirkungen.html\n- BfS – Radon in der Bodenluft (1 m tief): https://www.bfs.de/SharedDocs/Pressemitteilungen/BfS/DE/2022/001.html\n- Bayerisches LfU – Radonschutz bei Neubauten: https://www.lfu.bayern.de/strahlung/radon_in_gebaeuden/massnahmen_schutz/neubauten/index.htm\n- Baunetz Wissen – Extrudiertes Polystyrol (XPS): https://www.baunetzwissen.de/daemmstoffe/fachwissen/daemmstoffe/extrudiertes-polystyrol-xps-152204\n- sanier.de – Frostschutz für die Bodenplatte: https://www.sanier.de/bauen/frostschutz-fuer-die-bodenplatte\n- Wienerberger – Poroton Planungs- und Verarbeitungshandbuch 2026: https://www.wienerberger.de/content/dam/wienerberger/germany/marketing/documents-magazines/instructions-guidelines/wall/Poroton_Broschuere_Planungs-und-Verarbeitungshandbuch_2026-07.pdf\n- Wienerberger – Poroton-Ziegelsturz (Produktbeschreibung): https://www.leinweber-baucentrum.de/upload/rm/10/01/1001727-produktbeschreibung-5.pdf\n- sanier.de – Ringanker als Wärmebrücke: https://www.sanier.de/daemmung/anwendungsgebiete/waermebruecken/ringanker\n- DIBt-Zulassung Filigran-Elementdecke: https://fdu.de/wp-content/uploads/2020/08/Filigran-Elementdecke-D.pdf\n- Verbraucherzentrale RLP – Dachdämmung: https://www.verbraucherzentrale-rlp.de/node/64553\n- Baunetz Wissen – Tauwasser im Bauteil: https://www.baunetzwissen.de/geneigtes-dach/fachwissen/feuchteschutz-und-lueftung/tauwasserbildung-im-innern-von-bauteilen-158515\n- Verbraucherzentrale RLP – Fenstereinbau: https://verbraucherzentrale-rlp.de/node/64555\n- sanier.de – Fenstereinbau nach RAL: https://www.sanier.de/fenster/sanierung-und-austausch/fenstereinbau-nach-ral\n- baustoffshop.de – Estrich bei Fußbodenheizung (DIN 18560-2): https://www.baustoffshop.de/infothek/estrichdaemmung-fussbodenheizung/\n- Verbraucherzentrale RLP – Wärmedämmverbundsystem: https://www.verbraucherzentrale-rlp.de/node/64552\n- KEIM – WDVS Leitfaden (Verklebung, Putztechnik): https://www.keim.com/fileadmin/content/Documents/WDVS/Technischer_Leitfaden/7_WDVS_Technischer_Leitfaden_Daemmplatten_Verklebung.pdf\n\n#hausbau #bau #dämmung"
  },
  "hashtags": {
   "en": "#construction #housebuilding #insulation #howitsmade #engineering #architecture #homebuilding #3danimation",
@@ -209,14 +209,14 @@
   {
    "at": 32.0,
    "text": {
-    "en": "Ideally, radon in the soil air is measured too, about eighty centimetres down.",
+    "en": "Ideally, radon in the soil air is measured too, about a metre down.",
     "sk": "Najlepšie je zmerať aj radón v pôdnom vzduchu, asi osemdesiat centimetrov pod povrchom.",
-    "de": "Am besten misst man auch das Radon in der Bodenluft, etwa achtzig Zentimeter tief."
+    "de": "Am besten misst man auch das Radon in der Bodenluft, etwa einen Meter tief."
    },
    "label": {
-    "en": "0.8 m",
+    "en": "1 m",
     "sk": "0,8 m",
-    "de": "0,8 m"
+    "de": "1 m"
    }
   },
   {
@@ -235,14 +235,14 @@
   {
    "at": 42.0,
    "text": {
-    "en": "They must go below the frost line: at least eighty centimetres, more in clay.",
+    "en": "They must go below the frost line: at least eighty centimetres, more in some regions and soils.",
     "sk": "Musia ísť hlbšie, než kam v zime premŕza zem: aspoň osemdesiat centimetrov, v íle ešte hlbšie.",
-    "de": "Sie müssen unter die Frostgrenze: mindestens achtzig Zentimeter, im Lehmboden mehr."
+    "de": "Sie müssen unter die Frostgrenze: mindestens achtzig Zentimeter, je nach Region und Boden auch mehr."
    },
    "label": {
-    "en": "FROST LINE · min. 0.8 m",
+    "en": "FROST LINE · from 0.8 m",
     "sk": "NEZÁMRZNA HĹBKA · min. 0,8 m",
-    "de": "FROSTGRENZE · min. 0,8 m"
+    "de": "FROSTGRENZE · ab 0,8 m"
    }
   },
   {
@@ -367,7 +367,7 @@
    "text": {
     "en": "It's the second leading cause of lung cancer, and it seeps in through cracks and gaps around pipes.",
     "sk": "Radón je druhou najčastejšou príčinou rakoviny pľúc a do domu sa dostáva cez trhliny a škáry okolo rúr.",
-    "de": "Es ist die zweithäufigste Ursache für Lungenkrebs und dringt durch Risse und Spalten an Rohren ein."
+    "de": "Nach dem Rauchen ist es eine der wichtigsten Ursachen für Lungenkrebs, und es dringt durch Risse und Spalten an Rohren ein."
    },
    "label": {
     "en": "CRACKS · PIPE GAPS",
@@ -404,7 +404,7 @@
   {
    "at": 112.0,
    "text": {
-    "en": "Slovakia's reference level for homes: three hundred becquerels per cubic metre, averaged over a year.",
+    "en": "In the EU, the reference level for homes may not exceed three hundred becquerels per cubic metre, averaged over a year.",
     "sk": "Referenčná úroveň pre obytné budovy je na Slovensku tristo becquerelov na kubický meter v ročnom priemere.",
     "de": "In Deutschland gilt für Wohnungen ein Referenzwert von dreihundert Becquerel pro Kubikmeter, im Jahresmittel."
    },
@@ -477,14 +477,14 @@
   {
    "at": 144.0,
    "text": {
-    "en": "Everything depends on the first row, set level with a laser into at least a centimetre of mortar.",
+    "en": "Everything depends on the first row, set level with a laser into one to three centimetres of mortar.",
     "sk": "Všetko závisí od prvého radu: osádza sa podľa lasera do zakladacej malty, hrubej aspoň jeden centimeter.",
-    "de": "Alles hängt an der ersten Reihe: mit Laser waagerecht in mindestens einen Zentimeter Mörtel gesetzt."
+    "de": "Alles hängt an der ersten Reihe: mit Laser waagerecht in ein bis drei Zentimeter Mörtel gesetzt."
    },
    "label": {
-    "en": "FIRST ROW · min. 10 mm",
+    "en": "FIRST ROW · 1–3 cm MORTAR",
     "sk": "PRVÝ RAD · min. 10 mm",
-    "de": "ERSTE REIHE · min. 10 mm"
+    "de": "ERSTE REIHE · 1–3 cm MÖRTEL"
    }
   },
   {
@@ -537,14 +537,14 @@
   {
    "at": 175.0,
    "text": {
-    "en": "Over every opening sits a lintel; a short one rests at least twelve and a half centimetres on each side.",
+    "en": "Over every opening sits a lintel; it rests at least eleven and a half centimetres on each side.",
     "sk": "Nad každým otvorom na okno alebo dvere je preklad. Krátky preklad musí na každej strane ležať na murive aspoň dvanásť a pol centimetra.",
-    "de": "Über jeder Öffnung liegt ein Sturz; ein kurzer liegt auf jeder Seite mindestens zwölfeinhalb Zentimeter auf."
+    "de": "Über jeder Öffnung liegt ein Sturz; er liegt auf jeder Seite mindestens elfeinhalb Zentimeter auf."
    },
    "label": {
-    "en": "LINTEL · min. 125 mm",
+    "en": "LINTEL · min. 115 mm",
     "sk": "PREKLAD · min. 125 mm",
-    "de": "STURZ · min. 125 mm"
+    "de": "STURZ · min. 115 mm"
    }
   },
   {
@@ -623,14 +623,14 @@
   {
    "at": 215.0,
    "text": {
-    "en": "The ceiling: often thin precast panels, five to seven centimetres, that act as formwork and stay in place.",
+    "en": "The ceiling: often thin precast panels, five to eight centimetres, that act as formwork and stay in place.",
     "sk": "Strop: často tenké filigránové dosky, hrubé päť až sedem centimetrov, ktoré slúžia ako debnenie a v strope zostanú.",
-    "de": "Die Decke: oft dünne Fertigteilplatten, fünf bis sieben Zentimeter, die als Schalung dienen und drinbleiben."
+    "de": "Die Decke: oft dünne Fertigteilplatten, fünf bis acht Zentimeter, die als Schalung dienen und drinbleiben."
    },
    "label": {
-    "en": "FILIGREE PANELS · 5–7 cm",
+    "en": "PRECAST PANELS · 5–8 cm",
     "sk": "FILIGRÁNOVÉ DOSKY · 5–7 cm",
-    "de": "FILIGRANPLATTEN · 5–7 cm"
+    "de": "FILIGRANPLATTEN · 5–8 cm"
    }
   },
   {
@@ -993,27 +993,27 @@
   {
    "at": 369.0,
    "text": {
-    "en": "Screed covers them: typically at least four and a half centimetres of cement, or three and a half of anhydrite.",
+    "en": "Screed covers them: by the German standard, usually at least forty-five millimetres over the pipes.",
     "sk": "Zaleje ich poter: nad rúrkami zvyčajne aspoň štyri a pol centimetra cementového poteru alebo tri a pol centimetra anhydritového.",
-    "de": "Darüber kommt Estrich: meist mindestens viereinhalb Zentimeter Zement oder dreieinhalb Anhydrit."
+    "de": "Darüber kommt Estrich: nach Norm meist mindestens viereinhalb Zentimeter über den Rohren."
    },
    "label": {
-    "en": "SCREED: ≥ 45 mm / ≥ 35 mm",
+    "en": "SCREED ≥ 45 mm",
     "sk": "POTER: ≥ 45 mm / ≥ 35 mm",
-    "de": "ESTRICH: ≥ 45 mm / ≥ 35 mm"
+    "de": "ESTRICH ≥ 45 mm"
    }
   },
   {
    "at": 377.0,
    "text": {
-    "en": "A cement screed waits about three weeks before the heating first goes on.",
+    "en": "A cement screed needs several weeks before the heating first goes on.",
     "sk": "Pri cementovom potere treba počkať asi tri týždne, kým sa prvýkrát zapne kúrenie.",
-    "de": "Ein Zementestrich wartet etwa drei Wochen, bevor die Heizung zum ersten Mal läuft."
+    "de": "Ein Zementestrich braucht mehrere Wochen, bevor die Heizung zum ersten Mal läuft."
    },
    "label": {
-    "en": "≈ 21 DAYS",
+    "en": "SEVERAL WEEKS",
     "sk": "≈ 21 DNÍ",
-    "de": "≈ 21 TAGE"
+    "de": "MEHRERE WOCHEN"
    }
   },
   {
@@ -1058,14 +1058,14 @@
   {
    "at": 394.0,
    "text": {
-    "en": "Above it, polystyrene or mineral wool, today usually fifteen to twenty centimetres thick.",
+    "en": "Above it, polystyrene or mineral wool, today usually twelve centimetres or more.",
     "sk": "Vyššie ide polystyrén alebo minerálna vlna, dnes zvyčajne v hrúbke pätnásť až dvadsať centimetrov.",
-    "de": "Darüber Styropor oder Mineralwolle, heute meist fünfzehn bis zwanzig Zentimeter dick."
+    "de": "Darüber Styropor oder Mineralwolle, heute meist zwölf Zentimeter und mehr."
    },
    "label": {
-    "en": "15–20 cm",
+    "en": "≥ 12 cm",
     "sk": "15–20 cm",
-    "de": "15–20 cm"
+    "de": "≥ 12 cm"
    }
   },
   {
@@ -1097,14 +1097,14 @@
   {
    "at": 410.0,
    "text": {
-    "en": "Then the dowels, usually six per square metre.",
+    "en": "Then the dowels: how many depends on the system and the wind.",
     "sk": "Potom kotvy, zvyčajne šesť na štvorcový meter.",
-    "de": "Dann die Dübel, meist sechs pro Quadratmeter."
+    "de": "Dann die Dübel: wie viele, hängt vom System und vom Wind ab."
    },
    "label": {
-    "en": "6 PER m²",
+    "en": "DOWELS · BY SYSTEM",
     "sk": "6 NA m²",
-    "de": "6 PRO m²"
+    "de": "DÜBEL · JE NACH SYSTEM"
    }
   },
   {
