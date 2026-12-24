@@ -52,5 +52,28 @@
   "by": "GeorgeTan#3",
   "license": "pdm",
   "page": "https://www.flickr.com/photos/190270151@N02/50582810607"
+ },
+ "head": {
+  "title": "File:Gray AnatomyOfHumanBody1918-P644 Figure557.jpg",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Gray_AnatomyOfHumanBody1918-P644_Figure557.jpg"
+ },
+ "glove": {
+  "title": "Boxing gloves worn by Gene Tunney in the Long Count Fight against Jack Dempsey, 1927 (NMAH 2011.0070.01)",
+  "by": "Crawdad Blues",
+  "license": "cc0",
+  "page": "https://commons.wikimedia.org/w/index.php?curid=154461080"
+ },
+ "switch": {
+  "title": "Light Switch",
+  "by": "Matt Bango",
+  "license": "cc0",
+  "page": "https://stocksnap.io/photo/light-switch-GCFFRMA9VR"
+ },
+ "bulb": {
+  "title": "Livermore Centennial Light Bulb",
+  "by": "LPS.1",
+  "license": "cc0",
+  "page": "https://commons.wikimedia.org/w/index.php?curid=29802905"
  }
 }

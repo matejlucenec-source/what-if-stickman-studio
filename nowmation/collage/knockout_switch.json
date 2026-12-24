@@ -1,0 +1,442 @@
+{
+ "slug": "knockout_switch",
+ "kind": "short",
+ "only": "en",
+ "trend": true,
+ "angle": "shock",
+ "date": "2026-12-25",
+ "mood": "tension",
+ "scenes": [
+  {
+   "say": "One second before the bell, the lights went out.",
+   "bg": [
+    "ink",
+    "red",
+    "bottom"
+   ],
+   "items": [
+    {
+     "img": "bulb",
+     "x": 0.5,
+     "y": 0.42,
+     "h": 0.5,
+     "at": 0,
+     "bw": false,
+     "burst": "yellow"
+    }
+   ],
+   "labels": [
+    {
+     "t": "2:59",
+     "x": 0.5,
+     "y": 0.11,
+     "size": 0.1,
+     "style": "yellow",
+     "rot": -4,
+     "at": 0
+    },
+    {
+     "t": "LIGHTS OUT",
+     "x": 0.5,
+     "y": 0.42,
+     "size": 0.075,
+     "style": "red",
+     "rot": -8,
+     "at": "@lights"
+    }
+   ],
+   "marks": [
+    {
+     "type": "cross",
+     "x": 0.5,
+     "y": 0.42,
+     "r": 0.16,
+     "at": "@out",
+     "col": "red"
+    }
+   ],
+   "hold": 0.12
+  },
+  {
+   "say": "On Christmas Eve in Dubai, Cédric Doumbé stopped Jake Paul with a left hook.",
+   "bg": [
+    "red",
+    "ink",
+    "bottom"
+   ],
+   "items": [
+    {
+     "img": "glove",
+     "x": 0.5,
+     "y": 0.42,
+     "h": 0.46,
+     "rot": 20,
+     "in": "left",
+     "at": 0.05,
+     "bw": false,
+     "burst": "yellow",
+     "whip": "@hook",
+     "amp": 40
+    }
+   ],
+   "labels": [
+    {
+     "t": "DUBAI",
+     "x": 0.32,
+     "y": 0.1,
+     "size": 0.06,
+     "style": "white",
+     "rot": -4,
+     "at": "@dubai"
+    },
+    {
+     "t": "ROUND 6",
+     "x": 0.66,
+     "y": 0.17,
+     "size": 0.05,
+     "style": "type",
+     "rot": 4,
+     "at": "@stopped"
+    },
+    {
+     "t": "LEFT HOOK",
+     "x": 0.5,
+     "y": 0.66,
+     "size": 0.066,
+     "style": "yellow",
+     "rot": -4,
+     "at": "@hook"
+    }
+   ],
+   "marks": [],
+   "hold": 0.12
+  },
+  {
+   "say": "But a jaw can't switch you off. A spin can.",
+   "bg": [
+    "cream",
+    "teal",
+    "bottom"
+   ],
+   "items": [
+    {
+     "img": "head",
+     "x": 0.5,
+     "y": 0.4,
+     "h": 0.56,
+     "at": 0,
+     "whip": "@spin",
+     "amp": 30,
+     "burst": "yellow"
+    }
+   ],
+   "labels": [
+    {
+     "t": "JAW?",
+     "x": 0.72,
+     "y": 0.62,
+     "size": 0.055,
+     "style": "white",
+     "rot": 5,
+     "at": "@jaw"
+    },
+    {
+     "t": "SPIN!",
+     "x": 0.28,
+     "y": 0.14,
+     "size": 0.075,
+     "style": "red",
+     "rot": -7,
+     "at": "@spin"
+    }
+   ],
+   "marks": [
+    {
+     "type": "cross",
+     "x": 0.72,
+     "y": 0.62,
+     "r": 0.06,
+     "at": "@switch",
+     "col": "red"
+    }
+   ],
+   "hold": 0.12
+  },
+  {
+   "say": "A hook to the side of the jaw whips the skull around. But the brain is soft. It arrives late.",
+   "bg": [
+    "yellow",
+    "navy",
+    "bottom"
+   ],
+   "items": [
+    {
+     "img": "head",
+     "x": 0.5,
+     "y": 0.42,
+     "h": 0.62,
+     "at": 0,
+     "whip": "@whips",
+     "amp": 26
+    },
+    {
+     "img": "brain",
+     "x": 0.45,
+     "y": 0.27,
+     "h": 0.2,
+     "at": "@brain",
+     "whip": "@arrives",
+     "amp": 46,
+     "bw": false
+    }
+   ],
+   "labels": [
+    {
+     "t": "SKULL: 1st",
+     "x": 0.28,
+     "y": 0.1,
+     "size": 0.045,
+     "style": "black",
+     "rot": -4,
+     "at": "@skull"
+    },
+    {
+     "t": "BRAIN: LATE",
+     "x": 0.68,
+     "y": 0.67,
+     "size": 0.05,
+     "style": "red",
+     "rot": 4,
+     "at": "@late"
+    }
+   ],
+   "marks": [],
+   "hold": 0.25
+  },
+  {
+   "say": "It twists. And at the bottom sits the brainstem, the switch that keeps you awake.",
+   "bg": [
+    "teal",
+    "cream",
+    "bottom"
+   ],
+   "items": [
+    {
+     "img": "brain",
+     "x": 0.46,
+     "y": 0.3,
+     "h": 0.4,
+     "at": 0,
+     "whip": 0.1,
+     "amp": 22,
+     "bw": false
+    },
+    {
+     "img": "switch",
+     "x": 0.7,
+     "y": 0.64,
+     "h": 0.24,
+     "rot": 8,
+     "in": "right",
+     "at": "@switch",
+     "bw": "print"
+    }
+   ],
+   "labels": [
+    {
+     "t": "AWAKE",
+     "x": 0.3,
+     "y": 0.65,
+     "size": 0.055,
+     "style": "yellow",
+     "rot": -5,
+     "at": "@awake"
+    }
+   ],
+   "marks": [
+    {
+     "type": "circle",
+     "x": 0.6,
+     "y": 0.46,
+     "r": 0.06,
+     "at": "@brainstem",
+     "col": "yellow"
+    },
+    {
+     "type": "arrow",
+     "x": 0.85,
+     "y": 0.2,
+     "x2": 0.68,
+     "y2": 0.42,
+     "at": "@brainstem",
+     "col": "red"
+    }
+   ],
+   "hold": 0.12
+  },
+  {
+   "say": "Strain it hard enough, and you're out before you hit the floor.",
+   "bg": [
+    "ink",
+    "pink",
+    "bottom"
+   ],
+   "items": [
+    {
+     "img": "head",
+     "x": 0.5,
+     "y": 0.36,
+     "h": 0.5,
+     "rot": 4,
+     "at": 0,
+     "whip": "@strain",
+     "amp": 34
+    },
+    {
+     "img": "brain",
+     "x": 0.46,
+     "y": 0.24,
+     "h": 0.16,
+     "at": 0.1,
+     "whip": "@strain",
+     "lag": 0.1,
+     "amp": 50,
+     "bw": false
+    }
+   ],
+   "labels": [
+    {
+     "t": "OFF",
+     "x": 0.5,
+     "y": 0.62,
+     "size": 0.13,
+     "style": "red",
+     "rot": -7,
+     "at": "@out"
+    }
+   ],
+   "marks": [],
+   "hold": 0.12
+  },
+  {
+   "say": "So a glass jaw isn't about the jaw. It's a neck that couldn't hold. Or a punch you never saw coming.",
+   "bg": [
+    "navy",
+    "yellow",
+    "bottom"
+   ],
+   "items": [
+    {
+     "img": "head",
+     "x": 0.45,
+     "y": 0.42,
+     "h": 0.6,
+     "at": 0
+    },
+    {
+     "img": "glove",
+     "x": 0.72,
+     "y": 0.3,
+     "h": 0.34,
+     "rot": -30,
+     "in": "right",
+     "at": "@punch",
+     "bw": false,
+     "burst": "red"
+    }
+   ],
+   "labels": [
+    {
+     "t": "GLASS JAW?",
+     "x": 0.5,
+     "y": 0.1,
+     "size": 0.06,
+     "style": "white",
+     "rot": -3,
+     "at": "@glass"
+    },
+    {
+     "t": "THE NECK",
+     "x": 0.36,
+     "y": 0.64,
+     "size": 0.06,
+     "style": "yellow",
+     "rot": 4,
+     "at": "@neck"
+    },
+    {
+     "t": "YOU DIDN'T SEE IT",
+     "x": 0.5,
+     "y": 0.71,
+     "size": 0.04,
+     "style": "red",
+     "rot": -2,
+     "at": "@never"
+    }
+   ],
+   "marks": [
+    {
+     "type": "circle",
+     "x": 0.4,
+     "y": 0.55,
+     "r": 0.08,
+     "at": "@neck",
+     "col": "yellow"
+    }
+   ],
+   "hold": 0.8
+  }
+ ],
+ "thumb": {
+  "say": "Strain it hard enough, and you're out before you hit the floor.",
+  "bg": [
+   "ink",
+   "pink",
+   "bottom"
+  ],
+  "items": [
+   {
+    "img": "head",
+    "x": 0.5,
+    "y": 0.36,
+    "h": 0.5,
+    "rot": 4,
+    "at": 0,
+    "whip": "@strain",
+    "amp": 34
+   },
+   {
+    "img": "brain",
+    "x": 0.46,
+    "y": 0.24,
+    "h": 0.16,
+    "at": 0.1,
+    "whip": "@strain",
+    "lag": 0.1,
+    "amp": 50,
+    "bw": false
+   }
+  ],
+  "labels": [
+   {
+    "t": "OFF",
+    "x": 0.5,
+    "y": 0.62,
+    "size": 0.13,
+    "style": "red",
+    "rot": -7,
+    "at": "@out"
+   }
+  ],
+  "marks": [],
+  "hold": 0.12
+ },
+ "post": {
+  "en": {
+   "title": "Jake Paul KO: Why One Left Hook Switches You Off",
+   "description": "Cédric Doumbé stopped Jake Paul in round 6 on December 24, 2026. What a hook really does: it spins the head, the brain lags behind, and the brainstem is strained. Sources: Frontiers in Neurology 2020 (10.3389/fneur.2020.570566), Brain 2022 (10.1093/brain/awac485). No fight footage, not medical advice.",
+   "hashtags": "#jakepaul #doumbe #boxing #knockout #science",
+   "question": "Did you see the punch coming?"
+  }
+ }
+}

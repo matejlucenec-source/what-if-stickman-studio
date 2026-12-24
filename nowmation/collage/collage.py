@@ -14,7 +14,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE);
 FONTS = {'block': 'ArchivoBlack-Regular.ttf', 'serif': 'CrimsonText-Bold.ttf', 'tall': 'Anton-Regular.ttf'}
 PAPER = {'cream': (244, 232, 208), 'red': (226, 58, 42), 'navy': (24, 52, 92), 'yellow': (250, 200, 32), 'teal': (28, 128, 122), 'pink': (240, 150, 150), 'ink': (26, 26, 32), 'sky': (120, 180, 214)}
 INKED = {'white': ((255, 255, 255), (18, 18, 22)), 'black': ((18, 18, 22), (255, 255, 255)), 'yellow': ((255, 214, 0), (18, 18, 22)), 'red': ((226, 48, 36), (255, 255, 255)), 'type': ((250, 244, 230), (40, 34, 30))}
-SFPS, FPS = 12, 24
+SFPS, FPS = 60, 60          # smooth (owner 2026-12-24: "sekané"); before: 12 pictures a second like stop motion
 font = lambda n, s: ImageFont.truetype(os.path.join(ROOT, 'fonts', FONTS[n]), int(s))
 
 
@@ -151,15 +151,16 @@ def sprites(it, W, H, photos):
 
 
 def draw(it, S, i, lt, dur, W, H, words, bgs, caps, seed):
-    sc = it['scenes'][i]; f = bgs[i].copy(); n = int(lt * SFPS); jit = random.Random(n // 3 * 31 + i)
+    sc = it['scenes'][i]; f = bgs[i].copy(); n = int(lt * 12); jit = random.Random(n // 3 * 31 + i)
     for q in sc.get('items', []) + sc.get('labels', []):
-        if q.get('burst'): burst(f, q['x'] * W, q['y'] * H, max(W, H) * .8, PAPER[q['burst']], lt - at_time(q.get('at'), words), n * .012)
+        if q.get('burst'): burst(f, q['x'] * W, q['y'] * H, max(W, H) * .8, PAPER[q['burst']], lt - at_time(q.get('at'), words), lt * .14)
     for qi, (q, sp) in enumerate(zip(sc.get('items', []), S[i][0])):
         t0 = at_time(q.get('at'), words)
         for k in range(q.get('n', 1)):
             e = enter(q.get('in', 'slam'), lt - t0 - k * q.get('gap', .09), W, H)
             if not e: continue
-            r = q.get('rot', 0) + jit.uniform(-.7, .7) + (random.Random(k * 7 + 1).uniform(-14, 14) if k else 0); jx = jit.uniform(-14, 14) if q.get('idle') == 'shake' else 0; r += 2.2 * math.sin(lt * 1.9 + qi * 2 + k); e = (e[0], e[1] + H * .006 * math.sin(lt * 2.3 + qi + k), e[2] * (1 + q.get('grow', .05) * min(1, max(0, lt - t0) / 2.5)), e[3])
+            r = q.get('rot', 0) + (random.Random(k * 7 + 1).uniform(-14, 14) if k else 0); jx = 11 * math.sin(lt * 62) * (.6 + .4 * math.sin(lt * 7)) if q.get('idle') == 'shake' else 0; r += 2.2 * math.sin(lt * 1.9 + qi * 2 + k); wv = lt - at_time(q['whip'], words) - q.get('lag', 0) if q.get('whip') else -1; r += q.get('amp', 34) * math.exp(-wv * 3.2) * math.sin(wv * 15) if wv > 0 else 0
+            e = (e[0], e[1] + H * .006 * math.sin(lt * 2.3 + qi + k), e[2] * (1 + q.get('grow', .05) * min(1, max(0, lt - t0) / 2.5)), e[3])
             blend(f, sp, q['x'] * W + k * q.get('dx', 0) * W + (random.Random(k).uniform(-.5, .5) * q.get('spread', 0) * W if k else 0) + e[0] + jx, q['y'] * H + k * q.get('dy', 0) * H + (random.Random(k + 50).uniform(-.5, .5) * q.get('spready', 0) * H if k else 0) + e[1], r + e[3], e[2])
     for j, mk in enumerate(sc.get('marks', [])): marker(f, mk, lt - at_time(mk.get('at'), words), W, H, n // 3 + j)
     for j, (q, sp) in enumerate(zip(sc.get('labels', []), S[i][1])):
@@ -167,12 +168,12 @@ def draw(it, S, i, lt, dur, W, H, words, bgs, caps, seed):
         if not e: continue
         if sp is None: p = min(1, u / q.get('dur', 1.4)); p = 1 - (1 - p) ** 3; v = q['from'] + (q['to'] - q['from']) * p; sp = label_sprite(q['t'].replace('{}', format(int(round(v)), ',')), q['size'] * H, q.get('style', 'white'), H, i * 7 + j)
         hw = sp.shape[1] / 2 * 1.02 - H * .02; lx = min(max(q['x'] * W, hw + W * .02), W * .98 - hw) if hw * 2 < W * .96 else W / 2      # a label is never cut by the frame
-        blend(f, sp, lx + e[0], q['y'] * H + e[1], q.get('rot', 0) + jit.uniform(-.4, .4) + e[3], e[2])
+        blend(f, sp, lx + e[0], q['y'] * H + e[1], q.get('rot', 0) + .5 * math.sin(lt * 2.1 + j) + e[3], e[2])
     pz = 0                                              # the camera flinches at every hit
     for q in sc.get('items', []) + sc.get('labels', []):
         v = lt - at_time(q.get('at'), words) - .1
         if q.get('in', 'slam') in ('slam', 'drop') and 0 <= v < .3: pz = max(pz, (1 - v / .3) ** 2)
-    z = 1 + .06 * lt / max(.1, dur) + .035 * pz; M = np.float32([[z, 0, W / 2 * (1 - z) + pz * jit.uniform(-9, 9)], [0, z, H * .45 * (1 - z) + pz * jit.uniform(-9, 9)]]); f = cv2.warpAffine(f, M, (W, H), borderMode=cv2.BORDER_REPLICATE)
+    z = 1 + .06 * lt / max(.1, dur) + .035 * pz; M = np.float32([[z, 0, W / 2 * (1 - z) + pz * 7 * math.sin(lt * 70)], [0, z, H * .45 * (1 - z) + pz * 7 * math.cos(lt * 63)]]); f = cv2.warpAffine(f, M, (W, H), borderMode=cv2.BORDER_REPLICATE)
     c = next((c for c in caps if c[0] <= lt <= c[1] + .35), None)
     if c: blend(f, c[3], W / 2, H * (.925 if W > H else .775), 0, 1)
     return f
@@ -229,8 +230,13 @@ def render(it, out, lang, fmt, photos, preview=False, stills=None):
     if stills:
         for s in stills: Image.fromarray(frame(s)).save(os.path.join(out, f'still_{s:05.1f}.jpg'), quality=88)
         return T, total
-    produce(it, pcms, hits, total, frame, W, H, out, lang, seed, tmp)
+    global _FR; _FR = frame; cv2.setNumThreads(1); from multiprocessing import get_context
+    with get_context('fork').Pool(os.cpu_count()) as pool: it_ = pool.imap(_one, range(int(total * SFPS)), chunksize=6); produce(it, pcms, hits, total, lambda t: next(it_), W, H, out, lang, seed, tmp)
     return T, total
+
+
+_FR = None
+def _one(k): return _FR(k / SFPS)
 
 
 def texts(it, out, lang, T, long_):
