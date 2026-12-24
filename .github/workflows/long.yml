@@ -117,7 +117,7 @@ jobs:
       - name: Send to Telegram
         if: env.FILE != '' && env.SEND != 'no'
         run: |
-          python3 thumbai.py dir out || true   # AI thumbnails (owner 2026-12-17)
+          python3 thumbpro.py dir out $([ "$BRAND" = "story" ] && echo story || echo wow) || true   # AI thumbnails (owner 2026-12-17)
           if [ "$BRAND" = "story" ]; then python3 telegram_send.py --long out "$SLUG" "nowMation" "Príbehobox"
           else python3 telegram_send.py --long out "$SLUG" "Get New Infos" "Naučíme sa"; fi
       - name: Mark done

@@ -123,6 +123,7 @@ jobs:
           mkdir -p ~/.local/share/fonts && cp ../krause/engine/fonts/*.ttf ~/.local/share/fonts/ && fc-cache -f >/dev/null
           case "$PFILE" in kbank/*) python3 kern_story.py "$PFILE" out ;; *) if grep -q '"cast"' "$PFILE"; then python3 anim_parable.py "$PFILE" out; else python3 parable.py "$PFILE" out; fi ;; esac
           SLUG=$(python3 -c "import json;print(json.load(open('$PFILE'))['slug'])")
+          python3 thumbpro.py dir out story || true      # owner 2026-12-24: own look, AI picture, checked
           python3 telegram_send.py out "$SLUG" "nowMation" "Príbehobox"
           # review copy for Claude: frames every 2 s + the audio, overwritten each time (branch review-parable)
           mkdir -p rv && for L in en sk; do ffmpeg -v error -i out/${SLUG}_$L.mp4 -vf "fps=1/2,scale=270:480" rv/${L}_%03d.jpg; ffmpeg -v error -i out/${SLUG}_$L.mp4 -vn -ac 1 -ar 16000 rv/$L.wav; done

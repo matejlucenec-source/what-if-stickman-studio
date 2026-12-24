@@ -19,6 +19,21 @@ jobs:
       - uses: actions/checkout@v4
       - run: |
           pip -q install pillow
-          cd nowmation && python3 thumbgen.py "thumbjobs/$JOBS" /tmp/pv
+          cd nowmation && mkdir -p /tmp/pv/story /tmp/pv/wow
+          if [ "$JOBS" != "real" ]; then python3 thumbgen.py "thumbjobs/$JOBS" /tmp/pv; else
+          python3 - <<'PY'
+          import json, os, glob
+          from PIL import Image
+          def put(d, slug, post, size):
+              for l in ('en', 'sk'):
+                  Image.new('RGB', size).save(f'/tmp/pv/{d}/{slug}_{l}_thumb.jpg')
+                  for k in ('title', 'description'): open(f'/tmp/pv/{d}/{slug}_{l}_{k}.txt', 'w').write(post[l].get(k, ''))
+          for f in sorted(glob.glob('lbank/*.json')):
+              it = json.load(open(f))
+              if it['slug'] in ('christmas_cards', 'new_year_resolutions', 'prophecy_fails', 'how_planes_fly', 'panama_canal', 'luddites'): put('story' if it['brand'] == 'story' else 'wow', it['slug'], it['post'], (1280, 720))
+          m = {l: json.load(open(f'../nori/videos/quakealert_{l}/meta.json')) for l in ('en', 'sk')}; put('wow', 'quakealert', m, (1280, 720))
+          m = {l: json.load(open(f'../nori/videos/spacewater_{l}/meta.json')) for l in ('en', 'sk')}; put('wow', 'spacewater', m, (1080, 1920))
+          PY
+          python3 thumbpro.py dir /tmp/pv/story story; python3 thumbpro.py dir /tmp/pv/wow wow; fi
           cd /tmp/pv && git init -q && git checkout -q -b preview-thumbs && git add . && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm r
           git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" preview-thumbs

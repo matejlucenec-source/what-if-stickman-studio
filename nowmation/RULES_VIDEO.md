@@ -12,3 +12,4 @@ Cieľ: video, na ktoré ľudia kliknú, dopozerajú ho a pozrú si ďalšie. Kan
 10. Pravidelne, rozpoznateľný štýl, testovať témy, vracať sa k tomu, čo fungovalo.
 11. Zakázané: dlhé úvody, opakovanie, nudné prvé vety, nepravdivé fakty, zlý AI hlas, animácie mimo textu, veľa textu, zavádzajúce názvy, generické scenáre, kopírovanie.
 Každý kanál má krátke aj dlhé videá. Slovenské kanály môžu mať čisto slovenské témy. Quietly Legendary len po anglicky, svetové témy.
+12. Náhľadovka a názov sa robia PRED scenárom podľa NAHLADOVKY.md (kľúč "thumb3" v epizóde je povinný pre každé dlhé video).

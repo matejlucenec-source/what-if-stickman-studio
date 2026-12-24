@@ -6,5 +6,11 @@
  "question": "Have you ever felt an earthquake? Did your phone warn you, or did the shaking come first?",
  "thumbtext": "PHONE BEATS QUAKE",
  "channel": "Get New Infos",
- "order": 1
+ "order": 1,
+ "thumb3": {
+  "prompt": "Close-up of a hand holding a smartphone with a glowing red warning triangle on the screen, behind it out of focus a city street with buildings cracking and dust in the air",
+  "en": "IT KNOWS|*FIRST*",
+  "sk": "VIE TO|*PRVÝ*",
+  "nori": "sad"
+ }
 }

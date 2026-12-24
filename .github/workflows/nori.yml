@@ -85,7 +85,7 @@ jobs:
             ffmpeg -v error -y -ss 0.3 -i ../out/${S}_$L.mp4 -frames:v 1 -q:v 3 ../out/${S}_${L}_thumb.jpg
             python3 -c "import json,sys;m=json.load(open('$P/meta.json'));[open(f'../out/${S}_${L}_{k}.txt','w').write(m[k]) for k in ('title','description','hashtags','question','thumbtext')]"
           done
-          cd ../nowmation && python3 thumbai.py dir ../out || true
+          cd ../nowmation && python3 thumbpro.py dir ../out wow || true
       - name: Telegram
         if: env.SLUG != '' && (github.event_name == 'schedule' || inputs.send == 'yes')
         run: |

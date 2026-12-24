@@ -82,7 +82,7 @@ jobs:
       - name: Send to Telegram
         if: env.SKIP != '1'
         run: |
-          python3 thumbai.py dir out || true   # AI thumbnails (owner 2026-12-17)
+          python3 thumbpro.py dir out wow || true   # AI thumbnails (owner 2026-12-17)
           python3 telegram_send.py out "$SLUG" "Get New Infos" "Naučíme sa"
       - name: Remember script
         if: env.SKIP != '1'

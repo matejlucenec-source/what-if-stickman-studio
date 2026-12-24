@@ -3576,5 +3576,14 @@
    "hashtags": "#zaujimavosti #veda #lode #panama #fakty",
    "social": "Lode prejdú cez Panamu po 26 metrov vysokom schodisku z vody. A každý prejazd vyleje do mora 200 miliónov litrov sladkej vody."
   }
+ },
+ "thumb3": {
+  "prompt": "Seen from a very low front angle: one gigantic red cargo ship loaded with colourful containers squeezed between the two tall concrete walls of a canal lock, huge bow, one tiny worker in an orange vest looking up at it, bright blue sky",
+  "en": "WHO LIFTS|*THIS?*",
+  "sk": "KTO TOTO|*ZDVIHNE?*",
+  "target": [
+   0.6,
+   0.55
+  ]
  }
 }
