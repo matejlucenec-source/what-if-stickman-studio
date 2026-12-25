@@ -1,0 +1,369 @@
+{
+ "slug": "lift_springen",
+ "format": "short",
+ "fps": 30,
+ "video_seconds": 39.1,
+ "mood": "tense",
+ "thumb_at": 1.2,
+ "title": {
+  "de": "Aufzug fällt: Springst du im letzten Moment? #shorts"
+ },
+ "description": {
+  "de": "Springen hilft im fallenden Aufzug nicht: Ein Sprung bringt etwa drei Meter pro Sekunde, der Fall ein Vielfaches davon. Rechnung: 30 Meter freier Fall ergeben rund 24 m/s, also etwa 87 km/h.\n\nDer ganze Aufzug, aufgeschnitten in 3D: „Dein Aufzug fällt nach oben. Und kein Seil ist gerissen“ (langes Video auf diesem Kanal)\n\nQuellen:\n- TÜV-Verband, Aufzüge (mindestens drei Tragmittel, Fangvorrichtung): https://www.tuev-verband.de/anlagen/aufzuege\n- TU Wien, Diplomarbeit Dolnik (zwölffache Seilsicherheit): https://repositum.tuwien.at/bitstream/20.500.12708/8382/2/Dolnik%20Stephan%20-%202014%20-%20Modernisierung%20von%20Aufzugsanlagen%20Prozessanalyse%20und...pdf\n- KONE, Gefahren an Aufzügen (Gegengewicht, „Sturz nach oben“, EN 81-20): https://www.kone.de/Images/KONE_Live-Onlinetraining_Gefahren-an-Aufzuegen_Handout_tcm26-147475.pdf\n- Wikipedia, Absturz nach oben (Gegengewicht = Kabine mit halber Nennlast): https://de.wikipedia.org/wiki/Absturz_nach_oben\n- Global News, Chile 2014, 31 Stockwerke in 15 Sekunden: https://globalnews.ca/news/1383142/watch-out-of-control-elevator-climbs-31-floors-in-15-seconds-with-man-inside-smashes-into-roof\n\n#shorts #aufzug #technik"
+ },
+ "hashtags": {
+  "de": "#aufzug #physik #mythos #wissen #3d"
+ },
+ "thumb_text": {
+  "de": "Springst du? *JETZT?*"
+ },
+ "question": {
+  "de": "Springen oder hinlegen? Sei ehrlich."
+ },
+ "hook": {
+  "de": "SPRINGST DU?"
+ },
+ "labelText": {},
+ "thumb_file": "lift_springen_thumb.jpg",
+ "beats": [
+  {
+   "at": 0.0,
+   "text": {
+    "de": "Dein Aufzug fällt. Springst du kurz vor dem Aufprall hoch?"
+   }
+  },
+  {
+   "at": 3.87,
+   "text": {
+    "de": "Du hast eine Sekunde. Springen? Oder hinlegen?"
+   },
+   "tag": {
+    "de": "SPRINGEN ODER LIEGEN?"
+   }
+  },
+  {
+   "at": 6.93,
+   "text": {
+    "de": "Rechnen wir. Zehn Stockwerke freier Fall, das sind am Ende fast neunzig Kilometer pro Stunde."
+   },
+   "tag": {
+    "de": "≈ 87 km/h"
+   }
+  },
+  {
+   "at": 13.13,
+   "text": {
+    "de": "Dein bester Sprung nimmt dir davon vielleicht zehn weg."
+   },
+   "tag": {
+    "de": "− 10 km/h"
+   }
+  },
+  {
+   "at": 16.8,
+   "text": {
+    "de": "Du triffst also immer noch mit fast achtzig auf. Und den richtigen Moment siehst du nicht einmal."
+   },
+   "tag": {
+    "de": "≈ 76 km/h"
+   }
+  },
+  {
+   "at": 23.27,
+   "text": {
+    "de": "Flach hinlegen verteilt den Stoß besser. Ein Rettungsplan ist auch das nicht."
+   },
+   "tag": {
+    "de": "FLACH HINLEGEN"
+   }
+  },
+  {
+   "at": 28.4,
+   "text": {
+    "de": "Zum Glück brauchst du keinen. Unter deinen Füßen sitzen zwei Keile, die schneller sind als du."
+   },
+   "tag": {
+    "de": "ZWEI KEILE"
+   }
+  },
+  {
+   "at": 34.67,
+   "text": {
+    "de": "Nur in eine Richtung helfen sie meist nicht."
+   }
+  }
+ ],
+ "shots": [
+  {
+   "set": "demo_lift",
+   "mode": "x|c|27|6|3.6|10|gR",
+   "cam0": {
+    "pos": [
+     -0.6,
+     1.6,
+     5.6
+    ],
+    "look": [
+     -0.1,
+     1.2,
+     0
+    ],
+    "fov": 42
+   },
+   "cam1": {
+    "pos": [
+     -0.3,
+     1.4,
+     4.4799999999999995
+    ],
+    "look": [
+     -0.1,
+     1.2,
+     0
+    ],
+    "fov": 42
+   },
+   "t0": 0.0,
+   "t1": 3.87,
+   "scene": 1
+  },
+  {
+   "set": "demo_lift",
+   "mode": "x|c|9|9|4|10|j",
+   "cam0": {
+    "pos": [
+     -0.6,
+     1.6,
+     4.4
+    ],
+    "look": [
+     -0.1,
+     1.2,
+     0
+    ],
+    "fov": 42
+   },
+   "cam1": {
+    "pos": [
+     -0.3,
+     1.4,
+     3.5200000000000005
+    ],
+    "look": [
+     -0.1,
+     1.2,
+     0
+    ],
+    "fov": 42
+   },
+   "t0": 3.87,
+   "t1": 6.93,
+   "scene": 2
+  },
+  {
+   "set": "demo_lift",
+   "mode": "x|c|30|3|5.6|10|gR",
+   "cam0": {
+    "pos": [
+     -0.6,
+     1.6,
+     8.5
+    ],
+    "look": [
+     -0.1,
+     1.2,
+     0
+    ],
+    "fov": 42
+   },
+   "cam1": {
+    "pos": [
+     -0.3,
+     1.4,
+     6.800000000000001
+    ],
+    "look": [
+     -0.1,
+     1.2,
+     0
+    ],
+    "fov": 42
+   },
+   "t0": 6.93,
+   "t1": 13.13,
+   "scene": 3
+  },
+  {
+   "set": "demo_lift",
+   "mode": "x|c|9|9|4|10|j",
+   "cam0": {
+    "pos": [
+     -0.6,
+     1.7999999999999998,
+     4.6
+    ],
+    "look": [
+     -0.1,
+     1.4,
+     0
+    ],
+    "fov": 42
+   },
+   "cam1": {
+    "pos": [
+     -0.3,
+     1.5999999999999999,
+     3.6799999999999997
+    ],
+    "look": [
+     -0.1,
+     1.4,
+     0
+    ],
+    "fov": 42
+   },
+   "t0": 13.13,
+   "t1": 16.8,
+   "scene": 4
+  },
+  {
+   "set": "demo_lift",
+   "mode": "x|b|12|0.2|5.6|10|gR",
+   "cam0": {
+    "pos": [
+     -1.0,
+     2.2,
+     8
+    ],
+    "look": [
+     -0.1,
+     1.6,
+     0
+    ],
+    "fov": 42
+   },
+   "cam1": {
+    "pos": [
+     -0.6,
+     1.2,
+     6.4
+    ],
+    "look": [
+     -0.1,
+     0.8,
+     0
+    ],
+    "fov": 42
+   },
+   "t0": 16.8,
+   "t1": 23.27,
+   "scene": 5
+  },
+  {
+   "set": "demo_lift",
+   "mode": "x|c|9|9|5|10|x",
+   "cam0": {
+    "pos": [
+     -0.6,
+     1.4,
+     4.4
+    ],
+    "look": [
+     -0.1,
+     1.0,
+     0
+    ],
+    "fov": 42
+   },
+   "cam1": {
+    "pos": [
+     -0.3,
+     1.1,
+     3.5200000000000005
+    ],
+    "look": [
+     -0.1,
+     0.9,
+     0
+    ],
+    "fov": 42
+   },
+   "t0": 23.27,
+   "t1": 28.4,
+   "scene": 6
+  },
+  {
+   "set": "demo_lift",
+   "mode": "x|c|14|11.5|3|10|gRs",
+   "cam0": {
+    "pos": [
+     1.0,
+     0.5,
+     3.6
+    ],
+    "look": [
+     0,
+     -0.1,
+     0
+    ],
+    "fov": 42
+   },
+   "cam1": {
+    "pos": [
+     0.7,
+     0.15,
+     2.7
+    ],
+    "look": [
+     0.05,
+     -0.15,
+     0
+    ],
+    "fov": 42
+   },
+   "labels": [
+    {
+     "id": "wedge",
+     "at": 0.5,
+     "side": "r"
+    }
+   ],
+   "t0": 28.4,
+   "t1": 34.67,
+   "scene": 7
+  },
+  {
+   "set": "demo_lift",
+   "mode": "x|c|3|22|3.2|10|gB",
+   "cam0": {
+    "pos": [
+     -0.6,
+     1.6,
+     6.4
+    ],
+    "look": [
+     -0.1,
+     1.2,
+     0
+    ],
+    "fov": 42
+   },
+   "cam1": {
+    "pos": [
+     -0.3,
+     1.4,
+     5.120000000000001
+    ],
+    "look": [
+     -0.1,
+     1.2,
+     0
+    ],
+    "fov": 42
+   },
+   "t0": 34.67,
+   "t1": 37.6,
+   "scene": 8
+  }
+ ]
+}

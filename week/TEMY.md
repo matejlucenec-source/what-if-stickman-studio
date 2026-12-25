@@ -7,7 +7,7 @@
   Shorts: 1 rieka zmenila smer a more sa zrodilo za dva roky; 2 mesto pod vodou: odídeš, alebo čakáš?; 3 číslo: 58 × 42 km z jednej diery (earthmagazine).
 - [x] Po 28. 12. Príbehobox: baník a klopanie (hotové, banik).
 - [x] Ut 29. 12. Get New Infos: Harry Potter a kalendár (hotové).
-- [ ] **St 30. 12. 3D Versteht: „Das Seil reißt. Und der Aufzug fällt nach oben.“** Výťah.
+- [x] **St 30. 12. 3D Versteht (hotové, lift): „Das Seil reißt. Und der Aufzug fällt nach oben.“** Výťah.
   Overené: kabínu drží 4 až 8 lán a každé ju udrží samo, k tomu obmedzovač rýchlosti, ktorý zovrie koľajnice (scienceabc.com, howstuffworks); 1945 Betty Lou Oliver prežila pád o 75 poschodí v Empire State Building po náraze lietadla (Guinness).
   Overiť: protiváha je ťažšia než prázdna kabína, preto pri zlyhaní brzdy ide prázdny výťah hore; Otis a jeho ukážka 1853/54; „jediný voľný pád pre pretrhnuté lano“. ZVRAT: nebezpečný smer je hore a zachránilo ju práve to spadnuté lano pod kabínou (vysvetlenie je len pravdepodobné, povedať to nahlas). Bez zranení v obraze.
   Shorts: 1 výťah padá hore; 2 stlačíš tlačidlo zatvárania: funguje?; (overiť) 3 číslo: jedno lano z ôsmich stačí.

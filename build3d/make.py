@@ -477,6 +477,13 @@ def render_long(ep, lang, framesdir, outdir, preview, fps_r, fps_o, vdir=None):
     print('wrote', out, '| chapters:', ', '.join(fmt_ts(t) for t, _ in chs), flush=True)
 
 
+def own_thumb(ep, outdir, langs):
+    """thumb_file (next to the episode, composed by hand, e.g. episodes/thumb_lift.py) replaces the automatic thumbnail"""
+    f = os.path.join(HERE, 'episodes', ep.get('thumb_file') or '-')
+    if os.path.exists(f):
+        for lang in langs: Image.open(f).convert('RGB').save(os.path.join(outdir, f"{ep['slug']}_{lang}_thumb.jpg"), quality=93)
+
+
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('episode'); ap.add_argument('frames'); ap.add_argument('out')
     ap.add_argument('--langs', default='en,sk'); ap.add_argument('--preview', action='store_true')
@@ -487,6 +494,7 @@ def main():
     ep = json.load(open(os.path.join(a.voice, 'episode.json') if a.voice else a.episode, encoding='utf-8'))
     for lang in a.langs.split(','):
         (render_long if ep.get('format') == 'long' else render_lang)(ep, lang, a.frames, a.out, a.preview, a.fps, a.out_fps or a.fps, vdir)
+    own_thumb(ep, a.out, a.langs.split(','))
 
 
 if __name__ == '__main__':

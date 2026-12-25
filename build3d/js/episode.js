@@ -12,6 +12,7 @@ import { rbox, mat, canvasTex, cyl, at } from './util.js';
 import { buildHouseSteps, ALL as HOUSE_ALL } from './house_steps.js';
 import { SECTIONS } from './sections.js';
 import { WAND } from './wand.js';
+import { LIFT } from './lift.js';
 import { DEMOS } from './demos.js';
 
 const Q = new URLSearchParams(location.search);
@@ -100,7 +101,7 @@ function buildStepSet(name) {
     const post = () => makePost(renderer, scene, camera, RW, RH, { tint: [1, 1, 1], vignette: 0.22, blur: 3 * SCALE * SS, focusY: 0.5, band: 0.3, aoRadius: 0.8, aoIntensity: 2.0 });
     S = { kind: 'site', scene, camera, post, world, anchors: world.anchors, exposure: 1.0 };
   } else {
-    const D = name.startsWith('demo_') ? { ...DEMOS, ...WAND }[name.slice(5)]() : SECTIONS[name.slice(4)](); scene.add(D.root); const K = D.look || {}; scene.background = gradientBg(...(K.bg || ['#e9edf1', '#c9d2da'])); scene.environmentIntensity = K.env ?? 0.6;
+    const D = name.startsWith('demo_') ? { ...DEMOS, ...WAND, ...LIFT }[name.slice(5)]() : SECTIONS[name.slice(4)](); scene.add(D.root); const K = D.look || {}; scene.background = gradientBg(...(K.bg || ['#e9edf1', '#c9d2da'])); scene.environmentIntensity = K.env ?? 0.6;
     lights(scene, K.sun || ['#fff4e6', 3.0, [2.5, 4, 3.5]], K.hemi || ['#f2f6ff', '#6b6458', 1.0], K.shadow || (name === 'demo_tools' ? 8 : 3.5), 0.006);
     const camera = new THREE.PerspectiveCamera(40, W / H, 0.02, 80);
     const post = () => makePost(renderer, scene, camera, RW, RH, { dof: { focus: 2, aperture: 0.006, maxblur: 0.006 }, bloom: D.bloom, aoRadius: 0.06, aoIntensity: 1.8, vignette: 0.2, tint: [1, 1, 1] });

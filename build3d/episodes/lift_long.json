@@ -1,0 +1,2170 @@
+{
+ "slug": "lift_long",
+ "format": "long",
+ "fps": 30,
+ "parts": 20,
+ "video_seconds": 253.9,
+ "accent": "#ffb347",
+ "mood": "tension",
+ "tail": 6.0,
+ "title": {
+  "de": "Dein Aufzug fällt nach oben. Und kein Seil ist gerissen"
+ },
+ "description": {
+  "de": "Ein Seil reißt, und du denkst, du fällst nach unten. Aber die Richtung, vor der dich niemand warnt, ist oben. Wir schneiden einen Aufzugsschacht in 3D auf: Seile, Fangvorrichtung, Gegengewicht, Bremse und der tiefste Sturz, den je ein Mensch im Aufzug überlebt hat.\n\nKapitel:\n0:00 Die falsche Richtung\n\nGut zu wissen: Die 3D-Szenen sind vereinfacht nachgebaut. Warum Betty Lou Oliver überlebte, ist nicht restlos geklärt; die aufgetürmten Ausgleichsseile und das Luftpolster gelten als wahrscheinlichste Erklärung. Im Ernstfall gilt: ruhig bleiben, Notruftaste drücken, nicht selbst aussteigen.\n\nQuellen:\n- TÜV-Verband, Aufzüge (mindestens drei Tragmittel, Fangvorrichtung): https://www.tuev-verband.de/anlagen/aufzuege\n- TU Wien, Diplomarbeit Dolnik (zwölffache Seilsicherheit): https://repositum.tuwien.at/bitstream/20.500.12708/8382/2/Dolnik%20Stephan%20-%202014%20-%20Modernisierung%20von%20Aufzugsanlagen%20Prozessanalyse%20und...pdf\n- KONE, Gefahren an Aufzügen (Gegengewicht, „Sturz nach oben“, EN 81-20): https://www.kone.de/Images/KONE_Live-Onlinetraining_Gefahren-an-Aufzuegen_Handout_tcm26-147475.pdf\n- Wikipedia, Absturz nach oben (Gegengewicht = Kabine mit halber Nennlast): https://de.wikipedia.org/wiki/Absturz_nach_oben\n- Global News, Chile 2014, 31 Stockwerke in 15 Sekunden: https://globalnews.ca/news/1383142/watch-out-of-control-elevator-climbs-31-floors-in-15-seconds-with-man-inside-smashes-into-roof\n- Elevator World, 75 Years, 75 Floors (Empire State Building 1945): https://elevatorworld.com/article/75-years-75-floors/\n\n#aufzug #technik #3d"
+ },
+ "hashtags": {
+  "de": "#aufzug #technik #physik #wissen #ingenieur #sicherheit #empirestatebuilding #3danimation"
+ },
+ "thumb_text": {
+  "de": "Er fällt|*nach oben*"
+ },
+ "question": {
+  "de": "Voll oder leer: In welcher Kabine wärst du lieber?"
+ },
+ "thumb_at": 135.4,
+ "chapters": [
+  {
+   "beat": 0,
+   "title": {
+    "de": "Die falsche Richtung"
+   }
+  },
+  {
+   "beat": 5,
+   "title": {
+    "de": "Fünf Seile"
+   }
+  },
+  {
+   "beat": 11,
+   "title": {
+    "de": "Der Mann auf der Plattform"
+   }
+  },
+  {
+   "beat": 17,
+   "title": {
+    "de": "Das Rad und die Keile"
+   }
+  },
+  {
+   "beat": 22,
+   "title": {
+    "de": "Voll oder leer?"
+   }
+  },
+  {
+   "beat": 31,
+   "title": {
+    "de": "Nach oben"
+   }
+  },
+  {
+   "beat": 37,
+   "title": {
+    "de": "Fünfundsiebzig Stockwerke"
+   }
+  }
+ ],
+ "subscribe": {
+  "beat": 26,
+  "offset": 0.4
+ },
+ "sfx_at": [],
+ "beats": [
+  {
+   "at": 0.0,
+   "text": {
+    "de": "Du steigst allein in einen Aufzug. Und dann reißt ein Seil."
+   }
+  },
+  {
+   "at": 3.93,
+   "text": {
+    "de": "Dein Kopf sagt: Jetzt falle ich. Nach unten."
+   }
+  },
+  {
+   "at": 6.87,
+   "text": {
+    "de": "Aber die Richtung, vor der dich niemand warnt, ist oben."
+   },
+   "label": {
+    "de": "FALSCHE RICHTUNG"
+   }
+  },
+  {
+   "at": 10.6,
+   "text": {
+    "de": "Es gab einen Mann, den sein Aufzug in fünfzehn Sekunden einunddreißig Stockwerke nach oben riss."
+   },
+   "label": {
+    "de": "31 STOCKWERKE · 15 s"
+   }
+  },
+  {
+   "at": 17.0,
+   "text": {
+    "de": "Und eine Frau, die fünfundsiebzig Stockwerke tief fiel. Was sie wohl gerettet hat, siehst du am Ende."
+   },
+   "label": {
+    "de": "75 STOCKWERKE"
+   }
+  },
+  {
+   "at": 23.73,
+   "text": {
+    "de": "Fangen wir mit deiner Angst an: dem Seil."
+   }
+  },
+  {
+   "at": 26.47,
+   "text": {
+    "de": "Es ist nämlich fast nie nur eins. Meist sind es mindestens drei, hier sind es fünf."
+   },
+   "label": {
+    "de": "5 SEILE"
+   }
+  },
+  {
+   "at": 32.0,
+   "text": {
+    "de": "Zusammen könnten sie das Zwölffache von dem halten, was an ihnen hängt."
+   },
+   "label": {
+    "de": "12-FACHE SICHERHEIT"
+   }
+  },
+  {
+   "at": 36.73,
+   "text": {
+    "de": "Machen wir den Test. Ein Seil reißt. Nichts passiert."
+   },
+   "label": {
+    "de": "4 VON 5"
+   }
+  },
+  {
+   "at": 40.27,
+   "text": {
+    "de": "Noch eins. Und noch eins. Die Kabine hängt weiter da."
+   },
+   "label": {
+    "de": "2 VON 5"
+   }
+  },
+  {
+   "at": 43.8,
+   "text": {
+    "de": "Rechnerisch reicht am Ende sogar ein einziges."
+   },
+   "label": {
+    "de": "1 VON 5"
+   }
+  },
+  {
+   "at": 46.87,
+   "text": {
+    "de": "Aber gut. Du hast heute richtig Pech. Alle fünf reißen."
+   },
+   "label": {
+    "de": "0 VON 5"
+   }
+  },
+  {
+   "at": 50.53,
+   "text": {
+    "de": "Genau für diesen Fall stellte sich ein Mann in New York auf eine Plattform. Hoch über dem Publikum."
+   },
+   "label": {
+    "de": "NEW YORK, 1854"
+   }
+  },
+  {
+   "at": 57.13,
+   "text": {
+    "de": "Er hieß Elisha Otis. Und er ließ das einzige Seil durchschlagen."
+   },
+   "label": {
+    "de": "ELISHA OTIS"
+   }
+  },
+  {
+   "at": 61.4,
+   "text": {
+    "de": "Die Plattform sackte ein Stück ab. Und blieb stehen."
+   }
+  },
+  {
+   "at": 64.87,
+   "text": {
+    "de": "Der Trick: Solange das Seil zieht, ist die Feder gebogen. Reißt es, schnellt sie auseinander und greift in die Zähne."
+   },
+   "label": {
+    "de": "DER TRICK"
+   }
+  },
+  {
+   "at": 72.67,
+   "text": {
+    "de": "Nicht die Kraft des Seils rettet dich. Sondern dass es plötzlich fehlt."
+   }
+  },
+  {
+   "at": 77.4,
+   "text": {
+    "de": "Diese Idee fährt bis heute unter deinen Füßen mit."
+   }
+  },
+  {
+   "at": 80.73,
+   "text": {
+    "de": "Oben im Schacht dreht sich ein kleines Rad mit. Wird die Kabine zu schnell, treibt es zwei Gewichte nach außen."
+   },
+   "label": {
+    "de": "DER BEGRENZER"
+   }
+  },
+  {
+   "at": 88.13,
+   "text": {
+    "de": "Klack. Das Rad blockiert. Sein Seil zieht unten an zwei Keilen."
+   },
+   "label": {
+    "de": "KLACK"
+   }
+  },
+  {
+   "at": 92.33,
+   "text": {
+    "de": "Und die beißen sich in die Schienen. Ganz ohne Strom."
+   },
+   "label": {
+    "de": "OHNE STROM"
+   }
+  },
+  {
+   "at": 95.87,
+   "text": {
+    "de": "Nach unten passt also ein ganzes System auf dich auf. Und nach oben?"
+   }
+  },
+  {
+   "at": 100.4,
+   "text": {
+    "de": "Jetzt eine Frage. Die Bremse versagt. In welcher Kabine wärst du lieber: in der vollen oder in der leeren?"
+   },
+   "label": {
+    "de": "VOLL ODER LEER?"
+   }
+  },
+  {
+   "at": 107.47,
+   "text": {
+    "de": "Die meisten denken: leer. Weniger Gewicht, weniger Gefahr."
+   },
+   "label": {
+    "de": "LEER?"
+   }
+  },
+  {
+   "at": 111.33,
+   "text": {
+    "de": "Falsch. Schau, was auf der anderen Seite hängt."
+   }
+  },
+  {
+   "at": 114.47,
+   "text": {
+    "de": "Ein Gegengewicht. Es wiegt so viel wie die Kabine plus die halbe erlaubte Last."
+   },
+   "label": {
+    "de": "KABINE + ½ LAST"
+   }
+  },
+  {
+   "at": 119.73,
+   "text": {
+    "de": "So muss der Motor viel weniger heben. Es ist eine Waage."
+   },
+   "label": {
+    "de": "EINE WAAGE"
+   }
+  },
+  {
+   "at": 123.47,
+   "text": {
+    "de": "Bist du allein drin, ist die andere Seite schwerer. Viel schwerer."
+   }
+  },
+  {
+   "at": 127.87,
+   "text": {
+    "de": "Nur die Bremse hält die Waage fest. Lässt sie los, kippt sie."
+   },
+   "label": {
+    "de": "NUR DIE BREMSE"
+   }
+  },
+  {
+   "at": 131.93,
+   "text": {
+    "de": "Und du fällst. Nach oben."
+   },
+   "label": {
+    "de": "NACH OBEN"
+   }
+  },
+  {
+   "at": 133.93,
+   "text": {
+    "de": "Fachleute nennen das wirklich so: Absturz nach oben. In der vollen Kabine ginge es nach unten. Und da greifen die Keile."
+   },
+   "label": {
+    "de": "ABSTURZ NACH OBEN"
+   }
+  },
+  {
+   "at": 141.93,
+   "text": {
+    "de": "Chile, zweitausendvierzehn. Ein Mann steigt unten in einem Hochhaus ein. Die Tür ist noch offen, da fährt der Aufzug schon los."
+   },
+   "label": {
+    "de": "CHILE, 2014"
+   }
+  },
+  {
+   "at": 150.4,
+   "text": {
+    "de": "Er drückt verzweifelt auf die Knöpfe. Nichts reagiert."
+   }
+  },
+  {
+   "at": 154.0,
+   "text": {
+    "de": "Fünfzehn Sekunden später prallt die Kabine oben gegen das Schachtende. Der Mann überlebt, schwer verletzt."
+   },
+   "label": {
+    "de": "15 SEKUNDEN"
+   }
+  },
+  {
+   "at": 161.07,
+   "text": {
+    "de": "Das Problem war nicht das Seil, vor dem sich alle fürchten. Es war die Richtung, an die keiner denkt."
+   }
+  },
+  {
+   "at": 167.8,
+   "text": {
+    "de": "Darum müssen neue Seilaufzüge in Europa heute auch nach oben bremsen können. Zum Beispiel mit Backen, die das Seil packen."
+   },
+   "label": {
+    "de": "SEILBREMSE"
+   }
+  },
+  {
+   "at": 175.93,
+   "text": {
+    "de": "Ältere Anlagen wurden oft ohne diesen Schutz gebaut. Man kann ihn nachrüsten."
+   }
+  },
+  {
+   "at": 181.07,
+   "text": {
+    "de": "Und jetzt die Frau vom Anfang. Betty Lou Oliver, zwanzig Jahre alt. New York, neunzehnhundertfünfundvierzig."
+   },
+   "label": {
+    "de": "BETTY LOU OLIVER, 1945"
+   }
+  },
+  {
+   "at": 188.27,
+   "text": {
+    "de": "Ein Flugzeug rast im Nebel in das Empire State Building. Es zerstört die Seile. Sogar das Seil für die Notbremse."
+   },
+   "label": {
+    "de": "EMPIRE STATE BUILDING"
+   }
+  },
+  {
+   "at": 195.8,
+   "text": {
+    "de": "Alles, was sie hätte halten können, war ausgefallen. Und sie fiel. Fünfundsiebzig Stockwerke."
+   },
+   "label": {
+    "de": "75 STOCKWERKE"
+   }
+  },
+  {
+   "at": 202.0,
+   "text": {
+    "de": "Sie hätte sterben müssen. Aber schau unter die Kabine."
+   }
+  },
+  {
+   "at": 205.6,
+   "text": {
+    "de": "Dort hingen noch mehr Seile, zum Ausgleich. Sie kamen zuerst unten an und türmten sich auf. Schlinge auf Schlinge."
+   },
+   "label": {
+    "de": "DIE SEILE VON UNTEN"
+   }
+  },
+  {
+   "at": 213.2,
+   "text": {
+    "de": "Unter ihr entstand eine Feder. Und die Luft im engen Schacht konnte kaum entweichen."
+   },
+   "label": {
+    "de": "FEDER + LUFTPOLSTER"
+   }
+  },
+  {
+   "at": 218.8,
+   "text": {
+    "de": "Sie überlebte. Schwer verletzt, aber sie lebte. Bis heute ist kein tieferer Sturz im Aufzug bekannt, den jemand überlebt hat."
+   },
+   "label": {
+    "de": "WELTREKORD"
+   }
+  },
+  {
+   "at": 227.13,
+   "text": {
+    "de": "Warum, weiß man nicht ganz sicher. Die wahrscheinlichste Erklärung: Gerettet haben sie ausgerechnet Seile."
+   },
+   "label": {
+    "de": "GERETTET VON SEILEN"
+   }
+  },
+  {
+   "at": 234.2,
+   "text": {
+    "de": "Und wenn du morgen einsteigst: Springen hilft dir nicht. Brauchst du auch nicht."
+   }
+  },
+  {
+   "at": 239.53,
+   "text": {
+    "de": "Denn auf dich passen fünf Seile, ein Rad, zwei Keile und eine Bremse auf. Frag dich nur kurz, was auf der anderen Seite hängt."
+   }
+  }
+ ],
+ "shots": [
+  {
+   "set": "demo_lift",
+   "mode": "x|c|9|9|4|10|r1",
+   "cam0": {
+    "pos": [
+     -1.6,
+     1.7,
+     5.4
+    ],
+    "look": [
+     -0.2,
+     1.25,
+     0
+    ],
+    "fov": 42
+   },
+   "cam1": {
+    "pos": [
+     -0.7,
+     1.4,
+     4.3
+    ],
+    "look": [
+     -0.25,
+     1.2,
+     0
+    ],
+    "fov": 42
+   },
+   "labels": [
+    {
+     "id": "rope",
+     "at": 2.2,
+     "side": "r"
+    }
+   ],
+   "t0": 0.0,
+   "t1": 3.93,
+   "scene": 1
+  },
+  {
+   "set": "demo_lift",
+   "mode": "x|c|9|9|4|10|r1",
+   "cam0": {
+    "pos": [
+     -0.9,
+     1.75,
+     2.9
+    ],
+    "look": [
+     -0.35,
+     1.5,
+     0
+    ],
+    "fov": 42
+   },
+   "cam1": {
+    "pos": [
+     -0.5,
+     1.65,
+     2.3
+    ],
+    "look": [
+     -0.35,
+     1.5,
+     0.1
+    ],
+    "fov": 42
+   },
+   "t0": 3.93,
+   "t1": 6.87,
+   "scene": 2
+  },
+  {
+   "set": "demo_lift",
+   "mode": "x|c|3|26|3.4|10|gBu",
+   "cam0": {
+    "pos": [
+     1.5,
+     1.2,
+     4.6
+    ],
+    "look": [
+     -0.2,
+     1.2,
+     0
+    ],
+    "fov": 42
+   },
+   "cam1": {
+    "pos": [
+     0.5,
+     1.5,
+     5.6
+    ],
+    "look": [
+     -0.1,
+     1.3,
+     0
+    ],
+    "fov": 42
+   },
+   "t0": 6.87,
+   "t1": 10.6,
+   "scene": 3
+  },
+  {
+   "set": "demo_lift",
+   "mode": "x|c|3|88|6.5|34|gB",
+   "cam0": {
+    "pos": [
+     -2.5,
+     3,
+     15
+    ],
+    "look": [
+     0,
+     2.5,
+     0
+    ],
+    "fov": 42
+   },
+   "cam1": {
+    "pos": [
+     -1.2,
+     2.6,
+     12
+    ],
+    "look": [
+     0,
+     2.2,
+     0
+    ],
+    "fov": 42
+   },
+   "t0": 10.6,
+   "t1": 17.0,
+   "scene": 4
+  },
+  {
+   "set": "demo_lift",
+   "mode": "x|c|230|120|7|80|goRk",
+   "cam0": {
+    "pos": [
+     -2.5,
+     3,
+     15
+    ],
+    "look": [
+     0,
+     2.5,
+     0
+    ],
+    "fov": 42
+   },
+   "cam1": {
+    "pos": [
+     -1.2,
+     2.6,
+     12
+    ],
+    "look": [
+     0,
+     2.2,
+     0
+    ],
+    "fov": 42
+   },
+   "t0": 17.0,
+   "t1": 23.73,
+   "scene": 5
+  },
+  {
+   "set": "demo_lift",
+   "mode": "x|c|6|9|3|10|",
+   "cam0": {
+    "pos": [
+     -1.5,
+     4.2,
+     3.2
+    ],
+    "look": [
+     -0.35,
+     3.2,
+     0
+    ],
+    "fov": 42
+   },
+   "cam1": {
+    "pos": [
+     -1.0,
+     3.7,
+     2.4
+    ],
+    "look": [
+     -0.3,
+     3.1,
+     0
+    ],
+    "fov": 42
+   },
+   "labels": [
+    {
+     "id": "rope",
+     "at": 0.5,
+     "side": "r"
+    }
+   ],
+   "t0": 23.73,
+   "t1": 26.47,
+   "scene": 6
+  },
+  {
+   "set": "demo_lift",
+   "mode": "x|c|9|9|5|10|",
+   "cam0": {
+    "pos": [
+     -1.5,
+     4.2,
+     3.2
+    ],
+    "look": [
+     -0.35,
+     3.2,
+     0
+    ],
+    "fov": 42
+   },
+   "cam1": {
+    "pos": [
+     -1.0,
+     3.7,
+     2.4
+    ],
+    "look": [
+     -0.3,
+     3.1,
+     0
+    ],
+    "fov": 42
+   },
+   "t0": 26.47,
+   "t1": 32.0,
+   "scene": 7
+  },
+  {
+   "set": "demo_lift",
+   "mode": "x|c|9|9|5|10|f",
+   "cam0": {
+    "pos": [
+     -1.6,
+     1.7,
+     5.4
+    ],
+    "look": [
+     -0.2,
+     1.25,
+     0
+    ],
+    "fov": 42
+   },
+   "cam1": {
+    "pos": [
+     -0.7,
+     1.4,
+     4.3
+    ],
+    "look": [
+     -0.25,
+     1.2,
+     0
+    ],
+    "fov": 42
+   },
+   "labels": [
+    {
+     "id": "rope",
+     "at": 0.3,
+     "side": "r"
+    }
+   ],
+   "t0": 32.0,
+   "t1": 36.73,
+   "scene": 8
+  },
+  {
+   "set": "demo_lift",
+   "mode": "x|c|9|9|5|10|fr1",
+   "cam0": {
+    "pos": [
+     -1.5,
+     4.2,
+     3.2
+    ],
+    "look": [
+     -0.35,
+     3.2,
+     0
+    ],
+    "fov": 42
+   },
+   "cam1": {
+    "pos": [
+     -1.0,
+     3.7,
+     2.4
+    ],
+    "look": [
+     -0.3,
+     3.1,
+     0
+    ],
+    "fov": 42
+   },
+   "t0": 36.73,
+   "t1": 40.27,
+   "scene": 9
+  },
+  {
+   "set": "demo_lift",
+   "mode": "x|c|9|9|5|10|fr3",
+   "cam0": {
+    "pos": [
+     -1.6,
+     1.7,
+     5.4
+    ],
+    "look": [
+     -0.2,
+     1.25,
+     0
+    ],
+    "fov": 42
+   },
+   "cam1": {
+    "pos": [
+     -0.7,
+     1.4,
+     4.3
+    ],
+    "look": [
+     -0.25,
+     1.2,
+     0
+    ],
+    "fov": 42
+   },
+   "t0": 40.27,
+   "t1": 43.8,
+   "scene": 10
+  },
+  {
+   "set": "demo_lift",
+   "mode": "x|c|9|9|5|10|fr4",
+   "cam0": {
+    "pos": [
+     -1.5,
+     4.2,
+     3.2
+    ],
+    "look": [
+     -0.35,
+     3.2,
+     0
+    ],
+    "fov": 42
+   },
+   "cam1": {
+    "pos": [
+     -1.0,
+     3.7,
+     2.4
+    ],
+    "look": [
+     -0.3,
+     3.1,
+     0
+    ],
+    "fov": 42
+   },
+   "labels": [
+    {
+     "id": "rope",
+     "at": 0.5,
+     "side": "r"
+    }
+   ],
+   "t0": 43.8,
+   "t1": 46.87,
+   "scene": 11
+  },
+  {
+   "set": "demo_lift",
+   "mode": "x|c|12|9.6|2.6|10|gR",
+   "cam0": {
+    "pos": [
+     -1.5,
+     3.4,
+     5.4
+    ],
+    "look": [
+     -0.3,
+     2.1,
+     0
+    ],
+    "fov": 42
+   },
+   "cam1": {
+    "pos": [
+     -1.0,
+     2.2,
+     4.8
+    ],
+    "look": [
+     -0.3,
+     1.4,
+     0
+    ],
+    "fov": 42
+   },
+   "t0": 46.87,
+   "t1": 50.53,
+   "scene": 12
+  },
+  {
+   "set": "demo_otis",
+   "mode": "stand",
+   "cam0": {
+    "pos": [
+     -1.4,
+     2.6,
+     9.4
+    ],
+    "look": [
+     0,
+     2.6,
+     0
+    ],
+    "fov": 42
+   },
+   "cam1": {
+    "pos": [
+     0.3,
+     2.9,
+     7.0
+    ],
+    "look": [
+     0,
+     2.8,
+     0
+    ],
+    "fov": 42
+   },
+   "t0": 50.53,
+   "t1": 57.13,
+   "scene": 13
+  },
+  {
+   "set": "demo_otis",
+   "mode": "cut",
+   "cam0": {
+    "pos": [
+     1.0,
+     3.6,
+     5.2
+    ],
+    "look": [
+     0.1,
+     3.3,
+     0
+    ],
+    "fov": 42
+   },
+   "cam1": {
+    "pos": [
+     0.8,
+     4.0,
+     4.4
+    ],
+    "look": [
+     0.1,
+     3.6,
+     0
+    ],
+    "fov": 42
+   },
+   "t0": 57.13,
+   "t1": 61.4,
+   "scene": 14
+  },
+  {
+   "set": "demo_otis",
+   "mode": "hold",
+   "cam0": {
+    "pos": [
+     1.9,
+     4.3,
+     2.4
+    ],
+    "look": [
+     0.6,
+     4.0,
+     0
+    ],
+    "fov": 42
+   },
+   "cam1": {
+    "pos": [
+     1.6,
+     4.2,
+     1.7
+    ],
+    "look": [
+     0.8,
+     4.0,
+     0
+    ],
+    "fov": 42
+   },
+   "labels": [
+    {
+     "id": "spring",
+     "at": 0.4,
+     "side": "r"
+    },
+    {
+     "id": "teeth",
+     "at": 1.2,
+     "side": "r"
+    }
+   ],
+   "t0": 61.4,
+   "t1": 64.87,
+   "scene": 15
+  },
+  {
+   "set": "demo_otis",
+   "mode": "cut",
+   "cam0": {
+    "pos": [
+     1.9,
+     4.3,
+     2.4
+    ],
+    "look": [
+     0.6,
+     4.0,
+     0
+    ],
+    "fov": 42
+   },
+   "cam1": {
+    "pos": [
+     1.6,
+     4.2,
+     1.7
+    ],
+    "look": [
+     0.8,
+     4.0,
+     0
+    ],
+    "fov": 42
+   },
+   "labels": [
+    {
+     "id": "spring",
+     "at": 0.3,
+     "side": "r"
+    }
+   ],
+   "t0": 64.87,
+   "t1": 72.67,
+   "scene": 16
+  },
+  {
+   "set": "demo_otis",
+   "mode": "hold",
+   "cam0": {
+    "pos": [
+     0.8,
+     2.8,
+     5.0
+    ],
+    "look": [
+     0,
+     3.0,
+     0
+    ],
+    "fov": 42
+   },
+   "cam1": {
+    "pos": [
+     0.2,
+     2.6,
+     6.8
+    ],
+    "look": [
+     0,
+     2.8,
+     0
+    ],
+    "fov": 42
+   },
+   "t0": 72.67,
+   "t1": 77.4,
+   "scene": 17
+  },
+  {
+   "set": "demo_lift",
+   "mode": "x|c|6|12|5|10|",
+   "cam0": {
+    "pos": [
+     -1.6,
+     -0.3,
+     3.8
+    ],
+    "look": [
+     -0.3,
+     0.2,
+     0
+    ],
+    "fov": 42
+   },
+   "cam1": {
+    "pos": [
+     -1.0,
+     -0.5,
+     3.2
+    ],
+    "look": [
+     -0.3,
+     0.1,
+     0
+    ],
+    "fov": 42
+   },
+   "labels": [
+    {
+     "id": "wedge",
+     "at": 0.8,
+     "side": "r"
+    }
+   ],
+   "t0": 77.4,
+   "t1": 80.73,
+   "scene": 18
+  },
+  {
+   "set": "demo_lift",
+   "mode": "x|t|9|9|6.5|10|G",
+   "cam0": {
+    "pos": [
+     -2.6,
+     1.2,
+     2.5
+    ],
+    "look": [
+     -1.7,
+     0.6,
+     0.2
+    ],
+    "fov": 42
+   },
+   "cam1": {
+    "pos": [
+     -2.0,
+     0.8,
+     1.7
+    ],
+    "look": [
+     -1.75,
+     0.58,
+     0.2
+    ],
+    "fov": 42
+   },
+   "labels": [
+    {
+     "id": "fly",
+     "at": 1,
+     "side": "r"
+    }
+   ],
+   "t0": 80.73,
+   "t1": 88.13,
+   "scene": 19
+  },
+  {
+   "set": "demo_lift",
+   "mode": "x|c|14|11.5|2.4|10|gRs",
+   "cam0": {
+    "pos": [
+     1.2,
+     0.5,
+     2.2
+    ],
+    "look": [
+     0.25,
+     -0.15,
+     0
+    ],
+    "fov": 42
+   },
+   "cam1": {
+    "pos": [
+     0.95,
+     0.1,
+     1.45
+    ],
+    "look": [
+     0.35,
+     -0.2,
+     0.05
+    ],
+    "fov": 42
+   },
+   "labels": [
+    {
+     "id": "wedge",
+     "at": 0.3,
+     "side": "r"
+    }
+   ],
+   "t0": 88.13,
+   "t1": 92.33,
+   "scene": 20
+  },
+  {
+   "set": "demo_lift",
+   "mode": "x|c|14|10.5|2.2|10|gRs",
+   "cam0": {
+    "pos": [
+     -1.6,
+     1.7,
+     5.4
+    ],
+    "look": [
+     -0.2,
+     1.25,
+     0
+    ],
+    "fov": 42
+   },
+   "cam1": {
+    "pos": [
+     -0.7,
+     1.4,
+     4.3
+    ],
+    "look": [
+     -0.25,
+     1.2,
+     0
+    ],
+    "fov": 42
+   },
+   "t0": 92.33,
+   "t1": 95.87,
+   "scene": 21
+  },
+  {
+   "set": "demo_lift",
+   "mode": "x|c|10.5|10.5|4|10|Rp",
+   "cam0": {
+    "pos": [
+     1.5,
+     1.2,
+     4.6
+    ],
+    "look": [
+     -0.2,
+     1.2,
+     0
+    ],
+    "fov": 42
+   },
+   "cam1": {
+    "pos": [
+     0.5,
+     1.5,
+     5.6
+    ],
+    "look": [
+     -0.1,
+     1.3,
+     0
+    ],
+    "fov": 42
+   },
+   "t0": 95.87,
+   "t1": 100.4,
+   "scene": 22
+  },
+  {
+   "set": "demo_lift",
+   "mode": "x|t|9|9|6|10|B",
+   "cam0": {
+    "pos": [
+     -1.0,
+     1.5,
+     5.0
+    ],
+    "look": [
+     0.1,
+     0.7,
+     0
+    ],
+    "fov": 42
+   },
+   "cam1": {
+    "pos": [
+     -0.3,
+     1.0,
+     4.0
+    ],
+    "look": [
+     0.2,
+     0.7,
+     0
+    ],
+    "fov": 42
+   },
+   "labels": [
+    {
+     "id": "brake",
+     "at": 0.8,
+     "side": "r"
+    }
+   ],
+   "t0": 100.4,
+   "t1": 107.47,
+   "scene": 23
+  },
+  {
+   "set": "demo_lift",
+   "mode": "x|c|9|9|5|10|e",
+   "cam0": {
+    "pos": [
+     -1.6,
+     1.7,
+     5.4
+    ],
+    "look": [
+     -0.2,
+     1.25,
+     0
+    ],
+    "fov": 42
+   },
+   "cam1": {
+    "pos": [
+     -0.7,
+     1.4,
+     4.3
+    ],
+    "look": [
+     -0.25,
+     1.2,
+     0
+    ],
+    "fov": 42
+   },
+   "t0": 107.47,
+   "t1": 111.33,
+   "scene": 24
+  },
+  {
+   "set": "demo_lift",
+   "mode": "x|w|16|16|4|10|",
+   "cam0": {
+    "pos": [
+     2.2,
+     1.6,
+     4.6
+    ],
+    "look": [
+     0.6,
+     1.1,
+     0
+    ],
+    "fov": 42
+   },
+   "cam1": {
+    "pos": [
+     1.6,
+     1.3,
+     3.6
+    ],
+    "look": [
+     0.7,
+     1.1,
+     0
+    ],
+    "fov": 42
+   },
+   "labels": [
+    {
+     "id": "cw",
+     "at": 0.8,
+     "side": "r"
+    }
+   ],
+   "t0": 111.33,
+   "t1": 114.47,
+   "scene": 25
+  },
+  {
+   "set": "demo_lift",
+   "mode": "x|w|16|11|6|10|",
+   "cam0": {
+    "pos": [
+     2.2,
+     1.6,
+     4.6
+    ],
+    "look": [
+     0.6,
+     1.1,
+     0
+    ],
+    "fov": 42
+   },
+   "cam1": {
+    "pos": [
+     1.6,
+     1.3,
+     3.6
+    ],
+    "look": [
+     0.7,
+     1.1,
+     0
+    ],
+    "fov": 42
+   },
+   "labels": [
+    {
+     "id": "cw",
+     "at": 0.2,
+     "side": "r"
+    }
+   ],
+   "t0": 114.47,
+   "t1": 119.73,
+   "scene": 26
+  },
+  {
+   "set": "demo_lift",
+   "mode": "x|13.5|9|15|5|10|",
+   "cam0": {
+    "pos": [
+     -2.5,
+     3,
+     15
+    ],
+    "look": [
+     0,
+     2.5,
+     0
+    ],
+    "fov": 42
+   },
+   "cam1": {
+    "pos": [
+     -1.2,
+     2.6,
+     12
+    ],
+    "look": [
+     0,
+     2.2,
+     0
+    ],
+    "fov": 42
+   },
+   "labels": [
+    {
+     "id": "car",
+     "at": 0.4,
+     "side": "l"
+    },
+    {
+     "id": "cw",
+     "at": 0.9,
+     "side": "r"
+    }
+   ],
+   "t0": 119.73,
+   "t1": 123.47,
+   "scene": 27
+  },
+  {
+   "set": "demo_lift",
+   "mode": "x|12|12|12|5|10|p",
+   "cam0": {
+    "pos": [
+     -0.8,
+     2.6,
+     9
+    ],
+    "look": [
+     0.1,
+     2.2,
+     0
+    ],
+    "fov": 42
+   },
+   "cam1": {
+    "pos": [
+     0.6,
+     2.0,
+     7.4
+    ],
+    "look": [
+     0.1,
+     1.9,
+     0
+    ],
+    "fov": 42
+   },
+   "labels": [
+    {
+     "id": "cw",
+     "at": 0.5,
+     "side": "r"
+    }
+   ],
+   "t0": 123.47,
+   "t1": 127.87,
+   "scene": 28
+  },
+  {
+   "set": "demo_lift",
+   "mode": "x|t|9|14|5|10|gBS",
+   "cam0": {
+    "pos": [
+     1.6,
+     1.4,
+     3.0
+    ],
+    "look": [
+     0.3,
+     0.7,
+     0.2
+    ],
+    "fov": 42
+   },
+   "cam1": {
+    "pos": [
+     1.1,
+     1.0,
+     2.5
+    ],
+    "look": [
+     0.3,
+     0.7,
+     0.3
+    ],
+    "fov": 42
+   },
+   "labels": [
+    {
+     "id": "brake",
+     "at": 0.3,
+     "side": "r"
+    }
+   ],
+   "t0": 127.87,
+   "t1": 131.93,
+   "scene": 29
+  },
+  {
+   "set": "demo_lift",
+   "mode": "x|c|3|24|3.4|10|gB",
+   "cam0": {
+    "pos": [
+     -0.9,
+     1.75,
+     2.9
+    ],
+    "look": [
+     -0.35,
+     1.5,
+     0
+    ],
+    "fov": 42
+   },
+   "cam1": {
+    "pos": [
+     -0.5,
+     1.65,
+     2.3
+    ],
+    "look": [
+     -0.35,
+     1.5,
+     0.1
+    ],
+    "fov": 42
+   },
+   "t0": 131.93,
+   "t1": 133.93,
+   "scene": 30
+  },
+  {
+   "set": "demo_lift",
+   "mode": "x|c|3|27|4.6|10|gBu",
+   "cam0": {
+    "pos": [
+     1.5,
+     1.2,
+     4.6
+    ],
+    "look": [
+     -0.2,
+     1.2,
+     0
+    ],
+    "fov": 42
+   },
+   "cam1": {
+    "pos": [
+     0.5,
+     1.5,
+     5.6
+    ],
+    "look": [
+     -0.1,
+     1.3,
+     0
+    ],
+    "fov": 42
+   },
+   "t0": 133.93,
+   "t1": 141.93,
+   "scene": 31
+  },
+  {
+   "set": "demo_lift",
+   "mode": "x|c|0|2.0|7|34|gd",
+   "cam0": {
+    "pos": [
+     -1.6,
+     1.7,
+     5.4
+    ],
+    "look": [
+     -0.2,
+     1.25,
+     0
+    ],
+    "fov": 42
+   },
+   "cam1": {
+    "pos": [
+     -0.7,
+     1.4,
+     4.3
+    ],
+    "look": [
+     -0.25,
+     1.2,
+     0
+    ],
+    "fov": 42
+   },
+   "t0": 141.93,
+   "t1": 150.4,
+   "scene": 32
+  },
+  {
+   "set": "demo_lift",
+   "mode": "x|c|6|30|4|34|lp",
+   "cam0": {
+    "pos": [
+     -0.9,
+     1.75,
+     2.9
+    ],
+    "look": [
+     -0.35,
+     1.5,
+     0
+    ],
+    "fov": 42
+   },
+   "cam1": {
+    "pos": [
+     -0.5,
+     1.65,
+     2.3
+    ],
+    "look": [
+     -0.35,
+     1.5,
+     0.1
+    ],
+    "fov": 42
+   },
+   "t0": 150.4,
+   "t1": 154.0,
+   "scene": 33
+  },
+  {
+   "set": "demo_lift",
+   "mode": "x|t|80|99|5.5|34|g",
+   "cam0": {
+    "pos": [
+     -3,
+     -1,
+     10
+    ],
+    "look": [
+     0,
+     -1.5,
+     0
+    ],
+    "fov": 42
+   },
+   "cam1": {
+    "pos": [
+     -2,
+     -1.2,
+     8
+    ],
+    "look": [
+     0,
+     -1.2,
+     0
+    ],
+    "fov": 42
+   },
+   "t0": 154.0,
+   "t1": 161.07,
+   "scene": 34
+  },
+  {
+   "set": "demo_lift",
+   "mode": "x|c|96|96|5|34|e",
+   "cam0": {
+    "pos": [
+     -2.5,
+     3,
+     15
+    ],
+    "look": [
+     0,
+     2.5,
+     0
+    ],
+    "fov": 42
+   },
+   "cam1": {
+    "pos": [
+     -1.2,
+     2.6,
+     12
+    ],
+    "look": [
+     0,
+     2.2,
+     0
+    ],
+    "fov": 42
+   },
+   "t0": 161.07,
+   "t1": 167.8,
+   "scene": 35
+  },
+  {
+   "set": "demo_lift",
+   "mode": "x|t|6|13|5|10|DA",
+   "cam0": {
+    "pos": [
+     -1.3,
+     0.5,
+     2.4
+    ],
+    "look": [
+     -0.35,
+     -0.1,
+     0
+    ],
+    "fov": 42
+   },
+   "cam1": {
+    "pos": [
+     -0.9,
+     0.1,
+     1.9
+    ],
+    "look": [
+     -0.35,
+     -0.15,
+     0
+    ],
+    "fov": 42
+   },
+   "labels": [
+    {
+     "id": "clamp",
+     "at": 0.4,
+     "side": "r"
+    }
+   ],
+   "t0": 167.8,
+   "t1": 175.93,
+   "scene": 36
+  },
+  {
+   "set": "demo_lift",
+   "mode": "x|c|6|9|4|10|D",
+   "cam0": {
+    "pos": [
+     -1.6,
+     1.7,
+     5.4
+    ],
+    "look": [
+     -0.2,
+     1.25,
+     0
+    ],
+    "fov": 42
+   },
+   "cam1": {
+    "pos": [
+     -0.7,
+     1.4,
+     4.3
+    ],
+    "look": [
+     -0.25,
+     1.2,
+     0
+    ],
+    "fov": 42
+   },
+   "t0": 175.93,
+   "t1": 181.07,
+   "scene": 37
+  },
+  {
+   "set": "demo_lift",
+   "mode": "x|c|225|225|6|80|ok",
+   "cam0": {
+    "pos": [
+     -0.9,
+     1.75,
+     2.9
+    ],
+    "look": [
+     -0.35,
+     1.5,
+     0
+    ],
+    "fov": 42
+   },
+   "cam1": {
+    "pos": [
+     -0.5,
+     1.65,
+     2.3
+    ],
+    "look": [
+     -0.35,
+     1.5,
+     0.1
+    ],
+    "fov": 42
+   },
+   "t0": 181.07,
+   "t1": 188.27,
+   "scene": 38
+  },
+  {
+   "set": "demo_lift",
+   "mode": "x|c|225|225|6|80|okr4",
+   "cam0": {
+    "pos": [
+     -1.5,
+     4.2,
+     3.2
+    ],
+    "look": [
+     -0.35,
+     3.2,
+     0
+    ],
+    "fov": 42
+   },
+   "cam1": {
+    "pos": [
+     -1.0,
+     3.7,
+     2.4
+    ],
+    "look": [
+     -0.3,
+     3.1,
+     0
+    ],
+    "fov": 42
+   },
+   "t0": 188.27,
+   "t1": 195.8,
+   "scene": 39
+  },
+  {
+   "set": "demo_lift",
+   "mode": "x|c|225|40|6|80|goRk",
+   "cam0": {
+    "pos": [
+     1.5,
+     1.2,
+     4.6
+    ],
+    "look": [
+     -0.2,
+     1.2,
+     0
+    ],
+    "fov": 42
+   },
+   "cam1": {
+    "pos": [
+     0.5,
+     1.5,
+     5.6
+    ],
+    "look": [
+     -0.1,
+     1.3,
+     0
+    ],
+    "fov": 42
+   },
+   "t0": 195.8,
+   "t1": 202.0,
+   "scene": 40
+  },
+  {
+   "set": "demo_lift",
+   "mode": "x|c|150|60|4|80|loRk",
+   "cam0": {
+    "pos": [
+     -1.6,
+     -0.3,
+     3.8
+    ],
+    "look": [
+     -0.3,
+     0.2,
+     0
+    ],
+    "fov": 42
+   },
+   "cam1": {
+    "pos": [
+     -1.0,
+     -0.5,
+     3.2
+    ],
+    "look": [
+     -0.3,
+     0.1,
+     0
+    ],
+    "fov": 42
+   },
+   "labels": [
+    {
+     "id": "comp",
+     "at": 0.6,
+     "side": "r"
+    }
+   ],
+   "t0": 202.0,
+   "t1": 205.6,
+   "scene": 41
+  },
+  {
+   "set": "demo_lift",
+   "mode": "x|b|30|6|6|80|loRkc",
+   "cam0": {
+    "pos": [
+     -1.8,
+     0.9,
+     4.6
+    ],
+    "look": [
+     -0.1,
+     -0.1,
+     0
+    ],
+    "fov": 42
+   },
+   "cam1": {
+    "pos": [
+     -1.0,
+     0.4,
+     3.6
+    ],
+    "look": [
+     -0.2,
+     -0.3,
+     0
+    ],
+    "fov": 42
+   },
+   "labels": [
+    {
+     "id": "coil",
+     "at": 2.5,
+     "side": "r"
+    }
+   ],
+   "t0": 205.6,
+   "t1": 213.2,
+   "scene": 42
+  },
+  {
+   "set": "demo_lift",
+   "mode": "x|c|7|1.2|5.5|80|DoRCa",
+   "cam0": {
+    "pos": [
+     -1.6,
+     -0.3,
+     3.8
+    ],
+    "look": [
+     -0.3,
+     0.2,
+     0
+    ],
+    "fov": 42
+   },
+   "cam1": {
+    "pos": [
+     -1.0,
+     -0.5,
+     3.2
+    ],
+    "look": [
+     -0.3,
+     0.1,
+     0
+    ],
+    "fov": 42
+   },
+   "t0": 213.2,
+   "t1": 218.8,
+   "scene": 43
+  },
+  {
+   "set": "demo_lift",
+   "mode": "x|b|-0.55|-0.55|6|80|oRC",
+   "cam0": {
+    "pos": [
+     -1.8,
+     0.9,
+     4.6
+    ],
+    "look": [
+     -0.1,
+     -0.1,
+     0
+    ],
+    "fov": 42
+   },
+   "cam1": {
+    "pos": [
+     -1.0,
+     0.4,
+     3.6
+    ],
+    "look": [
+     -0.2,
+     -0.3,
+     0
+    ],
+    "fov": 42
+   },
+   "labels": [
+    {
+     "id": "coil",
+     "at": 0.4,
+     "side": "r"
+    }
+   ],
+   "t0": 218.8,
+   "t1": 227.13,
+   "scene": 44
+  },
+  {
+   "set": "demo_lift",
+   "mode": "x|b|-0.55|-0.55|6|80|oRC",
+   "cam0": {
+    "pos": [
+     -1.2,
+     0.3,
+     3.0
+    ],
+    "look": [
+     -0.3,
+     -0.4,
+     0
+    ],
+    "fov": 42
+   },
+   "cam1": {
+    "pos": [
+     -2.2,
+     1.5,
+     6.5
+    ],
+    "look": [
+     0,
+     0.4,
+     0
+    ],
+    "fov": 42
+   },
+   "t0": 227.13,
+   "t1": 234.2,
+   "scene": 45
+  },
+  {
+   "set": "demo_lift",
+   "mode": "x|c|9|9|5|10|j",
+   "cam0": {
+    "pos": [
+     -1.6,
+     1.7,
+     5.4
+    ],
+    "look": [
+     -0.2,
+     1.25,
+     0
+    ],
+    "fov": 42
+   },
+   "cam1": {
+    "pos": [
+     -0.7,
+     1.4,
+     4.3
+    ],
+    "look": [
+     -0.25,
+     1.2,
+     0
+    ],
+    "fov": 42
+   },
+   "t0": 234.2,
+   "t1": 239.53,
+   "scene": 46
+  },
+  {
+   "set": "demo_lift",
+   "mode": "x|13.5|9|15|6|10|",
+   "cam0": {
+    "pos": [
+     -6,
+     6,
+     25
+    ],
+    "look": [
+     0,
+     0,
+     0
+    ],
+    "fov": 42
+   },
+   "cam1": {
+    "pos": [
+     -3,
+     2,
+     19
+    ],
+    "look": [
+     0,
+     0,
+     0
+    ],
+    "fov": 42
+   },
+   "labels": [
+    {
+     "id": "cw",
+     "at": 2,
+     "side": "r"
+    }
+   ],
+   "t0": 239.53,
+   "t1": 247.93,
+   "scene": 47
+  }
+ ],
+ "labelText": {},
+ "thumb_file": "lift_long_thumb.jpg",
+ "review": [
+  {
+   "who": "fakty",
+   "hook": 8.5,
+   "twist": 9,
+   "tension": 8,
+   "truth": 8.5,
+   "weakest": "Mittelteil (Begrenzer, Keile) ist am trockensten"
+  }
+ ]
+}

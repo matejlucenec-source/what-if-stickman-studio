@@ -1,0 +1,387 @@
+{
+ "slug": "lift_oben",
+ "format": "short",
+ "fps": 30,
+ "video_seconds": 33.3,
+ "mood": "tense",
+ "thumb_at": 1.2,
+ "title": {
+  "de": "Dieser Aufzug fällt nach oben #shorts"
+ },
+ "description": {
+  "de": "Bei einem Seilaufzug ist das Gegengewicht schwerer als eine fast leere Kabine. Versagt die Bremse, geht es nach oben.\n\nDer ganze Aufzug, aufgeschnitten in 3D: „Dein Aufzug fällt nach oben. Und kein Seil ist gerissen“ (langes Video auf diesem Kanal)\n\nQuellen:\n- TÜV-Verband, Aufzüge (mindestens drei Tragmittel, Fangvorrichtung): https://www.tuev-verband.de/anlagen/aufzuege\n- TU Wien, Diplomarbeit Dolnik (zwölffache Seilsicherheit): https://repositum.tuwien.at/bitstream/20.500.12708/8382/2/Dolnik%20Stephan%20-%202014%20-%20Modernisierung%20von%20Aufzugsanlagen%20Prozessanalyse%20und...pdf\n- KONE, Gefahren an Aufzügen (Gegengewicht, „Sturz nach oben“, EN 81-20): https://www.kone.de/Images/KONE_Live-Onlinetraining_Gefahren-an-Aufzuegen_Handout_tcm26-147475.pdf\n- Wikipedia, Absturz nach oben (Gegengewicht = Kabine mit halber Nennlast): https://de.wikipedia.org/wiki/Absturz_nach_oben\n- Global News, Chile 2014, 31 Stockwerke in 15 Sekunden: https://globalnews.ca/news/1383142/watch-out-of-control-elevator-climbs-31-floors-in-15-seconds-with-man-inside-smashes-into-roof\n\n#shorts #aufzug #technik"
+ },
+ "hashtags": {
+  "de": "#aufzug #technik #physik #wissen #3d"
+ },
+ "thumb_text": {
+  "de": "Er fällt *nach oben*"
+ },
+ "question": {
+  "de": "Voll oder leer: Wo würdest du einsteigen?"
+ },
+ "hook": {
+  "de": "ER FÄLLT NACH OBEN"
+ },
+ "labelText": {},
+ "thumb_file": "lift_oben_thumb.jpg",
+ "beats": [
+  {
+   "at": 0.0,
+   "text": {
+    "de": "Dieser Aufzug stürzt gerade ab. Nach oben."
+   }
+  },
+  {
+   "at": 2.8,
+   "text": {
+    "de": "Kein Seil ist gerissen. Der Strom ist auch nicht weg."
+   }
+  },
+  {
+   "at": 6.33,
+   "text": {
+    "de": "Nur die Bremse hat losgelassen."
+   },
+   "tag": {
+    "de": "DIE BREMSE"
+   }
+  },
+  {
+   "at": 8.4,
+   "text": {
+    "de": "Denn neben dir hängt ein Gegengewicht. Und das ist schwerer als du mitsamt der Kabine."
+   },
+   "tag": {
+    "de": "DAS GEGENGEWICHT"
+   }
+  },
+  {
+   "at": 14.13,
+   "text": {
+    "de": "Es fällt nach unten. Also fliegst du nach oben."
+   },
+   "tag": {
+    "de": "WIE EINE WAAGE"
+   }
+  },
+  {
+   "at": 17.27,
+   "text": {
+    "de": "In Chile riss es einen Mann einunddreißig Stockwerke hoch. In fünfzehn Sekunden."
+   },
+   "tag": {
+    "de": "31 STOCKWERKE · 15 s"
+   }
+  },
+  {
+   "at": 22.6,
+   "text": {
+    "de": "Eine halb volle Kabine wäre übrigens im Gleichgewicht. Eine volle sogar schwerer."
+   },
+   "tag": {
+    "de": "VOLL ODER LEER?"
+   }
+  },
+  {
+   "at": 28.0,
+   "text": {
+    "de": "Und das Teil, das dich davor schützt, siehst du fast nie."
+   }
+  }
+ ],
+ "shots": [
+  {
+   "set": "demo_lift",
+   "mode": "x|c|3|24|3|10|gB",
+   "cam0": {
+    "pos": [
+     -0.6,
+     1.6,
+     6.2
+    ],
+    "look": [
+     -0.1,
+     1.2,
+     0
+    ],
+    "fov": 42
+   },
+   "cam1": {
+    "pos": [
+     -0.3,
+     1.4,
+     4.960000000000001
+    ],
+    "look": [
+     -0.1,
+     1.2,
+     0
+    ],
+    "fov": 42
+   },
+   "t0": 0.0,
+   "t1": 2.8,
+   "scene": 1
+  },
+  {
+   "set": "demo_lift",
+   "mode": "x|c|9|9|4|10|",
+   "cam0": {
+    "pos": [
+     -0.8,
+     4.4,
+     5.2
+    ],
+    "look": [
+     -0.1,
+     3.2,
+     0
+    ],
+    "fov": 42
+   },
+   "cam1": {
+    "pos": [
+     -0.6,
+     3.6,
+     4.2
+    ],
+    "look": [
+     -0.1,
+     2.8,
+     0
+    ],
+    "fov": 42
+   },
+   "labels": [
+    {
+     "id": "rope",
+     "at": 0.4,
+     "side": "r"
+    }
+   ],
+   "t0": 2.8,
+   "t1": 6.33,
+   "scene": 2
+  },
+  {
+   "set": "demo_lift",
+   "mode": "x|t|9|13|4|10|gBS",
+   "cam0": {
+    "pos": [
+     1.0,
+     1.3,
+     4.6
+    ],
+    "look": [
+     0.2,
+     0.6,
+     0
+    ],
+    "fov": 42
+   },
+   "cam1": {
+    "pos": [
+     0.7,
+     1.0,
+     3.6
+    ],
+    "look": [
+     0.22,
+     0.65,
+     0.2
+    ],
+    "fov": 42
+   },
+   "labels": [
+    {
+     "id": "brake",
+     "at": 0.3,
+     "side": "r"
+    }
+   ],
+   "t0": 6.33,
+   "t1": 8.4,
+   "scene": 3
+  },
+  {
+   "set": "demo_lift",
+   "mode": "x|12|12|12|6|10|p",
+   "cam0": {
+    "pos": [
+     0.4,
+     2.4,
+     8.2
+    ],
+    "look": [
+     0.1,
+     2.0,
+     0
+    ],
+    "fov": 42
+   },
+   "cam1": {
+    "pos": [
+     0.6,
+     2.0,
+     6.6
+    ],
+    "look": [
+     0.15,
+     1.8,
+     0
+    ],
+    "fov": 42
+   },
+   "labels": [
+    {
+     "id": "cw",
+     "at": 0.8,
+     "side": "r"
+    }
+   ],
+   "t0": 8.4,
+   "t1": 14.13,
+   "scene": 4
+  },
+  {
+   "set": "demo_lift",
+   "mode": "x|13.5|6|19|4|10|g",
+   "cam0": {
+    "pos": [
+     -0.6,
+     0.4,
+     12
+    ],
+    "look": [
+     -0.1,
+     0,
+     0
+    ],
+    "fov": 42
+   },
+   "cam1": {
+    "pos": [
+     -0.3,
+     0.2,
+     9.600000000000001
+    ],
+    "look": [
+     -0.1,
+     0,
+     0
+    ],
+    "fov": 42
+   },
+   "t0": 14.13,
+   "t1": 17.27,
+   "scene": 5
+  },
+  {
+   "set": "demo_lift",
+   "mode": "x|c|3|85|6|34|gB",
+   "cam0": {
+    "pos": [
+     -0.6,
+     1.6,
+     8.5
+    ],
+    "look": [
+     -0.1,
+     1.2,
+     0
+    ],
+    "fov": 42
+   },
+   "cam1": {
+    "pos": [
+     -0.3,
+     1.4,
+     6.800000000000001
+    ],
+    "look": [
+     -0.1,
+     1.2,
+     0
+    ],
+    "fov": 42
+   },
+   "t0": 17.27,
+   "t1": 22.6,
+   "scene": 6
+  },
+  {
+   "set": "demo_lift",
+   "mode": "x|c|9|9|5|10|f",
+   "cam0": {
+    "pos": [
+     -0.6,
+     1.6,
+     5.6
+    ],
+    "look": [
+     -0.1,
+     1.2,
+     0
+    ],
+    "fov": 42
+   },
+   "cam1": {
+    "pos": [
+     -0.3,
+     1.4,
+     4.4799999999999995
+    ],
+    "look": [
+     -0.1,
+     1.2,
+     0
+    ],
+    "fov": 42
+   },
+   "t0": 22.6,
+   "t1": 28.0,
+   "scene": 7
+  },
+  {
+   "set": "demo_lift",
+   "mode": "x|t|6|13|3.6|10|DA",
+   "cam0": {
+    "pos": [
+     -1.3,
+     0.7,
+     3.6
+    ],
+    "look": [
+     -0.3,
+     0.2,
+     0
+    ],
+    "fov": 42
+   },
+   "cam1": {
+    "pos": [
+     -0.9,
+     0.2,
+     2.7
+    ],
+    "look": [
+     -0.33,
+     -0.05,
+     0
+    ],
+    "fov": 42
+   },
+   "labels": [
+    {
+     "id": "clamp",
+     "at": 0.9,
+     "side": "r"
+    }
+   ],
+   "t0": 28.0,
+   "t1": 31.8,
+   "scene": 8
+  }
+ ]
+}
