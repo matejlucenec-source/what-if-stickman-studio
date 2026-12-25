@@ -231,7 +231,8 @@ def render(it, out, lang, fmt, photos, preview=False, stills=None):
         for s in stills: Image.fromarray(frame(s)).save(os.path.join(out, f'still_{s:05.1f}.jpg'), quality=88)
         return T, total
     global _FR; _FR = frame; cv2.setNumThreads(1); from multiprocessing import get_context
-    with get_context('fork').Pool(os.cpu_count()) as pool: it_ = pool.imap(_one, range(int(total * SFPS)), chunksize=6); produce(it, pcms, hits, total, lambda t: next(it_), W, H, out, lang, seed, tmp)
+    from framepool import frames
+    with get_context('fork').Pool(os.cpu_count()) as pool: it_ = frames(pool, _one, int(total * SFPS)); produce(it, pcms, hits, total, lambda t: next(it_), W, H, out, lang, seed, tmp)
     return T, total
 
 

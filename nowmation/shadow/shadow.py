@@ -266,7 +266,8 @@ def render(it, out, lang, fmt, preview=False, stills=None):
         return T
     global _FR; _FR = frame; cv2.setNumThreads(1); n = int(total * FPS60)      # 60 pictures a second on all processors (owner 2026-12-24: "sekané")
     from multiprocessing import get_context
-    with get_context('fork').Pool(os.cpu_count()) as pool: it_ = pool.imap(_one, range(n), chunksize=6); produce(it, pcms, hits, total, lambda t: next(it_), W, H, out, lang, seed, tmp, FPS60)
+    from framepool import frames
+    with get_context('fork').Pool(os.cpu_count()) as pool: it_ = frames(pool, _one, n); produce(it, pcms, hits, total, lambda t: next(it_), W, H, out, lang, seed, tmp, FPS60)
     return T
 
 

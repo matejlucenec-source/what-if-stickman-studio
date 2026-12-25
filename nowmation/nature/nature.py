@@ -313,8 +313,9 @@ def render(M, out, fmt, preview, stills):
     hits += [(TK.at(*q[1:]), q[0], q[4] if len(q) > 4 else .7) for q in getattr(M, 'SOUNDS', [])]
     from multiprocessing import get_context
     global _FR; _FR = frame; cv2.setNumThreads(1)
+    from framepool import frames
     with get_context('fork').Pool(os.cpu_count()) as pool:
-        it_ = pool.imap(_one, range(n_all), chunksize=6); produce(it, pcms, hits, total, lambda t: next(it_), W, H, out, lang, 7, tmp, FPS)
+        it_ = frames(pool, _one, n_all); produce(it, pcms, hits, total, lambda t: next(it_), W, H, out, lang, 7, tmp, FPS)
     return T
 
 
