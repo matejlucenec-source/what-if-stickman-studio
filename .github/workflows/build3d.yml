@@ -9,9 +9,13 @@ on:
       send: {description: "yes = send to Telegram", required: false, default: "yes"}
       langs: {description: "languages", required: false, default: "en,de"}   # owner 2026-12-23: new 3D channels in English + German only
       voice_only: {description: "yes = only voice + pronunciation check (no frames)", required: false, default: "no"}
+      key: {description: "channel key of week.yml", required: false, default: ""}
+      slot: {description: "LONG, 1, 2 or 3", required: false, default: ""}
+      item: {description: "file name in week/sets.json", required: false, default: ""}
 concurrency: build3d-${{ inputs.episode }}   # different episodes render in parallel
 permissions:
   contents: write
+  actions: write
 jobs:
   plan:
     # voice first (owner, 2026-12-23): every sentence is voiced once here, the episode is re-timed so each shot lasts until its sentence
@@ -143,27 +147,23 @@ jobs:
       - name: Send to Telegram
         if: inputs.send == 'yes'
         working-directory: nowmation
+        env: {TG_SLOT: "${{ inputs.slot }}"}
         run: |
-          if [ "${{ needs.plan.outputs.long }}" = "yes" ]; then python3 telegram_send.py --long ../out "$SLUG" "3D (EN)" "Príbehobox" "3D (DE, nový kanál)"; else python3 telegram_send.py ../out "$SLUG" "3D (EN)" "Príbehobox" "3D (DE, nový kanál)"; fi
+          if [ "${{ needs.plan.outputs.long }}" = "yes" ]; then python3 telegram_send.py --long ../out "$SLUG" "3D (EN)" "Príbehobox" "3D Versteht"; else python3 telegram_send.py ../out "$SLUG" "3D (EN)" "Príbehobox" "3D Versteht"; fi
       - name: Review stills to the preview branch
         if: always()
         run: |
           mkdir -p /tmp/pv && cp out/*_sheet.jpg out/*_thumb.jpg /tmp/pv/ 2>/dev/null || true
           cd /tmp/pv && git init -q && git checkout -q -b preview-3d && git add . && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm r || exit 0
           git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" preview-3d
-      - name: Telegram alert on failure
-        if: failure()
-        working-directory: nowmation
-        run: python3 telegram_send.py --text "❌ 3D video (build3d) zlyhalo - $RUN_URL" || true
-  alert:
-    needs: frames
-    if: failure()
+  calendar:
+    needs: [plan, frames, make]
+    if: always() && inputs.key != ''
     runs-on: ubuntu-latest
-    env:
-      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
     steps:
       - uses: actions/checkout@v4
-      - name: Telegram alert
+      - name: Tell the calendar (sent or failed) and start the next package
+        env: {GH_TOKEN: "${{ github.token }}"}
         run: |
-          cd nowmation && python3 telegram_send.py --text "❌ 3D video - renderovanie snímok zlyhalo - ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" || true
+          python3 week/week.py mark "${{ inputs.key }}" "${{ inputs.slot }}" "${{ inputs.item }}" "$([ "${{ needs.make.result }}" = success ] && echo sent || echo fail)"
+          gh workflow run week.yml --ref main

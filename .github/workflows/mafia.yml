@@ -1,9 +1,7 @@
 name: Mafia stories (Černák style, SK + EN; long 16:9 + Short 9:16)
 # owner 2026-12-20: hypothetical "what if YOU" mixed with court-confirmed facts, FAKT / HYPOTÉZA labels, kern vector world
 on:
-  schedule:
-    - cron: "30 8 22 12 *"     # 22 Dec 9:30 Zurich, after the Gemini voice quota resets
-    - cron: "30 10 22 12 *"    # backup
+  # schedule removed 2026-12-25: only week.yml sends videos
   workflow_dispatch:
     inputs:
       short: {description: "Short story file (empty = none)", required: false, default: "mbank/01_cernak_short.json"}

@@ -2,9 +2,7 @@ name: Watchdog (starts a daily video that GitHub's late timers skipped)
 # owner 2026-12-23: Nori's three timers all fell through on 23 Dec and nobody noticed until the evening. In the evening this checks
 # that today's daily videos were made (their done-commit exists) and, if one is missing and not running, starts it once.
 on:
-  schedule:
-    - cron: "40 12 * * *"     # GitHub starts these hours late too, so they are set for the early afternoon
-    - cron: "10 15 * * *"
+  # schedule removed 2026-12-25: only week.yml sends videos
   workflow_dispatch: {}
 permissions:
   contents: read

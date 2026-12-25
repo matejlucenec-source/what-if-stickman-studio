@@ -1,25 +1,25 @@
 name: Nori Short (Get New Infos EN + Naučíme sa SK) -> Telegram
 on:
-  schedule:
-    # Days: nowmation/plan.py (owner 2026-12-24: long on Monday, its Short on Tuesday). GitHub starts crons 5-7 hours late, so the
-    # tries start early in the morning; each run makes at most one kind due today and not yet sent today (git log "nori <kind>:").
-    - cron: "23 4 * * *"
-    - cron: "23 7 * * *"
-    - cron: "23 10 * * *"
+  # no own schedule: week.yml (one calendar for all channels, owner 2026-12-25) starts it
   workflow_dispatch:
     inputs:
       slug: {description: "video slug in nori/videos (<slug>_en, <slug>_sk); empty = next unused", required: false, default: ""}
       kind: {description: "short or long (used when slug is empty)", required: false, default: "short"}
       send: {description: "yes = send to Telegram", required: false, default: "yes"}
       langs: {description: "languages to make and send (en, sk; auto = the channel whose turn it is, plan.py)", required: false, default: "auto"}
-concurrency: nori
+      key: {description: "channel key of week.yml", required: false, default: ""}
+      slot: {description: "LONG, 1, 2 or 3", required: false, default: ""}
+      item: {description: "file name in week/sets.json", required: false, default: ""}
+concurrency: "nori-${{ inputs.slug }}"
 permissions:
   contents: write
+  actions: write
 jobs:
   make:
     runs-on: ubuntu-latest
     timeout-minutes: 90
     env:
+      TG_SLOT: ${{ inputs.slot }}
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       GOOGLE_TTS_KEY: ${{ secrets.GOOGLE_TTS_KEY }}
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -99,12 +99,16 @@ jobs:
             echo $SLUG >> nori/done.txt && git add nori/done.txt && git commit -qm "nori $KIND: $SLUG sent" && git push -q origin HEAD:main && break
             sleep 5
           done
-      - name: Telegram alert on failure
-        if: failure()
-        run: cd nowmation && python3 telegram_send.py --text "❌ Nori ($SLUG) dnes zlyhal - ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" || true
       - name: Review stills to the preview branch
         if: always()
         run: |
           mkdir -p /tmp/pv && cp out/*_sheet.jpg out/*_thumb.jpg /tmp/pv/ 2>/dev/null || true
           cd /tmp/pv && git init -q && git checkout -q -b preview-nori && git add . && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm r || exit 0
           git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" preview-nori
+      - name: Tell the calendar (sent or failed) and start the next package
+        if: always() && inputs.key != ''
+        env: {GH_TOKEN: "${{ github.token }}"}
+        working-directory: ${{ github.workspace }}
+        run: |
+          python3 week/week.py mark "${{ inputs.key }}" "${{ inputs.slot }}" "${{ inputs.item }}" "$([ "${{ job.status }}" = success ] && echo sent || echo fail)"
+          gh workflow run week.yml --ref main

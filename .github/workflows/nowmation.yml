@@ -1,10 +1,6 @@
 name: nowMation + Príbehobox (Short, Wed + Sat, EN + SK)
 on:
-  schedule:
-    # Days: nowmation/plan.py (owner 2026-12-24). Early tries: GitHub starts crons 5-7 h late.
-    - cron: "7 4 * * *"
-    - cron: "7 6 * * *"
-    - cron: "7 9 * * *"
+  # schedule removed 2026-12-25: only week.yml sends videos
   workflow_dispatch:
     inputs:
       story:

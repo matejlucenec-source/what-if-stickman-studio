@@ -3,12 +3,7 @@ name: LONG videos (16:9, EN + SK) - nowMation/Príbehobox Tue + Fri, Get New Inf
 # nowmation/lbank/<YYYY-MM-DD>_<brand>_<slug>.json (written + fact-checked by Claude). An item is due when its date <= today.
 # Nothing is stored on GitHub: the Telegram copy (shrunk under 50 MB when needed) is the delivery.
 on:
-  schedule:
-    # Days: nowmation/plan.py (owner 2026-12-24). GitHub starts crons 5-7 hours late, so the tries start early in the morning;
-    # each run makes at most one brand that is due today and not yet made today (git log "long <brand>:").
-    - cron: "23 4 * * *"
-    - cron: "23 7 * * *"
-    - cron: "23 10 * * *"
+  # schedule removed 2026-12-25: only week.yml sends videos
   workflow_dispatch:
     inputs:
       file:

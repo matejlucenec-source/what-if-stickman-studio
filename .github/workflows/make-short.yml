@@ -3,10 +3,7 @@ on:
   push:
     branches: [main]
     paths: ["requests/**.json", "requests/**.txt"]
-  schedule:
-    - cron: "0 10 * * *"
-    - cron: "15 12 * * *"     # backup: GitHub sometimes drops/delays cron runs
-      timezone: "Europe/Zurich"
+  # schedule removed 2026-12-25: only week.yml sends videos
   workflow_dispatch:
     inputs:
       topic:

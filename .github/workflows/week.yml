@@ -1,0 +1,34 @@
+name: WEEK - the one calendar (Príbehobox, Get New Infos, 3D Versteht, nowMation, Naučíme sa)
+# owner 2026-12-25: every channel has its day (week/week.py): LONG + SHORT 1, next day SHORT 2, then SHORT 3. This is the only schedule
+# that sends videos here. It starts ONE package; the package's workflow reports back and starts this one again for the next.
+on:
+  schedule:
+    - cron: "23 0 * * *"
+    - cron: "23 2 * * *"
+    - cron: "23 4 * * *"
+    - cron: "23 6 * * *"
+    - cron: "23 9 * * *"
+    - cron: "23 13 * * *"
+    - cron: "23 17 * * *"
+  workflow_dispatch:
+permissions: {contents: write, actions: write}
+concurrency: week
+jobs:
+  next:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Next package
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          git fetch -q origin main && git reset -q --hard origin/main
+          read -r KEY SLOT F <<< "$(python3 week/week.py next)" || true; echo "next: ${KEY:-nothing} $SLOT $F"; [ -n "$KEY" ] || exit 0
+          python3 week/week.py mark "$KEY" "$SLOT" "$F" start
+          C=(-f key="$KEY" -f slot="$SLOT" -f item="$F" -f send=yes)
+          case "$KEY" in
+            pribehobox|gni|nowmation) W=studio.yml; C+=(-f file="${F#nowmation/}");;
+            naucime) W=nori.yml; C+=(-f slug="$F" -f langs=sk);;
+            3d) W=build3d.yml; C+=(-f episode="$F" -f langs=de);;
+          esac
+          gh workflow run "$W" --ref main "${C[@]}" || { python3 week/week.py mark "$KEY" "$SLOT" "$F" fail; exit 1; }

@@ -1,16 +1,15 @@
 name: Studio - Get New Infos (collage) + Príbehobox (shadow theatre)
 # owner 2026-12-24: long first, its 3 Shorts only after it was sent; a long that fails qc.py is never made. Days: nowmation/plan.py
 on:
-  schedule:
-    - cron: "37 3 * * *"
-    - cron: "37 5 * * *"
-    - cron: "37 7 * * *"
-    - cron: "37 10 * * *"
+  # no own schedule: week.yml (one calendar for all channels, owner 2026-12-25) starts it
   workflow_dispatch:
     inputs:
       file: {description: "item, e.g. collage/million.json (empty = what is due today)", required: false, default: ""}
       send: {description: "yes = send to Telegram and mark done", required: false, default: "yes"}
-permissions: {contents: write}
+      key: {description: "channel key of week.yml", required: false, default: ""}
+      slot: {description: "LONG, 1, 2 or 3", required: false, default: ""}
+      item: {description: "file name in week/sets.json", required: false, default: ""}
+permissions: {contents: write, actions: write}
 concurrency: "studio-${{ inputs.file }}"
 jobs:
   make:
@@ -23,6 +22,7 @@ jobs:
       TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
       TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
       FILE: ${{ inputs.file }}
+      TG_SLOT: ${{ inputs.slot }}
       SEND: ${{ inputs.send || 'yes' }}
       RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
     defaults: {run: {working-directory: nowmation}}
@@ -58,6 +58,10 @@ jobs:
             git fetch -q origin main && git reset -q --hard origin/main
             echo "$(TZ=Europe/Zurich date +%F) $SLUG $ENG-$KIND" >> studio_done.txt; git add studio_done.txt; git commit -qm "studio: $SLUG sent"; git push -q origin HEAD:main && break; sleep 5
           done
-      - name: Telegram alert on failure
-        if: failure()
-        run: python3 telegram_send.py --text "❌ Get New Infos / Príbehobox ($SLUG) zlyhalo - $RUN_URL" || true
+      - name: Tell the calendar (sent or failed) and start the next package
+        if: always() && inputs.key != ''
+        env: {GH_TOKEN: "${{ github.token }}"}
+        working-directory: ${{ github.workspace }}
+        run: |
+          python3 week/week.py mark "${{ inputs.key }}" "${{ inputs.slot }}" "${{ inputs.item }}" "$([ "${{ job.status }}" = success ] && echo sent || echo fail)"
+          gh workflow run week.yml --ref main
