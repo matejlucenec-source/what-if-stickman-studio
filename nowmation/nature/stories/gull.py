@@ -110,3 +110,4 @@ def take(c, S, t, k):
         if v > .02: tag(c, h[0] + 2, h[1] - 13.5, h[0] - 6, h[1] - 5, tx, v, s=.8)
     c.restore()
 def THUMB(S): return S.at(2, 'someone', -.6), ['*WHO*', 'IS IT', 'PLAYING?'], .27
+THUMB_FILE = 'gull_thumb.jpg'

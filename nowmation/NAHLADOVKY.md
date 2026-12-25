@@ -18,3 +18,10 @@ Zdroje: vidIQ (500 najúspešnejších náhľadoviek, jún 2026), GitHub: sergeb
 | 3D kanály | `build` | svetlé štúdio, rozrezaná vec, čierno-oranžové štítky |
 
 Ručný zápis v epizóde (má prednosť pred Gemini): `"thumb3": {"prompt": "anglický opis obrazu", "en": "WHO LIFTS|*THIS?*", "sk": "KTO TOTO|*ZDVIHNE?*", "nori": "wow|sad|smug|happy", "target": [x, y]}` (`|` = nový riadok, `*slovo*` = úderné slovo). Každé nové dlhé video ho musí mať.
+
+## Majiteľ 25. 12. 2026: „náhľadovky sú slabé“ – nové záväzné pravidlo
+Náhľadovka dlhého videa NIKDY nie je záber z videa s nápisom. Je to samostatne poskladaný obraz s JEDNOU myšlienkou, ktorú pochopíš za pol sekundy aj bez textu:
+- jedna obrovská vec, ktorá tam nemá čo robiť (zátka z vane v Gibraltári), alebo tvár s jasnou emóciou (nahnevaná čajka nad vydeseným červíkom)
+- 2–4 slová, ktoré spolu s obrazom tvoria otázku (WHERE IS THE SEA? / IT'S LYING), nikdy nie názov videa
+- text nikdy nezakrýva hlavu, oči ani hlavnú vec a nikdy netečie von z obrazu; najviac tri hlavné prvky, výrazné farby, veľké oči
+- vzory: nature/thumb_gull.py, atlas-geography-studio/geo3d/thumb_med.py. Hotový obrázok vždy najprv pozri zmenšený na 320 px.

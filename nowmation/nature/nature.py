@@ -300,7 +300,9 @@ def render(M, out, fmt, preview, stills):
         q = next((q for q in caps[i] if q[0] <= lt <= q[1] + .3), None)
         if q: k = 1 + .12 * max(0, 1 - (lt - q[0]) / .12); blend(f, q[2], W / 2, H * (.7 if H > W else .88), 0, k)
         return f
-    if hasattr(M, 'THUMB'):                              # one moment of the film without captions + huge words
+    tf = os.path.join(HERE, 'stories', getattr(M, 'THUMB_FILE', '-'))
+    if os.path.exists(tf): import shutil; shutil.copy(tf, f"{out}/{it['slug']}_{lang}_thumb.jpg")      # composed picture (thumb_gull.py)
+    elif hasattr(M, 'THUMB'):                              # one moment of the film without captions + huge words
         tt, words, side = M.THUMB(TK); keep = list(caps); caps[:] = [[] for _ in caps]; f = np.ascontiguousarray(frame(tt)); caps[:] = keep; y = H * (.2 if W > H else .13)
         for w_ in words: key = ''.join(q for q in w_.lower() if q.isalnum()); im = text_img([w_.strip('*')], int(H * (.2 if W > H else .1)), {key: (255, 214, 0)} if w_.startswith('*') else {}, int(W * (.55 if W > H else 1))); blend(f, im, W * side if W > H else W / 2, y); y += im.shape[0] * .72
         Image.fromarray(f).resize((1280, 720) if W > H else (1080, 1920), Image.LANCZOS).save(f"{out}/{it['slug']}_{lang}_thumb.jpg", quality=93)
