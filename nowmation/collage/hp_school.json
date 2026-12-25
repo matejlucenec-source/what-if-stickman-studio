@@ -153,7 +153,7 @@
    "hold": 0.14
   },
   {
-   "say": "So the studio built one. Real teachers. A real lab. Its name? Lumos, like the spell.",
+   "say": "So the studio built one. Real teachers. A real lab. The name? Lumos.",
    "bg": [
     "teal",
     "ink",
@@ -174,7 +174,7 @@
      "x": 0.7,
      "y": 0.4,
      "h": 0.32,
-     "at": "@spell",
+     "at": "@lumos",
      "bw": "raw"
     }
    ],
