@@ -11,6 +11,7 @@ import { makePost } from './post.js';
 import { rbox, mat, canvasTex, cyl, at } from './util.js';
 import { buildHouseSteps, ALL as HOUSE_ALL } from './house_steps.js';
 import { SECTIONS } from './sections.js';
+import { WAND } from './wand.js';
 import { DEMOS } from './demos.js';
 
 const Q = new URLSearchParams(location.search);
@@ -99,8 +100,8 @@ function buildStepSet(name) {
     const post = () => makePost(renderer, scene, camera, RW, RH, { tint: [1, 1, 1], vignette: 0.22, blur: 3 * SCALE * SS, focusY: 0.5, band: 0.3, aoRadius: 0.8, aoIntensity: 2.0 });
     S = { kind: 'site', scene, camera, post, world, anchors: world.anchors, exposure: 1.0 };
   } else {
-    const D = name.startsWith('demo_') ? DEMOS[name.slice(5)]() : SECTIONS[name.slice(4)](); scene.add(D.root); scene.background = gradientBg('#e9edf1', '#c9d2da'); scene.environmentIntensity = 0.6;
-    lights(scene, ['#fff4e6', 3.0, [2.5, 4, 3.5]], ['#f2f6ff', '#6b6458', 1.0], name === 'demo_tools' ? 8 : 3.5, 0.006);
+    const D = name.startsWith('demo_') ? { ...DEMOS, ...WAND }[name.slice(5)]() : SECTIONS[name.slice(4)](); scene.add(D.root); const K = D.look || {}; scene.background = gradientBg(...(K.bg || ['#e9edf1', '#c9d2da'])); scene.environmentIntensity = K.env ?? 0.6;
+    lights(scene, K.sun || ['#fff4e6', 3.0, [2.5, 4, 3.5]], K.hemi || ['#f2f6ff', '#6b6458', 1.0], K.shadow || (name === 'demo_tools' ? 8 : 3.5), 0.006);
     const camera = new THREE.PerspectiveCamera(40, W / H, 0.02, 80);
     const post = () => makePost(renderer, scene, camera, RW, RH, { dof: { focus: 2, aperture: 0.006, maxblur: 0.006 }, bloom: D.bloom, aoRadius: 0.06, aoIntensity: 1.8, vignette: 0.2, tint: [1, 1, 1] });
     S = { kind: 'detail', scene, camera, post, D, h: {}, anchors: D.anchors, exposure: 1.0 };
@@ -151,7 +152,7 @@ export function layoutLabels(labels, W, H, fs) {
   return out_;
 }
 function previewLabels(labels) {        // ?labels=sk : draw the labels into the frame (stills for review)
-  const textOf = (id) => { for (const S of Object.values(sets)) { const l = S.D && S.D.labels && S.D.labels.find(x => x.id === id); if (l) return l.text[LABEL_LANG]; } return (EP.labelText?.[id]?.[LABEL_LANG]) || id; };
+  const textOf = (id) => { for (const S of Object.values(sets)) { const l = S.D && S.D.labels && S.D.labels.find(x => x.id === id); if (l) return l.text[LABEL_LANG] || l.text.en; } return (EP.labelText?.[id]?.[LABEL_LANG]) || id; };
   const fs = Math.round((LONG ? 30 : 38) * SCALE); ctx.font = `800 ${fs}px Montserrat, sans-serif`; ctx.textBaseline = 'middle';
   for (const L of layoutLabels(labels, W, H, fs)) { const txt = textOf(L.id); const tw = ctx.measureText(txt).width; const pw = tw + 36 * SCALE, ph = fs * 1.6;
     const lx = L.side === 'r' ? W - 50 * SCALE - pw / 2 : 50 * SCALE + pw / 2; const ly = L.ly;

@@ -19,3 +19,11 @@ Prečo: po 30 sekundách má ostať aspoň 60 % divákov (vidIQ); dobré videá 
 Vzor scenára, pod ktorého úroveň sa nejde: collage/million_SCRIPT.md
 
 **15. Vždy zásoba.** Každý kanál má mať vopred aspoň 1 hotové dlhé + 3 Shorty. Každé ďalšie video má tú istú úroveň ako prvé: vzory sú collage/million_SCRIPT.md a shadow/kat.json.
+
+## Čo ukázali naše vlastné čísla (25. 12. 2026, `yt/stats.py`, workflow yt-stats; verejné počty, 91 Shorts + 33 dlhých)
+- Shorts na väčšine kanálov končia okolo 1 000 – 1 400 zobrazení a tam sa zastavia. Nad 2 000 sa dostali len tri: UFO v červenom obleku (3 625), mokrý mobil v ryži (3 447), úder nezačína v ruke (2 475).
+- Spoločné majú: vec, ktorú divák pozná, a tvrdenie, že je to inak, než si myslí, alebo záhadu, ktorú názov neprezradí. Všetky tri majú 37 – 45 s.
+- Slabé: názov = zhrnutie príbehu alebo neznáme meno (Ghost Army, Tilly Smith, Carpathia).
+- Dlhé videá: medián 0 – 7 zobrazení. Rast teraz nesú Shorts; dlhé nech je najviac jedno týždenne na kanál.
+- Každý nový Short preto: známa vec + „je to inak“ v prvej vete, 35 – 45 s, prvý záber už ukazuje tú zvláštnu vec v pohybe.
+- Prečo sa zastavia (preswipnutie alebo odchod), vidno len v YouTube Studiu („Stayed to watch“, krivka udržania). To z verejných čísel nezistíme, netreba to tvrdiť ako fakt.
