@@ -5,9 +5,7 @@
   Overené: 1905 sa rieka Colorado prevalila cez zavlažovací kanál a takmer dva roky tiekla do púštnej panvy pod úrovňou mora; vzniklo najväčšie jazero Kalifornie, zaplavilo mesto Salton a železnicu; dieru zasypali až vlaky kameňom (earthmagazine.org, audubon.org, amusingplanet.com, zmescience.com).
   ZVRAT: nie je to omyl. Rieka tú panvu napĺňala znova a znova celé tisícročia; podľa novšieho výskumu by jazero prišlo aj bez kanála (watereducation.org 22. 6. 2020, Wikipedia Salton Sea). Mapa sa mení pred očami: púšť, trhlina, nové rieky, more. V geo.py treba hladinu vody v panve (ako „sea“ pri Stredozemnom mori), nadmorská výška panvy je záporná.
   Shorts: 1 rieka zmenila smer a more sa zrodilo za dva roky; 2 mesto pod vodou: odídeš, alebo čakáš?; 3 číslo: 58 × 42 km z jednej diery (earthmagazine).
-- [ ] **Po 28. 12. Príbehobox: „Celé mesto spí. Ty jediný nesmieš.“** Hlásnik na mestskej veži.
-  Overené: na veži v Kremnici slúžila nepretržitá stráž, hlásila oheň aj cudzie vojsko, trúbila, bubnovala, strieľala z mažiara; zachovala sa zmluva so strážcom z roku 1601 (digilib.phil.muni.cz AH 25/2000).
-  Overiť: čo hrozilo za zaspatie, ako často musel trúbiť, život rodiny na veži, veľký požiar mesta v roku 1560. ZVRAT hľadať v skutočnej zmluve alebo zázname (napríklad kto naozaj zavinil požiar, alebo že na vežu nepustili nikoho, ani keď horelo). Bez overeného zvratu zobrať „Baník, ktorý počul klopanie“.
+- [x] Po 28. 12. Príbehobox: baník a klopanie (hotové, banik).
 - [x] Ut 29. 12. Get New Infos: Harry Potter a kalendár (hotové).
 - [ ] **St 30. 12. 3D Versteht: „Das Seil reißt. Und der Aufzug fällt nach oben.“** Výťah.
   Overené: kabínu drží 4 až 8 lán a každé ju udrží samo, k tomu obmedzovač rýchlosti, ktorý zovrie koľajnice (scienceabc.com, howstuffworks); 1945 Betty Lou Oliver prežila pád o 75 poschodí v Empire State Building po náraze lietadla (Guinness).
@@ -20,5 +18,5 @@
 - [ ] **Pi 1. 1. Naučíme sa: „Raz za deň môžeš vrátiť čas o 10 sekúnd“** (Nori). Objav, zneužitie, cena, zvrat; skutočné fakty: čo všetko sa stane za 10 sekúnd (brzdná dráha, gól, reakcia mozgu), každé číslo overiť. ZVRAT: po čase sa bojíš použiť ich, lebo dnes už možno nezostanú na niečo horšie.
 - [ ] **So 2. 1. Quietly Legendary: Violet Jessop** (dlhé a 1 Short hotové, chýbajú 2 Shorts cez ql/mk_short.py).
 - [ ] **Ne 3. 1. Simply Geographic: „Switzerland Wakes Up With a Coastline“** (more stúpa, kým sa nedotkne Álp; kto stratí domov, kto zrazu vlastní prístav). Zvrat a čísla overiť.
-- [ ] **Po 4. 1. Príbehobox: „Baník, ktorý počul klopanie“** alebo „Strážiš bránu mesta. Vonku je mor.“
+- [ ] **Po 4. 1. Príbehobox: hlásnik na veži v Kremnici (stráž, zmluva 1601: digilib.phil.muni.cz AH 25/2000; nájsť overený zvrat)** alebo „Strážiš bránu mesta. Vonku je mor.“
 - [ ] **Ut 5. 1. Get New Infos: „Everyone Gets €1,000,000. By Dinner, You're Hungry.“** (scenár hotový v collage/million_SCRIPT.md, obrazy kresliť cez collage/props.py, ako pri Harrym Potterovi).
