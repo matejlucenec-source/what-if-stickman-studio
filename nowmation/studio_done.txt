@@ -2,3 +2,4 @@
 2026-12-25 gull_mole nature-long
 2026-12-25 kat shadow-long
 2026-12-25 kat_volba shadow-short
+2026-12-25 kat_prvy_den shadow-short
