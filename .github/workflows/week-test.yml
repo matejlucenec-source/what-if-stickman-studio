@@ -1,0 +1,10 @@
+name: Telegram format self-test (sends and removes one test package)
+on: {workflow_dispatch: {}}
+permissions: {contents: read}
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    env: {TELEGRAM_BOT_TOKEN: "${{ secrets.TELEGRAM_BOT_TOKEN }}", TELEGRAM_CHAT_ID: "${{ secrets.TELEGRAM_CHAT_ID }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null && python3 week/selftest.py
