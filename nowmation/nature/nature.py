@@ -303,8 +303,8 @@ def render(M, out, fmt, preview, stills):
     tf = os.path.join(HERE, 'stories', getattr(M, 'THUMB_FILE', '-'))
     if os.path.exists(tf): import shutil; shutil.copy(tf, f"{out}/{it['slug']}_{lang}_thumb.jpg")      # composed picture (thumb_gull.py)
     elif hasattr(M, 'THUMB'):                              # one moment of the film without captions + huge words
-        tt, words, side = M.THUMB(TK); keep = list(caps); caps[:] = [[] for _ in caps]; f = np.ascontiguousarray(frame(tt)); caps[:] = keep; y = H * (.2 if W > H else .13)
-        for w_ in words: key = ''.join(q for q in w_.lower() if q.isalnum()); im = text_img([w_.strip('*')], int(H * (.2 if W > H else .1)), {key: (255, 214, 0)} if w_.startswith('*') else {}, int(W * (.55 if W > H else 1))); blend(f, im, W * side if W > H else W / 2, y); y += im.shape[0] * .72
+        tt, words, side = M.THUMB(TK); keep = list(caps); caps[:] = [[] for _ in caps]; f = np.ascontiguousarray(frame(tt)); caps[:] = keep; y = H * (.2 if W > H else .13); words = words[:3]        # at most three lines: the lower right corner belongs to YouTube (week/thumbguard.py)
+        for w_ in words: key = ''.join(q for q in w_.lower() if q.isalnum()); im = text_img([w_.strip('*')], int(H * ((.2 if len(words) < 3 else .15) if W > H else .1)), {key: (255, 214, 0)} if w_.startswith('*') else {}, int(W * (.55 if W > H else 1))); blend(f, im, W * side if W > H else W / 2, y); y += im.shape[0] * .72
         Image.fromarray(f).resize((1280, 720) if W > H else (1080, 1920), Image.LANCZOS).save(f"{out}/{it['slug']}_{lang}_thumb.jpg", quality=93)
     if stills:
         ts = [a + d * u for a, d, _ in T for u in (.12, .5, .9)] if stills == 'auto' else [float(x) for x in stills.split(',')]

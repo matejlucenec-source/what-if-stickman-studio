@@ -53,6 +53,10 @@ def check(p):
     if 'choice' not in it or not .3 <= pos(it['choice']) / max(1, tot) <= .8: no('chýba voľba pre diváka uprostred ("choice")')
     if 'objection' not in it: no('chýba námietka diváka ("objection")')
     if '?' not in ' '.join(says[-2:]): no('video nekončí otázkou')
+    tf = os.path.join(os.path.dirname(os.path.abspath(p)), it.get('thumb_file') or '-')
+    if os.path.exists(tf):                                   # owner 2026-12-25: no words under YouTube's length badge, one clear strong subject
+        sys.path.insert(0, os.path.join(HERE, '..', 'week')); import thumbguard
+        for x in thumbguard.faults(tf): no('náhľadovka: ' + x)
     for k in ('promise', 'better_than', 'thumb'):
         if not it.get(k): no(f'chýba "{k}"')
     if len(it.get('title5', [])) < 5: no('chýba 5 návrhov názvu ("title5")')

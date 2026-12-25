@@ -254,6 +254,8 @@ def thumbnail(it, out, lang, W, H, photos):
     """the thumbnail is a picture of the video's own world: item key "thumb" = one scene without captions"""
     sc = it.get('thumb') or max(it['scenes'], key=lambda s: len(s.get('items', [])) + len(s.get('labels', []))); one = {'scenes': [json.loads(json.dumps(sc))]}
     for q in one['scenes'][0].get('items', []) + one['scenes'][0].get('labels', []) + one['scenes'][0].get('marks', []): q['at'] = 0; q.pop('idle', None)
+    for q in one['scenes'][0].get('labels', []):                     # owner 2026-12-25: no words under the length badge / the Shorts title (week/thumbguard.py)
+        q['y'] = min(max(q['y'], .11), .66) if H > W else (min(q['y'], .62) if q['x'] > .45 else q['y'])
     f = draw(one, sprites(one, W, H, photos), 0, 8.0, 8.0, W, H, [], [background(W, H, sc.get('bg', ['yellow', 'red']), 5)], [], 5); size = (1280, 720) if W > H else (1080, 1920)
     Image.fromarray(f).resize(size, Image.LANCZOS).save(os.path.join(out, f"{it['slug']}_{lang}_thumb.jpg"), quality=93)
 

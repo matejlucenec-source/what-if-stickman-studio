@@ -1,3 +1,5 @@
+> **NAJPRV: povinné pravidlá a kontrola v ../week/README.md, časť Náhľadovky.** Každá náhľadovka musí prejsť `python3 week/thumbguard.py`. Pravý dolný roh pri 16:9 je dĺžka videa, tam nesmie byť nič. Pri 9:16 slová len medzi 6 % a 72 % výšky.
+
 # Návod na náhľadovku (majiteľ, 24. 12. 2026) – platí pre všetky kanály
 Zdroje: vidIQ (500 najúspešnejších náhľadoviek, jún 2026), GitHub: sergebulaev/youtube-skills, Jakeschincariol/youtube-agent-skill, charlie947/social-media-skills.
 1. **Jeden nápad.** Cudzí človek ho pochopí za pol sekundy. Jedna obrovská vec alebo tvár, nič navyše.
