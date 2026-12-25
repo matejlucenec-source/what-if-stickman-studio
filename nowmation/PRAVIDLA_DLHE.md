@@ -1,4 +1,4 @@
-> **Dni, poradie a formát správ: `week/README.md` (platí nad všetkým nižšie, majiteľ 25. 12. 2026).** Hotovú sadu (LONG + 3 Shorts) zapíš do `week/sets.json`.
+> **Dni, poradie a formát správ: `week/README.md` (platí nad všetkým nižšie, majiteľ 25. 12. 2026).** Témy na najbližšie dni v poradí: `week/TEMY.md`. Hotovú sadu (LONG + 3 Shorts) zapíš do `week/sets.json`.
 
 # Prísne pravidlá pre DLHÉ video (majiteľ 24. 12. 2026: „musí byť topka, nie nezmysel“)
 Kontroluje ich qc.py. Kontrola sa robí PRI PÍSANÍ: čo neprejde, sa prepisuje, kým neprejde (qc.py musí byť OK pred každým commitom). Nikdy žiadna správa do Telegramu a nikdy ticho na kanáli (majiteľ 24. 12. 2026).
