@@ -1,14 +1,66 @@
 {
  "pribehobox": [
-  {"id": "banik", "long": "nowmation/shadow/banik.json", "shorts": ["nowmation/shadow/banik_stena.json", "nowmation/shadow/banik_striebro.json", "nowmation/shadow/banik_veza.json"]}
+  {
+   "id": "banik",
+   "long": "nowmation/shadow/banik.json",
+   "shorts": [
+    "nowmation/shadow/banik_stena.json",
+    "nowmation/shadow/banik_striebro.json",
+    "nowmation/shadow/banik_veza.json"
+   ]
+  }
  ],
  "gni": [
-  {"id": "harry_potter", "long": "nowmation/collage/hp_long.json", "shorts": ["nowmation/collage/hp_twice.json", "nowmation/collage/hp_school.json", "nowmation/collage/hp_2038.json"]},
-  {"id": "million", "long": "nowmation/collage/million.json", "shorts": ["nowmation/collage/million_shock.json", "nowmation/collage/million_choice.json", "nowmation/collage/million_number.json"]}
+  {
+   "id": "harry_potter",
+   "long": "nowmation/collage/hp_long.json",
+   "shorts": [
+    "nowmation/collage/hp_twice.json",
+    "nowmation/collage/hp_school.json",
+    "nowmation/collage/hp_2038.json"
+   ]
+  },
+  {
+   "id": "million",
+   "long": "nowmation/collage/million.json",
+   "shorts": [
+    "nowmation/collage/million_shock.json",
+    "nowmation/collage/million_choice.json",
+    "nowmation/collage/million_number.json"
+   ]
+  }
  ],
  "3d": [
-  {"id": "lift", "long": "build3d/episodes/lift_long.json", "shorts": ["build3d/episodes/lift_oben.json", "build3d/episodes/lift_springen.json", "build3d/episodes/lift_seil.json"]}
+  {
+   "id": "lift",
+   "long": "build3d/episodes/lift_long.json",
+   "shorts": [
+    "build3d/episodes/lift_oben.json",
+    "build3d/episodes/lift_springen.json",
+    "build3d/episodes/lift_seil.json"
+   ]
+  }
  ],
- "nowmation": [],
- "naucime": []
+ "nowmation": [
+  {
+   "id": "gull_mole",
+   "long": "nowmation/nature/gull_mole.json",
+   "shorts": [
+    "pred_kalendarom_1",
+    "pred_kalendarom_2",
+    "nowmation/nature/mole_hallway.json"
+   ]
+  }
+ ],
+ "naucime": [
+  {
+   "id": "xmaslong",
+   "long": "xmaslong",
+   "shorts": [
+    "xmasshort",
+    "xmasban",
+    "xmasspace"
+   ]
+  }
+ ]
 }

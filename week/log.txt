@@ -1,0 +1,5 @@
+2026-12-24 00:01 nowmation LONG nowmation/nature/gull_mole.json sent
+2026-12-24 00:02 nowmation 1 pred_kalendarom_1 sent
+2026-12-25 00:03 nowmation 2 pred_kalendarom_2 sent
+2026-12-25 00:04 naucime LONG xmaslong sent
+2026-12-25 00:05 naucime 1 xmasshort sent
