@@ -276,6 +276,8 @@ def _one(k): return _FR(k / FPS60)
 
 def thumbnail(it, out, lang, W, H):
     """own world, own letters: item key "thumb" = one scene + "words": ["bielo", "*červeno*"]"""
+    if it.get('thumb_file'):                                # composed picture (thumb_kat.py)
+        import shutil; shutil.copy(os.path.join(os.path.dirname(os.path.abspath(__file__)), it['thumb_file']), os.path.join(out, f"{it['slug']}_{lang}_thumb.jpg")); return
     sc = json.loads(json.dumps(it.get('thumb') or it['scenes'][0]))
     for p in sc.get('puppets', []): p.pop('from', None); p['at'] = -9; p['arm'] = p.get('arm2', p.get('arm', [.3, .5]))
     if sc.get('red'): sc['red']['at'] = -9
