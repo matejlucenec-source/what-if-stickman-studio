@@ -73,10 +73,10 @@ def photo_sprite(path, h, bw, H):
     if bw == 'print':                                    # the whole photo as a white-framed print
         o = Image.open(path).convert('L'); o = ImageOps.autocontrast(o.resize((int(o.width * h / o.height), int(h)), Image.LANCZOS), cutoff=1).convert('RGB'); return finish(o, Image.new('L', o.size, 255), max(8, int(H * .016)))
     o = cutout(path); o = o.resize((max(2, int(o.width * h / o.height)), int(h)), Image.LANCZOS); m = o.split()[3].point(lambda v: 255 if v > 120 else 0); c = o.convert('RGB')
-    if bw:
+    if bw and bw != 'raw':
         g = np.asarray(ImageOps.autocontrast(c.convert('L'), cutoff=1), np.float32); Y, X = np.mgrid[0:g.shape[0], 0:g.shape[1]]; k = .75 * 1080 / H
         c = Image.fromarray(np.clip(g * 1.06 + (np.sin((X + Y) * k) + np.sin((X - Y) * k)) * 20 * (g < 215), 0, 255).astype(np.uint8)).convert('RGB')
-    else: c = ImageOps.autocontrast(c, cutoff=1)
+    elif bw != 'raw': c = ImageOps.autocontrast(c, cutoff=1)
     return finish(c, m, max(4, int(H * .008)))
 
 
@@ -166,7 +166,7 @@ def draw(it, S, i, lt, dur, W, H, words, bgs, caps, seed):
     for j, (q, sp) in enumerate(zip(sc.get('labels', []), S[i][1])):
         u = lt - at_time(q.get('at'), words); e = enter(q.get('in', 'slam'), u, W, H)
         if not e: continue
-        if sp is None: p = min(1, u / q.get('dur', 1.4)); p = 1 - (1 - p) ** 3; v = q['from'] + (q['to'] - q['from']) * p; sp = label_sprite(q['t'].replace('{}', format(int(round(v)), ',')), q['size'] * H, q.get('style', 'white'), H, i * 7 + j)
+        if sp is None: p = min(1, u / q.get('dur', 1.4)); p = 1 - (1 - p) ** 3; v = q['from'] + (q['to'] - q['from']) * p; sp = label_sprite(q['t'].replace('{}', format(int(round(v)), '' if q.get('year') else ',')), q['size'] * H, q.get('style', 'white'), H, i * 7 + j)
         hw = sp.shape[1] / 2 * 1.02 - H * .02; lx = min(max(q['x'] * W, hw + W * .02), W * .98 - hw) if hw * 2 < W * .96 else W / 2      # a label is never cut by the frame
         blend(f, sp, lx + e[0], q['y'] * H + e[1], q.get('rot', 0) + .5 * math.sin(lt * 2.1 + j) + e[3], e[2])
     pz = 0                                              # the camera flinches at every hit

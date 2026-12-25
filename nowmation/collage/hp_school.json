@@ -1,0 +1,340 @@
+{
+ "slug": "hp_school",
+ "kind": "short",
+ "only": "en",
+ "pair": "hp_long",
+ "angle": "choice",
+ "mood": "tension",
+ "date": "2026-12-29",
+ "scenes": [
+  {
+   "say": "Behind this fake school of magic, there is a real one. And it teaches chemistry.",
+   "bg": [
+    "navy",
+    "yellow",
+    "bottom"
+   ],
+   "items": [
+    {
+     "img": "castle",
+     "x": 0.5,
+     "y": 0.3,
+     "h": 0.3,
+     "at": 0,
+     "bw": "raw"
+    },
+    {
+     "img": "school",
+     "x": 0.5,
+     "y": 0.56,
+     "h": 0.26,
+     "at": "@real",
+     "bw": "raw",
+     "in": "drop",
+     "burst": "red"
+    }
+   ],
+   "labels": [
+    {
+     "t": "FAKE",
+     "x": 0.25,
+     "y": 0.12,
+     "size": 0.055,
+     "style": "white",
+     "at": "@fake",
+     "rot": -4
+    },
+    {
+     "t": "REAL",
+     "x": 0.77,
+     "y": 0.68,
+     "size": 0.065,
+     "style": "red",
+     "at": "@real",
+     "rot": 5
+    }
+   ],
+   "marks": [],
+   "hold": 0.14
+  },
+  {
+   "say": "The new Harry Potter has three hundred and thirty children. And English law doesn't care that you're a wizard.",
+   "bg": [
+    "red",
+    "cream",
+    "bottom"
+   ],
+   "items": [
+    {
+     "img": "kid_bag",
+     "x": 0.2,
+     "y": 0.33,
+     "h": 0.27,
+     "at": 0,
+     "bw": "raw",
+     "n": 2,
+     "dx": 0.6,
+     "gap": 0.3
+    },
+    {
+     "img": "kid_robe",
+     "x": 0.5,
+     "y": 0.33,
+     "h": 0.27,
+     "at": 0.15,
+     "bw": "raw"
+    },
+    {
+     "img": "gavel",
+     "x": 0.52,
+     "y": 0.57,
+     "h": 0.24,
+     "at": "@law",
+     "bw": "raw",
+     "whip": "@law",
+     "amp": 40
+    }
+   ],
+   "labels": [
+    {
+     "t": "{} CHILDREN",
+     "x": 0.5,
+     "y": 0.11,
+     "size": 0.055,
+     "style": "yellow",
+     "at": "@three",
+     "rot": -3,
+     "from": 3,
+     "to": 330,
+     "dur": 1.3
+    }
+   ],
+   "marks": [],
+   "hold": 0.14
+  },
+  {
+   "say": "At their age, five hours of acting a day is the limit. And on school days, lessons come on top.",
+   "bg": [
+    "yellow",
+    "teal",
+    "bottom"
+   ],
+   "items": [
+    {
+     "img": "hourglass",
+     "x": 0.5,
+     "y": 0.36,
+     "h": 0.42,
+     "at": 0,
+     "bw": "raw"
+    }
+   ],
+   "labels": [
+    {
+     "t": "MAX 5 HOURS",
+     "x": 0.5,
+     "y": 0.1,
+     "size": 0.06,
+     "style": "red",
+     "at": "@five",
+     "rot": -4
+    },
+    {
+     "t": "+ LESSONS",
+     "x": 0.5,
+     "y": 0.66,
+     "size": 0.06,
+     "style": "black",
+     "at": "@lessons",
+     "rot": 4
+    }
+   ],
+   "marks": [],
+   "hold": 0.14
+  },
+  {
+   "say": "So the studio built one. Real teachers. A real lab. Its name? Lumos, like the spell.",
+   "bg": [
+    "teal",
+    "ink",
+    "bottom"
+   ],
+   "items": [
+    {
+     "img": "flask",
+     "x": 0.34,
+     "y": 0.38,
+     "h": 0.34,
+     "at": "@lab",
+     "bw": "raw",
+     "burst": "yellow"
+    },
+    {
+     "img": "wand",
+     "x": 0.7,
+     "y": 0.4,
+     "h": 0.32,
+     "at": "@spell",
+     "bw": "raw"
+    }
+   ],
+   "labels": [
+    {
+     "t": "LUMOS",
+     "x": 0.5,
+     "y": 0.11,
+     "size": 0.09,
+     "style": "yellow",
+     "at": "@lumos",
+     "rot": -4
+    }
+   ],
+   "marks": [],
+   "hold": 0.14
+  },
+  {
+   "say": "But the building papers never said Harry Potter. Only this: a significant new TV series, staying for eight to ten years.",
+   "bg": [
+    "cream",
+    "red",
+    "bottom"
+   ],
+   "items": [
+    {
+     "img": "permit",
+     "x": 0.5,
+     "y": 0.37,
+     "h": 0.48,
+     "at": 0,
+     "bw": "raw"
+    }
+   ],
+   "labels": [
+    {
+     "t": "8 TO 10 YEARS",
+     "x": 0.5,
+     "y": 0.66,
+     "size": 0.06,
+     "style": "red",
+     "at": "@eight",
+     "rot": 4
+    }
+   ],
+   "marks": [
+    {
+     "type": "circle",
+     "x": 0.5,
+     "y": 0.24,
+     "r": 0.08,
+     "at": "@never",
+     "col": "yellow"
+    }
+   ],
+   "hold": 0.14
+  },
+  {
+   "say": "So you're eleven, and you get the choice. Magic with homework for ten years, or a normal school with your friends?",
+   "bg": [
+    "sky",
+    "red",
+    "bottom"
+   ],
+   "items": [
+    {
+     "img": "wand",
+     "x": 0.28,
+     "y": 0.36,
+     "h": 0.3,
+     "at": "@magic",
+     "bw": "raw"
+    },
+    {
+     "img": "sneaker",
+     "x": 0.66,
+     "y": 0.5,
+     "h": 0.16,
+     "at": "@normal",
+     "bw": false
+    }
+   ],
+   "labels": [
+    {
+     "t": "A: MAGIC",
+     "x": 0.3,
+     "y": 0.15,
+     "size": 0.055,
+     "style": "yellow",
+     "at": "@magic",
+     "rot": -4
+    },
+    {
+     "t": "B: NORMAL",
+     "x": 0.68,
+     "y": 0.64,
+     "size": 0.055,
+     "style": "white",
+     "at": "@normal",
+     "rot": 4
+    }
+   ],
+   "marks": [],
+   "hold": 0.3
+  }
+ ],
+ "thumb": {
+  "say": "",
+  "bg": [
+   "navy",
+   "yellow",
+   "bottom"
+  ],
+  "items": [
+   {
+    "img": "castle",
+    "x": 0.5,
+    "y": 0.3,
+    "h": 0.34,
+    "at": 0,
+    "bw": "raw"
+   },
+   {
+    "img": "school",
+    "x": 0.5,
+    "y": 0.64,
+    "h": 0.32,
+    "at": 0,
+    "bw": "raw",
+    "burst": "red"
+   }
+  ],
+  "labels": [
+   {
+    "t": "FAKE",
+    "x": 0.24,
+    "y": 0.1,
+    "size": 0.08,
+    "style": "white",
+    "at": 0,
+    "rot": -6
+   },
+   {
+    "t": "REAL",
+    "x": 0.74,
+    "y": 0.86,
+    "size": 0.1,
+    "style": "red",
+    "at": 0,
+    "rot": 5
+   }
+  ],
+  "marks": []
+ },
+ "post": {
+  "en": {
+   "title": "Harry Potter Has a Second School. A Real One.",
+   "description": "The studio of HBO's Harry Potter has a real school, called Lumos. Reports speak of 330 children in the production. The planning papers only spoke of a significant new TV series staying for eight to ten years.\n\nThe full story is the long video on this channel. Not connected with HBO or Warner Bros.; no footage is used.",
+   "hashtags": "#harrypotter #hbo #hbomax #behindthescenes #tvseries",
+   "question": "Magic for ten years, or a normal school?"
+  }
+ }
+}

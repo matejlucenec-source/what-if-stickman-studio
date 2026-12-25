@@ -1,0 +1,399 @@
+{
+ "slug": "hp_twice",
+ "kind": "short",
+ "only": "en",
+ "pair": "hp_long",
+ "angle": "shock",
+ "mood": "tension",
+ "date": "2026-12-29",
+ "scenes": [
+  {
+   "say": "The new Harry Potter filmed this scene twice. Because Harry grew.",
+   "bg": [
+    "yellow",
+    "red",
+    "bottom"
+   ],
+   "items": [
+    {
+     "img": "kid_small",
+     "x": 0.27,
+     "y": 0.48,
+     "h": 0.3,
+     "at": 0,
+     "bw": "raw"
+    },
+    {
+     "img": "kid_tall",
+     "x": 0.67,
+     "y": 0.4,
+     "h": 0.5,
+     "at": "@grew",
+     "bw": "raw",
+     "in": "up",
+     "burst": "yellow"
+    }
+   ],
+   "labels": [
+    {
+     "t": "TAKE 2",
+     "x": 0.5,
+     "y": 0.1,
+     "size": 0.065,
+     "style": "red",
+     "at": "@twice",
+     "rot": -4
+    }
+   ],
+   "marks": [
+    {
+     "type": "arrow",
+     "x": 0.3,
+     "y": 0.27,
+     "r": 0.12,
+     "at": "@grew",
+     "col": "red",
+     "x2": 0.5,
+     "y2": 0.17
+    }
+   ],
+   "hold": 0.14
+  },
+  {
+   "say": "It was the zoo. Months later the boy came back, and the old shots didn't match.",
+   "bg": [
+    "teal",
+    "cream",
+    "bottom"
+   ],
+   "items": [
+    {
+     "img": "snake",
+     "x": 0.4,
+     "y": 0.33,
+     "h": 0.4,
+     "at": 0,
+     "bw": false
+    },
+    {
+     "img": "clapper",
+     "x": 0.66,
+     "y": 0.58,
+     "h": 0.22,
+     "at": "@shots",
+     "bw": false,
+     "whip": "@match",
+     "amp": 40
+    }
+   ],
+   "labels": [
+    {
+     "t": "LONDON ZOO",
+     "x": 0.5,
+     "y": 0.09,
+     "size": 0.05,
+     "style": "white",
+     "at": "@zoo",
+     "rot": -4
+    }
+   ],
+   "marks": [
+    {
+     "type": "cross",
+     "x": 0.66,
+     "y": 0.58,
+     "r": 0.09,
+     "at": "@match",
+     "col": "red"
+    }
+   ],
+   "hold": 0.14
+  },
+  {
+   "say": "So Variety reports they shot the whole scene again. And that's the small problem.",
+   "bg": [
+    "red",
+    "ink",
+    "bottom"
+   ],
+   "items": [
+    {
+     "img": "clapper",
+     "x": 0.5,
+     "y": 0.36,
+     "h": 0.32,
+     "at": 0,
+     "bw": false,
+     "burst": "yellow"
+    }
+   ],
+   "labels": [
+    {
+     "t": "AGAIN",
+     "x": 0.5,
+     "y": 0.11,
+     "size": 0.08,
+     "style": "yellow",
+     "at": "@again",
+     "rot": -4
+    },
+    {
+     "t": "SMALL PROBLEM",
+     "x": 0.5,
+     "y": 0.62,
+     "size": 0.05,
+     "style": "white",
+     "at": "@small",
+     "rot": 4
+    }
+   ],
+   "marks": [],
+   "hold": 0.14
+  },
+  {
+   "say": "One book is one school year. But this show won't come back every year.",
+   "bg": [
+    "sky",
+    "yellow",
+    "bottom"
+   ],
+   "items": [
+    {
+     "img": "school",
+     "x": 0.5,
+     "y": 0.3,
+     "h": 0.24,
+     "at": 0,
+     "bw": "raw"
+    },
+    {
+     "img": "calendar",
+     "x": 0.5,
+     "y": 0.58,
+     "h": 0.24,
+     "at": "@but",
+     "bw": "raw"
+    }
+   ],
+   "labels": [
+    {
+     "t": "1 BOOK = 1 YEAR",
+     "x": 0.5,
+     "y": 0.1,
+     "size": 0.046,
+     "style": "black",
+     "at": "@book",
+     "rot": -4
+    }
+   ],
+   "marks": [
+    {
+     "type": "cross",
+     "x": 0.5,
+     "y": 0.58,
+     "r": 0.1,
+     "at": "@won't",
+     "col": "red"
+    }
+   ],
+   "hold": 0.14
+  },
+  {
+   "say": "So Harry gets one year older. The boy who plays him can get almost two.",
+   "bg": [
+    "navy",
+    "cream",
+    "bottom"
+   ],
+   "items": [
+    {
+     "img": "kid_small",
+     "x": 0.27,
+     "y": 0.47,
+     "h": 0.32,
+     "at": 0,
+     "bw": "raw"
+    },
+    {
+     "img": "kid_tall",
+     "x": 0.7,
+     "y": 0.38,
+     "h": 0.5,
+     "at": "@boy",
+     "bw": "raw",
+     "in": "right"
+    }
+   ],
+   "labels": [
+    {
+     "t": "+1",
+     "x": 0.27,
+     "y": 0.2,
+     "size": 0.09,
+     "style": "white",
+     "at": "@one",
+     "rot": -4
+    },
+    {
+     "t": "+2",
+     "x": 0.9,
+     "y": 0.17,
+     "size": 0.075,
+     "style": "red",
+     "at": "@two",
+     "rot": 6
+    }
+   ],
+   "marks": [],
+   "hold": 0.14
+  },
+  {
+   "say": "Seven books later, by one estimate, he's about twenty-four. Playing seventeen.",
+   "bg": [
+    "cream",
+    "red",
+    "bottom"
+   ],
+   "items": [
+    {
+     "img": "man",
+     "x": 0.36,
+     "y": 0.4,
+     "h": 0.52,
+     "at": 0,
+     "bw": "raw"
+    },
+    {
+     "img": "razor",
+     "x": 0.78,
+     "y": 0.5,
+     "h": 0.22,
+     "at": "@playing",
+     "bw": "raw",
+     "rot": 8
+    }
+   ],
+   "labels": [
+    {
+     "t": "24",
+     "x": 0.74,
+     "y": 0.17,
+     "size": 0.13,
+     "style": "red",
+     "at": "@twenty",
+     "rot": 6
+    },
+    {
+     "t": "PLAYS 17",
+     "x": 0.5,
+     "y": 0.68,
+     "size": 0.05,
+     "style": "yellow",
+     "at": "@seventeen",
+     "rot": -4
+    }
+   ],
+   "marks": [],
+   "hold": 0.14
+  },
+  {
+   "say": "Harry's worst enemy isn't a wizard. It hangs in your kitchen. And somebody in this cast is racing it even harder than he is.",
+   "bg": [
+    "ink",
+    "yellow",
+    "bottom"
+   ],
+   "items": [
+    {
+     "img": "wand",
+     "x": 0.5,
+     "y": 0.34,
+     "h": 0.34,
+     "at": 0,
+     "bw": "raw"
+    },
+    {
+     "img": "calendar",
+     "x": 0.5,
+     "y": 0.4,
+     "h": 0.42,
+     "at": "@kitchen",
+     "bw": "raw",
+     "in": "drop",
+     "burst": "red"
+    }
+   ],
+   "labels": [
+    {
+     "t": "WHO?",
+     "x": 0.5,
+     "y": 0.1,
+     "size": 0.1,
+     "style": "yellow",
+     "at": "@somebody",
+     "rot": 5
+    }
+   ],
+   "marks": [],
+   "hold": 0.2
+  }
+ ],
+ "thumb": {
+  "say": "",
+  "bg": [
+   "ink",
+   "red",
+   "bottom"
+  ],
+  "items": [
+   {
+    "img": "kid_robe",
+    "x": 0.26,
+    "y": 0.62,
+    "h": 0.34,
+    "at": 0,
+    "bw": "raw"
+   },
+   {
+    "img": "man_robe",
+    "x": 0.66,
+    "y": 0.5,
+    "h": 0.62,
+    "at": 0,
+    "bw": "raw",
+    "burst": "yellow"
+   }
+  ],
+  "labels": [
+   {
+    "t": "TOO TALL",
+    "x": 0.5,
+    "y": 0.11,
+    "size": 0.082,
+    "style": "yellow",
+    "at": 0,
+    "rot": -4
+   }
+  ],
+  "marks": [
+   {
+    "type": "arrow",
+    "x": 0.24,
+    "y": 0.36,
+    "r": 0.12,
+    "at": 0,
+    "col": "red",
+    "x2": 0.44,
+    "y2": 0.24
+   }
+  ]
+ },
+ "post": {
+  "en": {
+   "title": "They Filmed Harry Potter Twice. Because Harry Grew.",
+   "description": "Variety reported that a London Zoo scene in episode one of HBO's Harry Potter had to be filmed again after its star had a growth spurt. The age sum is an outside estimate.\n\nThe full story is the long video on this channel. Not connected with HBO or Warner Bros.; no footage is used.",
+   "hashtags": "#harrypotter #hbo #hbomax #behindthescenes #tvseries",
+   "question": "Would you notice a 24-year-old playing 17?"
+  }
+ }
+}

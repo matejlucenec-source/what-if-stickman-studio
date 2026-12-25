@@ -1,0 +1,311 @@
+{
+ "slug": "hp_2038",
+ "kind": "short",
+ "only": "en",
+ "pair": "hp_long",
+ "angle": "number",
+ "mood": "tension",
+ "date": "2026-12-29",
+ "scenes": [
+  {
+   "say": "Twenty thirty-eight. By one estimate, the new Harry Potter could run until then.",
+   "bg": [
+    "ink",
+    "red",
+    "bottom"
+   ],
+   "items": [
+    {
+     "img": "page",
+     "x": 0.5,
+     "y": 0.44,
+     "h": 0.42,
+     "at": 0,
+     "bw": "raw",
+     "burst": "yellow"
+    }
+   ],
+   "labels": [
+    {
+     "t": "2038",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 0.13,
+     "style": "black",
+     "at": 0,
+     "rot": -5
+    }
+   ],
+   "marks": [],
+   "hold": 0.14
+  },
+  {
+   "say": "The boy was about eleven when he got the part. By then he'd be about twenty-four.",
+   "bg": [
+    "yellow",
+    "navy",
+    "bottom"
+   ],
+   "items": [
+    {
+     "img": "kid_small",
+     "x": 0.26,
+     "y": 0.48,
+     "h": 0.3,
+     "at": 0,
+     "bw": "raw"
+    },
+    {
+     "img": "man",
+     "x": 0.68,
+     "y": 0.4,
+     "h": 0.5,
+     "at": "@then",
+     "bw": "raw",
+     "in": "up"
+    }
+   ],
+   "labels": [
+    {
+     "t": "11",
+     "x": 0.26,
+     "y": 0.2,
+     "size": 0.1,
+     "style": "black",
+     "at": "@eleven",
+     "rot": -4
+    },
+    {
+     "t": "24",
+     "x": 0.9,
+     "y": 0.16,
+     "size": 0.08,
+     "style": "red",
+     "at": "@twenty",
+     "rot": 6
+    }
+   ],
+   "marks": [],
+   "hold": 0.14
+  },
+  {
+   "say": "Why so slow? Seven books. And HBO says it won't be a new season every year.",
+   "bg": [
+    "teal",
+    "cream",
+    "bottom"
+   ],
+   "items": [
+    {
+     "img": "tapes",
+     "x": 0.5,
+     "y": 0.4,
+     "h": 0.46,
+     "at": 0,
+     "bw": "raw"
+    }
+   ],
+   "labels": [
+    {
+     "t": "7 BOOKS",
+     "x": 0.5,
+     "y": 0.11,
+     "size": 0.07,
+     "style": "white",
+     "at": "@seven",
+     "rot": -4
+    },
+    {
+     "t": "NOT EVERY YEAR",
+     "x": 0.5,
+     "y": 0.69,
+     "size": 0.05,
+     "style": "red",
+     "at": "@won't",
+     "rot": 3
+    }
+   ],
+   "marks": [],
+   "hold": 0.14
+  },
+  {
+   "say": "The old films ran. They began shooting film two just three days after film one came out.",
+   "bg": [
+    "red",
+    "yellow",
+    "bottom"
+   ],
+   "items": [
+    {
+     "img": "sneaker",
+     "x": 0.5,
+     "y": 0.3,
+     "h": 0.2,
+     "at": 0,
+     "bw": false,
+     "whip": "@ran",
+     "amp": 30
+    },
+    {
+     "img": "clapper",
+     "x": 0.5,
+     "y": 0.57,
+     "h": 0.24,
+     "at": "@shooting",
+     "bw": false
+    }
+   ],
+   "labels": [
+    {
+     "t": "3 DAYS",
+     "x": 0.5,
+     "y": 0.11,
+     "size": 0.1,
+     "style": "black",
+     "at": "@three",
+     "rot": 5
+    }
+   ],
+   "marks": [],
+   "hold": 0.14
+  },
+  {
+   "say": "They even kept fake teeth ready for every child. Because ten-year-olds lose teeth.",
+   "bg": [
+    "sky",
+    "ink",
+    "bottom"
+   ],
+   "items": [
+    {
+     "img": "tooth",
+     "x": 0.5,
+     "y": 0.38,
+     "h": 0.4,
+     "at": 0,
+     "bw": "raw",
+     "burst": "yellow"
+    }
+   ],
+   "labels": [
+    {
+     "t": "FAKE TEETH",
+     "x": 0.5,
+     "y": 0.11,
+     "size": 0.065,
+     "style": "red",
+     "at": "@fake",
+     "rot": -4
+    }
+   ],
+   "marks": [],
+   "hold": 0.14
+  },
+  {
+   "say": "But the wildest number isn't twenty-four. It's the age of the man who plays the old headmaster. He did the sum, and he said yes anyway.",
+   "bg": [
+    "navy",
+    "red",
+    "bottom"
+   ],
+   "items": [
+    {
+     "img": "man_robe",
+     "x": 0.3,
+     "y": 0.42,
+     "h": 0.4,
+     "at": 0,
+     "bw": "raw"
+    },
+    {
+     "img": "cake",
+     "x": 0.62,
+     "y": 0.44,
+     "h": 0.28,
+     "at": "@headmaster",
+     "bw": "raw",
+     "burst": "yellow"
+    }
+   ],
+   "labels": [
+    {
+     "t": "24",
+     "x": 0.16,
+     "y": 0.16,
+     "size": 0.08,
+     "style": "white",
+     "at": "@twenty",
+     "rot": -4
+    },
+    {
+     "t": "HOW OLD?",
+     "x": 0.6,
+     "y": 0.66,
+     "size": 0.07,
+     "style": "yellow",
+     "at": "@yes",
+     "rot": 5
+    }
+   ],
+   "marks": [
+    {
+     "type": "cross",
+     "x": 0.16,
+     "y": 0.16,
+     "r": 0.05,
+     "at": "@isn't",
+     "col": "red"
+    }
+   ],
+   "hold": 0.3
+  }
+ ],
+ "thumb": {
+  "say": "",
+  "bg": [
+   "ink",
+   "red",
+   "bottom"
+  ],
+  "items": [
+   {
+    "img": "page",
+    "x": 0.5,
+    "y": 0.55,
+    "h": 0.56,
+    "at": 0,
+    "bw": "raw",
+    "burst": "yellow",
+    "rot": -5
+   },
+   {
+    "img": "man_robe",
+    "x": 0.5,
+    "y": 0.66,
+    "h": 0.42,
+    "at": 0,
+    "bw": "raw"
+   }
+  ],
+  "labels": [
+   {
+    "t": "2038",
+    "x": 0.5,
+    "y": 0.18,
+    "size": 0.155,
+    "style": "yellow",
+    "at": 0,
+    "rot": -5
+   }
+  ],
+  "marks": []
+ },
+ "post": {
+  "en": {
+   "title": "Could the New Harry Potter Run Until 2038?",
+   "description": "One analysis puts the last season of HBO's Harry Potter around 2038 if the gaps stay close to two years. It is an estimate, not a plan by HBO.\n\nThe full story is the long video on this channel. Not connected with HBO or Warner Bros.; no footage is used.",
+   "hashtags": "#harrypotter #hbo #hbomax #behindthescenes #tvseries",
+   "question": "How old will you be in 2038?"
+  }
+ }
+}

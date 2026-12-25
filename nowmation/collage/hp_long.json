@@ -1,0 +1,2321 @@
+{
+ "slug": "hp_long",
+ "kind": "long",
+ "only": "en",
+ "mood": "tension",
+ "date": "2026-12-29",
+ "scenes": [
+  {
+   "say": "The new Harry Potter filmed this scene twice. Because Harry grew.",
+   "bg": [
+    "yellow",
+    "red",
+    "right"
+   ],
+   "items": [
+    {
+     "img": "clapper",
+     "x": 0.3,
+     "y": 0.42,
+     "h": 0.56,
+     "at": 0,
+     "bw": false,
+     "burst": "red"
+    },
+    {
+     "img": "kid_small",
+     "x": 0.68,
+     "y": 0.5,
+     "h": 0.44,
+     "at": "@because",
+     "bw": "raw"
+    },
+    {
+     "img": "kid_tall",
+     "x": 0.84,
+     "y": 0.42,
+     "h": 0.66,
+     "at": "@grew",
+     "bw": "raw",
+     "in": "up"
+    }
+   ],
+   "labels": [
+    {
+     "t": "TAKE 2",
+     "x": 0.3,
+     "y": 0.12,
+     "size": 0.09,
+     "style": "red",
+     "at": "@twice",
+     "rot": -4
+    }
+   ],
+   "marks": [
+    {
+     "type": "arrow",
+     "x": 0.7,
+     "y": 0.2,
+     "r": 0.12,
+     "at": "@grew",
+     "col": "red",
+     "x2": 0.8,
+     "y2": 0.12
+    }
+   ],
+   "hold": 0.14
+  },
+  {
+   "say": "It was the zoo, in the first episode. They shot it. Months later, the boy came back, and he was taller.",
+   "bg": [
+    "teal",
+    "cream",
+    "right"
+   ],
+   "items": [
+    {
+     "img": "snake",
+     "x": 0.3,
+     "y": 0.42,
+     "h": 0.66,
+     "at": 0,
+     "bw": false
+    },
+    {
+     "img": "kid_bag",
+     "x": 0.74,
+     "y": 0.44,
+     "h": 0.68,
+     "at": "@boy",
+     "bw": "raw",
+     "in": "right"
+    }
+   ],
+   "labels": [
+    {
+     "t": "LONDON ZOO",
+     "x": 0.3,
+     "y": 0.1,
+     "size": 0.075,
+     "style": "white",
+     "at": "@zoo",
+     "rot": -4
+    },
+    {
+     "t": "EPISODE 1",
+     "x": 0.32,
+     "y": 0.76,
+     "size": 0.06,
+     "style": "type",
+     "at": "@episode",
+     "rot": 3
+    },
+    {
+     "t": "TALLER",
+     "x": 0.74,
+     "y": 0.1,
+     "size": 0.085,
+     "style": "red",
+     "at": "@taller",
+     "rot": 5
+    }
+   ],
+   "marks": [],
+   "hold": 0.14
+  },
+  {
+   "say": "The old shots didn't match anymore. So, Variety reports, they filmed the whole scene again.",
+   "bg": [
+    "red",
+    "ink",
+    "right"
+   ],
+   "items": [
+    {
+     "img": "clapper",
+     "x": 0.36,
+     "y": 0.42,
+     "h": 0.6,
+     "at": 0,
+     "bw": false,
+     "whip": "@match",
+     "amp": 40
+    },
+    {
+     "img": "ruler",
+     "x": 0.74,
+     "y": 0.3,
+     "h": 0.1,
+     "at": "@match",
+     "bw": false,
+     "in": "right",
+     "rot": -12
+    }
+   ],
+   "labels": [
+    {
+     "t": "DOES NOT MATCH",
+     "x": 0.7,
+     "y": 0.5,
+     "size": 0.075,
+     "style": "yellow",
+     "at": "@match",
+     "rot": -4
+    },
+    {
+     "t": "AGAIN",
+     "x": 0.72,
+     "y": 0.68,
+     "size": 0.1,
+     "style": "white",
+     "at": "@again",
+     "rot": 5
+    }
+   ],
+   "marks": [
+    {
+     "type": "cross",
+     "x": 0.36,
+     "y": 0.42,
+     "r": 0.2,
+     "at": "@reports",
+     "col": "yellow"
+    }
+   ],
+   "hold": 0.14
+  },
+  {
+   "say": "No spell went wrong. He just did what children do.",
+   "bg": [
+    "sky",
+    "cream",
+    "right"
+   ],
+   "items": [
+    {
+     "img": "sneaker",
+     "x": 0.32,
+     "y": 0.46,
+     "h": 0.34,
+     "at": 0,
+     "bw": false
+    },
+    {
+     "img": "marks",
+     "x": 0.72,
+     "y": 0.42,
+     "h": 0.72,
+     "at": "@just",
+     "bw": "raw",
+     "in": "up"
+    }
+   ],
+   "labels": [
+    {
+     "t": "NO MAGIC",
+     "x": 0.32,
+     "y": 0.16,
+     "size": 0.085,
+     "style": "black",
+     "at": "@spell",
+     "rot": -4
+    }
+   ],
+   "marks": [
+    {
+     "type": "circle",
+     "x": 0.75,
+     "y": 0.17,
+     "r": 0.09,
+     "at": "@children",
+     "col": "red"
+    }
+   ],
+   "hold": 0.14
+  },
+  {
+   "say": "And that is the real enemy of this series. Not a dark wizard. You can't fight it, and you can't pay it off.",
+   "bg": [
+    "ink",
+    "red",
+    "right"
+   ],
+   "items": [
+    {
+     "img": "wand",
+     "x": 0.34,
+     "y": 0.42,
+     "h": 0.6,
+     "at": 0,
+     "bw": "raw"
+    },
+    {
+     "img": "hourglass",
+     "x": 0.73,
+     "y": 0.42,
+     "h": 0.7,
+     "at": "@fight",
+     "bw": "raw",
+     "in": "drop",
+     "burst": "yellow"
+    }
+   ],
+   "labels": [
+    {
+     "t": "THE ENEMY",
+     "x": 0.34,
+     "y": 0.1,
+     "size": 0.08,
+     "style": "red",
+     "at": "@enemy",
+     "rot": -4
+    },
+    {
+     "t": "CAN'T BE PAID",
+     "x": 0.73,
+     "y": 0.81,
+     "size": 0.06,
+     "style": "white",
+     "at": "@pay",
+     "rot": 3
+    }
+   ],
+   "marks": [
+    {
+     "type": "cross",
+     "x": 0.34,
+     "y": 0.42,
+     "r": 0.18,
+     "at": "@not",
+     "col": "red"
+    }
+   ],
+   "hold": 0.14
+  },
+  {
+   "say": "It hangs on your kitchen wall, and it always wins.",
+   "bg": [
+    "cream",
+    "teal",
+    "right"
+   ],
+   "items": [
+    {
+     "img": "calendar",
+     "x": 0.5,
+     "y": 0.42,
+     "h": 0.74,
+     "at": 0,
+     "bw": "raw",
+     "burst": "yellow"
+    }
+   ],
+   "labels": [
+    {
+     "t": "THIS.",
+     "x": 0.8,
+     "y": 0.2,
+     "size": 0.11,
+     "style": "red",
+     "at": 0.8,
+     "rot": 6
+    }
+   ],
+   "marks": [],
+   "hold": 0.14
+  },
+  {
+   "say": "Stay with me, because at the end you'll see who is really racing it. And it isn't Harry.",
+   "bg": [
+    "navy",
+    "yellow",
+    "right"
+   ],
+   "items": [
+    {
+     "img": "hourglass",
+     "x": 0.28,
+     "y": 0.42,
+     "h": 0.5,
+     "at": 0,
+     "bw": "raw"
+    },
+    {
+     "img": "kid_robe",
+     "x": 0.62,
+     "y": 0.44,
+     "h": 0.62,
+     "at": "@harry",
+     "bw": "raw"
+    }
+   ],
+   "labels": [
+    {
+     "t": "WHO?",
+     "x": 0.84,
+     "y": 0.26,
+     "size": 0.13,
+     "style": "red",
+     "at": "@who",
+     "rot": 6
+    }
+   ],
+   "marks": [
+    {
+     "type": "cross",
+     "x": 0.62,
+     "y": 0.4,
+     "r": 0.2,
+     "at": "@isn't",
+     "col": "red"
+    }
+   ],
+   "hold": 0.14
+  },
+  {
+   "say": "Here is the whole problem in one line. One book is one school year.",
+   "bg": [
+    "yellow",
+    "navy",
+    "right"
+   ],
+   "items": [
+    {
+     "img": "classroom",
+     "x": 0.32,
+     "y": 0.42,
+     "h": 0.5,
+     "at": 0,
+     "bw": "print"
+    },
+    {
+     "img": "school",
+     "x": 0.74,
+     "y": 0.44,
+     "h": 0.52,
+     "at": "@school",
+     "bw": "raw"
+    }
+   ],
+   "labels": [
+    {
+     "t": "1 BOOK",
+     "x": 0.32,
+     "y": 0.09,
+     "size": 0.08,
+     "style": "black",
+     "at": "@book",
+     "rot": -4
+    },
+    {
+     "t": "= 1 YEAR",
+     "x": 0.74,
+     "y": 0.1,
+     "size": 0.08,
+     "style": "red",
+     "at": "@year",
+     "rot": 4
+    }
+   ],
+   "marks": [],
+   "hold": 0.14
+  },
+  {
+   "say": "So in the story, Harry gets one year older every season. Easy.",
+   "bg": [
+    "cream",
+    "sky",
+    "right"
+   ],
+   "items": [
+    {
+     "img": "stairs",
+     "x": 0.5,
+     "y": 0.5,
+     "h": 0.6,
+     "at": 0,
+     "bw": "raw"
+    },
+    {
+     "img": "kid_small",
+     "x": 0.33,
+     "y": 0.34,
+     "h": 0.3,
+     "at": "@harry",
+     "bw": "raw"
+    },
+    {
+     "img": "kid_bag",
+     "x": 0.64,
+     "y": 0.2,
+     "h": 0.36,
+     "at": "@older",
+     "bw": "raw"
+    }
+   ],
+   "labels": [
+    {
+     "t": "+1",
+     "x": 0.2,
+     "y": 0.2,
+     "size": 0.12,
+     "style": "yellow",
+     "at": "@one",
+     "rot": -4
+    },
+    {
+     "t": "EASY",
+     "x": 0.82,
+     "y": 0.72,
+     "size": 0.09,
+     "style": "white",
+     "at": "@easy",
+     "rot": 5
+    }
+   ],
+   "marks": [],
+   "hold": 0.14
+  },
+  {
+   "say": "But the head of HBO has already said it. This show won't come back every year. It's too big.",
+   "bg": [
+    "red",
+    "cream",
+    "right"
+   ],
+   "items": [
+    {
+     "img": "tv",
+     "x": 0.36,
+     "y": 0.44,
+     "h": 0.62,
+     "at": 0,
+     "bw": "raw"
+    },
+    {
+     "img": "castle",
+     "x": 0.76,
+     "y": 0.44,
+     "h": 0.54,
+     "at": "@big",
+     "bw": "raw"
+    }
+   ],
+   "labels": [
+    {
+     "t": "NOT EVERY YEAR",
+     "x": 0.42,
+     "y": 0.09,
+     "size": 0.085,
+     "style": "yellow",
+     "at": "@won't",
+     "rot": -4
+    }
+   ],
+   "marks": [
+    {
+     "type": "cross",
+     "x": 0.33,
+     "y": 0.46,
+     "r": 0.17,
+     "at": "@won't",
+     "col": "red"
+    }
+   ],
+   "hold": 0.14
+  },
+  {
+   "say": "He only hopes to keep the gap under two years. So the story ages one year. The boy inside the costume can age almost two.",
+   "bg": [
+    "teal",
+    "navy",
+    "right"
+   ],
+   "items": [
+    {
+     "img": "kid_robe",
+     "x": 0.28,
+     "y": 0.5,
+     "h": 0.46,
+     "at": 0,
+     "bw": "raw"
+    },
+    {
+     "img": "kid_tall",
+     "x": 0.72,
+     "y": 0.42,
+     "h": 0.7,
+     "at": "@boy",
+     "bw": "raw",
+     "in": "right"
+    }
+   ],
+   "labels": [
+    {
+     "t": "STORY +1",
+     "x": 0.28,
+     "y": 0.14,
+     "size": 0.08,
+     "style": "white",
+     "at": "@story",
+     "rot": -4
+    },
+    {
+     "t": "BOY +2",
+     "x": 0.9,
+     "y": 0.22,
+     "size": 0.08,
+     "style": "red",
+     "at": "@two",
+     "rot": 5
+    },
+    {
+     "t": "GAP < 2 YEARS",
+     "x": 0.5,
+     "y": 0.72,
+     "size": 0.055,
+     "style": "type",
+     "at": "@gap",
+     "rot": 2
+    }
+   ],
+   "marks": [],
+   "hold": 0.14
+  },
+  {
+   "say": "Now do that for seven books.",
+   "bg": [
+    "ink",
+    "yellow",
+    "right"
+   ],
+   "items": [
+    {
+     "img": "tapes",
+     "x": 0.4,
+     "y": 0.42,
+     "h": 0.74,
+     "at": 0,
+     "bw": "raw",
+     "burst": "red"
+    }
+   ],
+   "labels": [
+    {
+     "t": "x 7",
+     "x": 0.74,
+     "y": 0.4,
+     "size": 0.24,
+     "style": "red",
+     "at": "@seven",
+     "rot": 7
+    }
+   ],
+   "marks": [],
+   "hold": 0.14
+  },
+  {
+   "say": "One analysis did the math. With gaps like that, the last season could come around twenty thirty-eight. Maybe twenty thirty-five. Maybe twenty forty. It's an estimate, not a plan.",
+   "bg": [
+    "cream",
+    "red",
+    "right"
+   ],
+   "items": [
+    {
+     "img": "page",
+     "x": 0.7,
+     "y": 0.4,
+     "h": 0.7,
+     "at": 0,
+     "bw": "raw"
+    },
+    {
+     "img": "tapes",
+     "x": 0.26,
+     "y": 0.43,
+     "h": 0.6,
+     "at": 0,
+     "bw": "raw"
+    }
+   ],
+   "labels": [
+    {
+     "t": "{}",
+     "x": 0.7,
+     "y": 0.34,
+     "size": 0.2,
+     "style": "red",
+     "at": "@last",
+     "rot": -4,
+     "year": true,
+     "from": 2026,
+     "to": 2038,
+     "dur": 1.8
+    },
+    {
+     "t": "ESTIMATE",
+     "x": 0.7,
+     "y": 0.62,
+     "size": 0.07,
+     "style": "type",
+     "at": "@estimate",
+     "rot": 3
+    }
+   ],
+   "marks": [
+    {
+     "type": "circle",
+     "x": 0.7,
+     "y": 0.34,
+     "r": 0.16,
+     "at": "@thirty",
+     "col": "yellow"
+    }
+   ],
+   "hold": 0.14
+  },
+  {
+   "say": "Harry was about eleven when they cast him. By then he'd be about twenty-four. Playing seventeen.",
+   "bg": [
+    "sky",
+    "red",
+    "right"
+   ],
+   "items": [
+    {
+     "img": "kid_bag",
+     "x": 0.22,
+     "y": 0.5,
+     "h": 0.42,
+     "at": 0,
+     "bw": "raw"
+    },
+    {
+     "img": "man",
+     "x": 0.74,
+     "y": 0.42,
+     "h": 0.72,
+     "at": "@then",
+     "bw": "raw",
+     "in": "up"
+    },
+    {
+     "img": "razor",
+     "x": 0.52,
+     "y": 0.5,
+     "h": 0.34,
+     "at": "@playing",
+     "bw": "raw",
+     "rot": 10
+    }
+   ],
+   "labels": [
+    {
+     "t": "11",
+     "x": 0.22,
+     "y": 0.16,
+     "size": 0.14,
+     "style": "white",
+     "at": "@eleven",
+     "rot": -4
+    },
+    {
+     "t": "24",
+     "x": 0.9,
+     "y": 0.16,
+     "size": 0.14,
+     "style": "red",
+     "at": "@twenty",
+     "rot": 5
+    },
+    {
+     "t": "PLAYS 17",
+     "x": 0.5,
+     "y": 0.79,
+     "size": 0.07,
+     "style": "yellow",
+     "at": "@seventeen",
+     "rot": -3
+    }
+   ],
+   "marks": [],
+   "hold": 0.14
+  },
+  {
+   "say": "You're thinking: so what? Actors always play younger. Fair point.",
+   "bg": [
+    "yellow",
+    "teal",
+    "right"
+   ],
+   "items": [
+    {
+     "img": "chair",
+     "x": 0.34,
+     "y": 0.43,
+     "h": 0.7,
+     "at": 0,
+     "bw": "raw"
+    }
+   ],
+   "labels": [
+    {
+     "t": "SO WHAT?",
+     "x": 0.72,
+     "y": 0.28,
+     "size": 0.12,
+     "style": "black",
+     "at": "@what",
+     "rot": 4
+    },
+    {
+     "t": "FAIR POINT",
+     "x": 0.72,
+     "y": 0.56,
+     "size": 0.075,
+     "style": "white",
+     "at": "@fair",
+     "rot": -4
+    }
+   ],
+   "marks": [],
+   "hold": 0.14
+  },
+  {
+   "say": "When the main shoot of the old films ended, Daniel Radcliffe was twenty. His Harry was seventeen. And millions cried anyway.",
+   "bg": [
+    "navy",
+    "cream",
+    "right"
+   ],
+   "items": [
+    {
+     "img": "man_robe",
+     "x": 0.3,
+     "y": 0.42,
+     "h": 0.56,
+     "at": 0,
+     "bw": "raw"
+    },
+    {
+     "img": "cake",
+     "x": 0.74,
+     "y": 0.46,
+     "h": 0.42,
+     "at": "@twenty",
+     "bw": "raw"
+    }
+   ],
+   "labels": [
+    {
+     "t": "ACTOR: 20",
+     "x": 0.72,
+     "y": 0.1,
+     "size": 0.09,
+     "style": "red",
+     "at": "@twenty",
+     "rot": 4
+    },
+    {
+     "t": "HARRY: 17",
+     "x": 0.12,
+     "y": 0.24,
+     "size": 0.08,
+     "style": "white",
+     "at": "@seventeen",
+     "rot": -4
+    },
+    {
+     "t": "NOBODY MINDED",
+     "x": 0.52,
+     "y": 0.8,
+     "size": 0.06,
+     "style": "type",
+     "at": "@cried",
+     "rot": 2
+    }
+   ],
+   "marks": [],
+   "hold": 0.14
+  },
+  {
+   "say": "So how did the old films get away with it? They ran.",
+   "bg": [
+    "red",
+    "yellow",
+    "right"
+   ],
+   "items": [
+    {
+     "img": "sneaker",
+     "x": 0.5,
+     "y": 0.44,
+     "h": 0.5,
+     "at": 0,
+     "bw": false,
+     "whip": "@ran",
+     "amp": 30,
+     "burst": "yellow"
+    }
+   ],
+   "labels": [
+    {
+     "t": "THEY RAN",
+     "x": 0.5,
+     "y": 0.1,
+     "size": 0.12,
+     "style": "black",
+     "at": "@ran",
+     "rot": -4
+    }
+   ],
+   "marks": [],
+   "hold": 0.14
+  },
+  {
+   "say": "The first film came out in November two thousand and one. Three days later, they were already shooting the second. Three days.",
+   "bg": [
+    "cream",
+    "navy",
+    "right"
+   ],
+   "items": [
+    {
+     "img": "castle",
+     "x": 0.27,
+     "y": 0.42,
+     "h": 0.46,
+     "at": 0,
+     "bw": "raw"
+    },
+    {
+     "img": "camera",
+     "x": 0.7,
+     "y": 0.44,
+     "h": 0.52,
+     "at": "@shooting",
+     "bw": "raw"
+    }
+   ],
+   "labels": [
+    {
+     "t": "FILM 1: OUT",
+     "x": 0.27,
+     "y": 0.1,
+     "size": 0.07,
+     "style": "white",
+     "at": "@out",
+     "rot": -4
+    },
+    {
+     "t": "3 DAYS",
+     "x": 0.7,
+     "y": 0.1,
+     "size": 0.13,
+     "style": "red",
+     "at": "@three",
+     "rot": 5
+    }
+   ],
+   "marks": [
+    {
+     "type": "arrow",
+     "x": 0.42,
+     "y": 0.2,
+     "r": 0.12,
+     "at": "@later",
+     "col": "yellow",
+     "x2": 0.56,
+     "y2": 0.3
+    }
+   ],
+   "hold": 0.14
+  },
+  {
+   "say": "The director later explained the rush. They were afraid the children would quickly outgrow their parts.",
+   "bg": [
+    "teal",
+    "red",
+    "right"
+   ],
+   "items": [
+    {
+     "img": "chair",
+     "x": 0.3,
+     "y": 0.43,
+     "h": 0.66,
+     "at": 0,
+     "bw": "raw"
+    },
+    {
+     "img": "marks",
+     "x": 0.74,
+     "y": 0.42,
+     "h": 0.74,
+     "at": "@outgrow",
+     "bw": "raw",
+     "in": "up"
+    }
+   ],
+   "labels": [
+    {
+     "t": "AFRAID",
+     "x": 0.3,
+     "y": 0.8,
+     "size": 0.085,
+     "style": "yellow",
+     "at": "@afraid",
+     "rot": -4
+    }
+   ],
+   "marks": [
+    {
+     "type": "circle",
+     "x": 0.77,
+     "y": 0.16,
+     "r": 0.09,
+     "at": "@parts",
+     "col": "red"
+    }
+   ],
+   "hold": 0.14
+  },
+  {
+   "say": "They even took casts of the children's teeth. Because ten-year-olds lose teeth. And Harry can't lose one in the middle of a sentence.",
+   "bg": [
+    "sky",
+    "ink",
+    "right"
+   ],
+   "items": [
+    {
+     "img": "tooth",
+     "x": 0.3,
+     "y": 0.42,
+     "h": 0.6,
+     "at": 0,
+     "bw": "raw",
+     "burst": "yellow"
+    },
+    {
+     "img": "classroom",
+     "x": 0.72,
+     "y": 0.44,
+     "h": 0.42,
+     "at": "@ten",
+     "bw": "print"
+    }
+   ],
+   "labels": [
+    {
+     "t": "REAL PROBLEM",
+     "x": 0.7,
+     "y": 0.1,
+     "size": 0.08,
+     "style": "red",
+     "at": "@because",
+     "rot": 4
+    },
+    {
+     "t": "TOOTH: GONE",
+     "x": 0.3,
+     "y": 0.8,
+     "size": 0.065,
+     "style": "white",
+     "at": "@lose",
+     "rot": -4
+    }
+   ],
+   "marks": [
+    {
+     "type": "cross",
+     "x": 0.3,
+     "y": 0.42,
+     "r": 0.17,
+     "at": "@middle",
+     "col": "red"
+    }
+   ],
+   "hold": 0.14
+  },
+  {
+   "say": "When a tooth fell out, a fake one went in, and the camera rolled. But then came something no dentist can fix.",
+   "bg": [
+    "yellow",
+    "red",
+    "right"
+   ],
+   "items": [
+    {
+     "img": "tooth",
+     "x": 0.28,
+     "y": 0.4,
+     "h": 0.34,
+     "at": 0,
+     "bw": "raw",
+     "n": 3,
+     "dx": 0.13,
+     "gap": 0.4
+    },
+    {
+     "img": "camera",
+     "x": 0.78,
+     "y": 0.44,
+     "h": 0.46,
+     "at": "@camera",
+     "bw": "raw"
+    }
+   ],
+   "labels": [
+    {
+     "t": "FAKE",
+     "x": 0.4,
+     "y": 0.7,
+     "size": 0.1,
+     "style": "black",
+     "at": "@fake",
+     "rot": -4
+    },
+    {
+     "t": "NOW WHAT?",
+     "x": 0.76,
+     "y": 0.8,
+     "size": 0.07,
+     "style": "red",
+     "at": "@dentist",
+     "rot": 4
+    }
+   ],
+   "marks": [],
+   "hold": 0.14
+  },
+  {
+   "say": "During the second film, the boys' voices began to break.",
+   "bg": [
+    "ink",
+    "teal",
+    "right"
+   ],
+   "items": [
+    {
+     "img": "mic",
+     "x": 0.42,
+     "y": 0.42,
+     "h": 0.74,
+     "at": 0,
+     "bw": "raw",
+     "whip": "@break",
+     "amp": 44,
+     "idle": "shake",
+     "burst": "red"
+    }
+   ],
+   "labels": [
+    {
+     "t": "CRACK",
+     "x": 0.72,
+     "y": 0.3,
+     "size": 0.14,
+     "style": "yellow",
+     "at": "@break",
+     "rot": 7
+    }
+   ],
+   "marks": [],
+   "hold": 0.14
+  },
+  {
+   "say": "Eight films in ten years. They ran hard at the start. But later, even they slowed down. Between films five and six, two years went by.",
+   "bg": [
+    "cream",
+    "red",
+    "right"
+   ],
+   "items": [
+    {
+     "img": "tapes",
+     "x": 0.28,
+     "y": 0.42,
+     "h": 0.62,
+     "at": 0,
+     "bw": "raw"
+    },
+    {
+     "img": "calendar",
+     "x": 0.72,
+     "y": 0.42,
+     "h": 0.56,
+     "at": "@slowed",
+     "bw": "raw"
+    }
+   ],
+   "labels": [
+    {
+     "t": "10 YEARS",
+     "x": 0.28,
+     "y": 0.08,
+     "size": 0.08,
+     "style": "black",
+     "at": "@ten",
+     "rot": -4
+    },
+    {
+     "t": "8 FILMS",
+     "x": 0.3,
+     "y": 0.81,
+     "size": 0.07,
+     "style": "red",
+     "at": "@eight",
+     "rot": 3
+    }
+   ],
+   "marks": [],
+   "hold": 0.14
+  },
+  {
+   "say": "And you can't just swap him. About thirty-two thousand children tried out for the three leads. Nobody does that twice.",
+   "bg": [
+    "yellow",
+    "ink",
+    "right"
+   ],
+   "items": [
+    {
+     "img": "kid_small",
+     "x": 0.12,
+     "y": 0.46,
+     "h": 0.4,
+     "at": 0,
+     "bw": "raw",
+     "n": 7,
+     "dx": 0.125,
+     "gap": 0.12
+    }
+   ],
+   "labels": [
+    {
+     "t": "{} KIDS",
+     "x": 0.5,
+     "y": 0.09,
+     "size": 0.1,
+     "style": "red",
+     "at": "@thirty",
+     "rot": -3,
+     "from": 3,
+     "to": 32000,
+     "dur": 1.5
+    },
+    {
+     "t": "3 PARTS",
+     "x": 0.5,
+     "y": 0.8,
+     "size": 0.08,
+     "style": "white",
+     "at": "@three",
+     "rot": 3
+    }
+   ],
+   "marks": [],
+   "hold": 0.14
+  },
+  {
+   "say": "So why doesn't HBO just run faster? The show is huge. And then there's the law.",
+   "bg": [
+    "navy",
+    "red",
+    "right"
+   ],
+   "items": [
+    {
+     "img": "sneaker",
+     "x": 0.3,
+     "y": 0.46,
+     "h": 0.34,
+     "at": 0,
+     "bw": false
+    },
+    {
+     "img": "gavel",
+     "x": 0.7,
+     "y": 0.42,
+     "h": 0.6,
+     "at": "@law",
+     "bw": "raw",
+     "whip": "@law",
+     "amp": 40,
+     "burst": "yellow"
+    }
+   ],
+   "labels": [
+    {
+     "t": "THE LAW",
+     "x": 0.7,
+     "y": 0.8,
+     "size": 0.08,
+     "style": "white",
+     "at": "@law",
+     "rot": -4
+    }
+   ],
+   "marks": [
+    {
+     "type": "cross",
+     "x": 0.3,
+     "y": 0.46,
+     "r": 0.15,
+     "at": "@huge",
+     "col": "red"
+    }
+   ],
+   "hold": 0.14
+  },
+  {
+   "say": "In England, a child of this age may perform five hours a day. That's the limit. And when they miss school, they need lessons too. About three hours a day. Every lesson is an hour without a camera.",
+   "bg": [
+    "yellow",
+    "cream",
+    "right"
+   ],
+   "items": [
+    {
+     "img": "camera",
+     "x": 0.28,
+     "y": 0.42,
+     "h": 0.62,
+     "at": 0,
+     "bw": "raw"
+    },
+    {
+     "img": "classroom",
+     "x": 0.72,
+     "y": 0.42,
+     "h": 0.46,
+     "at": "@school",
+     "bw": "print"
+    }
+   ],
+   "labels": [
+    {
+     "t": "MAX 5 HOURS",
+     "x": 0.28,
+     "y": 0.08,
+     "size": 0.075,
+     "style": "red",
+     "at": "@five",
+     "rot": -4
+    },
+    {
+     "t": "+ 3 HOURS SCHOOL",
+     "x": 0.72,
+     "y": 0.1,
+     "size": 0.068,
+     "style": "black",
+     "at": "@about",
+     "rot": 4
+    }
+   ],
+   "marks": [],
+   "hold": 0.14
+  },
+  {
+   "say": "And it isn't three children. It's three hundred and thirty.",
+   "bg": [
+    "red",
+    "teal",
+    "right"
+   ],
+   "items": [
+    {
+     "img": "kid_bag",
+     "x": 0.16,
+     "y": 0.46,
+     "h": 0.46,
+     "at": 0,
+     "bw": "raw",
+     "n": 3,
+     "dx": 0.34,
+     "gap": 0.2
+    },
+    {
+     "img": "kid_robe",
+     "x": 0.33,
+     "y": 0.46,
+     "h": 0.46,
+     "at": 0.3,
+     "bw": "raw",
+     "n": 3,
+     "dx": 0.34,
+     "gap": 0.2
+    }
+   ],
+   "labels": [
+    {
+     "t": "{} CHILDREN",
+     "x": 0.5,
+     "y": 0.09,
+     "size": 0.1,
+     "style": "yellow",
+     "at": "@three",
+     "rot": -3,
+     "from": 3,
+     "to": 330,
+     "dur": 1.5
+    }
+   ],
+   "marks": [],
+   "hold": 0.14
+  },
+  {
+   "say": "So the studio did something strange. Next to a school that doesn't exist, it built one that does.",
+   "bg": [
+    "sky",
+    "yellow",
+    "right"
+   ],
+   "items": [
+    {
+     "img": "castle",
+     "x": 0.28,
+     "y": 0.42,
+     "h": 0.56,
+     "at": 0,
+     "bw": "raw"
+    },
+    {
+     "img": "school",
+     "x": 0.72,
+     "y": 0.44,
+     "h": 0.58,
+     "at": "@built",
+     "bw": "raw",
+     "in": "drop",
+     "burst": "red"
+    }
+   ],
+   "labels": [
+    {
+     "t": "FAKE",
+     "x": 0.28,
+     "y": 0.09,
+     "size": 0.09,
+     "style": "white",
+     "at": "@doesn't",
+     "rot": -4
+    },
+    {
+     "t": "REAL",
+     "x": 0.72,
+     "y": 0.09,
+     "size": 0.1,
+     "style": "red",
+     "at": "@does",
+     "rot": 5
+    }
+   ],
+   "marks": [],
+   "hold": 0.14
+  },
+  {
+   "say": "It's called Lumos. Real teachers. A real lab. A spell in the morning. Chemistry after lunch.",
+   "bg": [
+    "teal",
+    "cream",
+    "right"
+   ],
+   "items": [
+    {
+     "img": "flask",
+     "x": 0.7,
+     "y": 0.42,
+     "h": 0.62,
+     "at": "@chemistry",
+     "bw": "raw",
+     "burst": "yellow"
+    },
+    {
+     "img": "wand",
+     "x": 0.28,
+     "y": 0.42,
+     "h": 0.5,
+     "at": 0,
+     "bw": "raw"
+    }
+   ],
+   "labels": [
+    {
+     "t": "LUMOS",
+     "x": 0.28,
+     "y": 0.09,
+     "size": 0.1,
+     "style": "yellow",
+     "at": "@lumos",
+     "rot": -4
+    },
+    {
+     "t": "CHEMISTRY",
+     "x": 0.7,
+     "y": 0.8,
+     "size": 0.07,
+     "style": "white",
+     "at": "@lab",
+     "rot": 3
+    }
+   ],
+   "marks": [],
+   "hold": 0.14
+  },
+  {
+   "say": "The building papers never said Harry Potter. They said: a significant new TV series. Staying for eight to ten years.",
+   "bg": [
+    "ink",
+    "cream",
+    "right"
+   ],
+   "items": [
+    {
+     "img": "permit",
+     "x": 0.34,
+     "y": 0.43,
+     "h": 0.76,
+     "at": 0,
+     "bw": "raw"
+    }
+   ],
+   "labels": [
+    {
+     "t": "8 TO 10 YEARS",
+     "x": 0.72,
+     "y": 0.3,
+     "size": 0.1,
+     "style": "red",
+     "at": "@eight",
+     "rot": 4
+    },
+    {
+     "t": "NO NAME",
+     "x": 0.72,
+     "y": 0.56,
+     "size": 0.07,
+     "style": "white",
+     "at": "@never",
+     "rot": -4
+    }
+   ],
+   "marks": [
+    {
+     "type": "circle",
+     "x": 0.34,
+     "y": 0.24,
+     "r": 0.13,
+     "at": "@never",
+     "col": "yellow"
+    }
+   ],
+   "hold": 0.14
+  },
+  {
+   "say": "Eight to ten years. And even that may be too short.",
+   "bg": [
+    "red",
+    "navy",
+    "right"
+   ],
+   "items": [
+    {
+     "img": "page",
+     "x": 0.3,
+     "y": 0.42,
+     "h": 0.56,
+     "at": 0,
+     "bw": "raw",
+     "n": 3,
+     "dx": 0.1,
+     "gap": 0.35
+    }
+   ],
+   "labels": [
+    {
+     "t": "TOO SHORT?",
+     "x": 0.74,
+     "y": 0.42,
+     "size": 0.1,
+     "style": "yellow",
+     "at": "@short",
+     "rot": 5
+    }
+   ],
+   "marks": [],
+   "hold": 0.14
+  },
+  {
+   "say": "Now it's your turn. You're the boss. Film fast, and the children spend their childhood on a set. Film slowly, and Harry has to shave before the final battle.",
+   "bg": [
+    "yellow",
+    "teal",
+    "right"
+   ],
+   "items": [
+    {
+     "img": "clapper",
+     "x": 0.28,
+     "y": 0.46,
+     "h": 0.46,
+     "at": "@fast",
+     "bw": false
+    },
+    {
+     "img": "razor",
+     "x": 0.74,
+     "y": 0.46,
+     "h": 0.54,
+     "at": "@slowly",
+     "bw": "raw"
+    }
+   ],
+   "labels": [
+    {
+     "t": "A: FAST",
+     "x": 0.28,
+     "y": 0.12,
+     "size": 0.1,
+     "style": "red",
+     "at": "@fast",
+     "rot": -4
+    },
+    {
+     "t": "B: SLOW",
+     "x": 0.74,
+     "y": 0.12,
+     "size": 0.1,
+     "style": "black",
+     "at": "@slowly",
+     "rot": 4
+    }
+   ],
+   "marks": [],
+   "hold": 0.14
+  },
+  {
+   "say": "A or B? Decide now. Because another famous show ended up with B.",
+   "bg": [
+    "navy",
+    "red",
+    "right"
+   ],
+   "items": [
+    {
+     "img": "tv",
+     "x": 0.5,
+     "y": 0.46,
+     "h": 0.6,
+     "at": "@another",
+     "bw": "raw",
+     "burst": "yellow"
+    }
+   ],
+   "labels": [
+    {
+     "t": "A?",
+     "x": 0.16,
+     "y": 0.36,
+     "size": 0.2,
+     "style": "yellow",
+     "at": 0,
+     "rot": -8
+    },
+    {
+     "t": "B?",
+     "x": 0.84,
+     "y": 0.36,
+     "size": 0.2,
+     "style": "white",
+     "at": "@b",
+     "rot": 8
+    }
+   ],
+   "marks": [],
+   "hold": 0.14
+  },
+  {
+   "say": "Stranger Things. The first season began shooting in twenty fifteen. The last one came out ten years later. In the story, only four years had passed.",
+   "bg": [
+    "ink",
+    "red",
+    "right"
+   ],
+   "items": [
+    {
+     "img": "tv",
+     "x": 0.3,
+     "y": 0.46,
+     "h": 0.54,
+     "at": 0,
+     "bw": "raw"
+    },
+    {
+     "img": "hourglass",
+     "x": 0.74,
+     "y": 0.42,
+     "h": 0.62,
+     "at": "@ten",
+     "bw": "raw"
+    }
+   ],
+   "labels": [
+    {
+     "t": "REAL: 10 YEARS",
+     "x": 0.72,
+     "y": 0.08,
+     "size": 0.075,
+     "style": "red",
+     "at": "@ten",
+     "rot": 3
+    },
+    {
+     "t": "STORY: 4 YEARS",
+     "x": 0.3,
+     "y": 0.1,
+     "size": 0.07,
+     "style": "white",
+     "at": "@four",
+     "rot": -4
+    }
+   ],
+   "marks": [],
+   "hold": 0.14
+  },
+  {
+   "say": "The kids started at about twelve. By the end, grown-ups in their twenties were playing sixteen. And the creators said the faces weren't the hard part.",
+   "bg": [
+    "cream",
+    "teal",
+    "right"
+   ],
+   "items": [
+    {
+     "img": "kid_small",
+     "x": 0.2,
+     "y": 0.5,
+     "h": 0.44,
+     "at": 0,
+     "bw": "raw"
+    },
+    {
+     "img": "man",
+     "x": 0.5,
+     "y": 0.42,
+     "h": 0.7,
+     "at": "@grown",
+     "bw": "raw"
+    },
+    {
+     "img": "mic",
+     "x": 0.82,
+     "y": 0.44,
+     "h": 0.5,
+     "at": "@faces",
+     "bw": "raw"
+    }
+   ],
+   "labels": [
+    {
+     "t": "12",
+     "x": 0.2,
+     "y": 0.16,
+     "size": 0.12,
+     "style": "black",
+     "at": "@twelve",
+     "rot": -4
+    },
+    {
+     "t": "20+",
+     "x": 0.66,
+     "y": 0.16,
+     "size": 0.1,
+     "style": "red",
+     "at": "@twenties",
+     "rot": 4
+    }
+   ],
+   "marks": [],
+   "hold": 0.14
+  },
+  {
+   "say": "The hard part was the voices. Again.",
+   "bg": [
+    "red",
+    "yellow",
+    "right"
+   ],
+   "items": [
+    {
+     "img": "mic",
+     "x": 0.5,
+     "y": 0.42,
+     "h": 0.72,
+     "at": 0,
+     "bw": "raw",
+     "idle": "shake",
+     "burst": "yellow"
+    }
+   ],
+   "labels": [
+    {
+     "t": "AGAIN",
+     "x": 0.78,
+     "y": 0.24,
+     "size": 0.12,
+     "style": "black",
+     "at": "@again",
+     "rot": 7
+    }
+   ],
+   "marks": [],
+   "hold": 0.14
+  },
+  {
+   "say": "So HBO took a third way. Season two was already in front of the cameras before season one was even out.",
+   "bg": [
+    "sky",
+    "navy",
+    "right"
+   ],
+   "items": [
+    {
+     "img": "clapper",
+     "x": 0.3,
+     "y": 0.42,
+     "h": 0.54,
+     "at": 0,
+     "bw": false
+    },
+    {
+     "img": "camera",
+     "x": 0.7,
+     "y": 0.42,
+     "h": 0.54,
+     "at": "@cameras",
+     "bw": "raw",
+     "in": "right"
+    }
+   ],
+   "labels": [
+    {
+     "t": "SEASON 1",
+     "x": 0.3,
+     "y": 0.1,
+     "size": 0.08,
+     "style": "white",
+     "at": "@one",
+     "rot": -4
+    },
+    {
+     "t": "SEASON 2",
+     "x": 0.7,
+     "y": 0.1,
+     "size": 0.08,
+     "style": "red",
+     "at": "@two",
+     "rot": 4
+    }
+   ],
+   "marks": [],
+   "hold": 0.14
+  },
+  {
+   "say": "Clever. It wins them some time. But five more books are waiting. And the thick ones come last.",
+   "bg": [
+    "yellow",
+    "ink",
+    "right"
+   ],
+   "items": [
+    {
+     "img": "tapes",
+     "x": 0.5,
+     "y": 0.44,
+     "h": 0.74,
+     "at": "@five",
+     "bw": "raw",
+     "burst": "red"
+    }
+   ],
+   "labels": [
+    {
+     "t": "+ TIME",
+     "x": 0.2,
+     "y": 0.24,
+     "size": 0.1,
+     "style": "white",
+     "at": "@time",
+     "rot": -4
+    },
+    {
+     "t": "5 TO GO",
+     "x": 0.82,
+     "y": 0.3,
+     "size": 0.1,
+     "style": "red",
+     "at": "@five",
+     "rot": 6
+    }
+   ],
+   "marks": [],
+   "hold": 0.14
+  },
+  {
+   "say": "And now, the one who's really racing. Everybody stares at the boy. But the boy has time. If it takes until twenty thirty-eight, he'll be twenty-four.",
+   "bg": [
+    "navy",
+    "cream",
+    "right"
+   ],
+   "items": [
+    {
+     "img": "kid_robe",
+     "x": 0.32,
+     "y": 0.43,
+     "h": 0.7,
+     "at": 0,
+     "bw": "raw"
+    },
+    {
+     "img": "page",
+     "x": 0.74,
+     "y": 0.46,
+     "h": 0.5,
+     "at": "@takes",
+     "bw": "raw"
+    }
+   ],
+   "labels": [
+    {
+     "t": "24",
+     "x": 0.74,
+     "y": 0.5,
+     "size": 0.15,
+     "style": "red",
+     "at": "@twenty",
+     "rot": 5
+    },
+    {
+     "t": "EVERYBODY LOOKS HERE",
+     "x": 0.72,
+     "y": 0.1,
+     "size": 0.068,
+     "style": "yellow",
+     "at": "@stares",
+     "rot": -4
+    }
+   ],
+   "marks": [
+    {
+     "type": "circle",
+     "x": 0.32,
+     "y": 0.24,
+     "r": 0.13,
+     "at": "@boy",
+     "col": "red"
+    }
+   ],
+   "hold": 0.14
+  },
+  {
+   "say": "Now look at the other end of the table. The old headmaster is played by John Lithgow. When he got the offer, he was seventy-nine.",
+   "bg": [
+    "red",
+    "ink",
+    "right"
+   ],
+   "items": [
+    {
+     "img": "table",
+     "x": 0.34,
+     "y": 0.46,
+     "h": 0.56,
+     "at": 0,
+     "bw": "raw",
+     "burst": "yellow"
+    },
+    {
+     "img": "cake",
+     "x": 0.74,
+     "y": 0.5,
+     "h": 0.42,
+     "at": "@seventy",
+     "bw": "raw"
+    }
+   ],
+   "labels": [
+    {
+     "t": "LOOK HERE",
+     "x": 0.32,
+     "y": 0.08,
+     "size": 0.08,
+     "style": "white",
+     "at": "@look",
+     "rot": -4
+    },
+    {
+     "t": "79",
+     "x": 0.74,
+     "y": 0.16,
+     "size": 0.18,
+     "style": "yellow",
+     "at": "@seventy",
+     "rot": 5
+    }
+   ],
+   "marks": [],
+   "hold": 0.14
+  },
+  {
+   "say": "He did the sum himself. He told a reporter he'd be about eighty-seven at the wrap party. And then he said: but I've said yes.",
+   "bg": [
+    "cream",
+    "yellow",
+    "right"
+   ],
+   "items": [
+    {
+     "img": "cake",
+     "x": 0.3,
+     "y": 0.46,
+     "h": 0.5,
+     "at": 0,
+     "bw": "raw",
+     "burst": "red"
+    }
+   ],
+   "labels": [
+    {
+     "t": "87",
+     "x": 0.3,
+     "y": 0.12,
+     "size": 0.16,
+     "style": "red",
+     "at": "@eighty",
+     "rot": -4
+    },
+    {
+     "t": "\"I'VE SAID YES\"",
+     "x": 0.72,
+     "y": 0.42,
+     "size": 0.09,
+     "style": "black",
+     "at": "@but",
+     "rot": 4
+    }
+   ],
+   "marks": [],
+   "hold": 0.14
+  },
+  {
+   "say": "And that was the fast version. With gaps of nearly two years, by that same estimate, he'd be past ninety.",
+   "bg": [
+    "teal",
+    "red",
+    "right"
+   ],
+   "items": [
+    {
+     "img": "page",
+     "x": 0.3,
+     "y": 0.42,
+     "h": 0.56,
+     "at": 0,
+     "bw": "raw"
+    },
+    {
+     "img": "hourglass",
+     "x": 0.72,
+     "y": 0.46,
+     "h": 0.52,
+     "at": "@gaps",
+     "bw": "raw"
+    }
+   ],
+   "labels": [
+    {
+     "t": "90+",
+     "x": 0.72,
+     "y": 0.12,
+     "size": 0.17,
+     "style": "yellow",
+     "at": "@ninety",
+     "rot": 6
+    }
+   ],
+   "marks": [],
+   "hold": 0.14
+  },
+  {
+   "say": "The whole world is measuring how tall Harry is. Next to him stands a man who counted the years first. And then he signed.",
+   "bg": [
+    "ink",
+    "yellow",
+    "right"
+   ],
+   "items": [
+    {
+     "img": "marks",
+     "x": 0.28,
+     "y": 0.42,
+     "h": 0.74,
+     "at": 0,
+     "bw": "raw"
+    },
+    {
+     "img": "permit",
+     "x": 0.72,
+     "y": 0.43,
+     "h": 0.64,
+     "at": "@signed",
+     "bw": "raw",
+     "in": "right"
+    }
+   ],
+   "labels": [
+    {
+     "t": "HE SIGNED",
+     "x": 0.72,
+     "y": 0.8,
+     "size": 0.09,
+     "style": "red",
+     "at": "@signed",
+     "rot": 5
+    }
+   ],
+   "marks": [],
+   "hold": 0.14
+  },
+  {
+   "say": "So the calendar isn't the enemy after all. It's the price. Children pay it by growing up on camera. He pays it with years he could have spent anywhere else.",
+   "bg": [
+    "cream",
+    "navy",
+    "right"
+   ],
+   "items": [
+    {
+     "img": "calendar",
+     "x": 0.5,
+     "y": 0.42,
+     "h": 0.7,
+     "at": 0,
+     "bw": "raw",
+     "burst": "yellow"
+    }
+   ],
+   "labels": [
+    {
+     "t": "ENEMY",
+     "x": 0.2,
+     "y": 0.2,
+     "size": 0.09,
+     "style": "black",
+     "at": "@enemy",
+     "rot": -4
+    },
+    {
+     "t": "THE PRICE",
+     "x": 0.8,
+     "y": 0.3,
+     "size": 0.1,
+     "style": "red",
+     "at": "@price",
+     "rot": 5
+    }
+   ],
+   "marks": [
+    {
+     "type": "cross",
+     "x": 0.2,
+     "y": 0.2,
+     "r": 0.08,
+     "at": "@after",
+     "col": "red"
+    }
+   ],
+   "hold": 0.14
+  },
+  {
+   "say": "Twenty thirty-eight. A grown man of about twenty-four walks into the final battle as a schoolboy. Do you still believe him?",
+   "bg": [
+    "red",
+    "cream",
+    "right"
+   ],
+   "items": [
+    {
+     "img": "castle",
+     "x": 0.7,
+     "y": 0.44,
+     "h": 0.56,
+     "at": 0,
+     "bw": "raw"
+    },
+    {
+     "img": "man_robe",
+     "x": 0.3,
+     "y": 0.43,
+     "h": 0.72,
+     "at": "@grown",
+     "bw": "raw",
+     "in": "left"
+    }
+   ],
+   "labels": [
+    {
+     "t": "2038",
+     "x": 0.7,
+     "y": 0.1,
+     "size": 0.13,
+     "style": "yellow",
+     "at": 0,
+     "rot": 4
+    },
+    {
+     "t": "STILL HARRY?",
+     "x": 0.5,
+     "y": 0.79,
+     "size": 0.075,
+     "style": "white",
+     "at": "@believe",
+     "rot": -4
+    }
+   ],
+   "marks": [],
+   "hold": 0.9
+  }
+ ],
+ "shorts": [
+  "hp_twice",
+  "hp_school",
+  "hp_2038"
+ ],
+ "sources": [
+  "https://www.yahoo.com/entertainment/tv/articles/hbos-harry-potter-age-problem-100000925.html",
+  "https://insidethemagic.net/2026/12/hbo-harry-potter-dominic-mclaughlin-reshoot-cj1/",
+  "https://movieweb.com/harry-potter-season-2-release-update/",
+  "https://www.aol.com/articles/hbo-harry-potter-going-further-141912000.html",
+  "https://www.aol.com/entertainment/hbo-harry-potter-studio-builds-212218287.html",
+  "https://au.variety.com/2024/tv/news/harry-potter-hbo-series-summer-2025-auditions-19006",
+  "https://www.legislation.gov.uk/uksi/2014/3309/regulation/22/made",
+  "https://www.bradford.gov.uk/education-and-skills/school-support-services/restrictions-in-relation-to-all-performances",
+  "https://www.denofgeek.com/movies/harry-potter-and-the-chamber-of-secrets-looking-back/",
+  "https://www.syfy.com/syfy-wire/the-whole-tooth-daniel-radcliffe-spills-on-why-harry-potters-young-cast-had-to-wear-fake",
+  "https://vindyarchives.com/news/2002/nov/14/the-second-installment-is-charmed-director-says",
+  "https://www.looper.com/1903142/how-old-daniel-radcliffe-harry-potter-movies",
+  "https://www.gamesradar.com/entertainment/sci-fi-shows/stranger-things-creators-say-the-casts-aging-throughout-the-series-is-not-as-dramatic-as-people-think-and-the-only-issue-is-the-deeper-voices-were-still-dealing-with-that/",
+  "https://www.goodmorningamerica.com/culture/story/john-lithgow-dumbledore-new-harry-potter-series-119210033"
+ ],
+ "review": [
+  {
+   "who": "fakty",
+   "hook": 8,
+   "twist": 7,
+   "tension": 7,
+   "truth": 8,
+   "weakest": "turn into the twist (\"growing is the easy part\"); rewritten afterwards as the reviewer proposed. First round: 8/7/6/6, nine lines corrected"
+  }
+ ],
+ "title5": [
+  "The New Harry Potter Has an Enemy Nobody Can Beat",
+  "They Filmed Harry Potter Twice. Because Harry Grew.",
+  "Harry Potter's Real Enemy Hangs in Your Kitchen",
+  "By the Last Season, Harry Could Be 24",
+  "The Man Who Said Yes to Ten Years of Harry Potter"
+ ],
+ "promise": "who is really racing the calendar, and it is not Harry",
+ "better_than": "Other videos list the cast ages; ours tells one race against time with a law, a real school and a hero nobody was looking at.",
+ "turns": [
+  1,
+  4,
+  9,
+  13,
+  16,
+  19,
+  21,
+  24,
+  27,
+  29,
+  32,
+  35,
+  36,
+  39,
+  41,
+  43
+ ],
+ "choice": 31,
+ "objection": 14,
+ "payoff": 38,
+ "thumb": {
+  "say": "",
+  "bg": [
+   "ink",
+   "red",
+   "right"
+  ],
+  "items": [
+   {
+    "img": "kid_robe",
+    "x": 0.17,
+    "y": 0.6,
+    "h": 0.5,
+    "at": 0,
+    "bw": "raw"
+   },
+   {
+    "img": "man_robe",
+    "x": 0.46,
+    "y": 0.5,
+    "h": 0.94,
+    "at": 0,
+    "bw": "raw"
+   },
+   {
+    "img": "calendar",
+    "x": 0.79,
+    "y": 0.56,
+    "h": 0.62,
+    "at": 0,
+    "bw": "raw",
+    "burst": "yellow",
+    "rot": 8
+   }
+  ],
+  "labels": [
+   {
+    "t": "TOO TALL",
+    "x": 0.73,
+    "y": 0.12,
+    "size": 0.15,
+    "style": "yellow",
+    "at": 0,
+    "rot": -4
+   }
+  ],
+  "marks": [
+   {
+    "type": "arrow",
+    "x": 0.2,
+    "y": 0.22,
+    "r": 0.12,
+    "at": 0,
+    "col": "red",
+    "x2": 0.36,
+    "y2": 0.1
+   }
+  ]
+ },
+ "post": {
+  "en": {
+   "title": "The New Harry Potter Has an Enemy Nobody Can Beat",
+   "question": "Film fast or film slowly: what would you do?",
+   "hashtags": "#harrypotter #hbo #hbomax #behindthescenes #strangerthings",
+   "description": "HBO's new Harry Potter had to film a zoo scene twice because its star grew. That is the small version of a very big problem: the story ages one year, the actor can age almost two. How the old films ran from it, why HBO can't simply run faster, and who is really racing the calendar.\n\nThe end year (around 2038; the same analysis also gives 2035 and 2040) is an outside estimate, not a plan by HBO. Daniel Radcliffe's epilogue reshoot in December 2010, when he was 21, is not counted. We are not connected with HBO or Warner Bros.; no footage is used."
+  }
+ }
+}
