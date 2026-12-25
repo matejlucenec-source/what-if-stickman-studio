@@ -30,7 +30,7 @@ def check(p):
     for i, s in enumerate(S):
         ev = len(s.get('items', [])) + len(s.get('labels', [])) + len(s.get('marks', [])) + sum(1 + ('arm_at' in q) for q in s.get('puppets', [])) + bool(s.get('red')) + len(s.get('big', [])) + 1
         if not it.get('story') and n[i] / 2.8 / max(1, ev) > 3: no(f'scéna {i}: {n[i] / 2.8:.0f} s a len {ev} zmeny obrazu')
-        if not it.get('story') and not (s.get('items') or s.get('puppets') or s.get('labels')): no(f'scéna {i} je prázdna')
+        if not it.get('story') and not (s.get('items') or s.get('puppets') or s.get('red') or s.get('quake') or s.get('labels')): no(f'scéna {i} je prázdna')
         for f in {q.get('img') for q in s.get('items', [])}: use[f] = use.get(f, 0) + 1
     if not long_:
         if not 40 <= tot <= 110: no(f'Short má {tot} slov (40–110)')

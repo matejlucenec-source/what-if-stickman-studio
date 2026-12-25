@@ -1,0 +1,332 @@
+{
+ "slug": "banik_striebro",
+ "kind": "short",
+ "only": "sk",
+ "pair": "banik",
+ "angle": "choice",
+ "mood": "tension",
+ "date": "2026-12-28",
+ "scenes": [
+  {
+   "say": "Pred tebou je striebro na celú zimu. A nad tebou práve zapraskala baňa.",
+   "set": "minelow",
+   "cam": [
+    0.6,
+    0.5,
+    1.0,
+    1.3
+   ],
+   "puppets": [
+    {
+     "kind": "banik",
+     "x": 0.3,
+     "s": 0.42,
+     "face": 1,
+     "arm": [
+      0.8,
+      0.4
+     ],
+     "arm2": [
+      1.5,
+      0.1
+     ],
+     "arm_at": "@striebro"
+    }
+   ],
+   "hold": 0.14,
+   "quake": "@zapraskala",
+   "red": {
+    "kind": "silver",
+    "x": 0.68,
+    "y": 0.47,
+    "at": 0
+   }
+  },
+  {
+   "say": "Si chudobný baník. Doma ťa čaká mama a tri malé sestry.",
+   "set": "room",
+   "cam": [
+    0.5,
+    0.5,
+    1.02,
+    1.25
+   ],
+   "puppets": [
+    {
+     "kind": "zena",
+     "x": 0.3,
+     "s": 0.4,
+     "face": 1,
+     "arm": [
+      0.6,
+      0.8
+     ]
+    },
+    {
+     "kind": "chlapec",
+     "x": 0.56,
+     "s": 0.28,
+     "face": -1,
+     "arm": [
+      0.4,
+      0.6
+     ]
+    },
+    {
+     "kind": "chlapec",
+     "x": 0.72,
+     "s": 0.24,
+     "face": -1,
+     "arm": [
+      0.4,
+      0.6
+     ]
+    },
+    {
+     "kind": "chlapec",
+     "x": 0.86,
+     "s": 0.2,
+     "face": -1,
+     "arm": [
+      0.4,
+      0.6
+     ]
+    }
+   ],
+   "hold": 0.14,
+   "red": {
+    "kind": "candle",
+    "x": 0.44,
+    "y": 0.5,
+    "at": 0
+   }
+  },
+  {
+   "say": "Tá žila je hrubá ako tvoja ruka. Stačia tri údery.",
+   "set": "minelow",
+   "cam": [
+    0.66,
+    0.48,
+    1.1,
+    1.5
+   ],
+   "puppets": [
+    {
+     "kind": "banik",
+     "x": 0.32,
+     "s": 0.42,
+     "face": 1,
+     "arm": [
+      1.6,
+      0.5
+     ],
+     "hold": "pick",
+     "beat": 0.3
+    }
+   ],
+   "hold": 0.14,
+   "red": {
+    "kind": "silver",
+    "x": 0.7,
+    "y": 0.47,
+    "at": 0
+   },
+   "big": [
+    {
+     "t": "3",
+     "at": "@tri",
+     "x": 0.3,
+     "y": 0.2
+    }
+   ]
+  },
+  {
+   "say": "Prvý. Zo stropu padá prach.",
+   "set": "mine",
+   "cam": [
+    0.5,
+    0.5,
+    1.0,
+    1.14
+   ],
+   "puppets": [
+    {
+     "kind": "banik",
+     "x": 0.42,
+     "s": 0.42,
+     "face": 1,
+     "arm": [
+      1.6,
+      0.5
+     ],
+     "hold": "pick",
+     "beat": 0.4
+    }
+   ],
+   "hold": 0.14,
+   "quake": "@padá",
+   "sfx": [
+    [
+     "knock",
+     "@prvý"
+    ]
+   ],
+   "red": {
+    "kind": "lamp",
+    "x": 0.7,
+    "y": 0.7,
+    "at": 0
+   },
+   "big": [
+    {
+     "t": "1",
+     "at": "@prvý",
+     "x": 0.5,
+     "y": 0.2
+    }
+   ]
+  },
+  {
+   "say": "Druhý. Starý baník ti kričí do chrbta: Nechaj to!",
+   "set": "mine",
+   "cam": [
+    0.5,
+    0.52,
+    1.05,
+    1.4
+   ],
+   "puppets": [
+    {
+     "kind": "banik",
+     "x": 0.34,
+     "s": 0.4,
+     "face": 1,
+     "arm": [
+      1.6,
+      0.5
+     ],
+     "hold": "pick",
+     "beat": 0.4
+    },
+    {
+     "kind": "martin",
+     "x": 0.74,
+     "s": 0.42,
+     "face": -1,
+     "arm": [
+      2.0,
+      0.2
+     ]
+    }
+   ],
+   "hold": 0.14,
+   "quake": 0.2,
+   "red": {
+    "kind": "lamp",
+    "x": 0.54,
+    "y": 0.72,
+    "at": 0
+   },
+   "big": [
+    {
+     "t": "2",
+     "at": "@druhý",
+     "x": 0.5,
+     "y": 0.2
+    }
+   ]
+  },
+  {
+   "say": "Ešte jeden. Jediný. Kopeš, alebo utekáš?",
+   "set": "minedark",
+   "cam": [
+    0.5,
+    0.5,
+    1.1,
+    1.4
+   ],
+   "puppets": [
+    {
+     "kind": "banik",
+     "x": 0.48,
+     "s": 0.44,
+     "face": 1,
+     "arm": [
+      2.0,
+      0.4
+     ],
+     "hold": "pick"
+    }
+   ],
+   "hold": 0.14,
+   "big": [
+    {
+     "t": "KOPAŤ?",
+     "at": "@kopeš",
+     "x": 0.5,
+     "y": 0.16
+    },
+    {
+     "t": "UTEKAŤ?",
+     "at": "@utekáš",
+     "x": 0.5,
+     "y": 0.27
+    }
+   ]
+  },
+  {
+   "say": "Niečo v tej bani ťa varuje už od rána. A nie je to duch ani človek.",
+   "set": "mine",
+   "cam": [
+    0.5,
+    0.5,
+    1.0,
+    1.35
+   ],
+   "puppets": [
+    {
+     "kind": "banik",
+     "x": 0.4,
+     "s": 0.42,
+     "face": -1,
+     "arm": [
+      0.4,
+      0.6
+     ]
+    }
+   ],
+   "hold": 0.3,
+   "sfx": [
+    [
+     "knock",
+     "@varuje"
+    ]
+   ],
+   "red": {
+    "kind": "lamp",
+    "x": 0.6,
+    "y": 0.7,
+    "at": 0
+   }
+  }
+ ],
+ "thumb_file": "banik_striebro_thumb.jpg",
+ "thumb": {
+  "set": "mine",
+  "cam": [
+   0.5,
+   0.5,
+   1,
+   1
+  ],
+  "puppets": []
+ },
+ "post": {
+  "sk": {
+   "title": "Striebro, alebo život? Máš tri sekundy",
+   "question": "Kopal by si, alebo by si utekal?",
+   "description": "Voľba, pred ktorou mohol stáť baník v Štiavnici. Situácia je vymyslená. Celý príbeh je v dlhom videu.",
+   "hashtags": "#príbeh #banskáštiavnica #baníci #permoník #história"
+  }
+ }
+}

@@ -1,0 +1,317 @@
+{
+ "slug": "banik_stena",
+ "kind": "short",
+ "only": "sk",
+ "pair": "banik",
+ "angle": "shock",
+ "mood": "tension",
+ "date": "2026-12-28",
+ "scenes": [
+  {
+   "say": "V bani zaklope stena. A za ňou nikto nie je.",
+   "set": "mine",
+   "cam": [
+    0.6,
+    0.5,
+    1.0,
+    1.25
+   ],
+   "puppets": [
+    {
+     "kind": "banik",
+     "x": 0.42,
+     "s": 0.4,
+     "face": 1,
+     "arm": [
+      1.2,
+      0.6
+     ],
+     "hold": "pick"
+    }
+   ],
+   "hold": 0.14,
+   "sfx": [
+    [
+     "knock",
+     "@zaklope"
+    ]
+   ],
+   "red": {
+    "kind": "lamp",
+    "x": 0.7,
+    "y": 0.7,
+    "at": 0
+   }
+  },
+  {
+   "say": "Je tvoj prvý deň. Myslíš si, že je to voda. Starý Martin prestane kopať.",
+   "set": "mine",
+   "cam": [
+    0.5,
+    0.52,
+    1.05,
+    1.4
+   ],
+   "puppets": [
+    {
+     "kind": "banik",
+     "x": 0.26,
+     "s": 0.38,
+     "face": 1,
+     "arm": [
+      0.4,
+      0.6
+     ]
+    },
+    {
+     "kind": "martin",
+     "x": 0.68,
+     "s": 0.42,
+     "face": -1,
+     "arm": [
+      1.2,
+      0.4
+     ],
+     "arm2": [
+      0.3,
+      0.3
+     ],
+     "arm_at": "@prestane"
+    }
+   ],
+   "hold": 0.14,
+   "red": {
+    "kind": "lamp",
+    "x": 0.47,
+    "y": 0.72,
+    "at": 0
+   }
+  },
+  {
+   "say": "Povedal ti to už ráno. Dolu žijú permoníci. Klopú, keď hrozí nešťastie.",
+   "set": "minelow",
+   "cam": [
+    0.5,
+    0.5,
+    1.0,
+    1.14
+   ],
+   "puppets": [
+    {
+     "kind": "martin",
+     "x": 0.28,
+     "s": 0.42,
+     "face": 1,
+     "arm": [
+      0.8,
+      0.5
+     ]
+    }
+   ],
+   "hold": 0.14,
+   "sfx": [
+    [
+     "knock",
+     "@klopú"
+    ]
+   ],
+   "red": {
+    "kind": "permonik",
+    "x": 0.7,
+    "y": 0.62,
+    "at": "@permoníci"
+   }
+  },
+  {
+   "say": "Ťuk. Ťuk. Nikto ani nedýcha.",
+   "set": "mine",
+   "cam": [
+    0.5,
+    0.5,
+    1.2,
+    1.5
+   ],
+   "puppets": [
+    {
+     "kind": "banik",
+     "x": 0.28,
+     "s": 0.38,
+     "face": 1,
+     "arm": [
+      0.4,
+      0.6
+     ]
+    },
+    {
+     "kind": "martin",
+     "x": 0.68,
+     "s": 0.42,
+     "face": -1,
+     "arm": [
+      2.5,
+      0.2
+     ]
+    }
+   ],
+   "hold": 0.14,
+   "sfx": [
+    [
+     "knock",
+     "@ťuk"
+    ]
+   ],
+   "red": {
+    "kind": "lamp",
+    "x": 0.48,
+    "y": 0.72,
+    "at": 0
+   },
+   "big": [
+    {
+     "t": "ŤUK",
+     "at": "@ťuk",
+     "x": 0.5,
+     "y": 0.22
+    }
+   ]
+  },
+  {
+   "say": "A potom to zapraská. Von!",
+   "set": "mine",
+   "cam": [
+    0.4,
+    0.45,
+    1.1,
+    1.4
+   ],
+   "puppets": [
+    {
+     "kind": "martin",
+     "x": 0.72,
+     "s": 0.42,
+     "face": -1,
+     "arm": [
+      2.0,
+      0.3
+     ]
+    }
+   ],
+   "hold": 0.14,
+   "quake": "@zapraská",
+   "red": {
+    "kind": "crack",
+    "x": 0.292,
+    "y": 0.45,
+    "at": "@zapraská"
+   },
+   "big": [
+    {
+     "t": "VON!",
+     "at": "@von",
+     "x": 0.6,
+     "y": 0.22
+    }
+   ]
+  },
+  {
+   "say": "Bežíš po tme. Za tebou padá celý kopec.",
+   "set": "minedark",
+   "cam": [
+    0.5,
+    0.5,
+    1.0,
+    1.14
+   ],
+   "puppets": [
+    {
+     "kind": "banik",
+     "x": 0.12,
+     "s": 0.42,
+     "face": -1,
+     "arm": [
+      1.4,
+      0.9
+     ],
+     "lean": 0.2,
+     "dur": 2.4,
+     "from": 0.8
+    },
+    {
+     "kind": "martin",
+     "x": 0.45,
+     "s": 0.44,
+     "face": -1,
+     "arm": [
+      1.3,
+      0.9
+     ],
+     "lean": 0.18,
+     "dur": 2.4,
+     "from": 1.15
+    }
+   ],
+   "hold": 0.14,
+   "quake": "@padá"
+  },
+  {
+   "say": "Vonku ťa Martin chytí za rameno. To nebol permoník, povie. A do dlane ti položí to, čo naozaj klopalo.",
+   "set": "mouth",
+   "cam": [
+    0.45,
+    0.5,
+    1.05,
+    1.5
+   ],
+   "puppets": [
+    {
+     "kind": "banik",
+     "x": 0.26,
+     "s": 0.4,
+     "face": 1,
+     "arm": [
+      0.9,
+      0.5
+     ]
+    },
+    {
+     "kind": "martin",
+     "x": 0.6,
+     "s": 0.44,
+     "face": -1,
+     "arm": [
+      1.1,
+      0.3
+     ]
+    }
+   ],
+   "hold": 0.2,
+   "big": [
+    {
+     "t": "?",
+     "at": "@klopalo",
+     "x": 0.43,
+     "y": 0.24
+    }
+   ]
+  }
+ ],
+ "thumb_file": "banik_stena_thumb.jpg",
+ "thumb": {
+  "set": "mine",
+  "cam": [
+   0.5,
+   0.5,
+   1,
+   1
+  ],
+  "puppets": []
+ },
+ "post": {
+  "sk": {
+   "title": "Keď v bani zaklope stena, utekaj",
+   "question": "Veril by si klopaniu v stene?",
+   "description": "Baníci verili, že ich pred závalom varujú permoníci. Príbeh je vymyslený, povera je skutočná. Celý príbeh je v dlhom videu.",
+   "hashtags": "#príbeh #banskáštiavnica #baníci #permoník #história"
+  }
+ }
+}

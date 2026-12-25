@@ -1,5 +1,7 @@
 {
- "pribehobox": [],
+ "pribehobox": [
+  {"id": "banik", "long": "nowmation/shadow/banik.json", "shorts": ["nowmation/shadow/banik_stena.json", "nowmation/shadow/banik_striebro.json", "nowmation/shadow/banik_veza.json"]}
+ ],
  "gni": [
   {"id": "harry_potter", "long": "nowmation/collage/hp_long.json", "shorts": ["nowmation/collage/hp_twice.json", "nowmation/collage/hp_school.json", "nowmation/collage/hp_2038.json"]},
   {"id": "million", "long": "nowmation/collage/million.json", "shorts": ["nowmation/collage/million_shock.json", "nowmation/collage/million_choice.json", "nowmation/collage/million_number.json"]}

@@ -63,6 +63,12 @@ def puppet(c, p, t, a, b):
     elif k == 'zena':
         c.move_to(-6, -78); c.curve_to(-9, -66, -7, -56, -6, -52); c.curve_to(-16, -34, -20, -14, -23 + sw, 0); c.line_to(23 + sw, 0); c.curve_to(18, -20, 12, -40, 7, -53); c.curve_to(9, -66, 9, -72, 7, -78); c.close_path(); c.fill()
         head(c, 0, -87, 6.4, .25, 0); c.move_to(-6.5, -91); c.curve_to(-3, -99, 8, -97, 9, -88); c.line_to(15, -76); c.line_to(3, -80); c.close_path(); c.fill(); h = limb(c, -3, -73, a, b, 14, 14, 5.5, 4.4)
+    elif k in ('banik', 'martin', 'permonik'):
+        legs(c, p.get('walk'), t, -40, 7); c.move_to(-8, -80); c.curve_to(-13, -64, -12, -48, -12, -33); c.line_to(12, -33); c.curve_to(12, -52, 12, -68, 9, -81); c.close_path(); c.fill(); fill(c, [(6, -48), (15 + sw * .3, -46), (17 + sw * .4, -20), (7, -24)])      # coat + leather apron worn at the back
+        head(c, 0, -89, 7, .32, .12)
+        tip = -122 if k == 'permonik' else -105; c.move_to(-8.5, -93); c.curve_to(-7, -100, -1, -103, 4 if k != 'permonik' else 7, tip); c.curve_to(10, -101, 12, -96, 10.5, -90); c.curve_to(10, -84, 12, -80, 13, -75); c.curve_to(6, -73, -4, -73, -9, -76); c.curve_to(-6, -80, 0, -80, 1.5, -84); c.curve_to(3, -88, 0, -92, -8.5, -93); c.close_path(); c.fill()     # miner's hood (perkytľa) tight around the neck
+        if k != 'banik': n_ = -50 if k == 'permonik' else -62; c.move_to(-7.5, -86); c.curve_to(-15, -78, -14, -68, -9, n_); c.curve_to(-1, -68, 3, -76, 2, -85); c.close_path(); c.fill()   # beard
+        h = limb(c, -4, -75, a, b, 16, 16, 7, 5.4)
     else:
         legs(c, p.get('walk'), t, -42, 6); c.move_to(-7, -80); c.curve_to(-11, -64, -10, -50, -11, -36); c.line_to(11, -36); c.curve_to(10, -52, 11, -66, 8, -81); c.close_path(); c.fill()
         head(c, 0, -89, 8.6 if k == 'chlapec' else 7, .25, 0)
@@ -70,6 +76,8 @@ def puppet(c, p, t, a, b):
         else: c.arc(1, -93, 8, PI * .98, PI * 2.02); c.fill(); fill(c, [(-11, -93), (2, -95), (2, -92)])
         h = limb(c, -3, -74, a, b, 15, 15, 6, 4.8)
     if hold == 'purse': c.arc(h[0], h[1] + 7, 5.2, 0, 2 * PI); c.fill(); fill(c, [(h[0] - 3, h[1] + 3), (h[0] + 3, h[1] + 3), (h[0] + 4, h[1] - 1), (h[0] - 4, h[1] - 1)])
+    if hold == 'pick': c.save(); c.translate(*h); c.rotate(p.get('sword', .5)); c.set_line_width(2.6); c.move_to(0, 12); c.line_to(0, -34); c.stroke(); c.set_line_width(3.4); c.move_to(-17, -27); c.curve_to(-8, -36, 8, -36, 17, -27); c.stroke(); c.restore()
+    if hold == 'kahan': c.set_line_width(1); c.move_to(*h); c.line_to(h[0], h[1] + 6); c.stroke(); fill(c, [(h[0] - 6, h[1] + 6), (h[0] + 6, h[1] + 6), (h[0] + 4, h[1] + 11), (h[0] - 4, h[1] + 11)])
     if hold == 'cane': c.set_line_width(2.4); c.move_to(*h); c.line_to(h[0] - 1, 0); c.stroke()
     return h
 
@@ -146,6 +154,37 @@ def L_throne(c, W, H):
     c.set_line_width(H * .006); [(c.move_to(W * x, 0), c.curve_to(W * (x + .06), H * .2, W * (x - .03), H * .5, W * (x + .02), H * .8), c.stroke()) for x in (.04, .09, .14)]
 
 
+def L_rock(top, floor, seed, amp=.03):                       # tunnel: jagged roof and floor
+    def f(c, W, H):
+        r = random.Random(seed); n = 26 if W > H else 15
+        for y0, base, sg in ((-H, top, 1), (2 * H, floor, -1)): c.move_to(-W * .1, y0); [c.line_to((i / n * 1.2 - .1) * W, (base + sg * r.uniform(-amp * .4, amp)) * H) for i in range(n + 1)]; c.line_to(W * 1.1, y0); c.close_path(); c.fill()
+    return f
+def L_props(xs, top, floor, w, broken=None):                 # pit props: two posts and a cap, the wood that 'speaks'
+    def f(c, W, H):
+        for i, x in enumerate(xs):
+            X, q = x * W, w * H; d = q * 5.2
+            for sx in (X, X + d):
+                if broken == i and sx > X: c.save(); c.translate(sx, floor * H); c.rotate(.42); fill(c, [(-q / 2, 0), (q / 2, 0), (q * .5, -H * .2), (q * .2, -H * .165), (0, -H * .21), (-q * .3, -H * .17), (-q * .5, -H * .2)]); c.restore(); c.save(); c.translate(sx, top * H); c.rotate(-.35); fill(c, [(-q / 2, 0), (q / 2, 0), (q * .5, H * .16), (q * .1, H * .13), (-q * .2, H * .17), (-q * .5, H * .14)]); c.restore(); continue
+                fill(c, [(sx - q * .5, floor * H + 4), (sx - q * .42, top * H), (sx + q * .42, top * H), (sx + q * .5, floor * H + 4)])
+            c.save(); c.translate(X + d / 2, top * H); c.rotate(.13 if broken == i else 0); c.rectangle(-d * .72, -q * .55, d * 1.44, q * 1.1); c.fill(); c.restore()
+    return f
+def L_rubble(y, seed):
+    def f(c, W, H):
+        r = random.Random(seed)
+        for i in range(70):
+            x = r.uniform(.42, 1.1); h = (x - .42) * .75; X, Y, R = x * W, (y - r.uniform(0, max(.01, h))) * H, r.uniform(.015, .05) * H; a0 = r.uniform(0, 6); fill(c, [(X + R * r.uniform(.7, 1.1) * math.cos(a0 + j * 1.05), Y + R * r.uniform(.6, 1) * math.sin(a0 + j * 1.05)) for j in range(6)])
+    return f
+def L_klop(c, W, H):                                         # the knocking tower: shingle roof, open top floor with the hanging board
+    X, w = W * .5, H * .15; fill(c, [(X - w, H * .8), (X - w, H * .44), (X + w, H * .44), (X + w, H * .8)]); fill(c, [(X - w * 1.25, H * .45), (X - w * .55, H * .34), (X + w * .55, H * .34), (X + w * 1.25, H * .45)])
+    [fill(c, [(X + s * w * .5 - H * .008, H * .35), (X + s * w * .5 + H * .008, H * .35), (X + s * w * .5 + H * .008, H * .2), (X + s * w * .5 - H * .008, H * .2)]) for s in (-1, 1)]; fill(c, [(X - w * .75, H * .205), (X, H * .09), (X + w * .75, H * .205)]); c.set_line_width(H * .006); c.move_to(X, H * .1); c.line_to(X, H * .05); c.stroke()
+    c.set_line_width(H * .003); [(c.move_to(X + s * w * .2, H * .2), c.line_to(X + s * w * .2, H * .25), c.stroke()) for s in (-1, 1)]; fill(c, [(X - w * .36, H * .25), (X + w * .36, H * .25), (X + w * .36, H * .275), (X - w * .36, H * .275)])
+    c.set_operator(cairo.OPERATOR_CLEAR); [(c.rectangle(X + x * w, H * y, H * .026, H * .045), c.fill()) for x, y in ((-.6, .52), (.4, .52), (-.6, .64), (.4, .64))]; c.set_operator(cairo.OPERATOR_OVER)
+def L_mouth(c, W, H):                                        # adit: a hill with the timbered mouth of the mine
+    c.move_to(-W, H * 1.2); c.line_to(-W * .1, H * .62); c.curve_to(W * .2, H * .5, W * .45, H * .16, W * .8, H * .14); c.curve_to(W * .95, H * .13, W * 1.1, H * .2, W * 1.4, H * .2); c.line_to(W * 1.4, H * 1.2); c.close_path(); c.fill()
+def L_mouth2(c, W, H):
+    X = W * .72; c.set_line_width(H * .03); [(c.move_to(X + s * H * .13, H * .8), c.line_to(X + s * H * .11, H * .45), c.stroke()) for s in (-1, 1)]; c.move_to(X - H * .16, H * .44); c.line_to(X + H * .16, H * .44); c.stroke(); fill(c, [(X - H * .11, H * .8), (X - H * .1, H * .45), (X + H * .1, H * .45), (X + H * .11, H * .8)])
+
+
 def L_shelf(c, W, H):
     r = random.Random(3); fill(c, [(W * .55, H * .33), (W * .97, H * .33), (W * .97, H * .34), (W * .55, H * .34)]); fill(c, [(W * .55, H * .45), (W * .97, H * .45), (W * .97, H * .46), (W * .55, H * .46)])
     for y in (.33, .45):
@@ -153,7 +192,12 @@ def L_shelf(c, W, H):
         while x < .93: w = r.uniform(.03, .055); h = r.uniform(.025, .05); c.rectangle(W * x, H * (y - h), W * w, H * h); c.fill(); c.rectangle(W * (x + w * .3), H * (y - h - .012), W * w * .4, H * .014); c.fill(); x += w + r.uniform(.015, .03)
 
 
-SETS = {'town': ('dusk', (.62, .36), [(.42, L_town(.66, 3, .05, .08, .05, .1, 0, (.68, .05, .2))), (.68, L_town(.73, 8, .08, .12, .08, .14, 1)), (.93, L_ground(.795))]),
+MINE = [(.45, L_rock(.2, .74, 5, .05)), (.62, L_props((.3, .58), .24, .77, .022)), (.93, L_rock(.13, .8, 9))]
+SETS = {'mine': ('fire', (.5, .5), MINE), 'minelow': ('fire', (.42, .56), [(.5, L_rock(.3, .72, 15, .05)), (.93, L_rock(.24, .8, 19, .04))]),
+        'crash': ('fire', (.24, .5), [(.45, L_rock(.2, .74, 5, .05)), (.93, L_rock(.13, .8, 9))]), 'minedark': ('night', (.3, .45), MINE),
+        'klopacka': ('night', (.5, .24), [(.42, L_town(.66, 3, .05, .08, .05, .1, 0)), (.7, L_town(.74, 8, .08, .12, .06, .1, 0)), (.88, L_klop), (.95, L_ground(.795))]),
+        'mouth': ('dusk', (.3, .4), [(.45, L_town(.66, 31, .04, .07, .03, .06, 1)), (.74, L_mouth), (.97, L_mouth2), (.95, L_ground(.795))]),
+        'town': ('dusk', (.62, .36), [(.42, L_town(.66, 3, .05, .08, .05, .1, 0, (.68, .05, .2))), (.68, L_town(.73, 8, .08, .12, .08, .14, 1)), (.93, L_ground(.795))]),
         'townnight': ('night', (.62, .3), [(.42, L_town(.66, 3, .05, .08, .05, .1, 1, (.68, .05, .2))), (.68, L_town(.73, 8, .08, .12, .08, .14, 1)), (.93, L_ground(.795))]),
         'square': ('dusk', (.5, .4), [(.42, L_town(.6, 21, .06, .1, .08, .14, 1, (.14, .06, .2))), (.8, L_stage), (.95, L_ground(.86))]),
         'council': ('holy', (.5, .36), [(.7, L_arches(2, .62)), (.94, L_ground(.795))]),
@@ -164,7 +208,7 @@ SETS = {'town': ('dusk', (.62, .36), [(.42, L_town(.66, 3, .05, .08, .05, .1, 0,
         'church': ('holy', (.5, .3), [(.74, L_arches(2, .62)), (.94, L_ground(.795))]),
         'night': ('night', (.72, .5), [(.4, L_town(.7, 11, .06, .1, .06, .12, 1)), (.9, L_door(True)), (.96, L_ground(.795))]),
         'room': ('fire', (.52, .52), [(.6, L_window), (.82, L_shelf), (.94, L_ground(.795))])}
-EXTRA = {'square': [(.97, L_crowd(.74, .3, 6, 5))], 'council': [(.96, L_council)], 'desk': [(.97, L_desk)], 'tavern': [(.97, L_table(.06, .4, .655)), (.97, L_mugs((.14,), .655))], 'church': [(.95, L_pews(.665, (.72, .86, 1.0), .2))], 'room': []}
+EXTRA = {'mine': [(.97, L_props((-.02, .86), .15, .81, .034))], 'minedark': [(.97, L_props((-.02, .86), .15, .81, .034))], 'crash': [(.97, L_props((.3,), .15, .81, .034, 0)), (.97, L_rubble(.82, 4))], 'square': [(.97, L_crowd(.74, .3, 6, 5))], 'council': [(.96, L_council)], 'desk': [(.97, L_desk)], 'tavern': [(.97, L_table(.06, .4, .655)), (.97, L_mugs((.14,), .655))], 'church': [(.95, L_pews(.665, (.72, .86, 1.0), .2))], 'room': []}
 
 
 def build_set(name, W, H, seed):
@@ -195,10 +239,17 @@ def solid(frame, m, col, hi):
     rim = cv2.dilate(m, np.ones((5, 5), np.uint8)); a = (rim.astype(np.uint16) * 150 // 255)[..., None]; frame[:] = ((np.array(hi, np.uint16) * a + frame.astype(np.uint16) * (255 - a)) // 255).astype(np.uint8); over(frame, np.array(col), m)
 
 
+t_ = [0]
 def red(frame, q, W, H, lt, hi):
+    t_[0] = lt
     x, y = q['x'] * W, q['y'] * H; R = H * .13 * (1 + .06 * math.sin(lt * 6)); x0, x1, y0, y1 = int(max(0, x - R)), int(min(W, x + R)), int(max(0, y - R)), int(min(H, y + R)); yy, xx = np.mgrid[y0:y1, x0:x1]; g = (np.clip(1 - np.hypot(xx - x, yy - y) / R, 0, 1) ** 1.6 * 175).astype(np.uint16)[..., None]
     roi = frame[y0:y1, x0:x1]; roi[:] = ((np.array((255, 196, 96), np.uint16) * g + roi.astype(np.uint16) * (255 - g)) // 255).astype(np.uint8); s, c = surf(W, H); c.translate(x, y); u = H / 1920 * (1 if H > W else 1.8); c.scale(u, u); c.set_source_rgb(.86, .13, .1); k = q['kind']
-    if k == 'letter': fill(c, [(-62, -40), (62, -40), (62, 40), (-62, 40)]); c.set_source_rgb(1, .9, .7); c.set_line_width(5); c.move_to(-62, -40); c.line_to(0, 8); c.line_to(62, -40); c.stroke()
+    if k == 'permonik': c.save(); c.scale(1.9, 1.9); c.translate(0, 78); puppet(c, {'kind': 'permonik', 'hold': 'kahan'}, t_[0], .9, .5); c.restore()
+    elif k == 'lamp': c.set_line_width(5); c.arc(0, -34, 22, PI, 2 * PI); c.stroke(); fill(c, [(-46, -20), (46, -20), (28, 22), (-28, 22)]); c.set_source_rgb(1, .86, .4); c.move_to(-40, -22); c.curve_to(-66, -36, -52, -60, -50, -74 - 7 * math.sin(lt * 17)); c.curve_to(-34, -56, -26, -38, -40, -22); c.fill()
+    elif k == 'crack': c.set_line_width(13); c.set_line_join(cairo.LINE_JOIN_MITER); c.move_to(-14, -170); [c.line_to(x, y) for x, y in ((22, -110), (-20, -60), (26, -8), (-16, 44), (20, 100), (-8, 165))]; c.stroke()
+    elif k == 'silver': r_ = random.Random(6); c.set_line_width(30); c.move_to(-120, 60); c.curve_to(-50, -30, 40, 50, 130, -60); c.stroke(); c.set_source_rgb(1, .95, .85); [fill(c, [(x, y - q), (x + q * .3, y), (x, y + q), (x - q * .3, y)]) for x, y, q in ((-70, 10, 26), (10, 12, 34), (88, -20, 28))]
+    elif k == 'splint': fill(c, [(-110, 14), (-70, -18), (60, -24), (96, -52), (88, -20), (118, -18), (86, 4), (110, 22), (60, 22), (-60, 30)]); c.set_source_rgb(.45, .04, .04); c.set_line_width(5); c.move_to(-80, 6); c.line_to(60, -4); c.stroke()
+    elif k == 'letter': fill(c, [(-62, -40), (62, -40), (62, 40), (-62, 40)]); c.set_source_rgb(1, .9, .7); c.set_line_width(5); c.move_to(-62, -40); c.line_to(0, 8); c.line_to(62, -40); c.stroke()
     elif k == 'glove': [fill(c, [(x, -50 + abs(x + 6) * .5), (x + 15, -50 + abs(x + 6) * .5), (x + 15, 10), (x, 10)]) for x in (-34, -16, 2, 20)]; fill(c, [(-36, 0), (36, 0), (30, 62), (-30, 62)]); fill(c, [(34, 4), (58, -20), (66, -8), (34, 36)])
     elif k == 'bone': c.save(); c.rotate(-.6); c.rectangle(-46, -9, 92, 18); c.fill(); [(c.arc(x, y, 15, 0, 2 * PI), c.fill()) for x in (-48, 48) for y in (-10, 10)]; c.restore()
     elif k == 'purse': c.arc(0, 18, 42, 0, 2 * PI); c.fill(); fill(c, [(-24, -14), (24, -14), (34, -46), (-34, -46)]); c.set_source_rgb(.45, .04, .04); c.set_line_width(8); c.move_to(-26, -16); c.line_to(26, -16); c.stroke()
@@ -222,6 +273,12 @@ def draw(sc, st, lt, dur, W, H, words, cap, t):
         puppet(c, q, t, a, b); m = arr(s)[..., 3]; solid(f, m, DARK, hi)
     if sc.get('red') and lt >= at_time(sc['red'].get('at'), words): red(f, sc['red'], W, H, t, hi)
     z = cam[2] + (cam[3] - cam[2]) * u; cx = min(max(cam[0] * W, W / 2 / z), W - W / 2 / z); cy = min(max(cam[1] * H, H / 2 / z), H - H / 2 / z); f = cv2.warpAffine(f, np.float32([[z, 0, W / 2 - cx * z], [0, z, H / 2 - cy * z]]), (W, H), borderMode=cv2.BORDER_REPLICATE)
+    if sc.get('quake'):                                      # the mountain moves: shaking and dust from its word on
+        v = lt - at_time(sc['quake'], words)
+        if v >= 0:
+            k = max(.25, 1 - v / 1.6) * H * .011; f = cv2.warpAffine(f, np.float32([[1.03, 0, -.015 * W + k * math.sin(t * 61)], [0, 1.03, -.015 * H + k * math.cos(t * 53)]]), (W, H), borderMode=cv2.BORDER_REPLICATE); g = random.Random(8); lay = np.zeros((H // 4, W // 4), np.uint8)
+            for _ in range(130): x, d, sp, rr = g.random(), g.random() * .9, g.uniform(.5, 1.3), g.choice((1, 1, 2, 3)); y = (v - d) * sp; 0 < y < 1 and cv2.circle(lay, (int((x + .01 * math.sin(t * 3 + d * 9)) * W / 4), int((.16 + y * y * 1.1) * H / 4)), rr, 255, -1)
+            fog = int(min(1, v / .8) * 95); a = cv2.resize(cv2.GaussianBlur(lay, (0, 0), .8), (W, H)).astype(np.uint16)[..., None] * 190 // 255 + fog; f = ((np.array((150, 104, 70), np.uint16) * a + f.astype(np.uint16) * (255 - a)) // 255).astype(np.uint8)
     f = (f.astype(np.uint16) * VIG[0] >> 8).astype(np.uint8)
     for b in sc.get('big', []):                              # a number or two words cut out of red paper, popping in on its own word
         v = lt - at_time(b.get('at'), words)

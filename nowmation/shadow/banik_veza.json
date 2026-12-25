@@ -1,0 +1,287 @@
+{
+ "slug": "banik_veza",
+ "kind": "short",
+ "only": "sk",
+ "pair": "banik",
+ "angle": "number",
+ "mood": "tension",
+ "date": "2026-12-28",
+ "scenes": [
+  {
+   "say": "Pol tretej ráno. Celé mesto zobudí kus dreva.",
+   "set": "klopacka",
+   "cam": [
+    0.5,
+    0.3,
+    1.0,
+    1.4
+   ],
+   "puppets": [
+    {
+     "kind": "banik",
+     "x": 0.47,
+     "s": 0.13,
+     "face": 1,
+     "arm": [
+      1.7,
+      0.5
+     ],
+     "y": 0.347,
+     "hold": "pick",
+     "beat": 0.7
+    }
+   ],
+   "hold": 0.14,
+   "sfx": [
+    [
+     "knock",
+     "@dreva"
+    ]
+   ],
+   "big": [
+    {
+     "t": "2:30",
+     "at": "@pol",
+     "x": 0.5,
+     "y": 0.56
+    }
+   ]
+  },
+  {
+   "say": "Banská Štiavnica. Veža, ktorá nemá zvon. Má dosku a kladivo. Volá sa klopačka.",
+   "set": "klopacka",
+   "cam": [
+    0.5,
+    0.26,
+    1.6,
+    1.2
+   ],
+   "puppets": [
+    {
+     "kind": "banik",
+     "x": 0.47,
+     "s": 0.13,
+     "face": 1,
+     "arm": [
+      1.7,
+      0.5
+     ],
+     "y": 0.347,
+     "hold": "pick",
+     "beat": 0.7
+    }
+   ],
+   "hold": 0.14
+  },
+  {
+   "say": "Klope. Baníci vstávajú do práce. V tme, v zime, každý pracovný deň.",
+   "set": "townnight",
+   "cam": [
+    0.5,
+    0.5,
+    1.0,
+    1.14
+   ],
+   "puppets": [
+    {
+     "kind": "banik",
+     "x": 0.7,
+     "s": 0.36,
+     "face": 1,
+     "arm": [
+      0.4,
+      0.6
+     ],
+     "dur": 3,
+     "from": -0.1
+    },
+    {
+     "kind": "banik",
+     "x": 0.4,
+     "s": 0.36,
+     "face": 1,
+     "arm": [
+      0.4,
+      0.6
+     ],
+     "dur": 3,
+     "from": -0.35
+    }
+   ],
+   "hold": 0.14,
+   "sfx": [
+    [
+     "knock",
+     "@klope"
+    ]
+   ]
+  },
+  {
+   "say": "Inokedy klope, lebo horí. Celé mesto beží.",
+   "set": "town",
+   "cam": [
+    0.5,
+    0.5,
+    1.1,
+    1.3
+   ],
+   "puppets": [
+    {
+     "kind": "muz",
+     "x": 0.1,
+     "s": 0.4,
+     "face": -1,
+     "arm": [
+      1.6,
+      0.8
+     ],
+     "lean": 0.16,
+     "dur": 1.8,
+     "from": 1.1
+    },
+    {
+     "kind": "zena",
+     "x": 0.4,
+     "s": 0.38,
+     "face": -1,
+     "arm": [
+      1.4,
+      0.9
+     ],
+     "dur": 2,
+     "from": 1.3
+    }
+   ],
+   "hold": 0.14,
+   "sfx": [
+    [
+     "knock",
+     "@klope"
+    ]
+   ],
+   "red": {
+    "kind": "candle",
+    "x": 0.72,
+    "y": 0.5,
+    "at": 0
+   }
+  },
+  {
+   "say": "A niekedy klope na pohreb. Vtedy nesú baníka na cintorín.",
+   "set": "church",
+   "cam": [
+    0.5,
+    0.52,
+    1.05,
+    1.4
+   ],
+   "puppets": [
+    {
+     "kind": "zena",
+     "x": 0.26,
+     "s": 0.38,
+     "face": 1,
+     "arm": [
+      0.6,
+      1.2
+     ]
+    },
+    {
+     "kind": "muz",
+     "x": 0.48,
+     "s": 0.4,
+     "face": 1,
+     "arm": [
+      0.6,
+      1.2
+     ]
+    }
+   ],
+   "hold": 0.14,
+   "sfx": [
+    [
+     "knock",
+     "@klope"
+    ]
+   ]
+  },
+  {
+   "say": "V tej istej budove bolo aj väzenie pre baníkov.",
+   "set": "gate",
+   "cam": [
+    0.5,
+    0.52,
+    1.05,
+    1.4
+   ],
+   "puppets": [
+    {
+     "kind": "banik",
+     "x": 0.5,
+     "s": 0.42,
+     "face": -1,
+     "arm": [
+      0.3,
+      0.3
+     ],
+     "lean": 0.08
+    }
+   ],
+   "hold": 0.14
+  },
+  {
+   "say": "Klopania sa tu ľudia báli aj pod zemou. Lenže tam dolu neklopal človek.",
+   "set": "mine",
+   "cam": [
+    0.55,
+    0.5,
+    1.0,
+    1.35
+   ],
+   "puppets": [
+    {
+     "kind": "banik",
+     "x": 0.34,
+     "s": 0.4,
+     "face": 1,
+     "arm": [
+      0.4,
+      0.6
+     ]
+    }
+   ],
+   "hold": 0.3,
+   "sfx": [
+    [
+     "knock",
+     "@neklopal"
+    ]
+   ],
+   "red": {
+    "kind": "permonik",
+    "x": 0.7,
+    "y": 0.62,
+    "at": "@dolu"
+   }
+  }
+ ],
+ "thumb_file": "banik_veza_thumb.jpg",
+ "thumb": {
+  "set": "mine",
+  "cam": [
+   0.5,
+   0.5,
+   1,
+   1
+  ],
+  "puppets": []
+ },
+ "post": {
+  "sk": {
+   "title": "Prečo Štiavnicu budilo klopanie o 2:30?",
+   "question": "Vstal by si do práce o pol tretej ráno?",
+   "description": "Klopačka v Banskej Štiavnici je z roku 1681. Klopaním na drevenú dosku zvolávala baníkov, ohlasovala požiar aj pohreb a slúžila aj ako väzenie. Celý príbeh je v dlhom videu.",
+   "hashtags": "#príbeh #banskáštiavnica #baníci #permoník #história"
+  }
+ }
+}
