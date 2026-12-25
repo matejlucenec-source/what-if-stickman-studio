@@ -27,3 +27,4 @@ Vzor scenára, pod ktorého úroveň sa nejde: collage/million_SCRIPT.md
 - Dlhé videá: medián 0 – 7 zobrazení. Rast teraz nesú Shorts; dlhé nech je najviac jedno týždenne na kanál.
 - Každý nový Short preto: známa vec + „je to inak“ v prvej vete, 35 – 45 s, prvý záber už ukazuje tú zvláštnu vec v pohybe.
 - Prečo sa zastavia (preswipnutie alebo odchod), vidno len v YouTube Studiu („Stayed to watch“, krivka udržania). To z verejných čísel nezistíme, netreba to tvrdiť ako fakt.
+- Krivka UFO Shortu (3,6 tis., 44 s, zo Studia 25. 12.): 67,3 % ľudí zostalo pozerať, priemer 0:40 (90,6 %), začiatok nad 100 % (opakované prehratia). Najviac divákov odíde v prvých 10 s (do 0:11), potom už len pomaly; v poslednej sekunde je zlom z ~62 na ~46 %. Preto: v prvých 10 s stále nová informácia, žiadne vysvetľovanie pozadia; na konci žiadny dojazd ani stmavenie, posledná veta končí obrazom, ktorý nadväzuje na prvý.

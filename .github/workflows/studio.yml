@@ -11,7 +11,7 @@ on:
       file: {description: "item, e.g. collage/million.json (empty = what is due today)", required: false, default: ""}
       send: {description: "yes = send to Telegram and mark done", required: false, default: "yes"}
 permissions: {contents: write}
-concurrency: studio
+concurrency: "studio-${{ inputs.file }}"
 jobs:
   make:
     runs-on: ubuntu-latest

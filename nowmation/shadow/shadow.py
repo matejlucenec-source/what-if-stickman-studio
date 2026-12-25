@@ -257,10 +257,11 @@ def render(it, out, lang, fmt, preview=False, stills=None):
         for n, w in sc.get('sfx', []): t0 = t + at_time(w, wb); hits += [(t0 + k * .2, 'hit', 1.0) for k in range(3)] if n == 'knock' else [(t0, n, .8)]
         if i: hits.append((t - .1, 'whoosh', .45))
         t += d
-    total = t + .6; print(f'{lang} {fmt}: {len(T)} scenes, {total:.1f} s', flush=True); sets = {n: build_set(n, W, H, seed + k) for k, n in enumerate(sorted({s['set'] for s in it['scenes']}))}; caps = [[(a, b, x, caption(x, H, H > W)) for a, b, x in phrases(wb, 6 if W > H else 4)] for _, _, wb in T]
+    total = t + (.2 if H > W else .6); print(f'{lang} {fmt}: {len(T)} scenes, {total:.1f} s', flush=True); sets = {n: build_set(n, W, H, seed + k) for k, n in enumerate(sorted({s['set'] for s in it['scenes']}))}; caps = [[(a, b, x, caption(x, H, H > W)) for a, b, x in phrases(wb, 6 if W > H else 4)] for _, _, wb in T]
     def frame(tt):
         i = next((k for k, (a, d, _) in enumerate(T) if tt < a + d), len(T) - 1); a, d, wb = T[i]; lt = max(0, tt - a); f = draw(it['scenes'][i], sets[it['scenes'][i]['set']], lt, d, W, H, wb, caps[i], tt)
-        k = min(1, lt / .22) if i else min(1, .55 + lt / .3); k = min(k, max(0, (total - tt) / .25)); return cv2.convertScaleAbs(f, alpha=k) if k < 1 else f      # the lantern dims between the pictures
+        k = min(1, lt / .22) if i else 1 if H > W else min(1, .55 + lt / .3); k = k if H > W else min(k, max(0, (total - tt) / .25));   # Shorts loop: no dark first or last picture (retention curve 2026-12-25)
+        return cv2.convertScaleAbs(f, alpha=k) if k < 1 else f      # the lantern dims between the pictures
     if stills:
         for s in stills: Image.fromarray(frame(s)).save(os.path.join(out, f'still_{s:05.1f}.jpg'), quality=88)
         return T
