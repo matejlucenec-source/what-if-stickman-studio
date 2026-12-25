@@ -1,0 +1,25 @@
+"""Public numbers of the owner's own channels (views, likes, length, date). Prints only data that everybody can see on YouTube.
+Private analytics are never printed (public logs): only whether the token would allow them."""
+import json, os, re, subprocess, urllib.parse, urllib.request, urllib.error
+cid, sec = os.environ['YT_CLIENT_ID'], os.environ['YT_CLIENT_SECRET']
+def get(u, at): return json.load(urllib.request.urlopen(urllib.request.Request('https://www.googleapis.com/youtube/v3/' + u, headers={'Authorization': 'Bearer ' + at})))
+for ch, name in json.load(open('yt/channels.json')).items():
+    try:
+        rt = subprocess.run(['openssl', 'enc', '-d', '-aes-256-cbc', '-pbkdf2', '-pass', 'env:YT_CLIENT_SECRET', '-in', f'yt/tokens/{ch}.enc'], capture_output=True, check=True).stdout.decode().strip()
+        print('::add-mask::' + rt)
+        t = json.load(urllib.request.urlopen('https://oauth2.googleapis.com/token', urllib.parse.urlencode(dict(client_id=cid, client_secret=sec, refresh_token=rt, grant_type='refresh_token')).encode()))
+        at = t['access_token']; print('::add-mask::' + at)
+        print('##', name, '| scopes:', ' '.join(s.split('/')[-1] for s in t.get('scope', '').split()))
+        c = get(f'channels?part=statistics,contentDetails&id={ch}', at)['items'][0]; print('CH', c['statistics'].get('viewCount'), 'views', c['statistics'].get('subscriberCount'), 'subs', c['statistics'].get('videoCount'), 'videos')
+        ids, tok = [], ''
+        while len(ids) < 200:
+            p = get(f"playlistItems?part=contentDetails&maxResults=50&playlistId={c['contentDetails']['relatedPlaylists']['uploads']}" + (f'&pageToken={tok}' if tok else ''), at)
+            ids += [x['contentDetails']['videoId'] for x in p['items']]; tok = p.get('nextPageToken', '')
+            if not tok: break
+        for k in range(0, len(ids), 50):
+            for v in get('videos?part=snippet,statistics,contentDetails,status&id=' + ','.join(ids[k:k + 50]), at)['items']:
+                if v['status']['privacyStatus'] != 'public': continue
+                m = re.match(r'P(?:(\d+)D)?T?(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?', v['contentDetails']['duration']); d, h, mi, s = (int(x or 0) for x in m.groups())
+                st = v['statistics']; print('V', v['snippet']['publishedAt'][:10], h * 3600 + mi * 60 + s, st.get('viewCount'), st.get('likeCount'), st.get('commentCount'), v['snippet']['title'][:95], sep='\t')
+    except urllib.error.HTTPError as e: print('##', name, 'ERR', e.code, e.read().decode()[:200])
+    except Exception as e: print('##', name, 'ERR', type(e).__name__)

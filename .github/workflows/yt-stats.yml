@@ -1,0 +1,13 @@
+name: yt-stats (public numbers of our own channels)
+on: {workflow_dispatch: {}}
+permissions: {contents: read}
+jobs:
+  stats:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 yt/stats.py
