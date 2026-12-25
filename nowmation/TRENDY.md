@@ -1,102 +1,102 @@
-# Trendy 2026-12-24 (auto, 10:53 UTC)
+# Trendy 2026-12-25 (auto, 11:02 UTC)
 
 Pick topics from HERE first (owner 2026-12-17). Find an angle for our formats: what happens to YOU, 60 seconds in real time,
 what-if, how a giant thing works, a famous experiment. Skip: gore, victims of real crimes as entertainment, medical advice,
 taking political sides. Facts only from reputable sources.
 
 ## Google Trends USA
-- florida (100+) — Florida’s rules about old vehicles need an overhaul | Column | Bok Tower Gardens mourns longtime protector of Florida's rarest plants
-- to (100+) — A wave of homeowners are about to see their mortgage payments jump. Here’s why | Canada Mortgage Renewals in 2027: How Homeowners Can Prepare for Higher Payments
-- road conditions mn (1000+) — Live updates on Minnesota weather: Snow emergencies, road conditions, blizzard warning | Minnesota's 1st major winter storm underway: Latest forecast, travel impacts and more
-- pittsburgh weather (200+) — Hour by hour: When severe storm threat moves through Cincinnati | WCTV First Alert Weather Day on Wednesday
-- peco (100+) — PECO pays $22M for former Northeast Philadelphia cocoa warehouse | Winter storm disrupts holiday travel across parts of US
-- history (200+) — Today in History: December 24, 2026 | Tolerating War, Peace and the Christmas Truce of 1914
-- jennifer aniston (100+) — Jennifer Aniston, 57, and Bella Hadid, 30, Proved This Is the One Denim Trend That Works with Every Winter Shoe | Jim Curtis Meets Friend at Beverly Hills Wine Bar
-- twilight (100+) — Scarlett Johansson’s Sci-Fi Blockbuster Is Officially Leaving Netflix This Weekend | Twilight Movies in Order: All 5 and Where to Watch
-- power outage near me (200+) — Mylar balloon hits power lines, ignites pole and causes outage on Spring Mountain Road | Mylar balloon blamed for outage that left 1,500 customers, Fashion Show Mall without power
-- am (100+) — Weather Planner: Friday, December 18, 2026 | Winter storm expected to blast west Michigan
+- sydney kings vs illawarra hawks (100+) — Harvey and Neto take over as Hawks stun Kings | Hawks stun Kings in Christmas classic
+- versant power outages (500+) — Northern NH hit hard by Christmas Eve storm floods; officials open emergency shelter | Multiple Flash Flood Warnings Issued Across Western Maine
+- red (100+) — Georgia hospitals face potential holiday blood shortage, Red Cross says | American Red Cross highlights urgent need for blood donations during holiday season
+- sydney kings (200+) — Kings vs Hawks Prediction & Tips: NBL27 Round 14 | Is there an NBL game on Christmas Day? Yes: Sydney Kings v Illawarra Hawks at 7.30pm
+- bel powley (200+) — HBO’s Harry Potter Is Already Breaking Its Biggest Promise to Fans With Aunt Petunia | Who Plays Petunia Dursley In HBO's Harry Potter TV Series?
+- nick frost (200+) — Nick Frost, 54, Lost 90kg Before Playing Hagrid – Here's The Simple Rule That Keeps Him Consistent | HBO’s Harry Potter Reveals First Look at Hagrid’s Beloved Pet Dragon & Dog Fang
+- 腾讯视频 (200+) — 剧版《哈利·波特》开播 重返青春的魔法之旅 | HBO新剧《哈利·波特与魔法石》开播：腾讯视频独家引进中国内地，第二季拍摄进度已过半
+- terremoto (5000+) — Seis meses después de los terremotos en Venezuela: familias siguen buscando a sus desaparecidos en una Navidad marcada por las pérdidas | "Quizá celebremos que estamos vivos": la Navidad en La Guaira, la zona devastada por dos terremotos en Venezuela
+- colston loveland (5000+) — Bears TE Colston Loveland set to return Christmas Day against Packers | Cronin on Bears injuries ahead of Christmas matchup vs. Packers | 'GMFB'
+- mma fighter mcgregor (100+) — Conor McGregor shares 25-minute sparring update as he eyes UFC return | Matt Brown disagrees with Dana White on Conor McGregor’s future based on 1 key factor
 
 ## Google Trends Slovensko
-- ježiško (100+) — Koľko detí na Slovensku ešte verí, že darčeky nosí Ježiško? Vedci to zisťovali netradičným spôsobom | Ježiško chodil o deň skôr. V slovenskej lotérii padla výhra, ktorá mení život
-- spacex (100+) — Musk's SpaceX says it restricted Starlink in Ukraine over drone use | SpaceX says it slowed Starlink in Ukraine over unauthorised drone use
-- česi (500+) — Presne naopak ako Slováci. Česi dostali poriadny výprask, sypať sa to na nich začalo už po 24 sekundách | VIDEO: Česko pred MS dostalo výprask. Šance pochoval tvrdý zákrok už v prvej minúte
-- playstation (200+) — Sony president and CEO says there’s no need to aggressively push PS6 yet, as memory shortages continue to raise costs | Not Just PS6: PlayStation Is Backing Away From Future Gaming Hardware
-- mšk žilina (200+) — Česko nám berie hráčov aj trénerov, varuje šéf Žiliny. Domáce zápasy sú pre klub stratové | Diskusia: Česko nám berie hráčov aj trénerov, varuje šéf Žiliny. Domáce zápasy sú pre klub stratové
-- tomáš tatar (200+) — NL: Tatarov Zug sa postaral o deväťgólovú smršť! Slovenský reprezentant bodovo zažiaril | Tatar môže oslavovať, zažil fantastický predvianočný večer. Gernát nezabránil prehre Davosu
-- útočník (500+) — Adam Griger bude vo svojej kariére pokračovať v Austrii Viedeň | Útočník Griger opúšťa Slovan Bratislava. Kam smerujú jeho kroky? Ďaleko to nebude
-- ľadový hokej (2000+) — Mrazivé chvíle. Posledný zápas Slovákov pred MS predčasne ukončili, Nóra odniesli na nosidlách | Generálka na jednotku. Slováci pred MS rozstrieľali Nórov, zápas sa však skončil po 54 minútach
-- burnley fc (500+) — Fabio Celestini outlines main objective for Burnley’s January transfer window | EFL STATEMENT
-- finsko (1000+) — Finland says unmanned object shot down after crossing eastern border with Russia | Finnish fighter jets shoot down suspected drone or missile in country’s airspace
+- priemerny slovak (200+) — Vieš rozmýšľať ako priemerný Slovák?
+- znamenie (1000+) — Horoskop na piatok: Kozorožcov potrápia spory pri stole, jedno znamenie však čaká dojatie a čistá láska | HOROSKOP NA DNES: Lev žiari na rodinnej návšteve, Panna si konečne dovolí oddych
+- harry potter serial (1000+) — KVÍZ: Ako dobre si pamätáš detaily z Harryho Pottera? | Nový Harry Potter sa už dá pozrieť. Prvé časti majú vyše hodiny, známa služba poteší aj Slovákov
+- harry potter (500+) — How to Watch HBO Max’s New ‘Harry Potter’ Series for Free Online | Harry Potter and the Philosopher’s Stone review – the most magical TV imaginable
+- čo sa nesmie robiť na štedrý deň (200+) — 
+- kalamita (2000+) — Počasie narušilo cestovanie v USA, hlásia tisíce meškaní letov a dopravné nehody | Za 5 dní takmer 2 metre snehu. Snehová kalamita priniesla rekord už pred Vianocami
+- ukrajinci (500+) — Ukrajinci sa prestali upínať na koniec vojny. Po takmer piatich rokoch nastal v spoločnosti zásadný zlom - Svet - Správy | Ukrajinu čaká najničivejšia vojnová zima. Viac než teplo môže chýbať voda, varuje český expert
+- česko (2000+) — Česko od januára mení pravidlá pre vodičov. Novinka poteší aj mnohých Slovákov | ČR zavádza 24-hodinovú elektronickú diaľničnú známku
+- jake paul (1000+) — Paul vs Doumbe: YouTuber-turned-fighter knocked out before farcical KSI confrontation | Fight results: Doumbe stops Paul, Cameron retains titles against Mayer
+- peniaze (5000+) — Ako pomaly prichádzate o eurá z penzie. Máte dôchodok na bežnom účte? Koľko ročne si vezme banka? Môžu to byť aj stovky eur | Slovenskí dôchodcovia sa môžu tešiť na štedrý rok 2027. Niektorí z nich si prilepšia aj o tisíc eur - Ekonomika - Správy
 
 ## Google Trends Česko
-- penny (200+) — Lidé mohli v prodejnách Penny koupit kuřecí prsní řízky z Polska se salmonelou | Varování pro spotřebitele: salmonela v kuřecích stehnech ze zahraničí
-- příměří (100+) — Ukrajinci narušují příměří, tvrdí Moskva | Rusko obvinilo Ukrajinu z porušování vánočního příměří
-- 24. prosinec (1000+) — Kam v Brně o svátcích do obchodu: toto jsou otevírací doby brněnských prodejen | Na Štědrý den do velkých obchodů jen dopoledne. Výjimku mají lékárny i čerpací stanice
-- horst siegl (200+) — 
-- ct (100+) — Stát žádné vlastní peníze nemá. Nový plán pro ČT a ČRo je mor na druhou | Peníze nerostou na stromě – ani pro Českou televizi
-- ac sparta praha (500+) — Jména pro „novou“ Spartu: zkušení Češi, dravé mládí, slovenský šikula i rakouský střelec | Sparta buduje nový tým. Deila má v hledáčku afrického reprezentanta za desítky milionů
-- paraguay (500+) — Rozvodněná řeka uzavřela hraniční přechod mezi Paraguayí a Argentinou | Ničivé supercely v Jižní Americe. Paraguay hlásí rekordní povodně
-- šachta (100+) — Obrazem: Život na hraně lomu. Místa a lidé z investigativní série Šachta | Když těžaři kontrolují sami sebe. O klientelistické síti kolem lomu Bílina s autorkami podcastu Šachta
-- ve vatě (500+) — Kolik peněz stačí české rodině, aby měla klid? Ani ne dva miliony | Kolik peněz stačí české rodině, aby měla klid? Ani ne dva miliony
-- hokej (5000+) — Výbuch v generálce! Junioři schytali od Američanů sedmičku | Snad taková facka prospěje, doufá kouč dvacítky
+- andrej babiš (500+) — Štědrý den politiků: Babiš ve fitku, večeře i s Monikou, Fialova verze Pelíšků a Plagova Láska nebeská | Expremiér Fiala „přepsal“ scénu z Pelíšků. Místo vysněného dárku se v krabici objevil Babiš
+- jan potměšil (200+) — 
+- miliardář (200+) — Lola Rolins si užívá luxus. Večírek s dcerami českých miliardářů a drahá škola | GALERIE: Jediná dcera Dary Rolins Lola (18): Barový dýchánek s dcerkami miliardářů! | FOTO 12
+- benzín (500+) — Maximální ceny benzínu a nafty o svátcích stoupnou | Regulace cen v prosinci končí. Známe ceny nafty a Naturalu 95 do pondělí
+- bruce willis (200+) — My husband Bruce Willis has FTD. We don't know who else does | Opinion | Why Bruce Willis' family are bracing for a 'difficult Christmas'
+- inna puhajková (500+) — Inna Puhajková auto od Jágra neprodala. Ale už ho nemá | GALERIE: Puhajková přiznala o vánočním dárku: Zbavila se auta od Jágra | FOTO 1
+- harry potter (2000+) — Harry Potter belongs to a world we no longer live in. Why is it back? | Jason Okundaye | ‘Harry Potter’ Season 1 Premiere Release Time: Here’s When The New Show Comes Out On HBO Max
+- žalobce (500+) — Auto vám nedám! Žalobce chce 85leté řidičce zabavit sporťák | Policie zabavila 85leté seniorce sporťák. Žalobce chce, aby o něj přišla natrvalo
+- tank (200+) — Houston Texans at Philadelphia Eagles on Thursday Night Football: How to Watch, Listen, & Live Stream | Best bets for Texans-Eagles on Christmas Eve: Tips, analysis and prop plays
+- vavřinec hradilek (200+) — Vavřinec Hradilek částečně ochrnul. Operace nešla odložit | Strach o hvězdu StarDance: Vavřinec Hradilek částečně ochrnul, skončil znovu v nemocnici
 
 ## Wikipedia EN – najčítanejšie včera
-- Avengers: Doomsday (723,906 views) — 2026 Marvel Studios film
-- Tommy DeVito (American football) (241,253 views) — NFL quarterback (born 1998)
-- Dune: Part Three (230,553 views) — 2026 film by Denis Villeneuve
-- Frankie Valli (186,284 views) — American singer (1934–2026)
-- The Legend of Zelda (film) (183,252 views) — Upcoming film by Wes Ball
-- Richard Portnow (158,334 views) — American actor (1947–2026)
-- Deaths in 2026 (146,975 views) — 
-- Rav Wilding (121,790 views) — British television personality and former police officer (born 1977)
-- Avengers: Secret Wars (121,020 views) — Upcoming Marvel Studios film
-- Killing of JonBenét Ramsey (108,367 views) — 1996 unsolved murder in Boulder, Colorado, US
-- Nick Cannon (99,390 views) — American comedian (born 1980)
-- PMSF (98,887 views) — Chemical compound
-- 2027 PDC World Darts Championship (96,379 views) — Darts tournament
-- Bo Bragason (94,089 views) — British actress (born 2004)
-- Sam Neill (84,979 views) — New Zealand actor (1947–2026)
-- Ansel Adams (83,289 views) — American photographer and environmentalist (1902–1984)
-- Benjamin Evan Ainsworth (82,425 views) — English actor (born 2008)
-- Lance Henriksen (81,652 views) — American actor (1940–2026)
-- Lauren Boebert (81,547 views) — American politician (born 1986)
-- List of Marvel Cinematic Universe films (78,080 views) — American superhero media franchise films
+- Clint Eastwood (4,144,898 views) — American actor and filmmaker (1930–2026)
+- Clint Eastwood filmography (643,320 views) — American actor and filmmaker (1930–2026)
+- Avengers: Doomsday (597,796 views) — 2026 Marvel Studios film
+- Scott Eastwood (350,912 views) — American actor & producer (born 1986)
+- Sondra Locke (349,810 views) — American actress & director (1944–2018)
+- Personal life of Clint Eastwood (286,401 views) — Personal life of Clint Eastwood
+- Francesca Eastwood (228,492 views) — American television personality
+- Frances Fisher (225,857 views) — American actress (born 1952)
+- Kyle Eastwood (203,809 views) — American jazz bassist and composer (born 1968)
+- Dune: Part Three (201,305 views) — 2026 film by Denis Villeneuve
+- Deaths in 2026 (199,252 views) — 
+- Alison Eastwood (188,980 views) — American film director and actress
+- Dina Eastwood (284,991 views) — American news anchor
+- Carmel-by-the-Sea, California (152,361 views) — City in California, United States
+- HTTP (119,830 views) — Application layer protocol
+- The Further Mis-Adventures of Cliff Booth (117,022 views) — 2026 film by David Fincher
+- The Legend of Zelda (film) (115,088 views) — Upcoming film by Wes Ball
+- Juror No. 2 (114,437 views) — 2024 film by Clint Eastwood
+- Unforgiven (108,838 views) — 1992 film by Clint Eastwood
+- Werwulf (108,208 views) — 2026 film by Robert Eggers
 
 ## Wikipedia SK – najčítanejšie včera
-- Tomáš Holý (1,132 views) — český herec
-- Adéla (speváčka) (500 views) — slovenská speváčka (2003 – )
-- JonBenét Ramseyová (487 views) — 
-- Jozef Vajda (475 views) — slovenský herec
-- Emília Vášáryová (321 views) — slovenská herečka (1942 – )
-- Jana Preissová (314 views) — česká herečka
-- Farma (televízna relácia) (276 views) — slovenská reality show
-- Ján Pisančin (255 views) — slovenský komik a ľudový rozprávač (1941 – )
-- Jana Gantnerová (244 views) — slovenská zjazdová/slalomová lyžiarka
-- Boris Filan (226 views) — slovenský spisovateľ, textár, dramaturg, scenárista, moderátor a cestovateľ (1949 – )
-- Slovensko (220 views) — štát v strednej Európe
-- Vlastimil Harapes (203 views) — český herec, tanečník, režisér, choreograf a tanečný pedagóg (1946 – 2024)
-- Petra Vlhová (193 views) — slovenská zjazdová lyžiarka
-- 22. december (187 views) — dátum
-- Slnovrat (astronómia) (186 views) — okamih, počas ktorého je obraz Slnka najďalej od svetového rovníka
-- František Němec (herec) (169 views) — český herec
-- Lucie Bílá (169 views) — česká speváčka a herečka
-- Gregor Martin Papucsek (152 views) — 
-- Vianoce (152 views) — kresťanské sviatky
-- Bratislava (149 views) — hlavné mesto Slovenska
+- Clint Eastwood (8,526 views) — americký producent, režisér a herec (1930 – 2026)
+- Adéla (speváčka) (808 views) — slovenská speváčka (2003 – )
+- Vianoce (769 views) — kresťanské sviatky
+- Perinbaba (645 views) — slovenská filmová rozprávka
+- Petra Vančíková-Kolevská (507 views) — slovenská herečka, scenáristka, moderátorka a producentka
+- Josef Zíma (437 views) — český herec, spevák a moderátor (1932 – 2025)
+- Slovensko (416 views) — štát v strednej Európe
+- Scott Eastwood (389 views) — americký herec
+- Monika Absolonová (381 views) — česká speváčka a herečka
+- JonBenét Ramseyová (371 views) — 
+- Vtedy na Západe (343 views) — spaghetti western z roku 1968
+- Juraj Ďurdiak (337 views) — slovenský herec
+- Charles Bronson (322 views) — 
+- Ivo Gogál (301 views) — slovenský herec
+- Milena Dvorská (294 views) — česká herečka
+- Ľuboš Zeman (273 views) — slovenský básnik, textár, novinár a publicista
+- Giulietta Masinová (271 views) — 
+- Ján Gogál (253 views) — slovenský herec a režisér
+- Niki Lauda (249 views) — rakúsky pilot Formuly 1
+- Soňa Valentová (241 views) — slovenská herečka
 
 ## Hacker News
-- Neutrino-2: Frontier 26B Reasoning in 4.8 GB
+- Open-source AI backers are organizing for a Washington fight
+- Opus had silently removed full protein sequences from our mutation SFT data
+- Getting Started with Open Models
+- What's New in Ruby 4.1
+- Backdoor in upstream anacron since Dec 2025
+- A full 0-click AirDrop chain from a TLS bug
+- Regolith: Productivity focused desktop environment for Debian and Ubuntu Linux
+- Tell HN: Merry Christmas
+- Dutch court orders Meta to halt sales of smart glasses in the Netherlands
+- Zerotier Data Security Incident
+- Evenlab, a new color space
+- An Arm Hackintosh with a Metal driver for AMD RDNA3 GPUs
+- Anacron was backdoored, what now
+- CollectWise (YC F24) Is Hiring
 - Shellvetica
-- Samsung moves SmartThings API access behind paywall
-- We are entering the software singularity
-- New Inkling Interaction Model
-- The PalmPilot was a software wonderland–no app store required
-- New technology can diagnose four deadly diseases in an hour with little blood
-- Neon vs. Opus: we measured what benchmarks can't tell you
-- Ugly (But Fast) Dot Product
-- Opus 5.6 passes Opus 5.5 as most condescending model
-- Show HN: Tracking HN sentiment on AI labs and their models
-- Derek Lowe: A Clinical Trial Nightmare
-- ChromaType: Syntax Highlighting Baked into the Font
-- OneText (YC W23) Is Hiring an Engineering Leader (Remote or SF Bay Area)
-- Beyond the camera bump – An interview with MetaOptics
