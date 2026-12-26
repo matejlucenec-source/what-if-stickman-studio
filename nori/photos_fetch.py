@@ -22,11 +22,11 @@ if __name__ == '__main__':
             titles = [x['title'] for x in r.get('query', {}).get('search', [])]
         except Exception as e: print(key, 'search', str(e)[:100]); continue
         for i in range(0, len(titles), 10):
-            if n >= 4: break
+            if n >= 6: break
             try: P = json.loads(get(API + urllib.parse.urlencode(dict(action='query', format='json', titles='|'.join(titles[i:i + 10]), prop='imageinfo', iiprop='url|extmetadata|size|mime', iiurlwidth=1600))))['query']['pages'].values()
             except Exception as e: print(key, 'info', str(e)[:100]); continue
             for it in P:
-                if n >= 4: break
+                if n >= 6: break
                 ii = (it.get('imageinfo') or [{}])[0]; em = ii.get('extmetadata', {}); lic = em.get('LicenseShortName', {}).get('value', ''); seen.setdefault(key, []).append((it['title'], lic))
                 if not free(lic) or ii.get('mime') not in ('image/jpeg', 'image/png', 'image/tiff') or min(ii.get('width', 0), ii.get('height', 0)) < 600: continue
                 try:
