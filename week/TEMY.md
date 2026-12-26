@@ -11,7 +11,7 @@
   Overené: kabínu drží 4 až 8 lán a každé ju udrží samo, k tomu obmedzovač rýchlosti, ktorý zovrie koľajnice (scienceabc.com, howstuffworks); 1945 Betty Lou Oliver prežila pád o 75 poschodí v Empire State Building po náraze lietadla (Guinness).
   Overiť: protiváha je ťažšia než prázdna kabína, preto pri zlyhaní brzdy ide prázdny výťah hore; Otis a jeho ukážka 1853/54; „jediný voľný pád pre pretrhnuté lano“. ZVRAT: nebezpečný smer je hore a zachránilo ju práve to spadnuté lano pod kabínou (vysvetlenie je len pravdepodobné, povedať to nahlas). Bez zranení v obraze.
   Shorts: 1 výťah padá hore; 2 stlačíš tlačidlo zatvárania: funguje?; (overiť) 3 číslo: jedno lano z ôsmich stačí.
-- [ ] **Št 31. 12. nowMation: „This Bird Pays Protection Money“** Kukučka chochlatá a straka.
+- [x] **Št 31. 12. nowMation: „This Bird Pays Protection Money“** (hotové, magpie_mafia) Kukučka chochlatá a straka.
   Overené: kukučka znesie vajce strake; vedci odstránili kukučie vajcia a viac ako polovica hniezd bola potom úplne zničená (Soler, Granada; nwf.org, mpg.de/8142309, PMC4892445). Teória je stále sporná a v Izraeli a Japonsku to nenašli: povedať to nahlas.
   ZVRAT: hlúpa straka nie je hlúpa, platí výpalné, lebo sa jej to oplatí. Hrdina = straka, jedno hniezdo, jeden plynulý záber korunou stromu; nové zvieratá kresliť v kóde.
   Shorts: 1 prečo straka kŕmi cudzie mláďa; 2 vyhodíš to vajce?; 3 číslo: čo našli vo viac ako polovici hniezd.

@@ -1,0 +1,40 @@
+{
+ "slug": "magpie_number",
+ "kind": "short",
+ "only": "en",
+ "angle": "number",
+ "pair": "magpie_mafia",
+ "story": "stories/magpie_number.py",
+ "date": "2026-12-31",
+ "post": {
+  "en": {
+   "title": "One Egg Turns 4 Chicks Into Fewer Than 1",
+   "description": "A great spotted cuckoo lays one egg in a magpie nest. A normal magpie nest raises three or four young; a nest with a cuckoo raises, on average, fewer than one magpie chick (Soler et al.). So why don't magpies throw the egg out? The answer is in the long video 'This Bird Pays Protection Money'.",
+   "hashtags": "#nature #birds #cuckoo #magpie #shorts",
+   "question": "Would you feed a chick that is not yours?"
+  }
+ },
+ "scenes": [
+  {
+   "say": "One cuckoo egg turns three or four magpie chicks into fewer than one."
+  },
+  {
+   "say": "In southern Spain, great spotted cuckoos lay their eggs in magpie nests."
+  },
+  {
+   "say": "The cuckoo chick hatches first. It grows faster, and it begs louder."
+  },
+  {
+   "say": "It gets most of the food. And most magpie chicks starve in their first days."
+  },
+  {
+   "say": "A normal nest raises three or four young. A nest with a cuckoo, on average, fewer than one."
+  },
+  {
+   "say": "So why don't magpies just throw the egg out? Some do. And then something strange happens to their nests."
+  },
+  {
+   "say": "What it is, is in the long video. And it sounds like a crime movie."
+  }
+ ]
+}

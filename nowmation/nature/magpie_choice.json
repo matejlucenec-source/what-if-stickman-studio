@@ -1,0 +1,43 @@
+{
+ "slug": "magpie_choice",
+ "kind": "short",
+ "only": "en",
+ "angle": "choice",
+ "pair": "magpie_mafia",
+ "story": "stories/magpie_choice.py",
+ "date": "2026-12-31",
+ "post": {
+  "en": {
+   "title": "A Stranger's Egg in Your Nest: Keep It or Throw It?",
+   "description": "A magpie finds a great spotted cuckoo's egg in her nest. Keeping it costs her own chicks. Throwing it out looks smart, until something starts wrecking those nests. What scientists in Spain found is in the long video 'This Bird Pays Protection Money'.\n\nThe single nest is a dramatisation.",
+   "hashtags": "#nature #birds #cuckoo #magpie #shorts",
+   "question": "Keep it, or throw it?"
+  }
+ },
+ "scenes": [
+  {
+   "say": "A stranger's egg in your nest. Would you throw it out?"
+  },
+  {
+   "say": "This magpie has one. It belongs to a great spotted cuckoo."
+  },
+  {
+   "say": "Keep it, and the cuckoo chick hatches first. It takes most of the food."
+  },
+  {
+   "say": "On average, fewer than one of her own chicks survives."
+  },
+  {
+   "say": "Throw it out, and her own chicks get every bite. Easy choice, right?"
+  },
+  {
+   "say": "But when scientists took the cuckoo egg out for them, something started wrecking those nests."
+  },
+  {
+   "say": "So what would you do? Keep it, or throw it?"
+  },
+  {
+   "say": "Tell me in the comments. Then see what the scientists found in the long video."
+  }
+ ]
+}

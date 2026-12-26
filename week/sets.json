@@ -50,6 +50,15 @@
     "pred_kalendarom_2",
     "nowmation/nature/mole_hallway.json"
    ]
+  },
+  {
+   "id": "magpie_mafia",
+   "long": "nowmation/nature/magpie_mafia.json",
+   "shorts": [
+    "nowmation/nature/magpie_mafia_s1.json",
+    "nowmation/nature/magpie_choice.json",
+    "nowmation/nature/magpie_number.json"
+   ]
   }
  ],
  "naucime": [

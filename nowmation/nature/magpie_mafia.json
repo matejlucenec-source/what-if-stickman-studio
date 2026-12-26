@@ -1,0 +1,177 @@
+{
+ "slug": "magpie_mafia",
+ "kind": "long",
+ "only": "en",
+ "date": "2026-12-31",
+ "story": "stories/magpie.py",
+ "thumb_file": "stories/magpie_thumb.jpg",
+ "promise": "Who the magpie is paying, and why keeping the stranger's egg can be the better deal (answered at ~75 %).",
+ "better_than": "Cuckoo videos stop at 'the cuckoo tricks the host'; ours shows the experiment nest by nest and turns the 'stupid' host into a bird paying protection money, with the doubts said out loud.",
+ "title5": [
+  "This Bird Pays Protection Money",
+  "The Magpie That Keeps the Wrong Egg",
+  "Why This Magpie Raises Her Enemy's Chick",
+  "Birds Have a Mafia. Scientists Tested It.",
+  "The Egg She Should Throw Out (But Doesn't)"
+ ],
+ "turns": [
+  1,
+  7,
+  10,
+  13,
+  18,
+  19,
+  23,
+  26,
+  29,
+  30,
+  33
+ ],
+ "choice": 17,
+ "payoff": 29,
+ "objection": 18,
+ "sources": [
+  "https://doi.org/10.2307/2410329",
+  "https://www.nwf.org/Magazines/National-Wildlife/1997/Bullies-of-the-Bird-World",
+  "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5396876/",
+  "https://pmc.ncbi.nlm.nih.gov/articles/PMC1838626/",
+  "https://www.smithsonianmag.com/smart-news/cuckoos-arent-secretly-jerks-theyre-just-jerks-180951916/",
+  "https://en.wikipedia.org/wiki/Mafia_hypothesis"
+ ],
+ "thumb": {
+  "t": "composed: thumb_magpie.py (KEEP IT. / OR ELSE)"
+ },
+ "shorts": [
+  "magpie_mafia_s1",
+  "magpie_choice",
+  "magpie_number"
+ ],
+ "review": [
+  {
+   "who": "fakty",
+   "hook": 7,
+   "twist": 8,
+   "tension": 8,
+   "truth": 8,
+   "weakest": "Round 2 (round 1: truth 6, warblers did not eject the eggs themselves, fixed). Scene 33 told the 'farming' idea as a magpie fact; now said about 'a bird' and 'the parasite'. Also softened: 'Nests wrecked', 'only six percent', 'likes to wait'."
+  }
+ ],
+ "post": {
+  "en": {
+   "title": "This Bird Pays Protection Money",
+   "description": "A magpie finds a great spotted cuckoo's egg in her nest. Throwing it out looks like the smart move. In southern Spain, scientists tested what happens when the egg disappears, and the answer sounds like a crime movie.\n\nThe birds and the numbers are real; this one nest is a dramatisation. The 'mafia hypothesis' is still debated: studies in Israel and Japan did not find it.",
+   "hashtags": "#nature #animals #birds #cuckoo #magpie",
+   "question": "Victim, or the smartest bird in the tree?"
+  }
+ },
+ "scenes": [
+  {
+   "say": "If this magpie throws this egg out, her nest may get smashed."
+  },
+  {
+   "say": "So she keeps it. People call that stupid. But she may be paying for protection."
+  },
+  {
+   "say": "To whom? And how can keeping a stranger's egg be the better deal? It sounds like a crime movie."
+  },
+  {
+   "say": "Southern Spain. A high, windy plain near Guadix. Spring."
+  },
+  {
+   "say": "Two magpies are building a nest at the top of a tree."
+  },
+  {
+   "say": "It's not a cup. It's a ball of thorny sticks, with a roof, and a door on the side."
+  },
+  {
+   "say": "Inside, she lays her eggs. Blue green, with brown spots. One every morning."
+  },
+  {
+   "say": "But someone has been watching this nest. From the next tree."
+  },
+  {
+   "say": "A great spotted cuckoo. Just back from Africa."
+  },
+  {
+   "say": "She has never built a nest. She will never feed a single chick."
+  },
+  {
+   "say": "She doesn't sneak in. She likes to wait until the magpie is sitting on her eggs. And then she barges right in."
+  },
+  {
+   "say": "The magpie pecks her, hard. It doesn't help. When the cuckoo leaves, there's one more egg."
+  },
+  {
+   "say": "And it looks a lot like the others."
+  },
+  {
+   "say": "Here's what that egg costs. The cuckoo chick usually hatches first. And it grows fast."
+  },
+  {
+   "say": "It begs the loudest. It gets most of the food."
+  },
+  {
+   "say": "The magpie chicks starve, often in their first few days."
+  },
+  {
+   "say": "A normal magpie nest raises three or four young. A nest with a cuckoo raises, on average, fewer than one magpie chick."
+  },
+  {
+   "say": "So what would you do? Throw the egg out? Or keep it?"
+  },
+  {
+   "say": "You'd throw it out. And some magpies do exactly that. Mostly the older, experienced ones."
+  },
+  {
+   "say": "Starting in 1990, scientists from the University of Granada tested what happens next."
+  },
+  {
+   "say": "In twenty-nine nests with a cuckoo egg, they took it out themselves. In twenty-eight others, they left the cuckoo egg in."
+  },
+  {
+   "say": "Then they kept watching."
+  },
+  {
+   "say": "Of the nests that kept the cuckoo egg, three were destroyed."
+  },
+  {
+   "say": "Of the nests where they took it out, sixteen. Eggs broken. Nests wrecked."
+  },
+  {
+   "say": "More than half. Gone."
+  },
+  {
+   "say": "And the scientists had one main suspect. The cuckoos."
+  },
+  {
+   "say": "Years before, a biologist named Amotz Zahavi had predicted this. Today it's called the mafia hypothesis."
+  },
+  {
+   "say": "Keep our egg, and your nest stays. Throw it out, and we come back."
+  },
+  {
+   "say": "Now do the math like a magpie. Keep the egg, and maybe one chick of your own survives. Throw it out, and maybe you're left with a smashed nest and nothing."
+  },
+  {
+   "say": "Maybe that's why she leaves it there. She isn't stupid. She may be paying protection money."
+  },
+  {
+   "say": "But careful. In Israel and in Japan, scientists looked for cuckoo mafias. They didn't find any."
+  },
+  {
+   "say": "In America, another bird plays the same game. The cowbird also lays its eggs in other birds' nests."
+  },
+  {
+   "say": "Scientists repeated the test with warblers. Where they took the cowbird egg out, fifty-six percent of nests were destroyed. Where they left it in, only six percent."
+  },
+  {
+   "say": "And some scientists think the smashing has a second purpose. A bird that loses her nest builds a new one. And the parasite gets another chance."
+  },
+  {
+   "say": "So look at this magpie one more time. Victim? Or the smartest bird in the tree."
+  },
+  {
+   "say": "And you? Have you ever kept quiet, just to keep the peace? Tell me in the comments."
+  }
+ ]
+}
