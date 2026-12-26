@@ -15,7 +15,7 @@
   Overené: kukučka znesie vajce strake; vedci odstránili kukučie vajcia a viac ako polovica hniezd bola potom úplne zničená (Soler, Granada; nwf.org, mpg.de/8142309, PMC4892445). Teória je stále sporná a v Izraeli a Japonsku to nenašli: povedať to nahlas.
   ZVRAT: hlúpa straka nie je hlúpa, platí výpalné, lebo sa jej to oplatí. Hrdina = straka, jedno hniezdo, jeden plynulý záber korunou stromu; nové zvieratá kresliť v kóde.
   Shorts: 1 prečo straka kŕmi cudzie mláďa; 2 vyhodíš to vajce?; 3 číslo: čo našli vo viac ako polovici hniezd.
-- [ ] **Pi 1. 1. Naučíme sa: „Raz za deň môžeš vrátiť čas o 10 sekúnd“** (Nori). Objav, zneužitie, cena, zvrat; skutočné fakty: čo všetko sa stane za 10 sekúnd (brzdná dráha, gól, reakcia mozgu), každé číslo overiť. ZVRAT: po čase sa bojíš použiť ich, lebo dnes už možno nezostanú na niečo horšie.
+- [x] **Pi 1. 1. Naučíme sa (majiteľ 26. 12. zmenil tému): „Švajčiarsko kúpilo zlato od Hitlera. Prečo?“ (hotové, svajcizlato; Nori + archívne fotky).** Pôvodná téma presunutá: „Raz za deň môžeš vrátiť čas o 10 sekúnd“ (Nori). Objav, zneužitie, cena, zvrat; skutočné fakty: čo všetko sa stane za 10 sekúnd (brzdná dráha, gól, reakcia mozgu), každé číslo overiť. ZVRAT: po čase sa bojíš použiť ich, lebo dnes už možno nezostanú na niečo horšie.
 - [x] So 2. 1. Quietly Legendary: Violet Jessop (hotové).
 - [ ] **Ne 3. 1. Simply Geographic: „Switzerland Wakes Up With a Coastline“** (more stúpa, kým sa nedotkne Álp; kto stratí domov, kto zrazu vlastní prístav). Zvrat a čísla overiť.
 - [ ] **Po 4. 1. Príbehobox: hlásnik na veži v Kremnici (stráž, zmluva 1601: digilib.phil.muni.cz AH 25/2000; nájsť overený zvrat)** alebo „Strážiš bránu mesta. Vonku je mor.“

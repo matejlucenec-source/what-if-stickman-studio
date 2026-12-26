@@ -70,6 +70,15 @@
     "xmasban",
     "xmasspace"
    ]
+  },
+  {
+   "id": "svajcizlato",
+   "long": "svajcizlato",
+   "shorts": [
+    "svajcistraznik",
+    "svajcivolba",
+    "svajcicislo"
+   ]
   }
  ]
 }

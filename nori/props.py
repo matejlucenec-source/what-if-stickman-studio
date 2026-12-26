@@ -120,6 +120,13 @@ Item types (scenes.json, like any other item; x, y = centre, s = size as a fract
   (added for Nori 'How can one balloon knock out power?', 2026-12-24)
   foilballoon shiny foil party balloon on a string, width s, (x, y) = balloon centre   shape round / heart / star, color; kf zap 0..1
             (sparks round it, it scorches dark and crumples), bob (default 1: gentle float); a light glint sweeps over the foil
+  (added for 'Švajčiarsko a Hitlerovo zlato', 2026-12-26)
+  goldbar   stack of gold bars, width s                      n (bars, 1..10), text (stamped on the front bar, e.g. '1937'), swiss (bool: small white cross);
+            kf glow 0..1 (shine sweeps), melt 0..1 (bars sag and drip into a pool), stamp 0..1 (the text slams on)
+  vault     round bank-vault door in a wall, size s          kf open 0..1 (door swings open on its hinge, gold glow inside), spin 0..1 (wheel turns); gold (bool)
+  shredder  office shredder on a bin, width s                kf shred 0..1 (a paper sheet goes in, strips fall), save 0..1 (the sheet is pulled back out)
+  flagch    Swiss flag waving on a pole, (x, y) = flag centre, width s
+  passport  open passport, width s                           text (country line), kf stamp 0..1 (a big red 'J' slams on, ink splat)
   utilpole  wooden utility pole, (x, y) = foot, height s: crossarm, 3 insulators, transformer can, 3 wires out to both frame edges
             kf arc 0..1 (blue-white arc jumps between two wires, sparks fly, glow), fire 0..1 (flames on the crossarm), dead 0..1 (wires go grey)
   city      also kf dark 0..1 (the lit windows go out: blackout)
@@ -142,7 +149,8 @@ ITEMS = {'space', 'planet', 'globe', 'probe', 'rocket', 'ship', 'sea', 'rain', '
          'paintpot', 'mixbowl', 'easel', 'brush', 'fruit',
          'pumpmountain', 'powerline', 'battgauge', 'teakettle', 'windturbine', 'solarpanel',
          'xmastree', 'gift', 'candle', 'wreath', 'xcard', 'datepage', 'sleigh', 'carp', 'bathtub', 'soupbowl', 'church',
-         'foilballoon', 'utilpole'}
+         'foilballoon', 'utilpole',
+         'goldbar', 'vault', 'shredder', 'passport', 'flagch'}
 FULLFRAME = {'space', 'sea', 'rain', 'room', 'hills', 'city'}   # sets: no pop-in sound, fade in
 
 def _R():
@@ -2411,4 +2419,101 @@ def draw(cr, it, t, x, y, s, W, H, kfv, t_in):
                     cr.arc(px, py, L * 0.008 * (1 - u) + 1, 0, 2 * math.pi); cr.set_source_rgba(*R.hexc('#ffd166', arc * (1 - u))); cr.fill()
             if fire > 0.02:
                 flames(x - aw * 0.4, arm_y, L * 0.16 * fire, seed=1); flames(x + aw * 0.2, arm_y, L * 0.12 * fire, seed=4)
+        cr.restore()
+
+    elif k == 'flagch':   # Swiss flag on a pole (2026-12-26)
+        L = s; tt = t - t_in; cr.save(); cr.translate(x, y)
+        cr.rectangle(-L * 0.56, -L * 0.55, L * 0.05, L * 1.9); col('#adb5bd'); cr.fill_preserve(); ink(lw)
+        n = 16; pts = []
+        for i in range(n + 1):
+            u = i / n; pts.append((-L * 0.5 + L * u, math.sin(tt * 4 - u * 5) * L * 0.05 * u))
+        cr.move_to(pts[0][0], -L * 0.5 + pts[0][1])
+        for px, py in pts: cr.line_to(px, -L * 0.5 + py)
+        for px, py in reversed(pts): cr.line_to(px, L * 0.5 + py)
+        cr.close_path(); col('#d62828'); cr.fill_preserve(); ink(lw * 1.2)
+        wob = math.sin(tt * 4 - 2.5) * L * 0.05 * 0.5; q = L * 0.12
+        cr.rectangle(-q * 0.5, -q * 1.6 + wob, q, q * 3.2); cr.rectangle(-q * 1.6, -q * 0.5 + wob, q * 3.2, q); col('#ffffff'); cr.fill()
+        cr.restore()
+    elif k in ('goldbar', 'vault', 'shredder', 'passport'):   # Nori 'Švajčiarsko a Hitlerovo zlato' (2026-12-26)
+        L = s; tt = t - t_in; cr.save()
+        GOLD, GOLD2, GOLD3 = '#ffd166', '#f4a300', '#fff3b0'
+        def bar(cx, cy, w, h, melt=0.0, txt=None, glow=0.0, swiss=False):
+            d = h * 0.45; sag = melt * h * 0.6
+            cr.move_to(cx - w / 2, cy); cr.line_to(cx + w / 2, cy); cr.line_to(cx + w / 2 - d, cy - h + sag); cr.line_to(cx - w / 2 + d, cy - h + sag); cr.close_path()
+            g = cairo.LinearGradient(cx - w / 2, cy - h, cx + w / 2, cy); g.add_color_stop_rgba(0, *R.hexc(GOLD3)); g.add_color_stop_rgba(0.45, *R.hexc(GOLD)); g.add_color_stop_rgba(1, *R.hexc(GOLD2))
+            cr.set_source(g); cr.fill_preserve(); ink(lw)
+            cr.move_to(cx - w / 2 + d, cy - h + sag); cr.line_to(cx + w / 2 - d, cy - h + sag); cr.line_to(cx + w / 2 - d * 1.25, cy - h * 1.22 + sag); cr.line_to(cx - w / 2 + d * 1.25, cy - h * 1.22 + sag); cr.close_path(); col(GOLD3); cr.fill_preserve(); ink(lw * 0.8)
+            if glow > 0.01:
+                u = (tt * 0.8) % 1.0; gx = cx - w / 2 + w * u
+                cr.save(); cr.move_to(cx - w / 2, cy); cr.line_to(cx + w / 2, cy); cr.line_to(cx + w / 2 - d, cy - h + sag); cr.line_to(cx - w / 2 + d, cy - h + sag); cr.close_path(); cr.clip()
+                cr.move_to(gx - w * 0.05, cy - h); cr.line_to(gx + w * 0.05, cy - h); cr.line_to(gx - w * 0.05, cy); cr.line_to(gx - w * 0.15, cy); cr.close_path(); cr.set_source_rgba(1, 1, 1, 0.6 * glow); cr.fill(); cr.restore()
+            if txt:
+                cr.select_font_face('Montserrat', cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD); cr.set_font_size(h * 0.42); e = cr.text_extents(txt)
+                cr.move_to(cx + (w * 0.08 if swiss else 0) - e.width / 2 - e.x_bearing, cy - h * 0.28 + sag * 0.5); cr.set_source_rgba(0.55, 0.36, 0.0, 0.85); cr.show_text(txt); cr.new_path()
+            if swiss:
+                sx, sy, q = cx - w * 0.24, cy - h * 0.45 + sag * 0.5, h * 0.17
+                cr.rectangle(sx - q, sy - q, 2 * q, 2 * q); col('#d62828'); cr.fill(); cr.rectangle(sx - q * 0.2, sy - q * 0.65, q * 0.4, q * 1.3); cr.rectangle(sx - q * 0.65, sy - q * 0.2, q * 1.3, q * 0.4); col('#ffffff'); cr.fill()
+        if k == 'goldbar':
+            n = max(1, min(10, int(it.get('n', 1)))); melt = R.clamp(kfv('melt', 0.0)); glow = R.clamp(kfv('glow', 1.0)); st = R.clamp(kfv('stamp', 1.0))
+            per = [1, 2, 2, 3, 3, 3, 4, 4, 4, 4][n - 1]; rows = []; left = n; row = 0
+            while left > 0:
+                m = min(left, max(1, per - row)); rows.append(m); left -= m; row += 1
+            bw = L / per; h = bw * 0.34
+            gl = cairo.RadialGradient(x, y - h, 0, x, y - h, L * 0.9); gl.add_color_stop_rgba(0, 1, 0.85, 0.3, 0.35 * glow); gl.add_color_stop_rgba(1, 1, 0.85, 0.3, 0)
+            cr.arc(x, y - h, L * 0.9, 0, 2 * math.pi); cr.set_source(gl); cr.fill()
+            if melt > 0.01:
+                cr.save(); cr.translate(x, y + h * 0.05); cr.scale(L * 0.6 * melt + 1, h * 0.35 * melt + 1); cr.arc(0, 0, 1, 0, 2 * math.pi); cr.restore(); col(GOLD2); cr.fill_preserve(); ink(lw * 0.7)
+            for r, m in enumerate(rows):
+                for j in range(m):
+                    cx = x + (j - (m - 1) / 2) * bw * 0.98; cy = y - r * h * 1.18 + melt * h * 0.5 * r
+                    front = (r == 0 and j == m // 2)
+                    bar(cx, cy, bw * 0.94, h, melt, it.get('text') if front and st > 0.5 else None, glow, it.get('swiss', False) and front)
+            if st > 0.01 and st < 0.99 and it.get('text'):
+                cr.arc(x, y - h * 0.5, L * 0.3 * (1 - st) + 1, 0, 2 * math.pi); cr.set_source_rgba(1, 1, 1, 0.6 * (1 - st)); cr.fill()
+        elif k == 'vault':
+            op = R.clamp(kfv('open', 0.0)); sp = kfv('spin', 0.0); r0 = L / 2; cr.translate(x, y)
+            cr.arc(0, 0, r0 * 1.12, 0, 2 * math.pi); col('#495057'); cr.fill_preserve(); ink(lw * 1.4)
+            cr.arc(0, 0, r0 * 0.98, 0, 2 * math.pi); col('#1b1712'); cr.fill()
+            if op > 0.02 or it.get('gold', True):
+                gl = cairo.RadialGradient(0, r0 * 0.3, 0, 0, r0 * 0.3, r0); gl.add_color_stop_rgba(0, 1, 0.82, 0.3, 0.9 * max(op, 0.05)); gl.add_color_stop_rgba(1, 1, 0.82, 0.3, 0)
+                cr.arc(0, 0, r0 * 0.98, 0, 2 * math.pi); cr.set_source(gl); cr.fill()
+                if it.get('gold', True):
+                    for rr in range(3):
+                        for j in range(4 - rr): bar((j - (3 - rr) / 2) * r0 * 0.36, r0 * 0.6 - rr * r0 * 0.2, r0 * 0.34, r0 * 0.12, glow=op)
+            sq = max(0.04, math.cos(op * math.pi * 0.47)); cr.save(); cr.translate(-r0 * (1 - sq) * 0.98, 0); cr.scale(sq, 1)
+            cr.arc(0, 0, r0, 0, 2 * math.pi); g = cairo.RadialGradient(-r0 * 0.3, -r0 * 0.3, 0, 0, 0, r0); g.add_color_stop_rgba(0, *R.hexc('#dee2e6')); g.add_color_stop_rgba(1, *R.hexc('#868e96')); cr.set_source(g); cr.fill_preserve(); ink(lw * 1.6)
+            cr.arc(0, 0, r0 * 0.8, 0, 2 * math.pi); cr.set_source_rgba(*R.INK, 0.35); cr.set_line_width(lw); cr.stroke()
+            for i in range(12): a = i * math.pi / 6; cr.arc(math.cos(a) * r0 * 0.9, math.sin(a) * r0 * 0.9, r0 * 0.035, 0, 2 * math.pi); col('#adb5bd'); cr.fill_preserve(); ink(lw * 0.5)
+            cr.save(); cr.rotate(sp * 2 * math.pi + tt * 0.0)
+            for i in range(3): a = i * 2 * math.pi / 3; cr.move_to(0, 0); cr.line_to(math.cos(a) * r0 * 0.42, math.sin(a) * r0 * 0.42); cr.set_source_rgba(*R.hexc('#343a40')); cr.set_line_width(r0 * 0.07); cr.set_line_cap(cairo.LINE_CAP_ROUND); cr.stroke(); cr.arc(math.cos(a) * r0 * 0.42, math.sin(a) * r0 * 0.42, r0 * 0.06, 0, 2 * math.pi); col('#ced4da'); cr.fill_preserve(); ink(lw * 0.6)
+            cr.arc(0, 0, r0 * 0.12, 0, 2 * math.pi); col('#ced4da'); cr.fill_preserve(); ink(lw * 0.8); cr.restore(); cr.restore()
+        elif k == 'shredder':
+            sh = R.clamp(kfv('shred', 0.0)); sv = R.clamp(kfv('save', 0.0)); w = L; cr.translate(x, y)
+            R.round_rect(cr, -w * 0.42, -w * 0.05, w * 0.84, w * 0.75, w * 0.04); col('#adb5bd'); cr.fill_preserve(); ink(lw * 1.2)
+            for i in range(7): cr.rectangle(-w * 0.35 + i * w * 0.1, w * 0.1, w * 0.05, w * 0.5); col('#6c757d', 0.5); cr.fill()
+            rs = np.random.RandomState(4)
+            for i in range(int(14 * sh)):
+                u = (tt * 0.9 + i * 0.07) % 1.0; px = -w * 0.3 + rs.rand() * w * 0.6; cr.rectangle(px, w * 0.02 + u * w * 0.5, w * 0.025, w * 0.14); col('#f8f9fa'); cr.fill_preserve(); ink(lw * 0.4)
+            R.round_rect(cr, -w / 2, -w * 0.22, w, w * 0.2, w * 0.04); col('#343a40'); cr.fill_preserve(); ink(lw * 1.2)
+            cr.rectangle(-w * 0.32, -w * 0.13, w * 0.64, w * 0.025); col('#000000'); cr.fill()
+            cr.arc(w * 0.38, -w * 0.12, w * 0.025, 0, 2 * math.pi); col('#e63946' if sh > 0.05 and sv < 0.5 else '#2b2d42'); cr.fill()
+            depth = w * 0.55 * (sh * (1 - sv)) ; ph = w * 0.6
+            cr.save(); cr.rectangle(-w, -w * 2, w * 2, w * 2 - w * 0.12); cr.clip()
+            R.round_rect(cr, -w * 0.28, -w * 0.12 - ph + depth - sv * w * 0.35, w * 0.56, ph, w * 0.01); col('#fffdf5'); cr.fill_preserve(); ink(lw * 0.8)
+            for i in range(6): cr.rectangle(-w * 0.2, -w * 0.12 - ph + depth - sv * w * 0.35 + w * (0.08 + i * 0.07), w * (0.4 - 0.08 * (i % 3)), w * 0.018); col('#adb5bd'); cr.fill()
+            cr.restore()
+        elif k == 'passport':
+            stp = R.clamp(kfv('stamp', 0.0)); w = L; hh = w * 0.68; cr.translate(x, y)
+            R.round_rect(cr, -w / 2 - w * 0.02, -hh / 2 - w * 0.02, w + w * 0.04, hh + w * 0.04, w * 0.04); col('#7b2d26'); cr.fill_preserve(); ink(lw * 1.2)
+            for sgn in (-1, 1): R.round_rect(cr, (0 if sgn > 0 else -w / 2), -hh / 2, w / 2, hh, w * 0.02); col('#f1e3c6' if sgn < 0 else '#efe0bf'); cr.fill_preserve(); ink(lw * 0.8)
+            cr.rectangle(-w * 0.44, -hh * 0.35, w * 0.17, hh * 0.38); col('#ced4da'); cr.fill_preserve(); ink(lw * 0.6)
+            cr.arc(-w * 0.355, -hh * 0.22, w * 0.045, 0, 2 * math.pi); col('#6c757d'); cr.fill(); cr.arc(-w * 0.355, -hh * 0.02, w * 0.075, math.pi, 2 * math.pi); cr.fill()
+            for i in range(5): cr.rectangle(-w * 0.22, -hh * 0.32 + i * hh * 0.1, w * (0.17 - 0.03 * (i % 2)), hh * 0.03); col('#868e96'); cr.fill()
+            for i in range(6): cr.rectangle(w * 0.06, -hh * 0.35 + i * hh * 0.11, w * (0.36 - 0.06 * (i % 3)), hh * 0.03); col('#adb5bd'); cr.fill()
+            cr.select_font_face('Georgia', cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD); cr.set_font_size(w * 0.055); tx = it.get('text', 'REISEPASS'); e = cr.text_extents(tx); cr.move_to(-w / 4 - e.width / 2 - e.x_bearing, hh * 0.36); col('#495057'); cr.show_text(tx)
+            if stp > 0.01:
+                sc_ = 1 + 2.0 * (1 - min(1, stp * 1.4)); a = min(1, stp * 1.6)
+                cr.save(); cr.translate(w * 0.25, hh * 0.05); cr.rotate(-0.18); cr.scale(sc_, sc_)
+                cr.select_font_face('Georgia', cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD); cr.set_font_size(w * 0.42); e = cr.text_extents('J'); cr.move_to(-e.width / 2 - e.x_bearing, e.height / 2); cr.set_source_rgba(0.78, 0.07, 0.1, 0.9 * a); cr.show_text('J')
+                cr.arc(0, 0, w * 0.2, 0, 2 * math.pi); cr.set_source_rgba(0.78, 0.07, 0.1, 0.8 * a); cr.set_line_width(w * 0.018); cr.stroke(); cr.restore()
         cr.restore()
