@@ -1,0 +1,17 @@
+name: Nori archive photo candidates (nothing published)
+on:
+  workflow_dispatch:
+    inputs:
+      queries: {description: "json file in nori/", required: true, default: "swiss_q.json"}
+jobs:
+  f:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions: {contents: write}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          pip -q install pillow
+          python3 nori/photos_fetch.py "nori/${{ inputs.queries }}" /tmp/pv || true
+          cd /tmp/pv && git init -q && git checkout -q -b preview-nori-photos && git add . && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm r
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" preview-nori-photos
