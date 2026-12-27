@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""Poster thumbnails for the magpie / cuckoo set (owner 2026-12-27: back to the strong look, nowmation/poster_kit.py):
-red picture of the tree and the cut-open nest behind, ONE huge cut-out bird with a white edge, giant words on torn gold paper.
+"""nowMation thumbnails for the magpie / cuckoo set in the channel's OWN style (owner 2026-12-27: "každý kanál má mať iné náhľadovky"):
+nowmation/thumbstyles.py night(): the tree in deep blue night, the bird extremely close with warm rim light, cream serif + one orange word.
 python3 poster_magpie.py  -> stories/magpie_thumb.jpg, magpie_mafia_s1_thumb.jpg, magpie_choice_thumb.jpg, magpie_number_thumb.jpg"""
 import os, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [HERE, os.path.join(HERE, 'stories'), os.path.dirname(HERE), os.path.join(os.path.dirname(HERE), 'collage')]
 import nature; sys.modules['nature'] = nature
 from nature import *
 from magpie_lib import *
-from poster_kit import red_bg, glow, sticker, words, save
+import thumbstyles as T
 ST = os.path.join(HERE, 'stories')
 
 
@@ -54,16 +54,11 @@ def broken():
 
 
 def main():
-    W, H = 1920, 1080
-    bgL = lambda cam=(4, -64, 2.2): red_bg(scene(W, H, cam), W, H)
-    im = glow(bgL(), W * .64, H * .55, W * .45); im = sticker(im, front(CUC(crest=1, mean=1), .62), W * .9, H * .46, h=H * .42)
-    im = sticker(im, front(MAG(hold='egg')), W * .62, H * 1.04, h=H * .98); save(words(im, 'KEEP IT.', 'OR ELSE'), os.path.join(ST, 'magpie_thumb.jpg'), (1280, 720))
-    W, H = 1080, 1920
-    bgS = lambda cam=(4, -64, 2.6): red_bg(scene(W, H, cam), W, H)
-    im = glow(bgS(), W * .5, H * .62, W * .7); im = sticker(im, broken(), W * .5, H * .86, w=W * .95); im = sticker(im, CUC(crest=1, mean=1), W * .52, H * .7, h=H * .32)
-    save(words(im, 'SHE THREW', 'IT OUT'), os.path.join(ST, 'magpie_mafia_s1_thumb.jpg'))
-    im = glow(bgS(), W * .5, H * .62, W * .7); im = sticker(im, front(MAG(hold='egg')), W * .54, H * .99, h=H * .56); save(words(im, 'THROW IT', 'OR KEEP?'), os.path.join(ST, 'magpie_choice_thumb.jpg'))
-    im = glow(bgS(), W * .5, H * .62, W * .7); im = sticker(im, chicks(1), W * .5, H * .98, w=W * .98); save(words(im, 'WHOSE', 'CHICK?'), os.path.join(ST, 'magpie_number_thumb.jpg'))
+    J = lambda n: os.path.join(ST, n)
+    T.night(scene(1920, 1080, (4, -64, 2.2)), front(MAG(hold='egg')), 'Keep it.', 'Or else.', J('magpie_thumb.jpg'), second=front(CUC(crest=1, mean=1), .62))
+    T.night(scene(1080, 1920, (4, -64, 2.6)), front(CUC(crest=1, mean=1), .62), 'She threw', 'it out', J('magpie_mafia_s1_thumb.jpg'), tall=True)
+    T.night(scene(1080, 1920, (4, -64, 2.6)), front(MAG(hold='egg')), 'Throw it', 'or keep?', J('magpie_choice_thumb.jpg'), tall=True)
+    T.night(scene(1080, 1920, (4, -64, 2.6)), chicks(1), 'Whose', 'chick?', J('magpie_number_thumb.jpg'), tall=True, rimcol=(255, 200, 90))
 
 
 if __name__ == '__main__': main()

@@ -28,9 +28,29 @@ Náhľadovka dlhého videa NIKDY nie je záber z videa s nápisom. Je to samosta
 - text nikdy nezakrýva hlavu, oči ani hlavnú vec a nikdy netečie von z obrazu; najviac tri hlavné prvky, výrazné farby, veľké oči
 - vzory: nature/thumb_gull.py, atlas-geography-studio/geo3d/thumb_med.py. Hotový obrázok vždy najprv pozri zmenšený na 320 px.
 
-## Majiteľ 27. 12. 2026: „zase si prestal robiť tie dobré náhľadovky“ – záväzný štýl pre VŠETKY kreslené kanály
-Vzor je Quietly Legendary „ONE MAN SAID NO“: **červený obraz udalosti v pozadí, JEDEN obrovský vystrihnutý predmet alebo postava s hrubým bielym okrajom,
-2–4 obrie slová, jedno na roztrhnutom zlatom papieri.** Nikdy plochý záber z miestnosti s malými vecami.
-- Nástroj: `nowmation/poster_kit.py` (red_bg, glow, sticker, words, save). Pri kreslených kanáloch je predmet vykreslená vrstva (Nori, vták, zlatá tehla) namiesto fotky.
-- Vzory: `nori/examples/poster_svajci.py` (Naučíme sa: fotka bane Merkers v pozadí, Nori + zlato), `nowmation/nature/poster_magpie.py` (nowMation: strom s hniezdom v pozadí, straka zblízka).
-- Postava len hlava a hruď, keď by ju chvost alebo nohy zmenšili. Predmet zaberá aspoň polovicu výšky. `save()` hneď spustí thumbguard.
+## Majiteľ 27. 12. 2026: „KAŽDÝ KANÁL MÁ MAŤ INÉ NÁHĽADOVKY, INÝ ŠTÝL, KOMPLETNE INÉ ALE SILNÉ A ÚDERNÉ“ (platí pred všetkým vyššie)
+Červený plagát patrí IBA Quietly Legendary. Každý kanál má svoj vlastný štýl, ktorý sa nesmie použiť na inom kanáli.
+
+### Návod z internetu (čo funguje, 2026)
+- **vidIQ, 500 náhľadoviek, ktoré prerazili (júl 2026):** tvár je na 69 % (na 80 % z top 50), silný kontrast na 56 %, tvár ALEBO kontrast na 89 %.
+  Text má 72 %, väčšinou okolo 5 slov; 28 % je bez textu. Najčastejšie rozloženie: tvár na tretine obrazu + úderné slová na druhej strane.
+- **1of10, 6 pravidiel:** jeden stred pozornosti; tvár s emóciou; kontrast, ktorý prežije zmenšenie na 120–150 px; 3–5 slov, ktoré PRIDAJÚ k názvu;
+  video musí sľub splniť; uč sa z videí, ktoré mali 10× viac pozretí ako zvyčajne na danom kanáli.
+- **MrBeastov tím (blog YouTube):** názov a náhľadovka sú jeden celok; žiadny klam; testuj 3 varianty (Test a porovnanie); niekedy je silnejšia vec bez tváre.
+- **vidIQ, 12 typov:** horúca otázka, číslo/fakt, pred–po, A proti B, citát, reakcia zblízka, akcia, predmet, humor, krajina, emócia, návod.
+- **Rozpoznateľnosť:** jeden stály štýl na kanál (farby, písmo, rozloženie), aby divák kanál spoznal skôr, ako prečíta meno.
+
+### Štýly kanálov (nástroj `nowmation/thumbstyles.py`, každý návrh spustí thumbguard)
+| Kanál | Štýl | Ako vyzerá |
+|---|---|---|
+| Naučíme sa (Nori) | `nori()` | ŽIARIVÉ kreslené: farebný prechod (tyrkys→fialová / koral→vínová / mint→petrolej), Nori obrovský s vydeseným výrazom, obrovská žiariaca vec s čiernym obrysom, šikmé písmo Montserrat Black biele + žlté, hrubá červená šípka |
+| nowMation | `night()` | NOČNÝ DETAIL: scéna v tmavomodrej noci, zviera extrémne zblízka s teplým oranžovým svetlom zozadu, elegantné krémové knižné písmo (Crimson Text), jedno slovo oranžové, silná vinetácia |
+| Príbehobox | `shadow()` / vlastný engine shadow | TIEŇOVÉ DIVADLO: žiariace jantárové plátno, obrovská čierna silueta, JEDEN červený detail, filmové pruhy, vysoké písmo Anton |
+| Simply Geographic | `atlas()` | MAPA: satelitný obraz, čierno-žlté pásy s písmom Anton, červený krúžok fixkou |
+| Quietly Legendary | `ql/poster.py` | ČERVENÝ PLAGÁT: červená archívna fotka, vystrihnutá postava s bielym okrajom, písmo Abril, roztrhnutý zlatý papier |
+| 3D Versteht | build3d | SVETLÉ ŠTÚDIO: rozrezaná 3D vec, čierno-oranžové štítky |
+| Get New Infos | collage.py | PAPIEROVÁ KOLÁŽ: vystrihnuté fotky, páska, ručné písmo |
+
+Spoločné pre všetky: jedna vec zaberá aspoň polovicu výšky, 1–4 slová, ktoré neopakujú názov, nič v pravom dolnom rohu (16:9), na 9:16 slová len medzi 6 % a 72 %.
+Hotový obrázok vždy pozri zmenšený vedľa náhľadoviek ostatných kanálov: ak sa dva podobajú, jeden je zlý.
+Vzory: `nori/examples/poster_svajci.py` (Naučíme sa), `nowmation/nature/poster_magpie.py` (nowMation). `poster_kit.py` je odteraz iba pre Quietly Legendary.

@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
-"""Poster thumbnails for the Swiss gold set (owner 2026-12-27: back to the strong look: red picture of the event, ONE huge cut-out subject with a
-white edge, giant words on torn gold paper; nowmation/poster_kit.py). Background: Merkers mine 1945 (NARA, public domain).
+"""Naučíme sa thumbnails for the Swiss gold set in the channel's OWN style (owner 2026-12-27: "každý kanál má mať iné náhľadovky"):
+nowmation/thumbstyles.py nori(): bright cyan->violet, Nori huge with a shocked face, a giant glowing object, black cartoon edge, slanted
+white + yellow words, red arrow. NAHLADOVKY.md has the rules.
 python3 examples/poster_svajci.py  -> videos/svajcizlato_sk/thumb.jpg, thumb_b.jpg, thumb_c.jpg and thumb.jpg of the three Shorts"""
 import math, os, sys
 import cairo
 from PIL import Image
 H0 = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path[:0] = [H0, os.path.join(H0, '..', 'nowmation')]; os.chdir(H0)
 import render as R, props as PROPS
-from poster_kit import red_bg, glow, sticker, words, save
+import thumbstyles as T
 PH = 'assets/photos/swiss/'; V = 'videos/'
 NORI = {'shirt': '#ffbe0b', 'hair': '#2b1a12'}; GUARD = {'shirt': '#1d3557', 'hair': '#6f4518', 'hat': 'cap', 'badge': True}
 
@@ -63,31 +64,15 @@ def pyramid(rows=(3, 2, 1), grey=(), text_at=None, text='1937', swiss=True):
     return out
 
 
-def bg(W, H, focus=(.5, .6), zoom=1.15): return red_bg(PH + 'merkers_0.jpg', W, H, focus, zoom)
-
-
 def main():
-    W, H = 1920, 1080
-    # A: ZLATO Z BERLÍNA?  huge gold stack + shocked Nori
-    im = glow(bg(W, H), W * .62, H * .62, W * .42); im = sticker(im, pyramid((3, 2, 1), text_at=1), W * .56, H * 1.0, h=H * .6)
-    im = sticker(im, mascot(NORI, 'wow', 'shrug', .62), W * .86, H * .99, h=H * .86); save(words(im, 'ZLATO', 'Z BERLÍNA?'), V + 'svajcizlato_sk/thumb.jpg', (1280, 720))
-    # B: FALOŠNÝ ROK  one giant bar stamped 1937
-    im = glow(bg(W, H, (.4, .5)), W * .66, H * .6, W * .45); im = sticker(im, gold(1, '1937'), W * .75, H * .86, w=W * .44)
-    save(words(im, 'FALOŠNÝ', 'ROK'), V + 'svajcizlato_sk/thumb_b.jpg', (1280, 720))
-    # C: VRÁTILI PÄTINU  one gold bar, four empty outlines
-    im = glow(bg(W, H, (.6, .5)), W * .66, H * .66, W * .4); im = sticker(im, pyramid((3, 2), grey=(0, 1, 2, 3), text_at=4, text=None, swiss=False), W * .72, H * .96, w=W * .5)
-    save(words(im, 'VRÁTILI', 'PÄTINU'), V + 'svajcizlato_sk/thumb_c.jpg', (1280, 720))
-    W, H = 1080, 1920
-    # Short 1: the guard and the shredder
-    im = glow(red_bg(PH + 'snb_0.jpg', W, H, (.5, .5), 1.2), W * .5, H * .58, W * .7)
-    im = sticker(im, layer(prop({'type': 'shredder', 'shred': 1.0, 'save': 1.0}, .5, .5, .5)), W * .7, H * .97, h=H * .36)
-    im = sticker(im, mascot(GUARD, 'wow', 'point', .7), W * .36, H * .99, h=H * .56); save(words(im, 'VYŠETROVALI', 'JEHO?'), V + 'svajcistraznik_sk/thumb.jpg')
-    # Short 2: KÚPIŠ TO ZLATO?
-    im = glow(bg(W, H, (.5, .55), 1.2), W * .5, H * .56, W * .7); im = sticker(im, pyramid((3, 2, 1), text_at=1), W * .5, H * .7, w=W * .9)
-    im = sticker(im, mascot(NORI, 'wow', 'think', .55), W * .5, H * 1.0, h=H * .34); save(words(im, 'KÚPIŠ', 'TO ZLATO?'), V + 'svajcivolba_sk/thumb.jpg')
-    # Short 3: IBA PÄTINA?
-    im = glow(bg(W, H, (.55, .5), 1.2), W * .5, H * .55, W * .7); im = sticker(im, pyramid((3, 2), grey=(0, 1, 2, 3), text_at=4, text=None, swiss=False), W * .5, H * .7, w=W * .9)
-    im = sticker(im, mascot(NORI, 'wow', 'shrug', .55), W * .5, H * 1.0, h=H * .3); save(words(im, 'IBA', 'PÄTINA?'), V + 'svajcicislo_sk/thumb.jpg')
+    N = lambda pose='shrug', keep=.62, expr='wow': mascot(NORI, expr, pose, keep)
+    L = V + 'svajcizlato_sk/'
+    T.nori(pyramid((3, 2, 1), text_at=1), N(), 'ZLATO', 'Z BERLÍNA?', L + 'thumb.jpg', arrow_to=(1920 * .24, 1080 * .55))
+    T.nori(gold(1, '1937'), N('point'), 'FALOŠNÝ', 'ROK', L + 'thumb_b.jpg', arrow_to=(1920 * .26, 1080 * .6), bg=((255, 120, 90), (110, 10, 60)))
+    T.nori(pyramid((3, 2), grey=(0, 1, 2, 3), text_at=4, text=None, swiss=False), N('nono'), 'VRÁTILI', 'PÄTINU', L + 'thumb_c.jpg', arrow_to=(1920 * .46, 1080 * .55), bg=((120, 255, 170), (10, 70, 110)))
+    T.nori(layer(prop({'type': 'shredder', 'shred': 1.0, 'save': 1.0}, .5, .5, .5)), mascot(GUARD, 'wow', 'point', .62), 'VYŠETROVALI', 'JEHO?', V + 'svajcistraznik_sk/thumb.jpg', tall=True, bg=((255, 120, 90), (110, 10, 60)))
+    T.nori(pyramid((3, 2, 1), text_at=1), N('think', .55), 'KÚPIŠ', 'TO ZLATO?', V + 'svajcivolba_sk/thumb.jpg', tall=True)
+    T.nori(pyramid((3, 2), grey=(0, 1, 2, 3), text_at=4, text=None, swiss=False), N('shrug', .55), 'IBA', 'PÄTINA?', V + 'svajcicislo_sk/thumb.jpg', tall=True, bg=((120, 255, 170), (10, 70, 110)))
 
 
 if __name__ == '__main__': main()
