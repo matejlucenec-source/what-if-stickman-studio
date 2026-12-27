@@ -46,11 +46,43 @@ Náhľadovka dlhého videa NIKDY nie je záber z videa s nápisom. Je to samosta
 | Naučíme sa (Nori) | `nori()` | ŽIARIVÉ kreslené: farebný prechod (tyrkys→fialová / koral→vínová / mint→petrolej), Nori obrovský s vydeseným výrazom, obrovská žiariaca vec s čiernym obrysom, šikmé písmo Montserrat Black biele + žlté, hrubá červená šípka |
 | nowMation | `night()` | NOČNÝ DETAIL: scéna v tmavomodrej noci, zviera extrémne zblízka s teplým oranžovým svetlom zozadu, elegantné krémové knižné písmo (Crimson Text), jedno slovo oranžové, silná vinetácia |
 | Príbehobox | `shadow()` / vlastný engine shadow | TIEŇOVÉ DIVADLO: žiariace jantárové plátno, obrovská čierna silueta, JEDEN červený detail, filmové pruhy, vysoké písmo Anton |
-| Simply Geographic | `atlas()` | MAPA: satelitný obraz, čierno-žlté pásy s písmom Anton, červený krúžok fixkou |
+| Simply Geographic | `atlas()` (kópia v `atlas-geography-studio/geo3d/thumbstyles.py`) | MAPA: satelitný obraz, čierno-žlté pásy s písmom Anton, červený krúžok fixkou |
 | Quietly Legendary | `ql/poster.py` | ČERVENÝ PLAGÁT: červená archívna fotka, vystrihnutá postava s bielym okrajom, písmo Abril, roztrhnutý zlatý papier |
-| 3D Versteht | build3d | SVETLÉ ŠTÚDIO: rozrezaná 3D vec, čierno-oranžové štítky |
+| 3D Versteht | `blueprint()` | TECHNICKÝ VÝKRES: 3D záber v tyrkysovo-oranžových farbách, modrý panel s mriežkou výkresu, biele písmo Archivo Black + kľúčové slovo na ORANŽOVOM ŠTÍTKU s výstražnými pruhmi, oranžová kótovacia šípka (vzor `build3d/episodes/thumb_lift.py`) |
 | Get New Infos | collage.py | PAPIEROVÁ KOLÁŽ: vystrihnuté fotky, páska, ručné písmo |
 
 Spoločné pre všetky: jedna vec zaberá aspoň polovicu výšky, 1–4 slová, ktoré neopakujú názov, nič v pravom dolnom rohu (16:9), na 9:16 slová len medzi 6 % a 72 %.
 Hotový obrázok vždy pozri zmenšený vedľa náhľadoviek ostatných kanálov: ak sa dva podobajú, jeden je zlý.
 Vzory: `nori/examples/poster_svajci.py` (Naučíme sa), `nowmation/nature/poster_magpie.py` (nowMation). `poster_kit.py` je odteraz iba pre Quietly Legendary.
+
+### Pravidlá vidIQ, ktoré platia pre KAŽDÚ náhľadovku každého kanála (majiteľ 27. 12. 2026: „ber pravidlá z vidIQ“)
+Zdroj: vidIQ štúdia 500 náhľadoviek (jún 2026) a vidIQ návody 2026. Pred odovzdaním prejdi všetky body:
+1. **1–3 slová** sú najlepšie, najviac 5. Viac ako 4 slová CTR väčšinou znižujú. Veľké hrubé bezpätkové písmo (výnimka: nowMation má knižné písmo, ale obrovské).
+2. **Test palca:** zmenši na 160 px šírky (tak to vidí mobil, kde je viac ako 70 % pozretí). Za menej ako 1 sekundu musí byť jasné: čo je to, aká je emócia, čo hovoria slová.
+3. **Jeden nápad**, jedna emócia, jedna hlavná vec. Najviac 1–2 ukazovatele (šípka, krúžok).
+4. **Tvár alebo silný kontrast**, najlepšie oboje (89 % úspešných). Tvár zaberá štvrtinu až tretinu obrazu a je mimo textu.
+   Prehnaný výraz má len 1 z 20 úspešných: výraz má byť jasný a čitateľný, nie grimasa.
+5. **3 farby:** 2 kontrastné + 1 základná. Kontrast textu a pozadia aspoň 4,5 : 1. YouTube je červeno-bielo-čierny, preto ako veľké plochy fungujú
+   lepšie oranžová, tyrkysová, žltá a fialová. Červená iba ako malý akcent (šípka, krúžok); výnimka je zámerne červený plagát Quietly Legendary.
+6. **Pravý dolný roh prázdny** (čas videa), dôležité veci nie úplne pri okraji (mobil môže orezať). Shorty: všetko dôležité v hornej 2/3 (thumbguard: 6–72 %).
+7. **1280 × 720, pod 2 MB.**
+8. **Test a porovnanie** v YouTube Studio: 3 varianty, každý mení len JEDNU vec (obraz, slová alebo farbu). Nechať bežať, kým YouTube vyhlási víťaza
+   (aspoň ~5 000 zobrazení na variant alebo 14 dní).
+9. **Kontrola po zverejnení:** vysoké CTR + rýchly odchod = náhľadovka sľúbila viac, ako video dáva. Treba ju opraviť, nie pridať ďalší klam.
+10. **Stály štýl kanála** (farby, písmo, rozloženie): podľa vidIQ až o 38 % viac klikov vďaka rozpoznateľnosti.
+
+### Ďalšie pravidlá pre viac pozretí (vidIQ, algoritmus YouTube 2026)
+- **CTR:** 2–4 % je priemer, 4–7 % je silné, nad 7 % je výborné. Porovnávaj s vlastným kanálom. Keď je CTR po 48 hodinách pod 3 %, vymeň náhľadovku alebo názov.
+  Najprv skús video s najnižším CTR za posledné 3 mesiace a vždy meň len jednu vec.
+- **Názov:** hlavná fráza v prvých 40 znakoch. Jeden úprimný sľub. Názov a náhľadovka sa dopĺňajú, nikdy sa neopakujú.
+- **Prvých 30 sekúnd:** tu odchádza najviac ľudí. Sľub z názvu potvrď do 30 s, úvod kratší ako 10 s, žiadne logo na začiatku, žiadne ticho.
+- **Udržanie:** pri videách s dĺžkou 5–15 min cieľ viac ako 40 % priemerne pozretej dĺžky, pri videách nad 15 min viac ako 30 %.
+  Na grafe hľadaj prepady (vystrihnúť alebo prepísať) a vrcholy (zopakovať v ďalšom videu).
+- **Otázka do komentárov okolo 60–70 % videa**, konkrétna (nie „dajte like“).
+- **Koncová obrazovka:** posledných 10–20 s, JEDNO odporúčané video, ktoré odpovedá na otázku, ktorú toto video otvorilo. Treba ho aj povedať nahlas.
+- **Playlisty:** poradie, kde každé video odpovedá na otázku predošlého, najsilnejšie video ide prvé.
+- **Shorty → dlhé video:** Short ukáže najsilnejší moment a cez „Súvisiace video“ odkáže na dlhé video. Pozretia Shortov sa na dlhé video samé neprenesú.
+- **Séria:** 2–3 opakujúce sa série s rovnakým štýlom náhľadoviek (ľudia sa vracajú).
+- **Pokračovania:** z videa, ktoré uspelo, urob pokračovanie alebo hlbšie vysvetlenie.
+- **Rytmus:** 1–2 silné videá týždenne sú lepšie ako denné videá so slabým udržaním. Neodbočovať od témy kanála (klik „Nemám záujem“ škodí).
+- **Medzi videami:** 1–2 príspevky týždenne v karte Komunita, rýchlo odpovedať na prvé komentáre, ankety na ďalšie témy.

@@ -168,3 +168,44 @@ def atlas(mapimg, l1, l2, out, ring=None, tall=False):
         w = f.getlength(t); x = W * .04 if not tall else (W - w) / 2; bb = f.getbbox(t); pad = size * .12
         d.rectangle([x - pad, y + bb[1] - pad, x + w + pad, y + bb[3] + pad], fill=(255, 214, 0) if i else (12, 12, 12)); d.text((x, y), t, font=f, fill=(12, 12, 12) if i else (255, 214, 0)); boxes.append((x, y + bb[1], x + w, y + bb[3])); y += (bb[3] - bb[1]) + pad * 3.2
     _check(W, H, boxes); return save(vignette(im, .25), out, None if tall else (1280, 720))
+
+
+ARCHIVO = F('ArchivoBlack-Regular.ttf')
+
+
+def blueprint(render, l1, plate, out, tall=False, dim=None, panel=True):
+    """3D Versteht: render = RGB 3D frame (the subject); teal/orange grade, a blueprint grid panel behind the words, white Archivo word +
+    the key word on an ORANGE LABEL PLATE with hazard stripes, an orange dimension arrow dim = (x, y0, y1, label) in fractions"""
+    W, H = (1080, 1920) if tall else (1920, 1080); im = render.convert('RGB').resize((W, H), Image.LANCZOS)
+    a = np.asarray(im).astype(np.float32) / 255; lum = a.mean(axis=2, keepdims=True); teal, orange = np.array([.05, .32, .38]), np.array([1.0, .62, .25])
+    g = a * .62 + (teal * (1 - lum) + orange * lum) * .38; g = np.clip((g - .5) * 1.22 + .5, 0, 1); im = Image.fromarray((g * 255).astype(np.uint8))
+    d = ImageDraw.Draw(im, 'RGBA')
+    if panel:
+        px1 = W * .47 if not tall else W; py1 = H if not tall else H * .33; m = Image.new('L', (W, H)); ImageDraw.Draw(m).rectangle([0, 0, px1, py1], fill=225)
+        im.paste((6, 44, 58), (0, 0), m.filter(ImageFilter.GaussianBlur(W / 40))); d = ImageDraw.Draw(im, 'RGBA'); st = W / 24
+        for k in range(int(max(W, H) / st) + 1):
+            c = (120, 220, 235, 70 if k % 4 else 120); d.line([(k * st, 0), (k * st, py1 - W / 60)], fill=c, width=1 if k % 4 else 2) if k * st < px1 - W / 60 else None
+            d.line([(0, k * st), (px1 - W / 60, k * st)], fill=c, width=1 if k % 4 else 2) if k * st < py1 - W / 60 else None
+    if dim:
+        x, y0, y1, lab = dim[0] * W, dim[1] * H, dim[2] * H, dim[3]; wd = int(W * .008); OR = (255, 128, 20)
+        for c, ww in (((10, 10, 10), wd + 8), (OR, wd)):
+            d.line([(x, y0), (x, y1)], fill=c, width=ww); d.line([(x - W * .03, y0), (x + W * .03, y0)], fill=c, width=ww)
+            hl = W * .045; d.polygon([(x, y1 - hl * .2), (x - hl * .55, y1 + hl), (x + hl * .55, y1 + hl)], fill=c) if ww == wd else d.polygon([(x, y1 - hl * .35), (x - hl * .7, y1 + hl * 1.1), (x + hl * .7, y1 + hl * 1.1)], fill=c)
+        if lab:
+            f = ImageFont.truetype(ARCHIVO, int(W * .045)); tw = f.getlength(lab); tx, ty = x + W * .025, (y0 + y1) / 2
+            d.rectangle([tx - 10, ty - W * .03, tx + tw + 10, ty + W * .03], fill=(10, 10, 10)); d.text((tx, ty), lab, font=f, fill=OR, anchor='lm'); _check(W, H, [(tx, ty - W * .03, tx + tw, ty + W * .03)])
+    # words: l1 white, then the orange plate
+    maxw = W * (.42 if not tall else .9); x0 = W * .04 if not tall else W * .05; size = int(H * (.2 if not tall else .085))
+    while size > 10 and ImageFont.truetype(ARCHIVO, size).getlength(l1) > maxw: size -= 2
+    f1 = ImageFont.truetype(ARCHIVO, size); y = H * (.12 if not tall else .07); bb = f1.getbbox(l1)
+    if tall: x0 = (W - f1.getlength(l1)) / 2
+    d.text((x0 + size * .05, y + size * .06), l1, font=f1, fill=(0, 0, 0, 200)); d.text((x0, y), l1, font=f1, fill=(255, 255, 255)); boxes = [(x0, y + bb[1], x0 + f1.getlength(l1), y + bb[3])]
+    y += bb[3] + size * .22; s2 = size
+    while s2 > 10 and ImageFont.truetype(ARCHIVO, s2).getlength(plate) + s2 * 1.1 > maxw: s2 -= 2
+    f2 = ImageFont.truetype(ARCHIVO, s2); b2 = f2.getbbox(plate); pw = f2.getlength(plate) + s2 * 1.0; ph = (b2[3] - b2[1]) + s2 * .4
+    px = x0 if not tall else (W - pw) / 2; plate_im = Image.new('RGBA', (int(pw), int(ph)), (255, 128, 20, 255)); dp = ImageDraw.Draw(plate_im); hz = s2 * .45
+    for k in range(-2, 6): dp.polygon([(k * hz * .7, ph), (k * hz * .7 + hz * .35, ph), (k * hz * .7 + hz * .35 + ph * .5, 0), (k * hz * .7 + ph * .5, 0)], fill=(14, 14, 14)) if k * hz * .7 < hz * 1.0 else None
+    dp.rectangle([0, 0, pw - 1, ph - 1], outline=(14, 14, 14), width=max(4, s2 // 14)); dp.text((s2 * .75, ph / 2), plate, font=f2, fill=(14, 14, 14), anchor='lm')
+    plate_im = plate_im.rotate(2.5, expand=True, resample=Image.BICUBIC); sh = Image.new('L', im.size); sh.paste(plate_im.split()[-1].point(lambda v: v * 6 // 10), (int(px + 12), int(y + 16)))
+    im.paste((0, 0, 0), (0, 0), sh.filter(ImageFilter.GaussianBlur(10))); im.paste(plate_im, (int(px), int(y)), plate_im); boxes.append((px, y, px + plate_im.width, y + plate_im.height))
+    _check(W, H, boxes); return save(vignette(im, .35), out, None if tall else (1280, 720))
