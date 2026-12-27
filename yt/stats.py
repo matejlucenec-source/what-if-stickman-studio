@@ -1,15 +1,31 @@
-"""Public numbers of the owner's own channels (views, likes, length, date). Prints only data that everybody can see on YouTube.
-Private analytics are never printed (public logs): only whether the token would allow them."""
-import json, os, re, subprocess, urllib.parse, urllib.request, urllib.error
-cid, sec = os.environ['YT_CLIENT_ID'], os.environ['YT_CLIENT_SECRET']
-def get(u, at): return json.load(urllib.request.urlopen(urllib.request.Request('https://www.googleapis.com/youtube/v3/' + u, headers={'Authorization': 'Bearer ' + at})))
+"""Public numbers of the owner's own channels (views, likes, length, date). Prints only data everybody can see on YouTube.
+Owner 2026-12-27: no YouTube account keys in the repo any more (the old encrypted refresh tokens were deleted).
+Access, in this order:
+  YT_API_KEY          GitHub secret: a plain Google API key with 'YouTube Data API v3' enabled. Reads PUBLIC data only, cannot touch any channel.
+  YT_REFRESH_TOKENS   GitHub secret (optional, for private analytics later): JSON {"<channel_id>": "<refresh token>"} made with READ-ONLY scopes
+                      (youtube.readonly + yt-analytics.readonly), plus YT_CLIENT_ID / YT_CLIENT_SECRET.
+Without either, it says so and stops (no error)."""
+import json, os, re, sys, urllib.parse, urllib.request, urllib.error
+KEY = os.environ.get('YT_API_KEY', '').strip(); RT = json.loads(os.environ.get('YT_REFRESH_TOKENS') or '{}')
+if not KEY and not RT: print('Bez prístupu: pridaj GitHub secret YT_API_KEY (len verejné čísla), pozri yt/README.md.'); sys.exit(0)
+
+
+def access(ch):
+    if KEY: return None
+    cid, sec = os.environ['YT_CLIENT_ID'], os.environ['YT_CLIENT_SECRET']; rt = RT[ch]; print('::add-mask::' + rt)
+    t = json.load(urllib.request.urlopen('https://oauth2.googleapis.com/token', urllib.parse.urlencode(dict(client_id=cid, client_secret=sec, refresh_token=rt, grant_type='refresh_token')).encode()))
+    print('::add-mask::' + t['access_token']); print('scopes:', ' '.join(s.split('/')[-1] for s in t.get('scope', '').split())); return t['access_token']
+
+
+def get(u, at):
+    url = 'https://www.googleapis.com/youtube/v3/' + u + (f'&key={KEY}' if KEY else '')
+    return json.load(urllib.request.urlopen(urllib.request.Request(url, headers={} if KEY else {'Authorization': 'Bearer ' + at})))
+
+
 for ch, name in json.load(open('yt/channels.json')).items():
     try:
-        rt = subprocess.run(['openssl', 'enc', '-d', '-aes-256-cbc', '-pbkdf2', '-pass', 'env:YT_CLIENT_SECRET', '-in', f'yt/tokens/{ch}.enc'], capture_output=True, check=True).stdout.decode().strip()
-        print('::add-mask::' + rt)
-        t = json.load(urllib.request.urlopen('https://oauth2.googleapis.com/token', urllib.parse.urlencode(dict(client_id=cid, client_secret=sec, refresh_token=rt, grant_type='refresh_token')).encode()))
-        at = t['access_token']; print('::add-mask::' + at)
-        print('##', name, '| scopes:', ' '.join(s.split('/')[-1] for s in t.get('scope', '').split()))
+        if not KEY and ch not in RT: print('##', name, 'bez prístupu'); continue
+        at = access(ch); print('##', name)
         c = get(f'channels?part=statistics,contentDetails&id={ch}', at)['items'][0]; print('CH', c['statistics'].get('viewCount'), 'views', c['statistics'].get('subscriberCount'), 'subs', c['statistics'].get('videoCount'), 'videos')
         ids, tok = [], ''
         while len(ids) < 200:
