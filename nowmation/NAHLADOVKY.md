@@ -27,3 +27,10 @@ Náhľadovka dlhého videa NIKDY nie je záber z videa s nápisom. Je to samosta
 - 2–4 slová, ktoré spolu s obrazom tvoria otázku (WHERE IS THE SEA? / IT'S LYING), nikdy nie názov videa
 - text nikdy nezakrýva hlavu, oči ani hlavnú vec a nikdy netečie von z obrazu; najviac tri hlavné prvky, výrazné farby, veľké oči
 - vzory: nature/thumb_gull.py, atlas-geography-studio/geo3d/thumb_med.py. Hotový obrázok vždy najprv pozri zmenšený na 320 px.
+
+## Majiteľ 27. 12. 2026: „zase si prestal robiť tie dobré náhľadovky“ – záväzný štýl pre VŠETKY kreslené kanály
+Vzor je Quietly Legendary „ONE MAN SAID NO“: **červený obraz udalosti v pozadí, JEDEN obrovský vystrihnutý predmet alebo postava s hrubým bielym okrajom,
+2–4 obrie slová, jedno na roztrhnutom zlatom papieri.** Nikdy plochý záber z miestnosti s malými vecami.
+- Nástroj: `nowmation/poster_kit.py` (red_bg, glow, sticker, words, save). Pri kreslených kanáloch je predmet vykreslená vrstva (Nori, vták, zlatá tehla) namiesto fotky.
+- Vzory: `nori/examples/poster_svajci.py` (Naučíme sa: fotka bane Merkers v pozadí, Nori + zlato), `nowmation/nature/poster_magpie.py` (nowMation: strom s hniezdom v pozadí, straka zblízka).
+- Postava len hlava a hruď, keď by ju chvost alebo nohy zmenšili. Predmet zaberá aspoň polovicu výšky. `save()` hneď spustí thumbguard.
