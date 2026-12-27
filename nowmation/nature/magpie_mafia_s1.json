@@ -16,7 +16,7 @@
  },
  "scenes": [
   {
-   "say": "This magpie just threw a cuckoo's egg out of her nest. That could cost her everything."
+   "say": "This magpie threw a cuckoo's egg out of her nest. That could cost her everything."
   },
   {
    "say": "In southern Spain, great spotted cuckoos lay their eggs in magpie nests."
@@ -25,7 +25,7 @@
    "say": "The cuckoo chick hatches first, and most magpie chicks starve."
   },
   {
-   "say": "So throwing the egg out sounds smart. Scientists tested it."
+   "say": "Throwing the egg out sounds smart. Scientists tested it."
   },
   {
    "say": "In twenty-nine nests, they took the cuckoo egg out. In twenty-eight, they left it in."
@@ -37,10 +37,10 @@
    "say": "With the egg taken out, sixteen. More than half."
   },
   {
-   "say": "And the main suspect was the cuckoo."
+   "say": "The main suspect: the cuckoo."
   },
   {
-   "say": "Scientists call it the mafia hypothesis. Why it's still debated is in the long video."
+   "say": "They call it the mafia hypothesis. Why it's debated is in the long video."
   }
  ]
 }

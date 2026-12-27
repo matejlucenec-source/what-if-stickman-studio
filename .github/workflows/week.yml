@@ -32,3 +32,6 @@ jobs:
             3d) W=build3d.yml; C+=(-f episode="$F" -f langs=de);;
           esac
           gh workflow run "$W" --ref main "${C[@]}" || { python3 week/week.py mark "$KEY" "$SLOT" "$F" fail; exit 1; }
+      - name: Stock (job summary only, nothing to Telegram)
+        if: always()
+        run: python3 week/week.py stock >> $GITHUB_STEP_SUMMARY || true

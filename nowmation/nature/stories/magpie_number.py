@@ -9,10 +9,10 @@ META = dict(slug='magpie_number', only='en', mood='wonder', hot={'cuckoo': '#ffd
 SCENES = [dict(say="One cuckoo egg turns three or four magpie chicks into fewer than one."),
           dict(say="In southern Spain, great spotted cuckoos lay their eggs in magpie nests."),
           dict(say="The cuckoo chick hatches first. It grows faster, and it begs louder."),
-          dict(say="It gets most of the food. And most magpie chicks starve in their first days.", hold=.25),
+          dict(say="It gets most of the food. Most magpie chicks starve in their first days.", hold=.25),
           dict(say="A normal nest raises three or four young. A nest with a cuckoo, on average, fewer than one.", hold=.3),
-          dict(say="So why don't magpies just throw the egg out? Some do. And then something strange happens to their nests."),
-          dict(say="What it is, is in the long video. And it sounds like a crime movie.", hold=.3)]
+          dict(say="So why don't magpies throw the egg out? Some do. Then something strange happens to their nests."),
+          dict(say="What it is, is in the long video. It sounds like a crime movie.", hold=.3)]
 SOUNDS = [('pop', 0, 'cuckoo'), ('hit', 0, 'fewer'), ('whoosh', 1, 'great'), ('pop', 2, 'hatches'), ('pop', 4, 'three'), ('hit', 4, 'fewer'), ('hit', 5, 'strange'), ('whoosh', 6, 'crime')]
 Q = {}
 

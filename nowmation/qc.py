@@ -33,7 +33,8 @@ def check(p):
         if not it.get('story') and not (s.get('items') or s.get('puppets') or s.get('red') or s.get('quake') or s.get('labels')): no(f'scéna {i} je prázdna')
         for f in {q.get('img') for q in s.get('items', [])}: use[f] = use.get(f, 0) + 1
     if not long_:
-        if not 40 <= tot <= 110: no(f'Short má {tot} slov (40–110)')
+        lim = {'en': 100, 'sk': 95, 'de': 95}.get(lang, 100)          # owner 2026-12-27: Shorts over ~45 s flop (week/gate.py)
+        if not 40 <= tot <= lim: no(f'Short má {tot} slov (40–{lim})')
         if not it.get('pair') and not it.get('trend'): no('Short nemá "pair" (svoje dlhé video)')
         if it.get('angle') not in ('shock', 'choice', 'number'): no('chýba "angle"')
         return bad

@@ -5,15 +5,15 @@ from nature import *
 from magpie_lib import *
 META = dict(slug='magpie_mafia_s1', only='en', mood='tension', hot={'magpie': '#ffd23c', 'egg': '#ffd23c', 'everything': '#ff5a4f', 'cuckoo': '#ffd23c', 'starve': '#ff5a4f', 'sixteen': '#ff5a4f', 'three': '#7ddb5a', 'half': '#ffd23c', 'mafia': '#ffd23c', 'suspect': '#ff5a4f'},
     post=dict(en=dict(title="She Threw the Cuckoo's Egg Out. Then This Happened", description="A magpie throws a great spotted cuckoo's egg out of her nest. In southern Spain, scientists tested what happens next, and more than half of those nests were destroyed. The full story is in the long video 'This Bird Pays Protection Money'.\n\nSoler et al., Evolution 1995. The single nest is a dramatisation; the 'mafia hypothesis' is still debated.", hashtags='#nature #birds #cuckoo #magpie #shorts', question='Would you have thrown the egg out?')))
-SCENES = [dict(say="This magpie just threw a cuckoo's egg out of her nest. That could cost her everything."),
+SCENES = [dict(say="This magpie threw a cuckoo's egg out of her nest. That could cost her everything."),
           dict(say="In southern Spain, great spotted cuckoos lay their eggs in magpie nests."),
           dict(say="The cuckoo chick hatches first, and most magpie chicks starve."),
-          dict(say="So throwing the egg out sounds smart. Scientists tested it."),
+          dict(say="Throwing the egg out sounds smart. Scientists tested it."),
           dict(say="In twenty-nine nests, they took the cuckoo egg out. In twenty-eight, they left it in."),
           dict(say="With the egg left in, three nests were destroyed."),
           dict(say="With the egg taken out, sixteen. More than half.", hold=.3),
-          dict(say="And the main suspect was the cuckoo."),
-          dict(say="Scientists call it the mafia hypothesis. Why it's still debated is in the long video.", hold=.3)]
+          dict(say="The main suspect: the cuckoo."),
+          dict(say="They call it the mafia hypothesis. Why it's debated is in the long video.", hold=.3)]
 SOUNDS = [('whoosh', 0, 'threw'), ('hit', 0, 'everything'), ('whoosh', 1, 'great'), ('pop', 2, 'hatches'), ('whoosh', 3, 'scientists'), ('pop', 5, 'three'), ('hit', 6, 'sixteen'), ('whoosh', 7, 'cuckoo'), ('hit', 8, 'mafia')]
 BX, BY = 40, -150
 Q = {}

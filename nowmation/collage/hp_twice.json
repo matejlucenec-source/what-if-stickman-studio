@@ -60,7 +60,7 @@
    "hold": 0.14
   },
   {
-   "say": "It was the zoo. Months later the boy came back, and the old shots didn't match.",
+   "say": "It was the zoo. Months later the boy came back, and the shots didn't match.",
    "bg": [
     "teal",
     "cream",
@@ -151,7 +151,7 @@
    "hold": 0.14
   },
   {
-   "say": "One book is one school year. But this show won't come back every year.",
+   "say": "One book is one school year. But this show won't come every year.",
    "bg": [
     "sky",
     "yellow",
@@ -297,7 +297,7 @@
    "hold": 0.14
   },
   {
-   "say": "Harry's worst enemy isn't a wizard. It hangs in your kitchen. And somebody in this cast is racing it even harder than he is.",
+   "say": "Harry's worst enemy isn't a wizard. It hangs in your kitchen. And somebody in this cast races it even harder.",
    "bg": [
     "ink",
     "yellow",

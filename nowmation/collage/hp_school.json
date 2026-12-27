@@ -58,7 +58,7 @@
    "hold": 0.14
   },
   {
-   "say": "The new Harry Potter has three hundred and thirty children. And English law doesn't care that you're a wizard.",
+   "say": "The new Harry Potter has three hundred and thirty children. English law doesn't care that you're a wizard.",
    "bg": [
     "red",
     "cream",
@@ -113,7 +113,7 @@
    "hold": 0.14
   },
   {
-   "say": "At their age, five hours of acting a day is the limit. And on school days, lessons come on top.",
+   "say": "At their age, five hours of acting a day is the limit. Lessons come on top.",
    "bg": [
     "yellow",
     "teal",
@@ -193,7 +193,7 @@
    "hold": 0.14
   },
   {
-   "say": "But the building papers never said Harry Potter. Only this: a significant new TV series, staying for eight to ten years.",
+   "say": "But the building papers never said Harry Potter. Only: a significant new TV series, for eight to ten years.",
    "bg": [
     "cream",
     "red",
@@ -233,7 +233,7 @@
    "hold": 0.14
   },
   {
-   "say": "So you're eleven, and you get the choice. Magic with homework for ten years, or a normal school with your friends?",
+   "say": "You're eleven. Your choice: magic with homework for ten years, or a normal school with friends?",
    "bg": [
     "sky",
     "red",

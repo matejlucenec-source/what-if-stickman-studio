@@ -7,7 +7,8 @@
     "nowmation/shadow/banik_stena.json",
     "nowmation/shadow/banik_striebro.json",
     "nowmation/shadow/banik_veza.json"
-   ]
+   ],
+   "title": "V bani zaklopala stena. Starý baník zakričal: Von!"
   }
  ],
  "gni": [
@@ -18,7 +19,8 @@
     "nowmation/collage/hp_twice.json",
     "nowmation/collage/hp_school.json",
     "nowmation/collage/hp_2038.json"
-   ]
+   ],
+   "title": "The New Harry Potter Has an Enemy Nobody Can Beat"
   },
   {
    "id": "million",
@@ -38,7 +40,8 @@
     "build3d/episodes/lift_oben.json",
     "build3d/episodes/lift_springen.json",
     "build3d/episodes/lift_seil.json"
-   ]
+   ],
+   "title": "Dein Aufzug fällt nach oben. Und kein Seil ist gerissen"
   }
  ],
  "nowmation": [
@@ -49,7 +52,8 @@
     "pred_kalendarom_1",
     "pred_kalendarom_2",
     "nowmation/nature/mole_hallway.json"
-   ]
+   ],
+   "title": "Why Gulls Dance on Grass (It's Not What You Think)"
   },
   {
    "id": "magpie_mafia",
@@ -58,7 +62,8 @@
     "nowmation/nature/magpie_mafia_s1.json",
     "nowmation/nature/magpie_choice.json",
     "nowmation/nature/magpie_number.json"
-   ]
+   ],
+   "title": "This Bird Pays Protection Money"
   }
  ],
  "naucime": [
@@ -69,7 +74,8 @@
     "xmasshort",
     "xmasban",
     "xmasspace"
-   ]
+   ],
+   "title": "Kto vymyslel Vianoce? Skutočný príbeh 25. decembra, stromčeka a Santu"
   },
   {
    "id": "svajcizlato",
@@ -78,7 +84,8 @@
     "svajcistraznik",
     "svajcivolba",
     "svajcicislo"
-   ]
+   ],
+   "title": "Švajčiarsko kúpilo zlato od Hitlera. Prečo?"
   }
  ]
 }

@@ -31,8 +31,11 @@ jobs:
       - name: Pick (plan + order + quality gate)
         run: |
           git fetch -q origin main && git reset -q --hard origin/main
-          if [ -n "$FILE" ]; then python3 qc.py "$FILE"; L=$(python3 -c "import json,sys;f=sys.argv[1];d=json.load(open(f));print(f.split('/')[0],f,'16x9' if d['kind']=='long' else '9x16',d['kind'],d['only'],d['slug'])" "$FILE")
-          else L=$(python3 studio_pick.py); fi
+          # owner 2026-12-27: week.yml is the only scheduler; without a file nothing is made. qc needs tesseract (thumbnail words) and pillow.
+          if [ -n "$FILE" ]; then
+            sudo apt-get update -qq && sudo apt-get install -y -qq tesseract-ocr >/dev/null && pip install -q pillow
+            python3 qc.py "$FILE"; L=$(python3 -c "import json,sys;f=sys.argv[1];d=json.load(open(f));print(f.split('/')[0],f,'16x9' if d['kind']=='long' else '9x16',d['kind'],d['only'],d['slug'])" "$FILE")
+          else L=""; fi
           echo "today: ${L:-nothing}"; read -r ENG F FMT KIND LG SLUG <<< "$L" || true
           for v in ENG F FMT KIND LG SLUG; do echo "$v=${!v}" >> $GITHUB_ENV; done
       - uses: actions/setup-python@v5
