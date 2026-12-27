@@ -25,11 +25,8 @@ def post(method, fields, files=()):
     sys.exit(f'telegram {method} failed')
 
 s = json.load(open(sys.argv[1], encoding='utf-8')); od = sys.argv[2]; chat = os.environ.get('TG_CHAT', '').strip()
-if not chat and not DRY:   # no chat id given: take it from the last message sent to the bot
-    up = json.load(urllib.request.urlopen(f'https://api.telegram.org/bot{TOKEN}/getUpdates', timeout=60)).get('result', [])
-    ids = [i for i in [(u.get('message') or u.get('my_chat_member') or {}).get('chat', {}).get('id') for u in up] if i]
-    if not ids: sys.exit('TELEGRAM_CHAT_ID missing: send any message to your bot first, then run again')
-    chat = str(ids[-1]); print('chat id found automatically')
+if not chat and not DRY:   # owner 2026-12-27: never guess the chat from the bot's last message (it could be a stranger)
+    sys.exit('TELEGRAM_CHAT_ID missing: set the GitHub secret TELEGRAM_CHAT_ID')
 def say(t): post('sendMessage', {'chat_id': chat, 'text': t, 'parse_mode': 'HTML', 'disable_web_page_preview': 'true'})
 try: dur = int(json.load(open(os.path.join(od, 'result.json')))['duration'])
 except Exception: dur = 0
