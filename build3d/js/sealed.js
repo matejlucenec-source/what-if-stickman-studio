@@ -34,6 +34,7 @@ const leaf = [-1, 1].map(s => { const g = new THREE.Group(); scene.add(g); add(2
   const hz = canvasTex(256, 32, (c, w, h) => { c.fillStyle = '#f3b713'; c.fillRect(0, 0, w, h); c.fillStyle = '#15171b'; for (let x = -32; x < w; x += 64) { c.beginPath(); c.moveTo(x, h); c.lineTo(x + 32, h); c.lineTo(x + 64, 0); c.lineTo(x + 32, 0); c.fill(); } });
   const q = new THREE.Mesh(new THREE.PlaneGeometry(2.7, 0.34), S('#fff', { map: hz })); q.position.set(0, 1.8, 0.21); g.add(q); g.userData.s = s; return g; });
 const seam = new THREE.Mesh(new THREE.BoxGeometry(0.07, 3.5, 0.06), new THREE.MeshBasicMaterial({ color: '#000', toneMapped: false })); seam.position.set(0, 1.78, -14.78); scene.add(seam);
+const rim = new THREE.PointLight('#ff7a1f', 0, 22, 1.1); rim.position.set(0, 2.2, -13.9); scene.add(rim);
 const sparkM = new THREE.InstancedMesh(new THREE.SphereGeometry(0.035, 6, 5), new THREE.MeshBasicMaterial({ color: new THREE.Color(5, 2.4, 0.6), toneMapped: false }), 140); sparkM.frustumCulled = false; scene.add(sparkM);
 // shelves with goods
 const goods = [[], []], PAL = ['#d7263d', '#f46036', '#ffd23f', '#2e86ab', '#1b998b', '#f7f7f2', '#7b2d8b', '#8cc152', '#e8a33d', '#c8553d', '#3d5a80', '#ee6c9e'];
@@ -89,7 +90,7 @@ const cam = new THREE.PerspectiveCamera(40, W / H, 0.1, 120), post = makePost(re
 post.tilt.forEach(p => { p.enabled = false; });
 const SH = EP.shots, simDay = d => { const a = EP.sim.days, k = Math.max(0, Math.min(a.length - 1e-6, d)); const i = Math.floor(k), u = k - i, c0 = i ? a[i - 1].co2 : 0.04; return lerp(c0, a[Math.min(i, a.length - 1)].co2, u); };
 function draw(t) {
-  const s = SH.find(x => t < x.t1) || SH.at(-1), lt = t - s.t0, D = s.t1 - s.t0, u = cl(lt / D), day_ = lerp(s.day0, s.day1, cl(lt / (D * (s.dayEnd || 1)))), U = s.lin ? u : ease(u);
+  const s = SH.find(x => t < x.t1) || SH.at(-1), lt = t - s.t0, D = s.t1 - s.t0, u = cl(lt / D), day_ = lerp(s.day0, s.day1, cl(lt / (D * (s.dayEnd || 1))) ** (s.pow || 1)), U = s.lin ? u : ease(u);
   const a = V(s.cam0[0]).lerp(V(s.cam1[0]), U), b = V(s.cam0[1]).lerp(V(s.cam1[1]), U); let shut = 1;
   if (s.mode === 'door') { shut = 0.35 + 0.65 * cl((lt - 0.05) / 0.85) ** 3; const k = lt - 1.0; if (k > 0) { const A = 0.16 * Math.exp(-k * 6); a.y += A * Math.sin(k * 60); a.x += A * 0.6 * Math.sin(k * 47); } }
   cam.position.copy(a); cam.lookAt(b); cam.fov = lerp(s.fov || 40, s.fov1 || s.fov || 40, U); cam.updateProjectionMatrix();
@@ -97,10 +98,11 @@ function draw(t) {
   hemi.intensity = 0.12 + 0.85 * Lg * flick; sun.intensity = 0.25 + 2.3 * Lg * flick; sun.color.set('#fff3df').lerp(new THREE.Color('#ff8a6a'), cl(gs * 0.8)); scene.environmentIntensity = 0.06 + 0.3 * Lg; panelM.color.setRGB(2.6 * Lg * flick + 0.1, 2.6 * Lg * flick + 0.1, 2.4 * Lg * flick + 0.1); fr.emissiveIntensity = 0.7 * Lg;
   roof.visible = !!s.roof; sun.castShadow = true; front.visible = !s.roof; hatchL.intensity = s.hatch ? 260 * ease((lt - s.hatch) / 0.8) : 0; slitM.color.setRGB(7, 6, 4.2).multiplyScalar(s.hatch ? 0.15 + 0.85 * ease((lt - s.hatch) / 0.6) : 0.15);
   scene.fog = gs > 0 ? new THREE.Fog(new THREE.Color('#4a120c').multiplyScalar(0.4 + Lg * 0.6), 8, 150 - 40 * gs) : null;
-  leaf.forEach(g => g.position.set(g.userData.s * (1.39 + 2.35 * (1 - shut)), 0, -14.95)); beamL.intensity = 160 * (1 - shut); const heat = s.mode === 'door' ? cl((lt - 1.1) / 1.6) : 1, glowS = s.mode === 'door' && lt > 1.1 ? 1 : 0.12; seam.material.color.setRGB(5.5 * glowS, 1.7 * glowS, 0.35 * glowS); seam.scale.y = Math.max(0.01, heat); seam.position.y = 1.78 * heat; seam.visible = shut >= 1;
+  leaf.forEach(g => g.position.set(g.userData.s * (1.39 + 2.35 * (1 - shut)), 0, -14.95)); beamL.intensity = 20 * (1 - shut); const heat = s.mode === 'door' ? cl((lt - 1.1) / 1.6) : 1, glowS = s.mode === 'door' && lt > 1.1 ? 1 : 0.12; seam.material.color.setRGB(5.5 * glowS, 1.7 * glowS, 0.35 * glowS); seam.scale.y = Math.max(0.01, heat); seam.position.y = 1.78 * heat; seam.visible = shut >= 1;
+  rim.intensity = s.rim || (s.mode === 'door' && lt > 1.1 ? 14 + 6 * Math.sin(t * 43) * Math.sin(t * 17) : 0); IM.body.visible = IM.head.visible = IM.hair.visible = IM.leg.visible = IM.shoe.visible = IM.arm.visible = IM.hand.visible = IM.eye.visible = !s.empty;
   { const on = s.mode === 'door' && lt > 1.1 && lt < 3.4, M = new THREE.Matrix4(); for (let i = 0; i < 140; i++) { const r = rng(i + 5), v = [r(), r(), r(), r()], ag = (lt * 1.9 + v[3]) % 1, y0 = 3.5 * heat; M.makeScale(on ? 1 - ag : 0, on ? 1 - ag : 0, on ? 1 - ag : 0); M.setPosition((v[0] - 0.5) * 3.4 * ag, y0 + 1.6 * v[1] * ag - 4 * ag * ag, -14.7 + v[2] * 2.6 * ag); sparkM.setMatrixAt(i, M); } sparkM.instanceMatrix.needsUpdate = true; }
   const sick = s.sick || 0, spd = (s.speed ?? 1) * (1 - 0.6 * sick); let up = 0;
-  for (const p of PP) { const isDown = p.down <= day_; if (!isDown) up++; const rate = (s.day1 - s.day0) / (D * (s.dayEnd || 1)); const tf = isDown ? (p.down <= s.day0 || rate <= 0 ? -9 : (p.down - s.day0) / rate) : 1e9;
+  for (const p of PP) { const isDown = p.down <= day_; if (!isDown) up++; const rate = s.day1 - s.day0; const tf = isDown ? (p.down <= s.day0 || rate <= 0 ? -9 : D * (s.dayEnd || 1) * ((p.down - s.day0) / rate) ** (1 / (s.pow || 1))) : 1e9;
     if (s.mode === 'door') { const c = ease((lt - 0.2 - p.r * 0.4) / 1.8), x = p.cx * (1.1 - 0.08 * c), z = p.cz + (1 - c) * 1.6 , bang = p.cz < -11.5 && lt > 1.4; pose(p, x, z, Math.PI + (p.r - 0.5) * 0.35, { step: c < 1 && c > 0 ? t * 9 + p.wob : 0, amp: c > 0 && c < 1 ? 0.8 : 0, arms: bang ? ease((lt - 1.4) / 0.3) : p.r > 0.72 ? ease((lt - 1.2) / 0.4) * 0.9 : 0, bang: t * 13 + p.wob }); continue; }
     if (p.i === s.hero) { pose(p, 0, 2.6, Math.PI * 0 + 0.1, { head: -1.4, sway: 0.03 * Math.sin(t * 1.7) }); continue; }
     const near = (x, z) => s.roof && Math.hypot(x - a.x, z - a.z) < (s.near ?? 2.4);
