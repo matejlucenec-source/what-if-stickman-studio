@@ -3,13 +3,7 @@ name: WEEK - the one calendar (Príbehobox, Get New Infos, 3D Versteht, nowMatio
 # that sends videos here. It starts ONE package; the package's workflow reports back and starts this one again for the next.
 on:
   schedule:
-    - cron: "23 0 * * *"
-    - cron: "23 2 * * *"
-    - cron: "23 4 * * *"
-    - cron: "23 6 * * *"
-    - cron: "23 9 * * *"
-    - cron: "23 13 * * *"
-    - cron: "23 17 * * *"
+    - cron: "23 * * * *"      # every hour (owner 2026-12-28: it must start by itself; GitHub skips night runs and starts others 3-4 h late). A run with nothing due ends in seconds; a package being made blocks the next one (week.py)
   workflow_dispatch:
 permissions: {contents: write, actions: write}
 concurrency: week
