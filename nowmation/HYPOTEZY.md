@@ -1,3 +1,16 @@
+# NAJPRV TOTO: témy, ktoré malým kanálom naozaj vybuchli (majiteľ 28. 12. 2026: „témy asi nič moc“)
+Čísla: thumbnailpeak.com (október 2026), outlierkit.com, taletok.io. Sú to údaje tretích strán. Nekopírovať názvy ani scenáre, len TYP otázky.
+| Typ otázky | Dôkaz | Náš kanál |
+|---|---|---|
+| Kto vyhrá? Dvaja súperi, slabší má nečakanú zbraň | 3 100 odberateľov, 2,4 mil. pozretí (psy proti dikobrazovi) | nowMation |
+| Čo znamená detail na veci, ktorú máš doma? | 5 300 odberateľov, 2,75 mil. (čísla na lepidle) | 3D Versteht |
+| Prežiješ X vo vnútri Y? | 3D Shorts, priemer 3,4 mil. | 3D Versteht, nový engine |
+| Deň po dni zavretý na jednom mieste | 50 tis. odberateľov, 2,8 mil. (30 dní v supermarkete) | nový engine, Get New Infos |
+| Prečo bol útok na X pasca? Jedna bitka, jeden trik | 8 100 odberateľov, 3,4 mil. | Príbehobox, Quietly Legendary |
+| Najhorší obchod / chyba na mape, jedno smiešne číslo | 2 700 odberateľov, 225 tis. (Aljaška za 2 centy) | Simply Geographic |
+Skúška pred každou témou: 1. Zaujíma otázka človeka, ktorý kanál nepozná? 2. Dá sa zobraziť jedným obrázkom, kde vidno obe strany alebo hrozbu? 3. Patrí do jedného z typov hore? Ak nie, zahodiť.
+Pokračovania slabnú: 2. diel áno, 4. diel už nie (Nobody Gets In: z miliónov pod 100 tis.). Radšej nové miesto s rovnakou otázkou.
+
 # Nápady na videá podľa prieskumu (24. 12. 2026) – povinné čítanie pred každým novým dlhým videom
 Čo naozaj funguje malým kanálom bez tváre (outlierkit.com, december 2026):
 - **Ifverse** (60 tis. odberateľov, 32 videí): „What If Your Reaction Time Was 10x Faster?“ 4,6 mil., „What If You Had 500 IQ?“ 1,4 mil., „What If One Second Felt Like Ten?“ 690 tis.
