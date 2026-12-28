@@ -1,0 +1,2211 @@
+{
+ "slug": "mor",
+ "kind": "long",
+ "only": "sk",
+ "date": "2027-01-04",
+ "mood": "tension",
+ "scenes": [
+  {
+   "say": "Pustil si dnu muža s pečaťou. A mor vošiel s ním.",
+   "set": "gateshut",
+   "cam": [
+    0.5,
+    0.55,
+    1.0,
+    1.3
+   ],
+   "puppets": [
+    {
+     "kind": "straz",
+     "x": 0.28,
+     "s": 0.44,
+     "face": 1,
+     "hold": "halberd",
+     "arm": [
+      0.5,
+      1.2
+     ]
+    },
+    {
+     "kind": "muz",
+     "x": 0.66,
+     "s": 0.4,
+     "face": -1,
+     "hold": "purse"
+    }
+   ],
+   "hold": 0.14,
+   "red": {
+    "kind": "bale",
+    "x": 0.72,
+    "y": 0.66,
+    "at": "@mor"
+   },
+   "sfx": [
+    [
+     "knock",
+     "@mor"
+    ]
+   ]
+  },
+  {
+   "say": "Ženu s dieťaťom si nechal vonku. A práve ona prežila.",
+   "set": "lazaret",
+   "cam": [
+    0.45,
+    0.55,
+    1.0,
+    1.2
+   ],
+   "puppets": [
+    {
+     "kind": "zena",
+     "x": 0.4,
+     "s": 0.4,
+     "face": 1,
+     "arm": [
+      0.6,
+      0.9
+     ]
+    },
+    {
+     "kind": "chlapec",
+     "x": 0.5,
+     "s": 0.24,
+     "face": 1
+    }
+   ],
+   "hold": 0.14,
+   "red": {
+    "kind": "heart",
+    "x": 0.62,
+    "y": 0.36,
+    "at": "@prežila"
+   }
+  },
+  {
+   "say": "Na konci zistíš, čo naozaj prenieslo mor cez bránu. A nebolo to nič z toho, čoho sa všetci báli.",
+   "set": "gateshut",
+   "cam": [
+    0.5,
+    0.5,
+    1.1,
+    1.0
+   ],
+   "puppets": [
+    {
+     "kind": "straz",
+     "x": 0.3,
+     "s": 0.44,
+     "face": 1,
+     "hold": "halberd",
+     "arm": [
+      0.5,
+      1.2
+     ]
+    }
+   ],
+   "hold": 0.14,
+   "red": {
+    "kind": "flea",
+    "x": 0.66,
+    "y": 0.36,
+    "at": "@nebolo"
+   }
+  },
+  {
+   "say": "Leto tisíc sedemsto trinásť. Si strážnik pri mestskej bráne.",
+   "set": "citygate",
+   "cam": [
+    0.4,
+    0.5,
+    1.25,
+    1.0
+   ],
+   "puppets": [
+    {
+     "kind": "straz",
+     "x": 0.3,
+     "s": 0.44,
+     "face": 1,
+     "hold": "halberd",
+     "arm": [
+      0.5,
+      1.2
+     ]
+    }
+   ],
+   "hold": 0.14,
+   "big": [
+    {
+     "t": "1713",
+     "at": "@tisíc",
+     "x": 0.5,
+     "y": 0.18
+    }
+   ]
+  },
+  {
+   "say": "Mor už je v Prahe aj vo Viedni. Ide sem po cestách.",
+   "set": "road",
+   "cam": [
+    0.5,
+    0.5,
+    1.0,
+    1.15
+   ],
+   "puppets": [
+    {
+     "kind": "muz",
+     "x": 0.25,
+     "s": 0.3,
+     "face": 1,
+     "dur": 4,
+     "from": 0.05
+    }
+   ],
+   "hold": 0.14,
+   "red": {
+    "kind": "rat",
+    "x": 0.62,
+    "y": 0.74,
+    "at": "@Ide"
+   }
+  },
+  {
+   "say": "Richtár ti dal jeden príkaz. Bez zdravotného listu nikto dnu.",
+   "set": "council",
+   "cam": [
+    0.5,
+    0.5,
+    1.0,
+    1.2
+   ],
+   "puppets": [
+    {
+     "kind": "richtar",
+     "x": 0.45,
+     "s": 0.5,
+     "face": 1,
+     "arm": [
+      0.4,
+      0.5
+     ],
+     "arm2": [
+      1.6,
+      0.2
+     ],
+     "arm_at": "@nikto"
+    }
+   ],
+   "hold": 0.14,
+   "red": {
+    "kind": "pass",
+    "x": 0.76,
+    "y": 0.4,
+    "at": "@zdravotného"
+   }
+  },
+  {
+   "say": "Je to papier s pečaťou. Potvrdzuje, že ideš z miesta, kde mor nie je.",
+   "set": "citygate",
+   "cam": [
+    0.6,
+    0.45,
+    1.1,
+    1.35
+   ],
+   "puppets": [
+    {
+     "kind": "straz",
+     "x": 0.3,
+     "s": 0.44,
+     "face": 1,
+     "hold": "halberd",
+     "arm": [
+      0.5,
+      1.2
+     ],
+     "arm2": [
+      1.3,
+      0.3
+     ],
+     "arm_at": "@papier"
+    }
+   ],
+   "hold": 0.14,
+   "red": {
+    "kind": "pass",
+    "x": 0.62,
+    "y": 0.4,
+    "at": "@pečaťou"
+   }
+  },
+  {
+   "say": "Listy od poslov nechytáš rukou. Držíš ich kliešťami nad dymom.",
+   "set": "gateshut",
+   "cam": [
+    0.6,
+    0.45,
+    1.0,
+    1.3
+   ],
+   "puppets": [
+    {
+     "kind": "straz",
+     "x": 0.32,
+     "s": 0.44,
+     "face": 1,
+     "hold": "halberd",
+     "arm": [
+      1.3,
+      0.4
+     ]
+    }
+   ],
+   "hold": 0.14,
+   "red": {
+    "kind": "tongs",
+    "x": 0.6,
+    "y": 0.45,
+    "at": "@kliešťami"
+   }
+  },
+  {
+   "say": "Lekári si myslia, že mor šíri zlý vzduch. Dym ho má vyčistiť.",
+   "set": "desk",
+   "cam": [
+    0.5,
+    0.5,
+    1.0,
+    1.15
+   ],
+   "puppets": [
+    {
+     "kind": "muz",
+     "x": 0.4,
+     "s": 0.5,
+     "face": 1,
+     "arm": [
+      0.4,
+      0.6
+     ],
+     "arm2": [
+      1.5,
+      0.3
+     ],
+     "arm_at": "@vzduch"
+    }
+   ],
+   "hold": 0.14,
+   "red": {
+    "kind": "candle",
+    "x": 0.7,
+    "y": 0.6,
+    "at": "@Dym"
+   }
+  },
+  {
+   "say": "Ráno stojí pred bránou rad. Sedliaci, kupci, žobráci.",
+   "set": "citygate",
+   "cam": [
+    0.5,
+    0.55,
+    1.0,
+    1.1
+   ],
+   "puppets": [
+    {
+     "kind": "straz",
+     "x": 0.2,
+     "s": 0.44,
+     "face": 1,
+     "hold": "halberd",
+     "arm": [
+      0.5,
+      1.2
+     ]
+    },
+    {
+     "kind": "muz",
+     "x": 0.58,
+     "s": 0.36,
+     "face": -1,
+     "from": 0.9
+    },
+    {
+     "kind": "zena",
+     "x": 0.7,
+     "s": 0.36,
+     "face": -1,
+     "at": "@kupci"
+    },
+    {
+     "kind": "muz",
+     "x": 0.84,
+     "s": 0.36,
+     "face": -1,
+     "at": "@žobráci",
+     "hold": "cane"
+    }
+   ],
+   "hold": 0.14
+  },
+  {
+   "say": "Prvá príde žena s malým synom. Nemá žiadny papier.",
+   "set": "citygate",
+   "cam": [
+    0.55,
+    0.55,
+    1.0,
+    1.25
+   ],
+   "puppets": [
+    {
+     "kind": "straz",
+     "x": 0.28,
+     "s": 0.44,
+     "face": 1,
+     "hold": "halberd",
+     "arm": [
+      0.5,
+      1.2
+     ]
+    },
+    {
+     "kind": "zena",
+     "x": 0.62,
+     "s": 0.4,
+     "face": -1,
+     "dur": 2,
+     "from": 0.9
+    },
+    {
+     "kind": "chlapec",
+     "x": 0.72,
+     "s": 0.24,
+     "face": -1,
+     "dur": 2,
+     "from": 1.0
+    }
+   ],
+   "hold": 0.14,
+   "big": [
+    {
+     "t": "DEŇ 1",
+     "at": 0,
+     "x": 0.5,
+     "y": 0.17
+    }
+   ]
+  },
+  {
+   "say": "Prosí ťa. Tvrdí, že je zdravá. Nemá ako to dokázať.",
+   "set": "citygate",
+   "cam": [
+    0.5,
+    0.6,
+    1.2,
+    1.45
+   ],
+   "puppets": [
+    {
+     "kind": "straz",
+     "x": 0.34,
+     "s": 0.44,
+     "face": 1,
+     "hold": "halberd",
+     "arm": [
+      0.5,
+      1.2
+     ]
+    },
+    {
+     "kind": "zena",
+     "x": 0.6,
+     "s": 0.4,
+     "face": -1,
+     "arm": [
+      0.4,
+      0.5
+     ],
+     "arm2": [
+      1.4,
+      0.6
+     ],
+     "arm_at": "@Prosí"
+    }
+   ],
+   "hold": 0.14
+  },
+  {
+   "say": "Pozrieš hore na hradby. Richtár pokrúti hlavou.",
+   "set": "citygate",
+   "cam": [
+    0.5,
+    0.3,
+    1.0,
+    1.25
+   ],
+   "puppets": [
+    {
+     "kind": "richtar",
+     "x": 0.5,
+     "s": 0.2,
+     "face": 1,
+     "y": 0.42
+    }
+   ],
+   "hold": 0.14
+  },
+  {
+   "say": "Zavrieš bránu. Žena si sadne pred ňu a plače.",
+   "set": "gateshut",
+   "cam": [
+    0.5,
+    0.55,
+    1.0,
+    1.3
+   ],
+   "puppets": [
+    {
+     "kind": "straz",
+     "x": 0.28,
+     "s": 0.44,
+     "face": 1,
+     "hold": "halberd",
+     "arm": [
+      0.5,
+      1.2
+     ]
+    },
+    {
+     "kind": "zena",
+     "x": 0.56,
+     "s": 0.34,
+     "face": -1,
+     "arm": [
+      1.6,
+      0.4
+     ],
+     "lean": 0.2
+    },
+    {
+     "kind": "chlapec",
+     "x": 0.64,
+     "s": 0.2,
+     "face": -1
+    }
+   ],
+   "hold": 0.14,
+   "sfx": [
+    [
+     "knock",
+     "@Zavrieš"
+    ]
+   ]
+  },
+  {
+   "say": "Na obed príde kupec. Má voz plný balíkov súkna.",
+   "set": "road",
+   "cam": [
+    0.5,
+    0.55,
+    1.0,
+    1.2
+   ],
+   "puppets": [
+    {
+     "kind": "muz",
+     "x": 0.3,
+     "s": 0.34,
+     "face": 1,
+     "hold": "purse",
+     "dur": 3,
+     "from": 0.1
+    }
+   ],
+   "hold": 0.14,
+   "red": {
+    "kind": "bale",
+    "x": 0.58,
+    "y": 0.68,
+    "at": "@súkna"
+   }
+  },
+  {
+   "say": "Jeho papier má veľkú pečať. Všetko sedí.",
+   "set": "citygate",
+   "cam": [
+    0.6,
+    0.45,
+    1.1,
+    1.4
+   ],
+   "puppets": [
+    {
+     "kind": "straz",
+     "x": 0.3,
+     "s": 0.44,
+     "face": 1,
+     "hold": "halberd",
+     "arm": [
+      0.5,
+      1.2
+     ]
+    },
+    {
+     "kind": "muz",
+     "x": 0.62,
+     "s": 0.4,
+     "face": -1,
+     "hold": "purse"
+    }
+   ],
+   "hold": 0.14,
+   "red": {
+    "kind": "pass",
+    "x": 0.74,
+    "y": 0.38,
+    "at": "@pečať"
+   }
+  },
+  {
+   "say": "Súkno je drahé a mesto ho potrebuje. Otvoríš bránu a pustíš ho dnu.",
+   "set": "citygate",
+   "cam": [
+    0.5,
+    0.55,
+    1.0,
+    1.15
+   ],
+   "puppets": [
+    {
+     "kind": "straz",
+     "x": 0.24,
+     "s": 0.44,
+     "face": 1,
+     "hold": "halberd",
+     "arm": [
+      0.5,
+      1.2
+     ]
+    },
+    {
+     "kind": "muz",
+     "x": 0.5,
+     "s": 0.36,
+     "face": 1,
+     "dur": 3,
+     "at": "@pustíš",
+     "from": 0.75
+    }
+   ],
+   "hold": 0.14,
+   "red": {
+    "kind": "bale",
+    "x": 0.5,
+    "y": 0.7,
+    "at": "@Súkno"
+   }
+  },
+  {
+   "say": "Žena sedí pred bránou a všetko vidí. Nepovie nič.",
+   "set": "gateshut",
+   "cam": [
+    0.56,
+    0.6,
+    1.25,
+    1.45
+   ],
+   "puppets": [
+    {
+     "kind": "zena",
+     "x": 0.56,
+     "s": 0.4,
+     "face": -1,
+     "lean": 0.2
+    },
+    {
+     "kind": "chlapec",
+     "x": 0.64,
+     "s": 0.22,
+     "face": -1
+    }
+   ],
+   "hold": 0.14
+  },
+  {
+   "say": "Richtár pošle ženu so synom do lazaretu za hradbami.",
+   "set": "lazaret",
+   "cam": [
+    0.5,
+    0.55,
+    1.0,
+    1.15
+   ],
+   "puppets": [
+    {
+     "kind": "zena",
+     "x": 0.3,
+     "s": 0.38,
+     "face": 1,
+     "dur": 3,
+     "from": 0.1
+    },
+    {
+     "kind": "chlapec",
+     "x": 0.38,
+     "s": 0.22,
+     "face": 1,
+     "dur": 3,
+     "from": 0.18
+    }
+   ],
+   "hold": 0.14,
+   "big": [
+    {
+     "t": "DEŇ 3",
+     "at": 0,
+     "x": 0.5,
+     "y": 0.17
+    }
+   ]
+  },
+  {
+   "say": "Lazaret je pár drevených búd. Kto tam ide, čaká štyridsať dní.",
+   "set": "lazaret",
+   "cam": [
+    0.55,
+    0.6,
+    1.0,
+    1.3
+   ],
+   "puppets": [
+    {
+     "kind": "zena",
+     "x": 0.5,
+     "s": 0.38,
+     "face": 1
+    }
+   ],
+   "hold": 0.14,
+   "big": [
+    {
+     "t": "40",
+     "at": "@štyridsať",
+     "x": 0.5,
+     "y": 0.22
+    }
+   ]
+  },
+  {
+   "say": "Kto prežije štyridsať dní, smie ísť dnu. Kto nie, toho tam pochovajú.",
+   "set": "lazaret",
+   "cam": [
+    0.3,
+    0.55,
+    1.15,
+    1.35
+   ],
+   "puppets": [
+    {
+     "kind": "chlapec",
+     "x": 0.4,
+     "s": 0.26,
+     "face": -1
+    }
+   ],
+   "hold": 0.14,
+   "red": {
+    "kind": "candle",
+    "x": 0.7,
+    "y": 0.55,
+    "at": "@pochovajú"
+   }
+  },
+  {
+   "say": "V meste sú zatiaľ všetci zdraví. Richtár ťa pred radou pochváli.",
+   "set": "council",
+   "cam": [
+    0.5,
+    0.5,
+    1.0,
+    1.15
+   ],
+   "puppets": [
+    {
+     "kind": "richtar",
+     "x": 0.42,
+     "s": 0.5,
+     "face": 1,
+     "arm": [
+      0.4,
+      0.5
+     ],
+     "arm2": [
+      1.2,
+      0.8
+     ],
+     "arm_at": "@pochváli"
+    },
+    {
+     "kind": "straz",
+     "x": 0.72,
+     "s": 0.42,
+     "face": -1,
+     "hold": "halberd",
+     "arm": [
+      0.5,
+      1.2
+     ]
+    }
+   ],
+   "hold": 0.14
+  },
+  {
+   "say": "Vyzerá to, že brána funguje.",
+   "set": "citygate",
+   "cam": [
+    0.5,
+    0.5,
+    1.1,
+    1.0
+   ],
+   "puppets": [
+    {
+     "kind": "straz",
+     "x": 0.3,
+     "s": 0.44,
+     "face": 1,
+     "hold": "halberd",
+     "arm": [
+      0.5,
+      1.2
+     ],
+     "lean": -0.05
+    }
+   ],
+   "hold": 0.14
+  },
+  {
+   "say": "Piaty deň. Kupec je zdravý. Ale v jeho dome ochorie sluha.",
+   "set": "room",
+   "cam": [
+    0.5,
+    0.55,
+    1.0,
+    1.2
+   ],
+   "puppets": [
+    {
+     "kind": "muz",
+     "x": 0.42,
+     "s": 0.42,
+     "face": 1,
+     "lean": 0.25,
+     "arm": [
+      0.2,
+      0.3
+     ]
+    }
+   ],
+   "hold": 0.14,
+   "red": {
+    "kind": "candle",
+    "x": 0.7,
+    "y": 0.6,
+    "at": "@ochorie"
+   },
+   "big": [
+    {
+     "t": "DEŇ 5",
+     "at": 0,
+     "x": 0.5,
+     "y": 0.17
+    }
+   ]
+  },
+  {
+   "say": "Ten, čo vybaľoval súkno. Má horúčku a na krku mu navrú hrče.",
+   "set": "room",
+   "cam": [
+    0.55,
+    0.5,
+    1.2,
+    1.4
+   ],
+   "puppets": [
+    {
+     "kind": "muz",
+     "x": 0.42,
+     "s": 0.44,
+     "face": 1,
+     "lean": 0.35,
+     "arm": [
+      0.6,
+      1.6
+     ]
+    }
+   ],
+   "hold": 0.14,
+   "red": {
+    "kind": "bale",
+    "x": 0.7,
+    "y": 0.7,
+    "at": "@súkno"
+   }
+  },
+  {
+   "say": "O dva dni je mŕtvy. Potom ochorie kupcova žena.",
+   "set": "church",
+   "cam": [
+    0.5,
+    0.5,
+    1.0,
+    1.15
+   ],
+   "puppets": [
+    {
+     "kind": "zena",
+     "x": 0.6,
+     "s": 0.4,
+     "face": -1,
+     "lean": 0.2
+    }
+   ],
+   "hold": 0.14,
+   "red": {
+    "kind": "candle",
+    "x": 0.4,
+    "y": 0.6,
+    "at": "@mŕtvy"
+   },
+   "sfx": [
+    [
+     "ding",
+     "@mŕtvy"
+    ]
+   ]
+  },
+  {
+   "say": "Richtár zvolá radu. A rada sa dohodne, že bude mlčať.",
+   "set": "council",
+   "cam": [
+    0.5,
+    0.5,
+    1.15,
+    1.0
+   ],
+   "puppets": [
+    {
+     "kind": "richtar",
+     "x": 0.46,
+     "s": 0.52,
+     "face": 1,
+     "arm": [
+      0.3,
+      0.5
+     ],
+     "arm2": [
+      0.1,
+      0.2
+     ],
+     "arm_at": "@mlčať"
+    }
+   ],
+   "hold": 0.14
+  },
+  {
+   "say": "Keď sa to rozkríkne, nikto nepríde. Mesto bez obchodu nemá z čoho žiť.",
+   "set": "square",
+   "cam": [
+    0.5,
+    0.5,
+    1.0,
+    1.1
+   ],
+   "puppets": [
+    {
+     "kind": "richtar",
+     "x": 0.3,
+     "s": 0.34,
+     "face": 1,
+     "arm": [
+      1.4,
+      0.4
+     ]
+    }
+   ],
+   "hold": 0.14,
+   "red": {
+    "kind": "purse",
+    "x": 0.64,
+    "y": 0.42,
+    "at": "@obchodu"
+   }
+  },
+  {
+   "say": "Presne toto sa v tom roku stalo v Bratislave. Rada mor tajila, až kým naň nezomrel mestský lekár.",
+   "set": "townnight",
+   "cam": [
+    0.5,
+    0.45,
+    1.0,
+    1.2
+   ],
+   "puppets": [
+    {
+     "kind": "muz",
+     "x": 0.4,
+     "s": 0.3,
+     "face": 1,
+     "lean": 0.3
+    }
+   ],
+   "hold": 0.14,
+   "big": [
+    {
+     "t": "BRATISLAVA",
+     "at": "@Bratislave",
+     "x": 0.5,
+     "y": 0.18
+    }
+   ]
+  },
+  {
+   "say": "Desiaty deň. Už o tom vie každý.",
+   "set": "townnight",
+   "cam": [
+    0.5,
+    0.5,
+    1.0,
+    1.1
+   ],
+   "puppets": [
+    {
+     "kind": "zena",
+     "x": 0.3,
+     "s": 0.3,
+     "face": 1,
+     "at": "@deň"
+    },
+    {
+     "kind": "muz",
+     "x": 0.5,
+     "s": 0.3,
+     "face": -1,
+     "at": "@vie"
+    },
+    {
+     "kind": "muz",
+     "x": 0.7,
+     "s": 0.3,
+     "face": 1,
+     "at": "@každý"
+    }
+   ],
+   "hold": 0.14,
+   "big": [
+    {
+     "t": "DEŇ 10",
+     "at": 0,
+     "x": 0.5,
+     "y": 0.17
+    }
+   ]
+  },
+  {
+   "say": "Ľudia sa ženú k bráne. Chcú von, k rodinám na dedinách.",
+   "set": "gateshut",
+   "cam": [
+    0.5,
+    0.55,
+    1.0,
+    1.2
+   ],
+   "puppets": [
+    {
+     "kind": "straz",
+     "x": 0.5,
+     "s": 0.42,
+     "face": -1,
+     "hold": "halberd",
+     "arm": [
+      0.5,
+      1.2
+     ]
+    },
+    {
+     "kind": "muz",
+     "x": 0.2,
+     "s": 0.36,
+     "face": 1,
+     "from": -0.1
+    },
+    {
+     "kind": "zena",
+     "x": 0.3,
+     "s": 0.36,
+     "face": 1,
+     "from": -0.05
+    },
+    {
+     "kind": "muz",
+     "x": 0.78,
+     "s": 0.36,
+     "face": -1,
+     "from": 1.1
+    }
+   ],
+   "hold": 0.14
+  },
+  {
+   "say": "Richtár kričí z hradieb: Brána ostane zavretá. Nikto von.",
+   "set": "gateshut",
+   "cam": [
+    0.5,
+    0.3,
+    1.0,
+    1.25
+   ],
+   "puppets": [
+    {
+     "kind": "richtar",
+     "x": 0.5,
+     "s": 0.2,
+     "face": 1,
+     "y": 0.42,
+     "arm": [
+      0.4,
+      0.5
+     ],
+     "arm2": [
+      2.4,
+      0.2
+     ],
+     "arm_at": "@kričí"
+    }
+   ],
+   "hold": 0.14,
+   "sfx": [
+    [
+     "knock",
+     "@zavretá"
+    ]
+   ]
+  },
+  {
+   "say": "Kľúč máš ty. Za tebou mesto s morom. Pred tebou dediny, kam by ho ľudia odniesli.",
+   "set": "gateshut",
+   "cam": [
+    0.5,
+    0.6,
+    1.2,
+    1.5
+   ],
+   "puppets": [
+    {
+     "kind": "straz",
+     "x": 0.5,
+     "s": 0.46,
+     "face": 1,
+     "hold": "halberd",
+     "arm": [
+      0.5,
+      1.2
+     ],
+     "arm2": [
+      1.2,
+      0.4
+     ],
+     "arm_at": "@Kľúč"
+    }
+   ],
+   "hold": 0.14,
+   "red": {
+    "kind": "key",
+    "x": 0.68,
+    "y": 0.5,
+    "at": "@Kľúč"
+   }
+  },
+  {
+   "say": "Otvoríš bránu? Alebo ich zamkneš dnu a seba s nimi?",
+   "set": "gateshut",
+   "cam": [
+    0.5,
+    0.55,
+    1.4,
+    1.1
+   ],
+   "puppets": [
+    {
+     "kind": "straz",
+     "x": 0.5,
+     "s": 0.5,
+     "face": -1,
+     "hold": "halberd",
+     "arm": [
+      0.5,
+      1.2
+     ]
+    }
+   ],
+   "hold": 0.14,
+   "big": [
+    {
+     "t": "?",
+     "at": "@Otvoríš",
+     "x": 0.5,
+     "y": 0.2
+    }
+   ]
+  },
+  {
+   "say": "Zapamätaj si, čo si odpovedal. O chvíľu to uvidíš inak.",
+   "set": "citygate",
+   "cam": [
+    0.5,
+    0.5,
+    1.0,
+    1.2
+   ],
+   "puppets": [
+    {
+     "kind": "straz",
+     "x": 0.32,
+     "s": 0.44,
+     "face": 1,
+     "hold": "halberd",
+     "arm": [
+      0.5,
+      1.2
+     ],
+     "lean": 0.05
+    }
+   ],
+   "hold": 0.14,
+   "sfx": [
+    [
+     "knock",
+     "@inak"
+    ]
+   ]
+  },
+  {
+   "say": "Štyridsiaty deň. Z lazaretu prichádza žena so synom. Obaja sú zdraví.",
+   "set": "citygate",
+   "cam": [
+    0.5,
+    0.55,
+    1.0,
+    1.2
+   ],
+   "puppets": [
+    {
+     "kind": "straz",
+     "x": 0.24,
+     "s": 0.44,
+     "face": 1,
+     "hold": "halberd",
+     "arm": [
+      0.5,
+      1.2
+     ]
+    },
+    {
+     "kind": "zena",
+     "x": 0.56,
+     "s": 0.4,
+     "face": -1,
+     "dur": 3,
+     "from": 0.85
+    },
+    {
+     "kind": "chlapec",
+     "x": 0.66,
+     "s": 0.24,
+     "face": -1,
+     "dur": 3,
+     "from": 0.95
+    }
+   ],
+   "hold": 0.14,
+   "red": {
+    "kind": "heart",
+    "x": 0.74,
+    "y": 0.34,
+    "at": "@zdraví"
+   },
+   "big": [
+    {
+     "t": "DEŇ 40",
+     "at": 0,
+     "x": 0.5,
+     "y": 0.17
+    }
+   ]
+  },
+  {
+   "say": "Tá, ktorej si neveril, bola zdravá. Muž s pečaťou priniesol smrť.",
+   "set": "citygate",
+   "cam": [
+    0.5,
+    0.5,
+    1.2,
+    1.4
+   ],
+   "puppets": [
+    {
+     "kind": "straz",
+     "x": 0.3,
+     "s": 0.44,
+     "face": 1,
+     "hold": "halberd",
+     "arm": [
+      0.5,
+      1.2
+     ]
+    },
+    {
+     "kind": "zena",
+     "x": 0.6,
+     "s": 0.4,
+     "face": -1
+    }
+   ],
+   "hold": 0.14,
+   "red": {
+    "kind": "pass",
+    "x": 0.76,
+    "y": 0.36,
+    "at": "@pečaťou"
+   },
+   "sfx": [
+    [
+     "knock",
+     "@smrť"
+    ]
+   ]
+  },
+  {
+   "say": "V uliciach okolo kupcovho domu pochovali štyridsať ľudí. Ale do dedín sa mor nedostal. Brána ho zavrela s nami.",
+   "set": "townnight",
+   "cam": [
+    0.5,
+    0.5,
+    1.0,
+    1.2
+   ],
+   "puppets": [
+    {
+     "kind": "muz",
+     "x": 0.36,
+     "s": 0.3,
+     "face": 1,
+     "lean": 0.3
+    },
+    {
+     "kind": "zena",
+     "x": 0.56,
+     "s": 0.3,
+     "face": -1,
+     "lean": 0.2
+    }
+   ],
+   "hold": 0.14,
+   "red": {
+    "kind": "candle",
+    "x": 0.74,
+    "y": 0.6,
+    "at": "@pochovali"
+   }
+  },
+  {
+   "say": "Ale ako? Kupec predsa nebol chorý. Bolo choré jeho súkno?",
+   "set": "road",
+   "cam": [
+    0.5,
+    0.55,
+    1.0,
+    1.25
+   ],
+   "puppets": [
+    {
+     "kind": "muz",
+     "x": 0.3,
+     "s": 0.34,
+     "face": 1,
+     "hold": "purse"
+    }
+   ],
+   "hold": 0.14,
+   "red": {
+    "kind": "bale",
+    "x": 0.6,
+    "y": 0.68,
+    "at": "@súkno"
+   }
+  },
+  {
+   "say": "V tom roku to nevedel nikto. Ani lekár, ani richtár.",
+   "set": "desk",
+   "cam": [
+    0.5,
+    0.5,
+    1.0,
+    1.12
+   ],
+   "puppets": [
+    {
+     "kind": "muz",
+     "x": 0.36,
+     "s": 0.48,
+     "face": 1,
+     "lean": 0.15
+    },
+    {
+     "kind": "richtar",
+     "x": 0.66,
+     "s": 0.5,
+     "face": -1
+    }
+   ],
+   "hold": 0.14
+  },
+  {
+   "say": "Čo mor spôsobuje, zistili až o skoro dvesto rokov. Je to baktéria.",
+   "set": "desk",
+   "cam": [
+    0.6,
+    0.5,
+    1.1,
+    1.35
+   ],
+   "puppets": [
+    {
+     "kind": "muz",
+     "x": 0.34,
+     "s": 0.48,
+     "face": 1,
+     "arm": [
+      1.3,
+      0.4
+     ]
+    }
+   ],
+   "hold": 0.14,
+   "red": {
+    "kind": "candle",
+    "x": 0.7,
+    "y": 0.6,
+    "at": "@baktéria"
+   },
+   "big": [
+    {
+     "t": "1894",
+     "at": "@dvesto",
+     "x": 0.5,
+     "y": 0.18
+    }
+   ]
+  },
+  {
+   "say": "Do tela sa najčastejšie dostane, keď ťa pohryzie blcha.",
+   "set": "room",
+   "cam": [
+    0.6,
+    0.4,
+    1.0,
+    1.3
+   ],
+   "puppets": [
+    {
+     "kind": "muz",
+     "x": 0.3,
+     "s": 0.42,
+     "face": 1,
+     "arm": [
+      1.0,
+      1.2
+     ]
+    }
+   ],
+   "hold": 0.14,
+   "red": {
+    "kind": "flea",
+    "x": 0.62,
+    "y": 0.38,
+    "at": "@blcha"
+   },
+   "sfx": [
+    [
+     "pop",
+     "@blcha"
+    ]
+   ]
+  },
+  {
+   "say": "A blchy sa vedia skryť v súkne, v perí aj v šatách.",
+   "set": "road",
+   "cam": [
+    0.6,
+    0.6,
+    1.1,
+    1.4
+   ],
+   "puppets": [],
+   "hold": 0.14,
+   "red": {
+    "kind": "bale",
+    "x": 0.6,
+    "y": 0.66,
+    "at": "@súkne"
+   }
+  },
+  {
+   "say": "Ty si pri bráne prezeral tváre a pečate. Šaty a balíky nikdy.",
+   "set": "citygate",
+   "cam": [
+    0.5,
+    0.55,
+    1.15,
+    1.4
+   ],
+   "puppets": [
+    {
+     "kind": "straz",
+     "x": 0.3,
+     "s": 0.44,
+     "face": 1,
+     "hold": "halberd",
+     "arm": [
+      0.5,
+      1.2
+     ],
+     "arm2": [
+      1.3,
+      0.3
+     ],
+     "arm_at": "@pečate"
+    },
+    {
+     "kind": "muz",
+     "x": 0.62,
+     "s": 0.4,
+     "face": -1,
+     "hold": "purse"
+    }
+   ],
+   "hold": 0.14,
+   "red": {
+    "kind": "bale",
+    "x": 0.74,
+    "y": 0.7,
+    "at": "@balíky"
+   }
+  },
+  {
+   "say": "Teraz si povieš: jasné, blchy z potkanov. To sa učí v škole.",
+   "set": "townnight",
+   "cam": [
+    0.5,
+    0.6,
+    1.0,
+    1.3
+   ],
+   "puppets": [
+    {
+     "kind": "chlapec",
+     "x": 0.3,
+     "s": 0.28,
+     "face": 1
+    }
+   ],
+   "hold": 0.14,
+   "red": {
+    "kind": "rat",
+    "x": 0.6,
+    "y": 0.72,
+    "at": "@potkanov"
+   }
+  },
+  {
+   "say": "Presne tak. Tak sa to učilo vyše sto rokov.",
+   "set": "townnight",
+   "cam": [
+    0.5,
+    0.5,
+    1.1,
+    1.0
+   ],
+   "puppets": [
+    {
+     "kind": "chlapec",
+     "x": 0.3,
+     "s": 0.28,
+     "face": 1,
+     "arm": [
+      0.3,
+      0.5
+     ],
+     "arm2": [
+      1.6,
+      0.4
+     ],
+     "arm_at": "@Presne"
+    }
+   ],
+   "hold": 0.14,
+   "red": {
+    "kind": "rat",
+    "x": 0.64,
+    "y": 0.72,
+    "at": 0
+   }
+  },
+  {
+   "say": "Lenže v roku dvetisíc osemnásť vedci prepočítali deväť veľkých epidémií moru v Európe. Aj Gdansk a Štokholm z tej istej vlny.",
+   "set": "desk",
+   "cam": [
+    0.5,
+    0.5,
+    1.0,
+    1.2
+   ],
+   "puppets": [
+    {
+     "kind": "muz",
+     "x": 0.36,
+     "s": 0.48,
+     "face": 1,
+     "arm": [
+      0.3,
+      0.5
+     ],
+     "arm2": [
+      1.2,
+      0.5
+     ],
+     "arm_at": "@prepočítali"
+    }
+   ],
+   "hold": 0.14,
+   "big": [
+    {
+     "t": "9",
+     "at": "@deväť",
+     "x": 0.5,
+     "y": 0.2
+    }
+   ]
+  },
+  {
+   "say": "V siedmich prípadoch z deviatich lepšie sedelo iné vysvetlenie.",
+   "set": "desk",
+   "cam": [
+    0.5,
+    0.5,
+    1.2,
+    1.0
+   ],
+   "puppets": [
+    {
+     "kind": "muz",
+     "x": 0.36,
+     "s": 0.48,
+     "face": 1
+    }
+   ],
+   "hold": 0.14,
+   "big": [
+    {
+     "t": "7 Z 9",
+     "at": "@siedmich",
+     "x": 0.5,
+     "y": 0.2
+    }
+   ]
+  },
+  {
+   "say": "Podľa ich výpočtov mor nešírili hlavne potkany. Šírili ho blchy a vši, ktoré nosili ľudia na tele a v šatách.",
+   "set": "citygate",
+   "cam": [
+    0.5,
+    0.55,
+    1.0,
+    1.3
+   ],
+   "puppets": [
+    {
+     "kind": "muz",
+     "x": 0.6,
+     "s": 0.4,
+     "face": -1,
+     "hold": "purse"
+    },
+    {
+     "kind": "zena",
+     "x": 0.76,
+     "s": 0.38,
+     "face": -1
+    }
+   ],
+   "hold": 0.14,
+   "red": {
+    "kind": "flea",
+    "x": 0.62,
+    "y": 0.3,
+    "at": "@vši"
+   },
+   "sfx": [
+    [
+     "pop",
+     "@vši"
+    ]
+   ]
+  },
+  {
+   "say": "Nie všetci vedci s tým súhlasia. Ale ak majú pravdu, otočí to celý príbeh.",
+   "set": "desk",
+   "cam": [
+    0.5,
+    0.5,
+    1.0,
+    1.15
+   ],
+   "puppets": [
+    {
+     "kind": "muz",
+     "x": 0.36,
+     "s": 0.48,
+     "face": 1
+    },
+    {
+     "kind": "muz",
+     "x": 0.66,
+     "s": 0.48,
+     "face": -1,
+     "arm": [
+      0.4,
+      0.5
+     ],
+     "arm2": [
+      1.5,
+      0.3
+     ],
+     "arm_at": "@súhlasia"
+    }
+   ],
+   "hold": 0.14
+  },
+  {
+   "say": "Tvoja brána teda nebola zbytočná. Keď zastavíš ľudí aj ich batožinu, zastavíš aj blchy, ktoré nesú so sebou.",
+   "set": "gateshut",
+   "cam": [
+    0.5,
+    0.55,
+    1.3,
+    1.05
+   ],
+   "puppets": [
+    {
+     "kind": "straz",
+     "x": 0.42,
+     "s": 0.5,
+     "face": 1,
+     "hold": "halberd",
+     "arm": [
+      0.5,
+      1.2
+     ]
+    }
+   ],
+   "hold": 0.14,
+   "red": {
+    "kind": "flea",
+    "x": 0.64,
+    "y": 0.36,
+    "at": "@blchy"
+   },
+   "sfx": [
+    [
+     "knock",
+     "@zbytočná"
+    ]
+   ]
+  },
+  {
+   "say": "Ale len ak zastavíš všetkých. Aj tých s pečaťou. Aj ich súkno.",
+   "set": "citygate",
+   "cam": [
+    0.5,
+    0.5,
+    1.0,
+    1.25
+   ],
+   "puppets": [
+    {
+     "kind": "straz",
+     "x": 0.3,
+     "s": 0.44,
+     "face": 1,
+     "hold": "halberd",
+     "arm": [
+      0.5,
+      1.2
+     ],
+     "arm2": [
+      1.6,
+      0.3
+     ],
+     "arm_at": "@všetkých"
+    },
+    {
+     "kind": "muz",
+     "x": 0.62,
+     "s": 0.4,
+     "face": -1,
+     "hold": "purse"
+    }
+   ],
+   "hold": 0.14,
+   "red": {
+    "kind": "bale",
+    "x": 0.76,
+    "y": 0.7,
+    "at": "@súkno"
+   }
+  },
+  {
+   "say": "Ak si chcel bránu otvoriť, teraz vieš, čo by si poslal do dedín.",
+   "set": "road",
+   "cam": [
+    0.5,
+    0.5,
+    1.0,
+    1.2
+   ],
+   "puppets": [
+    {
+     "kind": "muz",
+     "x": 0.3,
+     "s": 0.3,
+     "face": 1,
+     "dur": 3,
+     "from": 0.1
+    }
+   ],
+   "hold": 0.14,
+   "red": {
+    "kind": "flea",
+    "x": 0.62,
+    "y": 0.4,
+    "at": "@dedín"
+   }
+  },
+  {
+   "say": "A čísla ukazujú, že oddeliť chorých pomáha. Päť rokov predtým Segedín chorých prísne oddelil. Zomrelo sto osemdesiat dva ľudí.",
+   "set": "lazaret",
+   "cam": [
+    0.5,
+    0.55,
+    1.0,
+    1.15
+   ],
+   "puppets": [
+    {
+     "kind": "zena",
+     "x": 0.5,
+     "s": 0.36,
+     "face": 1
+    }
+   ],
+   "hold": 0.14,
+   "big": [
+    {
+     "t": "182",
+     "at": "@osemdesiat",
+     "x": 0.5,
+     "y": 0.2
+    }
+   ]
+  },
+  {
+   "say": "Arad bol skoro rovnako veľký a chorých nechal medzi zdravými. Zomrelo vyše tritisíc.",
+   "set": "townnight",
+   "cam": [
+    0.5,
+    0.5,
+    1.0,
+    1.15
+   ],
+   "puppets": [
+    {
+     "kind": "muz",
+     "x": 0.3,
+     "s": 0.3,
+     "face": 1,
+     "lean": 0.3
+    },
+    {
+     "kind": "zena",
+     "x": 0.6,
+     "s": 0.3,
+     "face": -1,
+     "lean": 0.2
+    }
+   ],
+   "hold": 0.14,
+   "big": [
+    {
+     "t": "3 000+",
+     "at": "@tritisíc",
+     "x": 0.5,
+     "y": 0.2
+    }
+   ],
+   "sfx": [
+    [
+     "ding",
+     "@tritisíc"
+    ]
+   ]
+  },
+  {
+   "say": "Posledný zvrat. O sedem rokov neskôr tvoju chybu naozaj zopakovali v Marseille.",
+   "set": "road",
+   "cam": [
+    0.5,
+    0.55,
+    1.0,
+    1.3
+   ],
+   "puppets": [],
+   "hold": 0.14,
+   "red": {
+    "kind": "bale",
+    "x": 0.6,
+    "y": 0.66,
+    "at": "@chybu"
+   },
+   "sfx": [
+    [
+     "knock",
+     "@zvrat"
+    ]
+   ]
+  },
+  {
+   "say": "Do prístavu prišla loď s látkami a bavlnou. Mala čakať v karanténe.",
+   "set": "road",
+   "cam": [
+    0.6,
+    0.6,
+    1.1,
+    1.35
+   ],
+   "puppets": [
+    {
+     "kind": "muz",
+     "x": 0.3,
+     "s": 0.34,
+     "face": 1,
+     "hold": "purse"
+    }
+   ],
+   "hold": 0.14,
+   "red": {
+    "kind": "bale",
+    "x": 0.62,
+    "y": 0.66,
+    "at": "@látkami"
+   }
+  },
+  {
+   "say": "Bohatí kupci chceli tovar na veľký jarmok. Tlačili na úrady, aby karanténu zrušili.",
+   "set": "council",
+   "cam": [
+    0.5,
+    0.5,
+    1.0,
+    1.15
+   ],
+   "puppets": [
+    {
+     "kind": "richtar",
+     "x": 0.4,
+     "s": 0.5,
+     "face": 1
+    },
+    {
+     "kind": "muz",
+     "x": 0.66,
+     "s": 0.46,
+     "face": -1,
+     "hold": "purse",
+     "arm": [
+      0.4,
+      0.5
+     ],
+     "arm2": [
+      1.5,
+      0.3
+     ],
+     "arm_at": "@Tlačili"
+    }
+   ],
+   "hold": 0.14,
+   "red": {
+    "kind": "purse",
+    "x": 0.54,
+    "y": 0.42,
+    "at": "@tovar"
+   }
+  },
+  {
+   "say": "O necelý mesiac bol mor v meste. Zomreli desaťtisíce ľudí.",
+   "set": "townnight",
+   "cam": [
+    0.5,
+    0.6,
+    1.0,
+    1.35
+   ],
+   "puppets": [],
+   "hold": 0.14,
+   "red": {
+    "kind": "rat",
+    "x": 0.5,
+    "y": 0.72,
+    "at": "@mor"
+   },
+   "sfx": [
+    [
+     "ding",
+     "@desaťtisíce"
+    ]
+   ]
+  },
+  {
+   "say": "A mor nezmizol. Žije dodnes medzi divými hlodavcami a v ich blchách.",
+   "set": "road",
+   "cam": [
+    0.5,
+    0.55,
+    1.0,
+    1.2
+   ],
+   "puppets": [],
+   "hold": 0.14,
+   "red": {
+    "kind": "flea",
+    "x": 0.6,
+    "y": 0.4,
+    "at": "@nezmizol"
+   }
+  },
+  {
+   "say": "Lieči sa antibiotikami. Ak ich človek dostane včas.",
+   "set": "desk",
+   "cam": [
+    0.5,
+    0.5,
+    1.0,
+    1.12
+   ],
+   "puppets": [
+    {
+     "kind": "muz",
+     "x": 0.36,
+     "s": 0.48,
+     "face": 1,
+     "arm": [
+      0.4,
+      0.5
+     ],
+     "arm2": [
+      1.4,
+      0.5
+     ],
+     "arm_at": "@antibiotikami"
+    }
+   ],
+   "hold": 0.14,
+   "red": {
+    "kind": "candle",
+    "x": 0.7,
+    "y": 0.6,
+    "at": "@včas"
+   }
+  },
+  {
+   "say": "Ženu si nechal vonku a kupca pustil dnu. Pečať ťa oklamala.",
+   "set": "citygate",
+   "cam": [
+    0.5,
+    0.55,
+    1.25,
+    1.0
+   ],
+   "puppets": [
+    {
+     "kind": "straz",
+     "x": 0.3,
+     "s": 0.44,
+     "face": 1,
+     "hold": "halberd",
+     "arm": [
+      0.5,
+      1.2
+     ]
+    },
+    {
+     "kind": "zena",
+     "x": 0.7,
+     "s": 0.4,
+     "face": -1
+    }
+   ],
+   "hold": 0.14,
+   "red": {
+    "kind": "pass",
+    "x": 0.5,
+    "y": 0.36,
+    "at": "@Pečať"
+   }
+  },
+  {
+   "say": "A komu by si dnes uveril ty: papieru, alebo človeku pred sebou? Napíš to do komentárov.",
+   "set": "gateshut",
+   "cam": [
+    0.5,
+    0.55,
+    1.0,
+    1.3
+   ],
+   "puppets": [
+    {
+     "kind": "straz",
+     "x": 0.42,
+     "s": 0.46,
+     "face": 1,
+     "hold": "halberd",
+     "arm": [
+      0.5,
+      1.2
+     ]
+    }
+   ],
+   "hold": 0.14,
+   "red": {
+    "kind": "pass",
+    "x": 0.68,
+    "y": 0.4,
+    "at": "@papieru"
+   }
+  }
+ ],
+ "review": [
+  {
+   "who": "fakty",
+   "round": 1,
+   "hook": 7,
+   "twist": 6,
+   "tension": 6,
+   "truth": 6,
+   "weakest": "Scény 51-53 a 61: 'brána bola jediná vec, ktorá fungovala' odporuje vlastnému príbehu (brána pustila mor s kupcom)."
+  },
+  {
+   "who": "fakty",
+   "round": 2,
+   "hook": 7,
+   "twist": 6,
+   "tension": 6,
+   "truth": 7,
+   "weakest": "Scény 43-56: 14 viet prednášky po odmene, osud mesta nedopovedaný, blchy 'na ľuďoch' vs. blchy v súkne."
+  },
+  {
+   "who": "fakty",
+   "round": 3,
+   "hook": 7,
+   "twist": 6,
+   "tension": 5,
+   "truth": 7,
+   "weakest": "Scény 44-51: štúdia 7 z 9 nevysvetľuje súkno a začína 17-scénový výkladový chvost, kde napätie odumrie."
+  }
+ ],
+ "shorts": [
+  "mor_papier",
+  "mor_kluc",
+  "mor_7z9"
+ ],
+ "thumb_file": "mor_thumb.jpg",
+ "title5": [
+  "Žena bez papiera ostala vonku. Mor vošiel s papierom",
+  "Strážiš bránu pred morom. Pustíš nesprávneho",
+  "Mor možno nenosili potkany. Prešiel bránou",
+  "Pečať ho pustila dnu. A s ním aj mor",
+  "Leto 1713: brána, pečať a mor"
+ ],
+ "promise": "Čo naozaj prenieslo mor cez mestskú bránu a prečo brána fungovala, hoci ľudia verili v zlý vzduch.",
+ "better_than": "Cudzie videá o more opakujú potkany a morové stĺpy; naše ukáže jednu bránu zblízka, otočí to štúdiou z roku 2018, číslami zo Segedína a Aradu ukáže, kedy brána naozaj chráni, a skončí skutočnou chybou Marseille 1720.",
+ "turns": [
+  1,
+  8,
+  13,
+  16,
+  22,
+  23,
+  28,
+  31,
+  33,
+  35,
+  36,
+  37,
+  41,
+  44,
+  46,
+  48,
+  50,
+  51,
+  54,
+  57,
+  60
+ ],
+ "choice": 33,
+ "objection": 43,
+ "payoff": 50,
+ "thumb": {
+  "set": "gateshut",
+  "cam": [
+   0.5,
+   0.5,
+   1,
+   1
+  ],
+  "puppets": []
+ },
+ "sources": [
+  "https://krakow.pl/krakow_open_city/240606,artykul,epidemic_diseases_and_their_reminders_in_the_city_of_bratislava.html",
+  "https://library.hungaricana.hu/en/view/ORSZ_ORVO_OK_Suppl_1997_021/?pg=213",
+  "https://en.wikipedia.org/wiki/Great_Northern_War_plague_outbreak",
+  "https://www.nationalgeographic.com/science/article/rats-plague-black-death-humans-lice-health-science",
+  "https://pmc.ncbi.nlm.nih.gov/articles/PMC5819418",
+  "https://doinghistoryinpublic.org/2018/12/13/13-a-fumigated-letter-from-the-lazzaretto-in-verona",
+  "https://www.pasteur.fr/en/research-journal/news/alexandre-yersin-man-who-discovered-bacterium-responsible-plague",
+  "https://who.int/news-room/fact-sheets/detail/plague",
+  "https://wellcomecollection.org/stories/wool--fleas--plague",
+  "https://en.wikipedia.org/wiki/Great_Plague_of_Marseille"
+ ],
+ "post": {
+  "sk": {
+   "title": "Žena bez papiera ostala vonku. Mor vošiel s papierom",
+   "question": "Komu by si uveril ty: papieru s pečaťou, alebo človeku pred sebou?",
+   "hashtags": "#mor #história #bratislava #príbeh #slovensko",
+   "description": "Leto 1713, mor je v Prahe aj vo Viedni a ty strážiš mestskú bránu. Žena bez zdravotného listu ostane vonku, kupec s pečaťou ide dnu. Mesto, ty, žena, jej syn, kupec, sluha, richtár a štyridsať mŕtvych v meste sú vymyslení. Skutočné sú: veľká morová vlna zo začiatku 18. storočia (Gdansk 1709, Štokholm 1710, Praha a Viedeň 1713, Uhorsko), zdravotné listy, listy dezinfikované dymom, 40-dňová karanténa, bratislavská rada, ktorá v roku 1713 mor tajila, kým naň nezomrel mestský lekár, Segedín 1708 (182 mŕtvych, chorých prísne oddelili, podľa tamojšieho lekára) a Arad (vyše 3 000 bez nej), objav pôvodcu moru v roku 1894 (Alexandre Yersin), štúdia z roku 2018 (Dean a kol., PNAS), podľa ktorej v 7 z 9 prípadov lepšie sedí šírenie blchami a všami na ľuďoch než potkanmi (štúdia je sporná), a Marseille 1720: mor prišiel o necelý mesiac po lodi, kupci chceli náklad lode s hodvábom a bavlnou na jarmok v Beaucaire a tlačili na úrady, aby zrušili karanténu. \n\nZdroje:\nhttps://krakow.pl/krakow_open_city/240606,artykul,epidemic_diseases_and_their_reminders_in_the_city_of_bratislava.html\nhttps://library.hungaricana.hu/en/view/ORSZ_ORVO_OK_Suppl_1997_021/?pg=213\nhttps://en.wikipedia.org/wiki/Great_Northern_War_plague_outbreak\nhttps://www.nationalgeographic.com/science/article/rats-plague-black-death-humans-lice-health-science\nhttps://pmc.ncbi.nlm.nih.gov/articles/PMC5819418\nhttps://doinghistoryinpublic.org/2018/12/13/13-a-fumigated-letter-from-the-lazzaretto-in-verona\nhttps://www.pasteur.fr/en/research-journal/news/alexandre-yersin-man-who-discovered-bacterium-responsible-plague\nhttps://who.int/news-room/fact-sheets/detail/plague\nhttps://wellcomecollection.org/stories/wool--fleas--plague\nhttps://en.wikipedia.org/wiki/Great_Plague_of_Marseille"
+  }
+ },
+ "status": "NEPREŠLO: 3 kolá posudkov pod 7 (napätie 6/6/5, zvrat 6). Podľa PRAVIDLA_DLHE.md téma zahodená, do week/sets.json nejde."
+}

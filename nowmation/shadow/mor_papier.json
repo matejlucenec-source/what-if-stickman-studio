@@ -1,0 +1,298 @@
+{
+ "slug": "mor_papier",
+ "kind": "short",
+ "only": "sk",
+ "pair": "mor",
+ "angle": "shock",
+ "mood": "tension",
+ "date": "2027-01-04",
+ "scenes": [
+  {
+   "say": "Pustil si dnu muža s pečaťou. A ženu bez papiera nie.",
+   "set": "citygate",
+   "cam": [
+    0.5,
+    0.55,
+    1.0,
+    1.3
+   ],
+   "puppets": [
+    {
+     "kind": "straz",
+     "x": 0.24,
+     "s": 0.44,
+     "face": 1,
+     "hold": "halberd",
+     "arm": [
+      0.5,
+      1.2
+     ]
+    },
+    {
+     "kind": "muz",
+     "x": 0.5,
+     "s": 0.36,
+     "face": 1,
+     "hold": "purse",
+     "dur": 2,
+     "from": 0.7
+    },
+    {
+     "kind": "zena",
+     "x": 0.78,
+     "s": 0.38,
+     "face": -1
+    }
+   ],
+   "hold": 0.14,
+   "red": {
+    "kind": "pass",
+    "x": 0.5,
+    "y": 0.3,
+    "at": "@pečaťou"
+   }
+  },
+  {
+   "say": "Leto tisíc sedemsto trinásť. Strážiš mestskú bránu. Vonku je mor.",
+   "set": "gateshut",
+   "cam": [
+    0.5,
+    0.5,
+    1.2,
+    1.0
+   ],
+   "puppets": [
+    {
+     "kind": "straz",
+     "x": 0.3,
+     "s": 0.44,
+     "face": 1,
+     "hold": "halberd",
+     "arm": [
+      0.5,
+      1.2
+     ]
+    }
+   ],
+   "hold": 0.14,
+   "big": [
+    {
+     "t": "1713",
+     "at": "@tisíc",
+     "x": 0.5,
+     "y": 0.2
+    }
+   ],
+   "sfx": [
+    [
+     "knock",
+     "@mor"
+    ]
+   ]
+  },
+  {
+   "say": "Kupec má voz plný súkna a papier s veľkou pečaťou. Žena len prosí.",
+   "set": "road",
+   "cam": [
+    0.5,
+    0.55,
+    1.0,
+    1.25
+   ],
+   "puppets": [
+    {
+     "kind": "muz",
+     "x": 0.3,
+     "s": 0.34,
+     "face": 1,
+     "hold": "purse"
+    }
+   ],
+   "hold": 0.14,
+   "red": {
+    "kind": "bale",
+    "x": 0.62,
+    "y": 0.68,
+    "at": "@súkna"
+   }
+  },
+  {
+   "say": "Kupca pustíš dnu. Ženu pošleš do drevených búd za mestom na štyridsať dní.",
+   "set": "lazaret",
+   "cam": [
+    0.5,
+    0.55,
+    1.0,
+    1.2
+   ],
+   "puppets": [
+    {
+     "kind": "zena",
+     "x": 0.4,
+     "s": 0.38,
+     "face": 1
+    },
+    {
+     "kind": "chlapec",
+     "x": 0.48,
+     "s": 0.22,
+     "face": 1
+    }
+   ],
+   "hold": 0.14,
+   "big": [
+    {
+     "t": "40",
+     "at": "@štyridsať",
+     "x": 0.5,
+     "y": 0.22
+    }
+   ]
+  },
+  {
+   "say": "Piaty deň ochorie kupcov sluha. Ten, čo vybaľoval súkno.",
+   "set": "room",
+   "cam": [
+    0.55,
+    0.5,
+    1.1,
+    1.4
+   ],
+   "puppets": [
+    {
+     "kind": "muz",
+     "x": 0.42,
+     "s": 0.44,
+     "face": 1,
+     "lean": 0.35,
+     "arm": [
+      0.6,
+      1.6
+     ]
+    }
+   ],
+   "hold": 0.14,
+   "red": {
+    "kind": "bale",
+    "x": 0.7,
+    "y": 0.7,
+    "at": "@súkno"
+   },
+   "sfx": [
+    [
+     "ding",
+     "@ochorie"
+    ]
+   ]
+  },
+  {
+   "say": "Štyridsiaty deň príde žena k bráne. Zdravá. Aj jej syn.",
+   "set": "citygate",
+   "cam": [
+    0.5,
+    0.55,
+    1.0,
+    1.2
+   ],
+   "puppets": [
+    {
+     "kind": "straz",
+     "x": 0.24,
+     "s": 0.44,
+     "face": 1,
+     "hold": "halberd",
+     "arm": [
+      0.5,
+      1.2
+     ]
+    },
+    {
+     "kind": "zena",
+     "x": 0.6,
+     "s": 0.4,
+     "face": -1,
+     "dur": 2,
+     "from": 0.85
+    },
+    {
+     "kind": "chlapec",
+     "x": 0.7,
+     "s": 0.24,
+     "face": -1,
+     "dur": 2,
+     "from": 0.95
+    }
+   ],
+   "hold": 0.14,
+   "red": {
+    "kind": "heart",
+    "x": 0.74,
+    "y": 0.34,
+    "at": "@Zdravá"
+   }
+  },
+  {
+   "say": "Chorý nebol kupec. Smrť sa skrývala v jeho súkne.",
+   "set": "road",
+   "cam": [
+    0.6,
+    0.6,
+    1.1,
+    1.5
+   ],
+   "puppets": [],
+   "hold": 0.14,
+   "red": {
+    "kind": "flea",
+    "x": 0.6,
+    "y": 0.42,
+    "at": "@skrývala"
+   },
+   "sfx": [
+    [
+     "pop",
+     "@súkne"
+    ]
+   ]
+  },
+  {
+   "say": "Čo to bolo a prečo brána predsa pomohla, je v dlhom videu na kanáli.",
+   "set": "gateshut",
+   "cam": [
+    0.5,
+    0.55,
+    1.0,
+    1.3
+   ],
+   "puppets": [
+    {
+     "kind": "straz",
+     "x": 0.3,
+     "s": 0.44,
+     "face": 1,
+     "hold": "halberd",
+     "arm": [
+      0.5,
+      1.2
+     ]
+    }
+   ],
+   "hold": 0.14,
+   "red": {
+    "kind": "pass",
+    "x": 0.66,
+    "y": 0.36,
+    "at": "@brána"
+   }
+  }
+ ],
+ "thumb_file": "mor_papier_thumb.jpg",
+ "post": {
+  "sk": {
+   "title": "Mor vošiel s pečaťou. Žena bez papiera prežila",
+   "question": "Komu by si veril ty: papieru, alebo človeku?",
+   "hashtags": "#mor #história #príbeh #slovensko",
+   "description": "Mor vošiel s pečaťou. Žena bez papiera prežila. Postavy sú vymyslené, čísla a štúdia z roku 2018 sú skutočné (štúdia je sporná). Celý príbeh: Žena bez papiera ostala vonku. Mor vošiel s papierom.\n\nZdroje:\nhttps://krakow.pl/krakow_open_city/240606,artykul,epidemic_diseases_and_their_reminders_in_the_city_of_bratislava.html\nhttps://library.hungaricana.hu/en/view/ORSZ_ORVO_OK_Suppl_1997_021/?pg=213\nhttps://en.wikipedia.org/wiki/Great_Northern_War_plague_outbreak\nhttps://www.nationalgeographic.com/science/article/rats-plague-black-death-humans-lice-health-science\nhttps://pmc.ncbi.nlm.nih.gov/articles/PMC5819418"
+  }
+ }
+}
