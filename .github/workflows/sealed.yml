@@ -1,10 +1,10 @@
 name: They Sealed the Door (voice only; the picture is rendered from the timed episode)
-# The narrator of this channel: Algieba. Result = artifact 'voiced' (episode.json + word times + clips). Nothing is sent to Telegram.
+# The narrator of this channel: Algieba. Clips and word times go to sealed/voice/<episode>. Nothing is sent to Telegram.
 on:
   workflow_dispatch:
     inputs:
       episode: {description: "episode JSON", required: true, default: "sealed/episodes/supermarket_sample.json"}
-permissions: {contents: read}
+permissions: {contents: write}
 jobs:
   voice:
     runs-on: ubuntu-latest
@@ -20,5 +20,15 @@ jobs:
       - uses: actions/cache@v4
         with: {path: ~/.cache/huggingface, key: whisper-small-v1}
       - run: python3 build3d/voicefirst.py "${{ inputs.episode }}" voiced --langs en
-      - uses: actions/upload-artifact@v4
-        with: {name: voiced, path: voiced/, retention-days: 3}
+      - name: Keep the clips (small audio + word times, no video) in the repository
+        run: |
+          S=$(basename "${{ inputs.episode }}" .json); D=sealed/voice/$S; rm -rf $D; mkdir -p $D/voice/en; cp voiced/episode.json $D/; cp voiced/voice/en/*.json $D/voice/en/
+          python3 - "$D" <<'PY'
+          import glob, os, sys, subprocess, numpy as np
+          sys.path.insert(0, 'build3d'); import make as M
+          for f in glob.glob('voiced/voice/en/*.npy'):
+              x = (np.clip(np.load(f), -1, 1) * 32767).astype('<i2').tobytes(); o = sys.argv[1] + '/voice/en/' + os.path.basename(f)[:-4] + '.mp3'
+              subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 's16le', '-ar', str(M.SR), '-ac', '1', '-i', '-', '-b:a', '160k', o], input=x, check=True)
+          PY
+          git config user.name nowmation-bot; git config user.email bot@users.noreply.github.com
+          git add $D; git commit -qm "sealed: voice $S"; git pull -q --rebase; git push -q
