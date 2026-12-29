@@ -85,36 +85,6 @@
   ]
  },
  {
-  "id": "2",
-  "voice": "Algenib",
-  "say": "I reparier ois.",
-  "heard": "und die Reparier-Wa.",
-  "dur": 0.98,
-  "route": "chirp",
-  "words": [
-   [
-    0.0,
-    0.0,
-    "und"
-   ],
-   [
-    0.0,
-    0.06,
-    "die"
-   ],
-   [
-    0.06,
-    0.64,
-    "Reparier"
-   ],
-   [
-    0.64,
-    0.84,
-    "-Wa."
-   ]
-  ]
- },
- {
   "id": "13",
   "voice": "Algenib",
   "say": "Is wos hi? Ruaf o!",
@@ -141,51 +111,6 @@
     1.4,
     1.96,
     "Rwafo."
-   ]
-  ]
- },
- {
-  "id": "14",
-  "voice": "Algenib",
-  "say": "Is bsetzt.",
-  "heard": "ist B-S-E-T-Z-T.",
-  "dur": 1.51,
-  "route": "chirp",
-  "words": [
-   [
-    0.0,
-    0.16,
-    "ist"
-   ],
-   [
-    0.16,
-    0.36,
-    "B"
-   ],
-   [
-    0.36,
-    0.62,
-    "-S"
-   ],
-   [
-    0.62,
-    0.84,
-    "-E"
-   ],
-   [
-    0.84,
-    0.96,
-    "-T"
-   ],
-   [
-    0.96,
-    1.18,
-    "-Z"
-   ],
-   [
-    1.18,
-    1.4,
-    "-T."
    ]
   ]
  },

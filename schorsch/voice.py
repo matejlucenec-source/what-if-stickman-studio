@@ -15,12 +15,12 @@ for l in L['lines']:
     for v in L['voices'][l['who']]:
         if (l['id'], v) in rep: continue
         w = f"/tmp/{l['id']}_{v}.wav"; m = f"{out}/{l['id']}_{v}.mp3"; st = L['style'][l['who']]; route = None
-        for k, p in enumerate((f"{st}. Sprich diesen Satz {l['how']}: {l['say']}", f"Sag auf Bairisch, {l['how']}: {l['say']}", f"Say this in a thick Bavarian accent: {l['say']}")):
+        for k, p in enumerate(() if l.get('chirp') else (f"{st}. Sprich diesen Satz {l['how']}: {l['say']}", f"Sag auf Bairisch, {l['how']}: {l['say']}", f"Say this in a thick Bavarian accent: {l['say']}")):
             try: acted(p, v, w); route = f'gemini {k}'; break
             except urllib.error.HTTPError as e: print(l['id'], v, 'HTTP', e.code, flush=True); time.sleep(35 if e.code == 429 else 3)
             except Exception as e: print(l['id'], v, 'empty answer', type(e).__name__, flush=True); time.sleep(4)
         if not route:
-            try: chirp(l['say'], v, w); route = 'chirp'
+            try: chirp(l.get('chirp', l['say']), v, w); route = 'chirp'
             except Exception as e: print(l['id'], v, 'no voice:', type(e).__name__, getattr(e, 'code', '')); continue
         subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', w, '-af', 'silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse,loudnorm=I=-16:TP=-2', '-ar', '48000', '-b:a', '160k', m], check=True)
         a = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', m, '-f', 'f32le', '-ac', '1', '-ar', '16000', '-'], capture_output=True, check=True).stdout, np.float32); s, _ = W.transcribe(a, language='de', word_timestamps=True); s = list(s)

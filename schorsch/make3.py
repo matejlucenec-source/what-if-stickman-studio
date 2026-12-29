@@ -2,7 +2,7 @@
 """Schorsch, the channel opener: his own cheap TV spot. python3 schorsch/make3.py [voice dir] -> schorsch/werbung.json"""
 import json, os, subprocess, sys, numpy as np
 H = os.path.dirname(os.path.abspath(__file__)); vd = sys.argv[1] if len(sys.argv) > 1 else None; FPS = 30
-CAP = {'1': 'SERVUS. I BIN DA SCHORSCH.', '2': 'I REPARIER OIS.', '3': 'ROHR HI?', '4': 'HOIT.', '4b': 'HOIT.', '4c': 'HOIT.', '5': 'STUI HI?', '6': 'EHE HI?', '7': 'ANDERE BRAUCHAN|AN WERKZEUGKASTEN.', '8': 'I BRAUCH DES.', '9': 'DAS HAUS IST WEG.|ABER DAS ROHR HÄLT!', '10': 'ICH KLEBE SEIT DIENSTAG.', '11': 'GARANTIE?|LEBENSLANG.', '12': 'AUFS BAND.', '13': 'IS WOS HI?|RUAF O!', '14': 'IS BSETZT.'}
+CAP = {'1': 'SERVUS. I BIN DA SCHORSCH.', '2': 'I REPARIER ALLES.', '3': 'ROHR HI?', '4': 'HOIT.', '4b': 'HOIT.', '4c': 'HOIT.', '5': 'STUI HI?', '6': 'EHE HI?', '7': 'ANDERE BRAUCHAN|AN WERKZEUGKASTEN.', '8': 'I BRAUCH DES.', '9': 'DAS HAUS IST WEG.|ABER DAS ROHR HÄLT!', '10': 'ICH KLEBE SEIT DIENSTAG.', '11': 'GARANTIE?|LEBENSLANG.', '12': 'AUFS BAND.', '13': 'IS WOS HI?|RUAF O!', '14': 'IS BESETZT.'}
 rep = {r['id']: r for r in json.load(open(vd + '/report.json'))} if vd else {}; src = lambda i: i[0] if i in ('4b', '4c') else i; who = lambda i: {'9': 'H', '10': 'K'}.get(i, 'S')
 dur = lambda i: rep[src(i)]['dur'] if src(i) in rep else {'1': 1.7, '2': 1.2, '7': 1.8, '9': 2.6, '10': 1.6, '11': 1.7, '13': 1.6}.get(src(i), .8)
 t = 0; shots, lines = [], []
