@@ -1,102 +1,102 @@
-# Trendy 2026-12-28 (auto, 12:22 UTC)
+# Trendy 2026-12-29 (auto, 11:35 UTC)
 
 Pick topics from HERE first (owner 2026-12-17). Find an angle for our formats: what happens to YOU, 60 seconds in real time,
 what-if, how a giant thing works, a famous experiment. Skip: gore, victims of real crimes as entertainment, medical advice,
 taking political sides. Facts only from reputable sources.
 
 ## Google Trends USA
-- texas lottery (100+) — Big Texas Lottery change goes into effect on Jan. 1, 2027 | Texas Lottery tightens ID verification rules for ticket purchases starting Jan. 1
-- cbs news (500+) — "Face the Nation with Margaret Brennan" guests for Dec. 27, 2026 | Analysis: US under pressure — a 2026 national security review and 2027 outlook
-- ncis (200+) — ‘NCIS’ star Sean Murray addresses the question of McGee’s future on the show | NCIS star Sean Murray addresses McGee’s possible exit after Season 24 twist
-- brad keselowski cup series charters (100+) — Brad Keselowski drops NASCAR charter bombshell that raises questions about his own future | Are NASCAR Charters Really Worth $100 Million? The Debate Is Heating Up
-- ohio state buckeyes football (200+) — Mark Ingram says Ohio State is ‘putting together’ a historic offer for Jeremiah Smith to return: Buckeye Breakast | I want Jeremiah Smith back, but I’m not sure I should
-- weather richmond va (100+) — A Flood Watch is in effect through 1 PM as storm totals could reach 4 to 5 inches in some areas | StormTracker8: Rainy & Windy Monday
-- south africa vs england (200+) — South Africa vs England LIVE: Second Test, day three, Centurion - cricket score & updates | South Africa v England: second men’s cricket Test, day three – live
-- weather boston (100+) — Another round of heavy rain and gusty winds today | Video: StormTeam 5 Weather Alert for rain, wind
-- local news (100+) — A look at the U.S. economy in 2026 | From Falling Wages to Mega-I.P.O.s, 9 Charts That Explain 2026
-- michael morales (100+) — Michael Morales admits he doesn’t have long left at 170 pounds: ‘I don’t know how I make welterweight’ | Michael Morales wants two UFC title defenses before a middleweight move
+- ohio lottery (2000+) — Powerball winning numbers, results for Monday, Dec. 28, 2026 | Powerball winning numbers for Dec. 28, 2026. Did anyone win?
+- michael hawkins west virginia football (500+) — West Virginia star quarterback Michael Hawkins Jr. announces he'll return in 2027 | BREAKING: QB Michael Hawkins to return to WVU
+- marilee fiebig (100+) — TJ Holmes' ex-wife breaks silence on her romance with Amy Robach's husband | T.J. Holmes’ Ex Defends Marriage to Andrew Shue After GMA Scandal
+- sadie sink (100+) — How Sadie Sink and Hand-Drawn Mice Put Prada’s Holiday Loafer in Focus
+- guantanamo bay (1000+) — What Is Guantanamo Bay and Why Does the U.S. Have a Base There? | What Is the Guantánamo Bay Base in Cuba?
+- kt tunstall (200+) — Not Sure a Tweet Has Ever Gone as Poorly as This Musician Who Surprised Her Flight With a Concert at 35,000 Feet | 'Suddenly I See' Singer KT Tunstall's Mid-Flight Concert Receives Mixed Reviews: ‘Can I Just Fly in Peace?’
+- jubilación (200+) — La factura de las pensiones contributivas marca un nuevo récord y rebasa los 200.000 millones al año | Gráfico | La pensión media de jubilación alcanza los 1.580 euros mensuales en diciembre
+- cramer urges buying tech stock (100+) — Jim Cramer calls major tech stock a 'buy, buy, buy' | Lightning Round: SoFi is trading like every other bank right now, says Jim Cramer
+- va (500+) — Nor’easter is gone, but dangers linger across DC region as Virginia declares emergency | VDOT: Traffic flowing again on 81 and 77
+- ucla vs smu bowl game (100+) — Old El Paso Sun Bowl opt outs: Who's in, who's out for SMU vs UCLA | Sun Bowl: No. 15 UCLA Bruins vs. SMU Mustangs Notes and Knowledge
 
 ## Google Trends Slovensko
-- víchrica (2000+) — Meteorológovia bijú na poplach: Slovensko zasiahne nebezpečná kombinácia troch živlov - Domáce - Správy | Na pondelok platia výstrahy pred hmlou, poľadovicou a vetrom na horách
-- sme (1000+) — Prečo by sme nemohli obnoviť dovoz ruskej ropy a plynu? Nemecký politik spochybnil sankcie - Ekonomika - Správy | Politik CDU vyzval na prehodnotenie hospodárskych vzťahov s Ruskom
-- vlhova dnes (2000+) — Svetový pohár: Vlhová v ťažkých podmienkach zaútočila. V Gosau predviedla razantnú a agresívnu jazdu | Sledujte NAŽIVO: Vlhová v druhom kole obrovského slalomu v Gosau útočí na pódiové umiestnenie
-- opozícia (500+) — Fico pripúšťa odchod do opozície: Zoberieme si Coca-Colu, nejakú kukuricu a budeme sa pozerať - Domáce - Správy | Smer stále diktuje tempo, o čo je opozícia lepšia ako Republika, pýtal sa v ta3 Fico. Vraj „čaroval“, inak by boli predčasné voľby
-- poslanec (500+) — Rekordéri parlamentných absencií: Kto chýbal v národnej rade najviac? | Cez deň gymnazista, po škole poslanec. Filip ešte nematuroval, no už rozhoduje o dianí vo svojej obci
-- cuba (500+) — Live Updates: Trump Says U.S. Has Launched Military Strike on Cuba | Here’s what to know about the US military strikes on Cuba
-- peniaze (2000+) — Kyberútoky ohrozujú úspory ľudí, najnovšie zasiahli Fio banku. Čo robiť, keď z účtu zmiznú peniaze? | Z účtu vám odišli peniaze, ktoré ste neposlali? Kedy vám ich banka musí vrátiť?
-- kuba (5000+) — Američania zaútočili na Kubu bombami. Podľa Trumpa ich ohrozovala dronmi | Ľudia na Kube žili ako v pekle, tvrdí Trump. Po amerických útokoch sa ozvalo aj Rusko - Svet - Správy
-- spenglerov pohár (200+) — Spenglerov pohár: Totálna hanba. Davos s trojicou Slovákov ponížený zámorskými študentmi | Totálny výbuch na Spengler Cupe. Davos so Slovákmi schytal debakel
-- česi (5000+) — "Arogantní" Česi si pohnevali súpera i fanúšikov. Také niečo som už dlho nevidel, priznal kanadský komentátor | MS20: Čihař priviedol Česko k pohodovej výhre nad Nórskom
+- incident (100+) — Germany news: Rescue efforts continue after deadly apartment collapse in Leverkusen | German Rescuers Race To Find Six In Rubble Of Collapsed Building After Explosion
+- juraj blanár (2000+) — Slovensko ako jediné nepodporilo stanovisko EÚ k útoku na Kubu. Blanárov rezort reaguje | Slovensko malo ako jediné zablokovať spoločné stanovisko EÚ ku Kube. Blanárov rezort kritizuje, že nepomenovalo vinníka
+- roman skamene (200+) — S herectvom definitívne končím: Známy český herec (72) bojuje s vážnou chorobou, zmenil sa na nepoznanie | Vekslák z Bony a Klid prehovoril o rakovine: Po operácii bojoval s halucináciami a schudol 13 kíl
+- internetová televízia (200+) — Internetová televízia na Slovensku zdražie až o 20 percent. Vyššie ceny zavedie v dvoch etapách | Za televíziu nemusíte platiť 10 či 20 eur mesačne. Našli sme 9 lacných možností, aj s Markízou a JOJ
+- vlhova dnes (2000+) — Vlhová strácala na Shiffrinovú v každom úseku. Slovenke v Gosau chýbala plynulosť | Komplikácia pre Vlhovú. Slovenke v Gosau nevyšlo prvé kolo, v druhom musí predviesť bezchybnú jazdu
+- kalamita (5000+) — Rakúske Alpy zasypal meter snehu. Niektoré údolia odrezal od sveta - Zahraničie - Cestovanie | Až 280 cm snehu a 4. lavínový stupeň: Alpy hlásia nebezpečný stav, na obľúbených miestach lavínu spustí jediný lyžiar
+- nino marcelli (1000+) — O Nina Marcelliho sa zaujíma slávny európsky klub. Údajne sa rokuje o jeho prestupe | Odíde zo Slovana? Srbský veľkoklub chce Marcelliho, problémom môže byť cena
+- rtvs (100+) — 
+- pokuta (10000+) — Policajti kontrolujú bočné okná áut. Pokuta 100 eur za zimný zlozvyk | Policajti berú vodičáky za zamrznuté čelné sklá. Za volant si nesadnete 4 mesiace
+- horská záchranná služba (200+) — Zablúdení turisti v Malej Fatre | Turistky uviazli pod Zámostskou hoľou, pri zostupe z hrebeňa ich zastihla tma
 
 ## Google Trends Česko
-- sylvester stallone (100+) — Sylvester Stallone Recalls the Day He Almost Punched His Father on the Set of His Film 'Rocky' - 'I Saw His Fists Ball Up' | Sylvester Stallone Reveals Mom Made Him Apologize for Being Born at Age 10: ‘I’d Ruined Her Chances of Becoming a Star’
-- oneplay (500+) — Oneplay zdraží, nabídne ale i tarif s reklamou | Oneplay od února zdraží. Přibude BBC i levnější varianta s reklamou
-- oscar dorley (100+) — Ve Slavii byl oporou, teď v Arábii řeší předčasný odchod. Kam zamíří Oscar Dorley? | Oscar, Staněk i Haraslín bojují o záchranu. Bývalá opora Slavie může odejít
-- robert fico (100+) — Putin přivítal Fica v Kremlu | Proč bychom měli poučovat Fica? Schůzí s Putinem hájí zájmy své země, řekl Turek
-- куба (100+) — Удар США по Кубе. Чего добивается Трамп и падет ли кубинский режим? Главное | Удар США по Кубе. Развитие событий, реакция, комментарии
-- spenglerův pohár (500+) — Historická blamáž na Spengler Cupu. Větší výprask naposledy uštědřil před 42 lety český klub | Výprask 1:11 od studentů?! Davos zažil šok. Jízda do neuvěřitelné trapnosti, píší média
-- sergej lavrov (2000+) — Lavrov odmítl trvalé příměří. Ideu návratu situace v Evropě před rozšířením NATO opustil | Mírová jednání: Ukrajinským vyjednavačům už nevěříme, vzkázala Lavrovova mluvčí
-- slovo roku (200+) — Slovem roku se stalo nezvykle číslo, shodli se na něm odborníci i čtenáři | Už nic neděláme, jen doručujeme. Jak jedno ošklivé slovo ovládlo Česko
-- televizní noviny (5000+) — 
-- oktagon 100 (2000+) — Oktagon 100: sledujte online tři titulové bitvy. Nastoupí i Vémola | Mimořádný večer v Praze. Největší turnaj v historii, žasnou v Oktagonu
+- ross smith (100+) — Who does Ross Smith play next at the World Darts Championship? Bunting or Van Barneveld in the last 16 | PDC World Darts Championship 2027: Predictions, betting tips, acca, order of play and TV time for Monday December 28
+- daniel voženílek (100+) — Voženílek naprosto zbytečně oslabil v závěru svůj tým, naštvaný kouč mu hrozil interním postihem | Třinec bude interně řešit Voženílka! Hudáčka v Liberci překvapil pískot
+- havirov strelba (100+) — Muž na havířovském nádraží postřelil ženu, pak spáchal sebevraždu | Na nádraží v Havířově postřelil muž příbuznou. A pak spáchal sebevraždu
+- michael bolton (200+) — 'Frail' Michael Bolton's heartbreaking decline amid cancer battle | ’80s Hitmaker, 73, Makes Headlines Amid Health Concerns, but Few Remember His Hard-Rock Days With a Future KISS Legend
+- tomáš kucharčík (100+) — V rodině má geny dvou mistrů světa. Český objev září na šampionátu dvacítek | Kucharčík má po tátovi herní IQ, po strýci Ujčíkovi může být střelec. Na MS vede úderné trio
+- bezpečnost (200+) — Sucha se začínají synchronizovat. Dopady na potravinovou bezpečnost mohou být významné | Postřehy z bezpečnosti: útoky na energetiku, zero-click a úniky dat
+- slovenská hokejová reprezentace (1000+) — 
+- trestný čin (200+) — Ze zatopeného lomu na Klatovsku vylovili kozu se závažím na nohách | Hrůzný čin v Klatovech vyšetřuje policie, koza v lomu měla na nohou závaží
+- fidel castro (100+) — Strikes give us ‘hope’: Fidel Castro’s exiled daughter says | Castro's Daughter to Newsmax: Communism Ruined Cuba
+- nehoda (500+) — Vážná nehoda u Netolic. Na místo vyrazili hasiči i vrtulník, zranilo se šest lidí | Při nehodě v Netolicích se zranily tři děti
 
 ## Wikipedia EN – najčítanejšie včera
-- King (2026 film) (539,928 views) — Indian film by Siddharth Anand
-- Harry Potter (TV series) (534,810 views) — HBO fantasy television series
-- Avengers: Doomsday (438,750 views) — 2026 Marvel Studios film
-- Werwulf (423,713 views) — 2026 film by Robert Eggers
-- Clint Eastwood (258,215 views) — American actor and filmmaker (1930–2026)
-- The Further Mis-Adventures of Cliff Booth (186,628 views) — 2026 film by David Fincher
-- Bel Powley (164,862 views) — British actress (born 1992)
-- Dune: Part Three (160,919 views) — 2026 film by Denis Villeneuve
-- Boxing Day (159,207 views) — British-origin holiday on 26 December
-- Deaths in 2026 (140,747 views) — 
-- Aakasamlo Oka Tara (139,537 views) — 2026 Indian film by Pavan Sadineni
-- Arabella Stanton (137,024 views) — British actress (born 2014)
-- John Lithgow (124,475 views) — American actor (born 1945)
-- Zakk Wylde (123,245 views) — American rock musician (born 1967)
-- Ah Meng (121,993 views) — Sumatran orangutan in Singapore (1960–2008)
-- Dominic McLaughlin (118,825 views) — British actor
-- National Payments Corporation of India (117,303 views) — Indian public sector company
-- Irandu Vaanam (116,525 views) — 2026 film directed by Ram Kumar
-- Janet McTeer (114,112 views) — English actress (born 1961)
-- Nick Frost (112,525 views) — English actor, comedian and screenwriter (born 1972)
+- King (2026 film) (461,954 views) — Indian film by Siddharth Anand
+- Avengers: Doomsday (438,901 views) — 2026 Marvel Studios film
+- Harry Potter (TV series) (382,687 views) — HBO fantasy television series
+- Werwulf (320,848 views) — 2026 film by Robert Eggers
+- Clint Eastwood (200,954 views) — American actor and filmmaker (1930–2026)
+- The Further Mis-Adventures of Cliff Booth (185,452 views) — 2026 film by David Fincher
+- Dune: Part Three (177,691 views) — 2026 film by Denis Villeneuve
+- Aakasamlo Oka Tara (160,797 views) — 2026 Indian film by Pavan Sadineni
+- Irandu Vaanam (140,748 views) — 2026 film directed by Ram Kumar
+- Deaths in 2026 (140,611 views) — 
+- Bel Powley (138,593 views) — British actress (born 1992)
+- Dominic McLaughlin (129,529 views) — British actor
+- Beau Greaves (125,964 views) — English darts player (born 2004)
+- Arabella Stanton (111,374 views) — British actress (born 2014)
+- Jumanji: Open World (106,093 views) — 2026 film by Jake Kasdan
+- Ah Meng (104,977 views) — Sumatran orangutan in Singapore (1960–2008)
+- 2027 PDC World Darts Championship (102,214 views) — Darts tournament
+- Elizabeth Debicki (99,688 views) — Australian actress (born 1990)
+- Paapa Essiedu (96,487 views) — British actor (born 1990)
+- Ansel Adams (95,509 views) — American photographer and environmentalist (1902–1984)
 
 ## Wikipedia SK – najčítanejšie včera
-- Ján Pisančin (3,578 views) — slovenský komik a ľudový rozprávač (1941 – )
-- Peter Nagy (1,596 views) — slovenský spevák, skladateľ, hudobník, textár, hudobný producent a fotograf
-- Libuše Šafránková (1,574 views) — česká herečka
-- George Michael (1,343 views) — 
-- Tomáš Holý (1,233 views) — český herec
-- Maria Callasová (910 views) — grécka operná speváčka (1923-1977)
-- Harry Potter (seriál) (891 views) — britsko-americký seriál z roku 2026
-- Johann Sebastian Bach (716 views) — nemecký barokový hudobný skladateľ
-- Il Divo (705 views) — hudobná skupina
-- Štefan Prvomučeník (605 views) — prvý kresťanský mučeník, diakon a svätec
-- Macaulay Culkin (600 views) — americký spevák a herec
-- Josef Abrhám (594 views) — český herec (1939 – 2022)
-- Tri oriešky pre Popolušku (550 views) — filmová rozprávka Václava Vorlíčka z roku 1973
-- Clint Eastwood (496 views) — americký producent, režisér a herec (1930 – 2026)
-- Orešnica perlavá (484 views) — druh vtáka rodu Nucifraga
-- Jana Preissová (463 views) — česká herečka
-- Pavel Trávníček (441 views) — český herec, moderátor, dabér a režisér
-- Ján Kroner (1956) (438 views) — slovenský herec (1956 – )
-- Oščadnica (okres Čadca) (432 views) — obec na Slovensku v okrese Čadca
-- Adéla (speváčka) (428 views) — slovenská speváčka (2003 – )
+- Alžbeta Bavorská (Sissi) (2,599 views) — bavorská princezná, rakúska cisárovná, česká a uhorská kráľovná
+- Karel Gott (1,352 views) — český spevák (1939 – 2019)
+- František Jozef I. (1,134 views) — rakúsky arcivojvoda, rakúsky cisár, český a uhorský kráľ a prezident nemeckého spolku
+- Tomáš Holý (974 views) — český herec
+- Romy Schneider (954 views) — vo Viedni narodená francúzsko-nemecká herečka
+- IMT Smile (743 views) — slovenská rocková skupina
+- Harry Potter (seriál) (731 views) — britsko-americký seriál z roku 2026
+- Majstrovstvá sveta v ľadovom hokeji hráčov do 20 rokov 2027 (648 views) — 51. ročník Majstrovstiev sveta juniorov v ľadovom hokeji
+- Julia Robertsová (645 views) — americká herečka a producentka
+- Ivan Tásler (622 views) — slovenský skladateľ, gitarista, spevák a hudobný producent
+- Tatiana Anatolievna Tarasovová (583 views) — ruská krasokorčuliarka a trénerka (1947 – 2026)
+- Majstrovstvá sveta v ľadovom hokeji hráčov do 20 rokov 2026 (583 views) — 50. ročník Majstrovstiev sveta juniorov v ľadovom hokeji
+- Ján Pisančin (514 views) — slovenský komik a ľudový rozprávač (1941 – )
+- Adéla (speváčka) (459 views) — slovenská speváčka (2003 – )
+- JonBenét Ramseyová (440 views) — 
+- ABBA (hudobná skupina) (431 views) — hudobná skupina
+- Jan Werich (428 views) — český herec, dramatik a spisovateľ
+- Majstrovstvá sveta v ľadovom hokeji hráčov do 20 rokov (427 views) — hokejový turnaj
+- Sváko Ragan (405 views) — 
+- Kuba (368 views) — 
 
 ## Hacker News
-- I'm Exhausted
-- Writing Leads to Thinking
-- I Give Up on Games
-- M4 Max on Linux: up to 2.8× the battery life
-- Joining Thinking Machines
-- NetHack 5.0.1
-- Playing Chess with Astra and Fable
-- University of Arizona Systems Down After Cybersecurity Incident
-- Anthropic engineer confirms putting a trojan in Claude Desktop
-- U.S. Has Launched Military Strike on Cuba
-- Scientists found the missing nutrients bees need, boosting colonies up to 15x
-- Ansible Galaxy down over 24 hours, no ETA for recovery
-- Ask HN: What are you building in your Christmas holidays?
-- JSON Huang: an algorithm for parsing JSON on GPUs
-- AI in 2050: Three obsessions and a utopia
+- Removing a fraud prevention test from Claude
+- OpenRouter for Uncensored Models
+- Those times the US military tried to shoot down the planet Venus
+- The Mind of a DeepSeek Engineer
+- Claymation with Three.js
+- What will enter the public domain in 2027?
+- Humane
+- Major breach of Ansible's official registry
+- The recovery of the Morris Worm's original source code, after 38 years
+- Medical Imaging: How X-Ray, CT, Ultrasound, Pet and MRI Work
+- Time to DeClaude
+- Show HN: gpucc – An experimental fully GPU-based C compiler
+- Sinclair's Mysterious Japanese Laptop
+- rm -rf /usr (2011)
+- ESPC386: An ESP32-Powered PC Emulator
