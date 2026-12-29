@@ -59,10 +59,11 @@ for l in L['lines']:
         if (l['id'], v) in rep: continue
         w = f"/tmp/{l['id']}_{v}.wav"; m = f"{out}/{l['id']}_{v}.mp3"; st = L['style'][l['who']]; route = None
         if (l['id'], v) in ready: route = 'gemini block'
-        for k, p in enumerate(() if (l.get('chirp') and not L.get('block')) or route else (f"{st}. Sprich diesen Satz {l['how']}: {l['say']}", f"Sag {l['how']}: {l['say']}")):
+        for k, p in enumerate(() if (l.get('chirp') and not L.get('block')) or route or not MODELS else (f"{st}. Sprich diesen Satz {l['how']}: {l['say']}", f"Sag {l['how']}: {l['say']}")):
             try: acted(p, v, w); route = f'gemini {k}'; break
             except Empty: break
             except Exception as e: print(l['id'], v, 'empty answer', type(e).__name__, flush=True); time.sleep(4)
+        if not route and L.get('acted'): print(l['id'], v, 'left open: only the acted voice counts', flush=True); continue
         if not route:
             try: chirp(l.get('chirp', l['say']), v, w); route = 'chirp'
             except Exception as e: print(l['id'], v, 'no voice:', type(e).__name__, getattr(e, 'code', '')); continue
