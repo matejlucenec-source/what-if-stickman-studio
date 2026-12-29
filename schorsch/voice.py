@@ -1,15 +1,27 @@
-"""Acted dialect voices: python3 schorsch/voice.py <lines.json> <outdir>. Gemini TTS with a stage direction per line; whisper writes down what it hears (a check, no taste)."""
-import json, os, subprocess, sys
+"""Acted dialect voices: python3 schorsch/voice.py <lines.json> <outdir>. Gemini TTS with a stage direction per line. Finished clips are kept, only missing ones are asked for again
+(free quota is small). Empty answers happen: try again with a shorter direction, at last the Chirp3-HD voice of the same name reads the dialect spelling."""
+import base64, json, os, subprocess, sys, time, urllib.request
 import numpy as np
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'nori')); import voice as V
-L = json.load(open(sys.argv[1])); out = sys.argv[2]; os.makedirs(out, exist_ok=True); rep = []
+os.environ['GEMINI_TTS_MODEL'] = 'gemini-2.5-flash-preview-tts'
+L = json.load(open(sys.argv[1])); out = sys.argv[2]; os.makedirs(out, exist_ok=True); rf = out + '/report.json'; rep = {(r['id'], r['voice']): r for r in (json.load(open(rf)) if os.path.exists(rf) else [])}
 from faster_whisper import WhisperModel
-W = WhisperModel('small', compute_type='int8')
+W = WhisperModel('small', compute_type='int8'); KEY = os.environ['GEMINI_API_KEY'].split()[0]
+def post(url, body, hdr): return json.load(urllib.request.urlopen(urllib.request.Request(url, data=json.dumps(body).encode(), headers={'Content-Type': 'application/json', **hdr}), timeout=120))
+def acted(prompt, v, w):
+    r = post('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent', {'contents': [{'role': 'user', 'parts': [{'text': prompt}]}], 'generationConfig': {'responseModalities': ['AUDIO'], 'speechConfig': {'voiceConfig': {'prebuiltVoiceConfig': {'voiceName': v}}}}}, {'x-goog-api-key': KEY})
+    pcm = base64.b64decode(r['candidates'][0]['content']['parts'][0]['inlineData']['data']); subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 's16le', '-ar', '24000', '-ac', '1', '-i', '-', w], input=pcm, check=True)
+def chirp(text, v, w): r = post('https://texttospeech.googleapis.com/v1/text:synthesize?key=' + os.environ['GOOGLE_TTS_KEY'].strip(), {'input': {'text': text}, 'voice': {'languageCode': 'de-DE', 'name': 'de-DE-Chirp3-HD-' + v}, 'audioConfig': {'audioEncoding': 'LINEAR16', 'sampleRateHertz': 48000, 'speakingRate': .95}}, {}); open(w, 'wb').write(base64.b64decode(r['audioContent']))
 for l in L['lines']:
     for v in L['voices'][l['who']]:
-        w = f"/tmp/{l['id']}_{v}.wav"; r = V.gemini_tts(l['say'], v, w, L['style'][l['who']] + '. Sprich diesen Satz ' + l['how']); m = f"{out}/{l['id']}_{v}.mp3"
+        if (l['id'], v) in rep: continue
+        w = f"/tmp/{l['id']}_{v}.wav"; m = f"{out}/{l['id']}_{v}.mp3"; st = L['style'][l['who']]; route = None
+        for k, p in enumerate((f"{st}. Sprich diesen Satz {l['how']}: {l['say']}", f"Sag auf Bairisch, {l['how']}: {l['say']}", f"Say this in a thick Bavarian accent: {l['say']}")):
+            try: acted(p, v, w); route = f'gemini {k}'; break
+            except urllib.error.HTTPError as e: print(l['id'], v, 'HTTP', e.code, flush=True); time.sleep(35 if e.code == 429 else 3)
+            except Exception as e: print(l['id'], v, 'empty answer', type(e).__name__, flush=True); time.sleep(4)
+        if not route:
+            try: chirp(l['say'], v, w); route = 'chirp'
+            except Exception as e: print(l['id'], v, 'no voice:', type(e).__name__, getattr(e, 'code', '')); continue
         subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', w, '-af', 'silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse,loudnorm=I=-16:TP=-2', '-ar', '48000', '-b:a', '160k', m], check=True)
-        a = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', m, '-f', 'f32le', '-ac', '1', '-ar', '16000', '-'], capture_output=True, check=True).stdout, np.float32)
-        s, _ = W.transcribe(a, language='de', word_timestamps=True); s = list(s); d = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', m], capture_output=True, text=True).stdout)
-        rep.append(dict(id=l['id'], voice=v, say=l['say'], heard=' '.join(x.text.strip() for x in s), dur=round(d, 2), route=r, words=[[round(y.start, 2), round(y.end, 2), y.word.strip()] for x in s for y in x.words])); print(rep[-1], flush=True)
-json.dump(rep, open(out + '/report.json', 'w'), ensure_ascii=False, indent=1)
+        a = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', m, '-f', 'f32le', '-ac', '1', '-ar', '16000', '-'], capture_output=True, check=True).stdout, np.float32); s, _ = W.transcribe(a, language='de', word_timestamps=True); s = list(s)
+        rep[(l['id'], v)] = dict(id=l['id'], voice=v, say=l['say'], heard=' '.join(x.text.strip() for x in s), dur=round(len(a) / 16000, 2), route=route, words=[[round(y.start, 2), round(y.end, 2), y.word.strip()] for x in s for y in x.words]); print(rep[(l['id'], v)], flush=True); json.dump(list(rep.values()), open(rf, 'w'), ensure_ascii=False, indent=1)
