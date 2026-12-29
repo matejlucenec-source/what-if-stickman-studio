@@ -73,6 +73,13 @@ def puppet(c, p, t, a, b):
         legs(c, p.get('walk'), t, -40, 6.5); c.move_to(-8, -80); c.curve_to(-13, -64, -13, -48, -15, -30); c.line_to(14, -30); c.curve_to(12, -50, 12, -66, 9, -81); c.close_path(); c.fill(); fill(c, [(-14, -52), (13, -52), (13, -49), (-14, -49)])
         head(c, 0, -89, 7, .3, .08); c.move_to(-16, -92); c.curve_to(-10, -95, -9, -96, -8, -98); c.curve_to(-7, -106, 8, -107, 9, -98); c.curve_to(11, -96, 13, -95, 17, -93); c.curve_to(10, -91, -9, -90, -16, -92); c.close_path(); c.fill()
         c.move_to(-6, -102); c.curve_to(-4, -111, 6, -111, 8, -101); c.close_path(); c.fill(); h = limb(c, -4, -75, a, b, 16, 16, 7, 5.4)
+    elif k in ('zbojnik', 'uhorcik'):                                                    # highland outlaw: wide-brim hat, long hair, wide belt (janosik, 2027-01-04)
+        legs(c, p.get('walk'), t, -40, 6.5); c.move_to(-8, -80); c.curve_to(-14, -66, -13, -52, -11, -38); c.line_to(11, -38); c.curve_to(12, -52, 13, -66, 9, -81); c.close_path(); c.fill()
+        fill(c, [(-12.5, -58), (12.5, -58), (12, -45), (-12, -45)]); fill(c, [(-11, -45), (11, -45), (12, -37), (-12, -37)])
+        head(c, 0, -89, 7, .3, .1); fill(c, [(-8, -94), (-11, -80), (-8, -76), (-4, -84), (-3, -93)])                    # hair down to the shoulders
+        c.save(); c.translate(0, -95); c.scale(1, .26); c.arc(0, 0, 17, 0, 2 * PI); c.restore(); c.fill(); fill(c, [(-8, -95), (-7, -104), (7, -104), (8, -95)])   # wide brim + low crown
+        if k == 'uhorcik': c.move_to(-7.5, -86); c.curve_to(-14, -80, -13, -72, -8, -66); c.curve_to(-1, -72, 3, -78, 2, -85); c.close_path(); c.fill()
+        h = limb(c, -4, -75, a, b, 16, 16, 7.5, 5.4)
     else:
         legs(c, p.get('walk'), t, -42, 6); c.move_to(-7, -80); c.curve_to(-11, -64, -10, -50, -11, -36); c.line_to(11, -36); c.curve_to(10, -52, 11, -66, 8, -81); c.close_path(); c.fill()
         head(c, 0, -89, 8.6 if k == 'chlapec' else 7, .25, 0)
@@ -83,6 +90,7 @@ def puppet(c, p, t, a, b):
     if hold == 'pick': c.save(); c.translate(*h); c.rotate(p.get('sword', .5)); c.set_line_width(2.6); c.move_to(0, 12); c.line_to(0, -34); c.stroke(); c.set_line_width(3.4); c.move_to(-17, -27); c.curve_to(-8, -36, 8, -36, 17, -27); c.stroke(); c.restore()
     if hold == 'kahan': c.set_line_width(1); c.move_to(*h); c.line_to(h[0], h[1] + 6); c.stroke(); fill(c, [(h[0] - 6, h[1] + 6), (h[0] + 6, h[1] + 6), (h[0] + 4, h[1] + 11), (h[0] - 4, h[1] + 11)])
     if hold == 'halberd': c.save(); c.translate(*h); c.rotate(p.get('sword', 0)); c.set_line_width(2.6); c.move_to(0, 40); c.line_to(0, -62); c.stroke(); fill(c, [(0, -70), (1.5, -62), (-1.5, -62)]); fill(c, [(0, -60), (-14, -62), (-16, -52), (-12, -44), (0, -47)]); fill(c, [(0, -58), (9, -54), (0, -51)]); c.restore()
+    if hold == 'valaska': c.save(); c.translate(*h); c.rotate(p.get('sword', .2)); c.set_line_width(2.4); c.move_to(0, 30); c.line_to(0, -48); c.stroke(); fill(c, [(0, -50), (-11, -52), (-13, -44), (-9, -40), (0, -43)]); fill(c, [(0, -51), (5, -50), (0, -45)]); c.restore()
     if hold == 'cane': c.set_line_width(2.4); c.move_to(*h); c.line_to(h[0] - 1, 0); c.stroke()
     return h
 
@@ -233,6 +241,31 @@ def L_huts(y, xs):                                           # the lazaret: plag
     return f
 
 
+def L_castle(c, W, H):                                       # Bytča: a square castle with corner towers and a gate, on a low bank
+    y = H * .8; x0, x1 = W * .2, W * .8; c.rectangle(x0, y - H * .3, x1 - x0, H * .3); c.fill()
+    for X in (x0, x1): c.rectangle(X - H * .06, y - H * .4, H * .12, H * .4); c.fill(); fill(c, [(X - H * .075, y - H * .4), (X, y - H * .5), (X + H * .075, y - H * .4)])
+    for X in np.arange(x0 + H * .07, x1 - H * .06, H * .045): c.rectangle(X, y - H * .325, H * .022, H * .03); c.fill()
+    c.set_operator(cairo.OPERATOR_CLEAR); [c.rectangle(X, y - H * .22, H * .018, H * .034) or c.fill() for X in np.arange(x0 + H * .1, x1 - H * .1, H * .09)]; c.arc(W * .5, y - H * .07, H * .05, PI, 2 * PI); c.rectangle(W * .5 - H * .05, y - H * .07, H * .1, H * .07); c.fill(); c.set_operator(cairo.OPERATOR_OVER)
+def L_cellwall(c, W, H):                                     # a stone cell: block wall, a small barred window high up
+    r = random.Random(3); wx, wy, ww, wh = W * .62, H * .14, H * .16, H * .2
+    for j, Y in enumerate(np.arange(0, H * .86, H * .07)):
+        for X in np.arange(-H * .05 * (j % 2), W, H * .14): c.rectangle(X + 2, Y + 2, H * .14 - 4 - r.uniform(0, 3), H * .07 - 4); c.fill()
+    c.set_operator(cairo.OPERATOR_CLEAR); c.rectangle(wx, wy, ww, wh); c.fill(); c.set_operator(cairo.OPERATOR_OVER)
+    for k in range(1, 4): c.rectangle(wx + ww * k / 4 - H * .006, wy, H * .012, wh); c.fill()
+    c.rectangle(wx, wy + wh * .5 - H * .006, ww, H * .012); c.fill()
+def L_bars(c, W, H):                                         # cell bars in front of the lens
+    for X in np.arange(W * .04, W, H * .11): c.rectangle(X, 0, H * .014, H); c.fill()
+    c.rectangle(0, H * .12, W, H * .018); c.fill()
+def L_firs(y, seed, n, hmin, hmax):                          # spruce forest of the Fatra
+    def f(c, W, H):
+        r = random.Random(seed)
+        for _ in range(n):
+            x = r.uniform(-.05, 1.05) * W; h = H * r.uniform(hmin, hmax); b = y * H + r.uniform(0, H * .02)
+            for k in range(4): w = h * (.34 - k * .07); top = b - h * (.25 + k * .22); fill(c, [(x - w, top + h * .3), (x, top - h * .05), (x + w, top + h * .3)])
+            c.rectangle(x - h * .02, b - h * .3, h * .04, h * .3); c.fill()
+    return f
+
+
 MINE = [(.45, L_rock(.2, .74, 5, .05)), (.62, L_props((.3, .58), .24, .77, .022)), (.93, L_rock(.13, .8, 9))]
 SETS = {'mine': ('fire', (.5, .5), MINE), 'minelow': ('fire', (.42, .56), [(.5, L_rock(.3, .72, 15, .05)), (.93, L_rock(.24, .8, 19, .04))]),
         'crash': ('fire', (.24, .5), [(.45, L_rock(.2, .74, 5, .05)), (.93, L_rock(.13, .8, 9))]), 'minedark': ('night', (.3, .45), MINE),
@@ -252,8 +285,11 @@ SETS = {'mine': ('fire', (.5, .5), MINE), 'minelow': ('fire', (.42, .56), [(.5, 
         'tavern': ('fire', (.5, .27), [(.72, L_beams), (.93, L_ground(.795))]),
         'church': ('holy', (.5, .3), [(.74, L_arches(2, .62)), (.94, L_ground(.795))]),
         'night': ('night', (.72, .5), [(.4, L_town(.7, 11, .06, .1, .06, .12, 1)), (.9, L_door(True)), (.96, L_ground(.795))]),
-        'room': ('fire', (.52, .52), [(.6, L_window), (.82, L_shelf), (.94, L_ground(.795))])}
-EXTRA = {'mine': [(.97, L_props((-.02, .86), .15, .81, .034))], 'minedark': [(.97, L_props((-.02, .86), .15, .81, .034))], 'crash': [(.97, L_props((.3,), .15, .81, .034, 0)), (.97, L_rubble(.82, 4))], 'square': [(.97, L_crowd(.74, .3, 6, 5))], 'council': [(.96, L_council)], 'desk': [(.97, L_desk)], 'tavern': [(.97, L_table(.06, .4, .655)), (.97, L_mugs((.14,), .655))], 'church': [(.95, L_pews(.665, (.72, .86, 1.0), .2))], 'room': []}
+        'room': ('fire', (.52, .52), [(.6, L_window), (.82, L_shelf), (.94, L_ground(.795))]),
+        'castle': ('night', (.66, .26), [(.42, L_hills(.66, 3, .03)), (.86, L_castle), (.95, L_ground(.8))]),
+        'cell': ('night', (.69, .24), [(.62, L_cellwall), (.95, L_ground(.83))]),
+        'forest': ('dusk', (.5, .4), [(.4, L_firs(.6, 2, 26, .1, .18)), (.7, L_firs(.72, 5, 14, .18, .28)), (.95, L_ground(.8))])}
+EXTRA = {'cell': [(.98, L_bars)], 'mine': [(.97, L_props((-.02, .86), .15, .81, .034))], 'minedark': [(.97, L_props((-.02, .86), .15, .81, .034))], 'crash': [(.97, L_props((.3,), .15, .81, .034, 0)), (.97, L_rubble(.82, 4))], 'square': [(.97, L_crowd(.74, .3, 6, 5))], 'council': [(.96, L_council)], 'desk': [(.97, L_desk)], 'tavern': [(.97, L_table(.06, .4, .655)), (.97, L_mugs((.14,), .655))], 'church': [(.95, L_pews(.665, (.72, .86, 1.0), .2))], 'room': []}
 
 
 def build_set(name, W, H, seed):
@@ -310,6 +346,13 @@ def red(frame, q, W, H, lt, hi):
         c.save(); c.rotate(-.3); c.set_line_width(6); c.move_to(-130, 20); c.line_to(-20, 2); c.move_to(-130, 30); c.line_to(-20, 12); c.stroke(); fill(c, [(-24, -30), (76, -30), (76, 40), (-24, 40)]); c.restore()
         c.set_source_rgba(1, .9, .75, .55); [(c.arc(30 + 14 * math.sin(lt * 2 + i), -70 - i * 34 - (lt * 30 % 34), 16 + i * 5, 0, 2 * PI), c.fill()) for i in range(4)]
     elif k == 'key': c.set_line_width(16); c.arc(-60, 0, 34, 0, 2 * PI); c.stroke(); c.rectangle(-28, -8, 130, 16); c.fill(); [c.rectangle(x, 8, 14, 30) or c.fill() for x in (60, 84)]
+    elif k == 'wig':                                         # a powdered officer's wig: rolled curls and a tied tail
+        [(c.arc(x, y, 26, 0, 2 * PI), c.fill()) for x, y in ((-62, 20), (-58, -22), (-30, -50), (10, -58), (48, -44), (64, -6), (60, 30))]; c.arc(0, -4, 58, 0, 2 * PI); c.fill(); c.set_source_rgb(.45, .04, .04); c.set_line_width(10); c.move_to(56, 40); c.curve_to(90, 70, 80, 110, 110, 130); c.stroke()
+    elif k == 'cheese':                                      # a smoked sheep cheese and a fox fur
+        c.save(); c.scale(1, .62); c.arc(-40, 30, 62, 0, 2 * PI); c.fill(); c.restore(); c.set_source_rgb(.45, .04, .04); c.set_line_width(5); [(c.move_to(-96, y), c.curve_to(-60, y + 12, -20, y + 12, 16, y), c.stroke()) for y in (6, 24, 42)]
+        c.set_source_rgb(.86, .13, .1); c.move_to(40, 50); c.curve_to(60, -10, 120, -40, 150, -20); c.curve_to(120, 0, 110, 40, 140, 70); c.curve_to(100, 90, 60, 80, 40, 50); c.fill(); fill(c, [(140, -24), (156, -50), (162, -18)])
+    elif k == 'valaska': c.save(); c.rotate(.5); c.set_line_width(14); c.move_to(0, 150); c.line_to(0, -120); c.stroke(); fill(c, [(0, -126), (-70, -132), (-84, -86), (-58, -62), (0, -80)]); fill(c, [(0, -128), (34, -122), (0, -96)]); c.restore()
+    elif k == 'book': fill(c, [(-100, -60), (-6, -48), (-6, 70), (-100, 58)]); fill(c, [(6, -48), (100, -60), (100, 58), (6, 70)]); c.set_source_rgb(1, .9, .7); c.set_line_width(4); [(c.move_to(-88, y), c.line_to(-18, y + 10), c.stroke(), c.move_to(18, y + 10), c.line_to(88, y), c.stroke()) for y in (-34, -14, 6, 26)]
     elif k == 'heart': c.scale(1 + .08 * abs(math.sin(lt * 4)), 1 + .08 * abs(math.sin(lt * 4))); c.move_to(0, 52); c.curve_to(-88, -10, -46, -72, 0, -28); c.curve_to(46, -72, 88, -10, 0, 52); c.fill()
     m = arr(s); over(frame, m[..., :3], m[..., 3])
 

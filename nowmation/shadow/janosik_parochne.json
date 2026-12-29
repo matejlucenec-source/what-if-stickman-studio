@@ -1,0 +1,293 @@
+{
+ "slug": "janosik_parochne",
+ "kind": "short",
+ "only": "sk",
+ "pair": "janosik",
+ "angle": "number",
+ "mood": "tension",
+ "date": "2027-01-04",
+ "scenes": [
+  {
+   "say": "Dve. Toľko parochní si Jánošík nechal z jedného lupu.",
+   "set": "forest",
+   "cam": [
+    0.5,
+    0.5,
+    1.1,
+    1.35
+   ],
+   "puppets": [
+    {
+     "kind": "zbojnik",
+     "x": 0.36,
+     "s": 0.48,
+     "face": 1,
+     "hold": null,
+     "arm": [
+      1.3,
+      0.3
+     ]
+    }
+   ],
+   "hold": 0.14,
+   "red": {
+    "kind": "wig",
+    "x": 0.64,
+    "y": 0.44,
+    "at": "@parochní"
+   },
+   "big": [
+    {
+     "t": "2",
+     "at": "@Dve",
+     "x": 0.5,
+     "y": 0.2
+    }
+   ],
+   "sfx": [
+    [
+     "ding",
+     "@Dve"
+    ]
+   ]
+  },
+  {
+   "say": "Pri Garajovom potoku medzi Východnou a Važcom prepadne vdovu po dôstojníkovi.",
+   "set": "road",
+   "cam": [
+    0.5,
+    0.55,
+    1.0,
+    1.2
+   ],
+   "puppets": [
+    {
+     "kind": "zena",
+     "x": 0.66,
+     "s": 0.4,
+     "face": -1,
+     "arm": [
+      0.6,
+      0.9
+     ],
+     "arm2": [
+      2.2,
+      0.2
+     ],
+     "arm_at": "@vdovu"
+    },
+    {
+     "kind": "zbojnik",
+     "x": 0.3,
+     "s": 0.44,
+     "face": 1,
+     "hold": "valaska",
+     "arm": [
+      0.5,
+      1.1
+     ],
+     "dur": 1.5,
+     "from": 0.15
+    }
+   ],
+   "hold": 0.14
+  },
+  {
+   "say": "Cennosti skryje pod kmeň. Kamarát dostane pušku.",
+   "set": "forest",
+   "cam": [
+    0.5,
+    0.6,
+    1.0,
+    1.3
+   ],
+   "puppets": [
+    {
+     "kind": "zbojnik",
+     "x": 0.4,
+     "s": 0.44,
+     "face": 1,
+     "hold": "purse",
+     "arm": [
+      1.6,
+      0.2
+     ],
+     "lean": 0.25
+    },
+    {
+     "kind": "zbojnik",
+     "x": 0.7,
+     "s": 0.42,
+     "face": -1,
+     "arm": [
+      1.2,
+      0.4
+     ]
+    }
+   ],
+   "hold": 0.14,
+   "red": {
+    "kind": "purse",
+    "x": 0.5,
+    "y": 0.74,
+    "at": "@kmeň"
+   }
+  },
+  {
+   "say": "A sebe dve parochne. Nie peniaze. Parochne.",
+   "set": "forest",
+   "cam": [
+    0.5,
+    0.5,
+    1.15,
+    1.45
+   ],
+   "puppets": [
+    {
+     "kind": "zbojnik",
+     "x": 0.4,
+     "s": 0.5,
+     "face": 1,
+     "hold": null,
+     "arm": [
+      1.3,
+      0.3
+     ]
+    }
+   ],
+   "hold": 0.14,
+   "red": {
+    "kind": "wig",
+    "x": 0.66,
+    "y": 0.44,
+    "at": "@Parochne"
+   }
+  },
+  {
+   "say": "Vdova sa nedá. Cez známych po mužovi sa sťažuje. Liptovská župa jej škodu zaplatí.",
+   "set": "council",
+   "cam": [
+    0.5,
+    0.5,
+    1.0,
+    1.2
+   ],
+   "puppets": [
+    {
+     "kind": "zena",
+     "x": 0.36,
+     "s": 0.46,
+     "face": 1,
+     "arm2": [
+      2.3,
+      0.2
+     ],
+     "arm_at": "@sťažuje"
+    },
+    {
+     "kind": "richtar",
+     "x": 0.66,
+     "s": 0.5,
+     "face": -1
+    }
+   ],
+   "hold": 0.14,
+   "red": {
+    "kind": "purse",
+    "x": 0.52,
+    "y": 0.32,
+    "at": "@zaplatí"
+   }
+  },
+  {
+   "say": "Neskôr Jánošíka chytia. Má dvadsaťpäť rokov a pred súdom urobí niečo, čo by si nečakal.",
+   "set": "forest",
+   "cam": [
+    0.5,
+    0.5,
+    1.0,
+    1.2
+   ],
+   "puppets": [
+    {
+     "kind": "zbojnik",
+     "x": 0.6,
+     "s": 0.42,
+     "face": 1,
+     "hold": "valaska",
+     "arm": [
+      0.5,
+      1.1
+     ],
+     "dur": 2,
+     "from": 0.3
+    },
+    {
+     "kind": "straz",
+     "x": 0.22,
+     "s": 0.38,
+     "face": 1,
+     "hold": "halberd",
+     "dur": 3,
+     "from": -0.1
+    }
+   ],
+   "hold": 0.14,
+   "sfx": [
+    [
+     "knock",
+     "@chytia"
+    ]
+   ]
+  },
+  {
+   "say": "Čo urobil a koho tým kryl, je v dlhom videu.",
+   "set": "cell",
+   "cam": [
+    0.5,
+    0.5,
+    1.1,
+    1.3
+   ],
+   "puppets": [
+    {
+     "kind": "zbojnik",
+     "x": 0.5,
+     "s": 0.48,
+     "face": 1,
+     "hold": null,
+     "arm": [
+      0.5,
+      1.1
+     ]
+    }
+   ],
+   "hold": 0.14,
+   "red": {
+    "kind": "wig",
+    "x": 0.72,
+    "y": 0.4,
+    "at": "@kryl"
+   }
+  }
+ ],
+ "thumb_file": "janosik_parochne_thumb.jpg",
+ "sources": [
+  "https://www.noviny.sk/slovensko/313425-hrdina-alebo-zlodej-janosik-lup-chudobe-nerozdaval-tvrdia-historici",
+  "https://www.noviny.sk/zaujimavosti/315506-kratky-proces-narodneho-hrdinu-odsudili-a-popravili-v-priebehu-dvoch-dni",
+  "https://www.noviny.sk/zaujimavosti/236958-janosika-zavesili-pre-parochne-ktore-ukradol-vdove",
+  "https://www.noviny.sk/zaujimavosti/559199-kto-to-bol-uhorcik-toto-je-pribeh-jedneho-z-najvacsich-zbojnikov-slovenska",
+  "https://ct24.ceskatelevize.cz/clanek/svet/janosik-skoncil-na-haku-za-zebro-tak-se-zrodila-legenda-300129",
+  "https://en.wikipedia.org/wiki/Juraj_J%C3%A1no%C5%A1%C3%ADk",
+  "https://www.zaujimavysvet.sk/juraj-janosik-chcete-vediet-ako-bolo-naozaj/",
+  "https://www.teraz.sk/regiony/obec-domaniza-mos-zaujimavosti/272791-clanok.html"
+ ],
+ "post": {
+  "sk": {
+   "title": "Jánošík ukradol dve parochne. Vdova sa nedala",
+   "question": "Čo by si si z lupu nechal ty?",
+   "hashtags": "#jánošík #história #slovensko #shorts",
+   "description": "Prepadnutie vdovy po dôstojníkovi Schardonovi pri Garajovom potoku medzi Východnou a Važcom: Jánošík si podľa prameňov nechal dve parochne. Vdova sa sťažovala a Liptovská župa jej škodu zaplatila.\n\nZdroje:\nhttps://www.noviny.sk/slovensko/313425-hrdina-alebo-zlodej-janosik-lup-chudobe-nerozdaval-tvrdia-historici\nhttps://www.noviny.sk/zaujimavosti/315506-kratky-proces-narodneho-hrdinu-odsudili-a-popravili-v-priebehu-dvoch-dni\nhttps://www.noviny.sk/zaujimavosti/236958-janosika-zavesili-pre-parochne-ktore-ukradol-vdove\nhttps://ct24.ceskatelevize.cz/clanek/svet/janosik-skoncil-na-haku-za-zebro-tak-se-zrodila-legenda-300129"
+  }
+ }
+}

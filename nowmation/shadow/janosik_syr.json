@@ -1,0 +1,240 @@
+{
+ "slug": "janosik_syr",
+ "kind": "short",
+ "only": "sk",
+ "pair": "janosik",
+ "angle": "choice",
+ "mood": "tension",
+ "date": "2027-01-04",
+ "scenes": [
+  {
+   "say": "Syr a líščie kožušiny. A zbojník je zrazu z väzenia von.",
+   "set": "cell",
+   "cam": [
+    0.5,
+    0.55,
+    1.0,
+    1.3
+   ],
+   "puppets": [
+    {
+     "kind": "zbojnik",
+     "x": 0.4,
+     "s": 0.46,
+     "face": 1,
+     "hold": null,
+     "arm": [
+      0.2,
+      0.3
+     ]
+    }
+   ],
+   "hold": 0.14,
+   "red": {
+    "kind": "cheese",
+    "x": 0.66,
+    "y": 0.48,
+    "at": "@Syr"
+   },
+   "sfx": [
+    [
+     "ding",
+     "@Syr"
+    ]
+   ]
+  },
+  {
+   "say": "Jeseň tisíc sedemsto dvanásť. Si Juro Jánošík a sedíš v cele.",
+   "set": "cell",
+   "cam": [
+    0.5,
+    0.5,
+    1.0,
+    1.25
+   ],
+   "puppets": [
+    {
+     "kind": "zbojnik",
+     "x": 0.5,
+     "s": 0.46,
+     "face": 1,
+     "hold": null,
+     "arm": [
+      0.5,
+      1.1
+     ],
+     "lean": 0.1
+    }
+   ],
+   "hold": 0.14,
+   "big": [
+    {
+     "t": "1712",
+     "at": "@tisíc",
+     "x": 0.5,
+     "y": 0.2
+    }
+   ]
+  },
+  {
+   "say": "Za teba sa prihovorí Pavol Láni, podžupan Malohontu.",
+   "set": "council",
+   "cam": [
+    0.5,
+    0.5,
+    1.0,
+    1.2
+   ],
+   "puppets": [
+    {
+     "kind": "richtar",
+     "x": 0.46,
+     "s": 0.5,
+     "face": 1,
+     "arm2": [
+      1.4,
+      0.6
+     ],
+     "arm_at": "@prihovorí"
+    }
+   ],
+   "hold": 0.14
+  },
+  {
+   "say": "Partia mu vraj predtým dala dary. Syr a líščie kožušiny.",
+   "set": "council",
+   "cam": [
+    0.55,
+    0.55,
+    1.1,
+    1.35
+   ],
+   "puppets": [
+    {
+     "kind": "richtar",
+     "x": 0.4,
+     "s": 0.5,
+     "face": 1,
+     "arm": [
+      1.2,
+      0.5
+     ]
+    }
+   ],
+   "hold": 0.14,
+   "red": {
+    "kind": "cheese",
+    "x": 0.66,
+    "y": 0.5,
+    "at": "@Syr"
+   }
+  },
+  {
+   "say": "Dvere sa otvoria. Si voľný. Prešlo ti to.",
+   "set": "cell",
+   "cam": [
+    0.5,
+    0.5,
+    1.0,
+    1.2
+   ],
+   "puppets": [
+    {
+     "kind": "zbojnik",
+     "x": 0.4,
+     "s": 0.46,
+     "face": 1,
+     "hold": null,
+     "arm": [
+      0.5,
+      1.1
+     ],
+     "dur": 2,
+     "from": 0.3
+    }
+   ],
+   "hold": 0.14,
+   "red": {
+    "kind": "key",
+    "x": 0.7,
+    "y": 0.42,
+    "at": "@otvoria"
+   }
+  },
+  {
+   "say": "V horách na teba čaká partia. Doma pokoj a práca.",
+   "set": "road",
+   "cam": [
+    0.5,
+    0.5,
+    1.0,
+    1.15
+   ],
+   "puppets": [
+    {
+     "kind": "zbojnik",
+     "x": 0.5,
+     "s": 0.44,
+     "face": 1,
+     "hold": null,
+     "arm": [
+      0.5,
+      1.1
+     ]
+    }
+   ],
+   "hold": 0.14
+  },
+  {
+   "say": "Kam pôjdeš ty, domov, alebo do hôr? A kam išiel Jánošík, je v dlhom videu.",
+   "set": "road",
+   "cam": [
+    0.5,
+    0.5,
+    1.2,
+    1.0
+   ],
+   "puppets": [
+    {
+     "kind": "zbojnik",
+     "x": 0.5,
+     "s": 0.48,
+     "face": 1,
+     "hold": null,
+     "arm": [
+      0.3,
+      0.5
+     ]
+    }
+   ],
+   "hold": 0.14,
+   "big": [
+    {
+     "t": "?",
+     "at": "@Kam",
+     "x": 0.5,
+     "y": 0.2
+    }
+   ]
+  }
+ ],
+ "thumb_file": "janosik_syr_thumb.jpg",
+ "sources": [
+  "https://www.noviny.sk/slovensko/313425-hrdina-alebo-zlodej-janosik-lup-chudobe-nerozdaval-tvrdia-historici",
+  "https://www.noviny.sk/zaujimavosti/315506-kratky-proces-narodneho-hrdinu-odsudili-a-popravili-v-priebehu-dvoch-dni",
+  "https://www.noviny.sk/zaujimavosti/236958-janosika-zavesili-pre-parochne-ktore-ukradol-vdove",
+  "https://www.noviny.sk/zaujimavosti/559199-kto-to-bol-uhorcik-toto-je-pribeh-jedneho-z-najvacsich-zbojnikov-slovenska",
+  "https://ct24.ceskatelevize.cz/clanek/svet/janosik-skoncil-na-haku-za-zebro-tak-se-zrodila-legenda-300129",
+  "https://en.wikipedia.org/wiki/Juraj_J%C3%A1no%C5%A1%C3%ADk",
+  "https://www.zaujimavysvet.sk/juraj-janosik-chcete-vediet-ako-bolo-naozaj/",
+  "https://www.teraz.sk/regiony/obec-domaniza-mos-zaujimavosti/272791-clanok.html"
+ ],
+ "post": {
+  "sk": {
+   "title": "Jánošíka pustili z väzenia. Pomohol syr?",
+   "question": "Domov, alebo do hôr?",
+   "hashtags": "#jánošík #história #slovensko #shorts",
+   "description": "Na jeseň 1712 Jánošíka zatkli a čoskoro pustili. Za neho sa prihovoril malohontský podžupan Pavol Láni, ktorý podľa prameňov predtým od partie dostal syr a líščie kožušiny (niektoré zdroje spomínajú aj pušku a úplatok).\n\nZdroje:\nhttps://www.noviny.sk/slovensko/313425-hrdina-alebo-zlodej-janosik-lup-chudobe-nerozdaval-tvrdia-historici\nhttps://www.noviny.sk/zaujimavosti/315506-kratky-proces-narodneho-hrdinu-odsudili-a-popravili-v-priebehu-dvoch-dni\nhttps://www.noviny.sk/zaujimavosti/236958-janosika-zavesili-pre-parochne-ktore-ukradol-vdove\nhttps://ct24.ceskatelevize.cz/clanek/svet/janosik-skoncil-na-haku-za-zebro-tak-se-zrodila-legenda-300129"
+  }
+ }
+}

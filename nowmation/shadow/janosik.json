@@ -1,0 +1,2269 @@
+{
+ "slug": "janosik",
+ "kind": "long",
+ "only": "sk",
+ "date": "2027-01-04",
+ "mood": "tension",
+ "scenes": [
+  {
+   "say": "Súd sa ťa pýta, kde je tvoj kamarát. Povieš: je mŕtvy.",
+   "set": "council",
+   "cam": [
+    0.5,
+    0.5,
+    1.0,
+    1.3
+   ],
+   "puppets": [
+    {
+     "kind": "richtar",
+     "x": 0.3,
+     "s": 0.5,
+     "face": 1,
+     "arm": [
+      0.4,
+      0.5
+     ],
+     "arm2": [
+      1.6,
+      0.3
+     ],
+     "arm_at": "@pýta"
+    },
+    {
+     "kind": "zbojnik",
+     "x": 0.7,
+     "s": 0.48,
+     "face": -1,
+     "hold": null,
+     "arm": [
+      0.2,
+      0.3
+     ]
+    }
+   ],
+   "hold": 0.14,
+   "red": {
+    "kind": "candle",
+    "x": 0.5,
+    "y": 0.6,
+    "at": 0
+   },
+   "big": [
+    {
+     "t": "MŔTVY",
+     "at": "@mŕtvy",
+     "x": 0.5,
+     "y": 0.2
+    }
+   ],
+   "sfx": [
+    [
+     "knock",
+     "@mŕtvy"
+    ]
+   ]
+  },
+  {
+   "say": "Lenže ten kamarát žije. Sedí v tom istom väzení ako ty. Pod cudzím menom.",
+   "set": "cell",
+   "cam": [
+    0.5,
+    0.5,
+    1.0,
+    1.3
+   ],
+   "puppets": [
+    {
+     "kind": "uhorcik",
+     "x": 0.5,
+     "s": 0.5,
+     "face": 1,
+     "arm": [
+      0.2,
+      0.3
+     ]
+    }
+   ],
+   "hold": 0.14,
+   "big": [
+    {
+     "t": "ŽIJE",
+     "at": "@žije",
+     "x": 0.5,
+     "y": 0.2
+    }
+   ],
+   "sfx": [
+    [
+     "knock",
+     "@žije"
+    ]
+   ]
+  },
+  {
+   "say": "Stačí, aby ho niekto spoznal. Volajú ťa Juro Jánošík.",
+   "set": "forest",
+   "cam": [
+    0.5,
+    0.55,
+    1.0,
+    1.25
+   ],
+   "puppets": [
+    {
+     "kind": "zbojnik",
+     "x": 0.5,
+     "s": 0.52,
+     "face": 1,
+     "hold": "valaska",
+     "arm": [
+      0.5,
+      1.1
+     ]
+    }
+   ],
+   "hold": 0.14,
+   "big": [
+    {
+     "t": "JÁNOŠÍK",
+     "at": "@Jánošík",
+     "x": 0.5,
+     "y": 0.2
+    }
+   ]
+  },
+  {
+   "say": "Na konci zistíš, či tvoja lož vydržala. A čo z legendy o tebe je naozaj pravda.",
+   "set": "cell",
+   "cam": [
+    0.5,
+    0.5,
+    1.1,
+    1.0
+   ],
+   "puppets": [
+    {
+     "kind": "zbojnik",
+     "x": 0.5,
+     "s": 0.46,
+     "face": 1,
+     "hold": null,
+     "arm": [
+      0.3,
+      0.5
+     ]
+    }
+   ],
+   "hold": 0.14
+  },
+  {
+   "say": "Šestnásty marec tisíc sedemsto trinásť. Súd v Liptovskom Mikuláši. Máš dvadsaťpäť rokov.",
+   "set": "council",
+   "cam": [
+    0.5,
+    0.5,
+    1.0,
+    1.15
+   ],
+   "puppets": [
+    {
+     "kind": "richtar",
+     "x": 0.3,
+     "s": 0.46,
+     "face": 1
+    },
+    {
+     "kind": "richtar",
+     "x": 0.5,
+     "s": 0.5,
+     "face": 1
+    },
+    {
+     "kind": "zbojnik",
+     "x": 0.78,
+     "s": 0.42,
+     "face": -1,
+     "hold": null,
+     "arm": [
+      0.2,
+      0.3
+     ]
+    }
+   ],
+   "hold": 0.14,
+   "big": [
+    {
+     "t": "16. 3. 1713",
+     "at": "@Šestnásty",
+     "x": 0.5,
+     "y": 0.18
+    }
+   ]
+  },
+  {
+   "say": "Obžaloba hovorí, že si okrádal dobrých a statočných ľudí.",
+   "set": "council",
+   "cam": [
+    0.5,
+    0.5,
+    1.1,
+    1.3
+   ],
+   "puppets": [
+    {
+     "kind": "muz",
+     "x": 0.42,
+     "s": 0.48,
+     "face": 1,
+     "arm": [
+      1.3,
+      0.5
+     ]
+    }
+   ],
+   "hold": 0.14,
+   "red": {
+    "kind": "letter",
+    "x": 0.62,
+    "y": 0.42,
+    "at": "@Obžaloba"
+   }
+  },
+  {
+   "say": "Vo väzení v Palúdzke medzitým sedí muž, ktorého chytili s tebou. Hovorí si Martin Mravec.",
+   "set": "cell",
+   "cam": [
+    0.5,
+    0.5,
+    1.0,
+    1.25
+   ],
+   "puppets": [
+    {
+     "kind": "uhorcik",
+     "x": 0.5,
+     "s": 0.48,
+     "face": 1,
+     "arm": [
+      0.2,
+      0.3
+     ],
+     "lean": 0.08
+    }
+   ],
+   "hold": 0.14,
+   "big": [
+    {
+     "t": "MARTIN MRAVEC",
+     "at": "@Martin",
+     "x": 0.5,
+     "y": 0.2
+    }
+   ]
+  },
+  {
+   "say": "Súd netuší, kto to je. Ty to vieš. Poznáte sa už roky.",
+   "set": "cell",
+   "cam": [
+    0.5,
+    0.5,
+    1.15,
+    1.4
+   ],
+   "puppets": [
+    {
+     "kind": "uhorcik",
+     "x": 0.5,
+     "s": 0.5,
+     "face": 1,
+     "arm": [
+      0.2,
+      0.3
+     ]
+    }
+   ],
+   "hold": 0.14,
+   "big": [
+    {
+     "t": "?",
+     "at": "@netuší",
+     "x": 0.5,
+     "y": 0.2
+    }
+   ]
+  },
+  {
+   "say": "Jeseň tisíc sedemsto desať. Si cisársky vojak a strážiš väzňov na hrade v Bytči.",
+   "set": "castle",
+   "cam": [
+    0.5,
+    0.5,
+    1.25,
+    1.0
+   ],
+   "puppets": [
+    {
+     "kind": "straz",
+     "x": 0.5,
+     "s": 0.34,
+     "face": 1,
+     "hold": "halberd",
+     "arm": [
+      0.5,
+      1.2
+     ],
+     "dur": 3,
+     "from": 0.3
+    }
+   ],
+   "hold": 0.14,
+   "big": [
+    {
+     "t": "1710",
+     "at": "@tisíc",
+     "x": 0.5,
+     "y": 0.18
+    }
+   ]
+  },
+  {
+   "say": "Ako mladík si bojoval proti cisárovi. Po prehratej bitke pri Trenčíne ťa vzali k cisárskym.",
+   "set": "road",
+   "cam": [
+    0.5,
+    0.5,
+    1.0,
+    1.15
+   ],
+   "puppets": [
+    {
+     "kind": "straz",
+     "x": 0.3,
+     "s": 0.36,
+     "face": 1,
+     "hold": "halberd",
+     "arm": [
+      0.5,
+      1.2
+     ],
+     "lean": 0.1,
+     "dur": 3,
+     "from": 0.6
+    }
+   ],
+   "hold": 0.14,
+   "red": {
+    "kind": "crack",
+    "x": 0.7,
+    "y": 0.45,
+    "at": "@prehratej"
+   }
+  },
+  {
+   "say": "V cele sedí zbojník Tomáš Uhorčík. Je len o pár rokov starší.",
+   "set": "cell",
+   "cam": [
+    0.4,
+    0.55,
+    1.0,
+    1.25
+   ],
+   "puppets": [
+    {
+     "kind": "uhorcik",
+     "x": 0.36,
+     "s": 0.48,
+     "face": 1,
+     "arm": [
+      0.2,
+      0.4
+     ],
+     "lean": 0.08
+    }
+   ],
+   "hold": 0.14,
+   "big": [
+    {
+     "t": "UHORČÍK",
+     "at": "@Uhorčík",
+     "x": 0.5,
+     "y": 0.2
+    }
+   ]
+  },
+  {
+   "say": "Nosíš mu jedlo. Rozprávate sa. Stanete sa kamarátmi.",
+   "set": "cell",
+   "cam": [
+    0.5,
+    0.55,
+    1.05,
+    1.3
+   ],
+   "puppets": [
+    {
+     "kind": "straz",
+     "x": 0.66,
+     "s": 0.46,
+     "face": -1,
+     "hold": "halberd",
+     "arm": [
+      0.8,
+      0.5
+     ],
+     "arm2": [
+      1.4,
+      0.4
+     ],
+     "arm_at": "@Rozprávate"
+    },
+    {
+     "kind": "uhorcik",
+     "x": 0.34,
+     "s": 0.46,
+     "face": 1,
+     "arm": [
+      0.4,
+      0.5
+     ],
+     "arm2": [
+      1.3,
+      0.5
+     ],
+     "arm_at": "@kamarátmi"
+    }
+   ],
+   "hold": 0.14,
+   "red": {
+    "kind": "heart",
+    "x": 0.5,
+    "y": 0.34,
+    "at": "@kamarátmi"
+   }
+  },
+  {
+   "say": "A jednej noci je cela prázdna.",
+   "set": "cell",
+   "cam": [
+    0.5,
+    0.5,
+    1.0,
+    1.35
+   ],
+   "puppets": [],
+   "hold": 0.14,
+   "red": {
+    "kind": "candle",
+    "x": 0.3,
+    "y": 0.62,
+    "at": 0
+   },
+   "sfx": [
+    [
+     "knock",
+     "@prázdna"
+    ]
+   ]
+  },
+  {
+   "say": "Historici si myslia, že si mu pomohol utiecť.",
+   "set": "castle",
+   "cam": [
+    0.5,
+    0.55,
+    1.0,
+    1.2
+   ],
+   "puppets": [
+    {
+     "kind": "uhorcik",
+     "x": 0.7,
+     "s": 0.3,
+     "face": 1,
+     "dur": 4,
+     "walk": true,
+     "from": 0.4
+    },
+    {
+     "kind": "straz",
+     "x": 0.3,
+     "s": 0.36,
+     "face": 1,
+     "hold": "halberd",
+     "arm": [
+      0.8,
+      0.5
+     ],
+     "arm2": [
+      1.8,
+      0.2
+     ],
+     "arm_at": "@utiecť"
+    }
+   ],
+   "hold": 0.14,
+   "red": {
+    "kind": "key",
+    "x": 0.5,
+    "y": 0.4,
+    "at": "@pomohol"
+   }
+  },
+  {
+   "say": "Rodičia ťa z armády vykúpia. Ideš domov do Terchovej.",
+   "set": "town",
+   "cam": [
+    0.5,
+    0.5,
+    1.0,
+    1.15
+   ],
+   "puppets": [
+    {
+     "kind": "muz",
+     "x": 0.62,
+     "s": 0.36,
+     "face": -1,
+     "hold": "purse",
+     "arm": [
+      0.9,
+      0.5
+     ]
+    },
+    {
+     "kind": "straz",
+     "x": 0.36,
+     "s": 0.36,
+     "face": 1,
+     "hold": "halberd",
+     "arm": [
+      0.5,
+      1.2
+     ],
+     "dur": 3,
+     "from": 0.1
+    }
+   ],
+   "hold": 0.14,
+   "red": {
+    "kind": "purse",
+    "x": 0.5,
+    "y": 0.4,
+    "at": "@vykúpia"
+   },
+   "big": [
+    {
+     "t": "TERCHOVÁ",
+     "at": "@Terchovej",
+     "x": 0.5,
+     "y": 0.18
+    }
+   ]
+  },
+  {
+   "say": "Ale Uhorčík ťa nájde. Má partiu v horách. Pridáš sa.",
+   "set": "forest",
+   "cam": [
+    0.5,
+    0.55,
+    1.0,
+    1.15
+   ],
+   "puppets": [
+    {
+     "kind": "uhorcik",
+     "x": 0.62,
+     "s": 0.42,
+     "face": -1,
+     "hold": "valaska",
+     "arm": [
+      0.5,
+      1.1
+     ]
+    },
+    {
+     "kind": "zbojnik",
+     "x": 0.3,
+     "s": 0.42,
+     "face": 1,
+     "hold": null,
+     "arm": [
+      0.3,
+      0.5
+     ],
+     "arm2": [
+      1.6,
+      0.4
+     ],
+     "arm_at": "@Pridáš"
+    },
+    {
+     "kind": "zbojnik",
+     "x": 0.82,
+     "s": 0.36,
+     "face": -1,
+     "at": "@partiu"
+    }
+   ],
+   "hold": 0.14
+  },
+  {
+   "say": "Na Morave prepadnete kupcov. Ich plátno predáte za sedemdesiat zlatých.",
+   "set": "road",
+   "cam": [
+    0.5,
+    0.5,
+    1.0,
+    1.2
+   ],
+   "puppets": [
+    {
+     "kind": "muz",
+     "x": 0.7,
+     "s": 0.36,
+     "face": -1,
+     "hold": "purse",
+     "lean": -0.15
+    },
+    {
+     "kind": "zbojnik",
+     "x": 0.3,
+     "s": 0.4,
+     "face": 1,
+     "hold": "valaska",
+     "arm": [
+      0.5,
+      1.1
+     ],
+     "dur": 1.5,
+     "arm2": [
+      2.2,
+      0.3
+     ],
+     "arm_at": "@prepadnete",
+     "from": 0.1
+    }
+   ],
+   "hold": 0.14,
+   "red": {
+    "kind": "bale",
+    "x": 0.5,
+    "y": 0.66,
+    "at": "@plátno"
+   },
+   "big": [
+    {
+     "t": "70 ZLATÝCH",
+     "at": "@sedemdesiat",
+     "x": 0.5,
+     "y": 0.18
+    }
+   ]
+  },
+  {
+   "say": "Potom sa Uhorčík chce oženiť. Odíde do Klenovca a dá si nové meno.",
+   "set": "night",
+   "cam": [
+    0.6,
+    0.5,
+    1.0,
+    1.3
+   ],
+   "puppets": [
+    {
+     "kind": "uhorcik",
+     "x": 0.4,
+     "s": 0.44,
+     "face": 1,
+     "dur": 3,
+     "from": 0.2
+    },
+    {
+     "kind": "zena",
+     "x": 0.66,
+     "s": 0.4,
+     "face": -1
+    }
+   ],
+   "hold": 0.14,
+   "red": {
+    "kind": "heart",
+    "x": 0.54,
+    "y": 0.36,
+    "at": "@oženiť"
+   }
+  },
+  {
+   "say": "Martin Mravec. Áno, ten muž, čo teraz sedí v Palúdzke.",
+   "set": "cell",
+   "cam": [
+    0.5,
+    0.5,
+    1.2,
+    1.5
+   ],
+   "puppets": [
+    {
+     "kind": "uhorcik",
+     "x": 0.5,
+     "s": 0.52,
+     "face": 1,
+     "arm": [
+      0.2,
+      0.3
+     ]
+    }
+   ],
+   "hold": 0.14,
+   "big": [
+    {
+     "t": "MARTIN MRAVEC",
+     "at": "@Martin",
+     "x": 0.5,
+     "y": 0.2
+    }
+   ],
+   "sfx": [
+    [
+     "knock",
+     "@Mravec"
+    ]
+   ]
+  },
+  {
+   "say": "Partiu nechá tebe. Máš dvadsaťtri rokov a si kapitán zbojníkov.",
+   "set": "forest",
+   "cam": [
+    0.5,
+    0.55,
+    1.0,
+    1.3
+   ],
+   "puppets": [
+    {
+     "kind": "zbojnik",
+     "x": 0.5,
+     "s": 0.54,
+     "face": 1,
+     "hold": "valaska",
+     "arm": [
+      0.5,
+      1.1
+     ],
+     "arm2": [
+      2.4,
+      0.3
+     ],
+     "arm_at": "@kapitán"
+    },
+    {
+     "kind": "zbojnik",
+     "x": 0.2,
+     "s": 0.4,
+     "face": 1,
+     "hold": "valaska",
+     "arm": [
+      0.5,
+      1.1
+     ]
+    },
+    {
+     "kind": "zbojnik",
+     "x": 0.82,
+     "s": 0.4,
+     "face": -1,
+     "hold": "valaska",
+     "arm": [
+      0.5,
+      1.1
+     ]
+    }
+   ],
+   "hold": 0.14,
+   "big": [
+    {
+     "t": "KAPITÁN",
+     "at": "@kapitán",
+     "x": 0.5,
+     "y": 0.18
+    }
+   ]
+  },
+  {
+   "say": "Späť na súde. Obhajca Baltazár Palugyay hovorí: je mladý a pri lúpežiach nikoho nezranil ani nezabil.",
+   "set": "council",
+   "cam": [
+    0.5,
+    0.5,
+    1.0,
+    1.2
+   ],
+   "puppets": [
+    {
+     "kind": "richtar",
+     "x": 0.4,
+     "s": 0.48,
+     "face": 1,
+     "arm": [
+      0.4,
+      0.5
+     ],
+     "arm2": [
+      1.5,
+      0.4
+     ],
+     "arm_at": "@mladý"
+    },
+    {
+     "kind": "zbojnik",
+     "x": 0.72,
+     "s": 0.42,
+     "face": -1,
+     "hold": null,
+     "arm": [
+      0.2,
+      0.3
+     ]
+    }
+   ],
+   "hold": 0.14
+  },
+  {
+   "say": "A vinu zvalí na Uhorčíka. Vraj ťa k partii zaviazal prísahou.",
+   "set": "council",
+   "cam": [
+    0.5,
+    0.5,
+    1.05,
+    1.25
+   ],
+   "puppets": [
+    {
+     "kind": "richtar",
+     "x": 0.4,
+     "s": 0.48,
+     "face": 1,
+     "arm": [
+      1.6,
+      0.3
+     ]
+    },
+    {
+     "kind": "zbojnik",
+     "x": 0.72,
+     "s": 0.42,
+     "face": -1,
+     "hold": null,
+     "arm": [
+      0.2,
+      0.3
+     ]
+    }
+   ],
+   "hold": 0.14,
+   "red": {
+    "kind": "heart",
+    "x": 0.56,
+    "y": 0.3,
+    "at": "@prísahou"
+   }
+  },
+  {
+   "say": "Súd sa spýta: A kde je Uhorčík?",
+   "set": "council",
+   "cam": [
+    0.5,
+    0.45,
+    1.2,
+    1.45
+   ],
+   "puppets": [
+    {
+     "kind": "richtar",
+     "x": 0.5,
+     "s": 0.5,
+     "face": 1,
+     "arm": [
+      0.4,
+      0.5
+     ],
+     "arm2": [
+      2.3,
+      0.2
+     ],
+     "arm_at": "@kde"
+    }
+   ],
+   "hold": 0.14,
+   "big": [
+    {
+     "t": "KDE JE?",
+     "at": "@kde",
+     "x": 0.5,
+     "y": 0.2
+    }
+   ],
+   "sfx": [
+    [
+     "knock",
+     "@Uhorčík"
+    ]
+   ]
+  },
+  {
+   "say": "Môžeš ukázať na Martina Mravca. Možno by sa to obrátilo proti nemu, nie proti tebe.",
+   "set": "cell",
+   "cam": [
+    0.5,
+    0.5,
+    1.1,
+    1.35
+   ],
+   "puppets": [
+    {
+     "kind": "zbojnik",
+     "x": 0.34,
+     "s": 0.46,
+     "face": 1,
+     "hold": null,
+     "arm": [
+      0.3,
+      0.5
+     ],
+     "arm2": [
+      1.5,
+      0.3
+     ],
+     "arm_at": "@ukázať"
+    },
+    {
+     "kind": "uhorcik",
+     "x": 0.68,
+     "s": 0.46,
+     "face": -1,
+     "arm": [
+      0.2,
+      0.3
+     ]
+    }
+   ],
+   "hold": 0.14
+  },
+  {
+   "say": "Čo urobíš ty? Povieš pravdu, alebo budeš kryť kamaráta?",
+   "set": "council",
+   "cam": [
+    0.5,
+    0.5,
+    1.25,
+    1.0
+   ],
+   "puppets": [
+    {
+     "kind": "zbojnik",
+     "x": 0.5,
+     "s": 0.5,
+     "face": 1,
+     "hold": null,
+     "arm": [
+      0.2,
+      0.3
+     ]
+    }
+   ],
+   "hold": 0.14,
+   "big": [
+    {
+     "t": "?",
+     "at": "@Čo",
+     "x": 0.5,
+     "y": 0.2
+    }
+   ]
+  },
+  {
+   "say": "Povieš: Uhorčík zahynul v Kremnických vrchoch.",
+   "set": "council",
+   "cam": [
+    0.6,
+    0.5,
+    1.1,
+    1.4
+   ],
+   "puppets": [
+    {
+     "kind": "zbojnik",
+     "x": 0.6,
+     "s": 0.5,
+     "face": -1,
+     "hold": null,
+     "arm": [
+      0.3,
+      0.5
+     ]
+    }
+   ],
+   "hold": 0.14,
+   "big": [
+    {
+     "t": "ZAHYNUL",
+     "at": "@zahynul",
+     "x": 0.5,
+     "y": 0.2
+    }
+   ],
+   "sfx": [
+    [
+     "ding",
+     "@zahynul"
+    ]
+   ]
+  },
+  {
+   "say": "Súd zatiaľ netuší, že Martin Mravec je Uhorčík.",
+   "set": "cell",
+   "cam": [
+    0.5,
+    0.5,
+    1.0,
+    1.3
+   ],
+   "puppets": [
+    {
+     "kind": "uhorcik",
+     "x": 0.5,
+     "s": 0.5,
+     "face": 1,
+     "arm": [
+      0.2,
+      0.3
+     ]
+    }
+   ],
+   "hold": 0.14
+  },
+  {
+   "say": "Teraz si asi myslíš: no jasné, Jánošík. Bral bohatým a dával chudobným.",
+   "set": "town",
+   "cam": [
+    0.5,
+    0.5,
+    1.0,
+    1.15
+   ],
+   "puppets": [
+    {
+     "kind": "zbojnik",
+     "x": 0.4,
+     "s": 0.44,
+     "face": 1,
+     "hold": "purse",
+     "arm": [
+      0.6,
+      0.4
+     ],
+     "arm2": [
+      1.4,
+      0.4
+     ],
+     "arm_at": "@dával"
+    },
+    {
+     "kind": "zena",
+     "x": 0.64,
+     "s": 0.38,
+     "face": -1,
+     "arm": [
+      0.6,
+      0.9
+     ],
+     "arm2": [
+      1.3,
+      0.6
+     ],
+     "arm_at": "@chudobným"
+    }
+   ],
+   "hold": 0.14,
+   "red": {
+    "kind": "purse",
+    "x": 0.52,
+    "y": 0.4,
+    "at": "@dával"
+   }
+  },
+  {
+   "say": "Tak to hovorí legenda. Historička Diana Duchoňová zo Slovenskej akadémie vied hovorí: v prameňoch o tom nie je ani zmienka.",
+   "set": "desk",
+   "cam": [
+    0.5,
+    0.5,
+    1.0,
+    1.25
+   ],
+   "puppets": [
+    {
+     "kind": "zena",
+     "x": 0.42,
+     "s": 0.46,
+     "face": 1,
+     "arm": [
+      0.9,
+      0.5
+     ],
+     "arm2": [
+      1.3,
+      0.1
+     ],
+     "arm_at": "@ani"
+    }
+   ],
+   "hold": 0.14,
+   "red": {
+    "kind": "letter",
+    "x": 0.7,
+    "y": 0.5,
+    "at": "@prameňoch"
+   },
+   "big": [
+    {
+     "t": "0",
+     "at": "@ani",
+     "x": 0.5,
+     "y": 0.2
+    }
+   ]
+  },
+  {
+   "say": "Pár prsteňov vraj mali dostať dievčatá v Terchovej. Inak ste brali hlavne veci pre seba.",
+   "set": "town",
+   "cam": [
+    0.5,
+    0.5,
+    1.0,
+    1.15
+   ],
+   "puppets": [
+    {
+     "kind": "zena",
+     "x": 0.36,
+     "s": 0.36,
+     "face": 1,
+     "arm": [
+      0.6,
+      0.9
+     ],
+     "arm2": [
+      1.4,
+      0.5
+     ],
+     "arm_at": "@prsteňov"
+    },
+    {
+     "kind": "zbojnik",
+     "x": 0.64,
+     "s": 0.42,
+     "face": -1,
+     "hold": "purse",
+     "arm": [
+      1.2,
+      0.5
+     ]
+    }
+   ],
+   "hold": 0.14,
+   "red": {
+    "kind": "purse",
+    "x": 0.5,
+    "y": 0.36,
+    "at": "@seba"
+   }
+  },
+  {
+   "say": "A súd má proti tebe viac. V septembri tisíc sedemsto dvanásť jeden z tvojej partie postrelí farára z Domaniže.",
+   "set": "road",
+   "cam": [
+    0.5,
+    0.5,
+    1.0,
+    1.2
+   ],
+   "puppets": [
+    {
+     "kind": "zbojnik",
+     "x": 0.3,
+     "s": 0.38,
+     "face": 1,
+     "hold": "valaska",
+     "arm": [
+      0.5,
+      1.1
+     ]
+    },
+    {
+     "kind": "muz",
+     "x": 0.66,
+     "s": 0.36,
+     "face": -1,
+     "lean": 0.3
+    }
+   ],
+   "hold": 0.14,
+   "red": {
+    "kind": "candle",
+    "x": 0.5,
+    "y": 0.3,
+    "at": "@farára"
+   },
+   "big": [
+    {
+     "t": "1712",
+     "at": "@tisíc",
+     "x": 0.5,
+     "y": 0.18
+    }
+   ]
+  },
+  {
+   "say": "O mesiac farár zomrie. Že si tam bol, nikto nedokázal. Ale obviňujú teba.",
+   "set": "council",
+   "cam": [
+    0.5,
+    0.55,
+    1.0,
+    1.25
+   ],
+   "puppets": [
+    {
+     "kind": "richtar",
+     "x": 0.4,
+     "s": 0.5,
+     "face": 1,
+     "arm2": [
+      2.2,
+      0.3
+     ],
+     "arm_at": "@teba"
+    },
+    {
+     "kind": "zbojnik",
+     "x": 0.7,
+     "s": 0.44,
+     "face": -1,
+     "hold": null,
+     "arm": [
+      0.2,
+      0.3
+     ]
+    }
+   ],
+   "hold": 0.14,
+   "big": [
+    {
+     "t": "TY?",
+     "at": "@teba",
+     "x": 0.5,
+     "y": 0.2
+    }
+   ]
+  },
+  {
+   "say": "Lúpeže priznáš. Vraždu farára popieraš.",
+   "set": "council",
+   "cam": [
+    0.6,
+    0.5,
+    1.1,
+    1.35
+   ],
+   "puppets": [
+    {
+     "kind": "zbojnik",
+     "x": 0.6,
+     "s": 0.5,
+     "face": -1,
+     "hold": null,
+     "arm": [
+      0.3,
+      0.5
+     ],
+     "arm2": [
+      1.8,
+      0.1
+     ],
+     "arm_at": "@popieraš"
+    }
+   ],
+   "hold": 0.14,
+   "big": [
+    {
+     "t": "NIE",
+     "at": "@popieraš",
+     "x": 0.5,
+     "y": 0.2
+    }
+   ]
+  },
+  {
+   "say": "Súd vie, že ťa už raz chytili. Na jeseň tisíc sedemsto dvanásť. A čoskoro ťa pustili.",
+   "set": "cell",
+   "cam": [
+    0.5,
+    0.5,
+    1.0,
+    1.2
+   ],
+   "puppets": [
+    {
+     "kind": "zbojnik",
+     "x": 0.4,
+     "s": 0.46,
+     "face": 1,
+     "hold": null,
+     "arm": [
+      0.5,
+      1.1
+     ],
+     "dur": 3,
+     "at": "@pustili",
+     "from": 0.3
+    }
+   ],
+   "hold": 0.14,
+   "red": {
+    "kind": "key",
+    "x": 0.7,
+    "y": 0.42,
+    "at": "@pustili"
+   }
+  },
+  {
+   "say": "Za teba sa vtedy prihovoril podžupan Pavol Láni. Partia mu vraj predtým dala syr a líščie kožušiny.",
+   "set": "council",
+   "cam": [
+    0.55,
+    0.55,
+    1.1,
+    1.35
+   ],
+   "puppets": [
+    {
+     "kind": "richtar",
+     "x": 0.4,
+     "s": 0.52,
+     "face": 1,
+     "arm": [
+      1.2,
+      0.5
+     ]
+    }
+   ],
+   "hold": 0.14,
+   "red": {
+    "kind": "cheese",
+    "x": 0.66,
+    "y": 0.5,
+    "at": "@syr"
+   },
+   "sfx": [
+    [
+     "ding",
+     "@syr"
+    ]
+   ]
+  },
+  {
+   "say": "Potom prišiel lup, po ktorom sa po tebe začalo pátrať naozaj.",
+   "set": "forest",
+   "cam": [
+    0.5,
+    0.5,
+    1.0,
+    1.3
+   ],
+   "puppets": [
+    {
+     "kind": "zbojnik",
+     "x": 0.5,
+     "s": 0.5,
+     "face": 1,
+     "hold": "valaska",
+     "arm": [
+      0.5,
+      1.1
+     ],
+     "dur": 2,
+     "from": 0.2
+    }
+   ],
+   "hold": 0.14,
+   "sfx": [
+    [
+     "knock",
+     "@naozaj"
+    ]
+   ]
+  },
+  {
+   "say": "Pri Garajovom potoku ste prepadli vdovu po dôstojníkovi. Cennosti si skryl pod kmeň.",
+   "set": "road",
+   "cam": [
+    0.5,
+    0.55,
+    1.0,
+    1.2
+   ],
+   "puppets": [
+    {
+     "kind": "zena",
+     "x": 0.66,
+     "s": 0.4,
+     "face": -1,
+     "arm": [
+      0.6,
+      0.9
+     ],
+     "arm2": [
+      2.2,
+      0.2
+     ],
+     "arm_at": "@vdovu"
+    },
+    {
+     "kind": "zbojnik",
+     "x": 0.3,
+     "s": 0.44,
+     "face": 1,
+     "hold": "purse",
+     "arm": [
+      0.5,
+      1.1
+     ],
+     "dur": 1.5,
+     "from": 0.15
+    }
+   ],
+   "hold": 0.14,
+   "red": {
+    "kind": "purse",
+    "x": 0.5,
+    "y": 0.74,
+    "at": "@kmeň"
+   }
+  },
+  {
+   "say": "Kamarát dostal pušku. A ty si si nechal dve parochne.",
+   "set": "forest",
+   "cam": [
+    0.5,
+    0.5,
+    1.1,
+    1.4
+   ],
+   "puppets": [
+    {
+     "kind": "zbojnik",
+     "x": 0.36,
+     "s": 0.5,
+     "face": 1,
+     "hold": null,
+     "arm": [
+      1.3,
+      0.3
+     ]
+    }
+   ],
+   "hold": 0.14,
+   "red": {
+    "kind": "wig",
+    "x": 0.64,
+    "y": 0.44,
+    "at": "@parochne"
+   },
+   "big": [
+    {
+     "t": "2 PAROCHNE",
+     "at": "@dve",
+     "x": 0.5,
+     "y": 0.18
+    }
+   ],
+   "sfx": [
+    [
+     "ding",
+     "@parochne"
+    ]
+   ]
+  },
+  {
+   "say": "Vdova mala známych. Liptovská župa jej musela škodu zaplatiť.",
+   "set": "council",
+   "cam": [
+    0.5,
+    0.5,
+    1.0,
+    1.2
+   ],
+   "puppets": [
+    {
+     "kind": "zena",
+     "x": 0.36,
+     "s": 0.46,
+     "face": 1,
+     "arm": [
+      0.6,
+      0.9
+     ],
+     "arm2": [
+      2.3,
+      0.2
+     ],
+     "arm_at": "@známych"
+    },
+    {
+     "kind": "richtar",
+     "x": 0.66,
+     "s": 0.5,
+     "face": -1
+    }
+   ],
+   "hold": 0.14,
+   "red": {
+    "kind": "purse",
+    "x": 0.52,
+    "y": 0.32,
+    "at": "@zaplatiť"
+   }
+  },
+  {
+   "say": "Začiatkom roka tisíc sedemsto trinásť obkľúči dom Martina Mravca v Klenovci asi tridsať ozbrojených mužov.",
+   "set": "night",
+   "cam": [
+    0.5,
+    0.5,
+    1.0,
+    1.3
+   ],
+   "puppets": [
+    {
+     "kind": "straz",
+     "x": 0.12,
+     "s": 0.36,
+     "face": 1,
+     "hold": "halberd"
+    },
+    {
+     "kind": "straz",
+     "x": 0.24,
+     "s": 0.36,
+     "face": 1,
+     "hold": "halberd",
+     "at": "@tridsať"
+    },
+    {
+     "kind": "straz",
+     "x": 0.5,
+     "s": 0.36,
+     "face": -1,
+     "hold": "halberd",
+     "at": "@ozbrojených"
+    },
+    {
+     "kind": "straz",
+     "x": 0.62,
+     "s": 0.36,
+     "face": -1,
+     "hold": "halberd",
+     "at": "@mužov"
+    }
+   ],
+   "hold": 0.14,
+   "big": [
+    {
+     "t": "30",
+     "at": "@tridsať",
+     "x": 0.5,
+     "y": 0.2
+    }
+   ],
+   "sfx": [
+    [
+     "knock",
+     "@obkľúči"
+    ]
+   ]
+  },
+  {
+   "say": "Legenda hovorí o starej žene a hrachu pod nohami. Pre to nemáme žiadny doklad.",
+   "set": "tavern",
+   "cam": [
+    0.5,
+    0.55,
+    1.0,
+    1.2
+   ],
+   "puppets": [
+    {
+     "kind": "zena",
+     "x": 0.3,
+     "s": 0.38,
+     "face": 1,
+     "arm": [
+      0.6,
+      0.9
+     ],
+     "arm2": [
+      1.6,
+      -0.2
+     ],
+     "arm_at": "@hrachu"
+    },
+    {
+     "kind": "zbojnik",
+     "x": 0.64,
+     "s": 0.44,
+     "face": -1,
+     "hold": null,
+     "arm": [
+      0.5,
+      1.1
+     ],
+     "lean": -0.35
+    }
+   ],
+   "hold": 0.14,
+   "red": {
+    "kind": "book",
+    "x": 0.5,
+    "y": 0.3,
+    "at": "@Legenda"
+   }
+  },
+  {
+   "say": "Vojaci odvedú teba aj Martina Mravca. Netušia, koho to vlastne majú.",
+   "set": "cell",
+   "cam": [
+    0.5,
+    0.55,
+    1.0,
+    1.3
+   ],
+   "puppets": [
+    {
+     "kind": "zbojnik",
+     "x": 0.36,
+     "s": 0.46,
+     "face": 1,
+     "hold": null,
+     "arm": [
+      0.2,
+      0.3
+     ]
+    },
+    {
+     "kind": "uhorcik",
+     "x": 0.64,
+     "s": 0.46,
+     "face": -1,
+     "arm": [
+      0.2,
+      0.3
+     ]
+    }
+   ],
+   "hold": 0.14,
+   "big": [
+    {
+     "t": "?",
+     "at": "@Netušia",
+     "x": 0.5,
+     "y": 0.2
+    }
+   ],
+   "sfx": [
+    [
+     "knock",
+     "@odvedú"
+    ]
+   ]
+  },
+  {
+   "say": "Večer po prvom dni súdu. Súd nariadi mučenie, najprv miernejšie, potom tvrdšie.",
+   "set": "cell",
+   "cam": [
+    0.5,
+    0.5,
+    1.0,
+    1.25
+   ],
+   "puppets": [
+    {
+     "kind": "zbojnik",
+     "x": 0.5,
+     "s": 0.46,
+     "face": 1,
+     "hold": null,
+     "arm": [
+      0.2,
+      0.3
+     ],
+     "lean": 0.2
+    }
+   ],
+   "hold": 0.14,
+   "red": {
+    "kind": "candle",
+    "x": 0.76,
+    "y": 0.6,
+    "at": "@mučenie"
+   }
+  },
+  {
+   "say": "Chcú mená. Kto ešte bol v partii? Kto vám pomáhal?",
+   "set": "cell",
+   "cam": [
+    0.5,
+    0.45,
+    1.2,
+    1.45
+   ],
+   "puppets": [
+    {
+     "kind": "zbojnik",
+     "x": 0.5,
+     "s": 0.5,
+     "face": 1,
+     "hold": null,
+     "arm": [
+      0.2,
+      0.3
+     ],
+     "lean": 0.2
+    }
+   ],
+   "hold": 0.14,
+   "big": [
+    {
+     "t": "MENÁ",
+     "at": "@mená",
+     "x": 0.5,
+     "y": 0.2
+    }
+   ]
+  },
+  {
+   "say": "Mená živých kamarátov nepovieš. Vymenuješ len tých, čo sú už mŕtvi.",
+   "set": "cell",
+   "cam": [
+    0.5,
+    0.5,
+    1.15,
+    1.45
+   ],
+   "puppets": [
+    {
+     "kind": "zbojnik",
+     "x": 0.5,
+     "s": 0.5,
+     "face": 1,
+     "hold": null,
+     "arm": [
+      0.2,
+      0.3
+     ]
+    }
+   ],
+   "hold": 0.14,
+   "red": {
+    "kind": "heart",
+    "x": 0.7,
+    "y": 0.36,
+    "at": "@živých"
+   },
+   "big": [
+    {
+     "t": "MLČÍŠ",
+     "at": "@nepovieš",
+     "x": 0.5,
+     "y": 0.2
+    }
+   ]
+  },
+  {
+   "say": "Sedemnásty marec. Rozsudok: smrť.",
+   "set": "council",
+   "cam": [
+    0.5,
+    0.5,
+    1.2,
+    1.0
+   ],
+   "puppets": [
+    {
+     "kind": "richtar",
+     "x": 0.5,
+     "s": 0.52,
+     "face": 1,
+     "arm": [
+      0.4,
+      0.5
+     ],
+     "arm2": [
+      2.3,
+      0.5
+     ],
+     "arm_at": "@smrť"
+    }
+   ],
+   "hold": 0.14,
+   "big": [
+    {
+     "t": "17. 3.",
+     "at": "@Sedemnásty",
+     "x": 0.5,
+     "y": 0.18
+    }
+   ],
+   "sfx": [
+    [
+     "ding",
+     "@smrť"
+    ]
+   ]
+  },
+  {
+   "say": "Kedy presne ťa popravili, pramene neuvádzajú jednotne.",
+   "set": "townnight",
+   "cam": [
+    0.5,
+    0.5,
+    1.0,
+    1.1
+   ],
+   "puppets": [],
+   "hold": 0.14,
+   "red": {
+    "kind": "candle",
+    "x": 0.5,
+    "y": 0.6,
+    "at": 0
+   }
+  },
+  {
+   "say": "A muž vo väzení, ktorý si hovorí Martin Mravec?",
+   "set": "cell",
+   "cam": [
+    0.5,
+    0.5,
+    1.0,
+    1.3
+   ],
+   "puppets": [
+    {
+     "kind": "uhorcik",
+     "x": 0.5,
+     "s": 0.5,
+     "face": 1,
+     "arm": [
+      0.2,
+      0.3
+     ]
+    }
+   ],
+   "hold": 0.14,
+   "big": [
+    {
+     "t": "?",
+     "at": "@Mravec",
+     "x": 0.5,
+     "y": 0.2
+    }
+   ]
+  },
+  {
+   "say": "Najneskôr v apríli súd vie, kto to je. Súdia Tomáša Uhorčíka.",
+   "set": "council",
+   "cam": [
+    0.5,
+    0.5,
+    1.0,
+    1.2
+   ],
+   "puppets": [
+    {
+     "kind": "richtar",
+     "x": 0.4,
+     "s": 0.5,
+     "face": 1,
+     "arm": [
+      0.4,
+      0.5
+     ],
+     "arm2": [
+      2.2,
+      0.4
+     ],
+     "arm_at": "@Uhorčíka"
+    },
+    {
+     "kind": "uhorcik",
+     "x": 0.72,
+     "s": 0.44,
+     "face": -1,
+     "arm": [
+      0.2,
+      0.3
+     ]
+    }
+   ],
+   "hold": 0.14,
+   "big": [
+    {
+     "t": "APRÍL",
+     "at": "@apríli",
+     "x": 0.5,
+     "y": 0.18
+    }
+   ],
+   "sfx": [
+    [
+     "knock",
+     "@Uhorčíka"
+    ]
+   ]
+  },
+  {
+   "say": "Aj jeho odsúdia na smrť.",
+   "set": "council",
+   "cam": [
+    0.5,
+    0.5,
+    1.2,
+    1.0
+   ],
+   "puppets": [
+    {
+     "kind": "richtar",
+     "x": 0.5,
+     "s": 0.52,
+     "face": 1,
+     "arm": [
+      0.4,
+      0.5
+     ],
+     "arm2": [
+      2.3,
+      0.5
+     ],
+     "arm_at": "@smrť"
+    }
+   ],
+   "hold": 0.14,
+   "sfx": [
+    [
+     "ding",
+     "@smrť"
+    ]
+   ]
+  },
+  {
+   "say": "Jedna prázdna cela v Bytči. O necelé tri roky dva rozsudky smrti.",
+   "set": "cell",
+   "cam": [
+    0.5,
+    0.5,
+    1.1,
+    1.4
+   ],
+   "puppets": [],
+   "hold": 0.14,
+   "red": {
+    "kind": "key",
+    "x": 0.5,
+    "y": 0.42,
+    "at": "@cela"
+   },
+   "big": [
+    {
+     "t": "2",
+     "at": "@dva",
+     "x": 0.5,
+     "y": 0.2
+    }
+   ]
+  },
+  {
+   "say": "Takmer o stopäťdesiat rokov napíše Ján Botto báseň Smrť Jánošíkova. Učia ju v škole.",
+   "set": "desk",
+   "cam": [
+    0.5,
+    0.5,
+    1.0,
+    1.15
+   ],
+   "puppets": [
+    {
+     "kind": "muz",
+     "x": 0.4,
+     "s": 0.46,
+     "face": 1,
+     "arm": [
+      1.2,
+      0.4
+     ]
+    }
+   ],
+   "hold": 0.14,
+   "red": {
+    "kind": "book",
+    "x": 0.7,
+    "y": 0.46,
+    "at": "@Smrť"
+   },
+   "big": [
+    {
+     "t": "1862",
+     "at": "@stopäťdesiat",
+     "x": 0.5,
+     "y": 0.2
+    }
+   ]
+  },
+  {
+   "say": "Ľudové príbehy ti pridajú čarovný opasok, valašku aj dávanie chudobným.",
+   "set": "forest",
+   "cam": [
+    0.5,
+    0.5,
+    1.0,
+    1.2
+   ],
+   "puppets": [
+    {
+     "kind": "zbojnik",
+     "x": 0.4,
+     "s": 0.52,
+     "face": 1,
+     "hold": "valaska",
+     "arm": [
+      0.5,
+      1.1
+     ],
+     "arm2": [
+      2.3,
+      0.3
+     ],
+     "arm_at": "@chudobným"
+    }
+   ],
+   "hold": 0.14,
+   "red": {
+    "kind": "valaska",
+    "x": 0.7,
+    "y": 0.42,
+    "at": "@valašku"
+   }
+  },
+  {
+   "say": "Historička to hovorí jednoducho: ľudia chcú mať svojich hrdinov.",
+   "set": "desk",
+   "cam": [
+    0.5,
+    0.5,
+    1.0,
+    1.15
+   ],
+   "puppets": [
+    {
+     "kind": "zena",
+     "x": 0.42,
+     "s": 0.46,
+     "face": 1,
+     "arm": [
+      0.9,
+      0.5
+     ]
+    }
+   ],
+   "hold": 0.14,
+   "red": {
+    "kind": "heart",
+    "x": 0.7,
+    "y": 0.4,
+    "at": "@hrdinov"
+   }
+  },
+  {
+   "say": "V spisoch je iný chlap. Na súde klamal, asi aby kryl kamaráta. A kamaráta to nezachránilo.",
+   "set": "cell",
+   "cam": [
+    0.5,
+    0.5,
+    1.0,
+    1.3
+   ],
+   "puppets": [
+    {
+     "kind": "zbojnik",
+     "x": 0.34,
+     "s": 0.46,
+     "face": 1,
+     "hold": null,
+     "arm": [
+      0.2,
+      0.3
+     ]
+    },
+    {
+     "kind": "uhorcik",
+     "x": 0.66,
+     "s": 0.46,
+     "face": -1,
+     "arm": [
+      0.2,
+      0.3
+     ]
+    }
+   ],
+   "hold": 0.14,
+   "red": {
+    "kind": "heart",
+    "x": 0.5,
+    "y": 0.36,
+    "at": "@kryl"
+   }
+  },
+  {
+   "say": "Klamal by si za kamaráta aj ty, keby si vedel, že ho to nezachráni? Napíš to do komentárov.",
+   "set": "cell",
+   "cam": [
+    0.6,
+    0.5,
+    1.0,
+    1.3
+   ],
+   "puppets": [
+    {
+     "kind": "straz",
+     "x": 0.3,
+     "s": 0.46,
+     "face": 1,
+     "hold": "halberd",
+     "arm": [
+      0.5,
+      1.2
+     ]
+    },
+    {
+     "kind": "uhorcik",
+     "x": 0.64,
+     "s": 0.46,
+     "face": -1
+    }
+   ],
+   "hold": 0.14,
+   "red": {
+    "kind": "key",
+    "x": 0.5,
+    "y": 0.42,
+    "at": "@kamaráta"
+   }
+  }
+ ],
+ "review": [
+  {
+   "who": "fakty",
+   "round": 1,
+   "hook": 7,
+   "twist": 6,
+   "tension": 6,
+   "truth": 7,
+   "weakest": "Scény 60 – 65 po rozsudku len prednášajú, čo už divák počul, a „nedával chudobným“ pozná dnes z titulkov skoro každý, takže to nie je skutočný zvrat."
+  },
+  {
+   "who": "fakty",
+   "round": 2,
+   "hook": 8,
+   "twist": 6,
+   "tension": 6,
+   "truth": 6,
+   "weakest": "Pointa „lož vydržala asi mesiac“ nemá oporu v prameňoch a scény 16–25 a 33–34 sú pomalý výklad bez napätia."
+  },
+  {
+   "who": "fakty",
+   "round": 3,
+   "hook": 8,
+   "twist": 7,
+   "tension": 6,
+   "truth": 7,
+   "weakest": "Stred videa (scény 27–38) opustí napätie okolo Uhorčíka a prejde do zoznamu obvinení a lupov; pointa v scéne 48 je potom jedna suchá veta: divák sa nedozvie, ako lož praskla."
+  }
+ ],
+ "shorts": [
+  "janosik_klam",
+  "janosik_syr",
+  "janosik_parochne"
+ ],
+ "thumb_file": "janosik_thumb.jpg",
+ "title5": [
+  "Jánošík na súde klamal. Kvôli komu?",
+  "Jánošík strážil väzňa. Potom väzeň zmizol",
+  "Jánošík povedal súdu, že jeho kamarát je mŕtvy",
+  "Z väzenia ho pustili za syr a kožušiny",
+  "Čo o Jánošíkovi v škole nepovedia"
+ ],
+ "promise": "Komu Jánošík na súde klamal do očí, prečo, a ktorá časť legendy je naozaj pravdivá.",
+ "better_than": "Iné videá prerozprávajú legendu alebo suchý životopis; naše ťa postaví do jeho kože od cely v Bytči po súd, kde klame, aby zachránil muža, ktorého kedysi strážil, a ukáže, čo pridali básnici.",
+ "turns": [
+  1,
+  6,
+  12,
+  18,
+  22,
+  25,
+  28,
+  31,
+  33,
+  37,
+  39,
+  41,
+  44,
+  45,
+  48,
+  51,
+  54
+ ],
+ "choice": 24,
+ "objection": 27,
+ "payoff": 48,
+ "thumb": {
+  "set": "cell",
+  "cam": [
+   0.5,
+   0.5,
+   1,
+   1
+  ],
+  "puppets": []
+ },
+ "sources": [
+  "https://www.noviny.sk/slovensko/313425-hrdina-alebo-zlodej-janosik-lup-chudobe-nerozdaval-tvrdia-historici",
+  "https://www.noviny.sk/zaujimavosti/315506-kratky-proces-narodneho-hrdinu-odsudili-a-popravili-v-priebehu-dvoch-dni",
+  "https://www.noviny.sk/zaujimavosti/236958-janosika-zavesili-pre-parochne-ktore-ukradol-vdove",
+  "https://www.noviny.sk/zaujimavosti/559199-kto-to-bol-uhorcik-toto-je-pribeh-jedneho-z-najvacsich-zbojnikov-slovenska",
+  "https://ct24.ceskatelevize.cz/clanek/svet/janosik-skoncil-na-haku-za-zebro-tak-se-zrodila-legenda-300129",
+  "https://en.wikipedia.org/wiki/Juraj_J%C3%A1no%C5%A1%C3%ADk",
+  "https://www.zaujimavysvet.sk/juraj-janosik-chcete-vediet-ako-bolo-naozaj/",
+  "https://www.teraz.sk/regiony/obec-domaniza-mos-zaujimavosti/272791-clanok.html"
+ ],
+ "post": {
+  "sk": {
+   "title": "Jánošík na súde klamal. Kvôli komu?",
+   "question": "Pustil by si väzňa, keby si vedel, kam ťa to dovedie?",
+   "hashtags": "#jánošík #história #slovensko #terchová #príbeh",
+   "description": "Juraj Jánošík začínal ako cisársky vojak, ktorý na hrade v Bytči strážil väzňa Tomáša Uhorčíka. O dva a pol roka neskôr ich chytili spolu a Jánošík na súde tvrdil, že Uhorčík zahynul v Kremnických vrchoch. Súd vtedy ešte nevedel, že muž chytený s ním pod menom Martin Mravec je Uhorčík. Udalosti, mená a čísla sú z prameňov a z výkladu historikov (zdroje nižšie). Rozhovory a pocity sú dokreslené, nie doložené. Že Jánošík pomohol Uhorčíkovi utiecť, historici považujú za pravdepodobné. Farára z Domaniže postrelil v septembri 1712 iný člen partie; Jánošíkovu účasť nikto nedokázal. Dôvody prepustenia v roku 1712 pramene uvádzajú rôzne (príhovor podžupana Lániho, úplatok). Dátum popravy pramene neuvádzajú jednotne.\n\nZdroje:\nhttps://www.noviny.sk/slovensko/313425-hrdina-alebo-zlodej-janosik-lup-chudobe-nerozdaval-tvrdia-historici\nhttps://www.noviny.sk/zaujimavosti/315506-kratky-proces-narodneho-hrdinu-odsudili-a-popravili-v-priebehu-dvoch-dni\nhttps://www.noviny.sk/zaujimavosti/236958-janosika-zavesili-pre-parochne-ktore-ukradol-vdove\nhttps://www.noviny.sk/zaujimavosti/559199-kto-to-bol-uhorcik-toto-je-pribeh-jedneho-z-najvacsich-zbojnikov-slovenska\nhttps://ct24.ceskatelevize.cz/clanek/svet/janosik-skoncil-na-haku-za-zebro-tak-se-zrodila-legenda-300129\nhttps://en.wikipedia.org/wiki/Juraj_J%C3%A1no%C5%A1%C3%ADk\nhttps://www.zaujimavysvet.sk/juraj-janosik-chcete-vediet-ako-bolo-naozaj/\nhttps://www.teraz.sk/regiony/obec-domaniza-mos-zaujimavosti/272791-clanok.html"
+  }
+ },
+ "status": "NEPREŠLO bránou (3 kolá, napätie 6/6/6, pravda 7/6/7): nie je v week/sets.json"
+}
