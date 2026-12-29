@@ -13,4 +13,5 @@ Idea: 100 people are locked in one place; a simulation with real numbers decides
 5. Real payoff with a number, then a last line that hurts ("It was never locked") and leads back to the first shot.
 6. Every number comes from the simulation (`sim2.py`); assumptions stand in its header.
 7. Thumbnail (`thumb.py`): face with both hands on the head left, people on the floor, full shelves, "DAY n" + yellow plate "n LEFT". Must not give away the reason (air).
+Every Short also gets its own 1080x1920 cover (`thumb_short.json`); the 16:9 one is only for the long video.
 Files of this version: `sim2.py`, `episodes/supermarket2.py`, `thumb.json`.
