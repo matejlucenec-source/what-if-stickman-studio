@@ -20,7 +20,7 @@ def target(n):
         if l[0] in '#\n': continue
         p = l.split(); d[int(p[0])] = [float(x) for x in p[1:4]]
     return d
-rig = json.load(open(D + '/rigs/default.mhskel')); wts = json.load(open(D + '/rigs/default_weights.mhw'))['weights']
+UV0 = UV.copy(); rig = json.load(open(D + '/rigs/default.mhskel')); wts = json.load(open(D + '/rigs/default_weights.mhw'))['weights']
 UNITS = {'open': [('mouth-open', 1)], 'oo': [('mouth-pursing', .8), ('mouth-open', .25)], 'ee': [('mouth-retraction', .7), ('mouth-parling', .5)], 'smile': [('mouth-corner-puller', 1)], 'frown': [('mouth-depression', .9)],
  'blink': [('eye-left-closure', 1), ('eye-right-closure', 1)], 'wide': [('eye-left-opened-up', 1), ('eye-right-opened-up', 1)], 'browup': [('eyebrows-left-up', 1), ('eyebrows-right-up', 1)], 'worry': [('eyebrows-left-inner-up', 1), ('eyebrows-right-inner-up', 1)], 'angry': [('eyebrows-left-down', 1), ('eyebrows-right-down', 1)], 'browR': [('eyebrows-right-up', 1), ('eyebrows-right-extern-up', .8)]}
 def vnoise(P, s, seed):      # smooth 3D value noise, 0..1
@@ -84,8 +84,9 @@ def raster(pos, tri, tuv, attrs, N):
         mask[y0:y1, x0:x1] |= m
     return out, mask
 hexc = lambda h: np.array([int(h[i:i + 2], 16) for i in (1, 3, 5)]) / 255.
-def build(name, macro, detail, paint, puff, goal, scale):
-    global UV; X = V.copy(); [X.__iadd__(target(n) * w) for n, w in macro + detail]; J = {k: X[v].mean(0) for k, v in rig['joints'].items()}; morph = {k: sum(target('expression/units/caucasian/' + n) * w for n, w in u) for k, u in UNITS.items()}
+def build(name, macro, detail, paint, puff, goal, scale, photo=None):
+    if len(sys.argv) > 2 and name not in sys.argv[2:]: return
+    global UV; UV = UV0.copy(); X = V.copy(); [X.__iadd__(target(n) * w) for n, w in macro + detail]; J = {k: X[v].mean(0) for k, v in rig['joints'].items()}; morph = {k: sum(target('expression/units/caucasian/' + n) * w for n, w in u) for k, u in UNITS.items()}
     dom = np.full(nV, '', object); dw = np.zeros(nV)
     for b, l in wts.items():
         for v, w in l:
@@ -131,12 +132,14 @@ def build(name, macro, detail, paint, puff, goal, scale):
     if hr is not None:      # hair has volume: push the scalp out where the painter puts hair
         hk = hr(X[hv], P); q = X[hv]; nr = (np.abs(q[:, 0]) > .56) & (q[:, 1] < P['eyeL'][1] + .28); hk = np.where(nr, 0, hk) * sm(P['eyeL'][1] - .75, P['eyeL'][1] - .1, q[:, 1]); Y[hv] += (N[hv] * [1, 1.05, 1]) * (hk * puff['hairh'])[:, None]
     img = np.zeros((NN * 2, NN, 3)); full = np.zeros((NN * 2, NN), bool)
+    if photo:       # real skin photo (MakeHuman skins, CC0) on the original UVs, with stronger local contrast: pores, wrinkles, blotches
+        ph = Image.open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'skins', photo + '.jpg')).convert('RGB').resize((NN, NN), Image.LANCZOS); a = np.asarray(ph) / 255.; b1 = np.asarray(ph.filter(ImageFilter.GaussianBlur(4))) / 255.; b2 = np.asarray(ph.filter(ImageFilter.GaussianBlur(22))) / 255.; PH = np.zeros((NN * 2, NN, 3)); PH[:NN] = np.clip(a + (1.1 if 'old' in photo else .6) * (a - b1) + (.75 if 'old' in photo else .35) * (b1 - b2), 0, 1)
     for r in rid:
-        k = reg == r; (p, n, c, l), mk = raster(X, tri[k], tuv[k], [X, N, cur, li[:, None]], NN); col = paint(r, p[mk], n[mk], c[mk], l[mk][:, 0], P); img[mk] = np.clip(col, 0, 1); full |= mk
+        k = reg == r; (p, n, c, l), mk = raster(X, tri[k], tuv[k], [X, N, cur, li[:, None]], NN); P['ph'] = PH[mk] if photo else None; col = paint(r, p[mk], n[mk], c[mk], l[mk][:, 0], P); img[mk] = np.clip(col, 0, 1); full |= mk
     im = Image.fromarray((img * 255).astype('uint8'))
     for _ in range(6):       # bleed over the seams
         a = np.asarray(im).copy(); b = np.asarray(im.filter(ImageFilter.MaxFilter(3))); a[~full] = b[~full]; full |= (a.sum(-1) > 0); im = Image.fromarray(a)
-    im.resize((512, 1024), Image.LANCZOS).save(f'{OUT}/{name}.png')
+    im.resize((1024, 2048) if photo else (512, 1024), Image.LANCZOS).save(f'{OUT}/{name}.png')
     keep = np.ones(nV); face = np.max([np.abs(q).sum(1) for q in morph.values()], 0) > .004; keep[hv] = 30; keep[face] = 26; keep[li > .3] = 80; keep[hv[(np.abs(X[hv][:, 0]) > .62) & (np.abs(X[hv][:, 1] - P['eyeL'][1] + .15) < .5)]] = 160; ed = np.linalg.norm(X - P['eyeL'], axis=1) < .32; ed |= np.linalg.norm(X - P['eyeR'], axis=1) < .32; keep[ed] = 90
     t2, u2, r2 = simplify(Y, tri, tuv, R1, keep, goal); print(name, 'triangles', len(tri), '->', len(t2))
     # hair: the scalp once more, pushed out
