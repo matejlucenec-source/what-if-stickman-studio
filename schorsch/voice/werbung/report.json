@@ -313,5 +313,50 @@
     "Dienstag."
    ]
   ]
+ },
+ {
+  "id": "2",
+  "voice": "Algenib",
+  "say": "I reparier ois.",
+  "heard": "und repariert alles.",
+  "dur": 1.22,
+  "route": "chirp",
+  "words": [
+   [
+    0.0,
+    0.14,
+    "und"
+   ],
+   [
+    0.14,
+    0.7,
+    "repariert"
+   ],
+   [
+    0.7,
+    0.96,
+    "alles."
+   ]
+  ]
+ },
+ {
+  "id": "14",
+  "voice": "Algenib",
+  "say": "Is bsetzt.",
+  "heard": "ist besetzt.",
+  "dur": 0.77,
+  "route": "chirp",
+  "words": [
+   [
+    0.0,
+    0.16,
+    "ist"
+   ],
+   [
+    0.16,
+    0.58,
+    "besetzt."
+   ]
+  ]
  }
 ]
