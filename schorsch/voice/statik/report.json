@@ -1,0 +1,791 @@
+[
+ {
+  "id": "1",
+  "voice": "Puck",
+  "say": "Mein erster Tag. Frau Huber hat 'nen Riss in der Wand.",
+  "heard": "Mein erster Tag, Frau Huber hatten Riss in der Wand.",
+  "dur": 3.42,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.28,
+    "Mein"
+   ],
+   [
+    0.28,
+    0.76,
+    "erster"
+   ],
+   [
+    0.76,
+    1.12,
+    "Tag,"
+   ],
+   [
+    1.7,
+    2.0,
+    "Frau"
+   ],
+   [
+    2.0,
+    2.36,
+    "Huber"
+   ],
+   [
+    2.36,
+    2.56,
+    "hatten"
+   ],
+   [
+    2.56,
+    2.9,
+    "Riss"
+   ],
+   [
+    2.9,
+    3.04,
+    "in"
+   ],
+   [
+    3.04,
+    3.12,
+    "der"
+   ],
+   [
+    3.12,
+    3.26,
+    "Wand."
+   ]
+  ]
+ },
+ {
+  "id": "2",
+  "voice": "Algenib",
+  "say": "Is nur 'n kleener.",
+  "heard": "ist nur ein Kleiner.",
+  "dur": 1.28,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.16,
+    "ist"
+   ],
+   [
+    0.16,
+    0.46,
+    "nur"
+   ],
+   [
+    0.46,
+    0.58,
+    "ein"
+   ],
+   [
+    0.58,
+    1.12,
+    "Kleiner."
+   ]
+  ]
+ },
+ {
+  "id": "3",
+  "voice": "Iapetus",
+  "say": "Mahlzeit!",
+  "heard": "Mahlzeit.",
+  "dur": 0.88,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.6,
+    "Mahlzeit."
+   ]
+  ]
+ },
+ {
+  "id": "4",
+  "voice": "Puck",
+  "say": "Da sitzt einer.",
+  "heard": "Da sitzt einer!",
+  "dur": 1.16,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.14,
+    "Da"
+   ],
+   [
+    0.14,
+    0.5,
+    "sitzt"
+   ],
+   [
+    0.5,
+    0.98,
+    "einer!"
+   ]
+  ]
+ },
+ {
+  "id": "5",
+  "voice": "Algenib",
+  "say": "Der wohnt da.",
+  "heard": "Der wohnt da.",
+  "dur": 0.63,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.1,
+    "Der"
+   ],
+   [
+    0.1,
+    0.42,
+    "wohnt"
+   ],
+   [
+    0.42,
+    0.54,
+    "da."
+   ]
+  ]
+ },
+ {
+  "id": "6",
+  "voice": "Gacrux",
+  "say": "Der guckt immer bei mir mit Fernsehen!",
+  "heard": "Der guckt immer bei mir mit Fernsehen.",
+  "dur": 2.12,
+  "route": "gemini 0",
+  "words": [
+   [
+    0.0,
+    0.08,
+    "Der"
+   ],
+   [
+    0.08,
+    0.4,
+    "guckt"
+   ],
+   [
+    0.4,
+    0.62,
+    "immer"
+   ],
+   [
+    0.62,
+    0.84,
+    "bei"
+   ],
+   [
+    0.84,
+    1.0,
+    "mir"
+   ],
+   [
+    1.0,
+    1.2,
+    "mit"
+   ],
+   [
+    1.2,
+    1.88,
+    "Fernsehen."
+   ]
+  ]
+ },
+ {
+  "id": "7",
+  "voice": "Iapetus",
+  "say": "Und sie schaltet immer um.",
+  "heard": "Und sie schaltet immer um.",
+  "dur": 2.61,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    1.0,
+    "Und"
+   ],
+   [
+    1.0,
+    1.3,
+    "sie"
+   ],
+   [
+    1.3,
+    1.84,
+    "schaltet"
+   ],
+   [
+    1.84,
+    2.24,
+    "immer"
+   ],
+   [
+    2.24,
+    2.58,
+    "um."
+   ]
+  ]
+ },
+ {
+  "id": "8",
+  "voice": "Puck",
+  "say": "Müsste sich das nicht mal ein Statiker angucken?",
+  "heard": "Müsste sich das nicht mal ein Statiker angucken?",
+  "dur": 2.61,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.5,
+    "Müsste"
+   ],
+   [
+    0.5,
+    0.7,
+    "sich"
+   ],
+   [
+    0.7,
+    0.88,
+    "das"
+   ],
+   [
+    0.88,
+    1.08,
+    "nicht"
+   ],
+   [
+    1.08,
+    1.3,
+    "mal"
+   ],
+   [
+    1.3,
+    1.4,
+    "ein"
+   ],
+   [
+    1.4,
+    2.0,
+    "Statiker"
+   ],
+   [
+    2.0,
+    2.5,
+    "angucken?"
+   ]
+  ]
+ },
+ {
+  "id": "9",
+  "voice": "Algenib",
+  "say": "Macht er ja.",
+  "heard": "Macht euch ja!",
+  "dur": 0.58,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.2,
+    "Macht"
+   ],
+   [
+    0.2,
+    0.38,
+    "euch"
+   ],
+   [
+    0.38,
+    0.54,
+    "ja!"
+   ]
+  ]
+ },
+ {
+  "id": "10",
+  "voice": "Puck",
+  "say": "Wo denn?",
+  "heard": "Wo denn?",
+  "dur": 0.78,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.36,
+    "Wo"
+   ],
+   [
+    0.36,
+    0.6,
+    "denn?"
+   ]
+  ]
+ },
+ {
+  "id": "11",
+  "voice": "Algenib",
+  "say": "Im Keller.",
+  "heard": "im Keller.",
+  "dur": 0.62,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.14,
+    "im"
+   ],
+   [
+    0.14,
+    0.36,
+    "Keller."
+   ]
+  ]
+ },
+ {
+  "id": "12",
+  "voice": "Charon",
+  "say": "Tach.",
+  "heard": "",
+  "dur": 2.12,
+  "route": "gemini block",
+  "words": []
+ },
+ {
+  "id": "13",
+  "voice": "Puck",
+  "say": "Wie lange stehen Sie denn schon hier?",
+  "heard": "Wie lange stehen Sie denn schon hier?",
+  "dur": 2.54,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.9,
+    "Wie"
+   ],
+   [
+    0.9,
+    1.14,
+    "lange"
+   ],
+   [
+    1.14,
+    1.52,
+    "stehen"
+   ],
+   [
+    1.52,
+    1.76,
+    "Sie"
+   ],
+   [
+    1.76,
+    1.92,
+    "denn"
+   ],
+   [
+    1.92,
+    2.14,
+    "schon"
+   ],
+   [
+    2.14,
+    2.4,
+    "hier?"
+   ]
+  ]
+ },
+ {
+  "id": "14",
+  "voice": "Charon",
+  "say": "Fünf Jahre.",
+  "heard": "5 Jahre",
+  "dur": 1.28,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.46,
+    "5"
+   ],
+   [
+    0.46,
+    0.84,
+    "Jahre"
+   ]
+  ]
+ },
+ {
+  "id": "15",
+  "voice": "Charon",
+  "say": "Er hat mich gefragt, wo ich mich in fünf Jahren sehe.",
+  "heard": "Er hat mich gefragt, wo ich mich in fünf Jahren ziehe.",
+  "dur": 3.89,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.76,
+    "Er"
+   ],
+   [
+    0.76,
+    1.02,
+    "hat"
+   ],
+   [
+    1.02,
+    1.2,
+    "mich"
+   ],
+   [
+    1.2,
+    1.8,
+    "gefragt,"
+   ],
+   [
+    2.02,
+    2.16,
+    "wo"
+   ],
+   [
+    2.16,
+    2.32,
+    "ich"
+   ],
+   [
+    2.32,
+    2.46,
+    "mich"
+   ],
+   [
+    2.46,
+    2.66,
+    "in"
+   ],
+   [
+    2.66,
+    2.96,
+    "fünf"
+   ],
+   [
+    2.96,
+    3.42,
+    "Jahren"
+   ],
+   [
+    3.42,
+    3.86,
+    "ziehe."
+   ]
+  ]
+ },
+ {
+  "id": "16",
+  "voice": "Puck",
+  "say": "Warum gehen Sie nicht einfach?",
+  "heard": "Warum gehen Sie nicht einfach?",
+  "dur": 1.99,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.38,
+    "Warum"
+   ],
+   [
+    0.38,
+    0.92,
+    "gehen"
+   ],
+   [
+    0.92,
+    1.18,
+    "Sie"
+   ],
+   [
+    1.18,
+    1.4,
+    "nicht"
+   ],
+   [
+    1.4,
+    1.8,
+    "einfach?"
+   ]
+  ]
+ },
+ {
+  "id": "17",
+  "voice": "Iapetus",
+  "say": "Meine Suppe!",
+  "heard": "Meine Suppe!",
+  "dur": 1.24,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.58,
+    "Meine"
+   ],
+   [
+    0.58,
+    1.2,
+    "Suppe!"
+   ]
+  ]
+ },
+ {
+  "id": "18",
+  "voice": "Charon",
+  "say": "Darum.",
+  "heard": "Ciao!",
+  "dur": 0.48,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.22,
+    "Ciao!"
+   ]
+  ]
+ },
+ {
+  "id": "19",
+  "voice": "Puck",
+  "say": "Kann man da nicht einfach Klebeband nehmen?",
+  "heard": "Kann man da nicht einfach Klebeband nehmen?",
+  "dur": 2.42,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.16,
+    "Kann"
+   ],
+   [
+    0.16,
+    0.34,
+    "man"
+   ],
+   [
+    0.34,
+    0.54,
+    "da"
+   ],
+   [
+    0.54,
+    0.72,
+    "nicht"
+   ],
+   [
+    0.72,
+    1.12,
+    "einfach"
+   ],
+   [
+    1.12,
+    2.0,
+    "Klebeband"
+   ],
+   [
+    2.0,
+    2.28,
+    "nehmen?"
+   ]
+  ]
+ },
+ {
+  "id": "20",
+  "voice": "Algenib",
+  "say": "Klebeband hält doch keen Haus.",
+  "heard": "Klebeband hält doch kein Haus.",
+  "dur": 2.09,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.7,
+    "Klebeband"
+   ],
+   [
+    0.7,
+    0.92,
+    "hält"
+   ],
+   [
+    0.92,
+    1.14,
+    "doch"
+   ],
+   [
+    1.14,
+    1.34,
+    "kein"
+   ],
+   [
+    1.34,
+    1.78,
+    "Haus."
+   ]
+  ]
+ },
+ {
+  "id": "21",
+  "voice": "Algenib",
+  "say": "Dit hält Leute.",
+  "heard": "Detailgläuter",
+  "dur": 1.21,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    1.08,
+    "Detailgläuter"
+   ]
+  ]
+ },
+ {
+  "id": "22",
+  "voice": "Algenib",
+  "say": "Sag mal, Junge. Wo siehst du dich denn in fünf Jahren?",
+  "heard": "Sag mal, Junge, wo sießte dich denn in fünf Jahren?",
+  "dur": 3.68,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.16,
+    "Sag"
+   ],
+   [
+    0.16,
+    0.42,
+    "mal,"
+   ],
+   [
+    0.52,
+    0.82,
+    "Junge,"
+   ],
+   [
+    1.78,
+    1.98,
+    "wo"
+   ],
+   [
+    1.98,
+    2.48,
+    "sießte"
+   ],
+   [
+    2.48,
+    2.66,
+    "dich"
+   ],
+   [
+    2.66,
+    2.84,
+    "denn"
+   ],
+   [
+    2.84,
+    3.02,
+    "in"
+   ],
+   [
+    3.02,
+    3.22,
+    "fünf"
+   ],
+   [
+    3.22,
+    3.56,
+    "Jahren?"
+   ]
+  ]
+ },
+ {
+  "id": "23",
+  "voice": "Charon",
+  "say": "Schönen Feierabend!",
+  "heard": "Schönen Feierabend!",
+  "dur": 1.29,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.42,
+    "Schönen"
+   ],
+   [
+    0.42,
+    1.16,
+    "Feierabend!"
+   ]
+  ]
+ },
+ {
+  "id": "24",
+  "voice": "Puck",
+  "say": "Herr Schorsch? Mir juckt die Nase.",
+  "heard": "Herr Schorsch, mir juckt die Nase!",
+  "dur": 2.53,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.14,
+    "Herr"
+   ],
+   [
+    0.14,
+    0.48,
+    "Schorsch,"
+   ],
+   [
+    1.2,
+    1.58,
+    "mir"
+   ],
+   [
+    1.58,
+    1.86,
+    "juckt"
+   ],
+   [
+    1.86,
+    2.02,
+    "die"
+   ],
+   [
+    2.02,
+    2.38,
+    "Nase!"
+   ]
+  ]
+ },
+ {
+  "id": "25",
+  "voice": "Algenib",
+  "say": "Hält.",
+  "heard": "Hate!",
+  "dur": 0.31,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.14,
+    "Hate!"
+   ]
+  ]
+ }
+]
