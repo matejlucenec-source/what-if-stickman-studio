@@ -69,3 +69,16 @@ for l in L['lines']:
         subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', w, '-af', 'silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse,loudnorm=I=-16:TP=-2', '-ar', '48000', '-b:a', '160k', m], check=True)
         a = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', m, '-f', 'f32le', '-ac', '1', '-ar', '16000', '-'], capture_output=True, check=True).stdout, np.float32); s, _ = W.transcribe(a, language='de', word_timestamps=True); s = list(s)
         rep[(l['id'], v)] = dict(id=l['id'], voice=v, say=l['say'], heard=' '.join(x.text.strip() for x in s), dur=round(len(a) / 16000, 2), route=route, words=[[round(y.start, 2), round(y.end, 2), y.word.strip()] for x in s for y in x.words]); print(rep[(l['id'], v)], flush=True); json.dump(list(rep.values()), open(rf, 'w'), ensure_ascii=False, indent=1)
+
+if L.get('judge'):      # a second pair of ears: a listening model describes every voice (nobody here can hear)
+    P = 'Du hörst einzelne kurze Sätze einer Figur aus einem deutschen Comedy-Clip. Urteile streng und ehrlich, wie ein Sachse, der den Dialekt spricht. Antworte nur als JSON: {"dialekt": "welcher Dialekt wirklich zu hören ist", "saechsisch_0_10": n, "phlegmatisch_0_10": n, "natuerlich_0_10": n, "klingt_vorgelesen": true/false, "alter_geschaetzt": n, "fehler": "was stört", "schwache_saetze": ["..."]}'
+    J = {}
+    for who, vs in L['voices'].items():
+        for v in vs:
+            fs = [f"{out}/{l['id']}_{v}.mp3" for l in L['lines'] if l['who'] == who and os.path.exists(f"{out}/{l['id']}_{v}.mp3")]
+            if not fs: continue
+            a = f'/tmp/j_{who}_{v}.mp3'; q = []; [q.extend(['-i', f]) for f in fs]; subprocess.run(['ffmpeg', '-v', 'error', '-y', *q, '-filter_complex', ''.join(f'[{i}]apad=pad_dur=0.7[a{i}];' for i in range(len(fs))) + ''.join(f'[a{i}]' for i in range(len(fs))) + f'concat=n={len(fs)}:v=0:a=1', a], check=True)
+            for m in ('gemini-2.5-flash', 'gemini-3-flash-preview', 'gemini-2.5-flash-lite'):
+                try: r = post(f'https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent', {'contents': [{'parts': [{'inlineData': {'mimeType': 'audio/mp3', 'data': base64.b64encode(open(a, 'rb').read()).decode()}}, {'text': P + ' Die Sätze: ' + ' | '.join(l['say'] for l in L['lines'] if l['who'] == who)}]}], 'generationConfig': {'responseMimeType': 'application/json'}}, {'x-goog-api-key': KEY}); J[f'{who} {v}'] = dict(model=m, urteil=r['candidates'][0]['content']['parts'][0]['text']); print(who, v, J[f'{who} {v}'], flush=True); break
+                except Exception as e: print('judge', who, v, m, type(e).__name__, getattr(e, 'code', ''), flush=True); time.sleep(5)
+    json.dump(J, open(out + '/urteil.json', 'w'), ensure_ascii=False, indent=1)
