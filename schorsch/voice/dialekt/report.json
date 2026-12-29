@@ -1,0 +1,152 @@
+[
+ {
+  "id": "A",
+  "voice": "Algenib",
+  "say": "Servus, ich bin der Schorsch. Ich reparier alles. Rohr kaputt? Basst scho. Des hält!",
+  "heard": "Servus, ich bin der Schorsch. Ich repariere alles. Rohr kaputt? Bastio. Des Held.",
+  "dur": 6.87,
+  "route": "chirp",
+  "words": [
+   [
+    0.0,
+    0.48,
+    "Servus,"
+   ],
+   [
+    0.78,
+    0.84,
+    "ich"
+   ],
+   [
+    0.84,
+    0.98,
+    "bin"
+   ],
+   [
+    0.98,
+    1.14,
+    "der"
+   ],
+   [
+    1.14,
+    1.56,
+    "Schorsch."
+   ],
+   [
+    2.06,
+    2.32,
+    "Ich"
+   ],
+   [
+    2.32,
+    2.84,
+    "repariere"
+   ],
+   [
+    2.84,
+    3.06,
+    "alles."
+   ],
+   [
+    3.64,
+    4.0,
+    "Rohr"
+   ],
+   [
+    4.0,
+    4.36,
+    "kaputt?"
+   ],
+   [
+    5.0,
+    5.7,
+    "Bastio."
+   ],
+   [
+    6.16,
+    6.4,
+    "Des"
+   ],
+   [
+    6.4,
+    6.74,
+    "Held."
+   ]
+  ]
+ },
+ {
+  "id": "B",
+  "voice": "Algenib",
+  "say": "Tach, ick bin der Schorsch. Ick reparier allet. Rohr kaputt? Keen Problem. Dit hält!",
+  "heard": "Ich bin der Schorsch. Ich repariere alles. Rohr kaputt? Kein Problem. Dit hält.",
+  "dur": 8.93,
+  "route": "gemini 0",
+  "words": [
+   [
+    0.0,
+    0.36,
+    "Ich"
+   ],
+   [
+    0.36,
+    1.28,
+    "bin"
+   ],
+   [
+    1.28,
+    1.5,
+    "der"
+   ],
+   [
+    1.5,
+    2.08,
+    "Schorsch."
+   ],
+   [
+    2.84,
+    2.96,
+    "Ich"
+   ],
+   [
+    2.96,
+    3.82,
+    "repariere"
+   ],
+   [
+    3.82,
+    4.3,
+    "alles."
+   ],
+   [
+    5.26,
+    5.74,
+    "Rohr"
+   ],
+   [
+    5.74,
+    6.2,
+    "kaputt?"
+   ],
+   [
+    6.82,
+    7.04,
+    "Kein"
+   ],
+   [
+    7.04,
+    7.38,
+    "Problem."
+   ],
+   [
+    8.18,
+    8.46,
+    "Dit"
+   ],
+   [
+    8.46,
+    8.72,
+    "hält."
+   ]
+  ]
+ }
+]
