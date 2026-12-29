@@ -1,0 +1,34 @@
+{
+ "S Algenib": {
+  "model": "gemini-3-flash-preview",
+  "urteil": "{\n  \"dialekt\": \"Obersächsisch\",\n  \"saechsisch_0_10\": 9,\n  \"phlegmatisch_0_10\": 10,\n  \"natuerlich_0_10\": 8,\n  \"klingt_vorgelesen\": false,\n  \"alter_geschaetzt\": 55,\n  \"fehler\": \"Klingt nach Bühne, bissl überschbidzt, aber de Konsonandenerweichung is gudd getroffn. Manches is mir fast zu deidlich.\",\n  \"schwache_saetze\": [\n    \"Ach du Scheiße\",\n    \"Hier\",\n    \"Nette Frau\"\n  ]\n}"
+ },
+ "S Umbriel": {
+  "model": "gemini-3-flash-preview",
+  "urteil": "{\n  \"dialekt\": \"Obersächsisch\",\n  \"saechsisch_0_10\": 9,\n  \"phlegmatisch_0_10\": 8,\n  \"natuerlich_0_10\": 8,\n  \"klingt_vorgelesen\": false,\n  \"alter_geschaetzt\": 55,\n  \"fehler\": \"Die Konsonanten-Erweichung bei 'grumm' und 'glebn' is feenstes Niwo, aber manche Sätze sind zu glattes Hochdeutsch.\",\n  \"schwache_saetze\": [\n    \"Ach du Scheiße\",\n    \"Hier\",\n    \"Nette Frau\"\n  ]\n}"
+ },
+ "S Charon": {
+  "model": "gemini-3-flash-preview",
+  "urteil": "{\n  \"dialekt\": \"Obersächsisch (mit Berliner Einschlag)\",\n  \"saechsisch_0_10\": 7,\n  \"phlegmatisch_0_10\": 10,\n  \"natuerlich_0_10\": 5,\n  \"klingt_vorgelesen\": false,\n  \"alter_geschaetzt\": 58,\n  \"fehler\": \"Die Konsonanten-Erweichung bei 'grumm' und 'glebn' ist zwar sächsisch, wirkt hier aber überspitzt wie eine Parodie. 'Been' und 'Eens' klingen eher nach einer Mischung aus Berlin und Brandenburg als nach reinem Sächsisch.\",\n  \"schwache_saetze\": [\n    \"Nette Frau\",\n    \"Hier\",\n    \"Nee\",\n    \"Hausmeester\"\n  ]\n}"
+ },
+ "S Enceladus": {
+  "model": "gemini-3-flash-preview",
+  "urteil": "{\n  \"dialekt\": \"Obersächsisch\",\n  \"saechsisch_0_10\": 9,\n  \"phlegmatisch_0_10\": 8,\n  \"natuerlich_0_10\": 9,\n  \"klingt_vorgelesen\": false,\n  \"alter_geschaetzt\": 55,\n  \"fehler\": \"Phonetisch sehr sauber umgesetzt (z.B. weiche Konsonanten wie 'grumm' statt 'krumm'). Teilweise wirkt die Wortwahl wie 'Färd' etwas klischeehaft für den komödiantischen Effekt übersteigert.\",\n  \"schwache_saetze\": [\n    \"Ach du Scheiße.\",\n    \"Hier.\",\n    \"Nette Frau.\"\n  ]\n}"
+ },
+ "Z Kore": {
+  "model": "gemini-3-flash-preview",
+  "urteil": "{\n  \"dialekt\": \"Obersächsisch (Dresdner Mundart)\",\n  \"saechsisch_0_10\": 10,\n  \"phlegmatisch_0_10\": 4,\n  \"natuerlich_0_10\": 9,\n  \"klingt_vorgelesen\": false,\n  \"alter_geschaetzt\": 70,\n  \"fehler\": \"Der Text ist einwandfreies, bühnenreifes Sächsisch ohne nennenswerte Fehler in der Mundart-Logik.\",\n  \"schwache_saetze\": [\n    \"Nee! Nur abziehn. (Klingt im Vergleich zu den anderen Sätzen fast schon zu hochdeutsch)\"\n  ]\n}"
+ },
+ "Z Gacrux": {
+  "model": "gemini-3-flash-preview",
+  "urteil": "{\n  \"dialekt\": \"Obersächsisch (Bühnensächsisch)\",\n  \"saechsisch_0_10\": 8,\n  \"phlegmatisch_0_10\": 3,\n  \"natuerlich_0_10\": 7,\n  \"klingt_vorgelesen\": false,\n  \"alter_geschaetzt\": 60,\n  \"fehler\": \"Die Konsonanten-Erweichung (P zu B, K zu G) wirkt an manchen Stellen etwas überbetont, fast wie eine Karikatur. Das 'Isch' für 'ich' ist ein typisches Merkmal, klingt hier aber eher nach einer Kunstfigur als nach einem tiefen Ortsdialekt.\",\n  \"schwache_saetze\": [\n    \"Aber bei drei, ja?\",\n    \"Nee! Nur abziehn.\"\n  ]\n}"
+ },
+ "C Aoede": {
+  "model": "gemini-3-flash-preview",
+  "urteil": "{\n  \"dialekt\": \"Pseudo-Sächsisch mit rheinischen und bairischen Einflüssen\",\n  \"saechsisch_0_10\": 2,\n  \"phlegmatisch_0_10\": 4,\n  \"natuerlich_0_10\": 1,\n  \"klingt_vorgelesen\": true,\n  \"alter_geschaetzt\": 35,\n  \"fehler\": \"Das 'Isch' klingt eher nach Köln oder künstlichem Comedy-Slang. 'Glei' ist tiefstes Bayern oder Österreich. Ein echter Sachse würde 'glee' sagen. Die Konsonanten sind viel zu hart.\",\n  \"schwache_saetze\": [\n    \"Wachs is alle.\",\n    \"Isch bin glei wieder da.\"\n  ]\n}"
+ },
+ "L Puck": {
+  "model": "gemini-3-flash-preview",
+  "urteil": "{\n  \"dialekt\": \"Sächsisch (andeutungsweise)\",\n  \"saechsisch_0_10\": 4,\n  \"phlegmatisch_0_10\": 9,\n  \"natuerlich_0_10\": 7,\n  \"klingt_vorgelesen\": false,\n  \"alter_geschaetzt\": 52,\n  \"fehler\": \"Viell zu kurz, um des rüschdisch zu beurdeen. Das 'Un' ohne 'd' is zwar sächs'sche Mundart, aber ohne e 'Nu' davor gönnde das ooch aus Frankfurt oder sonstwo hergomm. Da fehlt de Seele.\",\n  \"schwache_saetze\": [\n    \"Un?\"\n  ]\n}"
+ }
+}

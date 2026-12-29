@@ -1,0 +1,2036 @@
+[
+ {
+  "id": "1",
+  "voice": "Aoede",
+  "say": "Wachs is alle. Isch bin glei wieder da.",
+  "heard": "Wachs ist alle. Ich bin gleich wieder da.",
+  "dur": 2.33,
+  "route": "chirp",
+  "words": [
+   [
+    0.0,
+    0.36,
+    "Wachs"
+   ],
+   [
+    0.36,
+    0.48,
+    "ist"
+   ],
+   [
+    0.48,
+    0.76,
+    "alle."
+   ],
+   [
+    1.18,
+    1.36,
+    "Ich"
+   ],
+   [
+    1.36,
+    1.56,
+    "bin"
+   ],
+   [
+    1.56,
+    1.78,
+    "gleich"
+   ],
+   [
+    1.78,
+    2.02,
+    "wieder"
+   ],
+   [
+    2.02,
+    2.24,
+    "da."
+   ]
+  ]
+ },
+ {
+  "id": "2",
+  "voice": "Kore",
+  "say": "Fangse ruhsch schon an.",
+  "heard": "Fang sie ruh schon an!",
+  "dur": 1.16,
+  "route": "chirp",
+  "words": [
+   [
+    0.0,
+    0.18,
+    "Fang"
+   ],
+   [
+    0.18,
+    0.36,
+    "sie"
+   ],
+   [
+    0.36,
+    0.52,
+    "ruh"
+   ],
+   [
+    0.52,
+    0.78,
+    "schon"
+   ],
+   [
+    0.78,
+    1.0,
+    "an!"
+   ]
+  ]
+ },
+ {
+  "id": "2",
+  "voice": "Gacrux",
+  "say": "Fangse ruhsch schon an.",
+  "heard": "fangen sie ruhig schon an.",
+  "dur": 1.09,
+  "route": "chirp",
+  "words": [
+   [
+    0.0,
+    0.18,
+    "fangen"
+   ],
+   [
+    0.18,
+    0.34,
+    "sie"
+   ],
+   [
+    0.34,
+    0.68,
+    "ruhig"
+   ],
+   [
+    0.68,
+    0.78,
+    "schon"
+   ],
+   [
+    0.78,
+    1.02,
+    "an."
+   ]
+  ]
+ },
+ {
+  "id": "3",
+  "voice": "Algenib",
+  "say": "Womit'n?",
+  "heard": "ummitteln",
+  "dur": 1.05,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.8,
+    "ummitteln"
+   ]
+  ]
+ },
+ {
+  "id": "3",
+  "voice": "Umbriel",
+  "say": "Womit'n?",
+  "heard": "Wormiten.",
+  "dur": 0.45,
+  "route": "chirp",
+  "words": [
+   [
+    0.0,
+    0.36,
+    "Wormiten."
+   ]
+  ]
+ },
+ {
+  "id": "3",
+  "voice": "Charon",
+  "say": "Womit'n?",
+  "heard": "Wo mitten?",
+  "dur": 0.99,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.3,
+    "Wo"
+   ],
+   [
+    0.3,
+    0.76,
+    "mitten?"
+   ]
+  ]
+ },
+ {
+  "id": "3",
+  "voice": "Enceladus",
+  "say": "Womit'n?",
+  "heard": "war mitten.",
+  "dur": 0.59,
+  "route": "chirp",
+  "words": [
+   [
+    0.0,
+    0.16,
+    "war"
+   ],
+   [
+    0.16,
+    0.38,
+    "mitten."
+   ]
+  ]
+ },
+ {
+  "id": "4",
+  "voice": "Kore",
+  "say": "Na, mit de Beene. Die sin furschtbar.",
+  "heard": "Na mit de Beene. Die sind furchtbar.",
+  "dur": 3.58,
+  "route": "chirp",
+  "words": [
+   [
+    0.0,
+    0.22,
+    "Na"
+   ],
+   [
+    0.22,
+    0.74,
+    "mit"
+   ],
+   [
+    0.74,
+    0.98,
+    "de"
+   ],
+   [
+    0.98,
+    1.4,
+    "Beene."
+   ],
+   [
+    2.0,
+    2.64,
+    "Die"
+   ],
+   [
+    2.64,
+    2.94,
+    "sind"
+   ],
+   [
+    2.94,
+    3.5,
+    "furchtbar."
+   ]
+  ]
+ },
+ {
+  "id": "4",
+  "voice": "Gacrux",
+  "say": "Na, mit de Beene. Die sin furschtbar.",
+  "heard": "Na, mit den Beinen, die sind furchtbar.",
+  "dur": 3.91,
+  "route": "chirp",
+  "words": [
+   [
+    0.0,
+    0.24,
+    "Na,"
+   ],
+   [
+    0.66,
+    0.8,
+    "mit"
+   ],
+   [
+    0.8,
+    0.94,
+    "den"
+   ],
+   [
+    0.94,
+    1.34,
+    "Beinen,"
+   ],
+   [
+    2.18,
+    2.9,
+    "die"
+   ],
+   [
+    2.9,
+    3.1,
+    "sind"
+   ],
+   [
+    3.1,
+    3.76,
+    "furchtbar."
+   ]
+  ]
+ },
+ {
+  "id": "5",
+  "voice": "Algenib",
+  "say": "Ach du Scheiße.",
+  "heard": "Ach du Scheiße.",
+  "dur": 1.64,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.62,
+    "Ach"
+   ],
+   [
+    0.62,
+    0.84,
+    "du"
+   ],
+   [
+    0.84,
+    1.6,
+    "Scheiße."
+   ]
+  ]
+ },
+ {
+  "id": "5",
+  "voice": "Umbriel",
+  "say": "Ach du Scheiße.",
+  "heard": "Ach du Scheiße!",
+  "dur": 1.21,
+  "route": "chirp",
+  "words": [
+   [
+    0.0,
+    0.24,
+    "Ach"
+   ],
+   [
+    0.24,
+    0.44,
+    "du"
+   ],
+   [
+    0.44,
+    1.04,
+    "Scheiße!"
+   ]
+  ]
+ },
+ {
+  "id": "5",
+  "voice": "Charon",
+  "say": "Ach du Scheiße.",
+  "heard": "Ach du Scheiße.",
+  "dur": 2.59,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    1.0,
+    "Ach"
+   ],
+   [
+    1.0,
+    1.32,
+    "du"
+   ],
+   [
+    1.32,
+    2.42,
+    "Scheiße."
+   ]
+  ]
+ },
+ {
+  "id": "5",
+  "voice": "Enceladus",
+  "say": "Ach du Scheiße.",
+  "heard": "Ach du Scheiße.",
+  "dur": 1.06,
+  "route": "chirp",
+  "words": [
+   [
+    0.0,
+    0.2,
+    "Ach"
+   ],
+   [
+    0.2,
+    0.44,
+    "du"
+   ],
+   [
+    0.44,
+    0.94,
+    "Scheiße."
+   ]
+  ]
+ },
+ {
+  "id": "6",
+  "voice": "Kore",
+  "say": "Na hörnse ma!",
+  "heard": "Das hört sie mir.",
+  "dur": 0.72,
+  "route": "chirp",
+  "words": [
+   [
+    0.0,
+    0.16,
+    "Das"
+   ],
+   [
+    0.16,
+    0.32,
+    "hört"
+   ],
+   [
+    0.32,
+    0.54,
+    "sie"
+   ],
+   [
+    0.54,
+    0.62,
+    "mir."
+   ]
+  ]
+ },
+ {
+  "id": "6",
+  "voice": "Gacrux",
+  "say": "Na hörnse ma!",
+  "heard": "Na, hören Sie mal!",
+  "dur": 0.88,
+  "route": "chirp",
+  "words": [
+   [
+    0.0,
+    0.26,
+    "Na,"
+   ],
+   [
+    0.38,
+    0.48,
+    "hören"
+   ],
+   [
+    0.48,
+    0.64,
+    "Sie"
+   ],
+   [
+    0.64,
+    0.78,
+    "mal!"
+   ]
+  ]
+ },
+ {
+  "id": "7",
+  "voice": "Algenib",
+  "say": "Das linke is ganz grumm.",
+  "heard": "Das Linke ist ganz komisch.",
+  "dur": 1.92,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.16,
+    "Das"
+   ],
+   [
+    0.16,
+    0.68,
+    "Linke"
+   ],
+   [
+    0.68,
+    0.84,
+    "ist"
+   ],
+   [
+    0.84,
+    1.1,
+    "ganz"
+   ],
+   [
+    1.1,
+    1.88,
+    "komisch."
+   ]
+  ]
+ },
+ {
+  "id": "7",
+  "voice": "Umbriel",
+  "say": "Das linke is ganz grumm.",
+  "heard": "Das Linke ist ganz krumm.",
+  "dur": 1.07,
+  "route": "chirp",
+  "words": [
+   [
+    0.0,
+    0.1,
+    "Das"
+   ],
+   [
+    0.1,
+    0.4,
+    "Linke"
+   ],
+   [
+    0.4,
+    0.52,
+    "ist"
+   ],
+   [
+    0.52,
+    0.7,
+    "ganz"
+   ],
+   [
+    0.7,
+    1.04,
+    "krumm."
+   ]
+  ]
+ },
+ {
+  "id": "7",
+  "voice": "Charon",
+  "say": "Das linke is ganz grumm.",
+  "heard": "Und das Linke ist ganz krumm.",
+  "dur": 2.0,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.12,
+    "Und"
+   ],
+   [
+    0.12,
+    0.36,
+    "das"
+   ],
+   [
+    0.36,
+    0.82,
+    "Linke"
+   ],
+   [
+    0.82,
+    1.02,
+    "ist"
+   ],
+   [
+    1.02,
+    1.32,
+    "ganz"
+   ],
+   [
+    1.32,
+    1.98,
+    "krumm."
+   ]
+  ]
+ },
+ {
+  "id": "7",
+  "voice": "Enceladus",
+  "say": "Das linke is ganz grumm.",
+  "heard": "Das linke ist ganz krumm.",
+  "dur": 1.49,
+  "route": "chirp",
+  "words": [
+   [
+    0.0,
+    0.16,
+    "Das"
+   ],
+   [
+    0.16,
+    0.58,
+    "linke"
+   ],
+   [
+    0.58,
+    0.8,
+    "ist"
+   ],
+   [
+    0.8,
+    1.04,
+    "ganz"
+   ],
+   [
+    1.04,
+    1.46,
+    "krumm."
+   ]
+  ]
+ },
+ {
+  "id": "8",
+  "voice": "Kore",
+  "say": "Das gommt vom Reiten.",
+  "heard": "Das kommt vom Reiten.",
+  "dur": 1.06,
+  "route": "chirp",
+  "words": [
+   [
+    0.0,
+    0.16,
+    "Das"
+   ],
+   [
+    0.16,
+    0.34,
+    "kommt"
+   ],
+   [
+    0.34,
+    0.58,
+    "vom"
+   ],
+   [
+    0.58,
+    0.96,
+    "Reiten."
+   ]
+  ]
+ },
+ {
+  "id": "8",
+  "voice": "Gacrux",
+  "say": "Das gommt vom Reiten.",
+  "heard": "Das kommt vom Reiten.",
+  "dur": 1.09,
+  "route": "chirp",
+  "words": [
+   [
+    0.0,
+    0.16,
+    "Das"
+   ],
+   [
+    0.16,
+    0.32,
+    "kommt"
+   ],
+   [
+    0.32,
+    0.58,
+    "vom"
+   ],
+   [
+    0.58,
+    0.9,
+    "Reiten."
+   ]
+  ]
+ },
+ {
+  "id": "9",
+  "voice": "Algenib",
+  "say": "Soll'sch's absäschn?",
+  "heard": "Zwisch-Absieschen.",
+  "dur": 1.32,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.4,
+    "Zwisch"
+   ],
+   [
+    0.4,
+    1.3,
+    "-Absieschen."
+   ]
+  ]
+ },
+ {
+  "id": "9",
+  "voice": "Umbriel",
+  "say": "Soll'sch's absäschn?",
+  "heard": "Solches Absession.",
+  "dur": 0.93,
+  "route": "chirp",
+  "words": [
+   [
+    0.0,
+    0.3,
+    "Solches"
+   ],
+   [
+    0.3,
+    0.76,
+    "Absession."
+   ]
+  ]
+ },
+ {
+  "id": "9",
+  "voice": "Charon",
+  "say": "Soll'sch's absäschn?",
+  "heard": "solches absehchen",
+  "dur": 1.47,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.42,
+    "solches"
+   ],
+   [
+    0.42,
+    1.28,
+    "absehchen"
+   ]
+  ]
+ },
+ {
+  "id": "9",
+  "voice": "Enceladus",
+  "say": "Soll'sch's absäschn?",
+  "heard": "Solches Absession.",
+  "dur": 1.03,
+  "route": "chirp",
+  "words": [
+   [
+    0.0,
+    0.4,
+    "Solches"
+   ],
+   [
+    0.4,
+    0.88,
+    "Absession."
+   ]
+  ]
+ },
+ {
+  "id": "10",
+  "voice": "Kore",
+  "say": "Nee! Nur abziehn.",
+  "heard": "Nee, nur abziehen.",
+  "dur": 1.72,
+  "route": "chirp",
+  "words": [
+   [
+    0.0,
+    0.3,
+    "Nee,"
+   ],
+   [
+    0.78,
+    1.12,
+    "nur"
+   ],
+   [
+    1.12,
+    1.58,
+    "abziehen."
+   ]
+  ]
+ },
+ {
+  "id": "10",
+  "voice": "Gacrux",
+  "say": "Nee! Nur abziehn.",
+  "heard": "Nee, nur abziehen.",
+  "dur": 1.71,
+  "route": "chirp",
+  "words": [
+   [
+    0.0,
+    0.28,
+    "Nee,"
+   ],
+   [
+    0.88,
+    1.16,
+    "nur"
+   ],
+   [
+    1.16,
+    1.6,
+    "abziehen."
+   ]
+  ]
+ },
+ {
+  "id": "12",
+  "voice": "Kore",
+  "say": "Dut'n das weh?",
+  "heard": "Toten das W.",
+  "dur": 0.79,
+  "route": "chirp",
+  "words": [
+   [
+    0.0,
+    0.26,
+    "Toten"
+   ],
+   [
+    0.26,
+    0.44,
+    "das"
+   ],
+   [
+    0.44,
+    0.66,
+    "W."
+   ]
+  ]
+ },
+ {
+  "id": "12",
+  "voice": "Gacrux",
+  "say": "Dut'n das weh?",
+  "heard": "Sitten das W.",
+  "dur": 0.73,
+  "route": "chirp",
+  "words": [
+   [
+    0.0,
+    0.18,
+    "Sitten"
+   ],
+   [
+    0.18,
+    0.38,
+    "das"
+   ],
+   [
+    0.38,
+    0.58,
+    "W."
+   ]
+  ]
+ },
+ {
+  "id": "13",
+  "voice": "Algenib",
+  "say": "Mir ni.",
+  "heard": "Mjöni",
+  "dur": 0.75,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.68,
+    "Mjöni"
+   ]
+  ]
+ },
+ {
+  "id": "13",
+  "voice": "Umbriel",
+  "say": "Mir ni.",
+  "heard": "Mirni",
+  "dur": 0.63,
+  "route": "chirp",
+  "words": [
+   [
+    0.0,
+    0.5,
+    "Mirni"
+   ]
+  ]
+ },
+ {
+  "id": "13",
+  "voice": "Charon",
+  "say": "Mir ni.",
+  "heard": "Mio.",
+  "dur": 0.7,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.36,
+    "Mio."
+   ]
+  ]
+ },
+ {
+  "id": "13",
+  "voice": "Enceladus",
+  "say": "Mir ni.",
+  "heard": "Mirmi",
+  "dur": 0.7,
+  "route": "chirp",
+  "words": [
+   [
+    0.0,
+    0.56,
+    "Mirmi"
+   ]
+  ]
+ },
+ {
+  "id": "14",
+  "voice": "Kore",
+  "say": "Aber bei drei, ja?",
+  "heard": "Aber bei drei, ja?",
+  "dur": 1.27,
+  "route": "chirp",
+  "words": [
+   [
+    0.0,
+    0.14,
+    "Aber"
+   ],
+   [
+    0.14,
+    0.36,
+    "bei"
+   ],
+   [
+    0.36,
+    0.72,
+    "drei,"
+   ],
+   [
+    1.0,
+    1.14,
+    "ja?"
+   ]
+  ]
+ },
+ {
+  "id": "14",
+  "voice": "Gacrux",
+  "say": "Aber bei drei, ja?",
+  "heard": "Aber bei drei, ja.",
+  "dur": 1.18,
+  "route": "chirp",
+  "words": [
+   [
+    0.0,
+    0.16,
+    "Aber"
+   ],
+   [
+    0.16,
+    0.36,
+    "bei"
+   ],
+   [
+    0.36,
+    0.66,
+    "drei,"
+   ],
+   [
+    1.02,
+    1.16,
+    "ja."
+   ]
+  ]
+ },
+ {
+  "id": "15",
+  "voice": "Algenib",
+  "say": "Eens.",
+  "heard": "Beins.",
+  "dur": 0.7,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.44,
+    "Beins."
+   ]
+  ]
+ },
+ {
+  "id": "15",
+  "voice": "Umbriel",
+  "say": "Eens.",
+  "heard": "Ins.",
+  "dur": 0.36,
+  "route": "chirp",
+  "words": [
+   [
+    0.0,
+    0.16,
+    "Ins."
+   ]
+  ]
+ },
+ {
+  "id": "15",
+  "voice": "Charon",
+  "say": "Eens.",
+  "heard": "Eins.",
+  "dur": 0.76,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.36,
+    "Eins."
+   ]
+  ]
+ },
+ {
+  "id": "15",
+  "voice": "Enceladus",
+  "say": "Eens.",
+  "heard": "Ins.",
+  "dur": 0.38,
+  "route": "chirp",
+  "words": [
+   [
+    0.0,
+    0.2,
+    "Ins."
+   ]
+  ]
+ },
+ {
+  "id": "17",
+  "voice": "Kore",
+  "say": "Un was is mit zwee?!",
+  "heard": "Und was ist mit 2?",
+  "dur": 1.05,
+  "route": "chirp",
+  "words": [
+   [
+    0.0,
+    0.1,
+    "Und"
+   ],
+   [
+    0.1,
+    0.24,
+    "was"
+   ],
+   [
+    0.24,
+    0.4,
+    "ist"
+   ],
+   [
+    0.4,
+    0.56,
+    "mit"
+   ],
+   [
+    0.56,
+    0.84,
+    "2?"
+   ]
+  ]
+ },
+ {
+  "id": "17",
+  "voice": "Gacrux",
+  "say": "Un was is mit zwee?!",
+  "heard": "Und was ist mit 2?",
+  "dur": 0.94,
+  "route": "chirp",
+  "words": [
+   [
+    0.0,
+    0.1,
+    "Und"
+   ],
+   [
+    0.1,
+    0.2,
+    "was"
+   ],
+   [
+    0.2,
+    0.38,
+    "ist"
+   ],
+   [
+    0.38,
+    0.52,
+    "mit"
+   ],
+   [
+    0.52,
+    0.74,
+    "2?"
+   ]
+  ]
+ },
+ {
+  "id": "18",
+  "voice": "Algenib",
+  "say": "Zwee is das andre Been.",
+  "heard": "Wie ist das andere Bienen?",
+  "dur": 1.98,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.34,
+    "Wie"
+   ],
+   [
+    0.34,
+    0.56,
+    "ist"
+   ],
+   [
+    0.56,
+    0.84,
+    "das"
+   ],
+   [
+    0.84,
+    1.28,
+    "andere"
+   ],
+   [
+    1.28,
+    1.94,
+    "Bienen?"
+   ]
+  ]
+ },
+ {
+  "id": "18",
+  "voice": "Umbriel",
+  "say": "Zwee is das andre Been.",
+  "heard": "Sve ist das andere Bein.",
+  "dur": 1.73,
+  "route": "chirp",
+  "words": [
+   [
+    0.0,
+    0.36,
+    "Sve"
+   ],
+   [
+    0.36,
+    0.94,
+    "ist"
+   ],
+   [
+    0.94,
+    1.14,
+    "das"
+   ],
+   [
+    1.14,
+    1.4,
+    "andere"
+   ],
+   [
+    1.4,
+    1.7,
+    "Bein."
+   ]
+  ]
+ },
+ {
+  "id": "18",
+  "voice": "Charon",
+  "say": "Zwee is das andre Been.",
+  "heard": "Und 2 ist das andere Bein.",
+  "dur": 1.8,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.0,
+    "Und"
+   ],
+   [
+    0.0,
+    0.22,
+    "2"
+   ],
+   [
+    0.22,
+    0.62,
+    "ist"
+   ],
+   [
+    0.62,
+    0.82,
+    "das"
+   ],
+   [
+    0.82,
+    1.24,
+    "andere"
+   ],
+   [
+    1.24,
+    1.76,
+    "Bein."
+   ]
+  ]
+ },
+ {
+  "id": "18",
+  "voice": "Enceladus",
+  "say": "Zwee is das andre Been.",
+  "heard": "Zwehe ist das andere Behen.",
+  "dur": 1.68,
+  "route": "chirp",
+  "words": [
+   [
+    0.0,
+    0.5,
+    "Zwehe"
+   ],
+   [
+    0.5,
+    0.64,
+    "ist"
+   ],
+   [
+    0.64,
+    0.8,
+    "das"
+   ],
+   [
+    0.8,
+    1.12,
+    "andere"
+   ],
+   [
+    1.12,
+    1.56,
+    "Behen."
+   ]
+  ]
+ },
+ {
+  "id": "19",
+  "voice": "Algenib",
+  "say": "Is das noch vom Färd?",
+  "heard": "Ist das noch vom Pferd?",
+  "dur": 1.6,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.18,
+    "Ist"
+   ],
+   [
+    0.18,
+    0.32,
+    "das"
+   ],
+   [
+    0.32,
+    0.54,
+    "noch"
+   ],
+   [
+    0.54,
+    0.82,
+    "vom"
+   ],
+   [
+    0.82,
+    1.58,
+    "Pferd?"
+   ]
+  ]
+ },
+ {
+  "id": "19",
+  "voice": "Umbriel",
+  "say": "Is das noch vom Färd?",
+  "heard": "Ist das noch vom Pferd?",
+  "dur": 1.15,
+  "route": "chirp",
+  "words": [
+   [
+    0.0,
+    0.1,
+    "Ist"
+   ],
+   [
+    0.1,
+    0.22,
+    "das"
+   ],
+   [
+    0.22,
+    0.38,
+    "noch"
+   ],
+   [
+    0.38,
+    0.6,
+    "vom"
+   ],
+   [
+    0.6,
+    1.12,
+    "Pferd?"
+   ]
+  ]
+ },
+ {
+  "id": "19",
+  "voice": "Charon",
+  "say": "Is das noch vom Färd?",
+  "heard": "Ist das noch vom Feehaut?",
+  "dur": 1.32,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.18,
+    "Ist"
+   ],
+   [
+    0.18,
+    0.3,
+    "das"
+   ],
+   [
+    0.3,
+    0.46,
+    "noch"
+   ],
+   [
+    0.46,
+    0.68,
+    "vom"
+   ],
+   [
+    0.68,
+    1.2,
+    "Feehaut?"
+   ]
+  ]
+ },
+ {
+  "id": "19",
+  "voice": "Enceladus",
+  "say": "Is das noch vom Färd?",
+  "heard": "Ist das noch vom Fert?",
+  "dur": 1.21,
+  "route": "chirp",
+  "words": [
+   [
+    0.0,
+    0.12,
+    "Ist"
+   ],
+   [
+    0.12,
+    0.3,
+    "das"
+   ],
+   [
+    0.3,
+    0.48,
+    "noch"
+   ],
+   [
+    0.48,
+    0.72,
+    "vom"
+   ],
+   [
+    0.72,
+    1.08,
+    "Fert?"
+   ]
+  ]
+ },
+ {
+  "id": "20",
+  "voice": "Kore",
+  "say": "Sie sin gar ni de Kosmetigerin.",
+  "heard": "Sie sind gar nie die Kosmetikerin.",
+  "dur": 2.09,
+  "route": "chirp",
+  "words": [
+   [
+    0.0,
+    0.28,
+    "Sie"
+   ],
+   [
+    0.28,
+    0.76,
+    "sind"
+   ],
+   [
+    0.76,
+    0.94,
+    "gar"
+   ],
+   [
+    0.94,
+    1.12,
+    "nie"
+   ],
+   [
+    1.12,
+    1.24,
+    "die"
+   ],
+   [
+    1.24,
+    2.0,
+    "Kosmetikerin."
+   ]
+  ]
+ },
+ {
+  "id": "20",
+  "voice": "Gacrux",
+  "say": "Sie sin gar ni de Kosmetigerin.",
+  "heard": "Sie sehen gar nicht der Kosmetikerin.",
+  "dur": 1.95,
+  "route": "chirp",
+  "words": [
+   [
+    0.0,
+    0.38,
+    "Sie"
+   ],
+   [
+    0.38,
+    0.58,
+    "sehen"
+   ],
+   [
+    0.58,
+    0.8,
+    "gar"
+   ],
+   [
+    0.8,
+    0.92,
+    "nicht"
+   ],
+   [
+    0.92,
+    1.06,
+    "der"
+   ],
+   [
+    1.06,
+    1.88,
+    "Kosmetikerin."
+   ]
+  ]
+ },
+ {
+  "id": "21",
+  "voice": "Algenib",
+  "say": "Nee. Hausmeester.",
+  "heard": "Nee, whose mist?",
+  "dur": 1.69,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.28,
+    "Nee,"
+   ],
+   [
+    0.76,
+    1.06,
+    "whose"
+   ],
+   [
+    1.06,
+    1.42,
+    "mist?"
+   ]
+  ]
+ },
+ {
+  "id": "21",
+  "voice": "Umbriel",
+  "say": "Nee. Hausmeester.",
+  "heard": "Nee, Hausmeister.",
+  "dur": 1.61,
+  "route": "chirp",
+  "words": [
+   [
+    0.0,
+    0.24,
+    "Nee,"
+   ],
+   [
+    0.86,
+    1.54,
+    "Hausmeister."
+   ]
+  ]
+ },
+ {
+  "id": "21",
+  "voice": "Charon",
+  "say": "Nee. Hausmeester.",
+  "heard": "Nee, hau's mi's.",
+  "dur": 2.8,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.38,
+    "Nee,"
+   ],
+   [
+    1.28,
+    2.3,
+    "hau's"
+   ],
+   [
+    2.3,
+    2.72,
+    "mi's."
+   ]
+  ]
+ },
+ {
+  "id": "21",
+  "voice": "Enceladus",
+  "say": "Nee. Hausmeester.",
+  "heard": "Nee. Hausmeister.",
+  "dur": 1.68,
+  "route": "chirp",
+  "words": [
+   [
+    0.0,
+    0.18,
+    "Nee."
+   ],
+   [
+    0.78,
+    1.56,
+    "Hausmeister."
+   ]
+  ]
+ },
+ {
+  "id": "22",
+  "voice": "Kore",
+  "say": "Isch gleb dir glei eene!",
+  "heard": "ist geliebt ihr gleich innen.",
+  "dur": 1.24,
+  "route": "chirp",
+  "words": [
+   [
+    0.0,
+    0.1,
+    "ist"
+   ],
+   [
+    0.1,
+    0.44,
+    "geliebt"
+   ],
+   [
+    0.44,
+    0.58,
+    "ihr"
+   ],
+   [
+    0.58,
+    0.74,
+    "gleich"
+   ],
+   [
+    0.74,
+    1.14,
+    "innen."
+   ]
+  ]
+ },
+ {
+  "id": "22",
+  "voice": "Gacrux",
+  "say": "Isch gleb dir glei eene!",
+  "heard": "ist geliebt ihr kleine einen.",
+  "dur": 1.26,
+  "route": "chirp",
+  "words": [
+   [
+    0.0,
+    0.12,
+    "ist"
+   ],
+   [
+    0.12,
+    0.48,
+    "geliebt"
+   ],
+   [
+    0.48,
+    0.6,
+    "ihr"
+   ],
+   [
+    0.6,
+    0.8,
+    "kleine"
+   ],
+   [
+    0.8,
+    1.1,
+    "einen."
+   ]
+  ]
+ },
+ {
+  "id": "23",
+  "voice": "Algenib",
+  "say": "Hier.",
+  "heard": "Ich werde es mir nicht erinnern, dass ich in meinem Leben das ganze Leben nicht erinnern kann. Ich werde es mir nicht erinnern, dass ich in meinem Leben das ganze Leben nicht erinnern kann.",
+  "dur": 0.28,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.0,
+    "Ich"
+   ],
+   [
+    0.0,
+    0.0,
+    "werde"
+   ],
+   [
+    0.0,
+    0.0,
+    "es"
+   ],
+   [
+    0.0,
+    0.0,
+    "mir"
+   ],
+   [
+    0.0,
+    0.0,
+    "nicht"
+   ],
+   [
+    0.0,
+    0.02,
+    "erinnern,"
+   ],
+   [
+    0.02,
+    0.1,
+    "dass"
+   ],
+   [
+    0.1,
+    0.1,
+    "ich"
+   ],
+   [
+    0.1,
+    0.1,
+    "in"
+   ],
+   [
+    0.1,
+    0.1,
+    "meinem"
+   ],
+   [
+    0.1,
+    0.1,
+    "Leben"
+   ],
+   [
+    0.1,
+    0.1,
+    "das"
+   ],
+   [
+    0.1,
+    0.1,
+    "ganze"
+   ],
+   [
+    0.1,
+    0.1,
+    "Leben"
+   ],
+   [
+    0.1,
+    0.1,
+    "nicht"
+   ],
+   [
+    0.1,
+    0.1,
+    "erinnern"
+   ],
+   [
+    0.1,
+    0.1,
+    "kann."
+   ],
+   [
+    0.1,
+    0.1,
+    "Ich"
+   ],
+   [
+    0.1,
+    0.24,
+    "werde"
+   ],
+   [
+    0.24,
+    0.24,
+    "es"
+   ],
+   [
+    0.24,
+    0.24,
+    "mir"
+   ],
+   [
+    0.24,
+    0.24,
+    "nicht"
+   ],
+   [
+    0.24,
+    0.24,
+    "erinnern,"
+   ],
+   [
+    0.24,
+    0.24,
+    "dass"
+   ],
+   [
+    0.24,
+    0.24,
+    "ich"
+   ],
+   [
+    0.24,
+    0.24,
+    "in"
+   ],
+   [
+    0.24,
+    0.24,
+    "meinem"
+   ],
+   [
+    0.24,
+    0.24,
+    "Leben"
+   ],
+   [
+    0.24,
+    0.24,
+    "das"
+   ],
+   [
+    0.24,
+    0.24,
+    "ganze"
+   ],
+   [
+    0.24,
+    0.24,
+    "Leben"
+   ],
+   [
+    0.24,
+    0.24,
+    "nicht"
+   ],
+   [
+    0.24,
+    0.24,
+    "erinnern"
+   ],
+   [
+    0.24,
+    0.24,
+    "kann."
+   ]
+  ]
+ },
+ {
+  "id": "23",
+  "voice": "Umbriel",
+  "say": "Hier.",
+  "heard": "Hier.",
+  "dur": 0.36,
+  "route": "chirp",
+  "words": [
+   [
+    0.0,
+    0.2,
+    "Hier."
+   ]
+  ]
+ },
+ {
+  "id": "23",
+  "voice": "Charon",
+  "say": "Hier.",
+  "heard": "nie",
+  "dur": 0.43,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.22,
+    "nie"
+   ]
+  ]
+ },
+ {
+  "id": "23",
+  "voice": "Enceladus",
+  "say": "Hier.",
+  "heard": "Hier.",
+  "dur": 0.3,
+  "route": "chirp",
+  "words": [
+   [
+    0.0,
+    0.16,
+    "Hier."
+   ]
+  ]
+ },
+ {
+  "id": "24",
+  "voice": "Puck",
+  "say": "Un?",
+  "heard": "",
+  "dur": 0.29,
+  "route": "chirp",
+  "words": []
+ },
+ {
+  "id": "25",
+  "voice": "Algenib",
+  "say": "Nette Frau.",
+  "heard": "der nirte Frau.",
+  "dur": 0.74,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.08,
+    "der"
+   ],
+   [
+    0.08,
+    0.3,
+    "nirte"
+   ],
+   [
+    0.3,
+    0.56,
+    "Frau."
+   ]
+  ]
+ },
+ {
+  "id": "25",
+  "voice": "Umbriel",
+  "say": "Nette Frau.",
+  "heard": "nette Frau",
+  "dur": 0.88,
+  "route": "chirp",
+  "words": [
+   [
+    0.0,
+    0.4,
+    "nette"
+   ],
+   [
+    0.4,
+    0.68,
+    "Frau"
+   ]
+  ]
+ },
+ {
+  "id": "25",
+  "voice": "Charon",
+  "say": "Nette Frau.",
+  "heard": "nette Frau",
+  "dur": 0.94,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.4,
+    "nette"
+   ],
+   [
+    0.4,
+    0.68,
+    "Frau"
+   ]
+  ]
+ },
+ {
+  "id": "25",
+  "voice": "Enceladus",
+  "say": "Nette Frau.",
+  "heard": "nette Frau.",
+  "dur": 0.7,
+  "route": "chirp",
+  "words": [
+   [
+    0.0,
+    0.34,
+    "nette"
+   ],
+   [
+    0.34,
+    0.54,
+    "Frau."
+   ]
+  ]
+ },
+ {
+  "id": "26",
+  "voice": "Algenib",
+  "say": "Erstma eene glebn.",
+  "heard": "Aus meinen Kleben.",
+  "dur": 1.46,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.26,
+    "Aus"
+   ],
+   [
+    0.26,
+    0.6,
+    "meinen"
+   ],
+   [
+    0.6,
+    1.42,
+    "Kleben."
+   ]
+  ]
+ },
+ {
+  "id": "26",
+  "voice": "Umbriel",
+  "say": "Erstma eene glebn.",
+  "heard": "Jetzt mal eine Klebe.",
+  "dur": 1.07,
+  "route": "chirp",
+  "words": [
+   [
+    0.0,
+    0.14,
+    "Jetzt"
+   ],
+   [
+    0.14,
+    0.34,
+    "mal"
+   ],
+   [
+    0.34,
+    0.54,
+    "eine"
+   ],
+   [
+    0.54,
+    0.92,
+    "Klebe."
+   ]
+  ]
+ },
+ {
+  "id": "26",
+  "voice": "Charon",
+  "say": "Erstma eene glebn.",
+  "heard": "Das ist mein inner kleben.",
+  "dur": 1.55,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.22,
+    "Das"
+   ],
+   [
+    0.22,
+    0.36,
+    "ist"
+   ],
+   [
+    0.36,
+    0.54,
+    "mein"
+   ],
+   [
+    0.54,
+    0.82,
+    "inner"
+   ],
+   [
+    0.82,
+    1.48,
+    "kleben."
+   ]
+  ]
+ },
+ {
+  "id": "26",
+  "voice": "Enceladus",
+  "say": "Erstma eene glebn.",
+  "heard": "erstmal eine Kleben.",
+  "dur": 1.1,
+  "route": "chirp",
+  "words": [
+   [
+    0.0,
+    0.32,
+    "erstmal"
+   ],
+   [
+    0.32,
+    0.52,
+    "eine"
+   ],
+   [
+    0.52,
+    0.98,
+    "Kleben."
+   ]
+  ]
+ }
+]
