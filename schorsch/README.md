@@ -35,3 +35,8 @@ Episode "Beim Waxing": `beene_lines.json`, `make6.py`, `build3d/js/schorsch6.js`
 - VOICE CHOSEN BY THE OWNER (2026-12-30, sample 10 of 10): Schorsch = Gemini voice Algenib with the style text of `beene_lines.json` (light Berlin German, dry), NOT slowed, NOT lowered, NOT Saxon (the slowed Saxon version sounded like an idiot to him). Everybody in the episode speaks the same light Berlin German.
 - `"judge": true` lets a listening model describe the voices (it also sees the text, so its dialect score is too kind).
 - Real hairs, cloth band etc.: things must be recognisable at once.
+
+## State 2026-12-30, 00:45 (owner: voice sample 10, "but an older man", "make the whole thing new and funnier, then part two")
+- Episode 1 v3: `schorsch1_lines.json` -> workflow -> `voice/schorsch1` -> `make6.py voice` -> `waxing.json` -> page schorsch6 -> `mix6.py`. Picture ready.
+- Episode 2 "Vorstellungsgespraech": `schorsch2_lines.json` -> `voice/schorsch2` -> `make7.py` -> `stelle.json` -> page schorsch7 -> `mix7.py`. Picture ready. (`build7.py` generated schorsch7.js once; edit the js directly now.)
+- Schorsch is 74, white hair (cast.py). Only acted voices count (`"acted": true`): when the daily quota is empty the lines stay open, run the workflow again.
