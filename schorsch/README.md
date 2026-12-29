@@ -20,3 +20,7 @@ Episode 2 "Hauptuntersuchung": `pruef_lines.json`, `make2.py`, `build3d/js/schor
 ## Channel "Des hoit scho" (handle @DesHoitScho was free on YouTube and TikTok on 2026-12-29)
 Opener = Schorsch's own cheap TV spot (`werbung_lines.json`, `make3.py`, page schorsch4, `mix3.py`): who he is, that he only owns tape, three before/after jokes, the two "happy customers" of the first episodes. No word "Werbung" on screen (looks like a paid-ad label). Pictures: `brand_*.json` + `brand.py`.
 Order of upload: 1 opener (pinned, channel trailer), 2 Rohr, 3 Hauptuntersuchung.
+
+## Look v3 + dialogue (owner 2026-12-29 20:38, example meisterbetrieb.hinners): the valid style
+Sharp 1080x1920 picture, real skin photos (`people/skins`, MakeHuman CC0, from npm ara3d-data), faceted cloth, close faces from the side, a cut on every line (1-2 s), white captions with one orange word, light Berlin German everybody understands, no Bavarian. Schorsch is always the caretaker; tape at most 2-3 times per episode and only as a punchline ("too much tape", 20:36). Never use their figures, names or jokes.
+Episode "Der Statiker": `statik_lines.json` (`"block": true` = one voice request per figure), `make5.py`, `build3d/js/schorsch5.js`, `mix5.py`. New figures: Ben the apprentice, Wendt the engineer. Teeth are hidden in this look (they poked through the lips).
