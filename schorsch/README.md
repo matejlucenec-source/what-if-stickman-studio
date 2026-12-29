@@ -29,3 +29,9 @@ Episode "Der Statiker": `statik_lines.json` (`"block": true` = one voice request
 First proposals, then production: never build an episode before he says yes to its script. He found "Der Statiker" not funny. What he liked: the misunderstanding with the legs, "vom Reiten" / "Is dit noch vom Pferd?", literal answers, tape in the leading part, short dry endings (no big catastrophe). Models: Leslie Nielsen (clumsy, dead serious) and the German work-site clips.
 **Catchphrase in every episode: "Erst ma eene kleben."** (tape / slap: double meaning). Same figure, same job, his white van "SCHORSCH Hausmeisterservice, Klebt seit 1987".
 Episode "Beim Waxing": `beene_lines.json`, `make6.py`, `build3d/js/schorsch6.js`, `mix6.py`. Tape material = `TAPE` in schorsch6.js (use this one). Photo surfaces: Poly Haven CC0 (npm fitout-assets). Cars: Polyfork, CC BY 4.0 -> description needs the line: "Car models: Polyfork (polyfork.dev), CC BY 4.0".
+
+## Sound and voice (owner 2026-12-29 22:52, very angry about the first mix): binding
+- NO music, no jingles, no cartoon noises, no alarms. Only what the scene itself makes; recordings in `sfx/` (CC0, npm game-sound-effects, @fastmotion/sfx, media-cut-workbench-sounds-sfx). Voices get the reverb of their room.
+- Dialect: SAXON (eene_roochen is Saxon, not Berlin), everybody in the episode. Schorsch: completely phlegmatic, monotone, waits before he answers; voice Algenib with the style text of `sachs_lines.json`, then slowed and lowered by factor .93.
+- `"judge": true` lets a listening model describe the voices (it also sees the text, so its dialect score is too kind).
+- Real hairs, cloth band etc.: things must be recognisable at once.

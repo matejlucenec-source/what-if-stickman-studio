@@ -137,7 +137,7 @@ def p_sabine(r, p, n, c, li, P):
         col = skin(p, n, c, li, P, hexc('#e3b698'), .5, .3, makeup=.7 if r == 'head' else 0, seed=33)
         if r == 'head': return hairmix(brows(col, p, P, np.array([.3, .2, .13]), .21, .03), p, P, np.clip(h_sabine(p, P), 0, 1), np.array([.35, .24, .14]), np.array([.62, .46, .28]))
         if r == 'leg':       # the shins: thick short dark hairs, running downwards
-            kn = P['J']['lowerleg01.L____head'][1]; m = (1 - sm(kn - .5, kn + .1, y)) * (.45 + .8 * vnoise(p, 2.2, 90)); s = sm(.66, .76, vnoise(p * [1, .2, 1] + .25 * vnoise(p, 6, 91)[:, None], 48, 92)); s = np.maximum(s, sm(.7, .8, vnoise(p * [1, .16, 1] + .2 * vnoise(p, 5, 93)[:, None], 66, 94))); k = np.clip(m * s, 0, .88)[:, None]; col = col * (1 - k) + k * np.array([.13, .085, .06])
+            kn = P['J']['lowerleg01.L____head'][1]; m = .45 * (1 - sm(kn - .5, kn + .1, y)) * (.45 + .8 * vnoise(p, 2.2, 90)); s = sm(.66, .76, vnoise(p * [1, .2, 1] + .25 * vnoise(p, 6, 91)[:, None], 48, 92)); s = np.maximum(s, sm(.7, .8, vnoise(p * [1, .16, 1] + .2 * vnoise(p, 5, 93)[:, None], 66, 94))); k = np.clip(m * s, 0, .88)[:, None]; col = col * (1 - k) + k * np.array([.13, .085, .06])
         return col
     J = P['J']; neck = J['neck01____head'][1]
     if r == 'foot': return cloth(p, n, c, hexc('#e59ab0'), 83)
@@ -146,7 +146,7 @@ def p_sabine(r, p, n, c, li, P):
     return col
 build('sabine', [('macrodetails/caucasian-female-old', .45), ('macrodetails/caucasian-female-young', .55), ('macrodetails/universal-female-old-averagemuscle-averageweight', .5), ('macrodetails/universal-female-young-averagemuscle-maxweight', .5)],
  [('head/head-round', .5), ('nose/nose-volume-incr', .3), ('nose/nose-point-up', .3), ('chin/chin-width-incr', .3), ('mouth/mouth-lowerlip-volume-incr', .4), ('mouth/mouth-upperlip-volume-incr', .3), ('neck/neck-double-incr', .5), ('head/head-fat-incr', .3)],
- p_sabine, dict(torso=.2, arm=.2, foot=.05, skirt=.2, hem=.25, fold=.1, collar=.1, hair=h_sabine, hairh=.01), 4600, .099, 'middleage_caucasian_female')
+ p_sabine, dict(torso=.2, arm=.2, foot=.05, skirt=.2, hem=.25, fold=.1, collar=.1, hair=h_sabine, hairh=.1), 4600, .099, 'middleage_caucasian_female')
 # ---- Jacqueline, the beautician: about 32, black hair in a high bun, long lashes, pink tunic, white trousers
 def h_jacky(p, P):
     x, y, z = p.T; yb = P['eyeL'][1]; hl = yb + .58 + .05 * np.cos(x * 4); back = sm(P['nose'][2] - .95, P['nose'][2] - 1.15, z); k = np.maximum(sm(hl - .03, hl + .06, y), back * sm(yb - .7, yb - .5, y)); ear = (np.abs(x) > .64) & (y < yb + .14) & (y > yb - .48) & (z > P['nose'][2] - 1.4); return np.where(ear, 0, k)

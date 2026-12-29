@@ -1,0 +1,113 @@
+{
+ "block": true,
+ "judge": true,
+ "voices": {
+  "Z": [
+   "Kore"
+  ],
+  "C": [
+   "Aoede"
+  ],
+  "L": [
+   "Puck"
+  ]
+ },
+ "style": {
+  "S": "Sprich in echtem, breitem Sächsisch, wie ein alter Hausmeister aus Chemnitz: weiche Konsonanten (g statt k, b statt p, d statt t), verwaschene Vokale, genuschelt. Er ist 62 und unendlich phlegmatisch: müde, monoton, tief, langsam, ohne jede Betonung, die Stimme fällt am Satzende ab, ihm ist alles völlig egal. Er spielt nichts, er macht keine Witze, er liest nicht vor, er brummt es einfach so vor sich hin",
+  "Z": "Sprich in echtem, breitem Sächsisch wie eine resolute Frau um die fünfzig aus Leipzig, weiche Konsonanten, natürlich wie im Alltag, nicht vorgelesen, nicht theatralisch",
+  "C": "Sprich in echtem Sächsisch wie eine junge Kosmetikerin aus Dresden, weiche Konsonanten, beiläufig, in Eile, natürlich wie im Alltag",
+  "L": "Sprich in leichtem Sächsisch wie ein siebzehnjähriger Lehrling aus Chemnitz, wortkarg, müde, gelangweilt, natürlich wie im Alltag"
+ },
+ "lines": [
+  {
+   "id": "1",
+   "who": "C",
+   "how": "im Weggehen",
+   "say": "Wachs is alle. Isch bin glei wieder da."
+  },
+  {
+   "id": "1b",
+   "who": "C",
+   "how": "rufend, schon aus der Ferne",
+   "say": "Ni weglofen!"
+  },
+  {
+   "id": "2",
+   "who": "Z",
+   "how": "entspannt",
+   "say": "Fangse ruhsch schon an."
+  },
+  {
+   "id": "4",
+   "who": "Z",
+   "how": "seufzend",
+   "say": "Na, mit de Beene. Die sin furschtbar."
+  },
+  {
+   "id": "6",
+   "who": "Z",
+   "how": "empört",
+   "say": "Na hörnse ma!"
+  },
+  {
+   "id": "8",
+   "who": "Z",
+   "how": "etwas verlegen",
+   "say": "Das gommt vom Reiten."
+  },
+  {
+   "id": "10",
+   "who": "Z",
+   "how": "kurz auflachend",
+   "say": "Nee! Nur abziehn."
+  },
+  {
+   "id": "12",
+   "who": "Z",
+   "how": "etwas ängstlich",
+   "say": "Dut'n das weh?"
+  },
+  {
+   "id": "14",
+   "who": "Z",
+   "how": "nervös",
+   "say": "Aber bei drei, ja?"
+  },
+  {
+   "id": "16",
+   "who": "Z",
+   "how": "echter lauter Schmerzensschrei",
+   "say": "Aaaaah!"
+  },
+  {
+   "id": "17",
+   "who": "Z",
+   "how": "wütend, außer Atem",
+   "say": "Un was is mit zwee?!"
+  },
+  {
+   "id": "20",
+   "who": "Z",
+   "how": "langsam, begreift es gerade",
+   "say": "Sie sin gar ni de Kosmetigerin."
+  },
+  {
+   "id": "22",
+   "who": "Z",
+   "how": "leise, vor Wut zischend",
+   "say": "Isch gleb dir glei eene!"
+  },
+  {
+   "id": "24",
+   "who": "L",
+   "how": "gelangweilt",
+   "say": "Un?"
+  },
+  {
+   "id": "24b",
+   "who": "L",
+   "how": "gelangweilt",
+   "say": "Wie wars'n?"
+  }
+ ]
+}

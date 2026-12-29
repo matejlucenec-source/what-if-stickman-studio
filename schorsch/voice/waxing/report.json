@@ -1,0 +1,272 @@
+[
+ {
+  "id": "1",
+  "voice": "Aoede",
+  "say": "Wachs is alle! Ick bin gleich wieder da.",
+  "heard": "Wachs ist alle, ich bin gleich wieder da.",
+  "dur": 2.01,
+  "route": "gemini block",
+  "words": [],
+  "from": "schorsch/voice/beene/1_Aoede.mp3"
+ },
+ {
+  "id": "1b",
+  "voice": "Aoede",
+  "say": "Nich weglaufen!",
+  "heard": "nicht weglaufen.",
+  "dur": 0.94,
+  "route": "gemini block",
+  "words": [],
+  "from": "schorsch/voice/beene/1b_Aoede.mp3"
+ },
+ {
+  "id": "2",
+  "voice": "Kore",
+  "say": "Fangen Se ruhig schon an!",
+  "heard": "fangen sie ruhig schon an.",
+  "dur": 1.04,
+  "route": "gemini block",
+  "words": [],
+  "from": "schorsch/voice/beene/2_Kore.mp3"
+ },
+ {
+  "id": "3",
+  "voice": "Algenib",
+  "say": "Womit'n?",
+  "heard": "ummitteln",
+  "dur": 1.13,
+  "route": "gemini block",
+  "words": [],
+  "from": "schorsch/voice/sachs/3_Algenib.mp3"
+ },
+ {
+  "id": "4",
+  "voice": "Kore",
+  "say": "Na, mit die Beene. Die sind furchtbar.",
+  "heard": "Ah, mit die Beene, die sind furchtbar.",
+  "dur": 2.72,
+  "route": "gemini block",
+  "words": [],
+  "from": "schorsch/voice/beene/4_Kore.mp3"
+ },
+ {
+  "id": "5",
+  "voice": "Algenib",
+  "say": "Ach du Scheiße.",
+  "heard": "Ach du Scheiße.",
+  "dur": 1.76,
+  "route": "gemini block",
+  "words": [],
+  "from": "schorsch/voice/sachs/5_Algenib.mp3"
+ },
+ {
+  "id": "6",
+  "voice": "Kore",
+  "say": "Na hören Se mal!",
+  "heard": "Nein, renn Sie mal!",
+  "dur": 1.11,
+  "route": "gemini block",
+  "words": [],
+  "from": "schorsch/voice/beene/6_Kore.mp3"
+ },
+ {
+  "id": "7",
+  "voice": "Algenib",
+  "say": "Das linke is ganz grumm.",
+  "heard": "Das Linke ist ganz komisch.",
+  "dur": 2.06,
+  "route": "gemini block",
+  "words": [],
+  "from": "schorsch/voice/sachs/7_Algenib.mp3"
+ },
+ {
+  "id": "8",
+  "voice": "Kore",
+  "say": "Dit kommt vom Reiten.",
+  "heard": "Zitkom vom Reiten.",
+  "dur": 1.14,
+  "route": "gemini block",
+  "words": [],
+  "from": "schorsch/voice/beene/8_Kore.mp3"
+ },
+ {
+  "id": "9",
+  "voice": "Algenib",
+  "say": "Soll'sch's absäschn?",
+  "heard": "Zwisch-Absieschen.",
+  "dur": 1.42,
+  "route": "gemini block",
+  "words": [],
+  "from": "schorsch/voice/sachs/9_Algenib.mp3"
+ },
+ {
+  "id": "10",
+  "voice": "Kore",
+  "say": "Nee! Nur abziehen!",
+  "heard": "Nee, nur abziehen.",
+  "dur": 1.44,
+  "route": "gemini block",
+  "words": [],
+  "from": "schorsch/voice/beene/10_Kore.mp3"
+ },
+ {
+  "id": "12",
+  "voice": "Kore",
+  "say": "Tut dit weh?",
+  "heard": "tut das weh?",
+  "dur": 0.65,
+  "route": "gemini block",
+  "words": [],
+  "from": "schorsch/voice/beene/12_Kore.mp3"
+ },
+ {
+  "id": "13",
+  "voice": "Algenib",
+  "say": "Mir ni.",
+  "heard": "Mjöni",
+  "dur": 0.81,
+  "route": "gemini block",
+  "words": [],
+  "from": "schorsch/voice/sachs/13_Algenib.mp3"
+ },
+ {
+  "id": "14",
+  "voice": "Kore",
+  "say": "Aber bei drei, ja?",
+  "heard": "Aber bei drei, ja?",
+  "dur": 0.93,
+  "route": "gemini block",
+  "words": [],
+  "from": "schorsch/voice/beene/14_Kore.mp3"
+ },
+ {
+  "id": "15",
+  "voice": "Algenib",
+  "say": "Eens.",
+  "heard": "Beins.",
+  "dur": 0.75,
+  "route": "gemini block",
+  "words": [],
+  "from": "schorsch/voice/sachs/15_Algenib.mp3"
+ },
+ {
+  "id": "16",
+  "voice": "Kore",
+  "say": "Aaaaaah!",
+  "heard": "Ah!",
+  "dur": 1.01,
+  "route": "gemini block",
+  "words": [],
+  "from": "schorsch/voice/beene/16_Kore.mp3"
+ },
+ {
+  "id": "17",
+  "voice": "Kore",
+  "say": "Und wat is mit zwei?!",
+  "heard": "Und hat es mit zwei?",
+  "dur": 1.07,
+  "route": "gemini block",
+  "words": [],
+  "from": "schorsch/voice/beene/17_Kore.mp3"
+ },
+ {
+  "id": "18",
+  "voice": "Algenib",
+  "say": "Zwee is das andre Been.",
+  "heard": "Wie ist das andere Bienen?",
+  "dur": 2.13,
+  "route": "gemini block",
+  "words": [],
+  "from": "schorsch/voice/sachs/18_Algenib.mp3"
+ },
+ {
+  "id": "19",
+  "voice": "Algenib",
+  "say": "Is das noch vom Färd?",
+  "heard": "Ist das noch vom Pferd?",
+  "dur": 1.72,
+  "route": "gemini block",
+  "words": [],
+  "from": "schorsch/voice/sachs/19_Algenib.mp3"
+ },
+ {
+  "id": "20",
+  "voice": "Kore",
+  "say": "Sie sind jar nich die Kosmetikerin.",
+  "heard": "Sie sind ja nicht die Kosmetikerin.",
+  "dur": 1.86,
+  "route": "gemini block",
+  "words": [],
+  "from": "schorsch/voice/beene/20_Kore.mp3"
+ },
+ {
+  "id": "21",
+  "voice": "Algenib",
+  "say": "Nee. Hausmeester.",
+  "heard": "Nee, whose mist?",
+  "dur": 1.82,
+  "route": "gemini block",
+  "words": [],
+  "from": "schorsch/voice/sachs/21_Algenib.mp3"
+ },
+ {
+  "id": "22",
+  "voice": "Kore",
+  "say": "Ick kleb dir gleich eene!",
+  "heard": "Ich kleb dir gleich innen.",
+  "dur": 1.43,
+  "route": "gemini block",
+  "words": [],
+  "from": "schorsch/voice/beene/22_Kore.mp3"
+ },
+ {
+  "id": "23",
+  "voice": "Algenib",
+  "say": "Hier.",
+  "heard": "Ich werde es mir nicht erinnern, dass ich in meinem Leben das ganze Leben nicht erinnern kann. Ich werde es mir nicht erinnern, dass ich in meinem Leben das ganze Leben nicht erinnern kann.",
+  "dur": 0.3,
+  "route": "gemini block",
+  "words": [],
+  "from": "schorsch/voice/sachs/23_Algenib.mp3"
+ },
+ {
+  "id": "24",
+  "voice": "Puck",
+  "say": "Und?",
+  "heard": "Und?",
+  "dur": 0.41,
+  "route": "gemini block",
+  "words": [],
+  "from": "schorsch/voice/beene/24_Puck.mp3"
+ },
+ {
+  "id": "24b",
+  "voice": "Puck",
+  "say": "Wie war's?",
+  "heard": "Wie war's?",
+  "dur": 0.58,
+  "route": "gemini block",
+  "words": [],
+  "from": "schorsch/voice/beene/24b_Puck.mp3"
+ },
+ {
+  "id": "25",
+  "voice": "Algenib",
+  "say": "Nette Frau.",
+  "heard": "der nirte Frau.",
+  "dur": 0.8,
+  "route": "gemini block",
+  "words": [],
+  "from": "schorsch/voice/sachs/25_Algenib.mp3"
+ },
+ {
+  "id": "26",
+  "voice": "Algenib",
+  "say": "Erstma eene glebn.",
+  "heard": "Aus meinen Kleben.",
+  "dur": 1.57,
+  "route": "gemini block",
+  "words": [],
+  "from": "schorsch/voice/sachs/26_Algenib.mp3"
+ }
+]
