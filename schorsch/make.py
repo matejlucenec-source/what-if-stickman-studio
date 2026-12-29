@@ -2,7 +2,7 @@
 """Schorsch, episode 'rohr': timing from the voices. python3 schorsch/make.py [voice dir] [S voice] -> schorsch/rohr.json"""
 import json, os, subprocess, sys, numpy as np
 H = os.path.dirname(os.path.abspath(__file__)); vd = sys.argv[1] if len(sys.argv) > 1 else None; SV = sys.argv[2] if len(sys.argv) > 2 else 'Algenib'; FPS = 30
-CAP = {'1': [('SCHORSCH! SCHORSCH!', .5), ('DAS ROHR IS PLATZT!', 1)], '2': [('JA MEI.', .33), ('DO BRAUCHST KOAN KLEMPNER.', 1)], '3': [('DO BRAUCHST A PANZERTAPE!', 1)], '4': [('SO.', .3), ('DES HOIT SCHO.', 1)], '5': [('UND WENN NICHT?', 1)], '6': [('DES HOIT LÄNGER', .45), ('WIA DES GANZE HAUS!', 1)], '7': [('SIEHGST?', .5), ('HOIT.', 1)]}
+CAP = {'1': [('SCHORSCH! SCHORSCH!', .5), ('DAS ROHR IST GEPLATZT!', 1)], '2': [('JA MEI.', .33), ('DO BRAUCHST KOAN KLEMPNER.', 1)], '3': [('DO BRAUCHST A PANZERTAPE!', 1)], '4': [('SO.', .3), ('DES HOIT SCHO.', 1)], '5': [('UND WENN NICHT?', 1)], '6': [('DES HOIT LÄNGER', .45), ('WIA DES GANZE HAUS!', 1)], '7': [('SIEHGST?', .5), ('HOIT.', 1)]}
 rep = {(r['id'], r['voice']): r for r in json.load(open(vd + '/report.json'))} if vd else {}
 who = {'1': 'H', '5': 'H'}; dur = lambda i: rep[(i, 'Gacrux' if i in who else SV)]['dur'] if vd else {'1': 2.4, '2': 2.4, '3': 1.8, '4': 1.5, '5': 1.0, '6': 2.4, '7': 1.7}[i]
 t = 0; shots, lines = [], []
