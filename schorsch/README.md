@@ -16,3 +16,7 @@ World of a game of about 2002: few polygons, small photo-like textures, 540x960 
 3. Escalate: every answer makes it worse, and an early detail pays off later (brakes "always" -> the inspector sticks -> he flies along).
 4. One small sad visual gag in the middle (the nodding dachshund: "War."), one absurd picture at the end, a stamp as the last word.
 Episode 2 "Hauptuntersuchung": `pruef_lines.json`, `make2.py`, `build3d/js/schorsch3.js` (page schorsch3), `mix2.py`. Inspector Kniesel is a figure of our own.
+
+## Channel "Des hoit scho" (handle @DesHoitScho was free on YouTube and TikTok on 2026-12-29)
+Opener = Schorsch's own cheap TV spot (`werbung_lines.json`, `make3.py`, page schorsch4, `mix3.py`): who he is, that he only owns tape, three before/after jokes, the two "happy customers" of the first episodes. No word "Werbung" on screen (looks like a paid-ad label). Pictures: `brand_*.json` + `brand.py`.
+Order of upload: 1 opener (pinned, channel trailer), 2 Rohr, 3 Hauptuntersuchung.
