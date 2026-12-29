@@ -24,3 +24,8 @@ Order of upload: 1 opener (pinned, channel trailer), 2 Rohr, 3 Hauptuntersuchung
 ## Look v3 + dialogue (owner 2026-12-29 20:38, example meisterbetrieb.hinners): the valid style
 Sharp 1080x1920 picture, real skin photos (`people/skins`, MakeHuman CC0, from npm ara3d-data), faceted cloth, close faces from the side, a cut on every line (1-2 s), white captions with one orange word, light Berlin German everybody understands, no Bavarian. Schorsch is always the caretaker; tape at most 2-3 times per episode and only as a punchline ("too much tape", 20:36). Never use their figures, names or jokes.
 Episode "Der Statiker": `statik_lines.json` (`"block": true` = one voice request per figure), `make5.py`, `build3d/js/schorsch5.js`, `mix5.py`. New figures: Ben the apprentice, Wendt the engineer. Teeth are hidden in this look (they poked through the lips).
+
+## Valid concept (owner, 2026-12-29 evening)
+First proposals, then production: never build an episode before he says yes to its script. He found "Der Statiker" not funny. What he liked: the misunderstanding with the legs, "vom Reiten" / "Is dit noch vom Pferd?", literal answers, tape in the leading part, short dry endings (no big catastrophe). Models: Leslie Nielsen (clumsy, dead serious) and the German work-site clips.
+**Catchphrase in every episode: "Erst ma eene kleben."** (tape / slap: double meaning). Same figure, same job, his white van "SCHORSCH Hausmeisterservice, Klebt seit 1987".
+Episode "Beim Waxing": `beene_lines.json`, `make6.py`, `build3d/js/schorsch6.js`, `mix6.py`. Tape material = `TAPE` in schorsch6.js (use this one). Photo surfaces: Poly Haven CC0 (npm fitout-assets). Cars: Polyfork, CC BY 4.0 -> description needs the line: "Car models: Polyfork (polyfork.dev), CC BY 4.0".

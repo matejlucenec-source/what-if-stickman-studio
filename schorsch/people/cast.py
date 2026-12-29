@@ -15,7 +15,7 @@ def skin(p, n, c, li, P, base, red, age, stubble=0, makeup=0, seed=1):
     for i, h in enumerate((.42, .5, .585, .67)): w = yb + h + .035 * np.sin(x * 7 + i) + .03 * np.cos(x * 3); col *= 1 - (.36 * age * fr * np.exp(-((y - w) / .013) ** 2) * (1 - sm(.33, .5, np.abs(x))) * (.5 + .7 * vnoise(p, 5, i + 40)))[:, None]
     for s in (-1, 1):        # nose-to-mouth folds, frown lines
         t = np.clip((no[1] + .02 - y) / (no[1] - mo[1] + .16), 0, 1.25); fx = s * (.17 + .22 * t ** .8); col *= 1 - (.46 * age * fr * np.exp(-((x - fx) / .02) ** 2) * sm(0, .15, t) * (1 - sm(.95, 1.2, t)))[:, None]; col *= 1 - (.35 * age * fr * np.exp(-((x - s * .055) / .012) ** 2 - ((y - yb - .19) / .075) ** 2))[:, None]
-    L = sm(.05, .2, li) * (np.abs(y - mo[1]) < .2); lc = np.array([.62, .3, .28]) if not makeup else np.array([.72, .1, .16]); lw = .72 if ph is None or makeup else .22; col = col * (1 - lw * L[:, None]) + lw * L[:, None] * lc * (.8 + .4 * f2[:, None])
+    L = sm(.05, .2, li) * (np.abs(y - mo[1]) < .2); lc = np.array([.62, .3, .28]) if not makeup else np.array([.72, .1, .16]); lw = .72 if ph is None else .42 * makeup + .1; col = col * (1 - lw * L[:, None]) + lw * L[:, None] * lc * (.8 + .4 * f2[:, None])
     if stubble: b = (1 - sm(no[1] - .16, no[1] - .02, y)) * sm(-1.0, -.35, y - mo[1]) * (1 - L) * sm(no[2] - 1.35, no[2] - 1.0, z); g_ = vnoise(p, 60, seed + 2) > .52; col = col * (1 - (b * stubble * (.3 + .32 * g_))[:, None]) + (b * stubble * (.3 + .32 * g_))[:, None] * np.array([.36, .35, .36])
     return col
 def brows(col, p, P, c, h, th, seed=3):
@@ -128,3 +128,40 @@ def p_wendt(r, p, n, c, li, P):
 build('wendt', [('macrodetails/caucasian-male-old', .75), ('macrodetails/caucasian-male-young', .25), ('macrodetails/universal-male-old-averagemuscle-averageweight', 1)],
  [('head/head-square', .4), ('nose/nose-scale-vert-incr', .4), ('nose/nose-hump-incr', .5), ('nose/nose-volume-incr', .3), ('eyes/l-eye-bag-incr', 1), ('eyes/r-eye-bag-incr', 1), ('head/head-fat-decr', .4), ('mouth/mouth-angles-down', .5)],
  p_wendt, dict(torso=.16, arm=.16, leg=.16, foot=.12, fold=.14, collar=.1, hair=h_wendt, hairh=.06), 4200, .102, 'old_caucasian_male')
+# ---- Sabine, the customer: about 52, round friendly face, coral lipstick, white terry robe to the knees, bare and very hairy shins, paper slippers; towel turban and cucumber are modelled in the scene
+def h_sabine(p, P):
+    x, y, z = p.T; yb = P['eyeL'][1]; back = sm(P['nose'][2] - 1.0, P['nose'][2] - 1.2, z); return np.maximum(sm(yb + .5, yb + .6, y), back * sm(yb - .6, yb - .4, y)) * ~((np.abs(x) > .64) & (y < yb + .16) & (y > yb - .5) & (z > P['nose'][2] - 1.5))
+def p_sabine(r, p, n, c, li, P):
+    x, y, z = p.T
+    if r in ('head', 'hand', 'leg'):
+        col = skin(p, n, c, li, P, hexc('#e3b698'), .5, .3, makeup=.7 if r == 'head' else 0, seed=33)
+        if r == 'head': return hairmix(brows(col, p, P, np.array([.3, .2, .13]), .21, .03), p, P, np.clip(h_sabine(p, P), 0, 1), np.array([.35, .24, .14]), np.array([.62, .46, .28]))
+        if r == 'leg':       # the shins: thick short dark hairs, running downwards
+            kn = P['J']['lowerleg01.L____head'][1]; m = (1 - sm(kn - .5, kn + .1, y)) * (.45 + .8 * vnoise(p, 2.2, 90)); s = sm(.66, .76, vnoise(p * [1, .2, 1] + .25 * vnoise(p, 6, 91)[:, None], 48, 92)); s = np.maximum(s, sm(.7, .8, vnoise(p * [1, .16, 1] + .2 * vnoise(p, 5, 93)[:, None], 66, 94))); k = np.clip(m * s, 0, .88)[:, None]; col = col * (1 - k) + k * np.array([.13, .085, .06])
+        return col
+    J = P['J']; neck = J['neck01____head'][1]
+    if r == 'foot': return cloth(p, n, c, hexc('#e59ab0'), 83)
+    tw = .84 + .3 * vnoise(p, 30, 85); col = cloth(p, n, c, hexc('#d9d5cb'), 81) * tw[:, None]
+    if r == 'torso': w = .05 + np.clip((y - (neck - 1.9)) / 1.9, 0, 1) * .5; o = (z > 0) & (np.abs(x) < w) & (y > neck - 1.9); col[o] = skin(p[o], n[o], c[o], li[o], dict(P, ph=None if P.get('ph') is None else P['ph'][o]), hexc('#e3b698'), .2, .2, seed=33); b = (z > 0) & (np.abs(np.abs(x) - w - .16) < .15); col[b] *= .93; e = (z > 0) & (np.abs(np.abs(x) - w - .32) < .02); col[e] *= .7; be = np.abs(y - (J['pelvis.L____head'][1] + .75)) < .17; col[be] *= .86
+    return col
+build('sabine', [('macrodetails/caucasian-female-old', .45), ('macrodetails/caucasian-female-young', .55), ('macrodetails/universal-female-old-averagemuscle-averageweight', .5), ('macrodetails/universal-female-young-averagemuscle-maxweight', .5)],
+ [('head/head-round', .5), ('nose/nose-volume-incr', .3), ('nose/nose-point-up', .3), ('chin/chin-width-incr', .3), ('mouth/mouth-lowerlip-volume-incr', .4), ('mouth/mouth-upperlip-volume-incr', .3), ('neck/neck-double-incr', .5), ('head/head-fat-incr', .3)],
+ p_sabine, dict(torso=.2, arm=.2, foot=.05, skirt=.2, hem=.25, fold=.1, collar=.1, hair=h_sabine, hairh=.01), 4600, .099, 'middleage_caucasian_female')
+# ---- Jacqueline, the beautician: about 32, black hair in a high bun, long lashes, pink tunic, white trousers
+def h_jacky(p, P):
+    x, y, z = p.T; yb = P['eyeL'][1]; hl = yb + .58 + .05 * np.cos(x * 4); back = sm(P['nose'][2] - .95, P['nose'][2] - 1.15, z); k = np.maximum(sm(hl - .03, hl + .06, y), back * sm(yb - .7, yb - .5, y)); ear = (np.abs(x) > .64) & (y < yb + .14) & (y > yb - .48) & (z > P['nose'][2] - 1.4); return np.where(ear, 0, k)
+def p_jacky(r, p, n, c, li, P):
+    x, y, z = p.T
+    if r in ('head', 'hand'):
+        col = skin(p, n, c, li, P, hexc('#dcae90'), .25, .02, makeup=1 if r == 'head' else 0, seed=37)
+        return col if r == 'hand' else hairmix(brows(col, p, P, np.array([.12, .08, .07]), .2, .04), p, P, np.clip(h_jacky(p, P), 0, 1), np.array([.05, .04, .045]), np.array([.2, .15, .14]))
+    J = P['J']; neck = J['neck01____head'][1]; pk = hexc('#d8577f')
+    if r in ('torso', 'arm'):
+        col = cloth(p, n, c, pk, 87)
+        if r == 'torso': w = .05 + np.clip((y - (neck - 1.2)) / 1.2, 0, 1) * .42; o = (z > 0) & (np.abs(x) < w) & (y > neck - 1.2); col[o] = skin(p[o], n[o], c[o], li[o], dict(P, ph=None if P.get('ph') is None else P['ph'][o]), hexc('#dcae90'), .2, .05, seed=37); b = (z > 0) & (np.abs(np.abs(x) - w - .06) < .06) & (y > neck - 1.25); col[b] = hexc('#f1e9ea'); bd = (z > 0) & (np.abs(x + .8) < .3) & (np.abs(y - (neck - 1.6)) < .12); col[bd] = [.95, .94, .92]; low = y < J['pelvis.L____head'][1] - .3; col[low] = cloth(p[low], n[low], c[low], hexc('#e2e0da'), 89)
+        return col
+    if r == 'leg': return cloth(p, n, c, hexc('#e2e0da'), 89)
+    return cloth(p, n, c, hexc('#e8e8e4'), 91)
+build('jacky', [('macrodetails/caucasian-female-young', 1), ('macrodetails/universal-female-young-averagemuscle-averageweight', 1)],
+ [('head/head-oval', .5), ('nose/nose-scale-vert-incr', .15), ('nose/nose-point-up', .3), ('eyes/l-eye-scale-incr', .35), ('eyes/r-eye-scale-incr', .35), ('mouth/mouth-lowerlip-volume-incr', .5), ('mouth/mouth-upperlip-volume-incr', .5), ('cheek/l-cheek-bones-incr', .3), ('cheek/r-cheek-bones-incr', .3)],
+ p_jacky, dict(torso=.14, arm=.15, leg=.14, foot=.14, fold=.12, collar=.1, hair=h_jacky, hairh=.08), 4200, .098, 'young_caucasian_female')
