@@ -268,5 +268,200 @@
   "route": "gemini block",
   "words": [],
   "from": "schorsch/voice/sachs/26_Algenib.mp3"
+ },
+ {
+  "id": "6a",
+  "voice": "Algenib",
+  "say": "Wie lange is dit schon so?",
+  "heard": "Wie lange ist es schon so?",
+  "dur": 1.72,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.2,
+    "Wie"
+   ],
+   [
+    0.2,
+    0.52,
+    "lange"
+   ],
+   [
+    0.52,
+    0.9,
+    "ist"
+   ],
+   [
+    0.9,
+    1.02,
+    "es"
+   ],
+   [
+    1.02,
+    1.28,
+    "schon"
+   ],
+   [
+    1.28,
+    1.54,
+    "so?"
+   ]
+  ]
+ },
+ {
+  "id": "6b",
+  "voice": "Kore",
+  "say": "Seit der Hochzeit.",
+  "heard": "Ah, seit der Hochzeit.",
+  "dur": 3.39,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.62,
+    "Ah,"
+   ],
+   [
+    1.38,
+    1.9,
+    "seit"
+   ],
+   [
+    1.9,
+    2.2,
+    "der"
+   ],
+   [
+    2.2,
+    3.0,
+    "Hochzeit."
+   ]
+  ]
+ },
+ {
+  "id": "8a",
+  "voice": "Algenib",
+  "say": "Da is der Wurm drin.",
+  "heard": "Da ist der Wurm drin.",
+  "dur": 1.4,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.12,
+    "Da"
+   ],
+   [
+    0.12,
+    0.4,
+    "ist"
+   ],
+   [
+    0.4,
+    0.62,
+    "der"
+   ],
+   [
+    0.62,
+    0.98,
+    "Wurm"
+   ],
+   [
+    0.98,
+    1.2,
+    "drin."
+   ]
+  ]
+ },
+ {
+  "id": "8b",
+  "voice": "Kore",
+  "say": "Wat?!",
+  "heard": "What?",
+  "dur": 0.74,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.36,
+    "What?"
+   ]
+  ]
+ },
+ {
+  "id": "21a",
+  "voice": "Kore",
+  "say": "Und wat machen Sie hier?!",
+  "heard": "Und was machen sie hier?",
+  "dur": 1.89,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.18,
+    "Und"
+   ],
+   [
+    0.18,
+    0.44,
+    "was"
+   ],
+   [
+    0.44,
+    0.9,
+    "machen"
+   ],
+   [
+    0.9,
+    1.32,
+    "sie"
+   ],
+   [
+    1.32,
+    1.7,
+    "hier?"
+   ]
+  ]
+ },
+ {
+  "id": "21b",
+  "voice": "Algenib",
+  "say": "Die Steckdose.",
+  "heard": "Die Steckdose.",
+  "dur": 1.02,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.1,
+    "Die"
+   ],
+   [
+    0.1,
+    0.9,
+    "Steckdose."
+   ]
+  ]
+ },
+ {
+  "id": "25b",
+  "voice": "Algenib",
+  "say": "Welche Steckdose?",
+  "heard": "Welche Steckdose?",
+  "dur": 1.32,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.4,
+    "Welche"
+   ],
+   [
+    0.4,
+    1.14,
+    "Steckdose?"
+   ]
+  ]
  }
 ]
