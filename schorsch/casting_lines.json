@@ -1,0 +1,95 @@
+{
+ "voices": {
+  "S": [
+   "Algenib",
+   "Algieba",
+   "Alnilam",
+   "Charon",
+   "Enceladus",
+   "Iapetus",
+   "Orus",
+   "Rasalgethi",
+   "Sadaltager",
+   "Schedar",
+   "Umbriel",
+   "Zubenelgenubi",
+   "Fenrir",
+   "Achird"
+  ]
+ },
+ "style": {
+  "S": ""
+ },
+ "lines": [
+  {
+   "id": "a",
+   "who": "S",
+   "how": "",
+   "say": "Womit denn?",
+   "chirp": "Womit denn?"
+  },
+  {
+   "id": "b",
+   "who": "S",
+   "how": "",
+   "say": "Ach du Scheiße.",
+   "chirp": "Ach du Scheiße."
+  },
+  {
+   "id": "c",
+   "who": "S",
+   "how": "",
+   "say": "Das linke is ganz krumm.",
+   "chirp": "Das linke is ganz krumm."
+  },
+  {
+   "id": "d",
+   "who": "S",
+   "how": "",
+   "say": "Soll ich's absägen?",
+   "chirp": "Soll ich's absägen?"
+  },
+  {
+   "id": "e",
+   "who": "S",
+   "how": "",
+   "say": "Mir nich.",
+   "chirp": "Mir nich."
+  },
+  {
+   "id": "f",
+   "who": "S",
+   "how": "",
+   "say": "Zwee is das andre Been.",
+   "chirp": "Zwee is das andre Been."
+  },
+  {
+   "id": "g",
+   "who": "S",
+   "how": "",
+   "say": "Is das noch vom Pferd?",
+   "chirp": "Is das noch vom Pferd?"
+  },
+  {
+   "id": "h",
+   "who": "S",
+   "how": "",
+   "say": "Nee. Hausmeister.",
+   "chirp": "Nee. Hausmeister."
+  },
+  {
+   "id": "i",
+   "who": "S",
+   "how": "",
+   "say": "Nette Frau.",
+   "chirp": "Nette Frau."
+  },
+  {
+   "id": "j",
+   "who": "S",
+   "how": "",
+   "say": "Erst ma eene kleben.",
+   "chirp": "Erst ma eene kleben."
+  }
+ ]
+}
