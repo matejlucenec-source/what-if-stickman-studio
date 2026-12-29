@@ -4,7 +4,7 @@
   "voice": "Iapetus",
   "say": "Und wo ist jetzt das Auto?",
   "heard": "Und wo ist jetzt das Auto?",
-  "dur": 2.9,
+  "dur": 2.66,
   "route": "gemini 0",
   "words": [
    [
@@ -74,7 +74,7 @@
   "voice": "Iapetus",
   "say": "Was davon ist noch original?",
   "heard": "Ah, was davon ist noch Original?",
-  "dur": 4.46,
+  "dur": 3.84,
   "route": "gemini 0",
   "words": [
    [

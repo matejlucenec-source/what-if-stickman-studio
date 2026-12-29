@@ -2,7 +2,7 @@
 """Schorsch, episode 'pruef' (Hauptuntersuchung): timing from the voices. python3 schorsch/make2.py [voice dir] -> schorsch/pruef.json"""
 import json, os, subprocess, sys, numpy as np
 H = os.path.dirname(os.path.abspath(__file__)); vd = sys.argv[1] if len(sys.argv) > 1 else None; FPS = 30
-CAP = {'1': 'UND WO IST JETZT DAS AUTO?', '2': 'DES IS DES AUTO.', '3': 'WAS DAVON IST NOCH ORIGINAL?', '4': 'DA WACKELDACKEL.', '5': 'WAR.', '6': 'UND DIE BREMSEN?', '7': 'DES BREMST IMMER.', '8': 'HERR SCHORSCH …|ICH KLEBE.', '9': 'SIEHGST?|HOIT.', '10': 'AAAAAH!', '11': 'MACHST DE PLAKETTN|HOID UNTERWEGS.'}
+CAP = {'1': 'UND WO IST JETZT DAS AUTO?', '2': 'DES IS DES AUTO.', '3': 'WAS DAVON IST NOCH ORIGINAL?', '4': 'DA WACKELDACKEL.', '5': 'WAR.', '6': 'UND DIE BREMSEN?', '7': 'DES BREMST IMMER.', '8': 'HERR SCHORSCH …|ICH KLEBE.', '9': 'SIEHGST?|HOIT.', '10': 'AAAH!|HERR SCHORSCH!', '11': 'MACHST DE PLAKETTN|HOID UNTERWEGS.'}
 rep = {r['id']: r for r in json.load(open(vd + '/report.json'))} if vd else {}; who = lambda i: 'K' if i in ('1', '3', '6', '8', '10') else 'S'; dur = lambda i: rep[i]['dur'] if i in rep else {'1': 1.7, '2': 1.2, '3': 1.8, '4': 1.2, '5': .5, '6': 1.1, '7': 1.2, '8': 2.2, '9': 1.4, '10': 1.8, '11': 1.9}[i]
 t = 0; shots, lines = [], []
 def shot(id, pre, ls, post, **k):       # ls: [(line, pause before it)]

@@ -9,3 +9,10 @@ Not in the calendar yet, no channel name yet: waits for the owner.
 World of a game of about 2002: few polygons, small photo-like textures, 540x960 picture enlarged without smoothing. Everything is our own: figures, place, HUD, jokes. Never build Heiko, his van or his props.
 - Figures: `people/build.py <makehuman/data>` + `people/cast.py` (shape + painted skin, hair, cloth) -> `build3d/people/<name>.json/.png`. Base mesh, shapes, rig: MakeHuman, CC0 (clone github.com/makehumancommunity/makehuman). A new figure = one `build(...)` call in cast.py with its own face.
 - Materials: `people/materials.py`. Loader + poses: `build3d/js/people.js` (`arm`, `rot`, `face`). Episode: `build3d/js/schorsch2.js`, page `--page schorsch2` (about 5 minutes for 27 s).
+
+## Humour rules (owner 2026-12-29 18:37: "a much funnier scene")
+1. A dull German routine (inspection, office, neighbour) taken dead seriously; Schorsch never notices that anything is odd.
+2. Short dry sentences and silence. No music until the last third; the pause before the answer is the joke.
+3. Escalate: every answer makes it worse, and an early detail pays off later (brakes "always" -> the inspector sticks -> he flies along).
+4. One small sad visual gag in the middle (the nodding dachshund: "War."), one absurd picture at the end, a stamp as the last word.
+Episode 2 "Hauptuntersuchung": `pruef_lines.json`, `make2.py`, `build3d/js/schorsch3.js` (page schorsch3), `mix2.py`. Inspector Kniesel is a figure of our own.
