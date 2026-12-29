@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Schorsch, episode 'beene' (Beim Waxing): shots cut on the voices. python3 schorsch/make6.py [voice dir] -> schorsch/beene.json. *word* = coloured caption word"""
+"""Schorsch, episode 'beene' (Beim Waxing): shots cut on the voices. python3 schorsch/make6.py [voice dir] -> schorsch/waxing.json. *word* = coloured caption word"""
 import json, os, subprocess, sys, numpy as np
 H = os.path.dirname(os.path.abspath(__file__)); vd = sys.argv[1] if len(sys.argv) > 1 else None; FPS = 30
-L = {l['id']: l for l in json.load(open(H + '/beene_lines.json'))['lines']}
-CAP = {'1': '*Wachs* is alle!|Ick bin gleich wieder da.', '1b': 'Nich *weglaufen!*', '2': 'Fangen Se ruhig|schon *an!*', '3': '*Womit* denn?', '4': 'Na, mit die *Beene.*|Die sind *furchtbar.*', '5': 'Ach du *Scheiße.*', '6': 'Na *hören* Se mal!', '7': 'Dit linke is|janz *krumm.*', '8': 'Dit kommt|vom *Reiten.*', '9': 'Soll ick’s *absägen?*', '10': 'Nee! Nur *abziehen!*', '12': 'Tut dit *weh?*', '13': '*Mir* nich.', '14': 'Aber bei *drei,* ja?', '15': '*Eins.*', '16': '*AAAAAH!*', '17': 'Und wat is mit *zwei?!*', '18': 'Zwei is dit|*andere* Been.', '19': 'Is dit noch|vom *Pferd?*', '20': 'Sie sind jar nich|die *Kosmetikerin.*', '21': 'Nee. *Hausmeister.*', '22': 'Ick *kleb* dir gleich eene!', '23': '*Hier.*', '24': '*Und?*', '25': 'Nette *Frau.*', '26': 'Erst ma *eene kleben.*'}
+L = {l['id']: l for l in json.load(open(H + '/schorsch1_lines.json'))['lines']}
+CAP = {'6a': 'Wie lange is dit|schon *so?*', '6b': 'Seit der *Hochzeit.*', '8a': 'Da is der|*Wurm* drin.', '8b': '*WAT?!*', '21a': 'Und wat *machen* Sie hier?!', '21b': 'Die *Steckdose.*', '25a': 'Und die *Steckdose?*', '25b': '*Welche* Steckdose?', '1': '*Wachs* is alle!|Ick bin gleich wieder da.', '1b': 'Nich *weglaufen!*', '2': 'Fangen Se ruhig|schon *an!*', '3': '*Womit* denn?', '4': 'Na, mit die *Beene.*|Die sind *furchtbar.*', '5': 'Ach du *Scheiße.*', '6': 'Na *hören* Se mal!', '7': 'Dit linke is|janz *krumm.*', '8': 'Dit kommt|vom *Reiten.*', '9': 'Soll ick’s *absägen?*', '10': 'Nee! Nur *abziehen!*', '12': 'Tut dit *weh?*', '13': '*Mir* nich.', '14': 'Aber bei *drei,* ja?', '15': '*Eins.*', '16': '*AAAAAH!*', '17': 'Und wat is mit *zwei?!*', '18': 'Zwei is dit|*andere* Been.', '19': 'Is dit noch|vom *Pferd?*', '20': 'Sie sind jar nich|die *Kosmetikerin.*', '21': 'Nee. *Hausmeister.*', '22': 'Ick *kleb* dir gleich eene!', '23': '*Hier.*', '24': '*Und?*', '25': 'Nette *Frau.*', '26': 'Erst ma *eene kleben.*'}
 rep = {r['id']: r for r in json.load(open(vd + '/report.json'))} if vd else {}
 dur = lambda i: 1.35 if i == '16' else rep[i]['dur'] if i in rep else .35 + .062 * len(L[i]['say'])
 t = 0; shots, lines = [], []
@@ -12,10 +12,10 @@ def shot(id, pre, ls, post, **k):
     for l in ls: s['l' + l] = round(x - t, 3); lines.append(dict(id=l, who=L[l]['who'], t0=round(x, 3), t1=round(x + dur(l), 3))); x += dur(l) + .12
     s['t1'] = round((x - .12 if ls else x) + post, 3); shots.append(s); t = s['t1']
 shot('wachs', .1, ['1'], .05); shot('weg', .05, ['1b'], .15); shot('ruhig', .3, ['2'], .15); shot('womit', .55, ['3'], .2); shot('beene', .12, ['4'], .15); shot('schau', 1.15, [], 0); shot('oh', .45, ['5'], .25)
-shot('hoer', .05, ['6'], .12); shot('krumm', .35, ['7'], .15); shot('reiten', .25, ['8'], .3); shot('saege', .45, ['9'], .15); shot('abzieh', .08, ['10'], .1); shot('rolle', 1.15, [], 0); shot('wickel', 1.7, [], 0)
+shot('hoer', .05, ['6'], .12); shot('lange', .4, ['6a'], .15); shot('hochzeit', .3, ['6b'], .3); shot('krumm', .35, ['7'], .15); shot('reiten', .25, ['8'], .3); shot('wurm', .35, ['8a'], .2); shot('wat', .12, ['8b'], .2); shot('saege', .45, ['9'], .15); shot('abzieh', .08, ['10'], .1); shot('rolle', 1.15, [], 0); shot('wickel', 1.7, [], 0)
 shot('weh', .15, ['12'], .12); shot('mir', .5, ['13'], .25); shot('drei', .08, ['14'], .1); shot('griff', .55, [], 0); shot('eins', .3, ['15'], .02); shot('ratsch', .38, [], 0); shot('haus', .05, ['16'], .1)
-shot('zwei', .35, ['17'], .08); shot('anders', .45, ['18'], .25); shot('streif', .75, [], 0); shot('pferd', .25, ['19'], .5); shot('merkt', 1.0, ['20'], .2); shot('haus2', .4, ['21'], .3); shot('kleb', .2, ['22'], .15); shot('hier', .6, ['23'], .55); shot('patsch', 1.5, [], 0)
-shot('stufe', .75, ['24'], .3); shot('nett', .8, ['25'], .3); shot('ab', .85, [], 0); shot('kleben', .4, ['26'], .75); shot('ende', 1.7, [], 0)
+shot('zwei', .35, ['17'], .08); shot('anders', .45, ['18'], .25); shot('streif', .75, [], 0); shot('pferd', .25, ['19'], .5); shot('merkt', 1.0, ['20'], .2); shot('haus2', .4, ['21'], .3); shot('was', .15, ['21a'], .15); shot('dose', .45, ['21b'], .45); shot('kleb', .2, ['22'], .15); shot('hier', .6, ['23'], .55); shot('patsch', 1.5, [], 0)
+shot('stufe', .75, ['24'], .3); shot('nett', .8, ['25'], .3); shot('steck', .15, ['25a'], .15); shot('welche', .55, ['25b'], .2); shot('bumm', 1.5, [], 0); shot('ab', .85, [], 0); shot('kleben', .4, ['26'], .75); shot('ende', 1.7, [], 0)
 env = {k: np.zeros(int(t * FPS) + 2) for k in 'SLZC'}; caps = []
 for l in lines:
     r = rep.get(l['id']); f = r and f"{vd}/{r['id']}_{r['voice']}.mp3"
@@ -26,4 +26,4 @@ for l in lines:
     # two parts share one picture when both fit
     for i, q in enumerate(c): caps.append(dict(s=q, who=l['who'], t0=round(l['t0'] + cuts[i], 3), t1=round(l['t0'] + (cuts[i + 1] if i + 1 < len(c) else D + .2), 3)))
 for a, b in zip(caps, caps[1:]): a['t1'] = min(a['t1'], b['t0'])
-json.dump(dict(format='short', fps=FPS, video_seconds=round(t, 3), files={l['id']: f"{rep[l['id']]['id']}_{rep[l['id']]['voice']}.mp3" for l in lines if l['id'] in rep}, shots=shots, lines=lines, caps=caps, env={k: [round(float(v), 3) for v in x] for k, x in env.items()}), open(H + '/beene.json', 'w'), ensure_ascii=False); print(round(t, 2), [(s['id'], s['t0']) for s in shots])
+json.dump(dict(format='short', fps=FPS, video_seconds=round(t, 3), files={l['id']: f"{rep[l['id']]['id']}_{rep[l['id']]['voice']}.mp3" for l in lines if l['id'] in rep}, shots=shots, lines=lines, caps=caps, env={k: [round(float(v), 3) for v in x] for k, x in env.items()}), open(H + '/waxing.json', 'w'), ensure_ascii=False); print(round(t, 2), [(s['id'], s['t0']) for s in shots])

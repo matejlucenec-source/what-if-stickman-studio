@@ -1,7 +1,7 @@
 """Sound + encode for beene.json: python3 schorsch/mix6.py <voice dir> <frames dir> <out.mp4>. All effects are synthesized here (own, no licences)."""
 import json, os, subprocess, sys, numpy as np
 from scipy.signal import butter, sosfilt
-H = os.path.dirname(os.path.abspath(__file__)); ep = json.load(open(H + '/beene.json')); vd, fr, out = sys.argv[1:4]; SR = 48000; T = ep['video_seconds']; n = int(T * SR); R = np.random.default_rng(5); vo, mu, fx = (np.zeros(n + 4 * SR) for _ in range(3)); s = {q['id']: q for q in ep['shots']}
+H = os.path.dirname(os.path.abspath(__file__)); ep = json.load(open(H + '/waxing.json')); vd, fr, out = sys.argv[1:4]; SR = 48000; T = ep['video_seconds']; n = int(T * SR); R = np.random.default_rng(5); vo, mu, fx = (np.zeros(n + 4 * SR) for _ in range(3)); s = {q['id']: q for q in ep['shots']}
 def f(x, lo=None, hi=None):
     if lo: x = sosfilt(butter(2, lo, 'hp', fs=SR, output='sos'), x)
     return sosfilt(butter(2, hi, 'lp', fs=SR, output='sos'), x) if hi else x
@@ -34,6 +34,7 @@ e0 = T0('ratsch'); play('tape', e0 - .03, 1.7, .95); play('tear2', e0 - .02, 1.0
 h0 = T0('haus'); play('wing1', h0 + .1, .5); play('wing2', h0 + .32, .35, 1.1); play('wing2', h0 + .5, .3, .92)
 play('cloth', T0('merkt') + .05, .16); play('cloth', T0('hier') + .15, .16)
 p0 = T0('patsch'); x = wet(S_['slap'], STREET, .5); put(fx, x, p0 + .4, 1.5); play('wing1', p0 + .55, .5, 1.05); play('wing2', p0 + .75, .3); play('creak', p0 + .55, .3, .85); play('door', p0 + .8, .2, 1.3)
+b0 = T0('bumm'); t = t_(.5); put(fx, f(np.sign(np.sin(2 * np.pi * 100 * t)) * (R.random(len(t)) > .35), 300, 7000) * np.exp(-t * 5) * (np.sin(2 * np.pi * 17 * t) > -.2), b0 + .3, .12); x = f(N(.9), 40, 420) * np.exp(-t_(.9) * 7); put(fx, wet(x, STREET, .6), b0 + .5, 1.3); play('wing1', b0 + .65, .45); play('wing2', b0 + .85, .3)
 play('tape', T0('ab') + .06, 1.2, .85); play('fabric2', T0('kleben') + .2, .5); play('fabric', T0('kleben') + .26, .25)
 E = np.convolve(np.abs(vo), np.ones(3600) / 3600, 'same'); du = 1.; m = (vo * 1.5 + fx * .62)[:n]; m[-SR // 10:] *= np.linspace(1, 0, SR // 10); m = np.tanh(m); st = np.stack([m, m], 1).astype('<f4')
 lv = lambda b, a, z: round(float(20 * np.log10(np.sqrt(np.mean(b[int(a * SR):int(z * SR)] ** 2)) + 1e-6)), 1); [print(q['id'], 'voice', lv(vo * 1.5, q['t0'], q['t1']), 'fx', lv(fx * du * .62, q['t0'], q['t1'])) for q in ep['shots']]
