@@ -4,3 +4,8 @@ Rule of every joke: only the tape holds, everything around it falls apart. Frau 
 - `*_lines.json` -> workflow `schorsch.yml` (Gemini TTS, acted dialect, small free quota: finished clips are kept) -> `voice/<episode>/`
 - `make.py <voice dir>` times the shots -> `rohr.json`; picture `build3d/render.js ... --page schorsch`; sound + encode `mix.py`.
 Not in the calendar yet, no channel name yet: waits for the owner.
+
+## Look, version 2 (owner 2026-12-29 18:16: "like those channels, real facial features for every figure")
+World of a game of about 2002: few polygons, small photo-like textures, 540x960 picture enlarged without smoothing. Everything is our own: figures, place, HUD, jokes. Never build Heiko, his van or his props.
+- Figures: `people/build.py <makehuman/data>` + `people/cast.py` (shape + painted skin, hair, cloth) -> `build3d/people/<name>.json/.png`. Base mesh, shapes, rig: MakeHuman, CC0 (clone github.com/makehumancommunity/makehuman). A new figure = one `build(...)` call in cast.py with its own face.
+- Materials: `people/materials.py`. Loader + poses: `build3d/js/people.js` (`arm`, `rot`, `face`). Episode: `build3d/js/schorsch2.js`, page `--page schorsch2` (about 5 minutes for 27 s).
