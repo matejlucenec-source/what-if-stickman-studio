@@ -1,0 +1,11 @@
+{"voices": {"S": ["Algenib", "Charon"], "H": ["Gacrux"]},
+ "style": {"S": "Sprich in echtem, breitem oberbayerischem Dialekt. Du bist Schorsch, ein gemütlicher alter Hausmeister aus Niederbayern mit tiefer, brummiger Stimme, durch nichts aus der Ruhe zu bringen, staubtrocken",
+           "H": "Du bist Frau Huber, eine ältere aufgeregte Mieterin aus München, leichter bayerischer Einschlag, komisch überdreht"},
+ "lines": [
+ {"id": "1", "who": "H", "how": "schreit panisch", "say": "Schorsch! Schorsch! Das Rohr ist geplatzt!"},
+ {"id": "2", "who": "S", "how": "seelenruhig, nach einem Schluck Kaffee", "say": "Ja mei. Do brauchst koan Klempner."},
+ {"id": "3", "who": "S", "how": "feierlich, stolz, als würde er einen Schatz zeigen", "say": "Do brauchst a Panzertape!"},
+ {"id": "4", "who": "S", "how": "zufrieden", "say": "So. Des hoit scho."},
+ {"id": "5", "who": "H", "how": "misstrauisch", "say": "Und wenn nicht?"},
+ {"id": "6", "who": "S", "how": "beleidigt, ganz überzeugt", "say": "Des hoit länger wia des ganze Haus!"},
+ {"id": "7", "who": "S", "how": "trocken, stolz, langsam", "say": "Siehgst? Hoit."}]}
