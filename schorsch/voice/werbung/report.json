@@ -1,0 +1,392 @@
+[
+ {
+  "id": "1",
+  "voice": "Algenib",
+  "say": "Servus. I bin da Schorsch.",
+  "heard": "Servus und bin der Schwach.",
+  "dur": 2.6,
+  "route": "gemini 0",
+  "words": [
+   [
+    0.0,
+    0.9,
+    "Servus"
+   ],
+   [
+    0.9,
+    1.66,
+    "und"
+   ],
+   [
+    1.66,
+    1.88,
+    "bin"
+   ],
+   [
+    1.88,
+    2.08,
+    "der"
+   ],
+   [
+    2.08,
+    2.46,
+    "Schwach."
+   ]
+  ]
+ },
+ {
+  "id": "7",
+  "voice": "Algenib",
+  "say": "Andere brauchan an Werkzeugkasten.",
+  "heard": "andere brauchen an Werkzeugkasten.",
+  "dur": 2.71,
+  "route": "gemini 0",
+  "words": [
+   [
+    0.0,
+    0.54,
+    "andere"
+   ],
+   [
+    0.54,
+    1.16,
+    "brauchen"
+   ],
+   [
+    1.16,
+    1.4,
+    "an"
+   ],
+   [
+    1.4,
+    2.54,
+    "Werkzeugkasten."
+   ]
+  ]
+ },
+ {
+  "id": "11",
+  "voice": "Algenib",
+  "say": "Garantie? Lebenslang.",
+  "heard": "Garantie Lebenslaum.",
+  "dur": 3.02,
+  "route": "gemini 0",
+  "words": [
+   [
+    0.0,
+    0.74,
+    "Garantie"
+   ],
+   [
+    0.74,
+    2.92,
+    "Lebenslaum."
+   ]
+  ]
+ },
+ {
+  "id": "2",
+  "voice": "Algenib",
+  "say": "I reparier ois.",
+  "heard": "und die Reparier-Wa.",
+  "dur": 0.98,
+  "route": "chirp",
+  "words": [
+   [
+    0.0,
+    0.0,
+    "und"
+   ],
+   [
+    0.0,
+    0.06,
+    "die"
+   ],
+   [
+    0.06,
+    0.64,
+    "Reparier"
+   ],
+   [
+    0.64,
+    0.84,
+    "-Wa."
+   ]
+  ]
+ },
+ {
+  "id": "13",
+  "voice": "Algenib",
+  "say": "Is wos hi? Ruaf o!",
+  "heard": "Ist was he, Rwafo.",
+  "dur": 2.1,
+  "route": "chirp",
+  "words": [
+   [
+    0.0,
+    0.16,
+    "Ist"
+   ],
+   [
+    0.16,
+    0.38,
+    "was"
+   ],
+   [
+    0.38,
+    0.68,
+    "he,"
+   ],
+   [
+    1.4,
+    1.96,
+    "Rwafo."
+   ]
+  ]
+ },
+ {
+  "id": "14",
+  "voice": "Algenib",
+  "say": "Is bsetzt.",
+  "heard": "ist B-S-E-T-Z-T.",
+  "dur": 1.51,
+  "route": "chirp",
+  "words": [
+   [
+    0.0,
+    0.16,
+    "ist"
+   ],
+   [
+    0.16,
+    0.36,
+    "B"
+   ],
+   [
+    0.36,
+    0.62,
+    "-S"
+   ],
+   [
+    0.62,
+    0.84,
+    "-E"
+   ],
+   [
+    0.84,
+    0.96,
+    "-T"
+   ],
+   [
+    0.96,
+    1.18,
+    "-Z"
+   ],
+   [
+    1.18,
+    1.4,
+    "-T."
+   ]
+  ]
+ },
+ {
+  "id": "12",
+  "voice": "Algenib",
+  "say": "Aufs Band.",
+  "heard": "Aufspannt!",
+  "dur": 0.89,
+  "route": "gemini 2",
+  "words": [
+   [
+    0.0,
+    0.72,
+    "Aufspannt!"
+   ]
+  ]
+ },
+ {
+  "id": "8",
+  "voice": "Algenib",
+  "say": "I brauch des.",
+  "heard": "Ich brauche das.",
+  "dur": 1.16,
+  "route": "gemini 1",
+  "words": [
+   [
+    0.0,
+    0.18,
+    "Ich"
+   ],
+   [
+    0.18,
+    0.74,
+    "brauche"
+   ],
+   [
+    0.74,
+    0.94,
+    "das."
+   ]
+  ]
+ },
+ {
+  "id": "3",
+  "voice": "Algenib",
+  "say": "Rohr hi?",
+  "heard": "Vorher",
+  "dur": 0.68,
+  "route": "chirp",
+  "words": [
+   [
+    0.0,
+    0.46,
+    "Vorher"
+   ]
+  ]
+ },
+ {
+  "id": "4",
+  "voice": "Algenib",
+  "say": "Hoit.",
+  "heard": "Heut.",
+  "dur": 0.62,
+  "route": "chirp",
+  "words": [
+   [
+    0.0,
+    0.52,
+    "Heut."
+   ]
+  ]
+ },
+ {
+  "id": "5",
+  "voice": "Algenib",
+  "say": "Stui hi?",
+  "heard": "Das tu ich he.",
+  "dur": 0.56,
+  "route": "chirp",
+  "words": [
+   [
+    0.0,
+    0.1,
+    "Das"
+   ],
+   [
+    0.1,
+    0.2,
+    "tu"
+   ],
+   [
+    0.2,
+    0.32,
+    "ich"
+   ],
+   [
+    0.32,
+    0.46,
+    "he."
+   ]
+  ]
+ },
+ {
+  "id": "6",
+  "voice": "Algenib",
+  "say": "Ehe hi?",
+  "heard": "Ehe hier.",
+  "dur": 0.43,
+  "route": "chirp",
+  "words": [
+   [
+    0.0,
+    0.18,
+    "Ehe"
+   ],
+   [
+    0.18,
+    0.32,
+    "hier."
+   ]
+  ]
+ },
+ {
+  "id": "9",
+  "voice": "Gacrux",
+  "say": "Das Haus ist weg. Aber das Rohr hält!",
+  "heard": "Das Haus ist weg, aber das Rohr hält.",
+  "dur": 2.55,
+  "route": "chirp",
+  "words": [
+   [
+    0.0,
+    0.14,
+    "Das"
+   ],
+   [
+    0.14,
+    0.4,
+    "Haus"
+   ],
+   [
+    0.4,
+    0.64,
+    "ist"
+   ],
+   [
+    0.64,
+    0.88,
+    "weg,"
+   ],
+   [
+    1.46,
+    1.6,
+    "aber"
+   ],
+   [
+    1.6,
+    1.8,
+    "das"
+   ],
+   [
+    1.8,
+    2.12,
+    "Rohr"
+   ],
+   [
+    2.12,
+    2.32,
+    "hält."
+   ]
+  ]
+ },
+ {
+  "id": "10",
+  "voice": "Iapetus",
+  "say": "Ich klebe seit Dienstag.",
+  "heard": "Ich klebe seit Dienstag.",
+  "dur": 1.52,
+  "route": "chirp",
+  "words": [
+   [
+    0.0,
+    0.12,
+    "Ich"
+   ],
+   [
+    0.12,
+    0.5,
+    "klebe"
+   ],
+   [
+    0.5,
+    0.7,
+    "seit"
+   ],
+   [
+    0.7,
+    1.32,
+    "Dienstag."
+   ]
+  ]
+ }
+]
