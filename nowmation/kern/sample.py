@@ -85,13 +85,13 @@ def caption(img, words, y=.2, z=56):
     im = Image.fromarray(img); d = ImageDraw.Draw(im); f = ImageFont.truetype(FONT, z); parts = words.split(); sp = f.getlength(' ')
     lines, cur = [], []
     for w in parts:
-        if f.getlength(' '.join(x.strip('*') for x in cur + [w])) > W * .78: lines.append(cur); cur = []
+        if f.getlength(' '.join(x.replace('*', '') for x in cur + [w])) > W * .78: lines.append(cur); cur = []
         cur.append(w)
     lines.append(cur); yy = H * y
     for ln in lines:
-        tot = sum(f.getlength(w.strip('*')) for w in ln) + sp * (len(ln) - 1); x = (W - tot) / 2
+        tot = sum(f.getlength(w.replace('*', '')) for w in ln) + sp * (len(ln) - 1); x = (W - tot) / 2
         for w in ln:
-            t = w.strip('*'); wl = f.getlength(t)
+            t = w.replace('*', ''); wl = f.getlength(t)
             if w.startswith('*'): d.rounded_rectangle((x - 10, yy - 4, x + wl + 10, yy + z * 1.18), radius=8, outline=(226, 52, 52), width=5)
             d.text((x + 2, yy + 3), t, font=f, fill=(0, 0, 0, 120)); d.text((x, yy), t, font=f, fill=(255, 255, 255)); x += wl + sp
         yy += z * 1.35
@@ -134,4 +134,54 @@ def s3():                          # the symbol: one open hand, the tiny heart i
     glow(c, W * .52, H * .555, 140, (1, .95, .8), .5); img = caption(grab(s), 'A tiny heart. It said *"best".*', .2); save(img, 'sample_3_heart.jpg')
 
 
-if __name__ == '__main__': s1(); s2(); s3()
+def room(c, wall='#3a2a2a', floor='#241a1c'):
+    lin(c, 0, 0, 0, H, [(0, hexc('#1a1216')), (.5, hexc(wall)), (1, hexc('#120c0e'))]); c.paint()
+    c.set_source_rgb(*hexc('#0f1a2e')); rr(c, W * .58, H * .3, W * .3, H * .2, 8); c.fill()                     # night window
+    c.set_source_rgb(*hexc('#2a2026')); c.set_line_width(10); rr(c, W * .58, H * .3, W * .3, H * .2, 8); c.stroke(); c.move_to(W * .73, H * .3); c.line_to(W * .73, H * .5); c.stroke()
+    c.set_source_rgb(.95, .93, .85); c.arc(W * .8, H * .345, 22, 0, 7); c.fill()
+    lin(c, 0, H * .74, 0, H, [(0, hexc(floor)), (1, (0.03, 0.02, 0.03))]); c.rectangle(0, H * .74, W, H * .26); c.fill()
+
+
+def lamp(c, x, y):
+    c.set_source_rgb(.1, .08, .08); c.set_line_width(4); c.move_to(x, 0); c.line_to(x, y - 40); c.stroke()
+    glow(c, x, y + 60, 620, (1, .74, .38), .55); lin(c, x - 80, 0, x + 80, 0, [(0, hexc('#c9a24a')), (1, hexc('#6a4a1c'))]); c.move_to(x - 30, y - 44); c.line_to(x + 30, y - 44); c.line_to(x + 90, y + 10); c.line_to(x - 90, y + 10); c.close_path(); c.fill()
+    c.set_source_rgb(1, .92, .7); c.save(); c.translate(x, y + 10); c.scale(1, .25); c.arc(0, 0, 90, 0, 7); c.restore(); c.fill()
+
+
+def table(c, y, x0=.1, x1=.9):
+    lin(c, 0, y, 0, y + 40, [(0, hexc('#8a5a3a')), (1, hexc('#4a2e1e'))]); c.rectangle(W * x0, y, W * (x1 - x0), 34); c.fill()
+    c.set_source_rgb(*hexc('#2a1a14')); c.rectangle(W * x0, y + 34, W * (x1 - x0), H * .3); c.fill()
+    c.set_source_rgb(.86, .84, .8); [(c.save(), c.translate(W * x, y + 6), c.scale(1, .28), c.arc(0, 0, 58, 0, 7), c.restore(), c.fill()) for x in (.3, .5, .7)]
+
+
+def s4():                          # dinner at home, you are a child: the lamp, the table, mum and dad
+    s, c = new(); room(c); lamp(c, W * .5, H * .4)
+    person(c, W * .27, H * .78, 1.15, shirt='#b0484a', hair='#3a2416', dress=True, face=1, arm=(.35, .6))
+    person(c, W * .73, H * .78, 1.25, shirt='#3b6fd8', hair='#2a1c12', face=-1, arm=(.35, .6))
+    person(c, W * .5, H * .8, .78, shirt='#e0a030', hair='#4a2a14', face=1, arm=(.5, .9))
+    table(c, H * .66); img = caption(grab(s), 'Every evening, the same *table*.', .16)
+    im = Image.fromarray(img); ImageDraw.Draw(im).text((W / 2, H * .9), '•  AGE 8', font=ImageFont.truetype(FONT, 30), fill=(200, 190, 180), anchor='mm'); save(np.asarray(im), 'sample_4_table.jpg')
+
+
+def s5():                          # the big number: years as rows of dots, most of them already used up
+    s, c = new(); sky(c, '#0e0d16', '#17141f', '#211a22'); glow(c, W * .5, H * .55, 760, (1, .7, .4), .14); s.flush(); img = grab(s)
+    im = Image.fromarray(img); d = ImageDraw.Draw(im); cols, rows = 12, 16; x0, y0, g = W * .16, H * .34, (W * .68) / cols
+    for i in range(cols * rows):
+        x, y = x0 + (i % cols) * g + g / 2, y0 + (i // cols) * g + g / 2; used = i < int(cols * rows * .93)
+        d.ellipse((x - g * .32, y - g * .32, x + g * .32, y + g * .32), fill=(90, 84, 92) if used else (236, 150, 70), outline=None)
+    f = ImageFont.truetype(FONT, 150); d.text((W / 2, H * .27), '93 %', font=f, fill=(255, 255, 255), anchor='mm')
+    img = caption(np.asarray(im), 'By 18, it is already *used*.', .12); im = Image.fromarray(img)
+    ImageDraw.Draw(im).text((W / 2, H * .9), 'ESTIMATE: TIM URBAN, WAIT BUT WHY', font=ImageFont.truetype(FONT, 26), fill=(170, 160, 150), anchor='mm'); save(np.asarray(im), 'sample_5_dots.jpg')
+
+
+def s6():                          # you, grown up, outside their lit window with the phone (loops back to the table)
+    s, c = new(); sky(c, '#0b1226', '#1d1c36', '#3a2638'); houses(c, H * .74, 9, .25, 1.1, '#141a2c')
+    c.set_source_rgb(*hexc('#141a2c')); c.rectangle(W * .52, H * .38, W * .44, H * .4); c.fill(); glow(c, W * .74, H * .5, 300, (1, .72, .36), .7)
+    lin(c, 0, H * .44, 0, H * .56, [(0, hexc('#ffd27a')), (1, hexc('#f0903a'))]); c.rectangle(W * .63, H * .44, W * .22, H * .13); c.fill()
+    c.set_source_rgba(.2, .1, .05, .9); c.save(); c.translate(W * .7, H * .57); c.scale(.32, .32); person(c, 0, 0, 1, shirt='#b0484a', dress=True); c.restore(); c.save(); c.translate(W * .78, H * .57); c.scale(.34, .34); person(c, 0, 0, 1, shirt='#3b6fd8'); c.restore()
+    ground(c, H * .78, '#161220'); person(c, W * .3, H * .92, 1.3, shirt='#e0a030', hair='#4a2a14', face=1, arm=(2.75, -2.45), arm2=(.1, .15))
+    c.set_source_rgb(.15, .15, .18); rr(c, W * .3 + 46, H * .92 - 700, 30, 64, 8); c.fill(); glow(c, W * .3 + 60, H * .92 - 670, 70, (.6, .8, 1), .45)
+    img = caption(grab(s), 'Call them *tonight*.', .16); save(img, 'sample_6_call.jpg')
+
+
+if __name__ == '__main__': s4(); s5(); s6()

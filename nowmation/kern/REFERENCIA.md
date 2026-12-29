@@ -1,7 +1,8 @@
 # Majiteľova referencia pre nowMation (29. 12. 2026)
 Reel: Kernwerte Insta (DE, 9:16, 65 s), „Niemand steht einem Mann näher als seine Frau…“. Majiteľ: „pre nowmation skvelé!!!“
 NOVÝ VZHĽAD SA NEPOUŽIJE VO VIDEU, KÝM MAJITEĽ NESCHVÁLI VZORKY (kern/sample_1_garden.jpg, sample_2_gifts.jpg, sample_3_heart.jpg z kern/sample.py).
-Otvorené: nahradí tento vzhľad terajší nature.py (zvieratá v reze zemou), alebo pôjde popri ňom? Rozhodne majiteľ.
+Majiteľ 29. 12. 2026 (po prvých vzorkách): „hlavne aj takéto témy sa mi páčia“ = nowMation má robiť aj TÉMY ako Kernwerte (vzťahy, rodina, čas, ľudia okolo nás, životné pravdy s jedným overeným číslom), nie len zvieratá. Vzorky 2. kola: sample_4_table.jpg, sample_5_dots.jpg, sample_6_call.jpg (čas s rodičmi; 93 % je ODHAD Tima Urbana, Wait But Why 2015, a tak sa aj povie).
+Otvorené: schválenie vzhľadu a či nahradí nature.py, alebo pôjde popri ňom.
 
 ## Čo robí (rozbor záberov a prepisu)
 - Ploché vektorové postavy s jemným prechodom farieb a teplým svetlom z jednej strany, bez tvárí; modrá košeľa / fialové šaty ako stále postavy.
