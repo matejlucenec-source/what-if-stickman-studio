@@ -1,0 +1,5 @@
+{"voices": {"S": ["Algenib"]},
+ "style": {"S": "Du bist Schorsch, ein gemütlicher alter Hausmeister mit tiefer, brummiger Stimme, staubtrocken. Sprich langsam und für jeden Deutschen sofort verständlich, nur mit leichtem Dialekt"},
+ "lines": [
+ {"id": "A", "who": "S", "how": "mit leichtem fränkischem Einschlag", "say": "Servus, ich bin der Schorsch. Ich reparier alles. Rohr kaputt? Basst scho. Des hält!"},
+ {"id": "B", "who": "S", "how": "mit leichtem ostdeutschem Einschlag, zwischen Berlin und Thüringen", "say": "Tach, ick bin der Schorsch. Ick reparier allet. Rohr kaputt? Keen Problem. Dit hält!"}]}
