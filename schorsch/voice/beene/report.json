@@ -1,0 +1,752 @@
+[
+ {
+  "id": "1",
+  "voice": "Aoede",
+  "say": "Wachs is alle! Ick bin gleich wieder da.",
+  "heard": "Wachs ist alle, ich bin gleich wieder da.",
+  "dur": 2.01,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.32,
+    "Wachs"
+   ],
+   [
+    0.32,
+    0.44,
+    "ist"
+   ],
+   [
+    0.44,
+    0.66,
+    "alle,"
+   ],
+   [
+    0.9,
+    1.0,
+    "ich"
+   ],
+   [
+    1.0,
+    1.18,
+    "bin"
+   ],
+   [
+    1.18,
+    1.42,
+    "gleich"
+   ],
+   [
+    1.42,
+    1.68,
+    "wieder"
+   ],
+   [
+    1.68,
+    1.92,
+    "da."
+   ]
+  ]
+ },
+ {
+  "id": "1b",
+  "voice": "Aoede",
+  "say": "Nich weglaufen!",
+  "heard": "nicht weglaufen.",
+  "dur": 0.94,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.16,
+    "nicht"
+   ],
+   [
+    0.16,
+    0.74,
+    "weglaufen."
+   ]
+  ]
+ },
+ {
+  "id": "2",
+  "voice": "Kore",
+  "say": "Fangen Se ruhig schon an!",
+  "heard": "fangen sie ruhig schon an.",
+  "dur": 1.04,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.24,
+    "fangen"
+   ],
+   [
+    0.24,
+    0.38,
+    "sie"
+   ],
+   [
+    0.38,
+    0.64,
+    "ruhig"
+   ],
+   [
+    0.64,
+    0.74,
+    "schon"
+   ],
+   [
+    0.74,
+    0.94,
+    "an."
+   ]
+  ]
+ },
+ {
+  "id": "3",
+  "voice": "Algenib",
+  "say": "Womit denn?",
+  "heard": "womit denn?",
+  "dur": 0.7,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.4,
+    "womit"
+   ],
+   [
+    0.4,
+    0.58,
+    "denn?"
+   ]
+  ]
+ },
+ {
+  "id": "4",
+  "voice": "Kore",
+  "say": "Na, mit die Beene. Die sind furchtbar.",
+  "heard": "Ah, mit die Beene, die sind furchtbar.",
+  "dur": 2.72,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.34,
+    "Ah,"
+   ],
+   [
+    0.72,
+    0.88,
+    "mit"
+   ],
+   [
+    0.88,
+    1.04,
+    "die"
+   ],
+   [
+    1.04,
+    1.46,
+    "Beene,"
+   ],
+   [
+    1.84,
+    1.96,
+    "die"
+   ],
+   [
+    1.96,
+    2.08,
+    "sind"
+   ],
+   [
+    2.08,
+    2.64,
+    "furchtbar."
+   ]
+  ]
+ },
+ {
+  "id": "5",
+  "voice": "Algenib",
+  "say": "Ach du Scheiße.",
+  "heard": "Ach du Scheiße.",
+  "dur": 1.0,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.2,
+    "Ach"
+   ],
+   [
+    0.2,
+    0.38,
+    "du"
+   ],
+   [
+    0.38,
+    0.86,
+    "Scheiße."
+   ]
+  ]
+ },
+ {
+  "id": "6",
+  "voice": "Kore",
+  "say": "Na hören Se mal!",
+  "heard": "Nein, renn Sie mal!",
+  "dur": 1.11,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.3,
+    "Nein,"
+   ],
+   [
+    0.3,
+    0.62,
+    "renn"
+   ],
+   [
+    0.62,
+    0.7,
+    "Sie"
+   ],
+   [
+    0.7,
+    0.96,
+    "mal!"
+   ]
+  ]
+ },
+ {
+  "id": "7",
+  "voice": "Algenib",
+  "say": "Dit linke is janz krumm.",
+  "heard": "Die Linke ist ganz krumm.",
+  "dur": 1.52,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.12,
+    "Die"
+   ],
+   [
+    0.12,
+    0.56,
+    "Linke"
+   ],
+   [
+    0.56,
+    0.78,
+    "ist"
+   ],
+   [
+    0.78,
+    1.0,
+    "ganz"
+   ],
+   [
+    1.0,
+    1.48,
+    "krumm."
+   ]
+  ]
+ },
+ {
+  "id": "8",
+  "voice": "Kore",
+  "say": "Dit kommt vom Reiten.",
+  "heard": "Zitkom vom Reiten.",
+  "dur": 1.14,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.38,
+    "Zitkom"
+   ],
+   [
+    0.38,
+    0.6,
+    "vom"
+   ],
+   [
+    0.6,
+    1.02,
+    "Reiten."
+   ]
+  ]
+ },
+ {
+  "id": "9",
+  "voice": "Algenib",
+  "say": "Soll ick's absägen?",
+  "heard": "Soll ich es absägen?",
+  "dur": 0.88,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.2,
+    "Soll"
+   ],
+   [
+    0.2,
+    0.28,
+    "ich"
+   ],
+   [
+    0.28,
+    0.38,
+    "es"
+   ],
+   [
+    0.38,
+    0.86,
+    "absägen?"
+   ]
+  ]
+ },
+ {
+  "id": "10",
+  "voice": "Kore",
+  "say": "Nee! Nur abziehen!",
+  "heard": "Nee, nur abziehen.",
+  "dur": 1.44,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.3,
+    "Nee,"
+   ],
+   [
+    0.58,
+    0.76,
+    "nur"
+   ],
+   [
+    0.76,
+    1.28,
+    "abziehen."
+   ]
+  ]
+ },
+ {
+  "id": "12",
+  "voice": "Kore",
+  "say": "Tut dit weh?",
+  "heard": "tut das weh?",
+  "dur": 0.65,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.14,
+    "tut"
+   ],
+   [
+    0.14,
+    0.3,
+    "das"
+   ],
+   [
+    0.3,
+    0.62,
+    "weh?"
+   ]
+  ]
+ },
+ {
+  "id": "13",
+  "voice": "Algenib",
+  "say": "Mir nich.",
+  "heard": "Mehr nicht.",
+  "dur": 0.64,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.26,
+    "Mehr"
+   ],
+   [
+    0.26,
+    0.48,
+    "nicht."
+   ]
+  ]
+ },
+ {
+  "id": "14",
+  "voice": "Kore",
+  "say": "Aber bei drei, ja?",
+  "heard": "Aber bei drei, ja?",
+  "dur": 0.93,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.18,
+    "Aber"
+   ],
+   [
+    0.18,
+    0.34,
+    "bei"
+   ],
+   [
+    0.34,
+    0.58,
+    "drei,"
+   ],
+   [
+    0.76,
+    0.84,
+    "ja?"
+   ]
+  ]
+ },
+ {
+  "id": "15",
+  "voice": "Algenib",
+  "say": "Eins.",
+  "heard": "Eins.",
+  "dur": 0.64,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.34,
+    "Eins."
+   ]
+  ]
+ },
+ {
+  "id": "16",
+  "voice": "Kore",
+  "say": "Aaaaaah!",
+  "heard": "Ah!",
+  "dur": 1.01,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.4,
+    "Ah!"
+   ]
+  ]
+ },
+ {
+  "id": "17",
+  "voice": "Kore",
+  "say": "Und wat is mit zwei?!",
+  "heard": "Und hat es mit zwei?",
+  "dur": 1.07,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.12,
+    "Und"
+   ],
+   [
+    0.12,
+    0.3,
+    "hat"
+   ],
+   [
+    0.3,
+    0.44,
+    "es"
+   ],
+   [
+    0.44,
+    0.6,
+    "mit"
+   ],
+   [
+    0.6,
+    0.88,
+    "zwei?"
+   ]
+  ]
+ },
+ {
+  "id": "18",
+  "voice": "Algenib",
+  "say": "Zwei is dit andere Been.",
+  "heard": "Zwei ist das andere Behen.",
+  "dur": 1.47,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.34,
+    "Zwei"
+   ],
+   [
+    0.34,
+    0.56,
+    "ist"
+   ],
+   [
+    0.56,
+    0.7,
+    "das"
+   ],
+   [
+    0.7,
+    1.0,
+    "andere"
+   ],
+   [
+    1.0,
+    1.44,
+    "Behen."
+   ]
+  ]
+ },
+ {
+  "id": "19",
+  "voice": "Algenib",
+  "say": "Is dit noch vom Pferd?",
+  "heard": "Ist das noch vom Pferd?",
+  "dur": 1.21,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.18,
+    "Ist"
+   ],
+   [
+    0.18,
+    0.32,
+    "das"
+   ],
+   [
+    0.32,
+    0.5,
+    "noch"
+   ],
+   [
+    0.5,
+    0.74,
+    "vom"
+   ],
+   [
+    0.74,
+    1.18,
+    "Pferd?"
+   ]
+  ]
+ },
+ {
+  "id": "20",
+  "voice": "Kore",
+  "say": "Sie sind jar nich die Kosmetikerin.",
+  "heard": "Sie sind ja nicht die Kosmetikerin.",
+  "dur": 1.86,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.14,
+    "Sie"
+   ],
+   [
+    0.14,
+    0.4,
+    "sind"
+   ],
+   [
+    0.4,
+    0.54,
+    "ja"
+   ],
+   [
+    0.54,
+    0.72,
+    "nicht"
+   ],
+   [
+    0.72,
+    0.88,
+    "die"
+   ],
+   [
+    0.88,
+    1.84,
+    "Kosmetikerin."
+   ]
+  ]
+ },
+ {
+  "id": "21",
+  "voice": "Algenib",
+  "say": "Nee. Hausmeister.",
+  "heard": "Nee, Hausmeister.",
+  "dur": 1.71,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.34,
+    "Nee,"
+   ],
+   [
+    0.9,
+    1.58,
+    "Hausmeister."
+   ]
+  ]
+ },
+ {
+  "id": "22",
+  "voice": "Kore",
+  "say": "Ick kleb dir gleich eene!",
+  "heard": "Ich kleb dir gleich innen.",
+  "dur": 1.43,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.12,
+    "Ich"
+   ],
+   [
+    0.12,
+    0.52,
+    "kleb"
+   ],
+   [
+    0.52,
+    0.66,
+    "dir"
+   ],
+   [
+    0.66,
+    0.9,
+    "gleich"
+   ],
+   [
+    0.9,
+    1.4,
+    "innen."
+   ]
+  ]
+ },
+ {
+  "id": "23",
+  "voice": "Algenib",
+  "say": "Hier.",
+  "heard": "Hier.",
+  "dur": 0.37,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.24,
+    "Hier."
+   ]
+  ]
+ },
+ {
+  "id": "24",
+  "voice": "Puck",
+  "say": "Und?",
+  "heard": "Und?",
+  "dur": 0.41,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.18,
+    "Und?"
+   ]
+  ]
+ },
+ {
+  "id": "24b",
+  "voice": "Puck",
+  "say": "Wie war's?",
+  "heard": "Wie war's?",
+  "dur": 0.58,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.12,
+    "Wie"
+   ],
+   [
+    0.12,
+    0.48,
+    "war's?"
+   ]
+  ]
+ },
+ {
+  "id": "25",
+  "voice": "Algenib",
+  "say": "Nette Frau.",
+  "heard": "nette Frau.",
+  "dur": 1.01,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.54,
+    "nette"
+   ],
+   [
+    0.54,
+    0.78,
+    "Frau."
+   ]
+  ]
+ },
+ {
+  "id": "26",
+  "voice": "Algenib",
+  "say": "Erst ma eene kleben.",
+  "heard": "erst mal in den Kleben.",
+  "dur": 1.57,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.4,
+    "erst"
+   ],
+   [
+    0.4,
+    0.7,
+    "mal"
+   ],
+   [
+    0.7,
+    0.86,
+    "in"
+   ],
+   [
+    0.86,
+    0.96,
+    "den"
+   ],
+   [
+    0.96,
+    1.4,
+    "Kleben."
+   ]
+  ]
+ }
+]
