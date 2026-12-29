@@ -3,7 +3,7 @@
 import json, os, subprocess, sys, numpy as np
 H = os.path.dirname(os.path.abspath(__file__)); vd = sys.argv[1] if len(sys.argv) > 1 else None; FPS = 30
 L = {l['id']: l for l in json.load(open(H + '/beene_lines.json'))['lines']}
-CAP = {'1': '*Wachs* is alle!|Ick bin gleich wieder da.', '1b': 'Nich *weglaufen!*', '2': 'Fangen Se ruhig|schon *an!*', '3': '*Womit’n?*', '4': 'Na, mit die *Beene.*|Die sind *furchtbar.*', '5': 'Ach du *Scheiße.*', '6': 'Na *hören* Se mal!', '7': 'Das linke is|ganz *krumm.*', '8': 'Dit kommt|vom *Reiten.*', '9': 'Soll’sch’s *absächn?*', '10': 'Nee! Nur *abziehen!*', '12': 'Tut dit *weh?*', '13': '*Mir* ni.', '14': 'Aber bei *drei,* ja?', '15': '*Eens.*', '16': '*AAAAAH!*', '17': 'Und wat is mit *zwei?!*', '18': 'Zwee is das|*andre* Been.', '19': 'Is das noch|vom *Färd?*', '20': 'Sie sind jar nich|die *Kosmetikerin.*', '21': 'Nee. *Hausmeester.*', '22': 'Ick *kleb* dir gleich eene!', '23': '*Hier.*', '24': '*Und?*', '25': 'Nette *Frau.*', '26': 'Erstma *eene kleben.*'}
+CAP = {'1': '*Wachs* is alle!|Ick bin gleich wieder da.', '1b': 'Nich *weglaufen!*', '2': 'Fangen Se ruhig|schon *an!*', '3': '*Womit* denn?', '4': 'Na, mit die *Beene.*|Die sind *furchtbar.*', '5': 'Ach du *Scheiße.*', '6': 'Na *hören* Se mal!', '7': 'Dit linke is|janz *krumm.*', '8': 'Dit kommt|vom *Reiten.*', '9': 'Soll ick’s *absägen?*', '10': 'Nee! Nur *abziehen!*', '12': 'Tut dit *weh?*', '13': '*Mir* nich.', '14': 'Aber bei *drei,* ja?', '15': '*Eins.*', '16': '*AAAAAH!*', '17': 'Und wat is mit *zwei?!*', '18': 'Zwei is dit|*andere* Been.', '19': 'Is dit noch|vom *Pferd?*', '20': 'Sie sind jar nich|die *Kosmetikerin.*', '21': 'Nee. *Hausmeister.*', '22': 'Ick *kleb* dir gleich eene!', '23': '*Hier.*', '24': '*Und?*', '25': 'Nette *Frau.*', '26': 'Erst ma *eene kleben.*'}
 rep = {r['id']: r for r in json.load(open(vd + '/report.json'))} if vd else {}
 dur = lambda i: 1.35 if i == '16' else rep[i]['dur'] if i in rep else .35 + .062 * len(L[i]['say'])
 t = 0; shots, lines = [], []
@@ -11,11 +11,11 @@ def shot(id, pre, ls, post, **k):
     global t; s = dict(id=id, t0=round(t, 3), **k); x = t + pre
     for l in ls: s['l' + l] = round(x - t, 3); lines.append(dict(id=l, who=L[l]['who'], t0=round(x, 3), t1=round(x + dur(l), 3))); x += dur(l) + .12
     s['t1'] = round((x - .12 if ls else x) + post, 3); shots.append(s); t = s['t1']
-shot('wachs', .1, ['1'], .05); shot('weg', .05, ['1b'], .15); shot('ruhig', .3, ['2'], .15); shot('womit', .8, ['3'], .2); shot('beene', .12, ['4'], .15); shot('schau', 1.15, [], 0); shot('oh', .65, ['5'], .25)
-shot('hoer', .05, ['6'], .12); shot('krumm', .55, ['7'], .15); shot('reiten', .25, ['8'], .3); shot('saege', .6, ['9'], .15); shot('abzieh', .08, ['10'], .1); shot('rolle', 1.15, [], 0); shot('wickel', 1.7, [], 0)
-shot('weh', .15, ['12'], .12); shot('mir', .7, ['13'], .25); shot('drei', .08, ['14'], .1); shot('griff', .55, [], 0); shot('eins', .4, ['15'], .02); shot('ratsch', .38, [], 0); shot('haus', .05, ['16'], .1)
-shot('zwei', .35, ['17'], .08); shot('anders', .7, ['18'], .25); shot('streif', .75, [], 0); shot('pferd', .4, ['19'], .5); shot('merkt', 1.0, ['20'], .2); shot('haus2', .6, ['21'], .3); shot('kleb', .2, ['22'], .15); shot('hier', .75, ['23'], .55); shot('patsch', 1.5, [], 0)
-shot('stufe', .75, ['24'], .3); shot('nett', 1.0, ['25'], .3); shot('ab', .85, [], 0); shot('kleben', .55, ['26'], .75); shot('ende', 1.7, [], 0)
+shot('wachs', .1, ['1'], .05); shot('weg', .05, ['1b'], .15); shot('ruhig', .3, ['2'], .15); shot('womit', .55, ['3'], .2); shot('beene', .12, ['4'], .15); shot('schau', 1.15, [], 0); shot('oh', .45, ['5'], .25)
+shot('hoer', .05, ['6'], .12); shot('krumm', .35, ['7'], .15); shot('reiten', .25, ['8'], .3); shot('saege', .45, ['9'], .15); shot('abzieh', .08, ['10'], .1); shot('rolle', 1.15, [], 0); shot('wickel', 1.7, [], 0)
+shot('weh', .15, ['12'], .12); shot('mir', .5, ['13'], .25); shot('drei', .08, ['14'], .1); shot('griff', .55, [], 0); shot('eins', .3, ['15'], .02); shot('ratsch', .38, [], 0); shot('haus', .05, ['16'], .1)
+shot('zwei', .35, ['17'], .08); shot('anders', .45, ['18'], .25); shot('streif', .75, [], 0); shot('pferd', .25, ['19'], .5); shot('merkt', 1.0, ['20'], .2); shot('haus2', .4, ['21'], .3); shot('kleb', .2, ['22'], .15); shot('hier', .6, ['23'], .55); shot('patsch', 1.5, [], 0)
+shot('stufe', .75, ['24'], .3); shot('nett', .8, ['25'], .3); shot('ab', .85, [], 0); shot('kleben', .4, ['26'], .75); shot('ende', 1.7, [], 0)
 env = {k: np.zeros(int(t * FPS) + 2) for k in 'SLZC'}; caps = []
 for l in lines:
     r = rep.get(l['id']); f = r and f"{vd}/{r['id']}_{r['voice']}.mp3"

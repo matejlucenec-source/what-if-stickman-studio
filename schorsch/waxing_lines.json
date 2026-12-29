@@ -1,0 +1,230 @@
+{
+ "block": true,
+ "judge": true,
+ "voices": {
+  "S": [
+   "Algenib"
+  ],
+  "Z": [
+   "Kore"
+  ],
+  "C": [
+   "Aoede"
+  ],
+  "L": [
+   "Puck"
+  ]
+ },
+ "style": {
+  "S": "Du bist Schorsch, ein alter Berliner Hausmeister, 74 Jahre alt: raue, brüchige, tiefe Altmännerstimme mit etwas Luft und Kratzen, völlig gelassen und staubtrocken, leichter Berliner Einschlag, für jeden sofort verständlich, geistig hellwach, normales Sprechtempo, nicht schleppend, nicht genuschelt",
+  "Z": "Du bist eine selbstbewusste Berliner Kundin um die fünfzig im Kosmetiksalon, liegt entspannt mit Gurkenscheiben auf den Augen, leichter Berliner Einschlag, lebendig, normales Tempo",
+  "C": "Du bist eine gut gelaunte Berliner Kosmetikerin, etwas in Eile, leichter Berliner Einschlag",
+  "L": "Du bist Ben, ein siebzehnjähriger Lehrling, trocken, natürlich, normales Tempo"
+ },
+ "lines": [
+  {
+   "id": "1",
+   "who": "C",
+   "how": "im Weggehen",
+   "say": "Wachs is alle! Ick bin gleich wieder da."
+  },
+  {
+   "id": "1b",
+   "who": "C",
+   "how": "rufend, schon aus der Ferne",
+   "say": "Nich weglaufen!"
+  },
+  {
+   "id": "2",
+   "who": "Z",
+   "how": "entspannt",
+   "say": "Fangen Se ruhig schon an!"
+  },
+  {
+   "id": "3",
+   "who": "S",
+   "how": "verwundert",
+   "say": "Womit denn?"
+  },
+  {
+   "id": "4",
+   "who": "Z",
+   "how": "seufzend",
+   "say": "Na, mit die Beene. Die sind furchtbar."
+  },
+  {
+   "id": "5",
+   "who": "S",
+   "how": "ehrlich erschrocken, leise",
+   "say": "Ach du Scheiße."
+  },
+  {
+   "id": "6",
+   "who": "Z",
+   "how": "empört",
+   "say": "Na hören Se mal!"
+  },
+  {
+   "id": "6a",
+   "who": "S",
+   "how": "sachlich, wie ein Arzt",
+   "say": "Wie lange is dit schon so?"
+  },
+  {
+   "id": "6b",
+   "who": "Z",
+   "how": "seufzend",
+   "say": "Seit der Hochzeit."
+  },
+  {
+   "id": "7",
+   "who": "S",
+   "how": "fachmännisch",
+   "say": "Dit linke is janz krumm."
+  },
+  {
+   "id": "8",
+   "who": "Z",
+   "how": "verlegen",
+   "say": "Dit kommt vom Reiten."
+  },
+  {
+   "id": "8a",
+   "who": "S",
+   "how": "fachmännisch besorgt",
+   "say": "Da is der Wurm drin."
+  },
+  {
+   "id": "8b",
+   "who": "Z",
+   "how": "entsetzt, laut",
+   "say": "Wat?!"
+  },
+  {
+   "id": "9",
+   "who": "S",
+   "how": "sachlich, hilfsbereit",
+   "say": "Soll ick's absägen?"
+  },
+  {
+   "id": "10",
+   "who": "Z",
+   "how": "lachend",
+   "say": "Nee! Nur abziehen!"
+  },
+  {
+   "id": "12",
+   "who": "Z",
+   "how": "etwas ängstlich",
+   "say": "Tut dit weh?"
+  },
+  {
+   "id": "13",
+   "who": "S",
+   "how": "staubtrocken",
+   "say": "Mir nich."
+  },
+  {
+   "id": "14",
+   "who": "Z",
+   "how": "nervös",
+   "say": "Aber bei drei, ja?"
+  },
+  {
+   "id": "15",
+   "who": "S",
+   "how": "ruhig zählend",
+   "say": "Eins."
+  },
+  {
+   "id": "16",
+   "who": "Z",
+   "how": "lauter, langer Schmerzensschrei",
+   "say": "Aaaaaah!"
+  },
+  {
+   "id": "17",
+   "who": "Z",
+   "how": "außer Atem, wütend",
+   "say": "Und wat is mit zwei?!"
+  },
+  {
+   "id": "18",
+   "who": "S",
+   "how": "geduldig erklärend",
+   "say": "Zwei is dit andere Been."
+  },
+  {
+   "id": "19",
+   "who": "S",
+   "how": "neugierig, sachlich",
+   "say": "Is dit noch vom Pferd?"
+  },
+  {
+   "id": "20",
+   "who": "Z",
+   "how": "langsam, begreift es gerade",
+   "say": "Sie sind jar nich die Kosmetikerin."
+  },
+  {
+   "id": "21",
+   "who": "S",
+   "how": "freundlich",
+   "say": "Nee. Hausmeister."
+  },
+  {
+   "id": "21a",
+   "who": "Z",
+   "how": "fassungslos",
+   "say": "Und wat machen Sie hier?!"
+  },
+  {
+   "id": "21b",
+   "who": "S",
+   "how": "selbstverständlich",
+   "say": "Die Steckdose."
+  },
+  {
+   "id": "22",
+   "who": "Z",
+   "how": "leise, zischend vor Wut",
+   "say": "Ick kleb dir gleich eene!"
+  },
+  {
+   "id": "23",
+   "who": "S",
+   "how": "hilfsbereit",
+   "say": "Hier."
+  },
+  {
+   "id": "24",
+   "who": "L",
+   "how": "neugierig",
+   "say": "Und?"
+  },
+  {
+   "id": "25",
+   "who": "S",
+   "how": "nach kurzem Nachdenken, zufrieden",
+   "say": "Nette Frau."
+  },
+  {
+   "id": "25a",
+   "who": "L",
+   "how": "nachfragend",
+   "say": "Und die Steckdose?"
+  },
+  {
+   "id": "25b",
+   "who": "S",
+   "how": "ahnungslos",
+   "say": "Welche Steckdose?"
+  },
+  {
+   "id": "26",
+   "who": "S",
+   "how": "langsam, seufzend, genüsslich",
+   "say": "Erst ma eene kleben."
+  }
+ ]
+}

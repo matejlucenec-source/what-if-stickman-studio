@@ -1,0 +1,158 @@
+{
+ "block": true,
+ "judge": true,
+ "voices": {
+  "S": [
+   "Algenib"
+  ],
+  "K": [
+   "Iapetus"
+  ],
+  "H": [
+   "Gacrux"
+  ],
+  "M": [
+   "Zephyr"
+  ]
+ },
+ "style": {
+  "S": "Du bist Schorsch, ein alter Berliner Hausmeister, 74 Jahre alt: raue, brüchige, tiefe Altmännerstimme mit etwas Luft und Kratzen, völlig gelassen und staubtrocken, leichter Berliner Einschlag, für jeden sofort verständlich, geistig hellwach, normales Sprechtempo, nicht schleppend, nicht genuschelt",
+  "K": "Du bist Herr Kniesel, ein pedantischer Berliner Personalchef Mitte fünfzig, nasale Stimme, bierernst, trocken, leichter Berliner Einschlag, normales Tempo",
+  "H": "Du bist Hilde, Schorschs Ehefrau, Anfang siebzig, aus Berlin, praktisch, durch nichts aus der Ruhe zu bringen, leichter Berliner Einschlag, normales Tempo",
+  "M": "Du bist Schorschs Schwiegermutter, 92 Jahre alt, aus Berlin, schrille, zittrige, kratzige Greisinnenstimme, stinksauer, leichter Berliner Einschlag"
+ },
+ "lines": [
+  {
+   "id": "1",
+   "who": "K",
+   "how": "streng, liest aus der Akte",
+   "say": "Warum haben Sie Ihre letzte Stelle nich mehr?"
+  },
+  {
+   "id": "2",
+   "who": "S",
+   "how": "trocken",
+   "say": "Die Stelle is weg."
+  },
+  {
+   "id": "3",
+   "who": "K",
+   "how": "irritiert",
+   "say": "Wie, weg?"
+  },
+  {
+   "id": "4",
+   "who": "K",
+   "how": "leise, begreift es, aus dem Fenster blickend",
+   "say": "Ach. Dit waren Sie."
+  },
+  {
+   "id": "5",
+   "who": "K",
+   "how": "macht sich eine Notiz, sachlich",
+   "say": "Ham Se Erfahrung mit Feuer?"
+  },
+  {
+   "id": "6",
+   "who": "S",
+   "how": "stolz und ruhig",
+   "say": "Ja."
+  },
+  {
+   "id": "7",
+   "who": "K",
+   "how": "präzisierend",
+   "say": "Mit dem Löschen?"
+  },
+  {
+   "id": "8",
+   "who": "S",
+   "how": "nach langer Pause, überrascht",
+   "say": "Ach so."
+  },
+  {
+   "id": "9",
+   "who": "K",
+   "how": "sachlich",
+   "say": "Jibt et zufriedene Kunden?"
+  },
+  {
+   "id": "10",
+   "who": "S",
+   "how": "ohne zu zögern",
+   "say": "Meine Frau."
+  },
+  {
+   "id": "11",
+   "who": "S",
+   "how": "ins Telefon, etwas lauter",
+   "say": "Hilde? Hält et noch?"
+  },
+  {
+   "id": "12",
+   "who": "H",
+   "how": "gemütlich ins Telefon, kurz hochschauend",
+   "say": "Hält."
+  },
+  {
+   "id": "13",
+   "who": "H",
+   "how": "beiläufig",
+   "say": "Aber Mutti hat Hunger."
+  },
+  {
+   "id": "14",
+   "who": "M",
+   "how": "keifend von oben herab",
+   "say": "Ick muss ma!"
+  },
+  {
+   "id": "15",
+   "who": "S",
+   "how": "gelassen ins Telefon",
+   "say": "Morgen."
+  },
+  {
+   "id": "16",
+   "who": "K",
+   "how": "feierlich, die wichtigste Frage",
+   "say": "Und wo sehen Sie sich in fünf Jahren?"
+  },
+  {
+   "id": "17",
+   "who": "S",
+   "how": "zufrieden, schlicht",
+   "say": "Hier."
+  },
+  {
+   "id": "18",
+   "who": "K",
+   "how": "prüfend, nickt",
+   "say": "Stimmt."
+  },
+  {
+   "id": "19",
+   "who": "K",
+   "how": "feierlich",
+   "say": "Sie haben die Stelle."
+  },
+  {
+   "id": "20",
+   "who": "S",
+   "how": "schaut nach unten, trocken",
+   "say": "Die hab ick schon."
+  },
+  {
+   "id": "21",
+   "who": "M",
+   "how": "verzweifelt schreiend, aus dem Telefon",
+   "say": "Ick muss immer noch!"
+  },
+  {
+   "id": "22",
+   "who": "S",
+   "how": "seufzend, genüsslich, völlig unbeeindruckt",
+   "say": "Erst ma eene kleben."
+  }
+ ]
+}

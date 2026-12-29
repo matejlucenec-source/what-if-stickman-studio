@@ -32,6 +32,6 @@ Episode "Beim Waxing": `beene_lines.json`, `make6.py`, `build3d/js/schorsch6.js`
 
 ## Sound and voice (owner 2026-12-29 22:52, very angry about the first mix): binding
 - NO music, no jingles, no cartoon noises, no alarms. Only what the scene itself makes; recordings in `sfx/` (CC0, npm game-sound-effects, @fastmotion/sfx, media-cut-workbench-sounds-sfx). Voices get the reverb of their room.
-- Dialect: SAXON (eene_roochen is Saxon, not Berlin), everybody in the episode. Schorsch: completely phlegmatic, monotone, waits before he answers; voice Algenib with the style text of `sachs_lines.json`, then slowed and lowered by factor .93.
+- VOICE CHOSEN BY THE OWNER (2026-12-30, sample 10 of 10): Schorsch = Gemini voice Algenib with the style text of `beene_lines.json` (light Berlin German, dry), NOT slowed, NOT lowered, NOT Saxon (the slowed Saxon version sounded like an idiot to him). Everybody in the episode speaks the same light Berlin German.
 - `"judge": true` lets a listening model describe the voices (it also sees the text, so its dialect score is too kind).
 - Real hairs, cloth band etc.: things must be recognisable at once.
