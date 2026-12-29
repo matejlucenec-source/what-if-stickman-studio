@@ -1,0 +1,15 @@
+{"voices": {"S": ["Algenib"], "K": ["Iapetus"]},
+ "style": {"S": "Sprich in echtem, breitem oberbayerischem Dialekt. Du bist Schorsch, ein gemütlicher alter Hausmeister aus Niederbayern mit tiefer, brummiger Stimme, durch nichts aus der Ruhe zu bringen, staubtrocken",
+           "K": "Du bist Herr Kniesel, ein pedantischer deutscher Prüfingenieur um die fünfzig, sauberes Hochdeutsch, leicht näselnd, müde, am Ende seiner Geduld"},
+ "lines": [
+ {"id": "1", "who": "K", "how": "trocken, fassungslos", "say": "Und wo ist jetzt das Auto?"},
+ {"id": "2", "who": "S", "how": "völlig selbstverständlich", "say": "Des is des Auto."},
+ {"id": "3", "who": "K", "how": "müde, mit einem Seufzer", "say": "Was davon ist noch original?"},
+ {"id": "4", "who": "S", "how": "nach langem Überlegen, stolz", "say": "Da Wackeldackel."},
+ {"id": "5", "who": "S", "how": "ganz kurz und trocken", "say": "War."},
+ {"id": "6", "who": "K", "how": "resigniert", "say": "Und die Bremsen?"},
+ {"id": "7", "who": "S", "how": "stolz", "say": "Des bremst immer."},
+ {"id": "8", "who": "K", "how": "leise, sehr langsam, mit wachsender Panik", "say": "Herr Schorsch? Ich klebe."},
+ {"id": "9", "who": "S", "how": "trocken, zufrieden", "say": "Siehgst? Hoit."},
+ {"id": "10", "who": "K", "how": "schreit lang in Panik, im Fahrtwind", "say": "Aaaaaaah! Herr Schorsch!"},
+ {"id": "11", "who": "S", "how": "gemütlich, während er Auto fährt", "say": "Machst de Plakettn hoid unterwegs."}]}
