@@ -1,18 +1,18 @@
 {
  "S Algenib": {
   "model": "gemini-3-flash-preview",
-  "urteil": "{\n  \"dialekt\": \"Berlinerisch\",\n  \"saechsisch_0_10\": 0,\n  \"phlegmatisch_0_10\": 9,\n  \"natuerlich_0_10\": 9,\n  \"klingt_vorgelesen\": false,\n  \"alter_geschaetzt\": 60,\n  \"fehler\": \"Das is ja nu überhaupt keen Sächsisch, sondern tiefstes Berlinern. Der bellt ja mehr, als er spricht. Das 'Ick' und 'Dit' geht mir als Sachse ja janz schün uff de Nerven, viel zu hart und trocken. Da fehlt de Gemütlichkeit.\",\n  \"schwache_saetze\": [\n    \"Dienstag, neun Uhr. Vorstellungsgespräch.\",\n    \"Ja.\",\n    \"Ach so.\",\n    \"Morgen.\"\n  ]\n}"
+  "urteil": "{\n  \"dialekt\": \"Berlinerisch\",\n  \"saechsisch_0_10\": 0,\n  \"phlegmatisch_0_10\": 9,\n  \"natuerlich_0_10\": 10,\n  \"klingt_vorgelesen\": false,\n  \"alter_geschaetzt\": 65,\n  \"fehler\": \"Det is ja jar keen Sächsisch, sondern tiefstes Berlinern. Keen einziges 'o' is verfärbt, keene weechen Konsonanten – dit is preußische Schnauze pur.\",\n  \"schwache_saetze\": [\n    \"Dienstag, neun Uhr.\",\n    \"Vorstellungsgespräch.\",\n    \"Ja.\",\n    \"Ach so.\",\n    \"Morgen.\",\n    \"Hier.\"\n  ]\n}"
  },
  "K Iapetus": {
   "model": "gemini-3-flash-preview",
-  "urteil": "{\n  \"dialekt\": \"Berlinisch / Brandenburgisch\",\n  \"saechsisch_0_10\": 0,\n  \"phlegmatisch_0_10\": 8,\n  \"natuerlich_0_10\": 9,\n  \"klingt_vorgelesen\": false,\n  \"alter_geschaetzt\": 55,\n  \"fehler\": \"Des is doch keen Sächsisch, nich mal im Ansatz! Der quatscht wie eene Berliner Schnauze. Wer 'dit' und 'jibt' sacht, der kommt ausm Norden, ni aus Sachsen. Als Sachse krieg ich da feuchte Oogen vor Enttäuschung.\",\n  \"schwache_saetze\": [\n    \"Ach. Dit waren Sie.\",\n    \"Jibt et zufriedene Kunden?\"\n  ]\n}"
+  "urteil": "{\n  \"dialekt\": \"Berlinisch\",\n  \"saechsisch_0_10\": 0,\n  \"phlegmatisch_0_10\": 9,\n  \"natuerlich_0_10\": 8,\n  \"klingt_vorgelesen\": false,\n  \"alter_geschaetzt\": 55,\n  \"fehler\": \"Das ist absolut kein Sächsisch. Der Sprecher nutzt typische Berliner Dialektformen wie 'dit' und 'jibt et'. Ein Sachse würde niemals 'dit' sagen.\",\n  \"schwache_saetze\": [\n    \"Warum haben Sie Ihre letzte Stelle nich mehr?\",\n    \"Und wo sehen Sie sich in fünf Jahren?\",\n    \"Sie haben die Stelle.\"\n  ]\n}"
  },
  "H Gacrux": {
   "model": "gemini-3-flash-preview",
-  "urteil": "{\n  \"dialekt\": \"Reines Hochdeutsch\",\n  \"saechsisch_0_10\": 0,\n  \"phlegmatisch_0_10\": 6,\n  \"natuerlich_0_10\": 4,\n  \"klingt_vorgelesen\": false,\n  \"alter_geschaetzt\": 40,\n  \"fehler\": \"Das is absolute Fehlonzeige, was de Mundort angeht. Da is nich een weechgesprochenes 'T' dabei, das is horts Hochdeutsch ohne jegliche Färbung aus unrer Heimat.\",\n  \"schwache_saetze\": [\n    \"Hält.\",\n    \"Aber Mutti hat Hunger.\"\n  ]\n}"
+  "urteil": "{\n  \"dialekt\": \"Standarddeutsch / Hochdeutsch\",\n  \"saechsisch_0_10\": 0,\n  \"phlegmatisch_0_10\": 3,\n  \"natuerlich_0_10\": 4,\n  \"klingt_vorgelesen\": true,\n  \"alter_geschaetzt\": 35,\n  \"fehler\": \"Däs is absolut keen Sächsisch. De Konsonandn sind viel zu hard und däs 'Hält' is viel zu abgehackt. Da fehlt däs Weesche und de Gemiedlichkeit in der Schbrache. Däs is feinstes Hochdeutsch ohne jeglische Färbung.\",\n  \"schwache_saetze\": [\n    \"Hält.\",\n    \"Aber Mutti hat Hunger.\"\n  ]\n}"
  },
  "M Zephyr": {
   "model": "gemini-3-flash-preview",
-  "urteil": "{\n  \"dialekt\": \"Berlinerisch\",\n  \"saechsisch_0_10\": 0,\n  \"phlegmatisch_0_10\": 3,\n  \"natuerlich_0_10\": 7,\n  \"klingt_vorgelesen\": false,\n  \"alter_geschaetzt\": 6,\n  \"fehler\": \"Des is doch keen Sächsisch, ditte is typescher Baliner Dialekt. Wer 'Ick' sacht, der kommt ni aus Dresden oder Leipzsch. Völlisch falsch für unse Ohren.\",\n  \"schwache_saetze\": [\n    \"Ick muss ma!\",\n    \"Ick muss immer noch!\"\n  ]\n}"
+  "urteil": "{\n  \"dialekt\": \"Berlinerisch\",\n  \"saechsisch_0_10\": 0,\n  \"phlegmatisch_0_10\": 1,\n  \"natuerlich_0_10\": 3,\n  \"klingt_vorgelesen\": false,\n  \"alter_geschaetzt\": 6,\n  \"fehler\": \"Das is absolute Beedenebene – mit Sächsisch hat das nüscht zu tun. Dit is Berliner Schnauze in ner viel zu hohen Quietschestimme. Das is ja furchtbar hibbelisch, da kriegt man ja Gehörgangskrebs.\",\n  \"schwache_saetze\": [\n    \"Ick muss ma!\",\n    \"Ick muss immer noch!\"\n  ]\n}"
  }
 }
