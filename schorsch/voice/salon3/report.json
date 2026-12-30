@@ -978,5 +978,320 @@
     "2020"
    ]
   ]
+ },
+ {
+  "id": "19",
+  "voice": "Kore",
+  "say": "Huch! Hier zieht es aber.",
+  "heard": "Huch, ihr zieht es aber!",
+  "dur": 3.83,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.36,
+    "Huch,"
+   ],
+   [
+    0.88,
+    1.16,
+    "ihr"
+   ],
+   [
+    1.16,
+    1.5,
+    "zieht"
+   ],
+   [
+    1.5,
+    1.6,
+    "es"
+   ],
+   [
+    1.6,
+    1.78,
+    "aber!"
+   ]
+  ]
+ },
+ {
+  "id": "20",
+  "voice": "Zubenelgenubi",
+  "say": "Drei.",
+  "heard": "3",
+  "dur": 0.45,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.22,
+    "3"
+   ]
+  ]
+ },
+ {
+  "id": "1",
+  "voice": "Aoede",
+  "say": "Das Wachs ist alle! Ich bin gleich wieder da.",
+  "heard": "Das Wachs ist alle. Ich bin gleich wieder da.",
+  "dur": 2.44,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.12,
+    "Das"
+   ],
+   [
+    0.12,
+    0.52,
+    "Wachs"
+   ],
+   [
+    0.52,
+    0.62,
+    "ist"
+   ],
+   [
+    0.62,
+    0.86,
+    "alle."
+   ],
+   [
+    1.3,
+    1.44,
+    "Ich"
+   ],
+   [
+    1.44,
+    1.58,
+    "bin"
+   ],
+   [
+    1.58,
+    1.88,
+    "gleich"
+   ],
+   [
+    1.88,
+    2.16,
+    "wieder"
+   ],
+   [
+    2.16,
+    2.36,
+    "da."
+   ]
+  ]
+ },
+ {
+  "id": "21",
+  "voice": "Aoede",
+  "say": "So, das Wachs! Wo ist denn die Kundin?",
+  "heard": "Sooo, das Wachs! Äh... Wo... Wo ist denn die Kundin?",
+  "dur": 6.1,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.82,
+    "Sooo,"
+   ],
+   [
+    0.86,
+    1.14,
+    "das"
+   ],
+   [
+    1.14,
+    1.86,
+    "Wachs!"
+   ],
+   [
+    2.9,
+    3.32,
+    "Äh..."
+   ],
+   [
+    3.74,
+    4.38,
+    "Wo..."
+   ],
+   [
+    4.82,
+    5.24,
+    "Wo"
+   ],
+   [
+    5.24,
+    5.38,
+    "ist"
+   ],
+   [
+    5.38,
+    5.52,
+    "denn"
+   ],
+   [
+    5.52,
+    5.62,
+    "die"
+   ],
+   [
+    5.62,
+    6.04,
+    "Kundin?"
+   ]
+  ]
+ },
+ {
+  "id": "22",
+  "voice": "Zubenelgenubi",
+  "say": "Fertig.",
+  "heard": "Ich bin fertig.",
+  "dur": 0.36,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.0,
+    "Ich"
+   ],
+   [
+    0.0,
+    0.0,
+    "bin"
+   ],
+   [
+    0.0,
+    0.2,
+    "fertig."
+   ]
+  ]
+ },
+ {
+  "id": "23",
+  "voice": "Aoede",
+  "say": "Und die Liege?!",
+  "heard": "Und die Liga!",
+  "dur": 0.76,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.16,
+    "Und"
+   ],
+   [
+    0.16,
+    0.3,
+    "die"
+   ],
+   [
+    0.3,
+    0.62,
+    "Liga!"
+   ]
+  ]
+ },
+ {
+  "id": "24",
+  "voice": "Zubenelgenubi",
+  "say": "Auch fertig.",
+  "heard": "Oh, fairy!",
+  "dur": 0.81,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.32,
+    "Oh,"
+   ],
+   [
+    0.44,
+    0.6,
+    "fairy!"
+   ]
+  ]
+ },
+ {
+  "id": "25",
+  "voice": "Aoede",
+  "say": "Und wer war das?!",
+  "heard": "Und wer war das?",
+  "dur": 1.0,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.14,
+    "Und"
+   ],
+   [
+    0.14,
+    0.36,
+    "wer"
+   ],
+   [
+    0.36,
+    0.54,
+    "war"
+   ],
+   [
+    0.54,
+    0.82,
+    "das?"
+   ]
+  ]
+ },
+ {
+  "id": "26",
+  "voice": "Zubenelgenubi",
+  "say": "Na, der Junge.",
+  "heard": "Na, der Junge!",
+  "dur": 0.68,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.16,
+    "Na,"
+   ],
+   [
+    0.24,
+    0.3,
+    "der"
+   ],
+   [
+    0.3,
+    0.62,
+    "Junge!"
+   ]
+  ]
+ },
+ {
+  "id": "g1",
+  "voice": "Zubenelgenubi",
+  "say": "Schönen Tach noch!",
+  "heard": "Schönen Tag noch!",
+  "dur": 0.85,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.28,
+    "Schönen"
+   ],
+   [
+    0.28,
+    0.44,
+    "Tag"
+   ],
+   [
+    0.44,
+    0.7,
+    "noch!"
+   ]
+  ]
  }
 ]
