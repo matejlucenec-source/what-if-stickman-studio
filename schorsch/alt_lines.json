@@ -1,0 +1,65 @@
+{
+ "design": {
+  "S4": {
+   "gender": "male",
+   "input": "A stocky Brandenburg handyman, 55, with a rough, croaky, loud everyday voice in the middle register, a broad Berlin-Brandenburg accent and a whiny, complaining sing-song."
+  },
+  "S4b": {
+   "gender": "male",
+   "input": "A stocky Brandenburg handyman, 63, with a rough, croaky, loud everyday voice in the middle register, a broad Berlin-Brandenburg accent and a whiny, complaining sing-song; slightly deeper, worn and weathered by age and forty years of cigarettes."
+  },
+  "S4c": {
+   "gender": "male",
+   "input": "A stocky old Brandenburg handyman, 67, shortly before retirement, with a rough, croaky, loud everyday voice in the middle register, a broad Berlin-Brandenburg accent and a whiny, complaining sing-song; hoarse, a little slower and tired, but still full of voice."
+  }
+ },
+ "lines": [
+  {
+   "id": "b1",
+   "who": "S",
+   "say": "Is aus.",
+   "style": "satisfied, dry, matter of fact"
+  },
+  {
+   "id": "b2",
+   "who": "S",
+   "say": "Quietscht nich mehr.",
+   "style": "proud, dry"
+  },
+  {
+   "id": "b3",
+   "who": "S",
+   "say": "Welcher Rauch?",
+   "style": "completely innocent, deadpan"
+  },
+  {
+   "id": "b4",
+   "who": "S",
+   "say": "Is doch jut. Denn sehn Se ooch die Rechnung nich.",
+   "style": "friendly, dry, as if comforting her"
+  },
+  {
+   "id": "b5",
+   "who": "S",
+   "say": "Dit war vorher schon ab.",
+   "style": "quick, defensive"
+  },
+  {
+   "id": "b6",
+   "who": "S",
+   "say": "<sigh> Ach du Scheiße. <short pause> Erst ma eene kleben.",
+   "style": "shocked, then resigned and tired"
+  }
+ ],
+ "play": {
+  "S": [
+   "S4",
+   "S4b",
+   "S4c"
+  ]
+ },
+ "models": [
+  "gemini-3.8-flash-tts",
+  "gemini-3.8-flash-lite-tts"
+ ]
+}
