@@ -21,9 +21,11 @@ for c in L['casts']:
             except Exception as e: print(m, c, type(e).__name__, flush=True); time.sleep(5)
         if ok: break
 from faster_whisper import WhisperModel
+import numpy as np
+pcm16 = lambda p: np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', p, '-f', 'f32le', '-ac', '1', '-ar', '16000', '-'], capture_output=True, check=True).stdout, np.float32)
 W = WhisperModel('small', compute_type='int8'); fs = sorted(f for f in os.listdir(out) if f.endswith('.mp3')); wp = out + '/words.json'; J = json.load(open(wp)) if os.path.exists(wp) else {}
 for f in fs:
-    if f not in J: J[f] = [[round(w.start, 2), round(w.end, 2), w.word.strip()] for q in W.transcribe(f'{out}/{f}', language='de', word_timestamps=True)[0] for w in q.words]
+    if f not in J: J[f] = [[round(w.start, 2), round(w.end, 2), w.word.strip()] for q in W.transcribe(pcm16(f'{out}/{f}'), language='de', word_timestamps=True)[0] for w in q.words]
 json.dump(J, open(wp, 'w'), ensure_ascii=False, indent=0)
 if L.get('ask') and fs:
     parts = []
