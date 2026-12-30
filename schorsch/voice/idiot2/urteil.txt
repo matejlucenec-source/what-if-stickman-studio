@@ -1,73 +1,47 @@
-gemini-flash-latest
+gemini-3-flash-preview
 1 = K_K1_1.mp3
 2 = K_K2_1.mp3
-3 = S_S1_1.mp3
-4 = S_S2_1.mp3
-5 = S_S3_1.mp3
-6 = S_S4_1.mp3
+3 = K_K2_2.mp3
+4 = K_K2_3.mp3
+5 = S_S1_1.mp3
+6 = S_S1_2.mp3
+7 = S_S1_3.mp3
+8 = S_S2_1.mp3
+9 = S_S3_1.mp3
+10 = S_S4_1.mp3
 
-Hier ist die schonungslose Auswertung des Castings:
+Alles klar, wir suchen die Berliner Schnauze, nicht das Berliner Schlaflied. Hier ist die knallharte Auswertung für das Casting der Handwerker-Serie:
 
----
+### Frau Krause (Aufnahmen 1–4)
 
-### **Aufnahme 1 (Frau Krause)**
-* **Echt:** 2/10  
-* **Gefühl:** 3/10  
-* **Berliner Dialekt:** 1/10  
-* **Komisch:** 2/10  
-* **Kritik:** Das klingt wie eine sterile Studioaufnahme für einen Audioguide oder ein Sachhörbuch – absolut sauberes Hochdeutsch ohne Dreck, ohne Rotzigkeit und ohne jede Spur von Berliner Kolorit.
-
----
-
-### **Aufnahme 2 (Frau Krause)**
-* **Echt:** 7/10  
-* **Gefühl:** 7/10  
-* **Berliner Dialekt:** 4/10  
-* **Komisch:** 6/10  
-* **Kritik:** Die verlebte, raue Stimmfarbe und die Resignation stimmen, allerdings wird der Text dialektal noch zu vorsichtig gehaucht, anstatt die Worte trocken und schnoddrig nach vorne zu setzen.
+| Aufnahme | Echt | Gefühl | Dialekt | Komisch | Kritik |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **1** | 2 | 3 | 2 | 8 | Klingt wie eine ASMR-Flüster-Aufnahme aus dem Wellness-Hotel, nicht nach Baustelle. |
+| **2** | 3 | 4 | 3 | 7 | Die Stimme ist viel zu verhaucht und wirkt wie eine schlechte Synchronisation für einen Erotikfilm. |
+| **3** | 2 | 4 | 2 | 9 | Das übertriebene Atmen wirkt wie bei einer Asthma-Attacke, die Berliner Färbung ist kaum vorhanden. |
+| **4** | 4 | 5 | 4 | 6 | Endlich mal ein Hauch von Resignation, aber immer noch viel zu sanft für eine Frau Krause. |
 
 ---
 
-### **Aufnahme 3 (Schorsch)**
-* **Echt:** 9/10  
-* **Gefühl:** 8/10  
-* **Berliner Dialekt:** 9/10  
-* **Komisch:** 8/10  
-* **Kritik:** Das Genöle und die Melodie sitzen („hatn dit hier jeklebt“), allerdings nuschelt er die Anschlüsse fast einen Hauch zu schnell weg, wodurch die trockene Pointe am Ende („Erstmal eene kleben“) etwas an Wucht verliert.
+### Schorsch (Aufnahmen 5–10)
+
+| Aufnahme | Echt | Gefühl | Dialekt | Komisch | Kritik |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **5** | 6 | 6 | 6 | 4 | Solide, aber das "jeklebt" kommt noch etwas zu sauber über die Lippen. |
+| **6** | 7 | 7 | 8 | 3 | Das "dit" und "jeklebt" sitzt gut, die Melodie ist nah am Kiez. |
+| **7** | 8 | 9 | 7 | 2 | Sehr körperlich, man hört den Schmerz, aber fast schon ein bisschen zu aggressiv. |
+| **8** | 5 | 4 | 6 | 5 | Klingt eher gelangweilt als genervt, die Pause zwischen den Sätzen ist zu künstlich. |
+| **9** | 9 | 9 | 9 | 1 | Perfekte Mischung aus Genervtheit und Dialekt – "erstma eene kleben" klingt absolut authentisch. |
+| **10** | 8 | 8 | 8 | 2 | Gutes Fluchen, aber das "jeklebt" ist im Vergleich zu Aufnahme 9 eine Spur zu gewollt. |
 
 ---
 
-### **Aufnahme 4 (Schorsch)**
-* **Echt:** 5/10  
-* **Gefühl:** 5/10  
-* **Berliner Dialekt:** 6/10  
-* **Komisch:** 4/10  
-* **Kritik:** Das Atmen und die künstlich gesetzten Kunstpausen wirken wie in einem Jugendhörspiel aufgesagt und lassen den spontanen Frust eines echten Handwerkers vermissen.
+### Das Urteil
 
----
+**Beste Frau Krause: Aufnahme 4**
+Ehrlich gesagt: Keine der Damen hat mich überzeugt. Frau Krause müsste eigentlich klingen, als hätte sie 40 Jahre lang Reibeisen gefrühstückt. Aufnahme 4 ist das kleinste Übel, weil hier zumindest der Ansatz einer "berlinerischen Egal-Haltung" erkennbar ist. Aber für die Serie müssen wir die Sprecherin nochmal ordentlich Kaffee trinken und fluchen lassen – das ist noch zu viel "Hörbuch-Stimme".
 
-### **Aufnahme 5 (Schorsch)**
-* **Echt:** 3/10  
-* **Gefühl:** 3/10  
-* **Berliner Dialekt:** 5/10  
-* **Komisch:** 2/10  
-* **Kritik:** Eine krasse Fehlbesetzung der Tonlage: Das gehauchte, intime Mikrofon-Geflüster erinnert eher an ASMR oder einen Psychothriller als an einen gestandenen Berliner Handwerker auf der Baustelle.
+**Bester Schorsch: Aufnahme 9**
+Das ist unser Mann. Er "rotzt" das "Dit" und "jeklebt" so richtig schön raus, ohne dabei wie eine Karikatur zu wirken. Die Satzmelodie beim letzten Satz ("Na jut, erstma eene kleben") ist 100 % Berliner Handwerker-Alltag: resigniert, pragmatisch, echt. Das klingt nicht nach Studio, das klingt nach Feierabend an der Bude.
 
----
-
-### **Aufnahme 6 (Schorsch)**
-* **Echt:** 3/10  
-* **Gefühl:** 4/10  
-* **Berliner Dialekt:** 5/10  
-* **Komisch:** 4/10  
-* **Kritik:** Völlig chargiertes Schülertheater mit aufgesetzter Empörung und übertriebener Sprechoper-Melodie („Waaann?“), was meilenweit an natürlichem Berliner Volkston vorbeigeht.
-
----
-
-### **Entscheidung:**
-
-* **Bester Schorsch: Aufnahme 3**  
-  Er ist der Einzige, der nicht „spielt“, sondern die typische Berliner Handwerker-Attitüde im Blut hat: genervt, pragmatisch, mit authentischem Dialektfluss und ohne künstliche Theatralik.
-
-* **Beste Frau Krause: Aufnahme 2**  
-  Zwar fehlt auch hier noch etwas explizite Berliner Mundart, aber im direkten Vergleich zur sterilen Aufnahme 1 bringt sie genau die morbide, nikotingetränkte Grunderschöpfung mit, die diese Figur zwingend braucht.
+**Glückwunsch, Schorsch 9. Frau Krause, wir rufen Sie (vielleicht) an.**
