@@ -1,0 +1,26 @@
+{
+ "S1": {
+  "id": "voice_pfewbbkdwfiq",
+  "input": "A Berlin construction worker in his mid 50s with a raspy, cigarette-roughened, mid-pitched voice, slightly nasal, and a thick genuine Berlin working-class dialect. Gruff, blunt and lively, his melody jumps up and down like in a corner pub."
+ },
+ "S2": {
+  "id": "voice_ii66kr4y5viu",
+  "input": "A grumpy East Berlin plumber, 57, with a scratchy, hoarse, open tenor-baritone voice worn out by smoking and shouting on building sites, strong authentic Berliner Schnauze accent, drawling vowels and swallowed word endings."
+ },
+ "S3": {
+  "id": "voice_3qkhj0dks8d5",
+  "input": "A tired, dry-humoured caretaker from Berlin-Köpenick in his late 50s, gravelly and throaty with a cracked, breathy edge, medium pitch, heavy Berlin dialect, sounds like an ordinary man talking to a mate, not like an actor or narrator."
+ },
+ "S4": {
+  "id": "voice_3gcmqycqf3id",
+  "input": "A stocky Brandenburg handyman, 55, with a rough, croaky, loud everyday voice in the middle register, a broad Berlin-Brandenburg accent and a whiny, complaining sing-song."
+ },
+ "K1": {
+  "id": "voice_1nymbwnwaevy",
+  "input": "A tiny 78-year-old Berlin grandmother with a thin, brittle, slightly creaky voice and a strong old Berlin accent, bone-dry and completely unimpressed."
+ },
+ "K2": {
+  "id": "voice_5eszapk4rlq1",
+  "input": "An 80-year-old East Berlin widow with a high, cracked, papery voice, slow and calm, broad Berlin dialect."
+ }
+}
