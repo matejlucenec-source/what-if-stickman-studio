@@ -1,0 +1,597 @@
+[
+ {
+  "id": "s0",
+  "voice": "Zubenelgenubi",
+  "say": "Fünf Minuten.",
+  "heard": "fünf Minuten",
+  "dur": 0.75,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.2,
+    "fünf"
+   ],
+   [
+    0.2,
+    0.5,
+    "Minuten"
+   ]
+  ]
+ },
+ {
+  "id": "z1",
+  "voice": "Kore",
+  "say": "Mit dem Bein ist es ganz schlimm.",
+  "heard": "Mit dem Bein ist es ganz schlimm.",
+  "dur": 1.32,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.12,
+    "Mit"
+   ],
+   [
+    0.12,
+    0.26,
+    "dem"
+   ],
+   [
+    0.26,
+    0.58,
+    "Bein"
+   ],
+   [
+    0.58,
+    0.68,
+    "ist"
+   ],
+   [
+    0.68,
+    0.82,
+    "es"
+   ],
+   [
+    0.82,
+    0.98,
+    "ganz"
+   ],
+   [
+    0.98,
+    1.3,
+    "schlimm."
+   ]
+  ]
+ },
+ {
+  "id": "s1",
+  "voice": "Zubenelgenubi",
+  "say": "Ach du Scheiße.",
+  "heard": "Ach du Scheiße.",
+  "dur": 0.94,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.2,
+    "Ach"
+   ],
+   [
+    0.2,
+    0.38,
+    "du"
+   ],
+   [
+    0.38,
+    0.84,
+    "Scheiße."
+   ]
+  ]
+ },
+ {
+  "id": "z2",
+  "voice": "Kore",
+  "say": "So schlimm?",
+  "heard": "So schlimm.",
+  "dur": 0.46,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.16,
+    "So"
+   ],
+   [
+    0.16,
+    0.34,
+    "schlimm."
+   ]
+  ]
+ },
+ {
+  "id": "s2",
+  "voice": "Zubenelgenubi",
+  "say": "Janz krumm.",
+  "heard": "Jans Krum.",
+  "dur": 0.68,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.3,
+    "Jans"
+   ],
+   [
+    0.3,
+    0.6,
+    "Krum."
+   ]
+  ]
+ },
+ {
+  "id": "z3",
+  "voice": "Kore",
+  "say": "Das hab ich vom Reiten.",
+  "heard": "Das hab ich vom Reiten.",
+  "dur": 0.88,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.12,
+    "Das"
+   ],
+   [
+    0.12,
+    0.26,
+    "hab"
+   ],
+   [
+    0.26,
+    0.36,
+    "ich"
+   ],
+   [
+    0.36,
+    0.5,
+    "vom"
+   ],
+   [
+    0.5,
+    0.86,
+    "Reiten."
+   ]
+  ]
+ },
+ {
+  "id": "s3",
+  "voice": "Zubenelgenubi",
+  "say": "Da REITEN Sie druff?",
+  "heard": "Da reiten sie drauf?",
+  "dur": 1.01,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.14,
+    "Da"
+   ],
+   [
+    0.14,
+    0.48,
+    "reiten"
+   ],
+   [
+    0.48,
+    0.64,
+    "sie"
+   ],
+   [
+    0.64,
+    0.84,
+    "drauf?"
+   ]
+  ]
+ },
+ {
+  "id": "z4",
+  "voice": "Kore",
+  "say": "Jeden Sonntag.",
+  "heard": "jeden Sonntag.",
+  "dur": 0.74,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.22,
+    "jeden"
+   ],
+   [
+    0.22,
+    0.66,
+    "Sonntag."
+   ]
+  ]
+ },
+ {
+  "id": "s4",
+  "voice": "Zubenelgenubi",
+  "say": "Alleene?",
+  "heard": "Alleine?",
+  "dur": 0.49,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.4,
+    "Alleine?"
+   ]
+  ]
+ },
+ {
+  "id": "z5",
+  "voice": "Kore",
+  "say": "Nein. Zu viert.",
+  "heard": "Nein.",
+  "dur": 0.24,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.14,
+    "Nein."
+   ]
+  ]
+ },
+ {
+  "id": "s5",
+  "voice": "Zubenelgenubi",
+  "say": "Keen Wunder. Da is ja ooch der Wurm drin.",
+  "heard": "zuviert.",
+  "dur": 0.44,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.36,
+    "zuviert."
+   ]
+  ]
+ },
+ {
+  "id": "z6",
+  "voice": "Kore",
+  "say": "Der WURM?!",
+  "heard": "Kein Wunder, da ist ja auch der Wurm drin.",
+  "dur": 2.11,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.2,
+    "Kein"
+   ],
+   [
+    0.2,
+    0.58,
+    "Wunder,"
+   ],
+   [
+    0.9,
+    1.0,
+    "da"
+   ],
+   [
+    1.0,
+    1.16,
+    "ist"
+   ],
+   [
+    1.16,
+    1.28,
+    "ja"
+   ],
+   [
+    1.28,
+    1.4,
+    "auch"
+   ],
+   [
+    1.4,
+    1.54,
+    "der"
+   ],
+   [
+    1.54,
+    1.84,
+    "Wurm"
+   ],
+   [
+    1.84,
+    2.0,
+    "drin."
+   ]
+  ]
+ },
+ {
+  "id": "s6",
+  "voice": "Zubenelgenubi",
+  "say": "Erst ma eene kleben.",
+  "heard": "Der Vorm?",
+  "dur": 0.48,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.12,
+    "Der"
+   ],
+   [
+    0.12,
+    0.46,
+    "Vorm?"
+   ]
+  ]
+ },
+ {
+  "id": "z7",
+  "voice": "Kore",
+  "say": "Und das hält?",
+  "heard": "Erstmal Ihnen kleben.",
+  "dur": 0.99,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.38,
+    "Erstmal"
+   ],
+   [
+    0.38,
+    0.54,
+    "Ihnen"
+   ],
+   [
+    0.54,
+    0.96,
+    "kleben."
+   ]
+  ]
+ },
+ {
+  "id": "s7",
+  "voice": "Zubenelgenubi",
+  "say": "Dit? Für immer.",
+  "heard": "Und das hält?",
+  "dur": 0.6,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.12,
+    "Und"
+   ],
+   [
+    0.12,
+    0.26,
+    "das"
+   ],
+   [
+    0.26,
+    0.48,
+    "hält?"
+   ]
+  ]
+ },
+ {
+  "id": "z8",
+  "voice": "Kore",
+  "say": "Ich komm hier nicht mehr weg!",
+  "heard": "Das findet für immer.",
+  "dur": 0.93,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.02,
+    "Das"
+   ],
+   [
+    0.02,
+    0.1,
+    "findet"
+   ],
+   [
+    0.1,
+    0.6,
+    "für"
+   ],
+   [
+    0.6,
+    0.82,
+    "immer."
+   ]
+  ]
+ },
+ {
+  "id": "s8",
+  "voice": "Zubenelgenubi",
+  "say": "Na, denn mach ich dit wieder ab.",
+  "heard": "Ich komm hier nicht mehr weg.",
+  "dur": 0.94,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.12,
+    "Ich"
+   ],
+   [
+    0.12,
+    0.28,
+    "komm"
+   ],
+   [
+    0.28,
+    0.42,
+    "hier"
+   ],
+   [
+    0.42,
+    0.54,
+    "nicht"
+   ],
+   [
+    0.54,
+    0.7,
+    "mehr"
+   ],
+   [
+    0.7,
+    0.86,
+    "weg."
+   ]
+  ]
+ },
+ {
+  "id": "z9",
+  "voice": "Kore",
+  "say": "Was heißt denn AB?",
+  "heard": "Na dann mach ich das wieder ab.",
+  "dur": 1.06,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.1,
+    "Na"
+   ],
+   [
+    0.1,
+    0.2,
+    "dann"
+   ],
+   [
+    0.2,
+    0.36,
+    "mach"
+   ],
+   [
+    0.36,
+    0.48,
+    "ich"
+   ],
+   [
+    0.48,
+    0.62,
+    "das"
+   ],
+   [
+    0.62,
+    0.78,
+    "wieder"
+   ],
+   [
+    0.78,
+    1.02,
+    "ab."
+   ]
+  ]
+ },
+ {
+  "id": "s9",
+  "voice": "Zubenelgenubi",
+  "say": "Sind die vom Pferd?",
+  "heard": "Was heißt denn ab? Sind die vom Pferd?",
+  "dur": 1.92,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.12,
+    "Was"
+   ],
+   [
+    0.12,
+    0.28,
+    "heißt"
+   ],
+   [
+    0.28,
+    0.48,
+    "denn"
+   ],
+   [
+    0.48,
+    0.72,
+    "ab?"
+   ],
+   [
+    0.94,
+    1.2,
+    "Sind"
+   ],
+   [
+    1.2,
+    1.34,
+    "die"
+   ],
+   [
+    1.34,
+    1.5,
+    "vom"
+   ],
+   [
+    1.5,
+    1.9,
+    "Pferd?"
+   ]
+  ]
+ },
+ {
+  "id": "s10",
+  "voice": "Zubenelgenubi",
+  "say": "Ach du Scheiße.",
+  "heard": "Ach du Scheiße.",
+  "dur": 0.87,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.18,
+    "Ach"
+   ],
+   [
+    0.18,
+    0.36,
+    "du"
+   ],
+   [
+    0.36,
+    0.76,
+    "Scheiße."
+   ]
+  ]
+ },
+ {
+  "id": "s11",
+  "voice": "Zubenelgenubi",
+  "say": "Dit muss ab.",
+  "heard": "...ditmus ab.",
+  "dur": 0.6,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.3,
+    "...ditmus"
+   ],
+   [
+    0.3,
+    0.5,
+    "ab."
+   ]
+  ]
+ }
+]
