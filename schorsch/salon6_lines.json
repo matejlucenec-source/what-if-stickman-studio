@@ -1,0 +1,179 @@
+{
+ "dialog": true,
+ "acted": true,
+ "keep": true,
+ "judge": false,
+ "voices": {
+  "S": [
+   "Zubenelgenubi"
+  ],
+  "X": [
+   "Kore"
+  ]
+ },
+ "names": {
+  "S": "Schorsch",
+  "X": "Kundin"
+ },
+ "style": {
+  "S": "Schorsch: ein waschechter Berliner Handwerker, Mitte fünfzig, mit STARKEM, durchgehendem Berliner Dialekt (Berliner Schnauze): G wird zu J (janz, jut, jrade, Jlühbirne, jesehen), dit, wat, keene, eene, uff, druff, nich, is. Nur das Wort 'ich' spricht er als 'ich'. Alles genau so aussprechen, wie es geschrieben steht. Kein Sprecher, nicht vorgelesen: beiläufig, brummig, zügig, mit Atmern und kleinen Zögerern, leicht kratzige normale Männerstimme. Echte Gefühle: erschrickt richtig, hat richtig Mitleid, meint alles todernst. WICHTIG: vom ersten bis zum letzten Satz exakt dieselbe Stimme, dieselbe Stimmlage, dieselbe Nähe zum Mikrofon",
+  "X": "Kundin: Mitte fünfzig, entspannt, lebendig, normales Hochdeutsch"
+ },
+ "scenes": [
+  {
+   "id": "alles",
+   "setting": "Ein Missverständnis. Schorsch kniet im Kosmetiksalon vor einem kleinen Tisch, dessen Bein krumm ist, und redet NUR über das Tischbein. Daneben liegt eine Kundin mit Gurkenscheiben auf den Augen und redet NUR über ihr eigenes Bein. Keiner merkt etwas. Schorsch ist trocken und todernst; 'Ach du Scheiße' kommt leise, langsam, ehrlich erschüttert, mit einem Ausatmen davor. 'Da REITEN Sie druff?' ist fassungslos. 'Alleene?' vorsichtig. Die Kundin plaudert entspannt wie beim Friseur, bei 'Der WURM' und 'Was heißt denn AB' ist sie richtig erschrocken. 'Sind die vom Pferd?' fragt er ganz sachlich und interessiert. Kurze Pausen zwischen den Sätzen.",
+   "lines": [
+    "s0",
+    "z1",
+    "s1",
+    "z2",
+    "s2",
+    "z3",
+    "s3",
+    "z4",
+    "s4",
+    "z5",
+    "s5",
+    "z6",
+    "s6",
+    "z7",
+    "s7",
+    "z8",
+    "s8",
+    "z9",
+    "s9",
+    "s10",
+    "s11"
+   ]
+  }
+ ],
+ "lines": [
+  {
+   "id": "s0",
+   "who": "S",
+   "how": "natürlich",
+   "say": "Fünf Minuten."
+  },
+  {
+   "id": "z1",
+   "who": "X",
+   "how": "natürlich",
+   "say": "Mit dem Bein ist es ganz schlimm."
+  },
+  {
+   "id": "s1",
+   "who": "S",
+   "how": "natürlich",
+   "say": "Ach du Scheiße."
+  },
+  {
+   "id": "z2",
+   "who": "X",
+   "how": "natürlich",
+   "say": "So schlimm?"
+  },
+  {
+   "id": "s2",
+   "who": "S",
+   "how": "natürlich",
+   "say": "Janz krumm."
+  },
+  {
+   "id": "z3",
+   "who": "X",
+   "how": "natürlich",
+   "say": "Das hab ich vom Reiten."
+  },
+  {
+   "id": "s3",
+   "who": "S",
+   "how": "natürlich",
+   "say": "Da REITEN Sie druff?"
+  },
+  {
+   "id": "z4",
+   "who": "X",
+   "how": "natürlich",
+   "say": "Jeden Sonntag."
+  },
+  {
+   "id": "s4",
+   "who": "S",
+   "how": "natürlich",
+   "say": "Alleene?"
+  },
+  {
+   "id": "z5",
+   "who": "X",
+   "how": "natürlich",
+   "say": "Nein. Zu viert."
+  },
+  {
+   "id": "s5",
+   "who": "S",
+   "how": "natürlich",
+   "say": "Keen Wunder. Da is ja ooch der Wurm drin."
+  },
+  {
+   "id": "z6",
+   "who": "X",
+   "how": "natürlich",
+   "say": "Der WURM?!"
+  },
+  {
+   "id": "s6",
+   "who": "S",
+   "how": "natürlich",
+   "say": "Erst ma eene kleben."
+  },
+  {
+   "id": "z7",
+   "who": "X",
+   "how": "natürlich",
+   "say": "Und das hält?"
+  },
+  {
+   "id": "s7",
+   "who": "S",
+   "how": "natürlich",
+   "say": "Dit? Für immer."
+  },
+  {
+   "id": "z8",
+   "who": "X",
+   "how": "natürlich",
+   "say": "Ich komm hier nicht mehr weg!"
+  },
+  {
+   "id": "s8",
+   "who": "S",
+   "how": "natürlich",
+   "say": "Na, denn mach ich dit wieder ab."
+  },
+  {
+   "id": "z9",
+   "who": "X",
+   "how": "natürlich",
+   "say": "Was heißt denn AB?"
+  },
+  {
+   "id": "s9",
+   "who": "S",
+   "how": "natürlich",
+   "say": "Sind die vom Pferd?"
+  },
+  {
+   "id": "s10",
+   "who": "S",
+   "how": "natürlich",
+   "say": "Ach du Scheiße."
+  },
+  {
+   "id": "s11",
+   "who": "S",
+   "how": "natürlich",
+   "say": "Dit muss ab."
+  }
+ ]
+}

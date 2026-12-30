@@ -1,0 +1,60 @@
+{
+ "dialog": true,
+ "acted": true,
+ "keep": true,
+ "judge": false,
+ "voices": {
+  "C": [
+   "Aoede"
+  ],
+  "O": [
+   "Charon"
+  ]
+ },
+ "names": {
+  "C": "Kosmetikerin",
+  "O": "Rentner"
+ },
+ "style": {
+  "C": "Kosmetikerin: Anfang dreißig, freundlich, schnell, im Stress",
+  "O": "Rentner: über achtzig, brüchige, langsame Altmännerstimme, höflich, leidend; normales Deutsch"
+ },
+ "scenes": [
+  {
+   "id": "b",
+   "setting": "Im Kosmetiksalon. Die Kosmetikerin zeigt dem Handwerker den kaputten Tisch. Später ruft sie laut den nächsten Kunden auf. Der alte Herr setzt sich und klagt. 'Ich spür gar nichts.' sagt er am Ende leise und angenehm überrascht. Kurze Pausen zwischen den Sätzen.",
+   "lines": [
+    "c1",
+    "c2",
+    "o1",
+    "o2"
+   ]
+  }
+ ],
+ "lines": [
+  {
+   "id": "c1",
+   "who": "C",
+   "how": "natürlich",
+   "say": "Der kleine Tisch wackelt. Das linke Bein."
+  },
+  {
+   "id": "c2",
+   "who": "C",
+   "how": "natürlich",
+   "say": "Der Nächste, bitte!"
+  },
+  {
+   "id": "o1",
+   "who": "O",
+   "how": "natürlich",
+   "say": "Ich hab's am Rücken."
+  },
+  {
+   "id": "o2",
+   "who": "O",
+   "how": "natürlich",
+   "say": "Ich spür gar nichts."
+  }
+ ]
+}
