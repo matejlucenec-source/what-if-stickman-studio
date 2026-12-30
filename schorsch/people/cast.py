@@ -83,7 +83,7 @@ def p_kniesel(r, p, n, c, li, P):
         col = cloth(p, n, c, hexc('#a9bccb'), 41)
         if r == 'torso':
             w = .1 + .1 * np.clip((neck - y) / 3, 0, 1); t = (z > 0) & (np.abs(x) < w) & (y > neck - 3.6); st = ((x + y) * 3.2) % 1 < .3; tie = np.where(st[:, None], hexc('#b08a4a'), hexc('#5a2f22')); col[t] = cloth(p[t], n[t], c[t], tie[t], 43); e = (z > 0) & (np.abs(np.abs(x) - w) < .03) & (y > neck - 3.6); col[e] *= .6
-            bd = (z > 0) & (np.abs(x + .85) < .3) & (np.abs(y - (neck - 1.6)) < .2); col[bd] = [.93, .92, .88]; col[bd & (np.abs(y - (neck - 1.5)) < .05)] = [.65, .12, .1]; col[bd & (np.abs(y - (neck - 1.66)) < .03)] = [.2, .2, .22]; py = J['pelvis.L____head'][1]; low = y < py + .42; col[low] = cloth(p[low], n[low], c[low], hexc('#4b4a47'), 45); belt = (y >= py + .42) & (y < py + .62); col[belt] = [.12, .09, .07]
+            bd = (z > 0) & (np.abs(x + .85) < .3) & (np.abs(y - (neck - 1.6)) < .2); col[bd] = [.93, .92, .88]; col[bd & (np.abs(y - (neck - 1.6)) < .035)] = [.3, .45, .62]; py = J['pelvis.L____head'][1]; low = y < py + .42; col[low] = cloth(p[low], n[low], c[low], hexc('#4b4a47'), 45); belt = (y >= py + .42) & (y < py + .62); col[belt] = [.12, .09, .07]
         return col
     if r == 'leg': return cloth(p, n, c, hexc('#4b4a47'), 45)
     return cloth(p, n, c, hexc('#241f1d'), 47)

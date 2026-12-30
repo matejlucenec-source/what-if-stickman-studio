@@ -40,3 +40,12 @@ Episode "Beim Waxing": `beene_lines.json`, `make6.py`, `build3d/js/schorsch6.js`
 - Episode 1 v3: `schorsch1_lines.json` -> workflow -> `voice/schorsch1` -> `make6.py voice` -> `waxing.json` -> page schorsch6 -> `mix6.py`. Picture ready.
 - Episode 2 "Vorstellungsgespraech": `schorsch2_lines.json` -> `voice/schorsch2` -> `make7.py` -> `stelle.json` -> page schorsch7 -> `mix7.py`. Picture ready. (`build7.py` generated schorsch7.js once; edit the js directly now.)
 - Schorsch is 74, white hair (cast.py). Only acted voices count (`"acted": true`): when the daily quota is empty the lines stay open, run the workflow again.
+
+## Rules from 30 December (these win over older ones above)
+- Schorsch is a worker of about 57 (60 at most). Voice: Gemini Algenib, light Berlin German, acted with emotions. Never a robotic voice: a missing line stays missing until the quota is back (9:00 Zurich).
+- Every episode opens like a report: "Montag, elf Uhr. Wir wechseln 'ne Gluehbirne im Kosmetiksalon." with something absurd in the picture.
+- He never makes mistakes ("Ick mach keene Fehler."). It was always the apprentice (Ben, "der Junge") or somebody else.
+- A mix-up must be clear from the picture alone: she lifts HER leg, he points at the leg of the COUCH.
+- No music, no silly sounds. Last words: "Erst ma eene kleben."
+- `python3 schorsch/tight.py <voice dir> <out dir> .28` cuts dead air inside the lines; then make6/mix6 with the out dir.
+- No red-white-black stripes on clothes.
