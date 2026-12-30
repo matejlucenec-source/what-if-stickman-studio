@@ -3,7 +3,7 @@
 import base64, json, os, subprocess, sys, time, urllib.request
 import numpy as np
 os.environ['GEMINI_TTS_MODEL'] = 'gemini-2.5-flash-preview-tts'
-L = json.load(open(sys.argv[1])); out = sys.argv[2]; os.makedirs(out, exist_ok=True); rf = out + '/report.json'; rep = {(r['id'], r['voice']): r for r in (json.load(open(rf)) if os.path.exists(rf) else [])}
+L = json.load(open(sys.argv[1])); out = sys.argv[2]; os.makedirs(out, exist_ok=True); rf = out + '/report.json'; _say = {l['id']: l['say'] for l in L['lines']}; rep = {(r['id'], r['voice']): r for r in (json.load(open(rf)) if os.path.exists(rf) else []) if _say.get(r['id'], r['say']) == r['say']}      # changed text = record again
 from faster_whisper import WhisperModel
 W = WhisperModel('small', compute_type='int8'); KEY = os.environ['GEMINI_API_KEY'].split()[0]
 def post(url, body, hdr): return json.load(urllib.request.urlopen(urllib.request.Request(url, data=json.dumps(body).encode(), headers={'Content-Type': 'application/json', **hdr}), timeout=120))

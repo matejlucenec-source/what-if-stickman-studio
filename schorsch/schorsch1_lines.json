@@ -67,8 +67,8 @@
   {
    "id": "2",
    "who": "Z",
-   "how": "entspannt",
-   "say": "Fangen Se ruhig schon an!"
+   "how": "gemütlich, bereit",
+   "say": "So! Wir können anfangen."
   },
   {
    "id": "3",
@@ -79,20 +79,20 @@
   {
    "id": "4",
    "who": "Z",
-   "how": "seufzend",
-   "say": "Na, mit die Beene. Die sind furchtbar."
+   "how": "seufzend, beschämt",
+   "say": "Na, mit den Beenen. Die sind total verwahrlost."
   },
   {
    "id": "5",
    "who": "S",
-   "how": "ehrlich erschüttert und voller Mitleid, langgezogen: Aaach du Scheiiiße",
-   "say": "Ach du Scheiße!"
+   "how": "ehrlich erschüttert, voller Mitleid und Entsetzen",
+   "say": "Ach du Scheiße! Die sind ja völlig im Arsch!"
   },
   {
    "id": "6",
    "who": "Z",
-   "how": "empört",
-   "say": "Na hören Se mal!"
+   "how": "empört, fassungslos",
+   "say": "Wie bitte?!"
   },
   {
    "id": "6a",
