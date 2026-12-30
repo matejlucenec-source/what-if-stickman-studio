@@ -49,3 +49,5 @@ Episode "Beim Waxing": `beene_lines.json`, `make6.py`, `build3d/js/schorsch6.js`
 - No music, no silly sounds. Last words: "Erst ma eene kleben."
 - `python3 schorsch/tight.py <voice dir> <out dir> .28` cuts dead air inside the lines; then make6/mix6 with the out dir.
 - No red-white-black stripes on clothes.
+- 30 Dec, second round ("Ick" is out): plain colloquial German, no dialect at all ("Ich mach keine Fehler.", "Erst mal eine kleben."). Scenes are recorded as real two-person dialogue (`"dialog": true` + `scenes` in the lines file), then cut by hand at the pauses (`cut8.py`).
+- Look v4 (`schorsch8.js`): faceted low-poly bodies, cloth in big square texels (`px=9` in cast.py), sharp photo face, even cool light, surfaces reduced to 144 px. Schorsch = mustard knitted cap, blue dungarees, grey shirt. Files: salon_lines.json, make8.py, mix8.py.
