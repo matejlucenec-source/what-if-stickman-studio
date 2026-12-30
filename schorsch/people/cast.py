@@ -36,9 +36,9 @@ def h_huber(p, P):
     x, y, z = p.T; yb = P['eyeL'][1]; hl = yb + .56 + .06 * np.cos(x * 4); back = sm(P['nose'][2] - .95, P['nose'][2] - 1.15, z); k = np.maximum(sm(hl - .03, hl + .06, y), back * sm(yb - .7, yb - .5, y)); ear = (np.abs(x) > .64) & (y < yb + .14) & (y > yb - .48) & (z > P['nose'][2] - 1.4); return np.where(ear, 0, k)
 def p_schorsch(r, p, n, c, li, P):
     if r in ('head', 'hand'):
-        col = skin(p, n, c, li, P, hexc('#cb9a7a'), .8, 1.7, stubble=.7 if r == 'head' else 0, seed=2)
+        col = skin(p, n, c, li, P, hexc('#cb9a7a'), .8, .9, stubble=.95 if r == 'head' else 0, seed=2)
         if r == 'hand': return grime(col * (.9 + .15 * fbm(p, 6, 4))[:, None], p, .6, 3)
-        x, y, z = p.T; yb = P['eyeL'][1]; k = np.maximum(h_schorsch(p, P), .85 * np.exp(-((z - (P['nose'][2] - .98)) / .08) ** 2) * (y > yb - .25) * (y < yb + .7) * ~((np.abs(x) > .7) & (y < yb + .1))); return hairmix(brows(col, p, P, np.array([.42, .41, .4]), .19, .066), p, P, np.clip(k, 0, 1), np.array([.46, .46, .46]), np.array([.88, .88, .87]))
+        x, y, z = p.T; yb = P['eyeL'][1]; k = np.maximum(h_schorsch(p, P), .85 * np.exp(-((z - (P['nose'][2] - .98)) / .08) ** 2) * (y > yb - .25) * (y < yb + .7) * ~((np.abs(x) > .7) & (y < yb + .1))); return hairmix(brows(col, p, P, np.array([.17, .15, .14]), .19, .064), p, P, np.clip(k, 0, 1), np.array([.2, .19, .18]), np.array([.62, .61, .6]))
     x, y, z = p.T; J = P['J']; coat = hexc('#5b6874')
     if r in ('torso', 'arm', 'skirt'):
         neck = J['neck01____head'][1]; w = .1 + np.clip((y - (neck - 3.1)) / 3.1, 0, 1) * .85; shirt = (r == 'torso') & (z > 0) & (np.abs(x) < w) & (y > neck - 3.0); col = cloth(p, n, c, coat, 11)
@@ -146,7 +146,7 @@ def p_sabine(r, p, n, c, li, P):
         col = skin(p, n, c, li, P, hexc('#e3b698'), .5, .3, makeup=.7 if r == 'head' else 0, seed=33)
         if r == 'head': return hairmix(brows(col, p, P, np.array([.3, .2, .13]), .21, .03), p, P, np.clip(h_sabine(p, P), 0, 1), np.array([.35, .24, .14]), np.array([.62, .46, .28]))
         if r == 'leg':       # the shins: thick short dark hairs, running downwards
-            kn = P['J']['lowerleg01.L____head'][1]; m = .45 * (1 - sm(kn - .5, kn + .1, y)) * (.45 + .8 * vnoise(p, 2.2, 90)); s = sm(.66, .76, vnoise(p * [1, .2, 1] + .25 * vnoise(p, 6, 91)[:, None], 48, 92)); s = np.maximum(s, sm(.7, .8, vnoise(p * [1, .16, 1] + .2 * vnoise(p, 5, 93)[:, None], 66, 94))); k = np.clip(m * s, 0, .88)[:, None]; col = col * (1 - k) + k * np.array([.13, .085, .06])
+            kn = P['J']['lowerleg01.L____head'][1]; m = .12 * (1 - sm(kn - .5, kn + .1, y)) * (.45 + .8 * vnoise(p, 2.2, 90)); s = sm(.66, .76, vnoise(p * [1, .2, 1] + .25 * vnoise(p, 6, 91)[:, None], 48, 92)); s = np.maximum(s, sm(.7, .8, vnoise(p * [1, .16, 1] + .2 * vnoise(p, 5, 93)[:, None], 66, 94))); k = np.clip(m * s, 0, .88)[:, None]; col = col * (1 - k) + k * np.array([.13, .085, .06])
         return col
     J = P['J']; neck = J['neck01____head'][1]
     if r == 'foot': return cloth(p, n, c, hexc('#e59ab0'), 83)

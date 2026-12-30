@@ -16,7 +16,7 @@
   ]
  },
  "style": {
-  "S": "Du bist Schorsch, ein alter Berliner Hausmeister, 74 Jahre alt: raue, brüchige, tiefe Altmännerstimme mit etwas Luft und Kratzen, völlig gelassen und staubtrocken, leichter Berliner Einschlag, für jeden sofort verständlich, geistig hellwach, normales Sprechtempo, nicht schleppend, nicht genuschelt",
+  "S": "Du bist Schorsch, ein Berliner Handwerker und Hausmeister, 57 Jahre alt: tiefe, warme, leicht raue Männerstimme, ein liebenswerter Schussel, der alles falsch versteht und es todernst meint. Gemütlich, aber mit deutlichen, echten Gefühlen: er erschrickt, wundert sich, hat Mitleid, ist stolz. Leichter Berliner Einschlag, für jeden sofort verständlich, natürlich gesprochen, normales Tempo",
   "Z": "Du bist eine selbstbewusste Berliner Kundin um die fünfzig im Kosmetiksalon, liegt entspannt mit Gurkenscheiben auf den Augen, leichter Berliner Einschlag, lebendig, normales Tempo",
   "C": "Du bist eine gut gelaunte Berliner Kosmetikerin, etwas in Eile, leichter Berliner Einschlag",
   "L": "Du bist Ben, ein siebzehnjähriger Lehrling, trocken, natürlich, normales Tempo"
@@ -29,12 +29,6 @@
    "say": "Wachs is alle! Ick bin gleich wieder da."
   },
   {
-   "id": "1b",
-   "who": "C",
-   "how": "rufend, schon aus der Ferne",
-   "say": "Nich weglaufen!"
-  },
-  {
    "id": "2",
    "who": "Z",
    "how": "entspannt",
@@ -43,7 +37,7 @@
   {
    "id": "3",
    "who": "S",
-   "how": "verwundert",
+   "how": "verdutzt, schreckt hoch",
    "say": "Womit denn?"
   },
   {
@@ -55,8 +49,8 @@
   {
    "id": "5",
    "who": "S",
-   "how": "ehrlich erschrocken, leise",
-   "say": "Ach du Scheiße."
+   "how": "ehrlich erschüttert und voller Mitleid, langgezogen: Aaach du Scheiiiße",
+   "say": "Ach du Scheiße!"
   },
   {
    "id": "6",
@@ -67,7 +61,7 @@
   {
    "id": "6a",
    "who": "S",
-   "how": "sachlich, wie ein Arzt",
+   "how": "besorgt, wie ein Arzt am Krankenbett",
    "say": "Wie lange is dit schon so?"
   },
   {
@@ -79,7 +73,7 @@
   {
    "id": "7",
    "who": "S",
-   "how": "fachmännisch",
+   "how": "fassungslos, kopfschüttelnd",
    "say": "Dit linke is janz krumm."
   },
   {
@@ -91,7 +85,7 @@
   {
    "id": "8a",
    "who": "S",
-   "how": "fachmännisch besorgt",
+   "how": "leise, sehr betroffen, als müsste er eine schlimme Diagnose mitteilen",
    "say": "Da is der Wurm drin."
   },
   {
@@ -103,7 +97,7 @@
   {
    "id": "9",
    "who": "S",
-   "how": "sachlich, hilfsbereit",
+   "how": "ganz lieb und hilfsbereit",
    "say": "Soll ick's absägen?"
   },
   {
@@ -121,7 +115,7 @@
   {
    "id": "13",
    "who": "S",
-   "how": "staubtrocken",
+   "how": "ehrlich überlegend, dann trocken",
    "say": "Mir nich."
   },
   {
@@ -133,7 +127,7 @@
   {
    "id": "15",
    "who": "S",
-   "how": "ruhig zählend",
+   "how": "feierlich, spannungsvoll",
    "say": "Eins."
   },
   {
@@ -151,13 +145,13 @@
   {
    "id": "18",
    "who": "S",
-   "how": "geduldig erklärend",
+   "how": "verwundert über die Frage, freundlich erklärend",
    "say": "Zwei is dit andere Been."
   },
   {
    "id": "19",
    "who": "S",
-   "how": "neugierig, sachlich",
+   "how": "staunend, neugierig",
    "say": "Is dit noch vom Pferd?"
   },
   {
@@ -169,7 +163,7 @@
   {
    "id": "21",
    "who": "S",
-   "how": "freundlich",
+   "how": "stolz und freundlich",
    "say": "Nee. Hausmeister."
   },
   {
@@ -181,7 +175,7 @@
   {
    "id": "21b",
    "who": "S",
-   "how": "selbstverständlich",
+   "how": "als wäre es das Selbstverständlichste der Welt",
    "say": "Die Steckdose."
   },
   {
@@ -193,7 +187,7 @@
   {
    "id": "23",
    "who": "S",
-   "how": "hilfsbereit",
+   "how": "hilfsbereit, freut sich, dass sie auch kleben will",
    "say": "Hier."
   },
   {
@@ -205,7 +199,7 @@
   {
    "id": "25",
    "who": "S",
-   "how": "nach kurzem Nachdenken, zufrieden",
+   "how": "schwärmerisch, ein bisschen verliebt",
    "say": "Nette Frau."
   },
   {
@@ -217,13 +211,13 @@
   {
    "id": "25b",
    "who": "S",
-   "how": "ahnungslos",
+   "how": "erschrocken, es fällt ihm gerade ein",
    "say": "Welche Steckdose?"
   },
   {
    "id": "26",
    "who": "S",
-   "how": "langsam, seufzend, genüsslich",
+   "how": "tief seufzend, sich selbst beruhigend, genüsslich",
    "say": "Erst ma eene kleben."
   }
  ],

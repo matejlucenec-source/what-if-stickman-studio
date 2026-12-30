@@ -16,7 +16,7 @@
   ]
  },
  "style": {
-  "S": "Du bist Schorsch, ein alter Berliner Hausmeister, 74 Jahre alt: raue, brüchige, tiefe Altmännerstimme mit etwas Luft und Kratzen, völlig gelassen und staubtrocken, leichter Berliner Einschlag, für jeden sofort verständlich, geistig hellwach, normales Sprechtempo, nicht schleppend, nicht genuschelt",
+  "S": "Du bist Schorsch, ein Berliner Handwerker und Hausmeister, 57 Jahre alt: tiefe, warme, leicht raue Männerstimme, ein liebenswerter Schussel, der alles falsch versteht und es todernst meint. Gemütlich, aber mit deutlichen, echten Gefühlen: er erschrickt, wundert sich, hat Mitleid, ist stolz. Leichter Berliner Einschlag, für jeden sofort verständlich, natürlich gesprochen, normales Tempo",
   "K": "Du bist Herr Kniesel, ein pedantischer Berliner Personalchef Mitte fünfzig, nasale Stimme, bierernst, trocken, leichter Berliner Einschlag, normales Tempo",
   "H": "Du bist Hilde, Schorschs Ehefrau, Anfang siebzig, aus Berlin, praktisch, durch nichts aus der Ruhe zu bringen, leichter Berliner Einschlag, normales Tempo",
   "M": "Du bist Schorschs Schwiegermutter, 92 Jahre alt, aus Berlin, schrille, zittrige, kratzige Greisinnenstimme, stinksauer, leichter Berliner Einschlag"
@@ -31,7 +31,7 @@
   {
    "id": "2",
    "who": "S",
-   "how": "trocken",
+   "how": "bedauernd, ein bisschen verlegen",
    "say": "Die Stelle is weg."
   },
   {
@@ -55,7 +55,7 @@
   {
    "id": "6",
    "who": "S",
-   "how": "stolz und ruhig",
+   "how": "stolz, strahlend",
    "say": "Ja."
   },
   {
@@ -67,7 +67,7 @@
   {
    "id": "8",
    "who": "S",
-   "how": "nach langer Pause, überrascht",
+   "how": "geht ihm ein Licht auf, überrascht",
    "say": "Ach so."
   },
   {
@@ -79,13 +79,13 @@
   {
    "id": "10",
    "who": "S",
-   "how": "ohne zu zögern",
+   "how": "stolz, liebevoll",
    "say": "Meine Frau."
   },
   {
    "id": "11",
    "who": "S",
-   "how": "ins Telefon, etwas lauter",
+   "how": "besorgt ins Telefon, etwas lauter",
    "say": "Hilde? Hält et noch?"
   },
   {
@@ -109,7 +109,7 @@
   {
    "id": "15",
    "who": "S",
-   "how": "gelassen ins Telefon",
+   "how": "beschwichtigend ins Telefon",
    "say": "Morgen."
   },
   {
@@ -139,7 +139,7 @@
   {
    "id": "20",
    "who": "S",
-   "how": "schaut nach unten, trocken",
+   "how": "schaut nach unten, freundlich verwundert",
    "say": "Die hab ick schon."
   },
   {
@@ -151,7 +151,7 @@
   {
    "id": "22",
    "who": "S",
-   "how": "seufzend, genüsslich, völlig unbeeindruckt",
+   "how": "tief seufzend, sich selbst beruhigend, genüsslich",
    "say": "Erst ma eene kleben."
   }
  ],
