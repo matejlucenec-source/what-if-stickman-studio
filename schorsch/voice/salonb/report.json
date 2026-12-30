@@ -1,0 +1,72 @@
+[
+ {
+  "id": "g1",
+  "voice": "Algenib",
+  "say": "Schönen Tag noch.",
+  "heard": "Schönen Tag noch.",
+  "dur": 1.82,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.34,
+    "Schönen"
+   ],
+   [
+    0.34,
+    0.56,
+    "Tag"
+   ],
+   [
+    0.56,
+    0.8,
+    "noch."
+   ]
+  ]
+ },
+ {
+  "id": "19",
+  "voice": "Kore",
+  "say": "Huch! Hier zieht es aber.",
+  "heard": "Jetzt zieht es aber...",
+  "dur": 1.04,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.2,
+    "Jetzt"
+   ],
+   [
+    0.2,
+    0.54,
+    "zieht"
+   ],
+   [
+    0.54,
+    0.68,
+    "es"
+   ],
+   [
+    0.68,
+    1.02,
+    "aber..."
+   ]
+  ]
+ },
+ {
+  "id": "20",
+  "voice": "Algenib",
+  "say": "Drei.",
+  "heard": "3",
+  "dur": 0.41,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.22,
+    "3"
+   ]
+  ]
+ }
+]
