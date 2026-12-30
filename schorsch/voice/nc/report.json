@@ -1,0 +1,98 @@
+[
+ {
+  "id": "i1",
+  "say": "Moin. Dienstag, neun Uhr. Vorstellungsgespräch.",
+  "heard": "Moin, Dienstag 9 Uhr, Vorstellungsgespräch.",
+  "take": 0,
+  "score": 0.95,
+  "dur": 4.32
+ },
+ {
+  "id": "2",
+  "say": "Die Stelle is weg.",
+  "heard": "Die Stelle ist weg.",
+  "take": 0,
+  "score": 0.97,
+  "dur": 2.12
+ },
+ {
+  "id": "4b",
+  "say": "Das war der Junge.",
+  "heard": "Das war der Junge.",
+  "take": 0,
+  "score": 1.0,
+  "dur": 1.56
+ },
+ {
+  "id": "4c",
+  "say": "Ich mach keine Fehler.",
+  "heard": "Ich mach keine Fehler.",
+  "take": 0,
+  "score": 1.0,
+  "dur": 2.52
+ },
+ {
+  "id": "6",
+  "say": "Ja.",
+  "heard": "Ja.",
+  "take": 1,
+  "score": 1.0,
+  "dur": 0.72
+ },
+ {
+  "id": "8",
+  "say": "Ach so.",
+  "heard": "Ach so!",
+  "take": 0,
+  "score": 1.0,
+  "dur": 0.72
+ },
+ {
+  "id": "10",
+  "say": "Joa. Meine Frau.",
+  "heard": "Joa.  Meine Frau.",
+  "take": 1,
+  "score": 0.97,
+  "dur": 1.8
+ },
+ {
+  "id": "11",
+  "say": "Hilde? Hält es noch?",
+  "heard": "Hilde? Hält es noch?",
+  "take": 1,
+  "score": 1.0,
+  "dur": 1.96
+ },
+ {
+  "id": "15",
+  "say": "Morgen.",
+  "heard": "Morgen.",
+  "take": 0,
+  "score": 1.0,
+  "dur": 1.2
+ },
+ {
+  "id": "17",
+  "say": "Hier.",
+  "heard": "Hier.",
+  "take": 0,
+  "score": 0.99,
+  "dur": 1.2
+ },
+ {
+  "id": "20",
+  "say": "Die hab ich schon.",
+  "heard": "Die habe ich schon.",
+  "take": 1,
+  "score": 0.97,
+  "dur": 1.16
+ },
+ {
+  "id": "22",
+  "say": "So. Erst mal eine kleben.",
+  "heard": "So, erstmal eine Kleben.",
+  "take": 0,
+  "score": 0.98,
+  "dur": 2.32
+ }
+]
