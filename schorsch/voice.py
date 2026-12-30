@@ -30,8 +30,10 @@ def by_words(x, ls):      # no clean pauses: align the recognised words with the
         A, B = int(W_[hi[i]].end * 50) - 4, int(W_[lo[i + 1]].start * 50) + 4; e = np.array([np.sqrt(np.mean(x[k * 480:(k + 3) * 480] ** 2)) for k in range(A, max(A + 1, B))]); cut.append(A + int(np.argmin(e)) + 1)
     cut.append(len(x) // 480); return [[a, b] for a, b in zip(cut, cut[1:])]
 def chirp(text, v, w): r = post('https://texttospeech.googleapis.com/v1/text:synthesize?key=' + os.environ['GOOGLE_TTS_KEY'].strip(), {'input': {'text': text}, 'voice': {'languageCode': 'de-DE', 'name': 'de-DE-Chirp3-HD-' + v}, 'audioConfig': {'audioEncoding': 'LINEAR16', 'sampleRateHertz': 48000, 'speakingRate': .95}}, {}); open(w, 'wb').write(base64.b64decode(r['audioContent']))
-def block(who, v):      # one request for all lines of a figure (saves the small quota), cut apart at the long pauses
-    ls = [l for l in L['lines'] if l['who'] == who and (l['id'], v) not in rep]
+def block(who, v, ls=None):      # one request for all lines of a figure (saves the small quota), cut apart at the long pauses
+    if ls is None:
+        ls = [l for l in L['lines'] if l['who'] == who and (l['id'], v) not in rep]; k = -(-len(ls) // 12)
+        if k > 1: n = -(-len(ls) // k); [block(who, v, ls[i:i + n]) for i in range(0, len(ls), n)]; return
     if len(ls) < 2: return
     p = L['style'][who] + '. Lies die folgenden einzelnen Sätze aus einem Sketch vor. Mach nach jedem nummerierten Satz drei Sekunden vollkommene Stille. Lies weder Nummern noch Regieanweisungen in Klammern vor.\n' + '\n'.join(f"{i + 1}. ({l['how']}) {l['say']}" for i, l in enumerate(ls)); w = f'/tmp/block_{who}.wav'
     for k in range(3):
@@ -79,7 +81,7 @@ if L.get('judge'):      # a second pair of ears: a listening model describes eve
             fs = [f"{out}/{l['id']}_{v}.mp3" for l in L['lines'] if l['who'] == who and os.path.exists(f"{out}/{l['id']}_{v}.mp3")]
             if not fs: continue
             a = f'/tmp/j_{who}_{v}.mp3'; q = []; [q.extend(['-i', f]) for f in fs]; subprocess.run(['ffmpeg', '-v', 'error', '-y', *q, '-filter_complex', ''.join(f'[{i}]apad=pad_dur=0.7[a{i}];' for i in range(len(fs))) + ''.join(f'[a{i}]' for i in range(len(fs))) + f'concat=n={len(fs)}:v=0:a=1', a], check=True)
-            for m in ('gemini-2.5-flash', 'gemini-3-flash-preview', 'gemini-2.5-flash-lite'):
+            for m in ('gemini-flash-latest', 'gemini-3-flash-preview', 'gemini-2.5-flash-lite'):
                 try: r = post(f'https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent', {'contents': [{'parts': [{'inlineData': {'mimeType': 'audio/mp3', 'data': base64.b64encode(open(a, 'rb').read()).decode()}}, {'text': P + ' Die Sätze: ' + ' | '.join(l['say'] for l in L['lines'] if l['who'] == who)}]}], 'generationConfig': {'responseMimeType': 'application/json'}}, {'x-goog-api-key': KEY}); J[f'{who} {v}'] = dict(model=m, urteil=r['candidates'][0]['content']['parts'][0]['text']); print(who, v, J[f'{who} {v}'], flush=True); break
                 except Exception as e: print('judge', who, v, m, type(e).__name__, getattr(e, 'code', ''), flush=True); time.sleep(5)
     json.dump(J, open(out + '/urteil.json', 'w'), ensure_ascii=False, indent=1)
