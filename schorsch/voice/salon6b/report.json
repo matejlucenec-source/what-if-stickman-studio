@@ -1,0 +1,132 @@
+[
+ {
+  "id": "c1",
+  "voice": "Aoede",
+  "say": "Der kleine Tisch wackelt. Das linke Bein.",
+  "heard": "Der kleine Tisch wackelt. Das linke Bein.",
+  "dur": 2.52,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.14,
+    "Der"
+   ],
+   [
+    0.14,
+    0.42,
+    "kleine"
+   ],
+   [
+    0.42,
+    0.74,
+    "Tisch"
+   ],
+   [
+    0.74,
+    1.2,
+    "wackelt."
+   ],
+   [
+    1.54,
+    1.84,
+    "Das"
+   ],
+   [
+    1.84,
+    2.16,
+    "linke"
+   ],
+   [
+    2.16,
+    2.48,
+    "Bein."
+   ]
+  ]
+ },
+ {
+  "id": "c2",
+  "voice": "Aoede",
+  "say": "Der Nächste, bitte!",
+  "heard": "der Nächste bitte.",
+  "dur": 0.9,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.16,
+    "der"
+   ],
+   [
+    0.16,
+    0.54,
+    "Nächste"
+   ],
+   [
+    0.54,
+    0.68,
+    "bitte."
+   ]
+  ]
+ },
+ {
+  "id": "o1",
+  "voice": "Charon",
+  "say": "Ich hab's am Rücken.",
+  "heard": "Ich hab's am Rücken.",
+  "dur": 1.01,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.18,
+    "Ich"
+   ],
+   [
+    0.18,
+    0.46,
+    "hab's"
+   ],
+   [
+    0.46,
+    0.56,
+    "am"
+   ],
+   [
+    0.56,
+    0.82,
+    "Rücken."
+   ]
+  ]
+ },
+ {
+  "id": "o2",
+  "voice": "Charon",
+  "say": "Ich spür gar nichts.",
+  "heard": "Ich spüre gar nichts.",
+  "dur": 1.1,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.18,
+    "Ich"
+   ],
+   [
+    0.18,
+    0.46,
+    "spüre"
+   ],
+   [
+    0.46,
+    0.64,
+    "gar"
+   ],
+   [
+    0.64,
+    0.9,
+    "nichts."
+   ]
+  ]
+ }
+]
