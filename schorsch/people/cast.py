@@ -34,26 +34,27 @@ def h_schorsch(p, P):
     x, y, z = p.T; yb = P['eyeL'][1]; hl = yb + .56 + .1 * np.cos(x * 3.2) - .12 * np.exp(-((np.abs(x) - .38) / .1) ** 2); back = sm(P['nose'][2] - 1.05, P['nose'][2] - 1.25, z); k = np.maximum(sm(hl - .03, hl + .07, y + .05 * (vnoise(p, 22, 7) - .5)), back * sm(yb - .75, yb - .55, y)); ear = (np.abs(x) > .7) & (y < yb + .16) & (y > yb - .5) & (z > P['nose'][2] - 1.5); return np.where(ear, 0, k)
 def h_huber(p, P):
     x, y, z = p.T; yb = P['eyeL'][1]; hl = yb + .56 + .06 * np.cos(x * 4); back = sm(P['nose'][2] - .95, P['nose'][2] - 1.15, z); k = np.maximum(sm(hl - .03, hl + .06, y), back * sm(yb - .7, yb - .5, y)); ear = (np.abs(x) > .64) & (y < yb + .14) & (y > yb - .48) & (z > P['nose'][2] - 1.4); return np.where(ear, 0, k)
+def h_cap(p, P):      # knitted cap: over the brow, across the ear tips, down to the neck
+    x, y, z = p.T; yb = P['eyeL'][1]; d = np.clip((P['nose'][2] - z) / 2.2, 0, 1); return sm(-.02, .03, y - (yb + .5 - .42 * d + .03 * np.sin(x * 3)))
 def p_schorsch(r, p, n, c, li, P):
+    x, y, z = p.T; J = P['J']; yb = P['eyeL'][1]; blue = hexc('#3f5f86')
     if r in ('head', 'hand'):
-        col = skin(p, n, c, li, P, hexc('#cb9a7a'), .8, .9, stubble=.95 if r == 'head' else 0, seed=2)
-        if r == 'hand': return grime(col * (.9 + .15 * fbm(p, 6, 4))[:, None], p, .6, 3)
-        x, y, z = p.T; yb = P['eyeL'][1]; k = np.maximum(h_schorsch(p, P), .85 * np.exp(-((z - (P['nose'][2] - .98)) / .08) ** 2) * (y > yb - .25) * (y < yb + .7) * ~((np.abs(x) > .7) & (y < yb + .1))); return hairmix(brows(col, p, P, np.array([.17, .15, .14]), .19, .064), p, P, np.clip(k, 0, 1), np.array([.2, .19, .18]), np.array([.62, .61, .6]))
-    x, y, z = p.T; J = P['J']; coat = hexc('#5b6874')
-    if r in ('torso', 'arm', 'skirt'):
-        neck = J['neck01____head'][1]; w = .1 + np.clip((y - (neck - 3.1)) / 3.1, 0, 1) * .85; shirt = (r == 'torso') & (z > 0) & (np.abs(x) < w) & (y > neck - 3.0); col = cloth(p, n, c, coat, 11)
-        if r == 'torso':
-            s = cloth(p, n, c, plaid(p, hexc('#7a2f2a'), hexc('#c9b48c'), hexc('#1f1d22')), 13); col = np.where(shirt[:, None], s, col); lap = (z > 0) & (np.abs(np.abs(x) - w) < .05) & (y > neck - 3.1); col[lap] *= .5; but = (np.hypot(x, ((y - neck) % .62) - .31) < .045) & shirt; col[but] = [.86, .83, .74]
-            pk = (z > 0) & (np.abs(x - .98) < .42) & (np.abs(y - (neck - 1.75)) < .5); ed = pk & ((np.abs(np.abs(x - .98) - .4) < .03) | (np.abs(np.abs(y - (neck - 1.75)) - .48) < .035)); col[ed] *= .45
-            for q, cc in ((.8, [.75, .1, .1]), (.93, [.1, .2, .6]), (1.06, [.9, .75, .1])): m = (z > 0) & (np.abs(x - q) < .035) & (y > neck - 1.45) & (y < neck - 1.06); col[m] = cc
-        cuff = (r == 'arm') and np.abs(np.abs(x) - abs(J['wrist.L____head'][0]) + .22) < .06
-        if r == 'arm': col[cuff] *= .55
-        return grime(col, p, .75, 21)
-    if r == 'leg': return grime(cloth(p, n, c, hexc('#3a3f4a'), 15), p, .9, 23)
-    col = cloth(p, n, c, hexc('#3b2c22'), 17) * 1.05; so = y < P['X'][:, 1].min() + .32; col[so] = [.09, .08, .08]; return col
+        col = skin(p, n, c, li, P, hexc('#cc987a'), .62, .8, stubble=.9 if r == 'head' else 0, seed=2); col = np.clip((col - .45) * 1.12 + .45, 0, 1)
+        if r == 'hand': return grime(col, p, .5, 3)
+        side = sm(P['nose'][2] - .95, P['nose'][2] - 1.15, z) * sm(yb - .8, yb - .5, y) * ~((np.abs(x) > .7) & (y < yb + .16) & (y > yb - .5)); col = hairmix(col, p, P, .8 * side, np.array([.3, .29, .28]), np.array([.72, .71, .69])); col = brows(col, p, P, np.array([.19, .17, .16]), .19, .06)
+        k = h_cap(p, P); d = np.clip((P['nose'][2] - z) / 2.2, 0, 1); rim = y - (yb + .5 - .42 * d); rib = .5 + .5 * np.sin(np.arctan2(x, z - P['nose'][2] + 1.1) * 46); wool = hexc('#c08a2c') * (.55 + .5 * rib * (rim < .3) + .3 * (rim >= .3))[:, None] * (.75 + .5 * vnoise(p, 24, 6))[:, None]; wool = np.where(((rim > .27) & (rim < .32))[:, None], wool * .45, wool); return col * (1 - k[:, None]) + grime(wool, p, .6, 9) * k[:, None]
+    shirt = hexc('#a59f90')
+    if r == 'arm': col = grime(cloth(p, n, c, shirt, 13), p, .8, 21); cu = np.abs(np.abs(x) - abs(J['wrist.L____head'][0]) + .25) < .1; col[cu] *= .6; return col
+    if r == 'torso':
+        neck = J['neck01____head'][1]; col = grime(cloth(p, n, c, shirt, 13), p, .5, 21); bib = (z > 0) & (np.abs(x) < .92) & (y < neck - 1.5) | (y < neck - 2.9) & (z > 0) | (z <= 0) & (y < neck - 2.6); st = (np.abs(np.abs(x) - (.78 if True else 0)) < .15); bib |= st & (y > neck - 2.9); col[bib] = grime(cloth(p[bib], n[bib], c[bib], blue, 11), p[bib], .7, 22)
+        e = (z > 0) & (np.abs(x) < .92) & (np.abs(y - (neck - 1.55)) < .06); col[e] *= .5; bk = (z > 0) & (np.hypot(np.abs(x) - .78, y - (neck - 1.62)) < .13); col[bk] = [.8, .68, .36]
+        pk = (z > 0) & (np.abs(x) < .5) & (np.abs(y - (neck - 2.45)) < .42); ed = pk & ((np.abs(np.abs(x) - .47) < .05) | (np.abs(np.abs(y - (neck - 2.45)) - .39) < .05)); col[ed] *= .45; pc = (z > 0) & (np.abs(x - .22) < .06) & (y > neck - 2.1) & (y < neck - 1.72); col[pc] = [.85, .2, .12]
+        th = (z > 0) & (np.abs(x) < .06) & (y > neck - 1.5) & (((y - neck) % .5) < .1); col[th] *= .4; return col
+    if r == 'leg': kn = J['lowerleg01.L____head'][1]; col = grime(cloth(p, n, c, blue, 15), p, .8, 23); pt = (z > 0) & (np.abs(y - kn) < .5) & (np.abs(np.abs(x) - abs(J['lowerleg01.L____head'][0])) < .42); col[pt] = grime(cloth(p[pt], n[pt], c[pt], blue * .72, 16), p[pt], .8, 24); return col
+    col = cloth(p, n, c, hexc('#4a3626'), 17); so = y < P['X'][:, 1].min() + .32; col[so] = [.1, .09, .08]; return col
 build('schorsch', [('macrodetails/caucasian-male-old', 1), ('macrodetails/universal-male-old-averagemuscle-maxweight', .85), ('macrodetails/universal-male-old-averagemuscle-averageweight', .15)],
- [('stomach/stomach-pregnant-incr', .35), ('nose/nose-volume-incr', .7), ('nose/nose-scale-horiz-incr', .8), ('nose/nose-base-down', .35), ('head/head-fat-incr', .45), ('head/head-square', .4), ('chin/chin-width-incr', .5), ('neck/neck-double-incr', .7), ('l-eye' and 'eyes/l-eye-bag-incr', .8), ('eyes/r-eye-bag-incr', .8), ('ears/l-ear-scale-incr', .7), ('ears/r-ear-scale-incr', .7), ('mouth/mouth-angles-down', .35), ('head/head-age-incr', .4), ('nose/nose-hump-incr', .5), ('eyes/l-eye-corner1-down', .5), ('eyes/r-eye-corner1-down', .5)],
- p_schorsch, dict(torso=.13, arm=.15, leg=.13, foot=.12, skirt=.12, hem=.35, collar=.12, hair=h_schorsch, hairh=.17), 4200, .1, 'old_caucasian_male')
+ [('stomach/stomach-pregnant-incr', .6), ('nose/nose-volume-incr', .9), ('nose/nose-scale-horiz-incr', .9), ('nose/nose-base-down', .35), ('head/head-fat-incr', .45), ('head/head-square', .4), ('chin/chin-width-incr', .5), ('neck/neck-double-incr', .7), ('eyes/l-eye-bag-incr', .8), ('eyes/r-eye-bag-incr', .8), ('ears/l-ear-scale-incr', .7), ('ears/r-ear-scale-incr', .7), ('mouth/mouth-angles-down', .35), ('head/head-age-incr', .4), ('nose/nose-hump-incr', .5), ('eyes/l-eye-corner1-down', .5), ('eyes/r-eye-corner1-down', .5)],
+ p_schorsch, dict(torso=.16, arm=.2, leg=.24, foot=.16, fold=.2, collar=.05, hair=h_cap, hairh=.2, px=9), 3950, .1, 'old_caucasian_male')
 # ---- Frau Huber: thin, about 70, dyed copper hair in curlers, blue eye shadow, quilted lilac dressing gown
 def p_huber(r, p, n, c, li, P):
     if r in ('head', 'hand', 'leg'):
@@ -67,7 +68,7 @@ def p_huber(r, p, n, c, li, P):
     return grime(col, p, .35, 33)
 build('huber', [('macrodetails/caucasian-female-old', 1), ('macrodetails/universal-female-old-averagemuscle-averageweight', .55), ('macrodetails/universal-female-old-averagemuscle-minweight', .45)],
  [('nose/nose-scale-vert-incr', .4), ('nose/nose-hump-incr', .6), ('nose/nose-point-down', .4), ('chin/chin-prominent-incr', .5), ('cheek/l-cheek-volume-decr', .5), ('cheek/r-cheek-volume-decr', .5), ('head/head-oval', .4), ('head/head-age-incr', .6), ('mouth/mouth-lowerlip-volume-incr', .5), ('mouth/mouth-upperlip-volume-incr', .5), ('neck/neck-scale-vert-incr', .4), ('eyes/l-eye-scale-incr', .35), ('eyes/r-eye-scale-incr', .35)],
- p_huber, dict(torso=.12, arm=.2, foot=.14, skirt=.14, hem=-1.6, fold=.1, collar=.1, hair=h_huber, hairh=.14), 4200, .094, 'old_caucasian_female')
+ p_huber, dict(torso=.12, arm=.2, foot=.14, skirt=.14, hem=-1.6, fold=.1, collar=.1, hair=h_huber, hairh=.08, px=9), 3950, .094, 'old_caucasian_female')
 # ---- Herr Kniesel, inspector: long thin face, about 50, thin brown side parting, pencil moustache, pale, light blue shirt, brown tie, key-card on a ribbon
 def h_kniesel(p, P):
     x, y, z = p.T; yb = P['eyeL'][1]; hl = yb + .66 + .2 * np.exp(-((x - .38) / .2) ** 2) + .16 * np.exp(-((x + .42) / .14) ** 2); back = sm(P['nose'][2] - 1.05, P['nose'][2] - 1.25, z); k = np.maximum(sm(hl - .02, hl + .05, y), back * sm(yb - .7, yb - .5, y)); ear = (np.abs(x) > .66) & (y < yb + .16) & (y > yb - .5) & (z > P['nose'][2] - 1.5); return np.where(ear, 0, k)
@@ -89,7 +90,7 @@ def p_kniesel(r, p, n, c, li, P):
     return cloth(p, n, c, hexc('#241f1d'), 47)
 build('kniesel', [('macrodetails/caucasian-male-old', .62), ('macrodetails/caucasian-male-young', .38), ('macrodetails/universal-male-old-averagemuscle-minweight', .6), ('macrodetails/universal-male-old-averagemuscle-averageweight', .4)],
  [('head/head-scale-vert-incr', .6), ('head/head-oval', .8), ('head/head-fat-decr', .5), ('nose/nose-scale-vert-incr', .7), ('nose/nose-point-down', .3), ('nose/nose-width2-decr', .5), ('chin/chin-prominent-decr', .5), ('chin/chin-height-incr', .3), ('ears/l-ear-scale-incr', .6), ('ears/r-ear-scale-incr', .6), ('ears/l-ear-wing-incr', .9), ('ears/r-ear-wing-incr', .9), ('eyes/l-eye-bag-incr', .5), ('eyes/r-eye-bag-incr', .5), ('neck/neck-scale-vert-incr', .6), ('neck/neck-scale-horiz-decr', .4)],
- p_kniesel, dict(torso=.09, arm=.13, leg=.12, foot=.12, fold=.1, collar=.1, hair=h_kniesel, hairh=.07), 4200, .102, 'middleage_caucasian_male')
+ p_kniesel, dict(torso=.09, arm=.13, leg=.12, foot=.12, fold=.1, collar=.1, hair=h_kniesel, hairh=.035, px=9), 3950, .102, 'middleage_caucasian_male')
 # the same man five years later: grey, more wrinkles
 def p_kniesel_alt(r, p, n, c, li, P):
     if r not in ('head', 'hand'): return p_kniesel(r, p, n, c, li, P) * .93
@@ -98,7 +99,7 @@ def p_kniesel_alt(r, p, n, c, li, P):
     x, y, z = p.T; yb = P['eyeL'][1]; mo = P['mouth']; m = np.exp(-((y - mo[1] - .125 + .1 * np.abs(x)) / .04) ** 2) * (np.abs(x) < .3) * (np.abs(x) > .02) * (z > P['nose'][2] - .6) * (.55 + .6 * (vnoise(p, 60, 4) > .42)); m = np.clip(m, 0, 1)[:, None]; col = col * (1 - m) + m * np.array([.74, .73, .7]); k = np.maximum(h_kniesel(p, P), .8 * np.exp(-((z - (P['nose'][2] - 1.0)) / .07) ** 2) * (y > yb - .12) * (y < yb + .6) * (np.abs(x) < .72)); return hairmix(brows(col, p, P, np.array([.6, .59, .57]), .2, .04), p, P, np.clip(k, 0, 1), np.array([.5, .5, .5]), np.array([.88, .88, .87]), dirv=(.2, 1, 1))
 build('kniesel_alt', [('macrodetails/caucasian-male-old', .62), ('macrodetails/caucasian-male-young', .38), ('macrodetails/universal-male-old-averagemuscle-minweight', .6), ('macrodetails/universal-male-old-averagemuscle-averageweight', .4)],
  [('head/head-scale-vert-incr', .6), ('head/head-oval', .8), ('head/head-fat-decr', .5), ('nose/nose-scale-vert-incr', .7), ('nose/nose-point-down', .3), ('nose/nose-width2-decr', .5), ('chin/chin-prominent-decr', .5), ('chin/chin-height-incr', .3), ('ears/l-ear-scale-incr', .6), ('ears/r-ear-scale-incr', .6), ('ears/l-ear-wing-incr', .9), ('ears/r-ear-wing-incr', .9), ('eyes/l-eye-bag-incr', .5), ('eyes/r-eye-bag-incr', .5), ('neck/neck-scale-vert-incr', .6), ('neck/neck-scale-horiz-decr', .4)],
- p_kniesel_alt, dict(torso=.09, arm=.13, leg=.12, foot=.12, fold=.1, collar=.1, hair=h_kniesel, hairh=.07), 4200, .102, 'old_caucasian_male')
+ p_kniesel_alt, dict(torso=.09, arm=.13, leg=.12, foot=.12, fold=.1, collar=.1, hair=h_kniesel, hairh=.035, px=9), 3950, .102, 'old_caucasian_male')
 
 # ---- Ben, the apprentice: 17, long and thin, copper mop, big ears, freckles, orange safety vest two sizes too big over a dark green jumper
 def h_ben(p, P):
@@ -119,7 +120,7 @@ def p_ben(r, p, n, c, li, P):
     return grime(cloth(p, n, c, hexc('#8a6a3e'), 59), p, .3, 55)
 build('ben', [('macrodetails/caucasian-male-young', 1), ('macrodetails/universal-male-young-averagemuscle-minweight', .8), ('macrodetails/universal-male-young-averagemuscle-averageweight', .2)],
  [('head/head-oval', .5), ('head/head-scale-vert-incr', .35), ('nose/nose-scale-vert-incr', .4), ('nose/nose-point-up', .5), ('nose/nose-volume-incr', .35), ('ears/l-ear-scale-incr', .7), ('ears/r-ear-scale-incr', .7), ('ears/l-ear-wing-incr', 1), ('ears/r-ear-wing-incr', 1), ('chin/chin-prominent-decr', .4), ('neck/neck-scale-vert-incr', .6), ('neck/neck-scale-horiz-decr', .4), ('mouth/mouth-lowerlip-volume-incr', .3)],
- p_ben, dict(torso=.2, arm=.15, leg=.14, foot=.14, fold=.16, collar=.1, hair=h_ben, hairh=.24), 4200, .1, 'young_caucasian_male')
+ p_ben, dict(torso=.2, arm=.15, leg=.14, foot=.14, fold=.16, collar=.1, hair=h_ben, hairh=.1, px=9), 3950, .1, 'young_caucasian_male')
 # ---- the structural engineer: about 55, grey suit gone dusty after five years in the cellar, tired eyes; helmet and the long beard are modelled in the scene
 def h_wendt(p, P):
     x, y, z = p.T; yb = P['eyeL'][1]; hl = yb + .72; back = sm(P['nose'][2] - 1.0, P['nose'][2] - 1.2, z); k = np.maximum(sm(hl - .03, hl + .07, y), back * sm(yb - .85, yb - .6, y)); ear = (np.abs(x) > .68) & (y < yb + .16) & (y > yb - .5) & (z > P['nose'][2] - 1.5); return np.where(ear, 0, k)
@@ -155,7 +156,7 @@ def p_sabine(r, p, n, c, li, P):
     return col
 build('sabine', [('macrodetails/caucasian-female-old', .45), ('macrodetails/caucasian-female-young', .55), ('macrodetails/universal-female-old-averagemuscle-averageweight', .5), ('macrodetails/universal-female-young-averagemuscle-maxweight', .5)],
  [('head/head-round', .5), ('nose/nose-volume-incr', .3), ('nose/nose-point-up', .3), ('chin/chin-width-incr', .3), ('mouth/mouth-lowerlip-volume-incr', .4), ('mouth/mouth-upperlip-volume-incr', .3), ('neck/neck-double-incr', .5), ('head/head-fat-incr', .3)],
- p_sabine, dict(torso=.2, arm=.2, foot=.05, skirt=.2, hem=.25, fold=.1, collar=.1, hair=h_sabine, hairh=.1), 4600, .099, 'middleage_caucasian_female')
+ p_sabine, dict(torso=.2, arm=.2, foot=.05, skirt=.2, hem=.25, fold=.1, collar=.1, hair=h_sabine, hairh=.04, px=9), 3950, .099, 'middleage_caucasian_female')
 # ---- Jacqueline, the beautician: about 32, black hair in a high bun, long lashes, pink tunic, white trousers
 def h_jacky(p, P):
     x, y, z = p.T; yb = P['eyeL'][1]; hl = yb + .58 + .05 * np.cos(x * 4); back = sm(P['nose'][2] - .95, P['nose'][2] - 1.15, z); k = np.maximum(sm(hl - .03, hl + .06, y), back * sm(yb - .7, yb - .5, y)); ear = (np.abs(x) > .64) & (y < yb + .14) & (y > yb - .48) & (z > P['nose'][2] - 1.4); return np.where(ear, 0, k)
@@ -173,7 +174,7 @@ def p_jacky(r, p, n, c, li, P):
     return cloth(p, n, c, hexc('#e8e8e4'), 91)
 build('jacky', [('macrodetails/caucasian-female-young', 1), ('macrodetails/universal-female-young-averagemuscle-averageweight', 1)],
  [('head/head-oval', .5), ('nose/nose-scale-vert-incr', .15), ('nose/nose-point-up', .3), ('eyes/l-eye-scale-incr', .35), ('eyes/r-eye-scale-incr', .35), ('mouth/mouth-lowerlip-volume-incr', .5), ('mouth/mouth-upperlip-volume-incr', .5), ('cheek/l-cheek-bones-incr', .3), ('cheek/r-cheek-bones-incr', .3)],
- p_jacky, dict(torso=.14, arm=.15, leg=.14, foot=.14, fold=.12, collar=.1, hair=h_jacky, hairh=.08), 4200, .098, 'young_caucasian_female')
+ p_jacky, dict(torso=.14, arm=.15, leg=.14, foot=.14, fold=.12, collar=.1, hair=h_jacky, hairh=.05, px=9), 3950, .098, 'young_caucasian_female')
 
 # ---- Mutti, his mother-in-law: 92, tiny, sunken face, white perm, black cardigan, flowery apron dress
 def h_mutti(p, P):
@@ -191,4 +192,4 @@ def p_mutti(r, p, n, c, li, P):
     return col
 build('mutti', [('macrodetails/caucasian-female-old', 1.15), ('macrodetails/universal-female-old-averagemuscle-minweight', 1)],
  [('nose/nose-hump-incr', .8), ('nose/nose-point-down', .7), ('nose/nose-scale-vert-incr', .5), ('chin/chin-prominent-incr', .8), ('cheek/l-cheek-volume-decr', 1), ('cheek/r-cheek-volume-decr', 1), ('head/head-age-incr', 1), ('mouth/mouth-angles-down', .9), ('eyes/l-eye-bag-incr', .8), ('eyes/r-eye-bag-incr', .8), ('neck/neck-scale-horiz-decr', .5)],
- p_mutti, dict(torso=.16, arm=.2, foot=.1, skirt=.16, hem=.1, fold=.12, collar=.1, hair=h_mutti, hairh=.26), 4600, .086, 'old_caucasian_female')
+ p_mutti, dict(torso=.16, arm=.2, foot=.1, skirt=.16, hem=.1, fold=.12, collar=.1, hair=h_mutti, hairh=.16, px=9), 3950, .086, 'old_caucasian_female')

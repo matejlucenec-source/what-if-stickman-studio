@@ -134,13 +134,16 @@ def build(name, macro, detail, paint, puff, goal, scale, photo=None):
     img = np.zeros((NN * 2, NN, 3)); full = np.zeros((NN * 2, NN), bool)
     if photo:       # real skin photo (MakeHuman skins, CC0) on the original UVs, with stronger local contrast: pores, wrinkles, blotches
         ph = Image.open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'skins', photo + '.jpg')).convert('RGB').resize((NN, NN), Image.LANCZOS); a = np.asarray(ph) / 255.; b1 = np.asarray(ph.filter(ImageFilter.GaussianBlur(4))) / 255.; b2 = np.asarray(ph.filter(ImageFilter.GaussianBlur(22))) / 255.; PH = np.zeros((NN * 2, NN, 3)); PH[:NN] = np.clip(a + (1.1 if 'old' in photo else .6) * (a - b1) + (.75 if 'old' in photo else .35) * (b1 - b2), 0, 1)
+    rmap = np.zeros((NN * 2, NN), np.uint8)
     for r in rid:
-        k = reg == r; (p, n, c, l), mk = raster(X, tri[k], tuv[k], [X, N, cur, li[:, None]], NN); P['ph'] = PH[mk] if photo else None; col = paint(r, p[mk], n[mk], c[mk], l[mk][:, 0], P); img[mk] = np.clip(col, 0, 1); full |= mk
+        k = reg == r; (p, n, c, l), mk = raster(X, tri[k], tuv[k], [X, N, cur, li[:, None]], NN); P['ph'] = PH[mk] if photo else None; col = paint(r, p[mk], n[mk], c[mk], l[mk][:, 0], P); img[mk] = np.clip(col, 0, 1); full |= mk; rmap[mk] = {'head': 1, 'hand': 3}.get(r, puff.get('px', 1))
     im = Image.fromarray((img * 255).astype('uint8'))
-    for _ in range(6):       # bleed over the seams
+    for _ in range(12):       # bleed over the seams
         a = np.asarray(im).copy(); b = np.asarray(im.filter(ImageFilter.MaxFilter(3))); a[~full] = b[~full]; full |= (a.sum(-1) > 0); im = Image.fromarray(a)
+    if puff.get('px'):       # the retro look: cloth in big square texels, face stays a sharp photo
+        a = np.asarray(im).copy(); yy, xx = np.mgrid[0:2 * NN, 0:NN]; rr = np.asarray(Image.fromarray(rmap).filter(ImageFilter.MaxFilter(9))).astype(int); rr = np.where(rmap == 1, 1, np.maximum(rr, 1)); a = a[np.minimum(yy // rr * rr + rr // 2, 2 * NN - 1), np.minimum(xx // rr * rr + rr // 2, NN - 1)]; im = Image.fromarray(a)
     im.resize((1024, 2048) if photo else (512, 1024), Image.LANCZOS).save(f'{OUT}/{name}.png')
-    keep = np.ones(nV); face = np.max([np.abs(q).sum(1) for q in morph.values()], 0) > .004; keep[hv] = 30; keep[face] = 26; keep[li > .3] = 80; keep[hv[(np.abs(X[hv][:, 0]) > .62) & (np.abs(X[hv][:, 1] - P['eyeL'][1] + .15) < .5)]] = 160; ed = np.linalg.norm(X - P['eyeL'], axis=1) < .32; ed |= np.linalg.norm(X - P['eyeR'], axis=1) < .32; keep[ed] = 90
+    keep = np.ones(nV); face = np.max([np.abs(q).sum(1) for q in morph.values()], 0) > .004; keep[hv] = 30; keep[face] = 26; keep[hv[X[hv][:, 1] > P['eyeL'][1] + .25]] = 600 if puff.get('px') else 30; keep[li > .3] = 80; keep[hv[(np.abs(X[hv][:, 0]) > .62) & (np.abs(X[hv][:, 1] - P['eyeL'][1] + .15) < .5)]] = 160; ed = np.linalg.norm(X - P['eyeL'], axis=1) < .32; ed |= np.linalg.norm(X - P['eyeR'], axis=1) < .32; keep[ed] = 90
     t2, u2, r2 = simplify(Y, tri, tuv, R1, keep, goal); print(name, 'triangles', len(tri), '->', len(t2))
     # hair: the scalp once more, pushed out
     corner = {}; vi, ui, idx = [], [], []

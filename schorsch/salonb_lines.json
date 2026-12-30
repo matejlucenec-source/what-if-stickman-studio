@@ -1,0 +1,62 @@
+{
+ "dialog": true,
+ "acted": true,
+ "judge": false,
+ "voices": {
+  "S": [
+   "Algenib"
+  ],
+  "Z": [
+   "Kore"
+  ],
+  "C": [
+   "Aoede"
+  ],
+  "L": [
+   "Puck"
+  ]
+ },
+ "names": {
+  "S": "Schorsch",
+  "Z": "Kundin",
+  "C": "Kosmetikerin",
+  "L": "Ben"
+ },
+ "style": {
+  "S": "Schorsch: Handwerker, 57, tiefe, kräftige, brummige Stimme aus dem Bauch, rau vom Leben, nuschelt ein bisschen, redet wie auf der Baustelle; todernst, nie albern, echte Gefühle: erschrickt richtig, hat richtig Mitleid",
+  "Z": "Kundin: Mitte fünfzig, resolut, selbstbewusst, lebendig, spricht wie eine echte Frau im Alltag",
+  "C": "Kosmetikerin: Anfang dreißig, gut gelaunt, flott",
+  "L": "Ben: Lehrling, siebzehn, trocken, leidgeprüft, müde"
+ },
+ "scenes": [
+  {
+   "id": "g",
+   "setting": "Die Kundin rollt mit Gurkenscheiben auf den Augen auf einer Liege die Straße hinunter und merkt es nicht. Sie spricht laut, klar und völlig gelassen, nur ein bisschen verwundert über den Wind. Schorsch steht in der Tür und schaut ihr hinterher.",
+   "lines": [
+    "g1",
+    "19",
+    "20"
+   ]
+  }
+ ],
+ "lines": [
+  {
+   "id": "g1",
+   "who": "S",
+   "how": "natürlich",
+   "say": "Schönen Tag noch."
+  },
+  {
+   "id": "19",
+   "who": "Z",
+   "how": "natürlich",
+   "say": "Huch! Hier zieht es aber."
+  },
+  {
+   "id": "20",
+   "who": "S",
+   "how": "natürlich",
+   "say": "Drei."
+  }
+ ]
+}
