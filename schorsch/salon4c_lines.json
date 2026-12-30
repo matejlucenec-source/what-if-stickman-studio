@@ -1,0 +1,60 @@
+{
+ "dialog": true,
+ "acted": true,
+ "keep": true,
+ "judge": false,
+ "voices": {
+  "S": [
+   "Zubenelgenubi"
+  ],
+  "C": [
+   "Aoede"
+  ]
+ },
+ "names": {
+  "S": "Schorsch",
+  "C": "Kosmetikerin"
+ },
+ "style": {
+  "S": "Schorsch: ein waschechter Berliner Handwerker, Mitte fünfzig, mit STARKEM, durchgehendem Berliner Dialekt (Berliner Schnauze): G wird zu J (janz, jut, jrade, Jlühbirne, jesehen), dit, wat, keene, eene, uff, druff, nich, is. Nur das Wort 'ich' spricht er als 'ich'. Alles genau so aussprechen, wie es geschrieben steht. Kein Sprecher, nicht vorgelesen: beiläufig, brummig, zügig, mit Atmern und kleinen Zögerern, leicht kratzige normale Männerstimme. Echte Gefühle: erschrickt richtig, hat richtig Mitleid, meint alles todernst. WICHTIG: vom ersten bis zum letzten Satz exakt dieselbe Stimme, dieselbe Stimmlage, dieselbe Nähe zum Mikrofon",
+  "C": "Kosmetikerin: Anfang dreißig, kommt fröhlich herein, dann entsetzt"
+ },
+ "scenes": [
+  {
+   "id": "h",
+   "setting": "Die Kosmetikerin kommt fröhlich mit neuem Wachs herein und sieht: die Liege ist zusammengebrochen. Bei \"Been ab\" erschrickt sie furchtbar.",
+   "lines": [
+    "21",
+    "22x",
+    "23",
+    "25"
+   ]
+  }
+ ],
+ "lines": [
+  {
+   "id": "21",
+   "who": "C",
+   "how": "natürlich",
+   "say": "So, das Wachs! Huch. Was ist denn hier passiert?!"
+  },
+  {
+   "id": "22x",
+   "who": "S",
+   "how": "natürlich",
+   "say": "Been ab."
+  },
+  {
+   "id": "23",
+   "who": "C",
+   "how": "natürlich",
+   "say": "Was?!"
+  },
+  {
+   "id": "25",
+   "who": "C",
+   "how": "natürlich",
+   "say": "Und wer war das?!"
+  }
+ ]
+}

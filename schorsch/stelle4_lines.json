@@ -1,0 +1,172 @@
+{
+ "dialog": true,
+ "acted": true,
+ "keep": true,
+ "judge": false,
+ "voices": {
+  "S": [
+   "Zubenelgenubi"
+  ],
+  "X": [
+   "Iapetus"
+  ]
+ },
+ "names": {
+  "S": "Schorsch",
+  "X": "Partner"
+ },
+ "style": {
+  "S": "Schorsch: ein waschechter Berliner Handwerker, Mitte fünfzig, mit STARKEM, durchgehendem Berliner Dialekt (Berliner Schnauze): G wird zu J (janz, jut, jrade, Jlühbirne, jesehen), dit, wat, keene, eene, uff, druff, nich, is. Nur das Wort 'ich' spricht er als 'ich'. Alles genau so aussprechen, wie es geschrieben steht. Kein Sprecher, nicht vorgelesen: beiläufig, brummig, zügig, mit Atmern und kleinen Zögerern, leicht kratzige normale Männerstimme. Echte Gefühle: erschrickt richtig, hat richtig Mitleid, meint alles todernst. WICHTIG: vom ersten bis zum letzten Satz exakt dieselbe Stimme, dieselbe Stimmlage, dieselbe Nähe zum Mikrofon",
+  "X": "Partner: spricht sachlich normales Hochdeutsch ohne Dialekt"
+ },
+ "scenes": [
+  {
+   "id": "alles",
+   "setting": "Schorsch hat ein Vorstellungsgespräch. Zwischendurch ruft er seine Frau an. Er klebt mit Panzertape ein Kreuz auf den Boden, stellt sich drauf und sagt stolz \"Hier.\"",
+   "lines": [
+    "i1",
+    "1",
+    "2",
+    "4",
+    "4b",
+    "4c",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11",
+    "13",
+    "15",
+    "16",
+    "17",
+    "19",
+    "20",
+    "22"
+   ]
+  }
+ ],
+ "lines": [
+  {
+   "id": "i1",
+   "who": "S",
+   "how": "natürlich",
+   "say": "Morjen. Dienstag, neun Uhr. Vorstellungsjespräch."
+  },
+  {
+   "id": "1",
+   "who": "X",
+   "how": "natürlich",
+   "say": "Warum haben Sie Ihre letzte Stelle nicht mehr?"
+  },
+  {
+   "id": "2",
+   "who": "S",
+   "how": "natürlich",
+   "say": "Die Stelle is weg."
+  },
+  {
+   "id": "4",
+   "who": "X",
+   "how": "natürlich",
+   "say": "Ach. Das waren Sie."
+  },
+  {
+   "id": "4b",
+   "who": "S",
+   "how": "natürlich",
+   "say": "Dit war der Junge."
+  },
+  {
+   "id": "4c",
+   "who": "S",
+   "how": "natürlich",
+   "say": "Ich mach keene Fehler."
+  },
+  {
+   "id": "5",
+   "who": "X",
+   "how": "natürlich",
+   "say": "Haben Sie Erfahrung mit Feuer?"
+  },
+  {
+   "id": "6",
+   "who": "S",
+   "how": "natürlich",
+   "say": "Ja."
+  },
+  {
+   "id": "7",
+   "who": "X",
+   "how": "natürlich",
+   "say": "Mit dem Löschen?"
+  },
+  {
+   "id": "8",
+   "who": "S",
+   "how": "natürlich",
+   "say": "Ach so."
+  },
+  {
+   "id": "9",
+   "who": "X",
+   "how": "natürlich",
+   "say": "Gibt es zufriedene Kunden?"
+  },
+  {
+   "id": "10",
+   "who": "S",
+   "how": "natürlich",
+   "say": "Na klar. Meine Frau."
+  },
+  {
+   "id": "11",
+   "who": "S",
+   "how": "natürlich",
+   "say": "Hilde? Hält dit noch?"
+  },
+  {
+   "id": "13",
+   "who": "X",
+   "how": "natürlich",
+   "say": "Hält. Aber Mutti hat Hunger."
+  },
+  {
+   "id": "15",
+   "who": "S",
+   "how": "natürlich",
+   "say": "Morjen."
+  },
+  {
+   "id": "16",
+   "who": "X",
+   "how": "natürlich",
+   "say": "Und wo sehen Sie sich in fünf Jahren?"
+  },
+  {
+   "id": "17",
+   "who": "S",
+   "how": "natürlich",
+   "say": "Hier."
+  },
+  {
+   "id": "19",
+   "who": "X",
+   "how": "natürlich",
+   "say": "Sie haben die Stelle."
+  },
+  {
+   "id": "20",
+   "who": "S",
+   "how": "natürlich",
+   "say": "Die hab ich schon."
+  },
+  {
+   "id": "22",
+   "who": "S",
+   "how": "natürlich",
+   "say": "Jut. Erst ma eene kleben."
+  }
+ ]
+}

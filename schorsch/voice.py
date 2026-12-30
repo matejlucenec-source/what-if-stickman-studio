@@ -58,7 +58,7 @@ ready = set()
 def dialog(sc):      # two people really talk to each other in one take; cut apart afterwards
     ls = [next(l for l in L['lines'] if l['id'] == i) for i in sc['lines']]; vo = {k: v[0] for k, v in L['voices'].items()}
     if all((l['id'], vo[l['who']]) in rep for l in ls): return
-    ws = list(dict.fromkeys(l['who'] for l in ls)); p = f"Spiele diese Szene aus einer trockenen deutschen Comedy-Serie. Kein Vorlesen: zwei echte Menschen reden spontan miteinander, normales umgangssprachliches Hochdeutsch ohne Dialekt, mit Atmern und echtem Tempo. Zwischen den Sätzen immer eine kurze Pause, niemand fällt dem anderen ins Wort.\nSituation: {sc['setting']}\n" + '\n'.join(L['style'][w] + '.' for w in ws) + '\n\n' + '\n'.join(f"{L['names'][l['who']]}: {l['say']}" for l in ls)
+    ws = list(dict.fromkeys(l['who'] for l in ls)); p = f"Spiele diese Szene aus einer trockenen deutschen Comedy-Serie. Kein Vorlesen: zwei echte Menschen reden spontan miteinander, mit Atmern und echtem Tempo. Zwischen den Sätzen immer eine kurze Pause, niemand fällt dem anderen ins Wort.\nSituation: {sc['setting']}\n" + '\n'.join(L['style'][w] + '.' for w in ws) + '\n\n' + '\n'.join(f"{L['names'][l['who']]}: {l['say']}" for l in ls)
     for k in range(4):
         w = f"/tmp/d_{sc['id']}.wav"
         try: acted(p, None, w, [(L['names'][q], vo[q]) for q in ws])

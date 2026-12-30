@@ -1,0 +1,319 @@
+{
+ "dialog": true,
+ "acted": true,
+ "keep": true,
+ "judge": false,
+ "voices": {
+  "S": [
+   "Zubenelgenubi"
+  ],
+  "X": [
+   "Kore"
+  ]
+ },
+ "names": {
+  "S": "Schorsch",
+  "X": "Partner"
+ },
+ "style": {
+  "S": "Schorsch: ein waschechter Berliner Handwerker, Mitte fünfzig, mit STARKEM, durchgehendem Berliner Dialekt (Berliner Schnauze): G wird zu J (janz, jut, jrade, Jlühbirne, jesehen), dit, wat, keene, eene, uff, druff, nich, is. Nur das Wort 'ich' spricht er als 'ich'. Alles genau so aussprechen, wie es geschrieben steht. Kein Sprecher, nicht vorgelesen: beiläufig, brummig, zügig, mit Atmern und kleinen Zögerern, leicht kratzige normale Männerstimme. Echte Gefühle: erschrickt richtig, hat richtig Mitleid, meint alles todernst. WICHTIG: vom ersten bis zum letzten Satz exakt dieselbe Stimme, dieselbe Stimmlage, dieselbe Nähe zum Mikrofon",
+  "X": "Partner: spricht sachlich normales Hochdeutsch ohne Dialekt"
+ },
+ "scenes": [
+  {
+   "id": "alles",
+   "setting": "Schorsch wechselt im Kosmetiksalon eine Glühbirne und stürzt dabei. Danach hält ihn eine Kundin mit Gurken auf den Augen für die Kosmetikerin: sie redet von ihren Beinen, er meint die kaputten Holzbeine der Liege. Er klebt Panzertape an ihr Bein, reißt es bei \"Eens\" ab, und am Tape hängt auch das Holzbein der Liege: \"Zwee\", verdutzt. Die Liege kracht zusammen: \"Drei\", staubtrocken.",
+   "lines": [
+    "i1",
+    "i2",
+    "i3",
+    "i4",
+    "i5",
+    "i6",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "6a",
+    "6b",
+    "7",
+    "8",
+    "8c",
+    "8d",
+    "8e",
+    "8a",
+    "8b",
+    "9",
+    "10",
+    "10a",
+    "12",
+    "13",
+    "14",
+    "15",
+    "17",
+    "h1",
+    "h2",
+    "18",
+    "20",
+    "21",
+    "22",
+    "23",
+    "25",
+    "26",
+    "27",
+    "28",
+    "29",
+    "30"
+   ]
+  }
+ ],
+ "lines": [
+  {
+   "id": "i1",
+   "who": "S",
+   "how": "natürlich",
+   "say": "Morjen. Montag, elf Uhr."
+  },
+  {
+   "id": "i2",
+   "who": "S",
+   "how": "natürlich",
+   "say": "Wir wechseln jrade 'ne Jlühbirne. Im Kosmetiksalon."
+  },
+  {
+   "id": "i3",
+   "who": "S",
+   "how": "natürlich",
+   "say": "Schneller, Junge!"
+  },
+  {
+   "id": "i4",
+   "who": "X",
+   "how": "natürlich",
+   "say": "Mir ist schlecht."
+  },
+  {
+   "id": "i5",
+   "who": "S",
+   "how": "natürlich",
+   "say": "Dit war der Junge."
+  },
+  {
+   "id": "i6",
+   "who": "S",
+   "how": "natürlich",
+   "say": "Ich mach keene Fehler."
+  },
+  {
+   "id": "2",
+   "who": "X",
+   "how": "natürlich",
+   "say": "So! Wir können anfangen."
+  },
+  {
+   "id": "3",
+   "who": "S",
+   "how": "natürlich",
+   "say": "Womit denn?"
+  },
+  {
+   "id": "4",
+   "who": "X",
+   "how": "natürlich",
+   "say": "Na, mit den Beinen. Die sind total verwahrlost."
+  },
+  {
+   "id": "5",
+   "who": "S",
+   "how": "natürlich",
+   "say": "Ach du Scheiße! Die sind ja völlig im Arsch!"
+  },
+  {
+   "id": "6",
+   "who": "X",
+   "how": "natürlich",
+   "say": "Wie bitte?!"
+  },
+  {
+   "id": "6a",
+   "who": "S",
+   "how": "natürlich",
+   "say": "Wie lange is'n dit schon so?"
+  },
+  {
+   "id": "6b",
+   "who": "X",
+   "how": "natürlich",
+   "say": "Seit der Hochzeit."
+  },
+  {
+   "id": "7",
+   "who": "S",
+   "how": "natürlich",
+   "say": "Dit linke is ja janz krumm."
+  },
+  {
+   "id": "8",
+   "who": "X",
+   "how": "natürlich",
+   "say": "Das kommt vom Reiten. Ich hab ein Pferd."
+  },
+  {
+   "id": "8c",
+   "who": "S",
+   "how": "natürlich",
+   "say": "Wat, 'n Pferd?! Hier druff?!"
+  },
+  {
+   "id": "8d",
+   "who": "X",
+   "how": "natürlich",
+   "say": "Dreimal die Woche."
+  },
+  {
+   "id": "8e",
+   "who": "S",
+   "how": "natürlich",
+   "say": "Na, denn is dit keen Wunder."
+  },
+  {
+   "id": "8a",
+   "who": "S",
+   "how": "natürlich",
+   "say": "Da is der Wurm drin."
+  },
+  {
+   "id": "8b",
+   "who": "X",
+   "how": "natürlich",
+   "say": "Was?!"
+  },
+  {
+   "id": "9",
+   "who": "S",
+   "how": "natürlich",
+   "say": "Soll ich dit absäjen?"
+  },
+  {
+   "id": "10",
+   "who": "X",
+   "how": "natürlich",
+   "say": "Nein! Nur abziehen!"
+  },
+  {
+   "id": "10a",
+   "who": "S",
+   "how": "natürlich",
+   "say": "Jut. Erst ma eene kleben."
+  },
+  {
+   "id": "12",
+   "who": "X",
+   "how": "natürlich",
+   "say": "Tut das weh?"
+  },
+  {
+   "id": "13",
+   "who": "S",
+   "how": "natürlich",
+   "say": "Mir nich."
+  },
+  {
+   "id": "14",
+   "who": "X",
+   "how": "natürlich",
+   "say": "Aber erst bei drei, ja?"
+  },
+  {
+   "id": "15",
+   "who": "S",
+   "how": "natürlich",
+   "say": "Eens."
+  },
+  {
+   "id": "17",
+   "who": "X",
+   "how": "natürlich",
+   "say": "Aua! Und was ist mit zwei?!"
+  },
+  {
+   "id": "h1",
+   "who": "S",
+   "how": "natürlich",
+   "say": "Sind die Haare noch vom Pferd?"
+  },
+  {
+   "id": "h2",
+   "who": "X",
+   "how": "natürlich",
+   "say": "Das sind meine!"
+  },
+  {
+   "id": "18",
+   "who": "S",
+   "how": "natürlich",
+   "say": "Zwee."
+  },
+  {
+   "id": "20",
+   "who": "S",
+   "how": "natürlich",
+   "say": "Drei."
+  },
+  {
+   "id": "21",
+   "who": "X",
+   "how": "natürlich",
+   "say": "Was ist denn hier passiert?!"
+  },
+  {
+   "id": "22",
+   "who": "S",
+   "how": "natürlich",
+   "say": "Been ab."
+  },
+  {
+   "id": "23",
+   "who": "X",
+   "how": "natürlich",
+   "say": "Was?!"
+  },
+  {
+   "id": "25",
+   "who": "X",
+   "how": "natürlich",
+   "say": "Und wer war das?!"
+  },
+  {
+   "id": "26",
+   "who": "S",
+   "how": "natürlich",
+   "say": "Na, der Junge."
+  },
+  {
+   "id": "27",
+   "who": "X",
+   "how": "natürlich",
+   "say": "Ich war draußen. Kotzen."
+  },
+  {
+   "id": "28",
+   "who": "S",
+   "how": "natürlich",
+   "say": "Ich mach keene Fehler."
+  },
+  {
+   "id": "29",
+   "who": "X",
+   "how": "natürlich",
+   "say": "Und das andere Bein?"
+  },
+  {
+   "id": "30",
+   "who": "S",
+   "how": "natürlich",
+   "say": "Jut. Erst ma eene kleben."
+  }
+ ]
+}
