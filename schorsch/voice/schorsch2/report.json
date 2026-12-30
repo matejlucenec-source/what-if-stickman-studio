@@ -1,0 +1,667 @@
+[
+ {
+  "id": "i1",
+  "voice": "Algenib",
+  "say": "Dienstag, neun Uhr. Vorstellungsgespräch.",
+  "heard": "Dienstag 9 Uhr. Vorstellungsgespräch",
+  "dur": 4.11,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.66,
+    "Dienstag"
+   ],
+   [
+    0.66,
+    1.32,
+    "9"
+   ],
+   [
+    1.32,
+    1.88,
+    "Uhr."
+   ],
+   [
+    2.66,
+    3.98,
+    "Vorstellungsgespräch"
+   ]
+  ]
+ },
+ {
+  "id": "1",
+  "voice": "Iapetus",
+  "say": "Warum haben Sie Ihre letzte Stelle nich mehr?",
+  "heard": "Warum haben sie ihre letzte Stelle nicht mehr?",
+  "dur": 2.93,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.48,
+    "Warum"
+   ],
+   [
+    0.48,
+    0.84,
+    "haben"
+   ],
+   [
+    0.84,
+    1.08,
+    "sie"
+   ],
+   [
+    1.08,
+    1.36,
+    "ihre"
+   ],
+   [
+    1.36,
+    1.74,
+    "letzte"
+   ],
+   [
+    1.74,
+    2.18,
+    "Stelle"
+   ],
+   [
+    2.18,
+    2.46,
+    "nicht"
+   ],
+   [
+    2.46,
+    2.74,
+    "mehr?"
+   ]
+  ]
+ },
+ {
+  "id": "2",
+  "voice": "Algenib",
+  "say": "Die Stelle is weg.",
+  "heard": "Die Stelle ist weg.",
+  "dur": 1.06,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.12,
+    "Die"
+   ],
+   [
+    0.12,
+    0.44,
+    "Stelle"
+   ],
+   [
+    0.44,
+    0.68,
+    "ist"
+   ],
+   [
+    0.68,
+    0.86,
+    "weg."
+   ]
+  ]
+ },
+ {
+  "id": "3",
+  "voice": "Iapetus",
+  "say": "Wie, weg?",
+  "heard": "Wie Weg",
+  "dur": 1.91,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.3,
+    "Wie"
+   ],
+   [
+    0.92,
+    1.62,
+    "Weg"
+   ]
+  ]
+ },
+ {
+  "id": "4",
+  "voice": "Iapetus",
+  "say": "Ach. Dit waren Sie.",
+  "heard": "Ach, das waren sie.",
+  "dur": 3.04,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.5,
+    "Ach,"
+   ],
+   [
+    1.68,
+    2.14,
+    "das"
+   ],
+   [
+    2.14,
+    2.46,
+    "waren"
+   ],
+   [
+    2.46,
+    2.8,
+    "sie."
+   ]
+  ]
+ },
+ {
+  "id": "4b",
+  "voice": "Algenib",
+  "say": "Dit war der Junge.",
+  "heard": "Das war der Junge.",
+  "dur": 0.79,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.22,
+    "Das"
+   ],
+   [
+    0.22,
+    0.22,
+    "war"
+   ],
+   [
+    0.22,
+    0.36,
+    "der"
+   ],
+   [
+    0.36,
+    0.7,
+    "Junge."
+   ]
+  ]
+ },
+ {
+  "id": "4c",
+  "voice": "Algenib",
+  "say": "Ick mach keene Fehler.",
+  "heard": "macht keine Fehler.",
+  "dur": 1.22,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.4,
+    "macht"
+   ],
+   [
+    0.4,
+    0.68,
+    "keine"
+   ],
+   [
+    0.68,
+    0.98,
+    "Fehler."
+   ]
+  ]
+ },
+ {
+  "id": "5",
+  "voice": "Iapetus",
+  "say": "Ham Se Erfahrung mit Feuer?",
+  "heard": "Haben Sie Erfahrung mit Feuer?",
+  "dur": 1.69,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.18,
+    "Haben"
+   ],
+   [
+    0.18,
+    0.36,
+    "Sie"
+   ],
+   [
+    0.36,
+    0.8,
+    "Erfahrung"
+   ],
+   [
+    0.8,
+    1.16,
+    "mit"
+   ],
+   [
+    1.16,
+    1.42,
+    "Feuer?"
+   ]
+  ]
+ },
+ {
+  "id": "6",
+  "voice": "Algenib",
+  "say": "Ja.",
+  "heard": "Ja.",
+  "dur": 0.41,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.22,
+    "Ja."
+   ]
+  ]
+ },
+ {
+  "id": "7",
+  "voice": "Iapetus",
+  "say": "Mit dem Löschen?",
+  "heard": "mit dem Löschen.",
+  "dur": 0.78,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.18,
+    "mit"
+   ],
+   [
+    0.18,
+    0.34,
+    "dem"
+   ],
+   [
+    0.34,
+    0.72,
+    "Löschen."
+   ]
+  ]
+ },
+ {
+  "id": "8",
+  "voice": "Algenib",
+  "say": "Ach so.",
+  "heard": "Ach so!",
+  "dur": 0.67,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.12,
+    "Ach"
+   ],
+   [
+    0.12,
+    0.38,
+    "so!"
+   ]
+  ]
+ },
+ {
+  "id": "9",
+  "voice": "Iapetus",
+  "say": "Jibt et zufriedene Kunden?",
+  "heard": "hebt der zufriedene Kunden.",
+  "dur": 1.64,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.18,
+    "hebt"
+   ],
+   [
+    0.18,
+    0.36,
+    "der"
+   ],
+   [
+    0.36,
+    1.1,
+    "zufriedene"
+   ],
+   [
+    1.1,
+    1.3,
+    "Kunden."
+   ]
+  ]
+ },
+ {
+  "id": "10",
+  "voice": "Algenib",
+  "say": "Meine Frau.",
+  "heard": "Meine Frau.",
+  "dur": 0.69,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.18,
+    "Meine"
+   ],
+   [
+    0.18,
+    0.46,
+    "Frau."
+   ]
+  ]
+ },
+ {
+  "id": "11",
+  "voice": "Algenib",
+  "say": "Hilde? Hält et noch?",
+  "heard": "Hilde? Hältet noch?",
+  "dur": 1.25,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.3,
+    "Hilde?"
+   ],
+   [
+    0.56,
+    0.94,
+    "Hältet"
+   ],
+   [
+    0.94,
+    1.12,
+    "noch?"
+   ]
+  ]
+ },
+ {
+  "id": "12",
+  "voice": "Gacrux",
+  "say": "Hält.",
+  "heard": "HALT!",
+  "dur": 0.58,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.46,
+    "HALT!"
+   ]
+  ]
+ },
+ {
+  "id": "13",
+  "voice": "Gacrux",
+  "say": "Aber Mutti hat Hunger.",
+  "heard": "Aber Mutti hat Hunger?",
+  "dur": 1.29,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.18,
+    "Aber"
+   ],
+   [
+    0.18,
+    0.62,
+    "Mutti"
+   ],
+   [
+    0.62,
+    0.76,
+    "hat"
+   ],
+   [
+    0.76,
+    0.98,
+    "Hunger?"
+   ]
+  ]
+ },
+ {
+  "id": "14",
+  "voice": "Zephyr",
+  "say": "Ick muss ma!",
+  "heard": "Ich muss ma...",
+  "dur": 1.2,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.22,
+    "Ich"
+   ],
+   [
+    0.22,
+    0.62,
+    "muss"
+   ],
+   [
+    0.62,
+    1.18,
+    "ma..."
+   ]
+  ]
+ },
+ {
+  "id": "15",
+  "voice": "Algenib",
+  "say": "Morgen.",
+  "heard": "Magen",
+  "dur": 0.71,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.4,
+    "Magen"
+   ]
+  ]
+ },
+ {
+  "id": "16",
+  "voice": "Iapetus",
+  "say": "Und wo sehen Sie sich in fünf Jahren?",
+  "heard": "Und wo sehen sie sich in fünf Jahren?",
+  "dur": 2.58,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.14,
+    "Und"
+   ],
+   [
+    0.14,
+    0.5,
+    "wo"
+   ],
+   [
+    0.5,
+    0.84,
+    "sehen"
+   ],
+   [
+    0.84,
+    1.12,
+    "sie"
+   ],
+   [
+    1.12,
+    1.36,
+    "sich"
+   ],
+   [
+    1.36,
+    1.62,
+    "in"
+   ],
+   [
+    1.62,
+    1.88,
+    "fünf"
+   ],
+   [
+    1.88,
+    2.32,
+    "Jahren?"
+   ]
+  ]
+ },
+ {
+  "id": "17",
+  "voice": "Algenib",
+  "say": "Hier.",
+  "heard": "Hier.",
+  "dur": 0.32,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.18,
+    "Hier."
+   ]
+  ]
+ },
+ {
+  "id": "18",
+  "voice": "Iapetus",
+  "say": "Stimmt.",
+  "heard": "Stimmt.",
+  "dur": 0.48,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.3,
+    "Stimmt."
+   ]
+  ]
+ },
+ {
+  "id": "19",
+  "voice": "Iapetus",
+  "say": "Sie haben die Stelle.",
+  "heard": "Sie haben die Stelle.",
+  "dur": 1.38,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.18,
+    "Sie"
+   ],
+   [
+    0.18,
+    0.56,
+    "haben"
+   ],
+   [
+    0.56,
+    0.86,
+    "die"
+   ],
+   [
+    0.86,
+    1.12,
+    "Stelle."
+   ]
+  ]
+ },
+ {
+  "id": "20",
+  "voice": "Algenib",
+  "say": "Die hab ick schon.",
+  "heard": "Die habe ich schon.",
+  "dur": 0.79,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.1,
+    "Die"
+   ],
+   [
+    0.1,
+    0.24,
+    "habe"
+   ],
+   [
+    0.24,
+    0.38,
+    "ich"
+   ],
+   [
+    0.38,
+    0.6,
+    "schon."
+   ]
+  ]
+ },
+ {
+  "id": "21",
+  "voice": "Zephyr",
+  "say": "Ick muss immer noch!",
+  "heard": "Und muss immer noch?",
+  "dur": 1.49,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.14,
+    "Und"
+   ],
+   [
+    0.14,
+    0.54,
+    "muss"
+   ],
+   [
+    0.54,
+    0.94,
+    "immer"
+   ],
+   [
+    0.94,
+    1.28,
+    "noch?"
+   ]
+  ]
+ },
+ {
+  "id": "22",
+  "voice": "Algenib",
+  "say": "Erst ma eene kleben.",
+  "heard": "Erstmal eine Kleben.",
+  "dur": 1.21,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.48,
+    "Erstmal"
+   ],
+   [
+    0.48,
+    0.66,
+    "eine"
+   ],
+   [
+    0.66,
+    1.1,
+    "Kleben."
+   ]
+  ]
+ }
+]
