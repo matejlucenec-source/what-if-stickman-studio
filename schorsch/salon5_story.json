@@ -1,0 +1,158 @@
+{
+ "voices": {
+  "S": [
+   "Zubenelgenubi"
+  ],
+  "Z": [
+   "Kore"
+  ],
+  "C": [
+   "Aoede"
+  ],
+  "L": [
+   "Puck"
+  ]
+ },
+ "lines": [
+  {
+   "id": "n1",
+   "who": "S",
+   "say": "Um eins wollt ich Feierabend machen."
+  },
+  {
+   "id": "v1",
+   "who": "S",
+   "say": "Nur 'ne Birne. Fünf Minuten."
+  },
+  {
+   "id": "v2",
+   "who": "L",
+   "say": "Dit haste jestern ooch jesagt."
+  },
+  {
+   "id": "a1",
+   "who": "S",
+   "say": "So. Fertig."
+  },
+  {
+   "id": "n2",
+   "who": "S",
+   "say": "Mein Fehler war: Ich hab mich umjedreht."
+  },
+  {
+   "id": "c1",
+   "who": "C",
+   "say": "Ach! Wo Sie schon mal da sind."
+  },
+  {
+   "id": "c2",
+   "who": "C",
+   "say": "Das Bein wackelt. Das linke."
+  },
+  {
+   "id": "c2b",
+   "who": "C",
+   "say": "Ich hol nur schnell das Wachs."
+  },
+  {
+   "id": "s1",
+   "who": "S",
+   "say": "Dit linke?"
+  },
+  {
+   "id": "z1",
+   "who": "Z",
+   "say": "Ja. Schlimm, ne?"
+  },
+  {
+   "id": "s2",
+   "who": "S",
+   "say": "Ach. Hab schon Schlimmeret jesehn."
+  },
+  {
+   "id": "z2",
+   "who": "Z",
+   "say": "Das kommt vom Reiten."
+  },
+  {
+   "id": "s3",
+   "who": "S",
+   "say": "Erst ma eene kleben."
+  },
+  {
+   "id": "z3",
+   "who": "Z",
+   "say": "Machen Sie das schon lange?"
+  },
+  {
+   "id": "s4",
+   "who": "S",
+   "say": "Dreißig Jahre."
+  },
+  {
+   "id": "z4",
+   "who": "Z",
+   "say": "Und wie lange hält das?"
+  },
+  {
+   "id": "s5",
+   "who": "S",
+   "say": "Dit? Für immer."
+  },
+  {
+   "id": "c3",
+   "who": "C",
+   "say": "Doch nicht DAS Bein!"
+  },
+  {
+   "id": "16",
+   "who": "Z",
+   "say": "Aaaah!"
+  },
+  {
+   "id": "c3b",
+   "who": "C",
+   "say": "DAS hier!"
+  },
+  {
+   "id": "s6",
+   "who": "S",
+   "say": "Ach, DIT Been."
+  },
+  {
+   "id": "s7",
+   "who": "S",
+   "say": "Na, denn mach ich dit wieder ab."
+  },
+  {
+   "id": "z5",
+   "who": "Z",
+   "say": "Was heißt denn ab?"
+  },
+  {
+   "id": "s8",
+   "who": "S",
+   "say": "Sind die vom Pferd?"
+  },
+  {
+   "id": "z6",
+   "who": "Z",
+   "say": "Ist ja ganz glatt!"
+  },
+  {
+   "id": "z7",
+   "who": "Z",
+   "say": "Wo Sie schon mal da sind."
+  },
+  {
+   "id": "b2",
+   "who": "L",
+   "say": "Fünf Minuten, wa?"
+  },
+  {
+   "id": "s9",
+   "who": "S",
+   "say": "Erst ma eene kleben."
+  }
+ ]
+}
