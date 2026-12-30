@@ -3,7 +3,7 @@ python3 schorsch/human.py <lines.json> <out>. A line: {id, say, ref: emotion, ex
 import difflib, glob, io, json, os, re, subprocess, sys, time, urllib.request
 import numpy as np, torch, torchaudio
 L = json.load(open(sys.argv[1])); out = sys.argv[2]; os.makedirs(out, exist_ok=True); torch.set_num_threads(4); W0 = '/tmp/thorsten'; os.makedirs(W0, exist_ok=True)
-if not glob.glob(W0 + '/**/*.wav', recursive=True):
+if any(not l['ref'].endswith('.mp3') for l in L['lines']) and not glob.glob(W0 + '/**/*.wav', recursive=True):
     for u in ('https://openslr.trmal.net/resources/110/thorsten-emotional_v02.tgz', 'https://www.openslr.org/resources/110/thorsten-emotional_v02.tgz', 'https://zenodo.org/record/5525023/files/thorsten-emotional_v02.tgz'):
         try: subprocess.run(f'curl -sSfL {u} | tar xz -C {W0}', shell=True, check=True); break
         except Exception as e: print('source', u, e, flush=True)
@@ -13,6 +13,7 @@ print({k: len(v) for k, v in D.items()}, flush=True)
 def ref(em):      # about ten seconds of him in this mood
     w = f'/tmp/ref_{em}.wav'
     if os.path.exists(w): return w
+    if em.endswith('.mp3'): w = f"/tmp/ref_{os.path.basename(em)[:-4]}.wav"; subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', em, '-ac', '1', '-ar', '24000', w], check=True); return w
     if em == 'hessisch':
         import pandas as pd; api = json.load(urllib.request.urlopen('https://huggingface.co/api/datasets/Thorsten-Voice/TV-44kHz-Full/tree/main/TV-2023.09-Hessisch')); p = next(q['path'] for q in api if q['path'].endswith('.parquet')); urllib.request.urlretrieve('https://huggingface.co/datasets/Thorsten-Voice/TV-44kHz-Full/resolve/main/' + p, '/tmp/h.parquet'); fs = []
         for i, a in enumerate(pd.read_parquet('/tmp/h.parquet', columns=['audio'])['audio'][40:60]): open(f'/tmp/h{i}.wav', 'wb').write(a['bytes']); fs.append(f'/tmp/h{i}.wav')
@@ -37,6 +38,7 @@ for l in L['lines']:
         except Exception as e: print(l['id'], 'take', k, type(e).__name__, str(e)[:120], flush=True); continue
         y = torchaudio.functional.resample(x, M.sr, 16000)[0].numpy(); s = ' '.join(q.text for q in W.transcribe(y, language='de')[0]).strip(); sc = difflib.SequenceMatcher(None, nz(l['say']), nz(s)).ratio() - .03 * max(0, len(y) / 16000 - .6 - .085 * len(l['say'])); torchaudio.save(f"{out}/{l['id']}_{k}.wav", x, M.sr); print(l['id'], k, round(sc, 2), round(len(y) / 16000, 1), s, flush=True)
         if best is None or sc > best[0]: best = (sc, k, s, len(y) / 16000)
+        if k >= 1 and best[0] > .95: break
     if best is None: continue
     for k in range(9):
         w = f"{out}/{l['id']}_{k}.wav"

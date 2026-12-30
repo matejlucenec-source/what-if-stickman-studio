@@ -1,0 +1,89 @@
+{
+ "takes": 4,
+ "lines": [
+  {
+   "id": "i1",
+   "say": "Moin. Dienstag, neun Uhr. Vorstellungsgespräch.",
+   "ref": "schorsch/voice/ref/S17.mp3",
+   "ex": 0.6,
+   "cfg": 0.35
+  },
+  {
+   "id": "2",
+   "say": "Die Stelle is weg.",
+   "ref": "schorsch/voice/ref/S17.mp3",
+   "ex": 0.6,
+   "cfg": 0.35
+  },
+  {
+   "id": "4b",
+   "say": "Das war der Junge.",
+   "ref": "schorsch/voice/ref/S17.mp3",
+   "ex": 0.6,
+   "cfg": 0.35
+  },
+  {
+   "id": "4c",
+   "say": "Ich mach keine Fehler.",
+   "ref": "schorsch/voice/ref/S17.mp3",
+   "ex": 0.6,
+   "cfg": 0.35
+  },
+  {
+   "id": "6",
+   "say": "Ja.",
+   "ref": "schorsch/voice/ref/S17.mp3",
+   "ex": 0.6,
+   "cfg": 0.35
+  },
+  {
+   "id": "8",
+   "say": "Ach so.",
+   "ref": "schorsch/voice/ref/S17.mp3",
+   "ex": 0.6,
+   "cfg": 0.35
+  },
+  {
+   "id": "10",
+   "say": "Joa. Meine Frau.",
+   "ref": "schorsch/voice/ref/S17.mp3",
+   "ex": 0.6,
+   "cfg": 0.35
+  },
+  {
+   "id": "11",
+   "say": "Hilde? Hält es noch?",
+   "ref": "schorsch/voice/ref/S17.mp3",
+   "ex": 0.6,
+   "cfg": 0.35
+  },
+  {
+   "id": "15",
+   "say": "Morgen.",
+   "ref": "schorsch/voice/ref/S17.mp3",
+   "ex": 0.85,
+   "cfg": 0.35
+  },
+  {
+   "id": "17",
+   "say": "Hier.",
+   "ref": "schorsch/voice/ref/S17.mp3",
+   "ex": 0.6,
+   "cfg": 0.35
+  },
+  {
+   "id": "20",
+   "say": "Die hab ich schon.",
+   "ref": "schorsch/voice/ref/S17.mp3",
+   "ex": 0.6,
+   "cfg": 0.35
+  },
+  {
+   "id": "22",
+   "say": "So. Erst mal eine kleben.",
+   "ref": "schorsch/voice/ref/S17.mp3",
+   "ex": 0.6,
+   "cfg": 0.35
+  }
+ ]
+}
