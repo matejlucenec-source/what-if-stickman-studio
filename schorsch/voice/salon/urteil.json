@@ -1,0 +1,14 @@
+{
+ "S Algenib": {
+  "model": "gemini-3-flash-preview",
+  "urteil": "{\n  \"dialekt\": \"Sächsisch (Dresdner/Olaf Schubert Stil)\",\n  \"saechsisch_0_10\": 9,\n  \"phlegmatisch_0_10\": 8,\n  \"natuerlich_0_10\": 7,\n  \"klingt_vorgelesen\": false,\n  \"alter_geschaetzt\": 55,\n  \"fehler\": \"Es ist eher eine Bühnenkunst-Version vom Sächsischen, bissel zu sehr auf die Nasalität gedrückt. Im echten Alltag quatscht man ne ganz so extrem wie der Olaf.\",\n  \"schwache_saetze\": [\n    \"Eins.\",\n    \"Zwei.\",\n    \"Drei.\",\n    \"Montag, elf Uhr.\"\n  ]\n}"
+ },
+ "Z Kore": {
+  "model": "gemini-3-flash-preview",
+  "urteil": "{\n  \"dialekt\": \"Obersächsisch (Dresdner/Leipziger Mischung, Comedy-Variante)\",\n  \"saechsisch_0_10\": 7,\n  \"phlegmatisch_0_10\": 8,\n  \"natuerlich_0_10\": 5,\n  \"klingt_vorgelesen\": false,\n  \"alter_geschaetzt\": 55,\n  \"fehler\": \"De Vokale sind fer de Bühne viel zu sauber ausgebieselt. Ein echtr Sachse würde 'Beene' statt 'Beinen' sagn und das 'Woche' eher wie 'Wuchche' kauen. Die Konsonanten-Erweichung (B, D, G statt P, T, K) ist zwar da, wirkt aber oft künstlich drübergestülpt, statt aus der Kehle zu kommen.\",\n  \"schwache_saetze\": [\n    \"So! Wir können anfangen.\",\n    \"Wie bitte?!\",\n    \"Was?!\",\n    \"Dreimal die Woche.\",\n    \"Und das andere Bein?\"\n  ]\n}"
+ },
+ "L Puck": {
+  "model": "gemini-3-flash-preview",
+  "urteil": "{\n  \"dialekt\": \"Hochdeutsch mit leichtem Einschlag von Kiezdeutsch/Schwäbisch (Antoine Burtz)\",\n  \"saechsisch_0_10\": 0,\n  \"phlegmatisch_0_10\": 9,\n  \"natuerlich_0_10\": 4,\n  \"klingt_vorgelesen\": false,\n  \"alter_geschaetzt\": 30,\n  \"fehler\": \"Des is gor keen Sächsisch. Da fehlt de Gemütlichkeit und de weechen Konsonanden. Das is eher so'n West-Gequatsche, völlig ohne Dialekt-Farbe aus unrer Region.\",\n  \"schwache_saetze\": [\n    \"Mir ist schlecht.\",\n    \"Ich war draußen. Kotzen.\"\n  ]\n}"
+ }
+}
