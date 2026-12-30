@@ -628,5 +628,80 @@
     "Kleben."
    ]
   ]
+ },
+ {
+  "id": "14",
+  "voice": "Zephyr",
+  "say": "Ich muss mal!",
+  "heard": "Ich muss mal!",
+  "dur": 1.72,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.46,
+    "Ich"
+   ],
+   [
+    0.46,
+    0.76,
+    "muss"
+   ],
+   [
+    0.76,
+    1.34,
+    "mal!"
+   ]
+  ]
+ },
+ {
+  "id": "h1",
+  "voice": "Gacrux",
+  "say": "Gleich, Mutti.",
+  "heard": "gleich Mutti.",
+  "dur": 1.53,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.5,
+    "gleich"
+   ],
+   [
+    0.5,
+    1.24,
+    "Mutti."
+   ]
+  ]
+ },
+ {
+  "id": "21",
+  "voice": "Zephyr",
+  "say": "Ich muss immer noch!",
+  "heard": "Ich muss immer noch.",
+  "dur": 1.22,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.12,
+    "Ich"
+   ],
+   [
+    0.12,
+    0.32,
+    "muss"
+   ],
+   [
+    0.32,
+    0.7,
+    "immer"
+   ],
+   [
+    0.7,
+    1.02,
+    "noch."
+   ]
+  ]
  }
 ]
