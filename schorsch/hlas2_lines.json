@@ -1,0 +1,27 @@
+{
+ "acted": true,
+ "judge": false,
+ "voices": {
+  "S": [
+   "Zubenelgenubi",
+   "Sadaltager",
+   "Achird",
+   "Umbriel",
+   "Rasalgethi",
+   "Alnilam",
+   "Schedar",
+   "Puck"
+  ]
+ },
+ "style": {
+  "S": "Das ist kein Sprecher, sondern ein echter norddeutscher Handwerker, Mitte fünfzig, heimlich mit dem Handy auf der Baustelle aufgenommen. Normale mittlere Stimmlage, NICHT tief, NICHT sonor, keine Radiostimme. Er redet zügig, beiläufig, leicht genervt, etwas kratzig, verschluckt Endungen, die Stimme geht lebendig rauf und runter. Er meint alles völlig ernst. Normales umgangssprachliches Hochdeutsch"
+ },
+ "lines": [
+  {
+   "id": "p",
+   "who": "S",
+   "how": "als spontane kleine Szene mit echten Gefühlen: erst verdutzt, dann richtig erschrocken, dann ungläubig, dann neugierig, zuletzt würdevoll",
+   "say": "Womit denn? ... Ach du Scheiße! Die sind ja völlig im Arsch! ... Wie, vom Pferd? Hier drauf?! ... Na, kein Wunder. ... Sind die Haare noch vom Pferd? ... Nee, das war der Junge. Ich mach keine Fehler. ... So. Erst mal eine kleben."
+  }
+ ]
+}
