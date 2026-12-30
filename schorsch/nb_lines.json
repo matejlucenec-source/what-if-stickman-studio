@@ -1,0 +1,103 @@
+{
+ "takes": 4,
+ "lines": [
+  {
+   "id": "10a",
+   "say": "So. Erst mal eine kleben.",
+   "ref": "schorsch/voice/ref/S17N.mp3",
+   "ex": 0.6,
+   "cfg": 0.45
+  },
+  {
+   "id": "13",
+   "say": "Mir nich.",
+   "ref": "schorsch/voice/ref/S17N.mp3",
+   "ex": 0.6,
+   "cfg": 0.45
+  },
+  {
+   "id": "15",
+   "say": "Eins.",
+   "ref": "schorsch/voice/ref/S17N.mp3",
+   "ex": 0.85,
+   "cfg": 0.45
+  },
+  {
+   "id": "h1",
+   "say": "Sind die Haare noch vom Pferd?",
+   "ref": "schorsch/voice/ref/S17N.mp3",
+   "ex": 0.85,
+   "cfg": 0.45
+  },
+  {
+   "id": "18",
+   "say": "Zwei.",
+   "ref": "schorsch/voice/ref/S17N.mp3",
+   "ex": 0.85,
+   "cfg": 0.45
+  },
+  {
+   "id": "20",
+   "say": "Drei.",
+   "ref": "schorsch/voice/ref/S17N.mp3",
+   "ex": 0.6,
+   "cfg": 0.45
+  },
+  {
+   "id": "22",
+   "say": "Fertig.",
+   "ref": "schorsch/voice/ref/S17N.mp3",
+   "ex": 0.6,
+   "cfg": 0.45
+  },
+  {
+   "id": "24",
+   "say": "Auch fertig.",
+   "ref": "schorsch/voice/ref/S17N.mp3",
+   "ex": 0.6,
+   "cfg": 0.45
+  },
+  {
+   "id": "26",
+   "say": "Na, der Junge.",
+   "ref": "schorsch/voice/ref/S17N.mp3",
+   "ex": 0.6,
+   "cfg": 0.45
+  },
+  {
+   "id": "28",
+   "say": "Ich mach keine Fehler.",
+   "ref": "schorsch/voice/ref/S17N.mp3",
+   "ex": 0.6,
+   "cfg": 0.45
+  },
+  {
+   "id": "30",
+   "say": "Joa. Erst mal eine kleben.",
+   "ref": "schorsch/voice/ref/S17N.mp3",
+   "ex": 0.6,
+   "cfg": 0.45
+  },
+  {
+   "id": "g1",
+   "say": "Schönen Tach noch!",
+   "ref": "schorsch/voice/ref/S17N.mp3",
+   "ex": 0.6,
+   "cfg": 0.45
+  },
+  {
+   "id": "8",
+   "say": "Das kommt vom Reiten. Ich hab ein Pferd.",
+   "ref": "schorsch/voice/ref/Z.mp3",
+   "ex": 0.6,
+   "cfg": 0.35
+  },
+  {
+   "id": "h2",
+   "say": "Das sind meine!",
+   "ref": "schorsch/voice/ref/Z.mp3",
+   "ex": 0.85,
+   "cfg": 0.35
+  }
+ ]
+}

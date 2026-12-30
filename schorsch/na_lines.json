@@ -1,0 +1,61 @@
+{
+ "takes": 4,
+ "lines": [
+  {
+   "id": "3",
+   "say": "Womit denn?",
+   "ref": "schorsch/voice/ref/S17N.mp3",
+   "ex": 0.6,
+   "cfg": 0.45
+  },
+  {
+   "id": "5",
+   "say": "Ach du Scheiße! Die sind ja völlig im Arsch!",
+   "ref": "schorsch/voice/ref/S17N.mp3",
+   "ex": 0.85,
+   "cfg": 0.45
+  },
+  {
+   "id": "6a",
+   "say": "Wie lange ist denn das schon so?",
+   "ref": "schorsch/voice/ref/S17N.mp3",
+   "ex": 0.85,
+   "cfg": 0.45
+  },
+  {
+   "id": "7",
+   "say": "Das linke is ja ganz krumm.",
+   "ref": "schorsch/voice/ref/S17N.mp3",
+   "ex": 0.6,
+   "cfg": 0.45
+  },
+  {
+   "id": "8c",
+   "say": "Ein Pferd?! Hier drauf?!",
+   "ref": "schorsch/voice/ref/S17N.mp3",
+   "ex": 0.85,
+   "cfg": 0.45
+  },
+  {
+   "id": "8e",
+   "say": "Tja. Kein Wunder, ne.",
+   "ref": "schorsch/voice/ref/S17N.mp3",
+   "ex": 0.6,
+   "cfg": 0.45
+  },
+  {
+   "id": "8a",
+   "say": "Da is der Wurm drin.",
+   "ref": "schorsch/voice/ref/S17N.mp3",
+   "ex": 0.6,
+   "cfg": 0.45
+  },
+  {
+   "id": "9",
+   "say": "Soll ich es absägen?",
+   "ref": "schorsch/voice/ref/S17N.mp3",
+   "ex": 0.6,
+   "cfg": 0.45
+  }
+ ]
+}
