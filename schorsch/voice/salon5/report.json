@@ -1,0 +1,787 @@
+[
+ {
+  "id": "n1",
+  "voice": "Zubenelgenubi",
+  "say": "Um eins wollt ich Feierabend machen.",
+  "heard": "Um eins wollte ich Feierabend machen.",
+  "dur": 1.65,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.12,
+    "Um"
+   ],
+   [
+    0.12,
+    0.36,
+    "eins"
+   ],
+   [
+    0.36,
+    0.58,
+    "wollte"
+   ],
+   [
+    0.58,
+    0.76,
+    "ich"
+   ],
+   [
+    0.76,
+    1.26,
+    "Feierabend"
+   ],
+   [
+    1.26,
+    1.48,
+    "machen."
+   ]
+  ]
+ },
+ {
+  "id": "v1",
+  "voice": "Zubenelgenubi",
+  "say": "Nur 'ne Birne. Fünf Minuten.",
+  "heard": "Nur ne Birne, fünf Minuten.",
+  "dur": 1.84,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.16,
+    "Nur"
+   ],
+   [
+    0.16,
+    0.28,
+    "ne"
+   ],
+   [
+    0.28,
+    0.72,
+    "Birne,"
+   ],
+   [
+    1.02,
+    1.22,
+    "fünf"
+   ],
+   [
+    1.22,
+    1.52,
+    "Minuten."
+   ]
+  ]
+ },
+ {
+  "id": "v2",
+  "voice": "Kore",
+  "say": "Das hast du gestern auch gesagt.",
+  "heard": "Das hast du gestern auch gesagt.",
+  "dur": 1.4,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.14,
+    "Das"
+   ],
+   [
+    0.14,
+    0.28,
+    "hast"
+   ],
+   [
+    0.28,
+    0.42,
+    "du"
+   ],
+   [
+    0.42,
+    0.78,
+    "gestern"
+   ],
+   [
+    0.78,
+    0.92,
+    "auch"
+   ],
+   [
+    0.92,
+    1.2,
+    "gesagt."
+   ]
+  ]
+ },
+ {
+  "id": "a1",
+  "voice": "Zubenelgenubi",
+  "say": "So. Fertig.",
+  "heard": "So, fertig!",
+  "dur": 1.01,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.18,
+    "So,"
+   ],
+   [
+    0.5,
+    0.68,
+    "fertig!"
+   ]
+  ]
+ },
+ {
+  "id": "n2",
+  "voice": "Zubenelgenubi",
+  "say": "Mein Fehler war: Ich hab mich umjedreht.",
+  "heard": "Mein Fehler war, ich hab mich umgedreht.",
+  "dur": 2.29,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.16,
+    "Mein"
+   ],
+   [
+    0.16,
+    0.44,
+    "Fehler"
+   ],
+   [
+    0.44,
+    0.76,
+    "war,"
+   ],
+   [
+    1.28,
+    1.38,
+    "ich"
+   ],
+   [
+    1.38,
+    1.5,
+    "hab"
+   ],
+   [
+    1.5,
+    1.64,
+    "mich"
+   ],
+   [
+    1.64,
+    2.18,
+    "umgedreht."
+   ]
+  ]
+ },
+ {
+  "id": "c2",
+  "voice": "Kore",
+  "say": "Wo Sie schon mal da sind. Das Bein wackelt. Das linke.",
+  "heard": "wo sie schon mal da sind, das Bein wackelt, das Linke.",
+  "dur": 3.17,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.1,
+    "wo"
+   ],
+   [
+    0.1,
+    0.26,
+    "sie"
+   ],
+   [
+    0.26,
+    0.42,
+    "schon"
+   ],
+   [
+    0.42,
+    0.58,
+    "mal"
+   ],
+   [
+    0.58,
+    0.78,
+    "da"
+   ],
+   [
+    0.78,
+    1.08,
+    "sind,"
+   ],
+   [
+    1.58,
+    1.66,
+    "das"
+   ],
+   [
+    1.66,
+    1.94,
+    "Bein"
+   ],
+   [
+    1.94,
+    2.3,
+    "wackelt,"
+   ],
+   [
+    2.7,
+    2.78,
+    "das"
+   ],
+   [
+    2.78,
+    3.1,
+    "Linke."
+   ]
+  ]
+ },
+ {
+  "id": "s1",
+  "voice": "Zubenelgenubi",
+  "say": "Dit linke?",
+  "heard": "der Linke.",
+  "dur": 0.6,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.1,
+    "der"
+   ],
+   [
+    0.1,
+    0.42,
+    "Linke."
+   ]
+  ]
+ },
+ {
+  "id": "z1",
+  "voice": "Kore",
+  "say": "Ja. Schlimm, ne?",
+  "heard": "Ja, schlimm, ne?",
+  "dur": 1.3,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.16,
+    "Ja,"
+   ],
+   [
+    0.7,
+    1.0,
+    "schlimm,"
+   ],
+   [
+    1.16,
+    1.26,
+    "ne?"
+   ]
+  ]
+ },
+ {
+  "id": "s2",
+  "voice": "Zubenelgenubi",
+  "say": "Ach. Hab schon Schlimmeret jesehn.",
+  "heard": "Ach, hab schon schlimmeret gesehen.",
+  "dur": 2.1,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.36,
+    "Ach,"
+   ],
+   [
+    0.88,
+    1.02,
+    "hab"
+   ],
+   [
+    1.02,
+    1.18,
+    "schon"
+   ],
+   [
+    1.18,
+    1.64,
+    "schlimmeret"
+   ],
+   [
+    1.64,
+    1.92,
+    "gesehen."
+   ]
+  ]
+ },
+ {
+  "id": "z2",
+  "voice": "Kore",
+  "say": "Das kommt vom Reiten.",
+  "heard": "Das kommt vom Reiten.",
+  "dur": 0.95,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.1,
+    "Das"
+   ],
+   [
+    0.1,
+    0.26,
+    "kommt"
+   ],
+   [
+    0.26,
+    0.48,
+    "vom"
+   ],
+   [
+    0.48,
+    0.84,
+    "Reiten."
+   ]
+  ]
+ },
+ {
+  "id": "s3",
+  "voice": "Zubenelgenubi",
+  "say": "Erst ma eene kleben.",
+  "heard": "Erstmal Ihnen kleben.",
+  "dur": 1.1,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.38,
+    "Erstmal"
+   ],
+   [
+    0.38,
+    0.52,
+    "Ihnen"
+   ],
+   [
+    0.52,
+    0.9,
+    "kleben."
+   ]
+  ]
+ },
+ {
+  "id": "z3",
+  "voice": "Kore",
+  "say": "Machen Sie das schon lange?",
+  "heard": "Machen Sie das schon lange?",
+  "dur": 1.08,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.22,
+    "Machen"
+   ],
+   [
+    0.22,
+    0.36,
+    "Sie"
+   ],
+   [
+    0.36,
+    0.52,
+    "das"
+   ],
+   [
+    0.52,
+    0.66,
+    "schon"
+   ],
+   [
+    0.66,
+    0.88,
+    "lange?"
+   ]
+  ]
+ },
+ {
+  "id": "s4",
+  "voice": "Zubenelgenubi",
+  "say": "Dreißig Jahre.",
+  "heard": "30 Jahre.",
+  "dur": 0.71,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.28,
+    "30"
+   ],
+   [
+    0.28,
+    0.52,
+    "Jahre."
+   ]
+  ]
+ },
+ {
+  "id": "z4",
+  "voice": "Kore",
+  "say": "Und wie lange hält das?",
+  "heard": "Und wie lange hält das?",
+  "dur": 0.97,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.1,
+    "Und"
+   ],
+   [
+    0.1,
+    0.22,
+    "wie"
+   ],
+   [
+    0.22,
+    0.42,
+    "lange"
+   ],
+   [
+    0.42,
+    0.64,
+    "hält"
+   ],
+   [
+    0.64,
+    0.8,
+    "das?"
+   ]
+  ]
+ },
+ {
+  "id": "s5",
+  "voice": "Zubenelgenubi",
+  "say": "Dit? Für immer.",
+  "heard": "steht für immer.",
+  "dur": 1.22,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.2,
+    "steht"
+   ],
+   [
+    0.2,
+    0.82,
+    "für"
+   ],
+   [
+    0.82,
+    1.04,
+    "immer."
+   ]
+  ]
+ },
+ {
+  "id": "c3",
+  "voice": "Kore",
+  "say": "Doch nicht DAS Bein!",
+  "heard": "doch nicht das Bein.",
+  "dur": 0.95,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.1,
+    "doch"
+   ],
+   [
+    0.1,
+    0.28,
+    "nicht"
+   ],
+   [
+    0.28,
+    0.52,
+    "das"
+   ],
+   [
+    0.52,
+    0.92,
+    "Bein."
+   ]
+  ]
+ },
+ {
+  "id": "s6",
+  "voice": "Zubenelgenubi",
+  "say": "Ach, DIT Been.",
+  "heard": "Ach, dit...",
+  "dur": 0.95,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.5,
+    "Ach,"
+   ],
+   [
+    0.58,
+    0.92,
+    "dit..."
+   ]
+  ]
+ },
+ {
+  "id": "s7",
+  "voice": "Zubenelgenubi",
+  "say": "Na, denn mach ich dit wieder ab.",
+  "heard": "Bienen. Na denn mache ich dir das wieder ab.",
+  "dur": 2.11,
+  "route": "gemini block",
+  "words": [
+   [
+    0.4,
+    0.68,
+    "Bienen."
+   ],
+   [
+    0.76,
+    0.98,
+    "Na"
+   ],
+   [
+    0.98,
+    1.12,
+    "denn"
+   ],
+   [
+    1.12,
+    1.3,
+    "mache"
+   ],
+   [
+    1.3,
+    1.46,
+    "ich"
+   ],
+   [
+    1.46,
+    1.56,
+    "dir"
+   ],
+   [
+    1.56,
+    1.62,
+    "das"
+   ],
+   [
+    1.62,
+    1.76,
+    "wieder"
+   ],
+   [
+    1.76,
+    2.0,
+    "ab."
+   ]
+  ]
+ },
+ {
+  "id": "z5",
+  "voice": "Kore",
+  "say": "Was heißt denn ab?",
+  "heard": "Was heißt denn ab?",
+  "dur": 0.89,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.16,
+    "Was"
+   ],
+   [
+    0.16,
+    0.32,
+    "heißt"
+   ],
+   [
+    0.32,
+    0.58,
+    "denn"
+   ],
+   [
+    0.58,
+    0.78,
+    "ab?"
+   ]
+  ]
+ },
+ {
+  "id": "s8",
+  "voice": "Zubenelgenubi",
+  "say": "Sind die vom Pferd?",
+  "heard": "Sind die vom Pferd?",
+  "dur": 0.82,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.14,
+    "Sind"
+   ],
+   [
+    0.14,
+    0.26,
+    "die"
+   ],
+   [
+    0.26,
+    0.4,
+    "vom"
+   ],
+   [
+    0.4,
+    0.8,
+    "Pferd?"
+   ]
+  ]
+ },
+ {
+  "id": "z6",
+  "voice": "Kore",
+  "say": "Ist ja ganz glatt!",
+  "heard": "ist ja ganz klar.",
+  "dur": 0.87,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.12,
+    "ist"
+   ],
+   [
+    0.12,
+    0.24,
+    "ja"
+   ],
+   [
+    0.24,
+    0.4,
+    "ganz"
+   ],
+   [
+    0.4,
+    0.68,
+    "klar."
+   ]
+  ]
+ },
+ {
+  "id": "z7",
+  "voice": "Kore",
+  "say": "Wo Sie schon mal da sind.",
+  "heard": "wo sie schon mal da sind.",
+  "dur": 1.17,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.1,
+    "wo"
+   ],
+   [
+    0.1,
+    0.22,
+    "sie"
+   ],
+   [
+    0.22,
+    0.42,
+    "schon"
+   ],
+   [
+    0.42,
+    0.6,
+    "mal"
+   ],
+   [
+    0.6,
+    0.78,
+    "da"
+   ],
+   [
+    0.78,
+    1.0,
+    "sind."
+   ]
+  ]
+ },
+ {
+  "id": "b2",
+  "voice": "Kore",
+  "say": "Fünf Minuten, ja?",
+  "heard": "Fünf Minuten, ja?",
+  "dur": 0.91,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.22,
+    "Fünf"
+   ],
+   [
+    0.22,
+    0.52,
+    "Minuten,"
+   ],
+   [
+    0.76,
+    0.82,
+    "ja?"
+   ]
+  ]
+ },
+ {
+  "id": "s9",
+  "voice": "Zubenelgenubi",
+  "say": "Erst ma eene kleben.",
+  "heard": "erstmal in den Kleben.",
+  "dur": 1.01,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.32,
+    "erstmal"
+   ],
+   [
+    0.32,
+    0.5,
+    "in"
+   ],
+   [
+    0.5,
+    0.54,
+    "den"
+   ],
+   [
+    0.54,
+    0.88,
+    "Kleben."
+   ]
+  ]
+ }
+]
