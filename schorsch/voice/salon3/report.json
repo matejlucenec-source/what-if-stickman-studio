@@ -1,0 +1,182 @@
+[
+ {
+  "id": "i1",
+  "voice": "Zubenelgenubi",
+  "say": "Moin. Montag, elf Uhr.",
+  "heard": "Moin, Montag, elf Uhr.",
+  "dur": 2.67,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.36,
+    "Moin,"
+   ],
+   [
+    0.96,
+    1.74,
+    "Montag,"
+   ],
+   [
+    1.98,
+    2.24,
+    "elf"
+   ],
+   [
+    2.24,
+    2.5,
+    "Uhr."
+   ]
+  ]
+ },
+ {
+  "id": "i2",
+  "voice": "Zubenelgenubi",
+  "say": "Wir wechseln grad 'ne Glühbirne. Im Kosmetiksalon.",
+  "heard": "Wir wechseln grad eine Glühbirne im Kosmetiksalon.",
+  "dur": 3.4,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.16,
+    "Wir"
+   ],
+   [
+    0.16,
+    0.76,
+    "wechseln"
+   ],
+   [
+    0.76,
+    0.94,
+    "grad"
+   ],
+   [
+    0.94,
+    1.18,
+    "eine"
+   ],
+   [
+    1.18,
+    1.78,
+    "Glühbirne"
+   ],
+   [
+    1.78,
+    2.5,
+    "im"
+   ],
+   [
+    2.5,
+    3.34,
+    "Kosmetiksalon."
+   ]
+  ]
+ },
+ {
+  "id": "i3",
+  "voice": "Zubenelgenubi",
+  "say": "Schneller, Junge!",
+  "heard": "Schneller Junge!",
+  "dur": 0.75,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.36,
+    "Schneller"
+   ],
+   [
+    0.36,
+    0.68,
+    "Junge!"
+   ]
+  ]
+ },
+ {
+  "id": "i4",
+  "voice": "Puck",
+  "say": "Mir ist schlecht.",
+  "heard": "Mir ist schlecht.",
+  "dur": 0.86,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.14,
+    "Mir"
+   ],
+   [
+    0.14,
+    0.26,
+    "ist"
+   ],
+   [
+    0.26,
+    0.54,
+    "schlecht."
+   ]
+  ]
+ },
+ {
+  "id": "i5",
+  "voice": "Zubenelgenubi",
+  "say": "Das war der Junge.",
+  "heard": "Das war der Junge.",
+  "dur": 0.99,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.12,
+    "Das"
+   ],
+   [
+    0.12,
+    0.42,
+    "war"
+   ],
+   [
+    0.42,
+    0.56,
+    "der"
+   ],
+   [
+    0.56,
+    0.9,
+    "Junge."
+   ]
+  ]
+ },
+ {
+  "id": "i6",
+  "voice": "Zubenelgenubi",
+  "say": "Ich mach keine Fehler.",
+  "heard": "Ich mach keine Fehler.",
+  "dur": 1.34,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.22,
+    "Ich"
+   ],
+   [
+    0.22,
+    0.58,
+    "mach"
+   ],
+   [
+    0.58,
+    0.84,
+    "keine"
+   ],
+   [
+    0.84,
+    1.12,
+    "Fehler."
+   ]
+  ]
+ }
+]
