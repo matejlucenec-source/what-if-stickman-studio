@@ -193,3 +193,18 @@ def p_mutti(r, p, n, c, li, P):
 build('mutti', [('macrodetails/caucasian-female-old', 1.15), ('macrodetails/universal-female-old-averagemuscle-minweight', 1)],
  [('nose/nose-hump-incr', .8), ('nose/nose-point-down', .7), ('nose/nose-scale-vert-incr', .5), ('chin/chin-prominent-incr', .8), ('cheek/l-cheek-volume-decr', 1), ('cheek/r-cheek-volume-decr', 1), ('head/head-age-incr', 1), ('mouth/mouth-angles-down', .9), ('eyes/l-eye-bag-incr', .8), ('eyes/r-eye-bag-incr', .8), ('neck/neck-scale-horiz-decr', .5)],
  p_mutti, dict(torso=.16, arm=.2, foot=.1, skirt=.16, hem=.1, fold=.12, collar=.1, hair=h_mutti, hairh=.16, px=9), 3950, .086, 'old_caucasian_female')
+# ---- the postman who stuck to the wall: tired face, dark blue jacket, yellow shirt
+def p_post(r, p, n, c, li, P):
+    x, y, z = p.T
+    if r in ('head', 'hand'):
+        col = skin(p, n, c, li, P, hexc('#c9a48c'), .5, 1.6, seed=27)
+        if r == 'hand': return grime(col, p, .5, 5)
+        yb = P['eyeL'][1]; mo = P['mouth']; no = P['nose']; b = np.maximum((1 - sm(no[1] - .2, no[1] - .1, y)) * sm(.02, .1, np.hypot(x / 2.2, y - mo[1]) - .02), sm(.42, .56, np.abs(x)) * (1 - sm(yb - .1, yb + .1, y))) * sm(no[2] - 1.2, no[2] - .95, z) * sm(-.95, -.7, y - mo[1]); return hairmix(brows(col, p, P, np.array([.3, .29, .28]), .2, .055), p, P, np.clip(np.maximum(h_wendt(p, P), b), 0, 1), np.array([.24, .22, .21]), np.array([.68, .66, .62]))
+    J = P['J']; neck = J['neck01____head'][1]; su = hexc('#26365e')
+    if r == 'torso':
+        col = cloth(p, n, c, su, 61); w = .06 + np.clip((y - (neck - 2.7)) / 2.7, 0, 1) * .52; o = (z > 0) & (np.abs(x) < w) & (y > neck - 2.7); col[o] = cloth(p[o], n[o], c[o], hexc('#d9a928'), 63); t = o & (np.abs(x) < .1 + .06 * np.clip((neck - y) / 2.5, 0, 1)); col[t] = cloth(p[t], n[t], c[t], hexc('#d9a928'), 65); la = (z > 0) & (np.abs(np.abs(x) - w - .1) < .11) & (y > neck - 2.7); col[la] *= .78; e = (z > 0) & (np.abs(np.abs(x) - w - .21) < .02) & (y > neck - 2.3); col[e] *= .5; low = y < J['pelvis.L____head'][1] - .2; col[low] = cloth(p[low], n[low], c[low], su * .9, 67); d = sm(.45, .7, fbm(p, 2.4, 71)) * .16; return col * (1 - d[:, None]) + d[:, None] * np.array([.56, .53, .48])
+    if r in ('arm', 'leg'): col = cloth(p, n, c, su * (1 if r == 'arm' else .9), 61); d = sm(.45, .7, fbm(p, 2.4, 73)) * .16; return col * (1 - d[:, None]) + d[:, None] * np.array([.56, .53, .48])
+    return cloth(p, n, c, hexc('#1d1b1a'), 69)
+build('post', [('macrodetails/caucasian-male-old', .75), ('macrodetails/caucasian-male-young', .25), ('macrodetails/universal-male-old-averagemuscle-averageweight', 1)],
+ [('head/head-square', .4), ('nose/nose-scale-vert-incr', .4), ('nose/nose-hump-incr', .9), ('chin/chin-width-decr', .4), ('nose/nose-volume-incr', .3), ('eyes/l-eye-bag-incr', 1), ('eyes/r-eye-bag-incr', 1), ('head/head-fat-decr', .4), ('mouth/mouth-angles-down', .5)],
+ p_post, dict(torso=.16, arm=.16, leg=.16, foot=.12, fold=.14, collar=.1, hair=h_wendt, hairh=.03, px=9), 3950, .102, 'old_caucasian_male')

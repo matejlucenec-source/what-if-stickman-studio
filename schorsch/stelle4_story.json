@@ -1,0 +1,143 @@
+{
+ "voices": {
+  "S": [
+   "Zubenelgenubi"
+  ],
+  "K": [
+   "Iapetus"
+  ],
+  "M": [
+   "Zephyr"
+  ],
+  "P": [
+   "Puck"
+  ]
+ },
+ "lines": [
+  {
+   "id": "i1",
+   "who": "S",
+   "say": "Morjen. Dienstag, neun Uhr. Vorstellungsjespräch."
+  },
+  {
+   "id": "1",
+   "who": "K",
+   "say": "Warum haben Sie Ihre letzte Stelle nicht mehr?"
+  },
+  {
+   "id": "2",
+   "who": "S",
+   "say": "Die Stelle is weg."
+  },
+  {
+   "id": "4",
+   "who": "K",
+   "say": "Ach. Das waren Sie."
+  },
+  {
+   "id": "4b",
+   "who": "S",
+   "say": "Dit war der Junge."
+  },
+  {
+   "id": "4c",
+   "who": "S",
+   "say": "Ich mach keene Fehler."
+  },
+  {
+   "id": "5",
+   "who": "K",
+   "say": "Haben Sie Erfahrung mit Feuer?"
+  },
+  {
+   "id": "6",
+   "who": "S",
+   "say": "Ja."
+  },
+  {
+   "id": "7",
+   "who": "K",
+   "say": "Mit dem Löschen?"
+  },
+  {
+   "id": "8",
+   "who": "S",
+   "say": "Ach so."
+  },
+  {
+   "id": "9",
+   "who": "K",
+   "say": "Gibt es zufriedene Kunden?"
+  },
+  {
+   "id": "10",
+   "who": "S",
+   "say": "Na klar. Frau Krause."
+  },
+  {
+   "id": "11",
+   "who": "S",
+   "say": "Frau Krause? Hält dit noch?"
+  },
+  {
+   "id": "15",
+   "who": "S",
+   "say": "Morjen."
+  },
+  {
+   "id": "16",
+   "who": "K",
+   "say": "Und wo sehen Sie sich in fünf Jahren?"
+  },
+  {
+   "id": "17",
+   "who": "S",
+   "say": "Hier."
+  },
+  {
+   "id": "19",
+   "who": "K",
+   "say": "Sie haben die Stelle."
+  },
+  {
+   "id": "20",
+   "who": "S",
+   "say": "Die hab ich schon."
+  },
+  {
+   "id": "22",
+   "who": "S",
+   "say": "Jut. Erst ma eene kleben."
+  },
+  {
+   "id": "3",
+   "who": "K",
+   "say": "Wie, weg?"
+  },
+  {
+   "id": "18",
+   "who": "K",
+   "say": "Stimmt."
+  },
+  {
+   "id": "12",
+   "who": "M",
+   "say": "Hält!"
+  },
+  {
+   "id": "13",
+   "who": "M",
+   "say": "Aber der Postbote will nach Hause."
+  },
+  {
+   "id": "14",
+   "who": "P",
+   "say": "Ich hab noch Pakete."
+  },
+  {
+   "id": "21",
+   "who": "P",
+   "say": "Ich hab IMMER NOCH Pakete!"
+  }
+ ]
+}
