@@ -2,8 +2,9 @@
 """Schorsch, episode 'stelle' (Vorstellungsgespraech): shots cut on the voices. python3 schorsch/make7.py [voice dir] -> schorsch/stelle.json. *word* = coloured caption word"""
 import json, os, subprocess, sys, numpy as np
 H = os.path.dirname(os.path.abspath(__file__)); vd = sys.argv[1] if len(sys.argv) > 1 else None; FPS = 30
-L = {l['id']: l for l in json.load(open(H + '/schorsch2_lines.json'))['lines']}
+L = {l['id']: l for l in json.load(open(H + '/stelle3_lines.json'))['lines']}
 CAP = {'i1': 'Dienstag, *neun Uhr.*|Vorstellungs*gespräch.*', '4c': 'Ick mach|*keene* Fehler.', '4b': 'Dit war der *Junge.*', '1': 'Warum haben Sie Ihre|letzte *Stelle* nich mehr?', '2': 'Die Stelle|is *weg.*', '3': 'Wie, *weg?*', '4': 'Ach.|*Dit* waren Sie.', '5': 'Ham Se Erfahrung|mit *Feuer?*', '6': '*Ja.*', '7': 'Mit dem *Löschen?*', '8': '*Ach so.*', '9': 'Jibt et|*zufriedene* Kunden?', '10': 'Meine *Frau.*', '11': '*Hilde?*|Hält et *noch?*', '12': '*Hält.*', '13': 'Aber *Mutti*|hat Hunger.', '14': 'Ick *muss* ma!', '15': '*Morgen.*', '16': 'Und wo sehen Sie sich|in *fünf Jahren?*', '17': '*Hier.*', '18': '*Stimmt.*', '19': 'Sie haben|die *Stelle.*', '20': 'Die hab ick *schon.*', '21': 'Ick muss *IMMER NOCH!*', '22': 'Erst ma *eene kleben.*'}
+CAP.update({'i1': '*Moin.* Dienstag, neun Uhr.|Vorstellungs*gespräch.*', '4c': 'Ich mach|*keine* Fehler.', '4b': 'Das war der *Junge.*', '1': 'Warum haben Sie Ihre|letzte *Stelle* nicht mehr?', '2': 'Die Stelle|is *weg.*', '4': 'Ach.|*Das* waren Sie.', '5': 'Haben Sie Erfahrung|mit *Feuer?*', '9': 'Gibt es|*zufriedene* Kunden?', '10': 'Joa. Meine *Frau.*', '11': '*Hilde?*|Hält es *noch?*', '14': 'Ich *muss* mal!', 'h1': '*Gleich,* Mutti.', '20': 'Die hab ich *schon.*', '21': 'Ich muss *IMMER NOCH!*', '22': 'So. Erst mal|*eine kleben.*'})
 rep = {r['id']: r for r in json.load(open(vd + '/report.json'))} if vd else {}
 dur = lambda i: rep[i]['dur'] if i in rep else .35 + .062 * len(L[i]['say'])
 t = 0; shots, lines = [], []
@@ -13,7 +14,7 @@ def shot(id, pre, ls, post, **k):
     s['t1'] = round((x - .12 if ls else x) + post, 3); shots.append(s); t = s['t1']
 shot('start', .2, ['i1'], .25); shot('frage1', .35, ['1'], .1); shot('weg', .45, ['2'], .2); shot('wieweg', .1, ['3'], .1); shot('fenster', 1.15, [], 0); shot('krater', 1.9, [], 0); shot('ach', .7, ['4'], .2); shot('junge', .15, ['4b', '4c'], .35)
 shot('feuer', .5, ['5'], .1); shot('ja', .3, ['6'], .3); shot('loesch', .15, ['7'], .1); shot('achso', 1.6, ['8'], .3); shot('kunden', .45, ['9'], .1); shot('frau', .35, ['10'], .15); shot('ruf', .6, ['11'], .15)
-shot('hilde', .8, ['12'], .15); shot('mutti', 1.1, ['13'], .7); shot('mutti2', .1, ['14'], .2); shot('morgen', .5, ['15'], .4); shot('fuenf', .3, ['16'], .15); shot('kreuz', 1.75, [], 0); shot('hier', .55, ['17'], .7); shot('karte', 1.6, [], 0)
+shot('hilde', .8, ['12'], .15); shot('mutti', 1.1, ['13'], .7); shot('mutti2', .1, ['14'], .2); shot('gleich', .2, ['h1'], .3); shot('morgen', .5, ['15'], .4); shot('fuenf', .3, ['16'], .15); shot('kreuz', 1.75, [], 0); shot('hier', .55, ['17'], .7); shot('karte', 1.6, [], 0)
 shot('spaeter', 1.7, [], 0); shot('stimmt', 1.0, ['18'], .2); shot('stelle', .25, ['19'], .15); shot('unten', .9, [], 0); shot('hab', .3, ['20'], .35); shot('klingel', 1.0, [], 0); shot('schrei', .05, ['21'], .15); shot('kleben', .8, ['22'], .95)
 VO = {'i1'}
 env = {k: np.zeros(int(t * FPS) + 2) for k in 'SKHM'}; caps = []
