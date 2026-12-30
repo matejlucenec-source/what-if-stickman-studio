@@ -1,0 +1,22 @@
+"""Hand-made cut list of the played salon scenes: python3 schorsch/cut9.py <out dir> <episode>. Every line = pieces of a take [scene, from, to]; between pieces a short breath."""
+import json, os, subprocess, sys, numpy as np
+H = os.path.dirname(os.path.abspath(__file__)); out = sys.argv[1]; os.makedirs(out, exist_ok=True); SR = 48000
+EP = sys.argv[2]
+S4 = {'i1': '.28 1.14 1.64 2.44 2.8 3.5', 'i2': '5.36 6.98 7.98 9.04', 'i3': '9.78 10.54', 'i5': '13.86 14.62', 'i6': '15.52 16.62', '3': '20.06 20.48', '5': '25.48 26.62 27.14 28.62', '6a': '30.64 31.74', '7': '34.18 36.0', '8c': '40.22 40.5 41.34 41.86 42.7 43.26', '8e': '45.7 47.0', '8a': '47.7 48.76', '9': '50.98 52.0', '10a': '55.56 55.82 57.1 57.96', '13': '60.3 60.84', '15': '64.32 64.7', 'h1': '69.1 70.5', '18': '73.14 73.4', '20': '74.58 74.86', '22': '77.78 78.38', '26': '82.56 83.14', '28': '86.94 88.06', '30': '90.58 90.84 92.26 93.14'}
+# Schorsch = one single take (salon4), the others keep their played scenes (salon3)
+CUTS = {'salon4': {**{k: 's ' + v for k, v in S4.items()}, 'i4': 'a 9.1 9.94', '1': 'd .26 1.26 1.58 2.72', '2': 'b .1 1.5', '4': 'b 2.8 5.76', '6': 'b 9.32 9.9', '6b': 'b 11.62 12.52', '8': 'b 14.46 16.32', '8d': 'b 18.78 19.66', '8b': 'b 22.68 23.18', '10': 'b 24.64 26.64', '12': 'c .28 .96', '14': 'c 2.98 4.12', '16': 'c 8.0 10.9', '17': 'c 12.92 14.16', 'h2': 'c 18.78 20.22', '27': 'e .16 1.36 2.32 2.82', '29': 'f .26 1.32', '25': 'd 15.84 16.84'}}; CUT = dict(CUTS[EP])
+SRC = {'salon4': {**{k: f'salon3/szene_{k}' for k in 'abcdefg'}, 's': 'salon4/szene_alles', 'h': 'salon4c/szene_h'}}[EP]; EX = f'{H}/voice/{EP}/extra.json'; CUT.update(json.load(open(EX)) if os.path.exists(EX) else {})
+GAP = {('salon4', 'i1'): .24, ('salon4', '27'): .45, ('salon4', '10a'): .35, ('salon4', '30'): .45, ('salon4', '8c'): .26}
+rd = lambda p: np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', p, '-f', 'f32le', '-ac', '1', '-ar', str(SR), '-'], capture_output=True, check=True).stdout, np.float32)
+A = {k: rd(f'{H}/voice/{v}.mp3') for k, v in SRC.items() if os.path.exists(f'{H}/voice/{v}.mp3')}; rep = []; J = json.load(open(f'{H}/{EP}_story.json')); V = {k: v[0] for k, v in J['voices'].items()}
+L = J['lines']
+for l in L:
+    c = CUT.get(l['id'])
+    if not c: print('open', l['id']); continue
+    q = c.split(); x = A[q[0]]; b = [float(v) for v in q[1:]]; y = []
+    for i in range(0, len(b), 2):
+        z = x[max(0, int((b[i] - .06) * SR)):int((b[i + 1] + .1) * SR)].copy(); k = SR // 50; z[:k // 2] *= np.linspace(0, 1, k // 2); kk = SR // 3 if l['id'] == '16' else k; z[-kk:] *= np.linspace(1, 0, kk)
+        if i: y.append(np.zeros(int(GAP.get((EP, l['id']), .22) * SR), np.float32))
+        y.append(z)
+    y = np.concatenate(y); f = f"{l['id']}_{V[l['who']]}.mp3"; subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-', '-b:a', '192k', f'{out}/{f}'], input=y.astype(np.float32).tobytes(), check=True); rep.append(dict(id=l['id'], voice=V[l['who']], say=l['say'], heard='', dur=round(len(y) / SR, 2), route='take', words=[]))
+json.dump(rep, open(out + '/report.json', 'w'), ensure_ascii=False)

@@ -1,0 +1,60 @@
+{
+ "dialog": true,
+ "acted": true,
+ "keep": true,
+ "judge": false,
+ "voices": {
+  "M": [
+   "Zephyr"
+  ],
+  "P": [
+   "Puck"
+  ]
+ },
+ "names": {
+  "M": "Frau Krause",
+  "P": "Postbote"
+ },
+ "style": {
+  "M": "Frau Krause: zweiundneunzig, zittrige, helle, vergnügte Altfrauenstimme, etwas schwerhörig und laut, leichter Berliner Dialekt",
+  "P": "Postbote: Ende dreißig, erschöpft, trocken, hat sich mit seinem Schicksal abgefunden"
+ },
+ "scenes": [
+  {
+   "id": "k",
+   "setting": "Frau Krause sitzt fröhlich beim Kaffee auf ihrem Balkon, der nur noch mit Klebeband am Haus hängt, und telefoniert. Neben ihr klebt der Postbote mit Klebeband an der Hauswand. Den letzten Satz ruft er fünf Jahre später, laut und verzweifelt.",
+   "lines": [
+    "12",
+    "13",
+    "14",
+    "21"
+   ]
+  }
+ ],
+ "lines": [
+  {
+   "id": "12",
+   "who": "M",
+   "how": "natürlich",
+   "say": "Hält!"
+  },
+  {
+   "id": "13",
+   "who": "M",
+   "how": "natürlich",
+   "say": "Aber der Postbote will nach Hause."
+  },
+  {
+   "id": "14",
+   "who": "P",
+   "how": "natürlich",
+   "say": "Ich hab noch Pakete."
+  },
+  {
+   "id": "21",
+   "who": "P",
+   "how": "natürlich",
+   "say": "Ich hab IMMER NOCH Pakete!"
+  }
+ ]
+}

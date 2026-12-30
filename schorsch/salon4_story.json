@@ -1,0 +1,233 @@
+{
+ "voices": {
+  "S": [
+   "Zubenelgenubi"
+  ],
+  "Z": [
+   "Kore"
+  ],
+  "C": [
+   "Aoede"
+  ],
+  "L": [
+   "Puck"
+  ]
+ },
+ "lines": [
+  {
+   "id": "i1",
+   "who": "S",
+   "say": "Morjen. Montag, elf Uhr."
+  },
+  {
+   "id": "i2",
+   "who": "S",
+   "say": "Wir wechseln jrade 'ne Jlühbirne. Im Kosmetiksalon."
+  },
+  {
+   "id": "i3",
+   "who": "S",
+   "say": "Schneller, Junge!"
+  },
+  {
+   "id": "i4",
+   "who": "L",
+   "say": "Mir ist schlecht."
+  },
+  {
+   "id": "i5",
+   "who": "S",
+   "say": "Dit war der Junge."
+  },
+  {
+   "id": "i6",
+   "who": "S",
+   "say": "Ich mach keene Fehler."
+  },
+  {
+   "id": "2",
+   "who": "Z",
+   "say": "So! Wir können anfangen."
+  },
+  {
+   "id": "3",
+   "who": "S",
+   "say": "Womit denn?"
+  },
+  {
+   "id": "4",
+   "who": "Z",
+   "say": "Na, mit den Beinen. Die sind total verwahrlost."
+  },
+  {
+   "id": "5",
+   "who": "S",
+   "say": "Ach du Scheiße! Die sind ja völlig im Arsch!"
+  },
+  {
+   "id": "6",
+   "who": "Z",
+   "say": "Wie bitte?!"
+  },
+  {
+   "id": "6a",
+   "who": "S",
+   "say": "Wie lange is'n dit schon so?"
+  },
+  {
+   "id": "6b",
+   "who": "Z",
+   "say": "Seit der Hochzeit."
+  },
+  {
+   "id": "7",
+   "who": "S",
+   "say": "Dit linke is ja janz krumm."
+  },
+  {
+   "id": "8",
+   "who": "Z",
+   "say": "Das kommt vom Reiten. Ich hab ein Pferd."
+  },
+  {
+   "id": "8c",
+   "who": "S",
+   "say": "Wat, 'n Pferd?! Hier druff?!"
+  },
+  {
+   "id": "8d",
+   "who": "Z",
+   "say": "Dreimal die Woche."
+  },
+  {
+   "id": "8e",
+   "who": "S",
+   "say": "Na, denn is dit keen Wunder."
+  },
+  {
+   "id": "8a",
+   "who": "S",
+   "say": "Da is der Wurm drin."
+  },
+  {
+   "id": "8b",
+   "who": "Z",
+   "say": "Was?!"
+  },
+  {
+   "id": "9",
+   "who": "S",
+   "say": "Soll ich dit absäjen?"
+  },
+  {
+   "id": "10",
+   "who": "Z",
+   "say": "Nein! Nur abziehen!"
+  },
+  {
+   "id": "10a",
+   "who": "S",
+   "say": "Jut. Erst ma eene kleben."
+  },
+  {
+   "id": "12",
+   "who": "Z",
+   "say": "Tut das weh?"
+  },
+  {
+   "id": "13",
+   "who": "S",
+   "say": "Mir nich."
+  },
+  {
+   "id": "14",
+   "who": "Z",
+   "say": "Aber erst bei drei, ja?"
+  },
+  {
+   "id": "15",
+   "who": "S",
+   "say": "Eens."
+  },
+  {
+   "id": "17",
+   "who": "Z",
+   "say": "Und was ist mit zwei?!"
+  },
+  {
+   "id": "h1",
+   "who": "S",
+   "say": "Sind die Haare noch vom Pferd?"
+  },
+  {
+   "id": "h2",
+   "who": "Z",
+   "say": "Das sind meine!"
+  },
+  {
+   "id": "18",
+   "who": "S",
+   "say": "Zwee."
+  },
+  {
+   "id": "20",
+   "who": "S",
+   "say": "Drei."
+  },
+  {
+   "id": "21",
+   "who": "C",
+   "say": "So, das Wachs! Was ist denn hier passiert?!"
+  },
+  {
+   "id": "22",
+   "who": "S",
+   "say": "Been ab."
+  },
+  {
+   "id": "23",
+   "who": "C",
+   "say": "Was?!"
+  },
+  {
+   "id": "25",
+   "who": "C",
+   "say": "Und wer war das?!"
+  },
+  {
+   "id": "26",
+   "who": "S",
+   "say": "Na, der Junge."
+  },
+  {
+   "id": "27",
+   "who": "L",
+   "say": "Ich war draußen. Kotzen."
+  },
+  {
+   "id": "28",
+   "who": "S",
+   "say": "Ich mach keene Fehler."
+  },
+  {
+   "id": "29",
+   "who": "Z",
+   "say": "Und das andere Bein?"
+  },
+  {
+   "id": "30",
+   "who": "S",
+   "say": "Jut. Erst ma eene kleben."
+  },
+  {
+   "id": "1",
+   "who": "C",
+   "say": "Das Wachs ist alle! Ich bin gleich wieder da."
+  },
+  {
+   "id": "16",
+   "who": "Z",
+   "say": "Aaaah!"
+  }
+ ]
+}

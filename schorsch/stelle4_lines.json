@@ -22,7 +22,7 @@
  "scenes": [
   {
    "id": "alles",
-   "setting": "Schorsch hat ein Vorstellungsgespräch. Zwischendurch ruft er seine Frau an. Er klebt mit Panzertape ein Kreuz auf den Boden, stellt sich drauf und sagt stolz \"Hier.\"",
+   "setting": "Schorsch hat ein Vorstellungsgespräch. Zwischendurch ruft er eine alte Kundin an, Frau Krause, der er den Balkon angeklebt hat. Er klebt mit Panzertape ein Kreuz auf den Boden, stellt sich drauf und sagt stolz \"Hier.\"",
    "lines": [
     "i1",
     "1",
@@ -118,19 +118,19 @@
    "id": "10",
    "who": "S",
    "how": "natürlich",
-   "say": "Na klar. Meine Frau."
+   "say": "Na klar. Frau Krause."
   },
   {
    "id": "11",
    "who": "S",
    "how": "natürlich",
-   "say": "Hilde? Hält dit noch?"
+   "say": "Frau Krause? Hält dit noch?"
   },
   {
    "id": "13",
    "who": "X",
    "how": "natürlich",
-   "say": "Hält. Aber Mutti hat Hunger."
+   "say": "Hält. Aber der Postbote will nach Hause."
   },
   {
    "id": "15",
