@@ -1,0 +1,85 @@
+{
+ "who": [
+  "Schorsch",
+  "Frau Krause"
+ ],
+ "prompt": "Play this scene from a very dry German comedy series. This is NOT a reading. Two real people in a small tiled bathroom, recorded on set.\n\n# AUDIO PROFILE\nSchorsch: a real Berlin workman, about 55, forty years of cigarettes and cheap coffee. Voice pitched in the MIDDLE, not deep, not smooth, not a narrator: raspy, open, throaty, a little nasal, loud from years on building sites. His melody jumps up and down like in a pub conversation, vowels are drawn out, word endings are swallowed. He mumbles, sighs and grunts when he kneels down.\nFrau Krause: 78, his customer, a tiny old Berlin lady. Thin, brittle, perfectly calm voice. She is not angry. She simply states facts.\n\n# DIRECTOR'S NOTES\nStrong, genuine Berlin dialect for both (Berliner Schnauze: g becomes j, dit, wat, hat'n, keene, eene), pronounced exactly as spelled.\nNobody tries to be funny. The pauses are the joke: leave them completely silent.\nSchorsch line 1: grunts while kneeling down, then honestly shocked. Line 2: truly outraged about the idiot, almost shouting, voice breaks upwards.\nAfter \"Sie.\" a long silence. \"Wann?\" is small, caught, suddenly quiet.\n\"Hält doch.\" after a long silence: quick, a bit offended, proud.\n\"Seit wann?\" careful, he already fears the answer.\nThe last line: a long tired breath out, then resigned, muttering to himself.\n\n# TRANSCRIPT",
+ "script": [
+  [
+   "Schorsch",
+   "[grunts] Ach du Scheiße."
+  ],
+  [
+   "Schorsch",
+   "[outraged] Welcher Idiot hat'n dit jeklebt?!"
+  ],
+  [
+   "Frau Krause",
+   "Sie."
+  ],
+  [
+   "Schorsch",
+   "[long pause] [quietly] Wann?"
+  ],
+  [
+   "Frau Krause",
+   "Zweitausendneunzehn."
+  ],
+  [
+   "Schorsch",
+   "[long pause] [offended] Hält doch."
+  ],
+  [
+   "Frau Krause",
+   "Et tropft."
+  ],
+  [
+   "Schorsch",
+   "[carefully] Seit wann?"
+  ],
+  [
+   "Frau Krause",
+   "Zweitausendneunzehn."
+  ],
+  [
+   "Schorsch",
+   "[long pause] [sighs] Na jut. Erst ma eene kleben."
+  ]
+ ],
+ "casts": [
+  [
+   "Rasalgethi",
+   "Gacrux"
+  ],
+  [
+   "Algenib",
+   "Gacrux"
+  ],
+  [
+   "Schedar",
+   "Gacrux"
+  ],
+  [
+   "Umbriel",
+   "Gacrux"
+  ],
+  [
+   "Orus",
+   "Gacrux"
+  ],
+  [
+   "Zubenelgenubi",
+   "Gacrux"
+  ],
+  [
+   "Fenrir",
+   "Gacrux"
+  ]
+ ],
+ "ask": "Du bist Casting-Regisseur für eine trockene Berliner Handwerker-Serie. Alle Aufnahmen zeigen dieselbe Szene mit verschiedenen Stimmen. Höre genau hin. Gesucht: Schorsch klingt wie ein ECHTER Berliner Handwerker um 55 (rau, mittlere Tonlage, lebendige Satzmelodie, echter Dialekt, echte Gefühle), NICHT wie eine KI-Stimme, ein Hörbuch oder ein Navi. Bewerte für jede Aufnahme von 0 bis 10: echt, Gefühl, Berliner Dialekt, Komik der Pausen; dazu in einem Satz, was unecht klingt, und ob jeder Satz von der richtigen Person gesprochen wird. Nenne am Ende die beste und die zweitbeste Aufnahme mit Begründung. Sei streng.",
+ "models": [
+  "gemini-3.1-flash-tts-preview",
+  "gemini-2.5-pro-preview-tts",
+  "gemini-2.5-flash-preview-tts"
+ ]
+}
