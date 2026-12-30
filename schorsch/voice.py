@@ -75,7 +75,9 @@ def dialog(sc):      # two people really talk to each other in one take; cut apa
                 sg = [q for q in sg if q[1] - q[0] > 6]
                 if len(sg) == len(ls): seg = sg; break
         print('dialog', sc['id'], round(len(x) / 24000, 1), 's', 'cut:', bool(seg), flush=True)
-        if not seg: continue
+        if not seg:
+            if L.get('keep'): return      # the whole take is saved, it is cut by hand (saves the quota)
+            continue
         for l, (a, b) in zip(ls, seg): v = vo[l['who']]; subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', '24000', '-ac', '1', '-i', '-', f"/tmp/{l['id']}_{v}.wav"], input=x[a * 480:b * 480].tobytes(), check=True); ready.add((l['id'], v))
         return
 for sc in L.get('scenes', []): dialog(sc)

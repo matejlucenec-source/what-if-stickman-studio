@@ -51,3 +51,4 @@ Episode "Beim Waxing": `beene_lines.json`, `make6.py`, `build3d/js/schorsch6.js`
 - No red-white-black stripes on clothes.
 - 30 Dec, second round ("Ick" is out): plain colloquial German, no dialect at all ("Ich mach keine Fehler.", "Erst mal eine kleben."). Scenes are recorded as real two-person dialogue (`"dialog": true` + `scenes` in the lines file), then cut by hand at the pauses (`cut8.py`).
 - Look v4 (`schorsch8.js`): faceted low-poly bodies, cloth in big square texels (`px=9` in cast.py), sharp photo face, even cool light, surfaces reduced to 144 px. Schorsch = mustard knitted cap, blue dungarees, grey shirt. Files: salon_lines.json, make8.py, mix8.py.
+- Voice chosen 30 Dec 10:55: sample 17 = Gemini **Zubenelgenubi**, more natural and with an accent -> clearly North German (Hamburg/coast), no "Ick", no dialect words nobody understands. Lines: salon3_lines.json, stelle3_lines.json. Quota for it is back every day at 9:00 Zurich.
