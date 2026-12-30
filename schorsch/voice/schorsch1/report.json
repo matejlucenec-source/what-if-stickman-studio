@@ -220,41 +220,6 @@
   ]
  },
  {
-  "id": "2",
-  "voice": "Kore",
-  "say": "Fangen Se ruhig schon an!",
-  "heard": "fangen sie ruhig schon an.",
-  "dur": 1.09,
-  "route": "gemini block",
-  "words": [
-   [
-    0.0,
-    0.2,
-    "fangen"
-   ],
-   [
-    0.2,
-    0.36,
-    "sie"
-   ],
-   [
-    0.36,
-    0.64,
-    "ruhig"
-   ],
-   [
-    0.64,
-    0.78,
-    "schon"
-   ],
-   [
-    0.78,
-    0.98,
-    "an."
-   ]
-  ]
- },
- {
   "id": "3",
   "voice": "Algenib",
   "say": "Womit denn?",
@@ -271,111 +236,6 @@
     0.3,
     0.44,
     "denn?"
-   ]
-  ]
- },
- {
-  "id": "4",
-  "voice": "Kore",
-  "say": "Na, mit die Beene. Die sind furchtbar.",
-  "heard": "Ah, mit die Beene, die sind furchtbar.",
-  "dur": 3.71,
-  "route": "gemini block",
-  "words": [
-   [
-    0.0,
-    0.52,
-    "Ah,"
-   ],
-   [
-    1.04,
-    1.26,
-    "mit"
-   ],
-   [
-    1.26,
-    1.44,
-    "die"
-   ],
-   [
-    1.44,
-    2.04,
-    "Beene,"
-   ],
-   [
-    2.52,
-    2.7,
-    "die"
-   ],
-   [
-    2.7,
-    2.86,
-    "sind"
-   ],
-   [
-    2.86,
-    3.58,
-    "furchtbar."
-   ]
-  ]
- },
- {
-  "id": "5",
-  "voice": "Algenib",
-  "say": "Ach du Scheiße!",
-  "heard": "Oh, du Scheiße.",
-  "dur": 1.72,
-  "route": "gemini block",
-  "words": [
-   [
-    0.0,
-    0.26,
-    "Oh,"
-   ],
-   [
-    0.52,
-    0.74,
-    "du"
-   ],
-   [
-    0.74,
-    1.54,
-    "Scheiße."
-   ]
-  ]
- },
- {
-  "id": "6",
-  "voice": "Kore",
-  "say": "Na hören Se mal!",
-  "heard": "Na hör'n Sie mal!",
-  "dur": 1.02,
-  "route": "gemini block",
-  "words": [
-   [
-    0.0,
-    0.18,
-    "Na"
-   ],
-   [
-    0.18,
-    0.42,
-    "hör"
-   ],
-   [
-    0.42,
-    0.54,
-    "'n"
-   ],
-   [
-    0.54,
-    0.7,
-    "Sie"
-   ],
-   [
-    0.7,
-    0.92,
-    "mal!"
    ]
   ]
  },
@@ -1166,6 +1026,161 @@
     0.88,
     1.52,
     "Kleben."
+   ]
+  ]
+ },
+ {
+  "id": "2",
+  "voice": "Kore",
+  "say": "So! Wir können anfangen.",
+  "heard": "So, wir können anfangen.",
+  "dur": 1.56,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.24,
+    "So,"
+   ],
+   [
+    0.66,
+    0.8,
+    "wir"
+   ],
+   [
+    0.8,
+    1.04,
+    "können"
+   ],
+   [
+    1.04,
+    1.46,
+    "anfangen."
+   ]
+  ]
+ },
+ {
+  "id": "4",
+  "voice": "Kore",
+  "say": "Na, mit den Beenen. Die sind total verwahrlost.",
+  "heard": "Na mit den Bienen, die sind total verwahrlost.",
+  "dur": 4.42,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.4,
+    "Na"
+   ],
+   [
+    0.4,
+    1.54,
+    "mit"
+   ],
+   [
+    1.54,
+    1.7,
+    "den"
+   ],
+   [
+    1.7,
+    2.64,
+    "Bienen,"
+   ],
+   [
+    2.64,
+    2.92,
+    "die"
+   ],
+   [
+    2.92,
+    3.08,
+    "sind"
+   ],
+   [
+    3.08,
+    3.48,
+    "total"
+   ],
+   [
+    3.48,
+    4.26,
+    "verwahrlost."
+   ]
+  ]
+ },
+ {
+  "id": "5",
+  "voice": "Algenib",
+  "say": "Ach du Scheiße! Die sind ja völlig im Arsch!",
+  "heard": "Ach du Scheiße! Die sind ja völlig im Arsch!",
+  "dur": 4.19,
+  "route": "gemini 0",
+  "words": [
+   [
+    0.0,
+    0.38,
+    "Ach"
+   ],
+   [
+    0.38,
+    0.7,
+    "du"
+   ],
+   [
+    0.7,
+    1.54,
+    "Scheiße!"
+   ],
+   [
+    2.12,
+    2.42,
+    "Die"
+   ],
+   [
+    2.42,
+    2.7,
+    "sind"
+   ],
+   [
+    2.7,
+    2.9,
+    "ja"
+   ],
+   [
+    2.9,
+    3.26,
+    "völlig"
+   ],
+   [
+    3.26,
+    3.6,
+    "im"
+   ],
+   [
+    3.6,
+    4.16,
+    "Arsch!"
+   ]
+  ]
+ },
+ {
+  "id": "6",
+  "voice": "Kore",
+  "say": "Wie bitte?!",
+  "heard": "Wie bitte?",
+  "dur": 0.75,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.2,
+    "Wie"
+   ],
+   [
+    0.2,
+    0.5,
+    "bitte?"
    ]
   ]
  }

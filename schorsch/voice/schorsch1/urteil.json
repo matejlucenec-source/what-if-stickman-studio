@@ -1,18 +1,14 @@
 {
  "S Algenib": {
   "model": "gemini-3-flash-preview",
-  "urteil": "{\n  \"dialekt\": \"Berlinisch\",\n  \"saechsisch_0_10\": 0,\n  \"phlegmatisch_0_10\": 8,\n  \"natuerlich_0_10\": 9,\n  \"klingt_vorgelesen\": false,\n  \"alter_geschaetzt\": 60,\n  \"fehler\": \"Das is ja nu jar keen Sächsisch, sondern tiefstes Berlinern. Keen 'nu' und keen 'muddl', dafür überall 'ick', 'dit' und 'janz'. Als Sachse find ich dit viel zu pampig und hart.\",\n  \"schwache_saetze\": [\n    \"Montag, elf Uhr.\",\n    \"Womit denn?\",\n    \"Eins.\",\n    \"Hier.\",\n    \"Nette Frau.\",\n    \"Welche Glühbirne?\"\n  ]\n}"
+  "urteil": "{\n  \"dialekt\": \"Berlinerisch / Brandenburgisch\",\n  \"saechsisch_0_10\": 0,\n  \"phlegmatisch_0_10\": 8,\n  \"natuerlich_0_10\": 7,\n  \"klingt_vorgelesen\": false,\n  \"alter_geschaetzt\": 55,\n  \"fehler\": \"Det is keen Sächsisch, nich mal im Ansatz! Det is tiefstes Berlin-Brandenburg-Gequatsche. Wer det für Sächsisch hält, hat noch nie 'ne ordentliche Eierschecke gegessen.\",\n  \"schwache_saetze\": [\n    \"Montag, elf Uhr.\",\n    \"Wir wechseln 'ne Glühbirne im Kosmetiksalon.\",\n    \"Womit denn?\",\n    \"Hier.\",\n    \"Nette Frau.\",\n    \"Welche Glühbirne?\"\n  ]\n}"
  },
  "Z Kore": {
   "model": "gemini-3-flash-preview",
-  "urteil": "{\n  \"dialekt\": \"Berlinerisch\",\n  \"saechsisch_0_10\": 0,\n  \"phlegmatisch_0_10\": 8,\n  \"natuerlich_0_10\": 9,\n  \"klingt_vorgelesen\": false,\n  \"alter_geschaetzt\": 55,\n  \"fehler\": \"Dit is jar keen Sächsisch, sondern tiefstes Berlinern. De Grammatik is ooch vooler Fehler ('mit die Beene', 'ick', 'dit'), aber dit soll wohl so sein bei der Berliner Schnauze.\",\n  \"schwache_saetze\": []\n}"
+  "urteil": "{\n  \"dialekt\": \"Berlinisch\",\n  \"saechsisch_0_10\": 0,\n  \"phlegmatisch_0_10\": 3,\n  \"natuerlich_0_10\": 9,\n  \"klingt_vorgelesen\": false,\n  \"alter_geschaetzt\": 45,\n  \"fehler\": \"Das ist absolut kein Sächsisch, sondern tiefstes Berlinisch. Wer das verwechselt, hat noch nie einen echten Sachsen gehört. Merkmale wie 'Ick', 'Dit', 'Wat' und 'Beene' sind typisch für die Berliner Schnauze, nicht für unsere Mundart.\",\n  \"schwache_saetze\": [\n    \"Na, mit den Beenen. Die sind total verwahrlost.\",\n    \"Dit kommt vom Reiten.\",\n    \"Wat?!\",\n    \"Tut dit weh?\",\n    \"Und wat is mit zwei?!\",\n    \"Sie sind jar nich die Kosmetikerin.\",\n    \"Und wer hat dit jemacht?!\",\n    \"Ick kleb dir gleich eene!\"\n  ]\n}"
  },
  "C Aoede": {
   "model": "gemini-3-flash-preview",
-  "urteil": "{\n  \"dialekt\": \"Berlinisch\",\n  \"saechsisch_0_10\": 0,\n  \"phlegmatisch_0_10\": 2,\n  \"natuerlich_0_10\": 8,\n  \"klingt_vorgelesen\": false,\n  \"alter_geschaetzt\": 28,\n  \"fehler\": \"Das is überhaupt keen Sächsisch, das is tiefstes Berlinern. Wer 'Ick' sacht, der kommt nich aus Leipzsch oder Dresden, sondern von der Spree. De Konsonanten sind ooch viel zu hart.\",\n  \"schwache_saetze\": [\n    \"Ick bin gleich wieder da.\"\n  ]\n}"
- },
- "L Puck": {
-  "model": "gemini-3-flash-preview",
-  "urteil": "{\n  \"dialekt\": \"Standarddeutsch (Umgangssprache)\",\n  \"saechsisch_0_10\": 0,\n  \"phlegmatisch_0_10\": 4,\n  \"natuerlich_0_10\": 8,\n  \"klingt_vorgelesen\": false,\n  \"alter_geschaetzt\": 35,\n  \"fehler\": \"Das is absolute Fehlanzeiche. Da is nich ma n Hauch von sächsischer Färbung drin. Keen Gnietschen, keene weechen Konsonandn – das is stinknormales Hochdeutsch, nur dass ma eebnd n 't' am Ende weggelassn wurde. Da fehlt de Seele.\",\n  \"schwache_saetze\": [\n    \"Mir is schlecht.\",\n    \"Und?\",\n    \"Und die Glühbirne?\"\n  ]\n}"
+  "urteil": "{\n  \"dialekt\": \"Berlinerisch / Norddeutsch\",\n  \"saechsisch_0_10\": 0,\n  \"phlegmatisch_0_10\": 2,\n  \"natuerlich_0_10\": 8,\n  \"klingt_vorgelesen\": false,\n  \"alter_geschaetzt\": 28,\n  \"fehler\": \"Das is doch keen Sächsisch, das is tiefstes Berlin! Wer 'Ick' sacht, kommt mir nich über de Elbe. Da fehlt jegliche Weichheit in de Konsonanten.\",\n  \"schwache_saetze\": [\n    \"Ick bin gleich wieder da.\"\n  ]\n}"
  }
 }
