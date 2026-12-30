@@ -15,3 +15,10 @@ Idea: 100 people are locked in one place; a simulation with real numbers decides
 7. Thumbnail (`thumb.py`): face with both hands on the head left, people on the floor, full shelves, "DAY n" + yellow plate "n LEFT". Must not give away the reason (air).
 Every Short also gets its own 1080x1920 cover (`thumb_short.json`); the 16:9 one is only for the long video.
 Files of this version: `sim2.py`, `episodes/supermarket2.py`, `thumb.json`.
+
+## Owner 2026-12-30 on the plane episode: "úplne slabé" (picture, script and thumbnail). Binding from now on
+- Before ANY new episode: read kreslene-videa/REPOZITARE.md + VIDEO_MAKER.md + ext/vyral-content-skills (hooks, Shorts) and
+  nowmation/NAHLADOVKY.md; write 6-10 hooks in 3+ archetypes and score them; 3 thumbnail variants by the rules above (rule 7) and
+  NAHLADOVKY (one huge subject + clear emotion, 1-3 words that open a question).
+- The simple clay people of js/sealed.js / js/plane.js are NOT good enough. No more renders in this look. Next look: researched
+  engine (real rigged characters, lighting, materials), 2-3 stills + 3 thumbnails to the owner FIRST, render only after his yes.
