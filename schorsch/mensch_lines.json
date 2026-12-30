@@ -1,0 +1,215 @@
+{
+ "takes": 2,
+ "lines": [
+  {
+   "id": "A0",
+   "say": "Womit denn?",
+   "ref": "surprised",
+   "ex": 0.75,
+   "cfg": 0.35
+  },
+  {
+   "id": "A1",
+   "say": "Ach du Scheiße! Die sind ja völlig im Arsch!",
+   "ref": "surprised",
+   "ex": 0.75,
+   "cfg": 0.35
+  },
+  {
+   "id": "A2",
+   "say": "Ein Pferd? Hier drauf?",
+   "ref": "surprised",
+   "ex": 0.75,
+   "cfg": 0.35
+  },
+  {
+   "id": "A3",
+   "say": "Sind die Haare noch vom Pferd?",
+   "ref": "amused",
+   "ex": 0.75,
+   "cfg": 0.35
+  },
+  {
+   "id": "A4",
+   "say": "Das war der Junge. Ich mach keine Fehler.",
+   "ref": "neutral",
+   "ex": 0.75,
+   "cfg": 0.35
+  },
+  {
+   "id": "A5",
+   "say": "So. Erst mal eine kleben.",
+   "ref": "amused",
+   "ex": 0.75,
+   "cfg": 0.35
+  },
+  {
+   "id": "B0",
+   "say": "Womit denn?",
+   "ref": "angry",
+   "ex": 0.75,
+   "cfg": 0.35
+  },
+  {
+   "id": "B1",
+   "say": "Ach du Scheiße! Die sind ja völlig im Arsch!",
+   "ref": "angry",
+   "ex": 0.75,
+   "cfg": 0.35
+  },
+  {
+   "id": "B2",
+   "say": "Ein Pferd? Hier drauf?",
+   "ref": "angry",
+   "ex": 0.75,
+   "cfg": 0.35
+  },
+  {
+   "id": "B3",
+   "say": "Sind die Haare noch vom Pferd?",
+   "ref": "angry",
+   "ex": 0.75,
+   "cfg": 0.35
+  },
+  {
+   "id": "B4",
+   "say": "Das war der Junge. Ich mach keine Fehler.",
+   "ref": "angry",
+   "ex": 0.75,
+   "cfg": 0.35
+  },
+  {
+   "id": "B5",
+   "say": "So. Erst mal eine kleben.",
+   "ref": "angry",
+   "ex": 0.75,
+   "cfg": 0.35
+  },
+  {
+   "id": "C0",
+   "say": "Womit denn?",
+   "ref": "hessisch",
+   "ex": 0.6,
+   "cfg": 0.35
+  },
+  {
+   "id": "C1",
+   "say": "Ach du Scheiße! Die sind ja völlig im Arsch!",
+   "ref": "hessisch",
+   "ex": 0.6,
+   "cfg": 0.35
+  },
+  {
+   "id": "C2",
+   "say": "Ein Pferd? Hier drauf?",
+   "ref": "hessisch",
+   "ex": 0.6,
+   "cfg": 0.35
+  },
+  {
+   "id": "C3",
+   "say": "Sind die Haare noch vom Pferd?",
+   "ref": "hessisch",
+   "ex": 0.6,
+   "cfg": 0.35
+  },
+  {
+   "id": "C4",
+   "say": "Das war der Junge. Ich mach keine Fehler.",
+   "ref": "hessisch",
+   "ex": 0.6,
+   "cfg": 0.35
+  },
+  {
+   "id": "C5",
+   "say": "So. Erst mal eine kleben.",
+   "ref": "hessisch",
+   "ex": 0.6,
+   "cfg": 0.35
+  },
+  {
+   "id": "D0",
+   "say": "Womit denn?",
+   "ref": "drunk",
+   "ex": 0.6,
+   "cfg": 0.35
+  },
+  {
+   "id": "D1",
+   "say": "Ach du Scheiße! Die sind ja völlig im Arsch!",
+   "ref": "drunk",
+   "ex": 0.6,
+   "cfg": 0.35
+  },
+  {
+   "id": "D2",
+   "say": "Ein Pferd? Hier drauf?",
+   "ref": "drunk",
+   "ex": 0.6,
+   "cfg": 0.35
+  },
+  {
+   "id": "D3",
+   "say": "Sind die Haare noch vom Pferd?",
+   "ref": "drunk",
+   "ex": 0.6,
+   "cfg": 0.35
+  },
+  {
+   "id": "D4",
+   "say": "Das war der Junge. Ich mach keine Fehler.",
+   "ref": "drunk",
+   "ex": 0.6,
+   "cfg": 0.35
+  },
+  {
+   "id": "D5",
+   "say": "So. Erst mal eine kleben.",
+   "ref": "drunk",
+   "ex": 0.6,
+   "cfg": 0.35
+  },
+  {
+   "id": "E0",
+   "say": "Womit denn?",
+   "ref": "sleepy",
+   "ex": 0.6,
+   "cfg": 0.35
+  },
+  {
+   "id": "E1",
+   "say": "Ach du Scheiße! Die sind ja völlig im Arsch!",
+   "ref": "sleepy",
+   "ex": 0.6,
+   "cfg": 0.35
+  },
+  {
+   "id": "E2",
+   "say": "Ein Pferd? Hier drauf?",
+   "ref": "sleepy",
+   "ex": 0.6,
+   "cfg": 0.35
+  },
+  {
+   "id": "E3",
+   "say": "Sind die Haare noch vom Pferd?",
+   "ref": "sleepy",
+   "ex": 0.6,
+   "cfg": 0.35
+  },
+  {
+   "id": "E4",
+   "say": "Das war der Junge. Ich mach keine Fehler.",
+   "ref": "sleepy",
+   "ex": 0.6,
+   "cfg": 0.35
+  },
+  {
+   "id": "E5",
+   "say": "So. Erst mal eine kleben.",
+   "ref": "sleepy",
+   "ex": 0.6,
+   "cfg": 0.35
+  }
+ ]
+}

@@ -74,6 +74,8 @@
     "15",
     "16",
     "17",
+    "h1",
+    "h2",
     "18",
     "19",
     "20"
@@ -198,13 +200,13 @@
    "id": "8",
    "who": "Z",
    "how": "natürlich",
-   "say": "Das kommt vom Reiten."
+   "say": "Das kommt vom Reiten. Ich hab ein Pferd."
   },
   {
    "id": "8c",
    "who": "S",
    "how": "natürlich",
-   "say": "Auf dem Ding?!"
+   "say": "Ein Pferd?! Hier drauf?!"
   },
   {
    "id": "8d",
@@ -283,6 +285,18 @@
    "who": "Z",
    "how": "natürlich",
    "say": "Und was ist mit zwei?!"
+  },
+  {
+   "id": "h1",
+   "who": "S",
+   "how": "natürlich",
+   "say": "Sind die Haare noch vom Pferd?"
+  },
+  {
+   "id": "h2",
+   "who": "Z",
+   "how": "natürlich",
+   "say": "Das sind meine!"
   },
   {
    "id": "18",
