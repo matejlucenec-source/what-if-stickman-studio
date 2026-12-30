@@ -1,0 +1,106 @@
+[
+ {
+  "id": "i1",
+  "say": "Moin. Montag, elf Uhr.",
+  "heard": "Moin, Montag, elf Uhr.",
+  "take": 1,
+  "score": 1.0,
+  "dur": 2.6
+ },
+ {
+  "id": "i2",
+  "say": "Wir wechseln grad eine Glühbirne. Im Kosmetiksalon.",
+  "heard": "Wir wechseln grad eine Glühbirne im Kosmetiksalon.",
+  "take": 1,
+  "score": 1.0,
+  "dur": 4.44
+ },
+ {
+  "id": "i3",
+  "say": "Schneller, Junge!",
+  "heard": "Schneller Junge!",
+  "take": 0,
+  "score": 1.0,
+  "dur": 1.68
+ },
+ {
+  "id": "i5",
+  "say": "Das war der Junge.",
+  "heard": "Das war der Junge.",
+  "take": 0,
+  "score": 1.0,
+  "dur": 2.08
+ },
+ {
+  "id": "i6",
+  "say": "Ich mach keine Fehler.",
+  "heard": "Ich mach keine Fehler.",
+  "take": 0,
+  "score": 0.98,
+  "dur": 3.0
+ },
+ {
+  "id": "3",
+  "say": "Womit denn?",
+  "heard": "Womit denn?",
+  "take": 0,
+  "score": 1.0,
+  "dur": 1.48
+ },
+ {
+  "id": "5",
+  "say": "Ach du Scheiße! Die sind ja völlig im Arsch!",
+  "heard": "Ach du Scheiße, die sind ja völlig im Arsch!",
+  "take": 0,
+  "score": 1.0,
+  "dur": 3.04
+ },
+ {
+  "id": "6a",
+  "say": "Wie lange ist denn das schon so?",
+  "heard": "Wie lange ist denn das schon so?",
+  "take": 0,
+  "score": 1.0,
+  "dur": 1.88
+ },
+ {
+  "id": "7",
+  "say": "Das linke is ja ganz krumm.",
+  "heard": "Das Linke ist ja ganz krumm.",
+  "take": 0,
+  "score": 0.98,
+  "dur": 1.72
+ },
+ {
+  "id": "8c",
+  "say": "Ein Pferd?! Hier drauf?!",
+  "heard": "Ein Pferd? Hier drauf?",
+  "take": 1,
+  "score": 1.0,
+  "dur": 2.56
+ },
+ {
+  "id": "8e",
+  "say": "Tja. Kein Wunder, ne.",
+  "heard": "Tja, kein Wunder, ne?",
+  "take": 0,
+  "score": 1.0,
+  "dur": 2.28
+ },
+ {
+  "id": "8a",
+  "say": "Da is der Wurm drin.",
+  "heard": "Da ist der Wurm drin.",
+  "take": 0,
+  "score": 0.97,
+  "dur": 1.6
+ },
+ {
+  "id": "9",
+  "say": "Soll ich es absägen?",
+  "heard": "Soll ich es absägen?",
+  "take": 0,
+  "score": 1.0,
+  "dur": 1.4
+ }
+]
