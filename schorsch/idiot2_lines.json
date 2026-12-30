@@ -41,8 +41,8 @@
   {
    "id": "k1",
    "who": "K",
-   "say": "Sie.",
-   "style": "flat, dry, matter of fact"
+   "say": "Na, Sie.",
+   "style": "dry, deadpan, broad Berlin dialect"
   },
   {
    "id": "a3",
@@ -53,49 +53,45 @@
   {
    "id": "k2",
    "who": "K",
-   "say": "Zweitausendneunzehn.",
-   "style": "flat, dry, matter of fact"
+   "say": "Zweetausendneunzehn.",
+   "style": "dry, deadpan"
   },
   {
    "id": "a4",
    "who": "S",
    "say": "Hält doch.",
-   "style": "quick, defensive, a little proud"
+   "style": "after a pause, stubborn, dry, a little offended"
   },
   {
    "id": "k3",
    "who": "K",
    "say": "Et tropft.",
-   "style": "flat, dry, unimpressed"
+   "style": "dry, bored"
   },
   {
    "id": "a5",
    "who": "S",
    "say": "Seit wann?",
-   "style": "careful, fearing the answer"
+   "style": "quiet, wary"
   },
   {
    "id": "k4",
    "who": "K",
-   "say": "Zweitausendneunzehn.",
-   "style": "even drier, slowly, looking him in the eye"
+   "say": "Zweetausendneunzehn.",
+   "style": "very slow, very dry, without mercy"
   },
   {
    "id": "a6",
    "who": "S",
-   "say": "<sigh> Na jut. Erst ma eene kleben.",
-   "style": "resigned, tired, muttering to himself"
+   "say": "<sigh> Na jut. <short pause> ERST ma eene kleben.",
+   "style": "worn out, resigned, slow and dry, every word clear"
   }
  ],
  "play": {
   "S": [
-   "S1",
-   "S2",
-   "S3",
-   "S4"
+   "S1"
   ],
   "K": [
-   "K1",
    "K2"
   ]
  },
@@ -103,5 +99,6 @@
   "gemini-3.8-flash-tts",
   "gemini-3.8-flash-lite-tts"
  ],
- "ask": "Du bist Casting-Regisseur für eine trockene Berliner Handwerker-Serie. Die Aufnahmen zeigen verschiedene Sprecher derselben Rollen. Gesucht: Menschen, die wie ECHTE Berliner klingen (rau, mittlere Tonlage, lebendige Satzmelodie, echter Dialekt, echte Gefühle), NICHT wie KI, Hörbuch oder Navi. Bewerte jede Aufnahme von 0 bis 10: echt, Gefühl, Berliner Dialekt, komisch. Schreib je einen Satz, was unecht klingt oder falsch ausgesprochen ist. Nenne am Ende den besten Schorsch und die beste Frau Krause mit Begründung. Sei streng."
+ "ask": "Du bist Casting-Regisseur für eine trockene Berliner Handwerker-Serie. Die Aufnahmen zeigen verschiedene Sprecher derselben Rollen. Gesucht: Menschen, die wie ECHTE Berliner klingen (rau, mittlere Tonlage, lebendige Satzmelodie, echter Dialekt, echte Gefühle), NICHT wie KI, Hörbuch oder Navi. Bewerte jede Aufnahme von 0 bis 10: echt, Gefühl, Berliner Dialekt, komisch. Schreib je einen Satz, was unecht klingt oder falsch ausgesprochen ist. Nenne am Ende den besten Schorsch und die beste Frau Krause mit Begründung. Sei streng.",
+ "takes": 3
 }
