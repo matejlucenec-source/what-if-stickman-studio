@@ -1,0 +1,114 @@
+[
+ {
+  "id": "10a",
+  "say": "So. Erst mal eine kleben.",
+  "heard": "So, erstmal eine Kleben.",
+  "take": 0,
+  "score": 0.98,
+  "dur": 2.32
+ },
+ {
+  "id": "13",
+  "say": "Mir nich.",
+  "heard": "Mir nicht.",
+  "take": 0,
+  "score": 0.94,
+  "dur": 0.88
+ },
+ {
+  "id": "15",
+  "say": "Eins.",
+  "heard": "Eins.",
+  "take": 2,
+  "score": 1.0,
+  "dur": 1.0
+ },
+ {
+  "id": "h1",
+  "say": "Sind die Haare noch vom Pferd?",
+  "heard": "Sind die Haare noch vom Pferd?",
+  "take": 2,
+  "score": 1.0,
+  "dur": 1.96
+ },
+ {
+  "id": "18",
+  "say": "Zwei.",
+  "heard": "Zwei.",
+  "take": 2,
+  "score": 0.98,
+  "dur": 1.76
+ },
+ {
+  "id": "20",
+  "say": "Drei.",
+  "heard": "Drei.",
+  "take": 0,
+  "score": 0.99,
+  "dur": 1.44
+ },
+ {
+  "id": "22",
+  "say": "Fertig.",
+  "heard": "Fertig!",
+  "take": 0,
+  "score": 1.0,
+  "dur": 0.84
+ },
+ {
+  "id": "24",
+  "say": "Auch fertig.",
+  "heard": "auch fertig!",
+  "take": 1,
+  "score": 1.0,
+  "dur": 1.64
+ },
+ {
+  "id": "26",
+  "say": "Na, der Junge.",
+  "heard": "Na, der Junge?",
+  "take": 0,
+  "score": 1.0,
+  "dur": 1.56
+ },
+ {
+  "id": "28",
+  "say": "Ich mach keine Fehler.",
+  "heard": "Ich mache keine Fehler.",
+  "take": 0,
+  "score": 0.98,
+  "dur": 2.52
+ },
+ {
+  "id": "30",
+  "say": "Joa. Erst mal eine kleben.",
+  "heard": "Joa, erst mal eine kleben.",
+  "take": 1,
+  "score": 0.99,
+  "dur": 3.24
+ },
+ {
+  "id": "g1",
+  "say": "Schönen Tach noch!",
+  "heard": "Schönen Tag noch!",
+  "take": 0,
+  "score": 0.91,
+  "dur": 1.92
+ },
+ {
+  "id": "8",
+  "say": "Das kommt vom Reiten. Ich hab ein Pferd.",
+  "heard": "Das kommt vom Reiten.  Ich hab ein Pferd.",
+  "take": 1,
+  "score": 0.99,
+  "dur": 4.04
+ },
+ {
+  "id": "h2",
+  "say": "Das sind meine!",
+  "heard": "Das sind meine...",
+  "take": 1,
+  "score": 1.0,
+  "dur": 1.36
+ }
+]
