@@ -1,0 +1,62 @@
+{
+ "lines": [
+  {
+   "id": "a1",
+   "who": "S",
+   "say": "Ach du Scheiße."
+  },
+  {
+   "id": "a2",
+   "who": "S",
+   "say": "Welcher Idiot hat'n dit jeklebt?!"
+  },
+  {
+   "id": "k1",
+   "who": "K",
+   "say": "Sie."
+  },
+  {
+   "id": "a3",
+   "who": "S",
+   "say": "Wann?"
+  },
+  {
+   "id": "k2",
+   "who": "K",
+   "say": "Zweitausendneunzehn."
+  },
+  {
+   "id": "a4",
+   "who": "S",
+   "say": "Hält doch."
+  },
+  {
+   "id": "k3",
+   "who": "K",
+   "say": "Et tropft."
+  },
+  {
+   "id": "a5",
+   "who": "S",
+   "say": "Seit wann?"
+  },
+  {
+   "id": "k4",
+   "who": "K",
+   "say": "Zweitausendneunzehn."
+  },
+  {
+   "id": "a6",
+   "who": "S",
+   "say": "Na jut. Erst ma eene kleben."
+  }
+ ],
+ "voices": {
+  "S": [
+   "take"
+  ],
+  "K": [
+   "take"
+  ]
+ }
+}
