@@ -22,5 +22,13 @@
  "K2": {
   "id": "voice_5eszapk4rlq1",
   "input": "An 80-year-old East Berlin widow with a high, cracked, papery voice, slow and calm, broad Berlin dialect."
+ },
+ "S4b": {
+  "id": "voice_0dpbfn5q7qda",
+  "input": "A stocky Brandenburg handyman, 63, with a rough, croaky, loud everyday voice in the middle register, a broad Berlin-Brandenburg accent and a whiny, complaining sing-song; slightly deeper, worn and weathered by age and forty years of cigarettes."
+ },
+ "S4c": {
+  "id": "voice_g5m9gcbo0rzm",
+  "input": "A stocky old Brandenburg handyman, 67, shortly before retirement, with a rough, croaky, loud everyday voice in the middle register, a broad Berlin-Brandenburg accent and a whiny, complaining sing-song; hoarse, a little slower and tired, but still full of voice."
  }
 }
