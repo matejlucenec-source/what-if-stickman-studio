@@ -178,5 +178,805 @@
     "Fehler."
    ]
   ]
+ },
+ {
+  "id": "2",
+  "voice": "Kore",
+  "say": "So! Wir können anfangen.",
+  "heard": "So, wir können anfangen.",
+  "dur": 1.41,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.22,
+    "So,"
+   ],
+   [
+    0.64,
+    0.74,
+    "wir"
+   ],
+   [
+    0.74,
+    0.92,
+    "können"
+   ],
+   [
+    0.92,
+    1.34,
+    "anfangen."
+   ]
+  ]
+ },
+ {
+  "id": "3",
+  "voice": "Zubenelgenubi",
+  "say": "Womit denn?",
+  "heard": "Womit denn?",
+  "dur": 0.54,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.34,
+    "Womit"
+   ],
+   [
+    0.34,
+    0.46,
+    "denn?"
+   ]
+  ]
+ },
+ {
+  "id": "4",
+  "voice": "Kore",
+  "say": "Na, mit den Beinen. Die sind total verwahrlost.",
+  "heard": "Na mit den Beinen, die sind total verwahrlost.",
+  "dur": 2.97,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.18,
+    "Na"
+   ],
+   [
+    0.18,
+    0.34,
+    "mit"
+   ],
+   [
+    0.34,
+    0.5,
+    "den"
+   ],
+   [
+    0.5,
+    0.96,
+    "Beinen,"
+   ],
+   [
+    1.28,
+    1.4,
+    "die"
+   ],
+   [
+    1.4,
+    1.56,
+    "sind"
+   ],
+   [
+    1.56,
+    2.12,
+    "total"
+   ],
+   [
+    2.12,
+    2.84,
+    "verwahrlost."
+   ]
+  ]
+ },
+ {
+  "id": "5",
+  "voice": "Zubenelgenubi",
+  "say": "Ach du Scheiße! Die sind ja völlig im Arsch!",
+  "heard": "Ach du Scheiße, die sind ja völlig im Arsch.",
+  "dur": 2.95,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.16,
+    "Ach"
+   ],
+   [
+    0.16,
+    0.32,
+    "du"
+   ],
+   [
+    0.32,
+    1.06,
+    "Scheiße,"
+   ],
+   [
+    1.4,
+    1.5,
+    "die"
+   ],
+   [
+    1.5,
+    1.68,
+    "sind"
+   ],
+   [
+    1.68,
+    1.82,
+    "ja"
+   ],
+   [
+    1.82,
+    2.2,
+    "völlig"
+   ],
+   [
+    2.2,
+    2.48,
+    "im"
+   ],
+   [
+    2.48,
+    2.92,
+    "Arsch."
+   ]
+  ]
+ },
+ {
+  "id": "6",
+  "voice": "Kore",
+  "say": "Wie bitte?!",
+  "heard": "Wie bitte?",
+  "dur": 0.63,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.2,
+    "Wie"
+   ],
+   [
+    0.2,
+    0.44,
+    "bitte?"
+   ]
+  ]
+ },
+ {
+  "id": "6a",
+  "voice": "Zubenelgenubi",
+  "say": "Wie lange is'n das schon so?",
+  "heard": "Wie lang ist denn das schon so?",
+  "dur": 1.14,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.1,
+    "Wie"
+   ],
+   [
+    0.1,
+    0.26,
+    "lang"
+   ],
+   [
+    0.26,
+    0.44,
+    "ist"
+   ],
+   [
+    0.44,
+    0.54,
+    "denn"
+   ],
+   [
+    0.54,
+    0.66,
+    "das"
+   ],
+   [
+    0.66,
+    0.82,
+    "schon"
+   ],
+   [
+    0.82,
+    1.04,
+    "so?"
+   ]
+  ]
+ },
+ {
+  "id": "6b",
+  "voice": "Kore",
+  "say": "Seit der Hochzeit.",
+  "heard": "Seit der Hochzeit.",
+  "dur": 0.89,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.18,
+    "Seit"
+   ],
+   [
+    0.18,
+    0.36,
+    "der"
+   ],
+   [
+    0.36,
+    0.76,
+    "Hochzeit."
+   ]
+  ]
+ },
+ {
+  "id": "7",
+  "voice": "Zubenelgenubi",
+  "say": "Das linke is ja ganz krumm.",
+  "heard": "Das Linke ist ja ganz krumm.",
+  "dur": 1.43,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.1,
+    "Das"
+   ],
+   [
+    0.1,
+    0.42,
+    "Linke"
+   ],
+   [
+    0.42,
+    0.54,
+    "ist"
+   ],
+   [
+    0.54,
+    0.66,
+    "ja"
+   ],
+   [
+    0.66,
+    0.9,
+    "ganz"
+   ],
+   [
+    0.9,
+    1.4,
+    "krumm."
+   ]
+  ]
+ },
+ {
+  "id": "8",
+  "voice": "Kore",
+  "say": "Das kommt vom Reiten. Ich hab ein Pferd.",
+  "heard": "Das kommt vom Reiten. Ich habe ein Pferd.",
+  "dur": 1.85,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.12,
+    "Das"
+   ],
+   [
+    0.12,
+    0.26,
+    "kommt"
+   ],
+   [
+    0.26,
+    0.46,
+    "vom"
+   ],
+   [
+    0.46,
+    0.9,
+    "Reiten."
+   ],
+   [
+    1.2,
+    1.3,
+    "Ich"
+   ],
+   [
+    1.3,
+    1.42,
+    "habe"
+   ],
+   [
+    1.42,
+    1.52,
+    "ein"
+   ],
+   [
+    1.52,
+    1.82,
+    "Pferd."
+   ]
+  ]
+ },
+ {
+  "id": "8c",
+  "voice": "Zubenelgenubi",
+  "say": "'n Pferd?! Hier drauf?!",
+  "heard": "ein Pferd hier drauf?",
+  "dur": 1.96,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.12,
+    "ein"
+   ],
+   [
+    0.12,
+    0.96,
+    "Pferd"
+   ],
+   [
+    0.96,
+    1.2,
+    "hier"
+   ],
+   [
+    1.2,
+    1.58,
+    "drauf?"
+   ]
+  ]
+ },
+ {
+  "id": "8d",
+  "voice": "Kore",
+  "say": "Dreimal die Woche.",
+  "heard": "3-mal die Woche.",
+  "dur": 0.87,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.18,
+    "3"
+   ],
+   [
+    0.18,
+    0.4,
+    "-mal"
+   ],
+   [
+    0.4,
+    0.54,
+    "die"
+   ],
+   [
+    0.54,
+    0.68,
+    "Woche."
+   ]
+  ]
+ },
+ {
+  "id": "8e",
+  "voice": "Zubenelgenubi",
+  "say": "Tja. Kein Wunder, ne.",
+  "heard": "Tja, kein Wunder, ne?",
+  "dur": 1.32,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.3,
+    "Tja,"
+   ],
+   [
+    0.54,
+    0.7,
+    "kein"
+   ],
+   [
+    0.7,
+    1.1,
+    "Wunder,"
+   ],
+   [
+    1.16,
+    1.22,
+    "ne?"
+   ]
+  ]
+ },
+ {
+  "id": "8a",
+  "voice": "Zubenelgenubi",
+  "say": "Da is der Wurm drin.",
+  "heard": "Da ist der Wurm drin.",
+  "dur": 0.91,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.1,
+    "Da"
+   ],
+   [
+    0.1,
+    0.22,
+    "ist"
+   ],
+   [
+    0.22,
+    0.36,
+    "der"
+   ],
+   [
+    0.36,
+    0.6,
+    "Wurm"
+   ],
+   [
+    0.6,
+    0.78,
+    "drin."
+   ]
+  ]
+ },
+ {
+  "id": "8b",
+  "voice": "Kore",
+  "say": "Was?!",
+  "heard": "Was?",
+  "dur": 0.53,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.2,
+    "Was?"
+   ]
+  ]
+ },
+ {
+  "id": "9",
+  "voice": "Zubenelgenubi",
+  "say": "Soll ich's absägen?",
+  "heard": "Soll ich es absegen?",
+  "dur": 0.93,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.2,
+    "Soll"
+   ],
+   [
+    0.2,
+    0.28,
+    "ich"
+   ],
+   [
+    0.28,
+    0.38,
+    "es"
+   ],
+   [
+    0.38,
+    0.84,
+    "absegen?"
+   ]
+  ]
+ },
+ {
+  "id": "10",
+  "voice": "Kore",
+  "say": "Nein! Nur abziehen!",
+  "heard": "Nein! Nur abziehen!",
+  "dur": 2.0,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.38,
+    "Nein!"
+   ],
+   [
+    0.84,
+    1.18,
+    "Nur"
+   ],
+   [
+    1.18,
+    1.8,
+    "abziehen!"
+   ]
+  ]
+ },
+ {
+  "id": "10a",
+  "voice": "Zubenelgenubi",
+  "say": "So. Erst mal eine kleben.",
+  "heard": "So, erstmal eine Kleben.",
+  "dur": 1.47,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.18,
+    "So,"
+   ],
+   [
+    0.6,
+    0.8,
+    "erstmal"
+   ],
+   [
+    0.8,
+    1.04,
+    "eine"
+   ],
+   [
+    1.04,
+    1.38,
+    "Kleben."
+   ]
+  ]
+ },
+ {
+  "id": "12",
+  "voice": "Kore",
+  "say": "Tut das weh?",
+  "heard": "Tut das weh?",
+  "dur": 0.64,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.12,
+    "Tut"
+   ],
+   [
+    0.12,
+    0.3,
+    "das"
+   ],
+   [
+    0.3,
+    0.62,
+    "weh?"
+   ]
+  ]
+ },
+ {
+  "id": "13",
+  "voice": "Zubenelgenubi",
+  "say": "Mir nich.",
+  "heard": "Mianne?",
+  "dur": 0.58,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.46,
+    "Mianne?"
+   ]
+  ]
+ },
+ {
+  "id": "14",
+  "voice": "Kore",
+  "say": "Aber erst bei drei, ja?",
+  "heard": "Aber erst bei drei Jahren.",
+  "dur": 1.11,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.14,
+    "Aber"
+   ],
+   [
+    0.14,
+    0.32,
+    "erst"
+   ],
+   [
+    0.32,
+    0.5,
+    "bei"
+   ],
+   [
+    0.5,
+    0.78,
+    "drei"
+   ],
+   [
+    0.78,
+    1.02,
+    "Jahren."
+   ]
+  ]
+ },
+ {
+  "id": "15",
+  "voice": "Zubenelgenubi",
+  "say": "Eins.",
+  "heard": "Danke fürs Zuschauen.",
+  "dur": 0.54,
+  "route": "gemini block",
+  "words": [
+   [
+    0.38,
+    0.46,
+    "Danke"
+   ],
+   [
+    0.46,
+    0.48,
+    "fürs"
+   ],
+   [
+    0.48,
+    0.52,
+    "Zuschauen."
+   ]
+  ]
+ },
+ {
+  "id": "16",
+  "voice": "Kore",
+  "say": "Aaaaaaah!",
+  "heard": "AHHHHHHHHHHHHHHHHHHHHHHH",
+  "dur": 3.44,
+  "route": "gemini block",
+  "words": [
+   [
+    2.0,
+    3.4,
+    "AHHHHHHHHHHHHHHHHHHHHHHH"
+   ]
+  ]
+ },
+ {
+  "id": "17",
+  "voice": "Kore",
+  "say": "Und was ist mit zwei?!",
+  "heard": "Und was ist mit zwei?",
+  "dur": 1.21,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.1,
+    "Und"
+   ],
+   [
+    0.1,
+    0.24,
+    "was"
+   ],
+   [
+    0.24,
+    0.44,
+    "ist"
+   ],
+   [
+    0.44,
+    0.58,
+    "mit"
+   ],
+   [
+    0.58,
+    0.94,
+    "zwei?"
+   ]
+  ]
+ },
+ {
+  "id": "h1",
+  "voice": "Zubenelgenubi",
+  "say": "Sind die Haare noch vom Pferd?",
+  "heard": "Sind die Haare noch vom Vier?",
+  "dur": 1.92,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.18,
+    "Sind"
+   ],
+   [
+    0.18,
+    0.36,
+    "die"
+   ],
+   [
+    0.36,
+    0.86,
+    "Haare"
+   ],
+   [
+    0.86,
+    1.06,
+    "noch"
+   ],
+   [
+    1.06,
+    1.3,
+    "vom"
+   ],
+   [
+    1.3,
+    1.8,
+    "Vier?"
+   ]
+  ]
+ },
+ {
+  "id": "h2",
+  "voice": "Kore",
+  "say": "Das sind meine!",
+  "heard": "Das ist ein Miner.",
+  "dur": 1.44,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.12,
+    "Das"
+   ],
+   [
+    0.12,
+    0.34,
+    "ist"
+   ],
+   [
+    0.34,
+    0.44,
+    "ein"
+   ],
+   [
+    0.44,
+    1.42,
+    "Miner."
+   ]
+  ]
+ },
+ {
+  "id": "18",
+  "voice": "Zubenelgenubi",
+  "say": "Zwei.",
+  "heard": "SWR 2020",
+  "dur": 0.4,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.36,
+    "SWR"
+   ],
+   [
+    0.36,
+    0.36,
+    "2020"
+   ]
+  ]
  }
 ]
