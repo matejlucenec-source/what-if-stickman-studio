@@ -53,6 +53,12 @@
    "say": "Dit war der Junge."
   },
   {
+   "id": "i6",
+   "who": "S",
+   "how": "würdevoll, sein Lebensmotto",
+   "say": "Ick mach keene Fehler."
+  },
+  {
    "id": "1",
    "who": "C",
    "how": "im Weggehen",
@@ -213,6 +219,12 @@
    "who": "Z",
    "how": "noch wütender",
    "say": "Welcher Junge?!"
+  },
+  {
+   "id": "21d",
+   "who": "S",
+   "how": "kleinlaut, aber stolz",
+   "say": "Ick mach keene Fehler."
   },
   {
    "id": "22",
