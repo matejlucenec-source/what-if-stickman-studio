@@ -18,6 +18,6 @@ jobs:
         with: {path: ~/.cache/huggingface, key: whisper-small-v1}
       - env: {LINES: "${{ inputs.lines }}"}
         run: |
-          S=$(basename "$LINES" _lines.json); R=voice; grep -q '"casts"' "$LINES" && R=takes; timeout 1200 python3 schorsch/$R.py "$LINES" "schorsch/voice/$S" || echo "stopped early, keeping what is there"
+          S=$(basename "$LINES" _lines.json); R=voice; grep -q '"casts"' "$LINES" && R=takes; grep -q '"design"' "$LINES" && R=design; timeout 1200 python3 schorsch/$R.py "$LINES" "schorsch/voice/$S" || echo "stopped early, keeping what is there"
           git config user.name nowmation-bot; git config user.email bot@users.noreply.github.com
-          git add "schorsch/voice/$S"; git commit -qm "schorsch: voice $S"; git pull -q --rebase; git push -q
+          git add "schorsch/voice/$S"; git add schorsch/voices.json || true; git commit -qm "schorsch: voice $S"; git pull -q --rebase; git push -q
