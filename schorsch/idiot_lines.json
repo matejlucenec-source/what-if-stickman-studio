@@ -60,26 +60,21 @@
    "Gacrux"
   ],
   [
-   "Umbriel",
+   "Orus",
    "Gacrux"
   ],
   [
-   "Orus",
+   "Umbriel",
    "Gacrux"
   ],
   [
    "Zubenelgenubi",
    "Gacrux"
-  ],
-  [
-   "Fenrir",
-   "Gacrux"
   ]
  ],
  "ask": "Du bist Casting-Regisseur für eine trockene Berliner Handwerker-Serie. Alle Aufnahmen zeigen dieselbe Szene mit verschiedenen Stimmen. Höre genau hin. Gesucht: Schorsch klingt wie ein ECHTER Berliner Handwerker um 55 (rau, mittlere Tonlage, lebendige Satzmelodie, echter Dialekt, echte Gefühle), NICHT wie eine KI-Stimme, ein Hörbuch oder ein Navi. Bewerte für jede Aufnahme von 0 bis 10: echt, Gefühl, Berliner Dialekt, Komik der Pausen; dazu in einem Satz, was unecht klingt, und ob jeder Satz von der richtigen Person gesprochen wird. Nenne am Ende die beste und die zweitbeste Aufnahme mit Begründung. Sei streng.",
  "models": [
-  "gemini-3.1-flash-tts-preview",
-  "gemini-2.5-pro-preview-tts",
-  "gemini-2.5-flash-preview-tts"
+  "gemini-3.8-flash-tts",
+  "gemini-3.8-flash-lite-tts"
  ]
 }

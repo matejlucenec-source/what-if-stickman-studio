@@ -7,7 +7,7 @@ L = json.load(open(sys.argv[1])); out = sys.argv[2]; os.makedirs(out, exist_ok=T
 from faster_whisper import WhisperModel
 W = WhisperModel('small', compute_type='int8'); KEY = os.environ['GEMINI_API_KEY'].split()[0]
 def post(url, body, hdr): return json.load(urllib.request.urlopen(urllib.request.Request(url, data=json.dumps(body).encode(), headers={'Content-Type': 'application/json', **hdr}), timeout=120))
-MODELS = ['gemini-2.5-flash-preview-tts', 'gemini-3.1-flash-tts-preview', 'gemini-2.5-pro-preview-tts']      # each has its own free daily quota; one that says "used up" is not asked again
+MODELS = ['gemini-3.8-flash-tts', 'gemini-3.8-flash-lite-tts', 'gemini-2.5-flash-preview-tts', 'gemini-3.1-flash-tts-preview', 'gemini-2.5-pro-preview-tts']      # each has its own free daily quota; one that says "used up" is not asked again
 class Empty(Exception): pass
 def acted(prompt, v, w, two=None):
     while MODELS:
