@@ -1,6 +1,12 @@
 """Voices led by recordings of a real man (Thorsten-Voice, CC0, given away for speech synthesis) with Chatterbox Multilingual (MIT). No daily quota.
 python3 schorsch/human.py <lines.json> <out>. A line: {id, say, ref: emotion, ex: 0..1.5, cfg}. Best of several takes, judged by whisper and by length."""
 import difflib, glob, io, json, os, re, subprocess, sys, time, urllib.request
+if json.load(open(sys.argv[1])).get('transcribe'):      # only write down what is said in finished takes
+    from faster_whisper import WhisperModel
+    m = WhisperModel('medium', compute_type='int8'); os.makedirs(sys.argv[2], exist_ok=True)
+    for p in json.load(open(sys.argv[1]))['transcribe']:
+        r = [[round(w.start, 2), round(w.end, 2), w.word] for q in m.transcribe(p, language='de', word_timestamps=True, vad_filter=False, condition_on_previous_text=False)[0] for w in q.words]; json.dump(r, open(sys.argv[2] + '/' + p.split('/')[-2] + '_' + os.path.basename(p)[:-4] + '.json', 'w'), ensure_ascii=False); print(p, ' '.join(w[2] for w in r), flush=True)
+    sys.exit()
 import numpy as np, torch, torchaudio
 L = json.load(open(sys.argv[1])); out = sys.argv[2]; os.makedirs(out, exist_ok=True); torch.set_num_threads(4); W0 = '/tmp/thorsten'; os.makedirs(W0, exist_ok=True)
 if any(not l['ref'].endswith('.mp3') for l in L['lines']) and not glob.glob(W0 + '/**/*.wav', recursive=True):
