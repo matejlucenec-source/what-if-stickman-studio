@@ -56,3 +56,9 @@ Episode "Beim Waxing": `beene_lines.json`, `make6.py`, `build3d/js/schorsch6.js`
 - No couch rolling down the street. The couch collapses inside and the lamp falls on her head. The phone call goes to an old customer (Frau Krause, taped balcony, taped postman), not to his wife.
 - Files: salon4 = make9/mix9/schorsch9.js, stelle4 = make10/mix10/schorsch10.js.
 - Channel name chosen 30 Dec: **Schorsch klebt** (@schorschklebt), YouTube + Instagram + TikTok. Art: `art.py` (orange ground, headline = strips of silver tape, Anton). Stills: episode json with `"cover": "a"|"p"|"b"` (schorsch9) or `"k"` (schorsch10), no caps, mouth open.
+
+## Rules from 30 December, evening (new salon episode, approved script "Wo Sie schon mal da sind")
+- Structure he likes (eene_roochen): everyday job, tired dry narrator looking back ("Mein Fehler war: Ich hab mich umjedreht."), short lines, ONE sentence that comes back and flips ("Wo Sie schon mal da sind." / "Fuenf Minuten."). No gag piling, no inspecting the woman like a machine.
+- The mix-up is SEEN: her leg and the crooked bed leg hang side by side in one picture, he holds the wrong one.
+- Files: salon5_lines (Schorsch + customer, one take) + salon5b_lines (cosmetician, Ben), salon5_story, `cut9.py <dir> salon5`, `make11.py <dir>`, page schorsch11, `mix11.py <voice dir> <frames> <out>`. render.js skips frames that exist: delete them before a shot is rendered again. Always look at a dense sheet (every 18th frame), not only at single stills: faceTo follows the head and can run through the bed.
+- people.js: Schorsch's left eye has its own lid (the reduced mesh has none there).

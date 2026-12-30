@@ -19,6 +19,9 @@ P = {'Schorsch-Klebt-Profil': (1000, 1000, f'{base}<body style="width:1000px;hei
  'Schorsch-Klebt-Banner': (2048, 1152, f'{base}<body style="width:2048px;height:1152px;{Y}">' + tape('', 2300, 60, -9, 10, 5, extra='left:-120px;top:150px;opacity:.9') + tape('', 2300, 60, 6, 10, 6, extra='left:-120px;top:905px;opacity:.9') + f'<img src="{uri(body)}" style="position:absolute;left:1270px;top:385px;width:560px;filter:saturate(1.15) brightness(1.1) drop-shadow(0 0 18px rgba(60,15,0,.6))">' + tape('SCHORSCH KLEBT', 850, 205, -2, 118, 7, extra='left:425px;top:425px') + tape('ICH MACH KEENE FEHLER. DIT WAR DER JUNGE.', 770, 74, 1, 42, 8, extra='left:465px;top:652px')),
  'Schorsch-Beim-Waxing-Cover': (1080, 1920, cover(a, tape('WAXING MIT', 700, 160, -4, 118, 2, extra='left:70px;top:262px') + tape('PANZERTAPE', 900, 225, 2, 172, 3, '#b3140c', extra='left:95px;top:405px'))),
  'Schorsch-Vorstellungsgespraech-Cover': (1080, 1920, cover(k, tape('HÄLT DIT', 640, 190, -3, 150, 4, extra='left:80px;top:250px') + tape('NOCH?', 620, 235, 3, 198, 9, '#b3140c', extra='left:380px;top:425px')))}
+def down(im, d):      # picture lower, the wall above is mirrored
+    o = Image.new('RGB', im.size); o.paste(im, (0, d)); o.paste(im.crop((0, 0, im.width, d)).transpose(Image.FLIP_TOP_BOTTOM), (0, 0)); return o
+P['Schorsch-Wo-Sie-schon-mal-da-sind-Cover'] = (1080, 1920, cover(down(Image.open(f'{S}/d.png').convert('RGB'), 215), tape('FALSCHES', 760, 185, -3, 146, 11, extra='left:70px;top:215px') + tape('BEIN!', 640, 235, 3, 205, 12, '#b3140c', extra='left:370px;top:385px')))
 async def main():
     async with async_playwright() as p:
         b = await p.chromium.launch()
