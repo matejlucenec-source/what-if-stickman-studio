@@ -1,0 +1,361 @@
+{
+ "slug": "turek_horucava",
+ "kind": "short",
+ "only": "sk",
+ "pair": "turek",
+ "angle": "choice",
+ "mood": "tension",
+ "date": "2027-01-04",
+ "scenes": [
+  {
+   "say": "Noviny píšu, že tvoj stroj je podvod. A majú pravdu.",
+   "set": "desk",
+   "cam": [
+    0.5,
+    0.5,
+    1.0,
+    1.3
+   ],
+   "puppets": [
+    {
+     "kind": "muz",
+     "x": 0.36,
+     "s": 0.3,
+     "face": 1,
+     "arm": [
+      1.2,
+      0.4
+     ]
+    }
+   ],
+   "hold": 0.14,
+   "red": {
+    "kind": "letter",
+    "x": 0.66,
+    "y": 0.46,
+    "at": 0
+   },
+   "big": [
+    {
+     "t": "PODVOD",
+     "at": "@podvod",
+     "x": 0.5,
+     "y": 0.2
+    }
+   ],
+   "sfx": [
+    [
+     "knock",
+     "@pravdu"
+    ]
+   ]
+  },
+  {
+   "say": "Baltimore, máj tisíc osemsto dvadsať sedem. Tvoj šachový stroj Turek je slávny.",
+   "set": "salon",
+   "cam": [
+    0.6,
+    0.5,
+    1.1,
+    1.35
+   ],
+   "puppets": [
+    {
+     "kind": "turek",
+     "x": 0.6,
+     "s": 0.36,
+     "face": -1,
+     "arm": [
+      0.9,
+      0.6
+     ],
+     "arm2": [
+      1.6,
+      0.3
+     ],
+     "arm_at": "@Turek"
+    }
+   ],
+   "hold": 0.14,
+   "big": [
+    {
+     "t": "1827",
+     "at": "@tisíc",
+     "x": 0.5,
+     "y": 0.2
+    }
+   ]
+  },
+  {
+   "say": "Ľudia veria, že figúrky ťahá stroj. V skrini však sedí hráč William Schlumberger.",
+   "set": "salon",
+   "cam": [
+    0.5,
+    0.55,
+    1.0,
+    1.2
+   ],
+   "puppets": [
+    {
+     "kind": "turek",
+     "x": 0.5,
+     "s": 0.5,
+     "face": -1,
+     "arm": [
+      0.9,
+      0.6
+     ],
+     "cut": true
+    },
+    {
+     "kind": "muz",
+     "x": 0.615,
+     "s": 0.111,
+     "face": -1,
+     "sit": true,
+     "y": 0.76,
+     "lean": 0.2,
+     "arm": [
+      1.7,
+      0.5
+     ]
+    }
+   ],
+   "hold": 0.14,
+   "red": {
+    "kind": "king",
+    "x": 0.3,
+    "y": 0.3,
+    "at": "@figúrky"
+   }
+  },
+  {
+   "say": "Po predstavení vylezie zo skrine celý spotený.",
+   "set": "skrina",
+   "cam": [
+    0.5,
+    0.5,
+    1.1,
+    1.4
+   ],
+   "puppets": [
+    {
+     "kind": "muz",
+     "x": 0.5,
+     "s": 0.3,
+     "face": -1,
+     "sit": true,
+     "lean": 0.3,
+     "arm": [
+      1.4,
+      0.6
+     ],
+     "arm2": [
+      2.6,
+      0.2
+     ],
+     "arm_at": "@vylezie"
+    }
+   ],
+   "hold": 0.14,
+   "red": {
+    "kind": "candle",
+    "x": 0.72,
+    "y": 0.62,
+    "at": "@spotený"
+   }
+  },
+  {
+   "say": "Dvaja chlapci zo strechy kôlne za sálou ho uvidia.",
+   "set": "town",
+   "cam": [
+    0.5,
+    0.4,
+    1.0,
+    1.2
+   ],
+   "puppets": [
+    {
+     "kind": "chlapec",
+     "x": 0.26,
+     "s": 0.1,
+     "face": 1,
+     "y": 0.7
+    },
+    {
+     "kind": "chlapec",
+     "x": 0.36,
+     "s": 0.1,
+     "face": 1,
+     "y": 0.7
+    },
+    {
+     "kind": "muz",
+     "x": 0.66,
+     "s": 0.3,
+     "face": -1,
+     "lean": 0.1,
+     "dur": 1.5,
+     "from": 0.56
+    }
+   ],
+   "hold": 0.14,
+   "big": [
+    {
+     "t": "2",
+     "at": "@Dvaja",
+     "x": 0.5,
+     "y": 0.2
+    }
+   ],
+   "sfx": [
+    [
+     "knock",
+     "@uvidia"
+    ]
+   ]
+  },
+  {
+   "say": "A noviny Baltimore Gazette to napíšu.",
+   "set": "desk",
+   "cam": [
+    0.5,
+    0.5,
+    1.0,
+    1.25
+   ],
+   "puppets": [
+    {
+     "kind": "muz",
+     "x": 0.36,
+     "s": 0.3,
+     "face": 1,
+     "arm": [
+      1.2,
+      0.4
+     ]
+    }
+   ],
+   "hold": 0.14,
+   "red": {
+    "kind": "letter",
+    "x": 0.66,
+    "y": 0.46,
+    "at": "@napíšu"
+   },
+   "sfx": [
+    [
+     "ding",
+     "@napíšu"
+    ]
+   ]
+  },
+  {
+   "say": "Si majiteľ stroja. Priznáš to, alebo zaprieš? A čo sa stane potom?",
+   "set": "salon",
+   "cam": [
+    0.5,
+    0.5,
+    1.2,
+    1.0
+   ],
+   "puppets": [
+    {
+     "kind": "muz",
+     "x": 0.26,
+     "s": 0.3,
+     "face": 1,
+     "arm": [
+      0.4,
+      0.5
+     ],
+     "arm2": [
+      1.4,
+      0.3
+     ],
+     "arm_at": "@Priznáš"
+    },
+    {
+     "kind": "turek",
+     "x": 0.66,
+     "s": 0.34,
+     "face": -1,
+     "arm": [
+      0.9,
+      0.6
+     ]
+    }
+   ],
+   "hold": 0.14,
+   "big": [
+    {
+     "t": "?",
+     "at": "@Priznáš",
+     "x": 0.5,
+     "y": 0.2
+    }
+   ]
+  },
+  {
+   "say": "Čo urobil majiteľ Mälzel a čo urobili ľudia, je v dlhom videu. Ty by si to priznal?",
+   "set": "salon",
+   "cam": [
+    0.5,
+    0.5,
+    1.25,
+    1.0
+   ],
+   "puppets": [
+    {
+     "kind": "turek",
+     "x": 0.6,
+     "s": 0.36,
+     "face": -1,
+     "arm": [
+      0.9,
+      0.6
+     ]
+    }
+   ],
+   "hold": 0.14,
+   "big": [
+    {
+     "t": "?",
+     "at": "@priznal",
+     "x": 0.5,
+     "y": 0.2
+    }
+   ]
+  }
+ ],
+ "thumb_file": "turek_horucava_thumb.jpg",
+ "sources": [
+  "https://en.wikipedia.org/wiki/Mechanical_Turk",
+  "https://www.history.com/articles/how-a-phony-18th-century-chess-robot-fooled-the-world",
+  "https://www.discovermagazine.com/the-mechanical-turk-how-a-chess-playing-hoax-inspired-real-computers-40766",
+  "https://spectator.sme.sk/c/20913877/kempelen-invented-much-more-than-just-the-turk-a-chess-playing-automaton.html",
+  "https://en.wikipedia.org/wiki/Wolfgang_von_Kempelen%27s_speaking_machine",
+  "https://www.deutsches-museum.de/en/museum-island/programme/event/vorfuehrung-kempelenscher-sprechapparat",
+  "https://en.wikipedia.org/wiki/Wolfgang_von_Kempelen",
+  "https://www.americanheritage.com/echec?page=7",
+  "https://www.chess.com/blog/batgirl/the-last-of-a-veteran-chess-player---the-turk"
+ ],
+ "thumb": {
+  "set": "salon",
+  "cam": [
+   0.5,
+   0.5,
+   1,
+   1
+  ],
+  "puppets": []
+ },
+ "post": {
+  "sk": {
+   "title": "Šachový stroj odhalili. Priznáš, alebo zaprieš?",
+   "question": "Priznal by si to, alebo zaprel?",
+   "hashtags": "#kempelen #šach #história #shorts",
+   "description": "Baltimore, máj 1827: dvaja chlapci zo strechy kôlne videli, ako hráč William Schlumberger po predstavení vylieza zo skrine šachového automatu Turek. Baltimore Gazette to napísal, majiteľ Mälzel všetko hneď zaprel. Pocity sú dokreslené. Celý príbeh je v dlhom videu.\n\nZdroje:\nhttps://en.wikipedia.org/wiki/Mechanical_Turk\nhttps://www.history.com/articles/how-a-phony-18th-century-chess-robot-fooled-the-world\nhttps://www.discovermagazine.com/the-mechanical-turk-how-a-chess-playing-hoax-inspired-real-computers-40766\nhttps://spectator.sme.sk/c/20913877/kempelen-invented-much-more-than-just-the-turk-a-chess-playing-automaton.html\nhttps://en.wikipedia.org/wiki/Wolfgang_von_Kempelen%27s_speaking_machine\nhttps://www.deutsches-museum.de/en/museum-island/programme/event/vorfuehrung-kempelenscher-sprechapparat\nhttps://en.wikipedia.org/wiki/Wolfgang_von_Kempelen\nhttps://www.americanheritage.com/echec?page=7\nhttps://www.chess.com/blog/batgirl/the-last-of-a-veteran-chess-player---the-turk"
+  }
+ }
+}

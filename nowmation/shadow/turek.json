@@ -1,0 +1,2702 @@
+{
+ "slug": "turek",
+ "kind": "long",
+ "only": "sk",
+ "date": "2027-01-04",
+ "mood": "tension",
+ "scenes": [
+  {
+   "say": "Napoleon práve prehral šach so strojom. Ten stroj si ty.",
+   "set": "salon",
+   "cam": [
+    0.5,
+    0.5,
+    1.0,
+    1.25
+   ],
+   "puppets": [
+    {
+     "kind": "napoleon",
+     "x": 0.2,
+     "s": 0.44,
+     "face": 1,
+     "arm": [
+      0.6,
+      0.4
+     ],
+     "arm2": [
+      1.5,
+      0.2
+     ],
+     "arm_at": "@prehral"
+    },
+    {
+     "kind": "turek",
+     "x": 0.6,
+     "s": 0.52,
+     "face": -1,
+     "arm": [
+      0.9,
+      0.6
+     ],
+     "arm2": [
+      1.6,
+      0.3
+     ],
+     "arm_at": "@Napoleon"
+    }
+   ],
+   "hold": 0.14,
+   "red": {
+    "kind": "king",
+    "x": 0.4,
+    "y": 0.45,
+    "at": "@prehral"
+   },
+   "big": [
+    {
+     "t": "TY",
+     "at": "@ty",
+     "x": 0.5,
+     "y": 0.18
+    }
+   ],
+   "sfx": [
+    [
+     "knock",
+     "@ty"
+    ]
+   ]
+  },
+  {
+   "say": "Sedíš skrčený v drevenej skrini. Nad hlavou šachovnica, vedľa sviečka.",
+   "set": "skrina",
+   "cam": [
+    0.5,
+    0.55,
+    1.0,
+    1.2
+   ],
+   "puppets": [
+    {
+     "kind": "muz",
+     "x": 0.46,
+     "s": 0.46,
+     "face": -1,
+     "sit": true,
+     "lean": 0.15,
+     "arm": [
+      1.4,
+      0.6
+     ],
+     "arm2": [
+      1.9,
+      0.3
+     ],
+     "arm_at": "@šachovnica"
+    }
+   ],
+   "hold": 0.14,
+   "red": {
+    "kind": "candle",
+    "x": 0.76,
+    "y": 0.64,
+    "at": "@sviečka"
+   }
+  },
+  {
+   "say": "Celá Európa verí, že hrá stroj. Ak ťa nájdu, podvod je odhalený.",
+   "set": "salon",
+   "cam": [
+    0.5,
+    0.5,
+    1.0,
+    1.2
+   ],
+   "puppets": [
+    {
+     "kind": "turek",
+     "x": 0.5,
+     "s": 0.78,
+     "face": -1,
+     "arm": [
+      0.9,
+      0.6
+     ],
+     "cut": true
+    },
+    {
+     "kind": "muz",
+     "x": 0.556,
+     "s": 0.173,
+     "face": -1,
+     "sit": true,
+     "y": 0.737,
+     "lean": 0.2,
+     "arm": [
+      1.7,
+      0.5
+     ],
+     "at": "@ťa"
+    }
+   ],
+   "hold": 0.14,
+   "big": [
+    {
+     "t": "PODVOD",
+     "at": "@podvod",
+     "x": 0.5,
+     "y": 0.18
+    }
+   ],
+   "sfx": [
+    [
+     "knock",
+     "@nájdu"
+    ]
+   ]
+  },
+  {
+   "say": "Raz ťa naozaj uvidia. A potom sa stane niečo, čo by si nečakal.",
+   "set": "skrina",
+   "cam": [
+    0.5,
+    0.5,
+    1.15,
+    1.0
+   ],
+   "puppets": [
+    {
+     "kind": "muz",
+     "x": 0.46,
+     "s": 0.46,
+     "face": -1,
+     "sit": true,
+     "lean": 0.15,
+     "arm": [
+      0.4,
+      0.6
+     ],
+     "arm2": [
+      0.2,
+      0.3
+     ],
+     "arm_at": "@uvidia"
+    }
+   ],
+   "hold": 0.14,
+   "red": {
+    "kind": "gear",
+    "x": 0.74,
+    "y": 0.45,
+    "at": "@rozobral"
+   },
+   "big": [
+    {
+     "t": "?",
+     "at": "@nečakal",
+     "x": 0.5,
+     "y": 0.18
+    }
+   ]
+  },
+  {
+   "say": "Viedeň, rok tisíc sedemsto šesťdesiat deväť. Zámok Schönbrunn.",
+   "set": "salon",
+   "cam": [
+    0.5,
+    0.5,
+    1.0,
+    1.15
+   ],
+   "puppets": [
+    {
+     "kind": "zena",
+     "x": 0.5,
+     "s": 0.46,
+     "face": 1,
+     "crown": true
+    }
+   ],
+   "hold": 0.14,
+   "big": [
+    {
+     "t": "1769",
+     "at": "@tisíc",
+     "x": 0.5,
+     "y": 0.18
+    }
+   ]
+  },
+  {
+   "say": "Pred cisárovnou Máriou Teréziou čaruje francúzsky kúzelník Pelletier.",
+   "set": "salon",
+   "cam": [
+    0.5,
+    0.5,
+    1.0,
+    1.2
+   ],
+   "puppets": [
+    {
+     "kind": "zena",
+     "x": 0.82,
+     "s": 0.44,
+     "face": -1,
+     "crown": true
+    },
+    {
+     "kind": "muz",
+     "x": 0.4,
+     "s": 0.42,
+     "face": 1,
+     "arm": [
+      0.5,
+      0.5
+     ],
+     "arm2": [
+      2.6,
+      0.2
+     ],
+     "arm_at": "@čaruje"
+    }
+   ],
+   "hold": 0.14,
+   "red": {
+    "kind": "heart",
+    "x": 0.55,
+    "y": 0.3,
+    "at": "@kúzelník"
+   }
+  },
+  {
+   "say": "Pozerá aj úradník z Prešporka, dnešnej Bratislavy. Volá sa Wolfgang Kempelen.",
+   "set": "salon",
+   "cam": [
+    0.4,
+    0.5,
+    1.0,
+    1.25
+   ],
+   "puppets": [
+    {
+     "kind": "muz",
+     "x": 0.3,
+     "s": 0.46,
+     "face": 1,
+     "dur": 2,
+     "from": 0.1
+    }
+   ],
+   "hold": 0.14,
+   "big": [
+    {
+     "t": "KEMPELEN",
+     "at": "@Kempelen",
+     "x": 0.5,
+     "y": 0.18
+    }
+   ]
+  },
+  {
+   "say": "Kempelen cisárovnej sľúbi, že prinesie niečo lepšie.",
+   "set": "salon",
+   "cam": [
+    0.5,
+    0.5,
+    1.05,
+    1.25
+   ],
+   "puppets": [
+    {
+     "kind": "muz",
+     "x": 0.3,
+     "s": 0.44,
+     "face": 1,
+     "arm": [
+      0.5,
+      0.5
+     ],
+     "arm2": [
+      1.6,
+      0.3
+     ],
+     "arm_at": "@sľúbi"
+    },
+    {
+     "kind": "zena",
+     "x": 0.72,
+     "s": 0.44,
+     "face": -1,
+     "crown": true
+    }
+   ],
+   "hold": 0.14
+  },
+  {
+   "say": "O pol roka ho prinesie. Drevená skriňa a na nej figurína v turbane.",
+   "set": "salon",
+   "cam": [
+    0.5,
+    0.55,
+    1.0,
+    1.2
+   ],
+   "puppets": [
+    {
+     "kind": "turek",
+     "x": 0.58,
+     "s": 0.5,
+     "face": -1,
+     "arm": [
+      0.9,
+      0.6
+     ],
+     "dur": 2.5,
+     "from": 1.2
+    },
+    {
+     "kind": "muz",
+     "x": 0.18,
+     "s": 0.42,
+     "face": 1
+    }
+   ],
+   "hold": 0.14,
+   "big": [
+    {
+     "t": "1770",
+     "at": "@pol",
+     "x": 0.5,
+     "y": 0.18
+    }
+   ],
+   "sfx": [
+    [
+     "knock",
+     "@skriňa"
+    ]
+   ]
+  },
+  {
+   "say": "Volajú ho Turek. A hrá šach.",
+   "set": "salon",
+   "cam": [
+    0.6,
+    0.5,
+    1.2,
+    1.45
+   ],
+   "puppets": [
+    {
+     "kind": "turek",
+     "x": 0.6,
+     "s": 0.52,
+     "face": -1,
+     "arm": [
+      0.9,
+      0.6
+     ],
+     "arm2": [
+      1.7,
+      0.3
+     ],
+     "arm_at": "@hrá"
+    }
+   ],
+   "hold": 0.14,
+   "red": {
+    "kind": "king",
+    "x": 0.36,
+    "y": 0.44,
+    "at": "@šach"
+   },
+   "sfx": [
+    [
+     "ding",
+     "@šach"
+    ]
+   ]
+  },
+  {
+   "say": "Kempelen postupne otvára všetky dvierka skrine. Vnútri sú kolieska.",
+   "set": "salon",
+   "cam": [
+    0.5,
+    0.55,
+    1.0,
+    1.2
+   ],
+   "puppets": [
+    {
+     "kind": "turek",
+     "x": 0.58,
+     "s": 0.5,
+     "face": -1,
+     "arm": [
+      0.9,
+      0.6
+     ],
+     "open": true
+    },
+    {
+     "kind": "muz",
+     "x": 0.22,
+     "s": 0.44,
+     "face": 1,
+     "arm": [
+      0.4,
+      0.5
+     ],
+     "arm2": [
+      1.4,
+      0.3
+     ],
+     "arm_at": "@otvára"
+    }
+   ],
+   "hold": 0.14,
+   "red": {
+    "kind": "gear",
+    "x": 0.58,
+    "y": 0.28,
+    "at": "@kolieska"
+   }
+  },
+  {
+   "say": "Do skrine posvieti sviečkou. Každý vidí, že vnútri nikto nie je.",
+   "set": "salon",
+   "cam": [
+    0.5,
+    0.55,
+    1.05,
+    1.3
+   ],
+   "puppets": [
+    {
+     "kind": "turek",
+     "x": 0.58,
+     "s": 0.5,
+     "face": -1,
+     "arm": [
+      0.9,
+      0.6
+     ],
+     "open": true
+    },
+    {
+     "kind": "muz",
+     "x": 0.3,
+     "s": 0.44,
+     "face": 1,
+     "hold": "candle",
+     "arm": [
+      1.3,
+      0.3
+     ]
+    }
+   ],
+   "hold": 0.14,
+   "big": [
+    {
+     "t": "NIKTO",
+     "at": "@nikto",
+     "x": 0.5,
+     "y": 0.18
+    }
+   ]
+  },
+  {
+   "say": "Lenže ty tam si. Práve sa posúvaš na sedadle tam, kam svetlo nedosiahne.",
+   "set": "salon",
+   "cam": [
+    0.5,
+    0.6,
+    1.0,
+    1.3
+   ],
+   "puppets": [
+    {
+     "kind": "turek",
+     "x": 0.5,
+     "s": 0.78,
+     "face": -1,
+     "arm": [
+      0.9,
+      0.6
+     ],
+     "cut": true
+    },
+    {
+     "kind": "muz",
+     "x": 0.556,
+     "s": 0.173,
+     "face": -1,
+     "sit": true,
+     "y": 0.737,
+     "lean": 0.2,
+     "arm": [
+      1.7,
+      0.5
+     ],
+     "dur": 2.2,
+     "at": "@posúvaš",
+     "from": 0.49
+    }
+   ],
+   "hold": 0.14,
+   "red": {
+    "kind": "candle",
+    "x": 0.2,
+    "y": 0.62,
+    "at": "@svetlo"
+   },
+   "sfx": [
+    [
+     "knock",
+     "@ty"
+    ]
+   ]
+  },
+  {
+   "say": "Kolieska sú len kulisa. Za nimi je miesto pre teba.",
+   "set": "salon",
+   "cam": [
+    0.45,
+    0.62,
+    1.1,
+    1.4
+   ],
+   "puppets": [
+    {
+     "kind": "turek",
+     "x": 0.5,
+     "s": 0.78,
+     "face": -1,
+     "arm": [
+      0.9,
+      0.6
+     ],
+     "cut": true
+    },
+    {
+     "kind": "muz",
+     "x": 0.556,
+     "s": 0.173,
+     "face": -1,
+     "sit": true,
+     "y": 0.737,
+     "lean": 0.2,
+     "arm": [
+      1.7,
+      0.5
+     ]
+    }
+   ],
+   "hold": 0.14,
+   "big": [
+    {
+     "t": "KULISA",
+     "at": "@kulisa",
+     "x": 0.5,
+     "y": 0.18
+    }
+   ]
+  },
+  {
+   "say": "Prvý si sadne šľachtic z cisárskeho dvora, Ludwig Cobenzl.",
+   "set": "salon",
+   "cam": [
+    0.5,
+    0.5,
+    1.0,
+    1.2
+   ],
+   "puppets": [
+    {
+     "kind": "muz",
+     "x": 0.2,
+     "s": 0.44,
+     "face": 1,
+     "dur": 1.5,
+     "from": 0
+    },
+    {
+     "kind": "turek",
+     "x": 0.6,
+     "s": 0.52,
+     "face": -1,
+     "arm": [
+      0.9,
+      0.6
+     ]
+    }
+   ],
+   "hold": 0.14
+  },
+  {
+   "say": "Ako vieš, kam potiahol? Každá figúrka má na spodku magnet.",
+   "set": "skrina",
+   "cam": [
+    0.5,
+    0.45,
+    1.0,
+    1.3
+   ],
+   "puppets": [
+    {
+     "kind": "muz",
+     "x": 0.46,
+     "s": 0.46,
+     "face": -1,
+     "sit": true,
+     "lean": 0.15,
+     "arm": [
+      1.6,
+      0.3
+     ]
+    }
+   ],
+   "hold": 0.14,
+   "red": {
+    "kind": "magnet",
+    "x": 0.7,
+    "y": 0.5,
+    "at": "@magnet"
+   },
+   "big": [
+    {
+     "t": "?",
+     "at": "@Ako",
+     "x": 0.5,
+     "y": 0.18
+    }
+   ]
+  },
+  {
+   "say": "Pod doskou visia na nitkách kovové pliešky. Keď figúrku zdvihne, jeden pliešok spadne.",
+   "set": "skrina",
+   "cam": [
+    0.5,
+    0.3,
+    1.2,
+    1.6
+   ],
+   "puppets": [
+    {
+     "kind": "muz",
+     "x": 0.46,
+     "s": 0.46,
+     "face": -1,
+     "sit": true,
+     "lean": 0.15,
+     "arm": [
+      1.9,
+      0.2
+     ]
+    }
+   ],
+   "hold": 0.14,
+   "red": {
+    "kind": "king",
+    "x": 0.3,
+    "y": 0.5,
+    "at": "@zdvihne"
+   },
+   "sfx": [
+    [
+     "knock",
+     "@spadne"
+    ]
+   ]
+  },
+  {
+   "say": "Keď ju položí, iný pliešok vyskočí hore. Vidíš celú partiu zospodu.",
+   "set": "skrina",
+   "cam": [
+    0.5,
+    0.35,
+    1.3,
+    1.1
+   ],
+   "puppets": [
+    {
+     "kind": "muz",
+     "x": 0.46,
+     "s": 0.46,
+     "face": -1,
+     "sit": true,
+     "lean": 0.15,
+     "arm": [
+      1.9,
+      0.2
+     ],
+     "arm2": [
+      2.3,
+      0.1
+     ],
+     "arm_at": "@vyskočí"
+    }
+   ],
+   "hold": 0.14,
+   "big": [
+    {
+     "t": "64",
+     "at": "@celú",
+     "x": 0.5,
+     "y": 0.7
+    }
+   ]
+  },
+  {
+   "say": "Ty pohneš pákou. Ruka Turka nad tebou zdvihne figúrku a položí ju.",
+   "set": "salon",
+   "cam": [
+    0.5,
+    0.5,
+    1.0,
+    1.25
+   ],
+   "puppets": [
+    {
+     "kind": "turek",
+     "x": 0.5,
+     "s": 0.78,
+     "face": -1,
+     "arm": [
+      0.5,
+      0.6
+     ],
+     "cut": true,
+     "arm2": [
+      1.6,
+      0.3
+     ],
+     "arm_at": "@zdvihne"
+    },
+    {
+     "kind": "muz",
+     "x": 0.556,
+     "s": 0.173,
+     "face": -1,
+     "sit": true,
+     "y": 0.737,
+     "lean": 0.2,
+     "arm": [
+      1.4,
+      0.6
+     ],
+     "arm2": [
+      2.2,
+      0.3
+     ],
+     "arm_at": "@pákou"
+    }
+   ],
+   "hold": 0.14
+  },
+  {
+   "say": "Svieti ti sviečka. Dym ide rúrkou hore a von cez turban.",
+   "set": "skrina",
+   "cam": [
+    0.6,
+    0.5,
+    1.0,
+    1.3
+   ],
+   "puppets": [
+    {
+     "kind": "muz",
+     "x": 0.46,
+     "s": 0.46,
+     "face": -1,
+     "sit": true,
+     "lean": 0.15,
+     "arm": [
+      0.4,
+      0.6
+     ]
+    }
+   ],
+   "hold": 0.14,
+   "red": {
+    "kind": "candle",
+    "x": 0.76,
+    "y": 0.62,
+    "at": "@sviečka"
+   }
+  },
+  {
+   "say": "Na stole horia ďalšie sviečky. Tvoj dym medzi nimi nikto nezbadá.",
+   "set": "salon",
+   "cam": [
+    0.5,
+    0.4,
+    1.0,
+    1.25
+   ],
+   "puppets": [
+    {
+     "kind": "turek",
+     "x": 0.6,
+     "s": 0.52,
+     "face": -1,
+     "arm": [
+      0.9,
+      0.6
+     ]
+    }
+   ],
+   "hold": 0.14,
+   "red": {
+    "kind": "candle",
+    "x": 0.3,
+    "y": 0.5,
+    "at": "@sviečky"
+   }
+  },
+  {
+   "say": "Cobenzl prehrá rýchlo. A Viedeň nehovorí o ničom inom.",
+   "set": "salon",
+   "cam": [
+    0.5,
+    0.5,
+    1.1,
+    1.3
+   ],
+   "puppets": [
+    {
+     "kind": "muz",
+     "x": 0.2,
+     "s": 0.44,
+     "face": 1,
+     "lean": 0.2
+    },
+    {
+     "kind": "turek",
+     "x": 0.6,
+     "s": 0.52,
+     "face": -1,
+     "arm": [
+      0.9,
+      0.6
+     ],
+     "arm2": [
+      1.7,
+      0.3
+     ],
+     "arm_at": "@prehrá"
+    }
+   ],
+   "hold": 0.14,
+   "red": {
+    "kind": "king",
+    "x": 0.4,
+    "y": 0.4,
+    "at": "@prehrá"
+   },
+   "big": [
+    {
+     "t": "MAT",
+     "at": "@prehrá",
+     "x": 0.5,
+     "y": 0.18
+    }
+   ],
+   "sfx": [
+    [
+     "ding",
+     "@prehrá"
+    ]
+   ]
+  },
+  {
+   "say": "Lenže Kempelen svoj stroj ukazovať nechce.",
+   "set": "desk",
+   "cam": [
+    0.5,
+    0.5,
+    1.0,
+    1.25
+   ],
+   "puppets": [
+    {
+     "kind": "muz",
+     "x": 0.4,
+     "s": 0.46,
+     "face": 1,
+     "arm": [
+      0.4,
+      0.5
+     ],
+     "arm2": [
+      1.5,
+      0.1
+     ],
+     "arm_at": "@nechce"
+    }
+   ],
+   "hold": 0.14,
+   "big": [
+    {
+     "t": "NIE",
+     "at": "@nechce",
+     "x": 0.5,
+     "y": 0.2
+    }
+   ],
+   "sfx": [
+    [
+     "knock",
+     "@nechce"
+    ]
+   ]
+  },
+  {
+   "say": "Vraví, že je to len hračka. Návštevám klame, že je pokazený.",
+   "set": "desk",
+   "cam": [
+    0.5,
+    0.5,
+    1.05,
+    1.3
+   ],
+   "puppets": [
+    {
+     "kind": "muz",
+     "x": 0.4,
+     "s": 0.46,
+     "face": 1,
+     "arm": [
+      1.2,
+      0.5
+     ]
+    },
+    {
+     "kind": "muz",
+     "x": 0.7,
+     "s": 0.42,
+     "face": -1,
+     "at": "@Návštevám"
+    }
+   ],
+   "hold": 0.14,
+   "red": {
+    "kind": "gear",
+    "x": 0.6,
+    "y": 0.32,
+    "at": "@pokazený"
+   }
+  },
+  {
+   "say": "Za desať rokov si s Turkom zahrá jediný súper, škótsky diplomat. Potom ho Kempelen rozoberie.",
+   "set": "room",
+   "cam": [
+    0.5,
+    0.5,
+    1.0,
+    1.2
+   ],
+   "puppets": [
+    {
+     "kind": "muz",
+     "x": 0.3,
+     "s": 0.44,
+     "face": 1,
+     "arm2": [
+      1.8,
+      0.4
+     ],
+     "arm_at": "@rozoberie"
+    }
+   ],
+   "hold": 0.14,
+   "red": {
+    "kind": "gear",
+    "x": 0.66,
+    "y": 0.5,
+    "at": "@rozoberie"
+   },
+   "big": [
+    {
+     "t": "1 SÚPER",
+     "at": "@jediný",
+     "x": 0.5,
+     "y": 0.18
+    }
+   ]
+  },
+  {
+   "say": "Ty si voľný. Ale nie nadlho.",
+   "set": "skrina",
+   "cam": [
+    0.5,
+    0.5,
+    1.0,
+    1.3
+   ],
+   "puppets": [],
+   "hold": 0.14,
+   "red": {
+    "kind": "candle",
+    "x": 0.5,
+    "y": 0.62,
+    "at": 0
+   },
+   "sfx": [
+    [
+     "knock",
+     "@nadlho"
+    ]
+   ]
+  },
+  {
+   "say": "V roku tisíc sedemsto osemdesiat jeden prikáže cisár Jozef Druhý: postav ho znova.",
+   "set": "throne",
+   "cam": [
+    0.5,
+    0.5,
+    1.0,
+    1.2
+   ],
+   "puppets": [
+    {
+     "kind": "cisar",
+     "x": 0.7,
+     "s": 0.46,
+     "face": -1,
+     "arm": [
+      0.4,
+      0.5
+     ],
+     "arm2": [
+      2.1,
+      0.3
+     ],
+     "arm_at": "@prikáže"
+    },
+    {
+     "kind": "muz",
+     "x": 0.3,
+     "s": 0.42,
+     "face": 1
+    }
+   ],
+   "hold": 0.14,
+   "big": [
+    {
+     "t": "1781",
+     "at": "@tisíc",
+     "x": 0.5,
+     "y": 0.18
+    }
+   ]
+  },
+  {
+   "say": "Do Viedne príde ruský veľkovojvoda Pavol. Turek ho nadchne a Pavol navrhne, aby Turek cestoval po Európe.",
+   "set": "salon",
+   "cam": [
+    0.5,
+    0.5,
+    1.0,
+    1.2
+   ],
+   "puppets": [
+    {
+     "kind": "cisar",
+     "x": 0.25,
+     "s": 0.44,
+     "face": 1,
+     "arm2": [
+      1.6,
+      0.3
+     ],
+     "arm_at": "@navrhne"
+    },
+    {
+     "kind": "turek",
+     "x": 0.62,
+     "s": 0.5,
+     "face": -1,
+     "arm": [
+      0.9,
+      0.6
+     ]
+    }
+   ],
+   "hold": 0.14,
+   "red": {
+    "kind": "heart",
+    "x": 0.44,
+    "y": 0.3,
+    "at": "@nadchne"
+   }
+  },
+  {
+   "say": "Paríž, tisíc sedemsto osemdesiat tri. K Turkovi si sadne najlepší hráč Európy, Philidor.",
+   "set": "salon",
+   "cam": [
+    0.5,
+    0.5,
+    1.0,
+    1.2
+   ],
+   "puppets": [
+    {
+     "kind": "muz",
+     "x": 0.2,
+     "s": 0.44,
+     "face": 1,
+     "dur": 1.5,
+     "from": 0
+    },
+    {
+     "kind": "turek",
+     "x": 0.6,
+     "s": 0.52,
+     "face": -1,
+     "arm": [
+      0.9,
+      0.6
+     ]
+    }
+   ],
+   "hold": 0.14,
+   "big": [
+    {
+     "t": "PARÍŽ",
+     "at": "@Paríž",
+     "x": 0.5,
+     "y": 0.18
+    }
+   ]
+  },
+  {
+   "say": "A ty prehráš. Philidor vraj potom povedal, že takú vyčerpávajúcu partiu ešte nehral.",
+   "set": "skrina",
+   "cam": [
+    0.5,
+    0.5,
+    1.0,
+    1.3
+   ],
+   "puppets": [
+    {
+     "kind": "muz",
+     "x": 0.46,
+     "s": 0.46,
+     "face": -1,
+     "sit": true,
+     "lean": 0.4,
+     "arm": [
+      0.3,
+      0.4
+     ]
+    }
+   ],
+   "hold": 0.14,
+   "red": {
+    "kind": "king",
+    "x": 0.7,
+    "y": 0.48,
+    "at": "@prehráš"
+   },
+   "big": [
+    {
+     "t": "PREHRA",
+     "at": "@prehráš",
+     "x": 0.5,
+     "y": 0.18
+    }
+   ],
+   "sfx": [
+    [
+     "knock",
+     "@prehráš"
+    ]
+   ]
+  },
+  {
+   "say": "Proti tebe hrá aj Benjamin Franklin, americký vyslanec v Paríži.",
+   "set": "salon",
+   "cam": [
+    0.5,
+    0.5,
+    1.0,
+    1.2
+   ],
+   "puppets": [
+    {
+     "kind": "richtar",
+     "x": 0.22,
+     "s": 0.44,
+     "face": 1,
+     "arm2": [
+      1.5,
+      0.4
+     ],
+     "arm_at": "@hrá"
+    },
+    {
+     "kind": "turek",
+     "x": 0.6,
+     "s": 0.52,
+     "face": -1,
+     "arm": [
+      0.9,
+      0.6
+     ],
+     "arm2": [
+      1.6,
+      0.3
+     ],
+     "arm_at": "@Franklin"
+    }
+   ],
+   "hold": 0.14,
+   "big": [
+    {
+     "t": "FRANKLIN",
+     "at": "@Franklin",
+     "x": 0.5,
+     "y": 0.18
+    }
+   ]
+  },
+  {
+   "say": "Londýn. Vstupné je päť šilingov. Pri skrini stojí spisovateľ Philip Thicknesse a ukazuje prstom.",
+   "set": "salon",
+   "cam": [
+    0.5,
+    0.5,
+    1.0,
+    1.2
+   ],
+   "puppets": [
+    {
+     "kind": "muz",
+     "x": 0.24,
+     "s": 0.44,
+     "face": 1,
+     "arm": [
+      0.4,
+      0.5
+     ],
+     "arm2": [
+      1.6,
+      0.1
+     ],
+     "arm_at": "@ukazuje"
+    },
+    {
+     "kind": "turek",
+     "x": 0.62,
+     "s": 0.5,
+     "face": -1,
+     "arm": [
+      0.9,
+      0.6
+     ]
+    }
+   ],
+   "hold": 0.14,
+   "big": [
+    {
+     "t": "5 ŠILINGOV",
+     "at": "@päť",
+     "x": 0.5,
+     "y": 0.18
+    }
+   ]
+  },
+  {
+   "say": "Píše, že vnútri sedí dieťa. A ty sedíš pár centimetrov od jeho prsta.",
+   "set": "salon",
+   "cam": [
+    0.5,
+    0.6,
+    1.1,
+    1.4
+   ],
+   "puppets": [
+    {
+     "kind": "turek",
+     "x": 0.5,
+     "s": 0.78,
+     "face": -1,
+     "arm": [
+      0.9,
+      0.6
+     ],
+     "cut": true
+    },
+    {
+     "kind": "muz",
+     "x": 0.556,
+     "s": 0.173,
+     "face": -1,
+     "sit": true,
+     "y": 0.737,
+     "lean": 0.35,
+     "arm": [
+      1.7,
+      0.5
+     ]
+    }
+   ],
+   "hold": 0.14,
+   "red": {
+    "kind": "letter",
+    "x": 0.2,
+    "y": 0.4,
+    "at": "@Píše"
+   },
+   "big": [
+    {
+     "t": "DIEŤA?",
+     "at": "@dieťa",
+     "x": 0.5,
+     "y": 0.18
+    }
+   ],
+   "sfx": [
+    [
+     "knock",
+     "@prsta"
+    ]
+   ]
+  },
+  {
+   "say": "Možno si myslíš: veď je to jasné. Každý musel tušiť, že vnútri je človek.",
+   "set": "salon",
+   "cam": [
+    0.5,
+    0.5,
+    1.0,
+    1.2
+   ],
+   "puppets": [
+    {
+     "kind": "turek",
+     "x": 0.6,
+     "s": 0.52,
+     "face": -1,
+     "arm": [
+      0.9,
+      0.6
+     ]
+    },
+    {
+     "kind": "zena",
+     "x": 0.22,
+     "s": 0.42,
+     "face": 1,
+     "arm2": [
+      1.5,
+      0.3
+     ],
+     "arm_at": "@tušiť"
+    }
+   ],
+   "hold": 0.14,
+   "big": [
+    {
+     "t": "?",
+     "at": "@jasné",
+     "x": 0.5,
+     "y": 0.18
+    }
+   ]
+  },
+  {
+   "say": "Máš pravdu, mnohí to tušia. Ale potom Kempelen otvorí dvierka a posvieti dnu. A ty sa v tme posunieš.",
+   "set": "salon",
+   "cam": [
+    0.5,
+    0.55,
+    1.0,
+    1.25
+   ],
+   "puppets": [
+    {
+     "kind": "turek",
+     "x": 0.5,
+     "s": 0.78,
+     "face": -1,
+     "arm": [
+      0.9,
+      0.6
+     ],
+     "cut": true
+    },
+    {
+     "kind": "muz",
+     "x": 0.556,
+     "s": 0.173,
+     "face": -1,
+     "sit": true,
+     "y": 0.737,
+     "lean": 0.2,
+     "arm": [
+      1.7,
+      0.5
+     ],
+     "dur": 1.5,
+     "at": "@posunieš",
+     "from": 0.5
+    },
+    {
+     "kind": "muz",
+     "x": 0.18,
+     "s": 0.44,
+     "face": 1,
+     "hold": "candle",
+     "arm": [
+      1.3,
+      0.3
+     ]
+    }
+   ],
+   "hold": 0.14,
+   "red": {
+    "kind": "candle",
+    "x": 0.3,
+    "y": 0.5,
+    "at": "@posvieti"
+   }
+  },
+  {
+   "say": "Ako presne to robíš, nikto nevie dokázať. Tušiť nestačí.",
+   "set": "skrina",
+   "cam": [
+    0.5,
+    0.5,
+    1.1,
+    1.3
+   ],
+   "puppets": [
+    {
+     "kind": "muz",
+     "x": 0.46,
+     "s": 0.46,
+     "face": -1,
+     "sit": true,
+     "lean": 0.15,
+     "arm": [
+      1.6,
+      0.4
+     ]
+    }
+   ],
+   "hold": 0.14,
+   "big": [
+    {
+     "t": "TUŠIŤ",
+     "at": "@Tušiť",
+     "x": 0.5,
+     "y": 0.18
+    }
+   ]
+  },
+  {
+   "say": "V roku tisíc osemsto štyri Kempelen zomrie. Jeho syn predá Turka mechanikovi Johannovi Mälzelovi.",
+   "set": "townnight",
+   "cam": [
+    0.5,
+    0.5,
+    1.0,
+    1.2
+   ],
+   "puppets": [
+    {
+     "kind": "muz",
+     "x": 0.3,
+     "s": 0.44,
+     "face": 1,
+     "hold": "purse",
+     "arm": [
+      0.9,
+      0.5
+     ]
+    },
+    {
+     "kind": "muz",
+     "x": 0.66,
+     "s": 0.44,
+     "face": -1,
+     "arm2": [
+      1.3,
+      0.5
+     ],
+     "arm_at": "@Mälzelovi"
+    }
+   ],
+   "hold": 0.14,
+   "red": {
+    "kind": "purse",
+    "x": 0.48,
+    "y": 0.38,
+    "at": "@predá"
+   },
+   "big": [
+    {
+     "t": "1804",
+     "at": "@tisíc",
+     "x": 0.5,
+     "y": 0.18
+    }
+   ]
+  },
+  {
+   "say": "Tisíc osemsto deväť. Napoleon dobyl Viedeň a býva na zámku Schönbrunn.",
+   "set": "salon",
+   "cam": [
+    0.5,
+    0.5,
+    1.0,
+    1.2
+   ],
+   "puppets": [
+    {
+     "kind": "napoleon",
+     "x": 0.4,
+     "s": 0.46,
+     "face": 1,
+     "dur": 2.5,
+     "from": 0.1
+    }
+   ],
+   "hold": 0.14,
+   "big": [
+    {
+     "t": "1809",
+     "at": "@Tisíc",
+     "x": 0.5,
+     "y": 0.18
+    }
+   ]
+  },
+  {
+   "say": "Sadne si k Turkovi. Ty pod doskou vidíš, ako sa pohne prvá figúrka.",
+   "set": "salon",
+   "cam": [
+    0.5,
+    0.5,
+    1.0,
+    1.2
+   ],
+   "puppets": [
+    {
+     "kind": "napoleon",
+     "x": 0.22,
+     "s": 0.44,
+     "face": 1,
+     "arm2": [
+      1.5,
+      0.2
+     ],
+     "arm_at": "@pohne"
+    },
+    {
+     "kind": "turek",
+     "x": 0.6,
+     "s": 0.52,
+     "face": -1,
+     "arm": [
+      0.9,
+      0.6
+     ]
+    }
+   ],
+   "hold": 0.14,
+   "red": {
+    "kind": "magnet",
+    "x": 0.42,
+    "y": 0.3,
+    "at": "@figúrka"
+   }
+  },
+  {
+   "say": "Napoleon urobí ťah, ktorý sa nesmie. Turek figúrku vráti na miesto.",
+   "set": "salon",
+   "cam": [
+    0.45,
+    0.45,
+    1.1,
+    1.35
+   ],
+   "puppets": [
+    {
+     "kind": "napoleon",
+     "x": 0.22,
+     "s": 0.44,
+     "face": 1,
+     "arm": [
+      0.4,
+      0.5
+     ],
+     "arm2": [
+      1.6,
+      0.2
+     ],
+     "arm_at": "@urobí"
+    },
+    {
+     "kind": "turek",
+     "x": 0.6,
+     "s": 0.52,
+     "face": -1,
+     "arm": [
+      0.9,
+      0.6
+     ],
+     "arm2": [
+      1.6,
+      0.3
+     ],
+     "arm_at": "@vráti"
+    }
+   ],
+   "hold": 0.14,
+   "red": {
+    "kind": "king",
+    "x": 0.42,
+    "y": 0.44,
+    "at": "@ťah"
+   }
+  },
+  {
+   "say": "Napoleon to skúsi znova. Turek figúrku zoberie zo šachovnice úplne.",
+   "set": "skrina",
+   "cam": [
+    0.5,
+    0.4,
+    1.1,
+    1.4
+   ],
+   "puppets": [
+    {
+     "kind": "muz",
+     "x": 0.46,
+     "s": 0.46,
+     "face": -1,
+     "sit": true,
+     "lean": 0.15,
+     "arm": [
+      1.9,
+      0.2
+     ],
+     "arm2": [
+      2.4,
+      0.1
+     ],
+     "arm_at": "@zoberie"
+    }
+   ],
+   "hold": 0.14,
+   "red": {
+    "kind": "king",
+    "x": 0.3,
+    "y": 0.5,
+    "at": "@znova"
+   },
+   "big": [
+    {
+     "t": "2×",
+     "at": "@znova",
+     "x": 0.5,
+     "y": 0.7
+    }
+   ]
+  },
+  {
+   "say": "Na tretí raz zmetie Turek rukou všetky figúrky zo stola.",
+   "set": "salon",
+   "cam": [
+    0.5,
+    0.45,
+    1.15,
+    1.45
+   ],
+   "puppets": [
+    {
+     "kind": "napoleon",
+     "x": 0.22,
+     "s": 0.44,
+     "face": 1,
+     "lean": -0.2
+    },
+    {
+     "kind": "turek",
+     "x": 0.6,
+     "s": 0.52,
+     "face": -1,
+     "arm": [
+      1.6,
+      0.3
+     ],
+     "arm2": [
+      0.6,
+      0.6
+     ],
+     "arm_at": "@zmetie"
+    }
+   ],
+   "hold": 0.14,
+   "big": [
+    {
+     "t": "3×",
+     "at": "@tretí",
+     "x": 0.5,
+     "y": 0.18
+    }
+   ],
+   "sfx": [
+    [
+     "knock",
+     "@zmetie"
+    ]
+   ]
+  },
+  {
+   "say": "Potom Napoleon hrá poctivo. Po devätnástich ťahoch sa vzdá. A ty si vyhral nad cisárom.",
+   "set": "skrina",
+   "cam": [
+    0.5,
+    0.5,
+    1.0,
+    1.3
+   ],
+   "puppets": [
+    {
+     "kind": "muz",
+     "x": 0.46,
+     "s": 0.46,
+     "face": -1,
+     "sit": true,
+     "lean": 0.15,
+     "arm": [
+      1.4,
+      0.6
+     ],
+     "arm2": [
+      2.6,
+      0.3
+     ],
+     "arm_at": "@vyhral"
+    }
+   ],
+   "hold": 0.14,
+   "red": {
+    "kind": "king",
+    "x": 0.72,
+    "y": 0.5,
+    "at": "@vzdá"
+   },
+   "big": [
+    {
+     "t": "19 ŤAHOV",
+     "at": "@devätnástich",
+     "x": 0.5,
+     "y": 0.7
+    }
+   ],
+   "sfx": [
+    [
+     "ding",
+     "@vyhral"
+    ]
+   ]
+  },
+  {
+   "say": "Mälzel vezie Turka cez oceán do Ameriky. V skrini teraz sedí William Schlumberger.",
+   "set": "road",
+   "cam": [
+    0.5,
+    0.5,
+    1.0,
+    1.2
+   ],
+   "puppets": [
+    {
+     "kind": "turek",
+     "x": 0.5,
+     "s": 0.44,
+     "face": -1,
+     "arm": [
+      0.9,
+      0.6
+     ],
+     "dur": 4,
+     "from": 0.1
+    }
+   ],
+   "hold": 0.14,
+   "big": [
+    {
+     "t": "AMERIKA",
+     "at": "@Ameriky",
+     "x": 0.5,
+     "y": 0.18
+    }
+   ]
+  },
+  {
+   "say": "Baltimore, máj tisíc osemsto dvadsať sedem. Predstavenie skončilo, sála je prázdna.",
+   "set": "town",
+   "cam": [
+    0.5,
+    0.45,
+    1.0,
+    1.2
+   ],
+   "puppets": [],
+   "hold": 0.14,
+   "red": {
+    "kind": "candle",
+    "x": 0.5,
+    "y": 0.5,
+    "at": 0
+   },
+   "big": [
+    {
+     "t": "1827",
+     "at": "@tisíc",
+     "x": 0.5,
+     "y": 0.18
+    }
+   ]
+  },
+  {
+   "say": "Po hodinách v skrini si celý spotený. Konečne sa postavíš a vylezieš.",
+   "set": "skrina",
+   "cam": [
+    0.5,
+    0.5,
+    1.0,
+    1.35
+   ],
+   "puppets": [
+    {
+     "kind": "muz",
+     "x": 0.46,
+     "s": 0.46,
+     "face": -1,
+     "sit": true,
+     "lean": 0.3,
+     "arm": [
+      0.3,
+      0.4
+     ],
+     "arm2": [
+      2.6,
+      0.2
+     ],
+     "arm_at": "@postavíš"
+    }
+   ],
+   "hold": 0.14,
+   "red": {
+    "kind": "candle",
+    "x": 0.72,
+    "y": 0.62,
+    "at": "@spotený"
+   }
+  },
+  {
+   "say": "Lenže na streche kôlne za sálou sedia dvaja chlapci. A vidia ťa.",
+   "set": "town",
+   "cam": [
+    0.5,
+    0.4,
+    1.0,
+    1.2
+   ],
+   "puppets": [
+    {
+     "kind": "chlapec",
+     "x": 0.24,
+     "s": 0.16,
+     "face": 1,
+     "y": 0.68
+    },
+    {
+     "kind": "chlapec",
+     "x": 0.32,
+     "s": 0.16,
+     "face": 1,
+     "y": 0.68
+    },
+    {
+     "kind": "muz",
+     "x": 0.66,
+     "s": 0.42,
+     "face": -1,
+     "lean": 0.1,
+     "dur": 1.5,
+     "at": "@vidia",
+     "from": 0.56
+    }
+   ],
+   "hold": 0.14,
+   "big": [
+    {
+     "t": "2",
+     "at": "@dvaja",
+     "x": 0.5,
+     "y": 0.18
+    }
+   ],
+   "sfx": [
+    [
+     "knock",
+     "@vidia"
+    ]
+   ]
+  },
+  {
+   "say": "Noviny Baltimore Gazette to napíšu. Šachista odhalený!",
+   "set": "desk",
+   "cam": [
+    0.5,
+    0.5,
+    1.0,
+    1.25
+   ],
+   "puppets": [
+    {
+     "kind": "muz",
+     "x": 0.36,
+     "s": 0.44,
+     "face": 1,
+     "arm": [
+      1.2,
+      0.4
+     ]
+    }
+   ],
+   "hold": 0.14,
+   "red": {
+    "kind": "letter",
+    "x": 0.66,
+    "y": 0.46,
+    "at": "@napíšu"
+   },
+   "sfx": [
+    [
+     "ding",
+     "@odhalený"
+    ]
+   ]
+  },
+  {
+   "say": "Si Mälzel. Čo urobíš ty? Priznáš to, alebo zaprieš?",
+   "set": "salon",
+   "cam": [
+    0.5,
+    0.5,
+    1.2,
+    1.0
+   ],
+   "puppets": [
+    {
+     "kind": "muz",
+     "x": 0.3,
+     "s": 0.46,
+     "face": 1,
+     "arm": [
+      0.4,
+      0.5
+     ],
+     "arm2": [
+      1.4,
+      0.3
+     ],
+     "arm_at": "@Priznáš"
+    },
+    {
+     "kind": "turek",
+     "x": 0.66,
+     "s": 0.5,
+     "face": -1,
+     "arm": [
+      0.9,
+      0.6
+     ]
+    }
+   ],
+   "hold": 0.14,
+   "big": [
+    {
+     "t": "?",
+     "at": "@Čo",
+     "x": 0.5,
+     "y": 0.18
+    }
+   ]
+  },
+  {
+   "say": "Mälzel hneď a nahlas všetko zaprie. A potom príde to najčudnejšie.",
+   "set": "salon",
+   "cam": [
+    0.5,
+    0.5,
+    1.0,
+    1.25
+   ],
+   "puppets": [
+    {
+     "kind": "muz",
+     "x": 0.3,
+     "s": 0.46,
+     "face": 1,
+     "arm": [
+      0.4,
+      0.5
+     ],
+     "arm2": [
+      1.6,
+      0.1
+     ],
+     "arm_at": "@zaprie"
+    },
+    {
+     "kind": "turek",
+     "x": 0.66,
+     "s": 0.5,
+     "face": -1,
+     "arm": [
+      0.9,
+      0.6
+     ]
+    }
+   ],
+   "hold": 0.14,
+   "big": [
+    {
+     "t": "NIE!",
+     "at": "@zaprie",
+     "x": 0.5,
+     "y": 0.18
+    }
+   ],
+   "sfx": [
+    [
+     "knock",
+     "@zaprie"
+    ]
+   ]
+  },
+  {
+   "say": "Iné, veľké noviny napíšu, že celý ten objav je len Mälzelov reklamný trik.",
+   "set": "desk",
+   "cam": [
+    0.5,
+    0.5,
+    1.05,
+    1.3
+   ],
+   "puppets": [
+    {
+     "kind": "muz",
+     "x": 0.36,
+     "s": 0.44,
+     "face": 1,
+     "arm": [
+      1.2,
+      0.4
+     ],
+     "arm2": [
+      1.7,
+      0.2
+     ],
+     "arm_at": "@trik"
+    }
+   ],
+   "hold": 0.14,
+   "red": {
+    "kind": "letter",
+    "x": 0.66,
+    "y": 0.46,
+    "at": "@noviny"
+   },
+   "big": [
+    {
+     "t": "TRIK?",
+     "at": "@trik",
+     "x": 0.5,
+     "y": 0.18
+    }
+   ]
+  },
+  {
+   "say": "A na Turka príde viac ľudí ako kedykoľvek predtým. Pravda je v novinách a sála je plná.",
+   "set": "salon",
+   "cam": [
+    0.5,
+    0.5,
+    1.0,
+    1.2
+   ],
+   "puppets": [
+    {
+     "kind": "turek",
+     "x": 0.62,
+     "s": 0.5,
+     "face": -1,
+     "arm": [
+      0.9,
+      0.6
+     ]
+    },
+    {
+     "kind": "zena",
+     "x": 0.14,
+     "s": 0.4,
+     "face": 1
+    },
+    {
+     "kind": "muz",
+     "x": 0.24,
+     "s": 0.42,
+     "face": 1,
+     "at": "@viac"
+    },
+    {
+     "kind": "muz",
+     "x": 0.36,
+     "s": 0.4,
+     "face": 1,
+     "at": "@kedykoľvek"
+    }
+   ],
+   "hold": 0.14,
+   "big": [
+    {
+     "t": "PLNO",
+     "at": "@plná",
+     "x": 0.5,
+     "y": 0.18
+    }
+   ]
+  },
+  {
+   "say": "Tisíc osemsto tridsať štyri. Parížsky časopis prezradí celý trik. Vraj za ním stojí bývalý hráč zo skrine, Jacques Mouret.",
+   "set": "desk",
+   "cam": [
+    0.5,
+    0.5,
+    1.0,
+    1.25
+   ],
+   "puppets": [
+    {
+     "kind": "muz",
+     "x": 0.36,
+     "s": 0.44,
+     "face": 1,
+     "arm": [
+      1.2,
+      0.4
+     ]
+    }
+   ],
+   "hold": 0.14,
+   "red": {
+    "kind": "book",
+    "x": 0.66,
+    "y": 0.46,
+    "at": "@prezradí"
+   },
+   "big": [
+    {
+     "t": "1834",
+     "at": "@Tisíc",
+     "x": 0.5,
+     "y": 0.18
+    }
+   ],
+   "sfx": [
+    [
+     "knock",
+     "@trik"
+    ]
+   ]
+  },
+  {
+   "say": "Aj Edgar Allan Poe píše, že stroj riadi človek. A Turek hrá ďalej.",
+   "set": "salon",
+   "cam": [
+    0.5,
+    0.5,
+    1.0,
+    1.25
+   ],
+   "puppets": [
+    {
+     "kind": "muz",
+     "x": 0.22,
+     "s": 0.44,
+     "face": 1,
+     "arm2": [
+      1.6,
+      0.3
+     ],
+     "arm_at": "@píše"
+    },
+    {
+     "kind": "turek",
+     "x": 0.62,
+     "s": 0.52,
+     "face": -1,
+     "arm": [
+      0.9,
+      0.6
+     ],
+     "arm2": [
+      1.7,
+      0.3
+     ],
+     "arm_at": "@hrá"
+    }
+   ],
+   "hold": 0.14,
+   "red": {
+    "kind": "king",
+    "x": 0.42,
+    "y": 0.44,
+    "at": "@ďalej"
+   },
+   "big": [
+    {
+     "t": "POE",
+     "at": "@Poe",
+     "x": 0.5,
+     "y": 0.18
+    }
+   ]
+  },
+  {
+   "say": "V roku tisíc osemsto tridsať osem zomrie Schlumberger aj Mälzel. Turek skončí zabudnutý v kúte Čínskeho múzea vo Filadelfii.",
+   "set": "burn",
+   "cam": [
+    0.5,
+    0.5,
+    1.0,
+    1.2
+   ],
+   "puppets": [],
+   "hold": 0.14,
+   "red": {
+    "kind": "candle",
+    "x": 0.5,
+    "y": 0.6,
+    "at": 0
+   },
+   "big": [
+    {
+     "t": "1838",
+     "at": "@tisíc",
+     "x": 0.5,
+     "y": 0.18
+    }
+   ]
+  },
+  {
+   "say": "Piateho júla tisíc osemsto päťdesiat štyri múzeum horí. Skriňa, v ktorej si sedel, horí s ním.",
+   "set": "burn",
+   "cam": [
+    0.5,
+    0.45,
+    1.0,
+    1.3
+   ],
+   "puppets": [],
+   "hold": 0.14,
+   "quake": "@Skriňa",
+   "red": {
+    "kind": "flames",
+    "x": 0.5,
+    "y": 0.42,
+    "at": "@horí"
+   },
+   "big": [
+    {
+     "t": "1854",
+     "at": "@tisíc",
+     "x": 0.5,
+     "y": 0.18
+    }
+   ]
+  },
+  {
+   "say": "O tri roky neskôr syn posledného majiteľa, Silas Mitchell, opíše v šachovom časopise všetko. Sedadlo, magnety, sviečku.",
+   "set": "desk",
+   "cam": [
+    0.5,
+    0.5,
+    1.0,
+    1.25
+   ],
+   "puppets": [
+    {
+     "kind": "muz",
+     "x": 0.36,
+     "s": 0.44,
+     "face": 1,
+     "arm": [
+      1.2,
+      0.4
+     ]
+    }
+   ],
+   "hold": 0.14,
+   "red": {
+    "kind": "magnet",
+    "x": 0.66,
+    "y": 0.44,
+    "at": "@magnety"
+   },
+   "big": [
+    {
+     "t": "1857",
+     "at": "@tri",
+     "x": 0.5,
+     "y": 0.18
+    }
+   ]
+  },
+  {
+   "say": "A napíše: možno žiadne tajomstvo nevydržalo tak ako toto.",
+   "set": "salon",
+   "cam": [
+    0.5,
+    0.55,
+    1.0,
+    1.3
+   ],
+   "puppets": [
+    {
+     "kind": "turek",
+     "x": 0.5,
+     "s": 0.78,
+     "face": -1,
+     "arm": [
+      0.9,
+      0.6
+     ],
+     "cut": true
+    },
+    {
+     "kind": "muz",
+     "x": 0.556,
+     "s": 0.173,
+     "face": -1,
+     "sit": true,
+     "y": 0.737,
+     "lean": 0.2,
+     "arm": [
+      1.7,
+      0.5
+     ]
+    }
+   ],
+   "hold": 0.14,
+   "sfx": [
+    [
+     "ding",
+     "@toto"
+    ]
+   ]
+  },
+  {
+   "say": "Lenže ono nevydržalo. Pravdu dvakrát napísali noviny. Ľudia prišli aj tak.",
+   "set": "skrina",
+   "cam": [
+    0.5,
+    0.5,
+    1.1,
+    1.4
+   ],
+   "puppets": [
+    {
+     "kind": "muz",
+     "x": 0.46,
+     "s": 0.46,
+     "face": -1,
+     "sit": true,
+     "lean": 0.15,
+     "arm": [
+      0.4,
+      0.6
+     ]
+    }
+   ],
+   "hold": 0.14,
+   "big": [
+    {
+     "t": "2× PRAVDA",
+     "at": "@dvakrát",
+     "x": 0.5,
+     "y": 0.2
+    }
+   ],
+   "sfx": [
+    [
+     "knock",
+     "@dvakrát"
+    ]
+   ]
+  },
+  {
+   "say": "Ľudia nechodili kvôli šachu. Chodili kvôli zázraku. A zázrak im nechcel nikto zobrať.",
+   "set": "salon",
+   "cam": [
+    0.5,
+    0.5,
+    1.0,
+    1.25
+   ],
+   "puppets": [
+    {
+     "kind": "turek",
+     "x": 0.62,
+     "s": 0.52,
+     "face": -1,
+     "arm": [
+      0.9,
+      0.6
+     ]
+    },
+    {
+     "kind": "zena",
+     "x": 0.16,
+     "s": 0.4,
+     "face": 1
+    },
+    {
+     "kind": "muz",
+     "x": 0.28,
+     "s": 0.42,
+     "face": 1
+    }
+   ],
+   "hold": 0.14,
+   "red": {
+    "kind": "heart",
+    "x": 0.45,
+    "y": 0.3,
+    "at": "@zázraku"
+   }
+  },
+  {
+   "say": "A Kempelen postavil aj stroj, ktorý naozaj hovoril krátke vety. Jeho kópia je dnes v múzeu v Mníchove. Slávny je však podvod.",
+   "set": "desk",
+   "cam": [
+    0.6,
+    0.45,
+    1.0,
+    1.3
+   ],
+   "puppets": [
+    {
+     "kind": "muz",
+     "x": 0.36,
+     "s": 0.46,
+     "face": 1,
+     "arm": [
+      1.3,
+      0.3
+     ]
+    }
+   ],
+   "hold": 0.14,
+   "red": {
+    "kind": "bellows",
+    "x": 0.66,
+    "y": 0.44,
+    "at": "@hovoril"
+   },
+   "big": [
+    {
+     "t": "PODVOD",
+     "at": "@podvod",
+     "x": 0.5,
+     "y": 0.18
+    }
+   ]
+  },
+  {
+   "say": "Amazon dnes podľa Turka pomenoval službu, kde ľudia za drobné robia úlohy, ktoré počítač nezvládne.",
+   "set": "salon",
+   "cam": [
+    0.5,
+    0.55,
+    1.0,
+    1.25
+   ],
+   "puppets": [
+    {
+     "kind": "turek",
+     "x": 0.5,
+     "s": 0.78,
+     "face": -1,
+     "arm": [
+      0.9,
+      0.6
+     ],
+     "cut": true
+    },
+    {
+     "kind": "muz",
+     "x": 0.556,
+     "s": 0.173,
+     "face": -1,
+     "sit": true,
+     "y": 0.737,
+     "lean": 0.2,
+     "arm": [
+      1.7,
+      0.5
+     ]
+    }
+   ],
+   "hold": 0.14,
+   "red": {
+    "kind": "purse",
+    "x": 0.2,
+    "y": 0.4,
+    "at": "@drobné"
+   }
+  },
+  {
+   "say": "V novinách pravda, pred očami zázrak. Komu by si uveril ty? Napíš to do komentárov.",
+   "set": "skrina",
+   "cam": [
+    0.5,
+    0.5,
+    1.25,
+    1.0
+   ],
+   "puppets": [
+    {
+     "kind": "muz",
+     "x": 0.46,
+     "s": 0.46,
+     "face": -1,
+     "sit": true,
+     "lean": 0.15,
+     "arm": [
+      1.4,
+      0.6
+     ]
+    }
+   ],
+   "hold": 0.14,
+   "red": {
+    "kind": "candle",
+    "x": 0.76,
+    "y": 0.62,
+    "at": "@zázrak"
+   }
+  }
+ ],
+ "review": [
+  {
+   "who": "fakty",
+   "round": 1,
+   "hook": 8,
+   "twist": 6,
+   "tension": 6,
+   "truth": 6,
+   "weakest": "Baltimore (scény 44-51 a Short horúčava) je dramatizovaný ako útek z horúcej skrine počas partie s titulnou stranou a „nikto neuveril“, hoci pramene hovoria o májovom dni, vyjdení po predstavení a Mälzelovom zapieraní."
+  },
+  {
+   "who": "fakty",
+   "round": 2,
+   "hook": 8,
+   "twist": 7,
+   "tension": 6,
+   "truth": 6,
+   "weakest": "Tvrdenie, že 87 rokov nikto nepovedal celú pravdu, je nepravdivé: v roku 1834 bývalý hráč Mouret predal celé tajomstvo parížskemu časopisu Magasin pittoresque, a na tom stojí celý short turek_87 aj scény 35, 55, 60 a 61."
+  },
+  {
+   "who": "fakty",
+   "round": 3,
+   "hook": 8,
+   "twist": 6,
+   "tension": 6,
+   "truth": 7,
+   "weakest": "Celý zvrat stojí na tom, že po odhalení prišlo viac ľudí, no pramene sa nezhodujú (Wikipédia: obchod to takmer neovplyvnilo, Mälzel 2. júna zavrel a Turka stiahol), a „dvakrát“ zamlčí, že trik ľudia vysvetľovali už od roku 1784."
+  }
+ ],
+ "shorts": [
+  "turek_napoleon",
+  "turek_horucava",
+  "turek_dvakrat"
+ ],
+ "thumb_file": "turek_thumb.jpg",
+ "title5": [
+  "Napoleon prehral so strojom. V stroji si sedel ty",
+  "Stroj z Bratislavy porazil Napoleona. Mal tajomstvo",
+  "Pravda bola v novinách. Ľudí prišlo ešte viac",
+  "Prečo Kempelen svoj slávny stroj rozobral",
+  "Napoleon prehral so skriňou"
+ ],
+ "promise": "Ako sa hrá šach zavretý v skrini, ako dlho tajomstvo vydržalo a čo sa stalo, keď pravdu napísali noviny.",
+ "better_than": "Iné videá o Kempelenovom Turkovi vysvetľujú trik zvonka ako výklad; naše ťa zavrie do skrine a prevedie Napoleonom až po noviny, ktoré ťa dvakrát odhalia, a ľudí príde ešte viac.",
+ "turns": [
+  2,
+  8,
+  12,
+  15,
+  22,
+  24,
+  29,
+  32,
+  34,
+  37,
+  40,
+  42,
+  46,
+  49,
+  50,
+  52,
+  55,
+  58,
+  60,
+  61
+ ],
+ "choice": 48,
+ "objection": 33,
+ "payoff": 58,
+ "thumb": {
+  "set": "salon",
+  "cam": [
+   0.5,
+   0.5,
+   1,
+   1
+  ],
+  "puppets": []
+ },
+ "sources": [
+  "https://en.wikipedia.org/wiki/Mechanical_Turk",
+  "https://www.history.com/articles/how-a-phony-18th-century-chess-robot-fooled-the-world",
+  "https://www.discovermagazine.com/the-mechanical-turk-how-a-chess-playing-hoax-inspired-real-computers-40766",
+  "https://spectator.sme.sk/c/20913877/kempelen-invented-much-more-than-just-the-turk-a-chess-playing-automaton.html",
+  "https://en.wikipedia.org/wiki/Wolfgang_von_Kempelen%27s_speaking_machine",
+  "https://www.deutsches-museum.de/en/museum-island/programme/event/vorfuehrung-kempelenscher-sprechapparat",
+  "https://en.wikipedia.org/wiki/Wolfgang_von_Kempelen",
+  "https://www.americanheritage.com/echec?page=7",
+  "https://www.chess.com/blog/batgirl/the-last-of-a-veteran-chess-player---the-turk"
+ ],
+ "post": {
+  "sk": {
+   "title": "Napoleon prehral so strojom. V stroji si sedel ty",
+   "question": "Sedel by si roky v skrini za slávu, ktorú dostane stroj?",
+   "hashtags": "#kempelen #šach #história #bratislava #napoleon",
+   "description": "Wolfgang Kempelen z Prešporka postavil v roku 1770 šachový automat Turek. Porazil Napoleona, hral s Benjaminom Franklinom a hoci pravdu o ňom dvakrát napísali noviny, ľudia chodili ďalej. „Ty“ je hráč ukrytý v skrini. Za 84 rokov sa v nej vystriedalo viac hráčov; kto sedel vnútri za Kempelena a pri Napoleonovi, nevieme isto. Udalosti, mená, dátumy a čísla sú z prameňov nižšie. Pocity a drobné scény sú dokreslené. Partiu s Napoleonom (1809) staré pramene opisujú rôzne; v podstate sa zhodujú v tom, že skúšal neplatné ťahy a prehral. Baltimore 1827 opisujeme podľa American Heritage (chlapci na streche kôlne, Mälzel zaprel, prišlo viac ľudí); iné podanie hovorí o omdletí v horúčave. Že správu iné noviny (National Intelligencer) označili za Mälzelov reklamný trik, uvádza Wikipédia. Článok v Le Magasin pittoresque (1834) podľa historikov pochádza od bývalého hráča Jacquesa Moureta, nie je to isté.\n\nZdroje:\nhttps://en.wikipedia.org/wiki/Mechanical_Turk\nhttps://www.history.com/articles/how-a-phony-18th-century-chess-robot-fooled-the-world\nhttps://www.discovermagazine.com/the-mechanical-turk-how-a-chess-playing-hoax-inspired-real-computers-40766\nhttps://spectator.sme.sk/c/20913877/kempelen-invented-much-more-than-just-the-turk-a-chess-playing-automaton.html\nhttps://en.wikipedia.org/wiki/Wolfgang_von_Kempelen%27s_speaking_machine\nhttps://www.deutsches-museum.de/en/museum-island/programme/event/vorfuehrung-kempelenscher-sprechapparat\nhttps://en.wikipedia.org/wiki/Wolfgang_von_Kempelen\nhttps://www.americanheritage.com/echec?page=7\nhttps://www.chess.com/blog/batgirl/the-last-of-a-veteran-chess-player---the-turk"
+  }
+ }
+}
