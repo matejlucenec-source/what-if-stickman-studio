@@ -1,0 +1,194 @@
+[
+ {
+  "id": "A0",
+  "say": "Womit denn?",
+  "heard": "womit denn",
+  "take": 0,
+  "score": 1.0,
+  "dur": 1.6
+ },
+ {
+  "id": "A1",
+  "say": "Ach du Scheiße! Die sind ja völlig im Arsch!",
+  "heard": "Ach du Scheiße, die sind ja völlig im Arsch.",
+  "take": 0,
+  "score": 1.0,
+  "dur": 4.12
+ },
+ {
+  "id": "A2",
+  "say": "Ein Pferd? Hier drauf?",
+  "heard": "ein Pferd hier drauf.",
+  "take": 0,
+  "score": 1.0,
+  "dur": 1.92
+ },
+ {
+  "id": "A3",
+  "say": "Sind die Haare noch vom Pferd?",
+  "heard": "Sind die Haare noch vom Pferd?",
+  "take": 0,
+  "score": 1.0,
+  "dur": 2.36
+ },
+ {
+  "id": "A4",
+  "say": "Das war der Junge. Ich mach keine Fehler.",
+  "heard": "Das war der Junge, ich mach keine Fehler.",
+  "take": 1,
+  "score": 1.0,
+  "dur": 3.68
+ },
+ {
+  "id": "A5",
+  "say": "So. Erst mal eine kleben.",
+  "heard": "So erstmal eine Kleben.",
+  "take": 0,
+  "score": 0.98,
+  "dur": 2.2
+ },
+ {
+  "id": "B0",
+  "say": "Womit denn?",
+  "heard": "Womit denn?",
+  "take": 1,
+  "score": 1.0,
+  "dur": 1.6
+ },
+ {
+  "id": "B1",
+  "say": "Ach du Scheiße! Die sind ja völlig im Arsch!",
+  "heard": "Ach du Scheiße, die sind ja völlig im Arsch!",
+  "take": 0,
+  "score": 1.0,
+  "dur": 2.76
+ },
+ {
+  "id": "B2",
+  "say": "Ein Pferd? Hier drauf?",
+  "heard": "Ein Pferd hier drauf.",
+  "take": 1,
+  "score": 1.0,
+  "dur": 1.8
+ },
+ {
+  "id": "B3",
+  "say": "Sind die Haare noch vom Pferd?",
+  "heard": "Sind die Haare noch vom Pferd?",
+  "take": 0,
+  "score": 1.0,
+  "dur": 2.12
+ },
+ {
+  "id": "B4",
+  "say": "Das war der Junge. Ich mach keine Fehler.",
+  "heard": "Das war der Junge, ich mach keine Fehler.",
+  "take": 0,
+  "score": 1.0,
+  "dur": 3.4
+ },
+ {
+  "id": "B5",
+  "say": "So. Erst mal eine kleben.",
+  "heard": "So erstmal eine Kleben.",
+  "take": 1,
+  "score": 0.98,
+  "dur": 2.44
+ },
+ {
+  "id": "D0",
+  "say": "Womit denn?",
+  "heard": "Womit denn?",
+  "take": 1,
+  "score": 1.0,
+  "dur": 1.68
+ },
+ {
+  "id": "D1",
+  "say": "Ach du Scheiße! Die sind ja völlig im Arsch!",
+  "heard": "Ach du Scheiße, die sind ja völlig im Arsch.",
+  "take": 0,
+  "score": 1.0,
+  "dur": 3.4
+ },
+ {
+  "id": "D2",
+  "say": "Ein Pferd? Hier drauf?",
+  "heard": "ein Pferd hier drauf",
+  "take": 0,
+  "score": 1.0,
+  "dur": 2.08
+ },
+ {
+  "id": "D3",
+  "say": "Sind die Haare noch vom Pferd?",
+  "heard": "Sind die Haare noch vom Pferd?",
+  "take": 0,
+  "score": 1.0,
+  "dur": 2.44
+ },
+ {
+  "id": "D4",
+  "say": "Das war der Junge. Ich mach keine Fehler.",
+  "heard": "Das war der Junge, ich mache keine Fehler.",
+  "take": 1,
+  "score": 0.99,
+  "dur": 3.0
+ },
+ {
+  "id": "D5",
+  "say": "So. Erst mal eine kleben.",
+  "heard": "So erstmal eine Kleben.",
+  "take": 0,
+  "score": 0.98,
+  "dur": 2.2
+ },
+ {
+  "id": "E0",
+  "say": "Womit denn?",
+  "heard": "Wo mit denn?",
+  "take": 0,
+  "score": 0.95,
+  "dur": 1.28
+ },
+ {
+  "id": "E1",
+  "say": "Ach du Scheiße! Die sind ja völlig im Arsch!",
+  "heard": "Ach du Scheiße, die sind ja völlig im Arsch.",
+  "take": 0,
+  "score": 1.0,
+  "dur": 3.8
+ },
+ {
+  "id": "E2",
+  "say": "Ein Pferd? Hier drauf?",
+  "heard": "Ein Pferd hier drauf.",
+  "take": 0,
+  "score": 1.0,
+  "dur": 2.16
+ },
+ {
+  "id": "E3",
+  "say": "Sind die Haare noch vom Pferd?",
+  "heard": "Sind die Haare noch vom Pferd?",
+  "take": 0,
+  "score": 1.0,
+  "dur": 2.52
+ },
+ {
+  "id": "E4",
+  "say": "Das war der Junge. Ich mach keine Fehler.",
+  "heard": "Das war der Junge, ich mach keine Fehler.",
+  "take": 1,
+  "score": 0.99,
+  "dur": 4.52
+ },
+ {
+  "id": "E5",
+  "say": "So. Erst mal eine kleben.",
+  "heard": "So erstmal eine Kleben",
+  "take": 1,
+  "score": 0.98,
+  "dur": 2.24
+ }
+]
