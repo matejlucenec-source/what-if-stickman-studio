@@ -1,7 +1,7 @@
 """Casting with whole takes: the same scene played by several pairs of voices. python3 schorsch/takes.py <lines.json> <outdir>
 json: prompt (scene and direction), script [[name, text]...], who [S, K], casts [[voice S, voice K]...], models [...]. Finished takes stay. Afterwards words with times, and a listening model ranks the takes."""
 import base64, json, os, subprocess, sys, time, urllib.request, urllib.error
-L = json.load(open(sys.argv[1])); out = sys.argv[2]; os.makedirs(out, exist_ok=True); KEY = os.environ['GEMINI_API_KEY'].split()[0]; dead = set()
+L = json.load(open(sys.argv[1])); out = sys.argv[2]; os.makedirs(out, exist_ok=True); KEYS = os.environ['GEMINI_API_KEY'].replace(',', ' ').split(); KEY = KEYS[0]; dead = set(); print('keys:', len(KEYS), flush=True)
 def post(m, body): return json.load(urllib.request.urlopen(urllib.request.Request(f'https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent', data=json.dumps(body).encode(), headers={'Content-Type': 'application/json', 'x-goog-api-key': KEY}), timeout=180))
 P = L['prompt'] + '\n\n' + '\n'.join(f'{a}: {b}' for a, b in L['script'])
 for c in L['casts']:
