@@ -1293,5 +1293,130 @@
     "noch!"
    ]
   ]
+ },
+ {
+  "id": "27",
+  "voice": "Puck",
+  "say": "Ich war draußen. Kotzen.",
+  "heard": "Ich war draußen, kotzen.",
+  "dur": 2.67,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.2,
+    "Ich"
+   ],
+   [
+    0.2,
+    0.5,
+    "war"
+   ],
+   [
+    0.5,
+    1.06,
+    "draußen,"
+   ],
+   [
+    2.08,
+    2.56,
+    "kotzen."
+   ]
+  ]
+ },
+ {
+  "id": "28",
+  "voice": "Zubenelgenubi",
+  "say": "Ich mach keine Fehler.",
+  "heard": "Ich mach keine Fehler.",
+  "dur": 1.26,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.18,
+    "Ich"
+   ],
+   [
+    0.18,
+    0.42,
+    "mach"
+   ],
+   [
+    0.42,
+    0.72,
+    "keine"
+   ],
+   [
+    0.72,
+    1.04,
+    "Fehler."
+   ]
+  ]
+ },
+ {
+  "id": "29",
+  "voice": "Kore",
+  "say": "Und das andere Bein?",
+  "heard": "und das andere Bein?",
+  "dur": 1.08,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.12,
+    "und"
+   ],
+   [
+    0.12,
+    0.28,
+    "das"
+   ],
+   [
+    0.28,
+    0.58,
+    "andere"
+   ],
+   [
+    0.58,
+    1.0,
+    "Bein?"
+   ]
+  ]
+ },
+ {
+  "id": "30",
+  "voice": "Zubenelgenubi",
+  "say": "Joa. Erst mal eine kleben.",
+  "heard": "Ja, erst mal eine Kleben.",
+  "dur": 4.15,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    1.14,
+    "Ja,"
+   ],
+   [
+    2.16,
+    3.38,
+    "erst"
+   ],
+   [
+    3.38,
+    3.58,
+    "mal"
+   ],
+   [
+    3.58,
+    3.7,
+    "eine"
+   ],
+   [
+    3.7,
+    4.08,
+    "Kleben."
+   ]
+  ]
  }
 ]
