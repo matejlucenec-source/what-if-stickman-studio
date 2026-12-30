@@ -1,0 +1,173 @@
+{
+ "voices": {
+  "S": [
+   "Zubenelgenubi"
+  ],
+  "Z": [
+   "Kore"
+  ],
+  "C": [
+   "Aoede"
+  ],
+  "L": [
+   "Puck"
+  ]
+ },
+ "lines": [
+  {
+   "id": "s0",
+   "who": "S",
+   "how": "natürlich",
+   "say": "Fünf Minuten."
+  },
+  {
+   "id": "z1",
+   "who": "Z",
+   "how": "natürlich",
+   "say": "Mit dem Bein ist es ganz schlimm."
+  },
+  {
+   "id": "s1",
+   "who": "S",
+   "how": "natürlich",
+   "say": "Ach du Scheiße."
+  },
+  {
+   "id": "z2",
+   "who": "Z",
+   "how": "natürlich",
+   "say": "So schlimm?"
+  },
+  {
+   "id": "s2",
+   "who": "S",
+   "how": "natürlich",
+   "say": "Janz krumm."
+  },
+  {
+   "id": "z3",
+   "who": "Z",
+   "how": "natürlich",
+   "say": "Das hab ich vom Reiten."
+  },
+  {
+   "id": "s3",
+   "who": "S",
+   "how": "natürlich",
+   "say": "Da REITEN Sie druff?"
+  },
+  {
+   "id": "z4",
+   "who": "Z",
+   "how": "natürlich",
+   "say": "Jeden Sonntag."
+  },
+  {
+   "id": "s4",
+   "who": "S",
+   "how": "natürlich",
+   "say": "Alleene?"
+  },
+  {
+   "id": "z5",
+   "who": "Z",
+   "how": "natürlich",
+   "say": "Nein. Zu viert."
+  },
+  {
+   "id": "s5",
+   "who": "S",
+   "how": "natürlich",
+   "say": "Keen Wunder. Da is ja ooch der Wurm drin."
+  },
+  {
+   "id": "z6",
+   "who": "Z",
+   "how": "natürlich",
+   "say": "Der WURM?!"
+  },
+  {
+   "id": "s6",
+   "who": "S",
+   "how": "natürlich",
+   "say": "Erst ma eene kleben."
+  },
+  {
+   "id": "z7",
+   "who": "Z",
+   "how": "natürlich",
+   "say": "Und das hält?"
+  },
+  {
+   "id": "s7",
+   "who": "S",
+   "how": "natürlich",
+   "say": "Dit? Für immer."
+  },
+  {
+   "id": "z8",
+   "who": "Z",
+   "how": "natürlich",
+   "say": "Ich komm hier nicht mehr weg!"
+  },
+  {
+   "id": "s8",
+   "who": "S",
+   "how": "natürlich",
+   "say": "Na, denn mach ich dit wieder ab."
+  },
+  {
+   "id": "z9",
+   "who": "Z",
+   "how": "natürlich",
+   "say": "Was heißt denn AB?"
+  },
+  {
+   "id": "s9",
+   "who": "S",
+   "how": "natürlich",
+   "say": "Sind die vom Pferd?"
+  },
+  {
+   "id": "s10",
+   "who": "S",
+   "how": "natürlich",
+   "say": "Ach du Scheiße."
+  },
+  {
+   "id": "s11",
+   "who": "S",
+   "how": "natürlich",
+   "say": "Dit muss ab."
+  },
+  {
+   "id": "c1",
+   "who": "C",
+   "how": "natürlich",
+   "say": "Der kleine Tisch wackelt. Das linke Bein."
+  },
+  {
+   "id": "c2",
+   "who": "C",
+   "how": "natürlich",
+   "say": "Der Nächste, bitte!"
+  },
+  {
+   "id": "o1",
+   "who": "O",
+   "how": "natürlich",
+   "say": "Ich hab's am Rücken."
+  },
+  {
+   "id": "o2",
+   "who": "O",
+   "how": "natürlich",
+   "say": "Ich spür gar nichts."
+  },
+  {
+   "id": "16",
+   "who": "Z",
+   "say": "Aaaah!"
+  }
+ ]
+}
