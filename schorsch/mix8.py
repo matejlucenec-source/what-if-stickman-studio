@@ -20,6 +20,8 @@ T0 = lambda k: s[k]['t0']; T1 = lambda k: s[k]['t1']; OUT = [(T0('haus'), T1('ha
 for l in ep['lines']:
     if l['id'] not in ep['files']: continue
     x = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', f"{vd}/{ep['files'][l['id']]}", '-f', 'f32le', '-ac', '1', '-ar', str(SR), '-'], capture_output=True, check=True).stdout, np.float32); x = x / (np.sqrt(np.mean(x[np.abs(x) > .02] ** 2)) + 1e-6)
+    x = x + (.42 if l['who'] == 'S' else .12) * f(x, 95, 280) + .16 * f(x, 2300, 5200)      # chest and presence, then an even level like a close microphone
+    ev = np.sqrt(np.convolve(x ** 2, np.ones(1440) / 1440, 'same')) + 1e-4; x = x * (np.maximum(ev, .35) / 1.0) ** -.42; x = x / (np.sqrt(np.mean(x[np.abs(x) > .02] ** 2)) + 1e-6)
     if l['id'] == '16': x = wet(f(x, 180, 2400), STREET, .55) * .12          # behind the shop window
     elif any(a <= l['t0'] < b for a, b in OUT): x = wet(x, STREET, .10) * .14
     else: x = wet(x, ROOM, .22) * .14
@@ -36,7 +38,7 @@ h0 = T0('haus'); play('wing1', h0 + .1, .5); play('wing2', h0 + .32, .35, 1.1); 
 def roll_(at, d, g0, g1, seed=3, street=True):      # hard little wheels on boards / asphalt
     t = t_(d); r = np.random.default_rng(seed); x = f(r.standard_normal(len(t)), 90, 900) * (.6 + .4 * np.sin(2 * np.pi * 13 * t + 2 * np.sin(5 * t))); c = np.zeros(len(t)); c[r.integers(0, len(t), int(d * 22))] = r.random(int(d * 22)) * 9; x = x + f(c, 300, 3500); x = x * np.linspace(g0, g1, len(t)); k = 1500; x[:k] *= np.linspace(0, 1, k); x[-k:] *= np.linspace(1, 0, k); put(fx, wet(x, STREET, .3) if street else x, at, .5)
 play('wood', T0('bein') + .1, .3, 1.1); k0 = T0('kipp'); play('creak', k0 + .1, .9, .8); play('wood', k0 + .22, .7, .8); roll_(k0 + .5, T1('kipp') - k0 - .5, .15, .8, 3, False)
-b0 = T0('raus'); play('door', b0 + .1, 1.5, .8); play('wood', b0 + .12, 1.2, .7); put(fx, wet(thump(.35, 170, 50), STREET, .4), b0 + .12, .8); [play('wood', b0 + .3 + q, .7, .8 + .1 * i) for i, q in enumerate((0, .09, .17))]; roll_(b0 + .3, T1('raus') - b0 - .3, .6, .9); roll_(T0('zieht'), T1('zieht') - T0('zieht'), .5, .5, 5); roll_(T0('weg_'), T1('weg_') - T0('weg_') + .75, .8, .08, 7)
+b0 = T0('raus'); play('door', b0 + .1, 1.5, .8); play('wood', b0 + .12, 1.2, .7); put(fx, wet(thump(.35, 170, 50), STREET, .4), b0 + .12, .8); [play('wood', b0 + .3 + q, .7, .8 + .1 * i) for i, q in enumerate((0, .09, .17))]; roll_(b0 + .3, T1('raus') - b0 - .3, .6, .9); roll_(T0('zieht'), T1('zieht') - T0('zieht'), .5, .5, 5); roll_(T0('weg_'), T0('drei_') + .7 - T0('weg_'), .8, .05, 7)
 c0 = T0('drei_') + .95; x = np.zeros(int(1.6 * SR))      # far away: wood, sheet metal, glass
 for q, g, k, rt in ((0, 1.2, 'door', .6), (.05, 1., 'wood', .6), (.16, .8, 'wood', .9), (.3, .5, 'door', 1.1), (.5, .4, 'wood', 1.4)):
     y = S_[k]; y = np.interp(np.arange(0, len(y), rt), np.arange(len(y)), y)[:SR]; a = int(q * SR); m = min(len(y), len(x) - a); x[a:a + m] += g * y[:m]

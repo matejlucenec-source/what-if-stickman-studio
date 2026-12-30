@@ -294,7 +294,7 @@
    "id": "19",
    "who": "Z",
    "how": "natürlich",
-   "say": "Huch. Es zieht."
+   "say": "Huch! Hier zieht es aber."
   },
   {
    "id": "20",
@@ -367,6 +367,12 @@
    "who": "S",
    "how": "natürlich",
    "say": "Erst mal eine kleben."
+  },
+  {
+   "id": "g1",
+   "who": "S",
+   "how": "natürlich",
+   "say": "Schönen Tag noch."
   }
  ]
 }

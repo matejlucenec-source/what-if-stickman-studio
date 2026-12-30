@@ -1,0 +1,241 @@
+{
+ "dialog": true,
+ "acted": true,
+ "judge": false,
+ "voices": {
+  "S": [
+   "Algenib"
+  ],
+  "K": [
+   "Iapetus"
+  ],
+  "H": [
+   "Gacrux"
+  ],
+  "M": [
+   "Zephyr"
+  ]
+ },
+ "names": {
+  "S": "Schorsch",
+  "K": "Kniesel",
+  "H": "Hilde",
+  "M": "Mutti"
+ },
+ "style": {
+  "S": "Schorsch: Handwerker, 57, tiefe, kräftige, brummige Stimme aus dem Bauch, rau vom Leben, nuschelt ein bisschen, redet wie auf der Baustelle; todernst, nie albern, echte Gefühle: erschrickt richtig, hat richtig Mitleid",
+  "K": "Kniesel: Personalchef, fünfzig, korrekt, müde, spricht leise und genau",
+  "H": "Hilde: Ehefrau, sechzig, raue Stimme, gelangweilt, trocken",
+  "M": "Mutti: zweiundneunzig, zittrige, hohe, keifende Altfrauenstimme"
+ },
+ "scenes": [
+  {
+   "id": "a",
+   "setting": "Vorstellungsgespräch bei Personalchef Kniesel. Den ersten Satz sagt Schorsch wie der Sprecher eines ernsten Dokumentarfilms. Durch das Fenster sieht man plötzlich, dass Schorschs letzte Arbeitsstelle in Trümmern liegt und brennt. Kniesel begreift langsam. Schorsch bleibt würdevoll.",
+   "lines": [
+    "i1",
+    "1",
+    "2",
+    "3",
+    "4",
+    "4b",
+    "4c",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10"
+   ]
+  },
+  {
+   "id": "b",
+   "setting": "Schorsch ruft zu Hause an und fragt, ob das Klebeband noch hält. Seine Frau Hilde sitzt gelangweilt auf dem Sofa und antwortet knapp. Er bleibt ganz ruhig.",
+   "lines": [
+    "11",
+    "12",
+    "13",
+    "15"
+   ]
+  },
+  {
+   "id": "c",
+   "setting": "Fortsetzung des Vorstellungsgesprächs. Schorsch klebt ein Kreuz auf den Boden, stellt sich drauf und sagt stolz \"Hier.\" Danach sind fünf Jahre vergangen, beide sind älter und müde. Kniesel ist beeindruckt.",
+   "lines": [
+    "16",
+    "17",
+    "18",
+    "19",
+    "20",
+    "22"
+   ]
+  },
+  {
+   "id": "d",
+   "setting": "Die Schwiegermutter klebt samt Sessel an der Wand und muss dringend aufs Klo. Erst ungeduldig und quengelig, dann nach fünf Jahren laut und empört. Hilde antwortet nur gelangweilt.",
+   "lines": [
+    "14",
+    "h1",
+    "21"
+   ]
+  }
+ ],
+ "lines": [
+  {
+   "id": "i1",
+   "who": "S",
+   "how": "natürlich",
+   "say": "Dienstag, neun Uhr. Vorstellungsgespräch."
+  },
+  {
+   "id": "1",
+   "who": "K",
+   "how": "natürlich",
+   "say": "Warum haben Sie Ihre letzte Stelle nicht mehr?"
+  },
+  {
+   "id": "2",
+   "who": "S",
+   "how": "natürlich",
+   "say": "Die Stelle ist weg."
+  },
+  {
+   "id": "3",
+   "who": "K",
+   "how": "natürlich",
+   "say": "Wie, weg?"
+  },
+  {
+   "id": "4",
+   "who": "K",
+   "how": "natürlich",
+   "say": "Ach. Das waren Sie."
+  },
+  {
+   "id": "4b",
+   "who": "S",
+   "how": "natürlich",
+   "say": "Das war der Junge."
+  },
+  {
+   "id": "4c",
+   "who": "S",
+   "how": "natürlich",
+   "say": "Ich mach keine Fehler."
+  },
+  {
+   "id": "5",
+   "who": "K",
+   "how": "natürlich",
+   "say": "Haben Sie Erfahrung mit Feuer?"
+  },
+  {
+   "id": "6",
+   "who": "S",
+   "how": "natürlich",
+   "say": "Ja."
+  },
+  {
+   "id": "7",
+   "who": "K",
+   "how": "natürlich",
+   "say": "Mit dem Löschen?"
+  },
+  {
+   "id": "8",
+   "who": "S",
+   "how": "natürlich",
+   "say": "Ach so."
+  },
+  {
+   "id": "9",
+   "who": "K",
+   "how": "natürlich",
+   "say": "Gibt es zufriedene Kunden?"
+  },
+  {
+   "id": "10",
+   "who": "S",
+   "how": "natürlich",
+   "say": "Meine Frau."
+  },
+  {
+   "id": "11",
+   "who": "S",
+   "how": "natürlich",
+   "say": "Hilde? Hält es noch?"
+  },
+  {
+   "id": "12",
+   "who": "H",
+   "how": "natürlich",
+   "say": "Hält."
+  },
+  {
+   "id": "13",
+   "who": "H",
+   "how": "natürlich",
+   "say": "Aber Mutti hat Hunger."
+  },
+  {
+   "id": "15",
+   "who": "S",
+   "how": "natürlich",
+   "say": "Morgen."
+  },
+  {
+   "id": "16",
+   "who": "K",
+   "how": "natürlich",
+   "say": "Und wo sehen Sie sich in fünf Jahren?"
+  },
+  {
+   "id": "17",
+   "who": "S",
+   "how": "natürlich",
+   "say": "Hier."
+  },
+  {
+   "id": "18",
+   "who": "K",
+   "how": "natürlich",
+   "say": "Stimmt."
+  },
+  {
+   "id": "19",
+   "who": "K",
+   "how": "natürlich",
+   "say": "Sie haben die Stelle."
+  },
+  {
+   "id": "20",
+   "who": "S",
+   "how": "natürlich",
+   "say": "Die hab ich schon."
+  },
+  {
+   "id": "22",
+   "who": "S",
+   "how": "natürlich",
+   "say": "Erst mal eine kleben."
+  },
+  {
+   "id": "14",
+   "who": "M",
+   "how": "natürlich",
+   "say": "Ich muss mal!"
+  },
+  {
+   "id": "h1",
+   "who": "H",
+   "how": "natürlich",
+   "say": "Gleich, Mutti."
+  },
+  {
+   "id": "21",
+   "who": "M",
+   "how": "natürlich",
+   "say": "Ich muss immer noch!"
+  }
+ ]
+}
