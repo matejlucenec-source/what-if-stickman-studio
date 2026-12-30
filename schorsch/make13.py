@@ -3,7 +3,7 @@
 import json, os, subprocess, sys, numpy as np
 H = os.path.dirname(os.path.abspath(__file__)); vd = sys.argv[1] if len(sys.argv) > 1 else None; FPS = 30
 L = {l['id']: l for l in json.load(open(H + '/idiot_story.json'))['lines']}
-CAP = {'a1': 'Ach du *Scheiße.*', 'a2': 'Welcher *Idiot*|hat’n dit *jeklebt?!*', 'k1': '*Sie.*', 'a3': '*Wann?*', 'k2': 'Zweitausend-|*neunzehn.*', 'a4': '*Hält* doch.', 'k3': 'Et *tropft.*', 'a5': 'Seit *wann?*', 'k4': 'Zweitausend-|*neunzehn.*', 'a6': 'Na jut.|Erst ma|*eene kleben.*'}
+CAP = {'a1': 'Ach du *Scheiße.*', 'a2': 'Welcher *Idiot*|hat’n dit *jeklebt?!*', 'k1': 'Na, *Sie.*', 'a3': '*W... Wann?*', 'k2': 'Zweetausend-|*neunzehn.*', 'a4': '*Hält* doch.', 'k3': 'Et *tropft.*', 'a5': 'Seit *wann?*', 'k4': 'Zweetausend-|*neunzehn.*', 'a6': 'Na jut.|Erst ma|*eene kleben.*'}
 rep = {r['id']: r for r in json.load(open(vd + '/report.json'))} if vd else {}
 dur = lambda i: rep[i]['dur'] if i in rep else .35 + .062 * len(L[i]['say'])
 t = 0; shots, lines = [], []
