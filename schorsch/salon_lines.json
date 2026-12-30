@@ -1,0 +1,372 @@
+{
+ "dialog": true,
+ "acted": true,
+ "judge": true,
+ "voices": {
+  "S": [
+   "Algenib"
+  ],
+  "Z": [
+   "Kore"
+  ],
+  "C": [
+   "Aoede"
+  ],
+  "L": [
+   "Puck"
+  ]
+ },
+ "names": {
+  "S": "Schorsch",
+  "Z": "Kundin",
+  "C": "Kosmetikerin",
+  "L": "Ben"
+ },
+ "style": {
+  "S": "Schorsch: Handwerker, 57, tiefe, kräftige, brummige Stimme aus dem Bauch, rau vom Leben, nuschelt ein bisschen, redet wie auf der Baustelle; todernst, nie albern, echte Gefühle: erschrickt richtig, hat richtig Mitleid",
+  "Z": "Kundin: Mitte fünfzig, resolut, selbstbewusst, lebendig, spricht wie eine echte Frau im Alltag",
+  "C": "Kosmetikerin: Anfang dreißig, gut gelaunt, flott",
+  "L": "Ben: Lehrling, siebzehn, trocken, leidgeprüft, müde"
+ },
+ "scenes": [
+  {
+   "id": "a",
+   "setting": "Schorsch sitzt im Kosmetiksalon auf den Schultern seines Lehrlings und schraubt eine Glühbirne ein, indem sich der Lehrling im Kreis dreht. Die ersten beiden Sätze sagt Schorsch wie der Sprecher eines ernsten Dokumentarfilms. Dann kippen beide um. Zuletzt spricht Schorsch zu den empörten Damen.",
+   "lines": [
+    "i1",
+    "i2",
+    "i3",
+    "i4",
+    "i5",
+    "i6"
+   ]
+  },
+  {
+   "id": "b",
+   "setting": "Die Kundin liegt mit Gurkenscheiben auf den Augen und redet von ihren unrasierten Beinen. Sie hält Schorsch für die Kosmetikerin. Schorsch schaut nur auf die morschen Holzbeine der Liege und meint die. Beide reden völlig aneinander vorbei. Sie wird immer empörter, er hat ehrliches Mitleid.",
+   "lines": [
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "6a",
+    "6b",
+    "7",
+    "8",
+    "8c",
+    "8d",
+    "8e",
+    "8a",
+    "8b",
+    "9",
+    "10",
+    "10a"
+   ]
+  },
+  {
+   "id": "c",
+   "setting": "Schorsch hat ihr Bein mit Panzertape an der Liege festgeklebt. Sie ist nervös, er ganz ruhig und trocken. Nach \"Eins\" reißt er das Klebeband ab und sie schreit vor Schmerz laut auf. \"Zwei\" und \"Drei\" sagt er langsam und staubtrocken, weil gerade alles kaputtgeht. \"Es zieht\" sagt sie völlig gelassen.",
+   "lines": [
+    "12",
+    "13",
+    "14",
+    "15",
+    "16",
+    "17",
+    "18",
+    "19",
+    "20"
+   ]
+  },
+  {
+   "id": "d",
+   "setting": "Die Kosmetikerin kommt fröhlich mit neuem Wachs zurück. Kundin und Liege sind weg, die Tür hängt schief. Sie ist erst verwundert, dann fassungslos. Schorsch antwortet stolz und staubtrocken.",
+   "lines": [
+    "1",
+    "21",
+    "22",
+    "23",
+    "24",
+    "25",
+    "26"
+   ]
+  },
+  {
+   "id": "e",
+   "setting": "Der Lehrling ist noch ganz blass und beleidigt. Schorsch spricht würdevoll sein Lebensmotto.",
+   "lines": [
+    "27",
+    "28"
+   ]
+  },
+  {
+   "id": "f",
+   "setting": "Die Kundin steht völlig zerzaust in der Tür, ein Bein glatt, eins behaart. Sie ist gefährlich ruhig. Schorsch überlegt kurz und greift dann gemütlich zur Rolle Klebeband.",
+   "lines": [
+    "29",
+    "30"
+   ]
+  }
+ ],
+ "lines": [
+  {
+   "id": "i1",
+   "who": "S",
+   "how": "natürlich",
+   "say": "Montag, elf Uhr."
+  },
+  {
+   "id": "i2",
+   "who": "S",
+   "how": "natürlich",
+   "say": "Glühbirne wechseln im Kosmetiksalon."
+  },
+  {
+   "id": "i3",
+   "who": "S",
+   "how": "natürlich",
+   "say": "Schneller, Junge!"
+  },
+  {
+   "id": "i4",
+   "who": "L",
+   "how": "natürlich",
+   "say": "Mir ist schlecht."
+  },
+  {
+   "id": "i5",
+   "who": "S",
+   "how": "natürlich",
+   "say": "Das war der Junge."
+  },
+  {
+   "id": "i6",
+   "who": "S",
+   "how": "natürlich",
+   "say": "Ich mach keine Fehler."
+  },
+  {
+   "id": "2",
+   "who": "Z",
+   "how": "natürlich",
+   "say": "So! Wir können anfangen."
+  },
+  {
+   "id": "3",
+   "who": "S",
+   "how": "natürlich",
+   "say": "Womit denn?"
+  },
+  {
+   "id": "4",
+   "who": "Z",
+   "how": "natürlich",
+   "say": "Na, mit den Beinen. Die sind total verwahrlost."
+  },
+  {
+   "id": "5",
+   "who": "S",
+   "how": "natürlich",
+   "say": "Ach du Scheiße! Die sind ja völlig im Arsch!"
+  },
+  {
+   "id": "6",
+   "who": "Z",
+   "how": "natürlich",
+   "say": "Wie bitte?!"
+  },
+  {
+   "id": "6a",
+   "who": "S",
+   "how": "natürlich",
+   "say": "Wie lange ist das schon so?"
+  },
+  {
+   "id": "6b",
+   "who": "Z",
+   "how": "natürlich",
+   "say": "Seit der Hochzeit."
+  },
+  {
+   "id": "7",
+   "who": "S",
+   "how": "natürlich",
+   "say": "Das linke ist ganz krumm."
+  },
+  {
+   "id": "8",
+   "who": "Z",
+   "how": "natürlich",
+   "say": "Das kommt vom Reiten."
+  },
+  {
+   "id": "8c",
+   "who": "S",
+   "how": "natürlich",
+   "say": "Auf dem Ding?!"
+  },
+  {
+   "id": "8d",
+   "who": "Z",
+   "how": "natürlich",
+   "say": "Dreimal die Woche."
+  },
+  {
+   "id": "8e",
+   "who": "S",
+   "how": "natürlich",
+   "say": "Na, kein Wunder."
+  },
+  {
+   "id": "8a",
+   "who": "S",
+   "how": "natürlich",
+   "say": "Da ist der Wurm drin."
+  },
+  {
+   "id": "8b",
+   "who": "Z",
+   "how": "natürlich",
+   "say": "Was?!"
+  },
+  {
+   "id": "9",
+   "who": "S",
+   "how": "natürlich",
+   "say": "Soll ich es absägen?"
+  },
+  {
+   "id": "10",
+   "who": "Z",
+   "how": "natürlich",
+   "say": "Nein! Nur abziehen!"
+  },
+  {
+   "id": "10a",
+   "who": "S",
+   "how": "natürlich",
+   "say": "Erst mal eine kleben."
+  },
+  {
+   "id": "12",
+   "who": "Z",
+   "how": "natürlich",
+   "say": "Tut das weh?"
+  },
+  {
+   "id": "13",
+   "who": "S",
+   "how": "natürlich",
+   "say": "Mir nicht."
+  },
+  {
+   "id": "14",
+   "who": "Z",
+   "how": "natürlich",
+   "say": "Aber erst bei drei, ja?"
+  },
+  {
+   "id": "15",
+   "who": "S",
+   "how": "natürlich",
+   "say": "Eins."
+  },
+  {
+   "id": "16",
+   "who": "Z",
+   "how": "natürlich",
+   "say": "Aaaaaaah!"
+  },
+  {
+   "id": "17",
+   "who": "Z",
+   "how": "natürlich",
+   "say": "Und was ist mit zwei?!"
+  },
+  {
+   "id": "18",
+   "who": "S",
+   "how": "natürlich",
+   "say": "Zwei."
+  },
+  {
+   "id": "19",
+   "who": "Z",
+   "how": "natürlich",
+   "say": "Huch. Es zieht."
+  },
+  {
+   "id": "20",
+   "who": "S",
+   "how": "natürlich",
+   "say": "Drei."
+  },
+  {
+   "id": "1",
+   "who": "C",
+   "how": "natürlich",
+   "say": "Das Wachs ist alle! Ich bin gleich wieder da."
+  },
+  {
+   "id": "21",
+   "who": "C",
+   "how": "natürlich",
+   "say": "So, das Wachs! Wo ist denn die Kundin?"
+  },
+  {
+   "id": "22",
+   "who": "S",
+   "how": "natürlich",
+   "say": "Fertig."
+  },
+  {
+   "id": "23",
+   "who": "C",
+   "how": "natürlich",
+   "say": "Und die Liege?!"
+  },
+  {
+   "id": "24",
+   "who": "S",
+   "how": "natürlich",
+   "say": "Auch fertig."
+  },
+  {
+   "id": "25",
+   "who": "C",
+   "how": "natürlich",
+   "say": "Und wer war das?!"
+  },
+  {
+   "id": "26",
+   "who": "S",
+   "how": "natürlich",
+   "say": "Der Junge."
+  },
+  {
+   "id": "27",
+   "who": "L",
+   "how": "natürlich",
+   "say": "Ich war draußen. Kotzen."
+  },
+  {
+   "id": "28",
+   "who": "S",
+   "how": "natürlich",
+   "say": "Ich mach keine Fehler."
+  },
+  {
+   "id": "29",
+   "who": "Z",
+   "how": "natürlich",
+   "say": "Und das andere Bein?"
+  },
+  {
+   "id": "30",
+   "who": "S",
+   "how": "natürlich",
+   "say": "Erst mal eine kleben."
+  }
+ ]
+}

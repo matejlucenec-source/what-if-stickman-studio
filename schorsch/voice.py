@@ -9,9 +9,9 @@ W = WhisperModel('small', compute_type='int8'); KEY = os.environ['GEMINI_API_KEY
 def post(url, body, hdr): return json.load(urllib.request.urlopen(urllib.request.Request(url, data=json.dumps(body).encode(), headers={'Content-Type': 'application/json', **hdr}), timeout=120))
 MODELS = ['gemini-2.5-flash-preview-tts', 'gemini-3.1-flash-tts-preview', 'gemini-2.5-pro-preview-tts']      # each has its own free daily quota; one that says "used up" is not asked again
 class Empty(Exception): pass
-def acted(prompt, v, w):
+def acted(prompt, v, w, two=None):
     while MODELS:
-        try: r = post(f'https://generativelanguage.googleapis.com/v1beta/models/{MODELS[0]}:generateContent', {'contents': [{'role': 'user', 'parts': [{'text': prompt}]}], 'generationConfig': {'responseModalities': ['AUDIO'], 'speechConfig': {'voiceConfig': {'prebuiltVoiceConfig': {'voiceName': v}}}}}, {'x-goog-api-key': KEY})
+        try: r = post(f'https://generativelanguage.googleapis.com/v1beta/models/{MODELS[0]}:generateContent', {'contents': [{'role': 'user', 'parts': [{'text': prompt}]}], 'generationConfig': {'responseModalities': ['AUDIO'], 'speechConfig': {'multiSpeakerVoiceConfig': {'speakerVoiceConfigs': [{'speaker': a, 'voiceConfig': {'prebuiltVoiceConfig': {'voiceName': b}}} for a, b in two]}} if two else {'voiceConfig': {'prebuiltVoiceConfig': {'voiceName': v}}}}}, {'x-goog-api-key': KEY})
         except urllib.error.HTTPError as e:
             b = e.read().decode(errors='ignore'); print(MODELS[0], 'HTTP', e.code, b[:0] if e.code != 404 else 'unknown', 'per day' if 'PerDay' in b else '', flush=True)
             if e.code in (400, 403, 404) or 'PerDay' in b or 'limit: 0' in b: MODELS.pop(0); continue
@@ -55,13 +55,37 @@ def block(who, v, ls=None):      # one request for all lines of a figure (saves 
         for l, (a, b) in zip(ls, seg): subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', '24000', '-ac', '1', '-i', '-', f"/tmp/{l['id']}_{v}.wav"], input=x[max(0, a - 4) * n:(b + 6) * n].tobytes(), check=True); ready.add((l['id'], v))
         return
 ready = set()
+def dialog(sc):      # two people really talk to each other in one take; cut apart afterwards
+    ls = [next(l for l in L['lines'] if l['id'] == i) for i in sc['lines']]; vo = {k: v[0] for k, v in L['voices'].items()}
+    if all((l['id'], vo[l['who']]) in rep for l in ls): return
+    ws = list(dict.fromkeys(l['who'] for l in ls)); p = f"Spiele diese Szene aus einer trockenen deutschen Comedy-Serie. Kein Vorlesen: zwei echte Menschen reden spontan miteinander, normales umgangssprachliches Hochdeutsch ohne Dialekt, mit Atmern und echtem Tempo. Zwischen den Sätzen immer eine kurze Pause, niemand fällt dem anderen ins Wort.\nSituation: {sc['setting']}\n" + '\n'.join(L['style'][w] + '.' for w in ws) + '\n\n' + '\n'.join(f"{L['names'][l['who']]}: {l['say']}" for l in ls)
+    for k in range(4):
+        w = f"/tmp/d_{sc['id']}.wav"
+        try: acted(p, None, w, [(L['names'][q], vo[q]) for q in ws])
+        except Empty: return
+        except Exception as e: print('dialog', sc['id'], type(e).__name__, flush=True); time.sleep(8); continue
+        x = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', w, '-f', 'f32le', '-ac', '1', '-ar', '24000', '-'], capture_output=True, check=True).stdout, np.float32); subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', w, '-b:a', '128k', f"{out}/szene_{sc['id']}.mp3"], check=True); e = np.array([np.sqrt(np.mean(x[i:i + 480] ** 2)) for i in range(0, len(x), 480)]); on = e > max(.003, np.percentile(e, 95) * .04); seg = by_words(x, ls)
+        if not seg:
+            for gap in range(40, 7, -1):
+                sg = []; last = -999
+                for i, o in enumerate(on):
+                    if o:
+                        if i - last > gap: sg.append([i, i])
+                        sg[-1][1] = last = i
+                sg = [q for q in sg if q[1] - q[0] > 6]
+                if len(sg) == len(ls): seg = sg; break
+        print('dialog', sc['id'], round(len(x) / 24000, 1), 's', 'cut:', bool(seg), flush=True)
+        if not seg: continue
+        for l, (a, b) in zip(ls, seg): v = vo[l['who']]; subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', '24000', '-ac', '1', '-i', '-', f"/tmp/{l['id']}_{v}.wav"], input=x[a * 480:b * 480].tobytes(), check=True); ready.add((l['id'], v))
+        return
+for sc in L.get('scenes', []): dialog(sc)
 if L.get('block'): [block(w_, v) for w_, vs in L['voices'].items() for v in vs]
 for l in L['lines']:
     for v in L['voices'][l['who']]:
         if (l['id'], v) in rep: continue
         w = f"/tmp/{l['id']}_{v}.wav"; m = f"{out}/{l['id']}_{v}.mp3"; st = L['style'][l['who']]; route = None
         if (l['id'], v) in ready: route = 'gemini block'
-        for k, p in enumerate(() if (l.get('chirp') and not L.get('block')) or route or not MODELS else (f"{st}. Sprich diesen Satz {l['how']}: {l['say']}", f"Sag {l['how']}: {l['say']}")):
+        for k, p in enumerate(() if L.get('dialog') or (l.get('chirp') and not L.get('block')) or route or not MODELS else (f"{st}. Sprich diesen Satz {l['how']}: {l['say']}", f"Sag {l['how']}: {l['say']}")):
             try: acted(p, v, w); route = f'gemini {k}'; break
             except Empty: break
             except Exception as e: print(l['id'], v, 'empty answer', type(e).__name__, flush=True); time.sleep(4)
