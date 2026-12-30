@@ -14,7 +14,7 @@ def shot(id, pre, ls, post, **k):
 shot('auftrag', .12, ['c1'], .05); shot('beide', .55, ['s0'], .35); shot('schlimm', .1, ['z1'], .12); shot('blick', 1.05, [], 0); shot('scheisse', .5, ['s1'], .35); shot('so', .05, ['z2'], .08); shot('krumm', .1, ['s2'], .12)
 shot('reiten', .05, ['z3'], .15); shot('druff', 1.15, ['s3'], .1); shot('sonntag', .05, ['z4'], .08); shot('alleene', .4, ['s4'], .2); shot('viert', .12, ['z5'], .1); shot('stumm', 1.9, [], 0); shot('wunder', .1, ['s5'], .08); shot('wurm', .02, ['z6'], .1)
 shot('erst', .3, ['s6'], .1); shot('wickel', 1.5, [], 0); shot('haelt', .05, ['z7'], .08); shot('immer', .15, ['s7'], .3); shot('weg', .25, ['z8'], .25); shot('abmach', .3, ['s8'], .08); shot('wasab', .02, ['z9'], 0)
-shot('ratsch', .34, [], 0); shot('haus', .03, ['16'], 0); shot('pferd', 1.15, ['s9'], .5); shot('starr', 1.1, [], 0)
+shot('ratsch', .34, [], 0); shot('haus', .03, ['16'], 0); shot('pferd', 1.15, ['s9'], .5); shot('starr', 1.35, [], 0)
 shot('naechste', .15, ['c2'], .75); shot('ruecken', .1, ['o1'], .15); shot('lehne', .95, [], 0); shot('scheisse2', .5, ['s10'], .3); shot('muss', .5, ['s11'], .25); shot('schwarz', 1.5, ['o2'], .3)
 VO = set()      # told by him, nobody moves the lips
 env = {k: np.zeros(int(t * FPS) + 2) for k in 'SLZCO'}; caps = []
