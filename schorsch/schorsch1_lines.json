@@ -19,9 +19,39 @@
   "S": "Du bist Schorsch, ein Berliner Handwerker und Hausmeister, 57 Jahre alt: tiefe, warme, leicht raue Männerstimme, ein liebenswerter Schussel, der alles falsch versteht und es todernst meint. Gemütlich, aber mit deutlichen, echten Gefühlen: er erschrickt, wundert sich, hat Mitleid, ist stolz. Leichter Berliner Einschlag, für jeden sofort verständlich, natürlich gesprochen, normales Tempo",
   "Z": "Du bist eine selbstbewusste Berliner Kundin um die fünfzig im Kosmetiksalon, liegt entspannt mit Gurkenscheiben auf den Augen, leichter Berliner Einschlag, lebendig, normales Tempo",
   "C": "Du bist eine gut gelaunte Berliner Kosmetikerin, etwas in Eile, leichter Berliner Einschlag",
-  "L": "Du bist Ben, ein siebzehnjähriger Lehrling, trocken, natürlich, normales Tempo"
+  "L": "Du bist Ben, ein siebzehnjähriger Lehrling aus Berlin, trocken, leidgeprüft, natürlich, normales Tempo"
  },
  "lines": [
+  {
+   "id": "i1",
+   "who": "S",
+   "how": "wie der Sprecher einer sehr ernsten Dokumentation",
+   "say": "Montag, elf Uhr."
+  },
+  {
+   "id": "i2",
+   "who": "S",
+   "how": "wie der Sprecher einer sehr ernsten Dokumentation",
+   "say": "Wir wechseln 'ne Glühbirne im Kosmetiksalon."
+  },
+  {
+   "id": "i3",
+   "who": "S",
+   "how": "ungeduldig, laut kommandierend",
+   "say": "Schneller, Junge!"
+  },
+  {
+   "id": "i4",
+   "who": "L",
+   "how": "schwindelig, würgend",
+   "say": "Mir is schlecht."
+  },
+  {
+   "id": "i5",
+   "who": "S",
+   "how": "sofort, unschuldig, zeigt auf den Lehrling",
+   "say": "Dit war der Junge."
+  },
   {
    "id": "1",
    "who": "C",
@@ -169,14 +199,20 @@
   {
    "id": "21a",
    "who": "Z",
-   "how": "fassungslos",
-   "say": "Und wat machen Sie hier?!"
+   "how": "wütend",
+   "say": "Und wer hat dit jemacht?!"
   },
   {
    "id": "21b",
    "who": "S",
-   "how": "als wäre es das Selbstverständlichste der Welt",
-   "say": "Die Steckdose."
+   "how": "blitzschnell, unschuldig",
+   "say": "Der Junge."
+  },
+  {
+   "id": "21c",
+   "who": "Z",
+   "how": "noch wütender",
+   "say": "Welcher Junge?!"
   },
   {
    "id": "22",
@@ -205,14 +241,20 @@
   {
    "id": "25a",
    "who": "L",
-   "how": "nachfragend",
-   "say": "Und die Steckdose?"
+   "how": "trocken nachfragend",
+   "say": "Und die Glühbirne?"
   },
   {
    "id": "25b",
    "who": "S",
-   "how": "erschrocken, es fällt ihm gerade ein",
-   "say": "Welche Steckdose?"
+   "how": "verwirrt, es fällt ihm gerade etwas ein",
+   "say": "Welche Glühbirne?"
+  },
+  {
+   "id": "25c",
+   "who": "S",
+   "how": "sofort, unschuldig",
+   "say": "Dit war der Junge."
   },
   {
    "id": "26",

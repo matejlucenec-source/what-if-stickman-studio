@@ -23,6 +23,12 @@
  },
  "lines": [
   {
+   "id": "i1",
+   "who": "S",
+   "how": "wie der Sprecher einer sehr ernsten Dokumentation",
+   "say": "Dienstag, neun Uhr. Vorstellungsgespräch."
+  },
+  {
    "id": "1",
    "who": "K",
    "how": "streng, liest aus der Akte",
@@ -45,6 +51,12 @@
    "who": "K",
    "how": "leise, begreift es, aus dem Fenster blickend",
    "say": "Ach. Dit waren Sie."
+  },
+  {
+   "id": "4b",
+   "who": "S",
+   "how": "blitzschnell, unschuldig",
+   "say": "Dit war der Junge."
   },
   {
    "id": "5",

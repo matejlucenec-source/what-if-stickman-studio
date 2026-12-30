@@ -26,7 +26,7 @@ for l in ep['lines']:
 def air(a, z, lo, hi, g): n_ = int((z - a) * SR); x = f(N(z - a + .1), lo, hi)[:n_]; k = min(600, n_ // 2); x[:k] *= np.linspace(0, 1, k); x[-k:] *= np.linspace(1, 0, k); put(fx, x, a, g)
 air(0, T0('krater'), 50, 420, .016); air(T0('ach'), T0('karte'), 50, 420, .016); air(T0('spaeter'), T, 50, 420, .016)
 a, b = OUT[0]; air(a, b, 35, 500, .06); t = t_(b - a); x = f(N(b - a)[:len(t)], 900, 7000) * (R.random(len(t)) > .9985).astype(float); put(fx, f(np.convolve(x, np.exp(-np.arange(400) / 60))[:len(t)], 300, 6000), a, .5); put(fx, f(N(b - a)[:len(t)], 60, 900) * (.6 + .4 * np.sin(2 * np.pi * 1.3 * t) * np.sin(2 * np.pi * 3.7 * t)), a, .1)
-play('fabric2', T0('frage1') + .15, .25); play('cloth', T0('fenster') + .15, .16); play('cloth', T0('fenster') + .55, .1); play('wood', T0('feuer') + .1, .12, 1.4); play('fabric', T0('kunden') + .1, .14); play('cloth', T0('ruf') + .05, .16)
+play('door', T0('start') + .1, .3); play('fabric2', T0('frage1') + .15, .25); play('cloth', T0('fenster') + .15, .16); play('cloth', T0('fenster') + .55, .1); play('wood', T0('feuer') + .1, .12, 1.4); play('fabric', T0('kunden') + .1, .14); play('cloth', T0('ruf') + .05, .16)
 play('wood', T0('hilde') + .25, .16, 1.3); play('creak', T0('mutti') + .5, .3, .8); play('creak', T0('mutti2') + .05, .25, .9); play('cloth', T0('morgen') + .1, .1)
 k = T0('kreuz'); play('cloth', k + .05, .2); play('tape', k + .48, 1.2, .85); play('tape', k + .85, 1.1, .92); play('steps', k + 1.35, .3, .9); play('steps', k + 1.55, .3, .85)
 play('creak', T0('stimmt') + .1, .2, .8); play('cloth', T0('unten') + .1, .1)
