@@ -20,8 +20,10 @@ T0 = lambda k: s[k]['t0']; T1 = lambda k: s[k]['t1']; OUT = [(T0('krater'), T1('
 for l in ep['lines']:
     if l['id'] not in ep['files']: continue
     x = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', f"{vd}/{ep['files'][l['id']]}", '-f', 'f32le', '-ac', '1', '-ar', str(SR), '-'], capture_output=True, check=True).stdout, np.float32); x = x / (np.sqrt(np.mean(x[np.abs(x) > .02] ** 2)) + 1e-6)
+    x = x + (.42 if l['who'] == 'S' else .12) * f(x, 95, 280) + .16 * f(x, 2300, 5200)      # chest and presence, then an even level like a close microphone
+    ev = np.sqrt(np.convolve(x ** 2, np.ones(1440) / 1440, 'same')) + 1e-4; x = x * (np.maximum(ev, .35) / 1.0) ** -.42; x = x / (np.sqrt(np.mean(x[np.abs(x) > .02] ** 2)) + 1e-6)
     if any(a <= l['t0'] < b for a, b in OUT): x = wet(x, STREET, .10) * .14
-    else: x = wet(x, ROOM, .22) * .14
+    else: x = wet(x, ROOM, .16) * .14
     put(vo, x, l['t0'])
 def air(a, z, lo, hi, g): n_ = int((z - a) * SR); x = f(N(z - a + .1), lo, hi)[:n_]; k = min(600, n_ // 2); x[:k] *= np.linspace(0, 1, k); x[-k:] *= np.linspace(1, 0, k); put(fx, x, a, g)
 air(0, T0('krater'), 50, 420, .016); air(T0('ach'), T0('karte'), 50, 420, .016); air(T0('spaeter'), T, 50, 420, .016)
