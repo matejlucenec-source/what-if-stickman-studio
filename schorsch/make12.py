@@ -3,7 +3,7 @@
 import json, os, subprocess, sys, numpy as np
 H = os.path.dirname(os.path.abspath(__file__)); vd = sys.argv[1] if len(sys.argv) > 1 else None; FPS = 30
 L = {l['id']: l for l in json.load(open(H + '/salon6_story.json'))['lines']}
-CAP = {'c1': 'Der kleine Tisch *wackelt.*|Das *linke* Bein.', 's0': '*Fünf* Minuten.', 'z1': 'Mit dem *Bein* ist es|ganz *schlimm.*', 's1': 'Ach du *Scheiße.*', 'z2': 'So *schlimm?*', 's2': 'Janz *krumm.*', 'z3': 'Das hab ich|vom *Reiten.*', 's3': 'Da *REITEN* Sie druff?', 'z4': 'Jeden *Sonntag.*', 's4': '*Alleene?*', 'z5': 'Nein. *Zu viert.*', 's5': 'Keen *Wunder.*|Da is ja ooch|der *Wurm* drin.', 'z6': 'Der *WURM?!*', 's6': 'Erst ma|*eene kleben.*', 'z7': 'Und das *hält?*', 's7': 'Dit? Für *immer.*', 'z8': 'Ich komm hier|nicht mehr *weg!*', 's8': 'Na, denn mach ich|dit wieder *ab.*', 'z9': 'Was heißt denn *AB?*', '16': '*AAAAAH!*', 's9': 'Sind die|vom *Pferd?*', 'c2': 'Der *Nächste,* bitte!', 'o1': 'Ich hab’s|am *Rücken.*', 's10': 'Ach du *Scheiße.*', 's11': 'Dit muss *ab.*', 'o2': 'Ich spür *gar nichts.*'}
+CAP = {'c1': 'Der kleine Tisch *wackelt.*|Das *linke* Bein.', 's0': '*Fünf* Minuten.', 'z1': 'Mit dem *Bein* ist es|ganz *schlimm.*', 's1': 'Ach du *Scheiße.*', 'z2': 'So *schlimm?*', 's2': 'Janz *krumm.*', 'z3': 'Das hab ich|vom *Reiten.*', 's3': 'Da *REITEN* Sie druff?', 'z4': 'Jeden *Sonntag.*', 's4': '*Alleene?*', 'z5': 'Nein.|*Zu viert.*', 's5': 'Keen *Wunder.*|Da is ja ooch|der *Wurm* drin.', 'z6': 'Der *WURM?!*', 's6': 'Erst ma|*eene kleben.*', 'z7': 'Und das *hält?*', 's7': 'Dit? Für *immer.*', 'z8': 'Ich komm hier|nicht mehr *weg!*', 's8': 'Na, denn mach ich|dit wieder *ab.*', 'z9': 'Was heißt denn *AB?*', '16': '*AAAAAH!*', 's9': 'Sind die|vom *Pferd?*', 'c2': 'Der *Nächste,* bitte!', 'o1': 'Ich hab’s|am *Rücken.*', 's10': 'Ach du *Scheiße.*', 's11': 'Dit muss *ab.*', 'o2': 'Ich spür *gar nichts.*'}
 rep = {r['id']: r for r in json.load(open(vd + '/report.json'))} if vd else {}
 dur = lambda i: rep[i]['dur'] if i in rep else .35 + .062 * len(L[i]['say'])
 t = 0; shots, lines = [], []
@@ -27,4 +27,5 @@ for l in lines:
     # two parts share one picture when both fit
     for i, q in enumerate(c): caps.append(dict(s=q, who=l['who'], t0=round(l['t0'] + cuts[i], 3), t1=round(l['t0'] + (cuts[i + 1] if i + 1 < len(c) else D + .2), 3)))
 for a, b in zip(caps, caps[1:]): a['t1'] = min(a['t1'], b['t0'])
+for c in caps: c['t1'] = min([c['t1']] + [q['t1'] for q in shots if q['t0'] <= c['t0'] < q['t1']])      # no caption hangs over into the next shot
 json.dump(dict(format='short', fps=FPS, video_seconds=round(t, 3), files={l['id']: f"{rep[l['id']]['id']}_{rep[l['id']]['voice']}.mp3" for l in lines if l['id'] in rep}, shots=shots, lines=lines, caps=caps, env={k: [round(float(v), 3) for v in x] for k, x in env.items()}), open(H + '/salon6.json', 'w'), ensure_ascii=False); print(round(t, 2), [(s['id'], s['t0']) for s in shots])

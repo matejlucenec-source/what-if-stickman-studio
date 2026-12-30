@@ -22,6 +22,7 @@ P = {'Schorsch-Klebt-Profil': (1000, 1000, f'{base}<body style="width:1000px;hei
 def down(im, d):      # picture lower, the wall above is mirrored
     o = Image.new('RGB', im.size); o.paste(im, (0, d)); o.paste(im.crop((0, 0, im.width, d)).transpose(Image.FLIP_TOP_BOTTOM), (0, 0)); return o
 P['Schorsch-Wo-Sie-schon-mal-da-sind-Cover'] = (1080, 1920, cover(down(Image.open(f'{S}/d.png').convert('RGB'), 215), tape('FALSCHES', 760, 185, -3, 146, 11, extra='left:70px;top:215px') + tape('BEIN!', 640, 235, 3, 205, 12, '#b3140c', extra='left:370px;top:385px')))
+P['Schorsch-Ach-du-Scheisse-Cover'] = (1080, 1920, cover(Image.open(f'{S}/e.png').convert('RGB'), tape('DIT MUSS', 700, 185, -3, 146, 21, extra='left:40px;top:1240px') + tape('AB!', 470, 240, 3, 215, 22, '#b3140c', extra='left:540px;top:1405px')))
 async def main():
     async with async_playwright() as p:
         b = await p.chromium.launch()
