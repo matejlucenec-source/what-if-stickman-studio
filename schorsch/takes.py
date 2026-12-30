@@ -15,7 +15,7 @@ for c in L['casts']:
                 r = post(m, {'contents': [{'role': 'user', 'parts': [{'text': P}]}], 'generationConfig': {'responseModalities': ['AUDIO'], 'speechConfig': {'multiSpeakerVoiceConfig': {'speakerVoiceConfigs': [{'speaker': a, 'voiceConfig': {'prebuiltVoiceConfig': {'voiceName': b}}} for a, b in zip(L['who'], c)]}}}})
                 pcm = base64.b64decode(r['candidates'][0]['content']['parts'][0]['inlineData']['data']); subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 's16le', '-ar', '24000', '-ac', '1', '-i', '-', '-b:a', '160k', f], input=pcm, check=True); print(f, m, round(len(pcm) / 48000, 1), 's', flush=True); ok = True; break
             except urllib.error.HTTPError as e:
-                b = e.read().decode(errors='ignore'); print(m, c, e.code, 'per day' if 'PerDay' in b else '', flush=True)
+                b = e.read().decode(errors='ignore'); print(m, c, e.code, 'per day' if 'PerDay' in b else '', b[:700].replace(KEY, '***').replace('\n', ' '), flush=True)
                 if e.code in (400, 403, 404) or 'PerDay' in b or 'limit: 0' in b: dead.add(m); break
                 time.sleep(35 if e.code == 429 else 8)
             except Exception as e: print(m, c, type(e).__name__, flush=True); time.sleep(5)
