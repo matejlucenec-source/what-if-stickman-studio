@@ -1,0 +1,137 @@
+[
+ {
+  "id": "21",
+  "voice": "Aoede",
+  "say": "So, das Wachs! Huch. Was ist denn hier passiert?!",
+  "heard": "Ah, so, das Wachs. Huch, was ist denn hier passiert?",
+  "dur": 6.27,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.28,
+    "Ah,"
+   ],
+   [
+    0.52,
+    0.94,
+    "so,"
+   ],
+   [
+    1.62,
+    1.98,
+    "das"
+   ],
+   [
+    1.98,
+    2.96,
+    "Wachs."
+   ],
+   [
+    3.54,
+    3.92,
+    "Huch,"
+   ],
+   [
+    4.8,
+    5.14,
+    "was"
+   ],
+   [
+    5.14,
+    5.3,
+    "ist"
+   ],
+   [
+    5.3,
+    5.46,
+    "denn"
+   ],
+   [
+    5.46,
+    5.58,
+    "hier"
+   ],
+   [
+    5.58,
+    5.9,
+    "passiert?"
+   ]
+  ]
+ },
+ {
+  "id": "22x",
+  "voice": "Zubenelgenubi",
+  "say": "Been ab.",
+  "heard": "Abwäne ab!",
+  "dur": 0.64,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.28,
+    "Abwäne"
+   ],
+   [
+    0.28,
+    0.48,
+    "ab!"
+   ]
+  ]
+ },
+ {
+  "id": "23",
+  "voice": "Aoede",
+  "say": "Was?!",
+  "heard": "Bis bald.",
+  "dur": 0.34,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.1,
+    "Bis"
+   ],
+   [
+    0.1,
+    0.16,
+    "bald."
+   ]
+  ]
+ },
+ {
+  "id": "25",
+  "voice": "Aoede",
+  "say": "Und wer war das?!",
+  "heard": "Uff! Und wer war das?",
+  "dur": 2.55,
+  "route": "gemini block",
+  "words": [
+   [
+    0.0,
+    0.42,
+    "Uff!"
+   ],
+   [
+    1.18,
+    1.58,
+    "Und"
+   ],
+   [
+    1.58,
+    1.78,
+    "wer"
+   ],
+   [
+    1.78,
+    2.08,
+    "war"
+   ],
+   [
+    2.08,
+    2.32,
+    "das?"
+   ]
+  ]
+ }
+]
