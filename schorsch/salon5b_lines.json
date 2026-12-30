@@ -1,0 +1,81 @@
+{
+ "dialog": true,
+ "acted": true,
+ "keep": true,
+ "judge": false,
+ "voices": {
+  "C": [
+   "Aoede"
+  ],
+  "L": [
+   "Puck"
+  ]
+ },
+ "names": {
+  "C": "Kosmetikerin",
+  "L": "Ben"
+ },
+ "style": {
+  "C": "Kosmetikerin: Anfang dreißig, freundlich, schnell, dann entsetzt",
+  "L": "Ben: Lehrling, siebzehn, sehr trocken, müde, Berliner Dialekt"
+ },
+ "scenes": [
+  {
+   "id": "b",
+   "setting": "Ben sitzt mit Schorsch im Auto und ist genervt, weil sein Chef nie pünktlich Schluss macht. Die Kosmetikerin ist fröhlich und nutzt es aus, dass gerade ein Handwerker da ist. Bei \"Doch nicht DAS Bein\" ist sie entsetzt.",
+   "lines": [
+    "v2",
+    "c1",
+    "c2",
+    "c2b",
+    "c3",
+    "c3b",
+    "b2"
+   ]
+  }
+ ],
+ "lines": [
+  {
+   "id": "v2",
+   "who": "L",
+   "how": "natürlich",
+   "say": "Dit haste jestern ooch jesagt."
+  },
+  {
+   "id": "c1",
+   "who": "C",
+   "how": "natürlich",
+   "say": "Ach! Wo Sie schon mal da sind."
+  },
+  {
+   "id": "c2",
+   "who": "C",
+   "how": "natürlich",
+   "say": "Das Bein wackelt. Das linke."
+  },
+  {
+   "id": "c2b",
+   "who": "C",
+   "how": "natürlich",
+   "say": "Ich hol nur schnell das Wachs."
+  },
+  {
+   "id": "c3",
+   "who": "C",
+   "how": "natürlich",
+   "say": "Doch nicht DAS Bein!"
+  },
+  {
+   "id": "c3b",
+   "who": "C",
+   "how": "natürlich",
+   "say": "DAS hier!"
+  },
+  {
+   "id": "b2",
+   "who": "L",
+   "how": "natürlich",
+   "say": "Fünf Minuten, wa?"
+  }
+ ]
+}

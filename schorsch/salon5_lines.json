@@ -1,0 +1,200 @@
+{
+ "dialog": true,
+ "acted": true,
+ "keep": true,
+ "judge": false,
+ "voices": {
+  "S": [
+   "Zubenelgenubi"
+  ],
+  "X": [
+   "Kore"
+  ]
+ },
+ "names": {
+  "S": "Schorsch",
+  "X": "Kundin"
+ },
+ "style": {
+  "S": "Schorsch: ein waschechter Berliner Handwerker, Mitte fünfzig, mit STARKEM, durchgehendem Berliner Dialekt (Berliner Schnauze): G wird zu J (janz, jut, jrade, Jlühbirne, jesehen), dit, wat, keene, eene, uff, druff, nich, is. Nur das Wort 'ich' spricht er als 'ich'. Alles genau so aussprechen, wie es geschrieben steht. Kein Sprecher, nicht vorgelesen: beiläufig, brummig, zügig, mit Atmern und kleinen Zögerern, leicht kratzige normale Männerstimme. Echte Gefühle: erschrickt richtig, hat richtig Mitleid, meint alles todernst. WICHTIG: vom ersten bis zum letzten Satz exakt dieselbe Stimme, dieselbe Stimmlage, dieselbe Nähe zum Mikrofon",
+  "X": "Kundin: Mitte fünfzig, entspannt, lebendig, normales Hochdeutsch"
+ },
+ "scenes": [
+  {
+   "id": "alles",
+   "setting": "Schorsch will nach Hause. Er hat im Kosmetiksalon nur eine Glühbirne gewechselt, da bittet ihn die Kosmetikerin, noch das wackelnde Bein der Liege zu reparieren. Er repariert aus Versehen das Bein der Kundin, die auf der Liege liegt. Schorsch ist müde, trocken und höflich, nie albern. Die Sätze \"Um eins wollt ich Feierabend machen\" und \"Mein Fehler war\" erzählt er rückblickend, resigniert, wie einem Kumpel beim Bier. Die Partnerin ist eine Kundin Mitte fünfzig, entspannt, plaudert wie beim Friseur; ganz am Ende ist sie begeistert.",
+   "lines": [
+    "n1",
+    "v1",
+    "v2",
+    "a1",
+    "n2",
+    "c2",
+    "s1",
+    "z1",
+    "s2",
+    "z2",
+    "s3",
+    "z3",
+    "s4",
+    "z4",
+    "s5",
+    "c3",
+    "s6",
+    "s7",
+    "z5",
+    "s8",
+    "z6",
+    "z7",
+    "b2",
+    "s9"
+   ]
+  }
+ ],
+ "lines": [
+  {
+   "id": "n1",
+   "who": "S",
+   "how": "natürlich",
+   "say": "Um eins wollt ich Feierabend machen."
+  },
+  {
+   "id": "v1",
+   "who": "S",
+   "how": "natürlich",
+   "say": "Nur 'ne Birne. Fünf Minuten."
+  },
+  {
+   "id": "v2",
+   "who": "X",
+   "how": "natürlich",
+   "say": "Das hast du gestern auch gesagt."
+  },
+  {
+   "id": "a1",
+   "who": "S",
+   "how": "natürlich",
+   "say": "So. Fertig."
+  },
+  {
+   "id": "n2",
+   "who": "S",
+   "how": "natürlich",
+   "say": "Mein Fehler war: Ich hab mich umjedreht."
+  },
+  {
+   "id": "c2",
+   "who": "X",
+   "how": "natürlich",
+   "say": "Wo Sie schon mal da sind. Das Bein wackelt. Das linke."
+  },
+  {
+   "id": "s1",
+   "who": "S",
+   "how": "natürlich",
+   "say": "Dit linke?"
+  },
+  {
+   "id": "z1",
+   "who": "X",
+   "how": "natürlich",
+   "say": "Ja. Schlimm, ne?"
+  },
+  {
+   "id": "s2",
+   "who": "S",
+   "how": "natürlich",
+   "say": "Ach. Hab schon Schlimmeret jesehn."
+  },
+  {
+   "id": "z2",
+   "who": "X",
+   "how": "natürlich",
+   "say": "Das kommt vom Reiten."
+  },
+  {
+   "id": "s3",
+   "who": "S",
+   "how": "natürlich",
+   "say": "Erst ma eene kleben."
+  },
+  {
+   "id": "z3",
+   "who": "X",
+   "how": "natürlich",
+   "say": "Machen Sie das schon lange?"
+  },
+  {
+   "id": "s4",
+   "who": "S",
+   "how": "natürlich",
+   "say": "Dreißig Jahre."
+  },
+  {
+   "id": "z4",
+   "who": "X",
+   "how": "natürlich",
+   "say": "Und wie lange hält das?"
+  },
+  {
+   "id": "s5",
+   "who": "S",
+   "how": "natürlich",
+   "say": "Dit? Für immer."
+  },
+  {
+   "id": "c3",
+   "who": "X",
+   "how": "natürlich",
+   "say": "Doch nicht DAS Bein!"
+  },
+  {
+   "id": "s6",
+   "who": "S",
+   "how": "natürlich",
+   "say": "Ach, DIT Been."
+  },
+  {
+   "id": "s7",
+   "who": "S",
+   "how": "natürlich",
+   "say": "Na, denn mach ich dit wieder ab."
+  },
+  {
+   "id": "z5",
+   "who": "X",
+   "how": "natürlich",
+   "say": "Was heißt denn ab?"
+  },
+  {
+   "id": "s8",
+   "who": "S",
+   "how": "natürlich",
+   "say": "Sind die vom Pferd?"
+  },
+  {
+   "id": "z6",
+   "who": "X",
+   "how": "natürlich",
+   "say": "Ist ja ganz glatt!"
+  },
+  {
+   "id": "z7",
+   "who": "X",
+   "how": "natürlich",
+   "say": "Wo Sie schon mal da sind."
+  },
+  {
+   "id": "b2",
+   "who": "X",
+   "how": "natürlich",
+   "say": "Fünf Minuten, ja?"
+  },
+  {
+   "id": "s9",
+   "who": "S",
+   "how": "natürlich",
+   "say": "Erst ma eene kleben."
+  }
+ ]
+}
