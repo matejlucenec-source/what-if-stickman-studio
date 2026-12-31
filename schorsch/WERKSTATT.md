@@ -24,3 +24,5 @@
 Channel name: **Schorsch weiss Bescheid** (with sharp s: weiß).
 2. "Nicht mein Auto": he lists proudly what he changed; "Das ist nicht mein Auto." - "Da ham Se aber Glueck jehabt." (liked by the owner)
 Ideas kept: motorway phone call, left-over parts, guarantee up to the gate.
+
+- Episode 1 done 31 Dec 02:10: genw.py + shotsw.js write page werkstatt; cut9 EP werk1 (first 'Stuemper' = the one from m10), makew.py, mixw.py, artw.py (channel art, covers). Handle free on YouTube 31 Dec: @schorschweissbescheid.
