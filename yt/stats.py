@@ -26,7 +26,7 @@ for ch, name in json.load(open('yt/channels.json')).items():
     try:
         if not KEY and ch not in RT: print('##', name, 'bez prístupu'); continue
         at = access(ch); print('##', name)
-        c = get(f'channels?part=statistics,contentDetails&id={ch}', at)['items'][0]; print('CH', c['statistics'].get('viewCount'), 'views', c['statistics'].get('subscriberCount'), 'subs', c['statistics'].get('videoCount'), 'videos')
+        c = get(f'channels?part=statistics,contentDetails&' + (f'forHandle={ch[1:]}' if ch.startswith('@') else f'id={ch}'), at)['items'][0]; print('CH', c['statistics'].get('viewCount'), 'views', c['statistics'].get('subscriberCount'), 'subs', c['statistics'].get('videoCount'), 'videos')
         ids, tok = [], ''
         while len(ids) < 200:
             p = get(f"playlistItems?part=contentDetails&maxResults=50&playlistId={c['contentDetails']['relatedPlaylists']['uploads']}" + (f'&pageToken={tok}' if tok else ''), at)
