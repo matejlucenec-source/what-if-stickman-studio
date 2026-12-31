@@ -1,0 +1,78 @@
+{
+ "slug": "plane2",
+ "format": "short",
+ "fps": 24,
+ "langs": [
+  "en"
+ ],
+ "beats": [
+  {
+   "at": 0.0,
+   "text": {
+    "en": "The AC just died. You're stuck in this plane for three hours."
+   }
+  },
+  {
+   "at": 4.0,
+   "text": {
+    "en": "A hundred and fourteen degrees outside. Two hundred people inside."
+   }
+  },
+  {
+   "at": 8.0,
+   "text": {
+    "en": "Every minute, the cabin gets one degree hotter."
+   }
+  },
+  {
+   "at": 12.0,
+   "text": {
+    "en": "You've got water. You'll be fine. Right?"
+   }
+  },
+  {
+   "at": 16.0,
+   "text": {
+    "en": "Wrong. Two hundred people sweat thirty-five liters an hour into this air."
+   }
+  },
+  {
+   "at": 20.0,
+   "text": {
+    "en": "The air can't take your sweat anymore. It's one hundred eight in here. Your body feels one hundred forty-two."
+   }
+  },
+  {
+   "at": 24.0,
+   "text": {
+    "en": "Hour two. The first one goes limp."
+   }
+  },
+  {
+   "at": 28.0,
+   "text": {
+    "en": "You close every window shade. It keeps ten more people awake."
+   }
+  },
+  {
+   "at": 32.0,
+   "text": {
+    "en": "Hour three. The door opens. Twenty-nine are out cold."
+   }
+  },
+  {
+   "at": 36.0,
+   "text": {
+    "en": "And the scariest part? There's a rule for how long. There's no rule for how hot."
+   }
+  }
+ ],
+ "shots": [
+  {
+   "t0": 0,
+   "t1": 40,
+   "mode": "x"
+  }
+ ],
+ "video_seconds": 40
+}
