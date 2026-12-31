@@ -1,0 +1,157 @@
+{
+ "design": {
+  "S4b": {
+   "gender": "male",
+   "input": "A stocky Brandenburg handyman, 63, with a rough, croaky, loud everyday voice in the middle register, a broad Berlin-Brandenburg accent and a whiny, complaining sing-song; slightly deeper, worn and weathered by age and forty years of cigarettes."
+  },
+  "Fahrer": {
+   "gender": "male",
+   "input": "An ordinary friendly German office worker in his mid 40s, natural light tenor voice, plain everyday High German, slightly shy."
+  },
+  "Kundin": {
+   "gender": "female",
+   "input": "An ordinary German woman in her mid 40s, natural warm everyday voice, plain spoken High German with a trace of Berlin, a little worn out."
+  },
+  "Ben": {
+   "gender": "male",
+   "input": "A bored 18-year-old Berlin apprentice mechanic with a sleepy, dry, slightly nasal young voice and a light Berlin accent."
+  }
+ },
+ "lines": [
+  {
+   "id": "k1",
+   "who": "K",
+   "say": "Da leuchtet so eine Lampe.",
+   "style": "normal full speaking voice, clear chest voice, loud enough for a noisy workshop, never whispering, never breathy; clearly articulated; polite, a little worried",
+   "part": "k"
+  },
+  {
+   "id": "s1",
+   "who": "S",
+   "say": "Wer war'n da zuletzt dran?",
+   "style": "normal full speaking voice, clear chest voice, loud enough for a noisy workshop, never whispering, never breathy; clearly articulated; stern expert",
+   "part": "a"
+  },
+  {
+   "id": "k2",
+   "who": "K",
+   "say": "Niemand. Der war noch nie kaputt.",
+   "style": "normal full speaking voice, clear chest voice, loud enough for a noisy workshop, never whispering, never breathy; clearly articulated; friendly, honest",
+   "part": "k"
+  },
+  {
+   "id": "s2",
+   "who": "S",
+   "say": "Stümper.",
+   "style": "normal full speaking voice, clear chest voice, loud enough for a noisy workshop, never whispering, never breathy; clearly articulated; dry, full of contempt, long ü",
+   "part": "a"
+  },
+  {
+   "id": "s3",
+   "who": "S",
+   "say": "Da muss die Autodiagnose ran. Dit is Hightech.",
+   "style": "normal full speaking voice, clear chest voice, loud enough for a noisy workshop, never whispering, never breathy; clearly articulated; important, proud",
+   "part": "a"
+  },
+  {
+   "id": "k3",
+   "who": "K",
+   "say": "Sie googeln, wo der Motor ist?",
+   "style": "normal full speaking voice, clear chest voice, loud enough for a noisy workshop, never whispering, never breathy; clearly articulated; loud, appalled",
+   "part": "k"
+  },
+  {
+   "id": "s4",
+   "who": "S",
+   "say": "Dit is een Spezialmodell. Janz selten.",
+   "style": "normal full speaking voice, clear chest voice, loud enough for a noisy workshop, never whispering, never breathy; clearly articulated; expert, unmoved",
+   "part": "a"
+  },
+  {
+   "id": "k4",
+   "who": "K",
+   "say": "Das ist das Auto von meiner Oma.",
+   "style": "normal full speaking voice, clear chest voice, loud enough for a noisy workshop, never whispering, never breathy; clearly articulated; dry, matter of fact",
+   "part": "k"
+  },
+  {
+   "id": "s5",
+   "who": "S",
+   "say": "Siehste? Hightech.",
+   "style": "normal full speaking voice, clear chest voice, loud enough for a noisy workshop, never whispering, never breathy; clearly articulated; triumphant",
+   "part": "a"
+  },
+  {
+   "id": "s6",
+   "who": "S",
+   "say": "So. Erst ma eene roochen.",
+   "style": "normal full speaking voice, clear chest voice, loud enough for a noisy workshop, never whispering, never breathy; clearly articulated; content, slow, looking forward to it",
+   "part": "a"
+  },
+  {
+   "id": "s7",
+   "who": "S",
+   "say": "Hör ma zu, Junge. So'n Computer is nur so klug wie der, der davor sitzt.",
+   "style": "normal full speaking voice, clear chest voice, loud enough for a noisy workshop, never whispering, never breathy; clearly articulated; slow, fatherly, wise, with weight",
+   "part": "a"
+  },
+  {
+   "id": "b1",
+   "who": "L",
+   "say": "Dit erklärt et.",
+   "style": "normal full speaking voice, clear chest voice, loud enough for a noisy workshop, never whispering, never breathy; clearly articulated; very dry, calm",
+   "part": "b"
+  },
+  {
+   "id": "s8",
+   "who": "S",
+   "say": "Virus. Allet Stümper.",
+   "style": "normal full speaking voice, clear chest voice, loud enough for a noisy workshop, never whispering, never breathy; clearly articulated; dry, final",
+   "part": "a"
+  },
+  {
+   "id": "k5",
+   "who": "K",
+   "say": "Die Lampe ist aus!",
+   "style": "normal full speaking voice, clear chest voice, loud enough for a noisy workshop, never whispering, never breathy; clearly articulated; happy, surprised, loud",
+   "part": "k"
+  },
+  {
+   "id": "s9",
+   "who": "S",
+   "say": "Na bitte.",
+   "style": "normal full speaking voice, clear chest voice, loud enough for a noisy workshop, never whispering, never breathy; clearly articulated; smug",
+   "part": "a"
+  },
+  {
+   "id": "k6",
+   "who": "K",
+   "say": "Mein Auto!",
+   "style": "normal full speaking voice, clear chest voice, loud enough for a noisy workshop, never whispering, never breathy; clearly articulated; loud, horrified shout",
+   "part": "k"
+  },
+  {
+   "id": "s10",
+   "who": "S",
+   "say": "Von Auto war keene Rede. Nur von der Lampe.",
+   "style": "normal full speaking voice, clear chest voice, loud enough for a noisy workshop, never whispering, never breathy; clearly articulated; completely relaxed, dry",
+   "part": "a"
+  }
+ ],
+ "play": {
+  "S": [
+   "S4b"
+  ],
+  "K": [
+   "Kundin"
+  ],
+  "L": [
+   "Ben"
+  ]
+ },
+ "models": [
+  "gemini-3.8-flash-tts",
+  "gemini-3.8-flash-lite-tts"
+ ],
+ "takes": 1
+}
