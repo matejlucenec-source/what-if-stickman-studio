@@ -1,0 +1,54 @@
+{
+ "channel": "3D Versteht",
+ "lang": "de",
+ "voice": "de-DE-Chirp3-HD-Charon",
+ "color": "#FFB347",
+ "style": "civic-infra-exploded",
+ "lines": [
+  {
+   "t0": 0.18,
+   "t1": 4.0,
+   "text": "Wie kommt ein Video über den Ozean?"
+  },
+  {
+   "t0": 4.08,
+   "t1": 6.31,
+   "text": "Alles beginnt mit einem Lichtpuls."
+  },
+  {
+   "t0": 6.36,
+   "t1": 9.0,
+   "text": "Ein Kabel unter der Straße bringt ihn zur Küste."
+  },
+  {
+   "t0": 9.1,
+   "t1": 11.5,
+   "text": "Stahldraht schützt das Kabel."
+  },
+  {
+   "t0": 11.55,
+   "t1": 14.0,
+   "text": "Glasfasern tragen das Licht."
+  },
+  {
+   "t0": 14.08,
+   "t1": 16.45,
+   "text": "Das Kabel liegt auf dem Meeresboden,"
+  },
+  {
+   "t0": 16.48,
+   "t1": 19.0,
+   "text": "quer über den Atlantik."
+  },
+  {
+   "t0": 19.08,
+   "t1": 21.45,
+   "text": "Am anderen Ufer übernimmt ein lokales Netz"
+  },
+  {
+   "t0": 21.46,
+   "t1": 24.0,
+   "text": "und bringt das Video auf deinen Bildschirm."
+  }
+ ]
+}

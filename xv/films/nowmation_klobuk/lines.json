@@ -1,0 +1,34 @@
+{
+ "channel": "Nowmation",
+ "lang": "en",
+ "voice": "en-US-Chirp3-HD-Algenib",
+ "color": "#FFFFFF",
+ "style": "cgpgrey-stick-logic",
+ "lines": [
+  {
+   "t0": 0,
+   "t1": 4.5,
+   "text": "The captain's hat is free. Nine pirates get one vote each."
+  },
+  {
+   "t0": 4.5,
+   "t1": 9,
+   "text": "Three names. Everyone picks one."
+  },
+  {
+   "t0": 9,
+   "t1": 14,
+   "text": "The count: four, three, two. Most votes wins."
+  },
+  {
+   "t0": 14,
+   "t1": 19,
+   "text": "But five pirates wanted someone else."
+  },
+  {
+   "t0": 19,
+   "t1": 24,
+   "text": "So most of the crew never chose their new captain. Would you call that fair?"
+  }
+ ]
+}

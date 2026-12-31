@@ -1,0 +1,25 @@
+name: xv-voice
+# Voices the xv prototype films (xv/films/*/lines.json) with Chirp 3 HD; commits the clips. Sends nothing anywhere.
+on:
+  workflow_dispatch:
+    inputs:
+      films: {description: "film names (space separated), empty = all", default: ""}
+permissions: {contents: write}
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env: {GOOGLE_TTS_KEY: "${{ secrets.GOOGLE_TTS_KEY }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libcairo2 >/dev/null
+          pip install -q cairocffi numpy scipy edge-tts faster-whisper pillow
+      - uses: actions/cache@v4
+        with: {path: ~/.cache/huggingface, key: whisper-small-v1}
+      - run: python3 xv/proto/voice.py ${{ inputs.films }}
+      - run: |
+          git config user.name nowmation-bot; git config user.email bot@users.noreply.github.com
+          git add xv/films; git commit -qm "xv: prototype voices"; git pull -q --rebase; git push -q
