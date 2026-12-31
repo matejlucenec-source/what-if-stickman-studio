@@ -1,0 +1,109 @@
+{
+ "design": {
+  "S4b": {
+   "gender": "male",
+   "input": "A stocky Brandenburg handyman, 63, with a rough, croaky, loud everyday voice in the middle register, a broad Berlin-Brandenburg accent and a whiny, complaining sing-song; slightly deeper, worn and weathered by age and forty years of cigarettes."
+  },
+  "Fahrer": {
+   "gender": "male",
+   "input": "An ordinary friendly German office worker in his mid 40s, natural light tenor voice, plain everyday High German, slightly shy."
+  },
+  "Kundin": {
+   "gender": "female",
+   "input": "An ordinary German woman in her mid 40s, natural warm everyday voice, plain spoken High German with a trace of Berlin, a little worn out."
+  },
+  "Ben": {
+   "gender": "male",
+   "input": "A bored 18-year-old Berlin apprentice mechanic with a sleepy, dry, slightly nasal young voice and a light Berlin accent."
+  }
+ },
+ "lines": [
+  {
+   "id": "r1",
+   "who": "S",
+   "say": "Wer hat Ihnen denn dit Fahren beijebracht?",
+   "style": "loud everyday voice of a grumpy Berlin car mechanic talking across a noisy yard, outraged, telling her off",
+   "part": "v"
+  },
+  {
+   "id": "s2",
+   "who": "S",
+   "say": "Stümper!",
+   "style": "loud everyday voice of a grumpy Berlin car mechanic talking across a noisy yard, angry, loud, spits the word out",
+   "part": "v"
+  },
+  {
+   "id": "s3",
+   "who": "S",
+   "say": "Da muss die Autodiagnose ran. Dit is Hightech!",
+   "style": "loud everyday voice of a grumpy Berlin car mechanic talking across a noisy yard, boasting, full of enthusiasm",
+   "part": "v"
+  },
+  {
+   "id": "s4",
+   "who": "S",
+   "say": "Dit is een Spezialmodell! Janz selten.",
+   "style": "loud everyday voice of a grumpy Berlin car mechanic talking across a noisy yard, offended, defending himself loudly",
+   "part": "v"
+  },
+  {
+   "id": "r2",
+   "who": "S",
+   "say": "So! Erst ma eene roochen.",
+   "style": "loud everyday voice of a grumpy Berlin car mechanic talking across a noisy yard, cheerful, relieved, looking forward to his break",
+   "part": "v"
+  },
+  {
+   "id": "r3",
+   "who": "S",
+   "say": "Merk dir dit, Junge! So'n Computer kennt nur Null und Eins. Und een Auto hat vier Räder!",
+   "style": "loud everyday voice of a grumpy Berlin car mechanic talking across a noisy yard, lecturing a pupil with great conviction, lively",
+   "part": "v"
+  },
+  {
+   "id": "r4",
+   "who": "S",
+   "say": "Na siehste! Noch schlimmer!",
+   "style": "loud everyday voice of a grumpy Berlin car mechanic talking across a noisy yard, triumphant, he won the argument",
+   "part": "v"
+  },
+  {
+   "id": "s5",
+   "who": "S",
+   "say": "Siehste? Hightech!",
+   "style": "loud everyday voice of a grumpy Berlin car mechanic talking across a noisy yard, triumphant, laughing",
+   "part": "v"
+  },
+  {
+   "id": "s8",
+   "who": "S",
+   "say": "Virus!",
+   "style": "loud everyday voice of a grumpy Berlin car mechanic talking across a noisy yard, annoyed, loud, dismissive",
+   "part": "v"
+  },
+  {
+   "id": "s9",
+   "who": "S",
+   "say": "Na bitte!",
+   "style": "loud everyday voice of a grumpy Berlin car mechanic talking across a noisy yard, triumphant, happy",
+   "part": "v"
+  },
+  {
+   "id": "s10",
+   "who": "S",
+   "say": "Von Auto war keene Rede! Nur von der Lampe.",
+   "style": "loud everyday voice of a grumpy Berlin car mechanic talking across a noisy yard, indignant, arguing back",
+   "part": "v"
+  }
+ ],
+ "play": {
+  "S": [
+   "S4b"
+  ]
+ },
+ "models": [
+  "gemini-3.8-flash-tts",
+  "gemini-3.8-flash-lite-tts"
+ ],
+ "takes": 4
+}
