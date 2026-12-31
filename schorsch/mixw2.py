@@ -46,15 +46,16 @@ def siren(d): t = t_(d); q = np.where((t % 1.0) < .5, 435., 580.); ph = np.cumsu
 [play('steps', T0('pkommt') + .05, .35)] if 'steps' in S_ else 0
 passby(T0('pda') + .1, 2.0, .5); passby(T0('ppolizei') - .2, 2.0, .45); y = siren(T1('pkriegen') - T0('ppolizei')); put(fx, y, T0('ppolizei'), .045)
 engine(T0('psing1'), T1('psing3'), .16, .2, 1300)
-# the car radio: oom-pah-pah under the aria (Verdi 1851), small speaker; dies with the cut
-q0 = T0('psing1'); E3 = 164.81
-def reed(fr, d): t = t_(d); return sum(np.sign(np.sin(2 * np.pi * fr * c * t)) * .3 for c in (1, 1.006)) * np.minimum(1, t * 90) * np.minimum(1, (d - t) * 25)
-for bar, (bs, ch) in enumerate([(0, (12, 16, 19)), (7, (14, 17, 19)), (7, (14, 17, 19)), (0, (12, 16, 19)), (0, (12, 16, 19))]):
-    for k in range(3):
-        a = q0 + (bar * 3 + k) * .4
-        if a < T1('psing3') - .15: put(mu, f(sum(reed(E3 / 2 * 2 ** (c / 12), .3 if k == 0 else .16) for c in ((bs,) if k == 0 else ch)), 280, 3000), a, .03 if k == 0 else .02); put(fx, thump(.12, 190, 90), a, .35 if k == 0 else .16)
-fx += mu * 1.6
-play('metal1', T0('psing3') + 1.14, .7, 1.1); play('creak', T0('psing3') + 1.0, .5, 1.4)
+q0 = T0('psing1')
+for k in range(14):      # he drums on the wheel until it comes off
+    a = q0 + .05 + k * .4
+    if a < T0('psing3') + 1.5: put(fx, thump(.12, 190, 90), a, .4 if k % 2 == 0 else .22)
+q = T0('psing2') + .5; [play(k, q + a, g, r) for k, a, g, r in (('wood', 0, .5, 1.1), ('wood', .09, .4, 1.4), ('wood', .2, .3, .9), ('fabric2', .02, .3, 1.2))]
+def scrape(d, g, a): r = np.random.default_rng(int(a * 10)); t = t_(d); put(fx, f(r.standard_normal(len(t)), 1800, 6500) * (.5 + .5 * np.sin(2 * np.pi * 23 * t) ** 2) * np.exp(-((t / d * 2 - 1) * 2.2) ** 2), a, g)
+scrape(1.9, .1, T0('pda') + .1); scrape(1.7, .09, T0('ppolizei') - .1)
+def horn(d): t = t_(d); return f(sum(np.sign(np.sin(2 * np.pi * h * t)) for h in (392., 494.)), 300, 2400) * np.minimum(1, t * 60) * np.minimum(1, (d - t) * 40)
+q = T0('pknall') + 1.15; put(fx, wet(horn(T0('schwarz') - q), YARD, .5), q, .022)      # the horn is stuck
+play('metal1', T0('psing3') + 1.55, .7, 1.1); play('creak', T0('psing3') + 1.42, .5, 1.4)
 q = T0('pknall') + .5; [play(k, q + a, g, r) for k, a, g, r in (('metal2', 0, .9, .6), ('clang1', .03, .9, .6), ('hammer1', 0, 1., .5), ('metal3', .28, .6, .8), ('clang2', .42, .45, .8), ('metal3', 1.1, .25, 1.3))]; put(fx, thump(.6, 90, 34), q, .9); put(fx, f(N(.5), 1500, 7000) * np.exp(-t_(.5) * 9), q + .05, .22)
 E = np.convolve(np.abs(vo), np.ones(3600) / 3600, 'same'); du = 1.; m = (vo * 1.5 + fx * .62)[:n]; m[-SR // 10:] *= np.linspace(1, 0, SR // 10); m = np.tanh(m); st = np.stack([m, m], 1).astype('<f4')
 lv = lambda b, a, z: round(float(20 * np.log10(np.sqrt(np.mean(b[int(a * SR):int(z * SR)] ** 2)) + 1e-6)), 1); [print(q['id'], 'voice', lv(vo * 1.5, q['t0'], q['t1']), 'fx', lv(fx * du * .62, q['t0'], q['t1'])) for q in ep['shots']]

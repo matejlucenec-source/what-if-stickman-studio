@@ -26,4 +26,5 @@ Channel name: **Schorsch weiss Bescheid** (with sharp s: weiß).
 Ideas kept: motorway phone call, left-over parts, guarantee up to the gate.
 
 - Episode 1 done 31 Dec 02:10: genw.py + shotsw.js write page werkstatt; cut9 EP werk1 (first 'Stuemper' = the one from m10), makew.py, mixw.py, artw.py (channel art, covers). Handle free on YouTube 31 Dec: @schorschweissbescheid.
+3. "Probefahrt" = episode 2 on air (approved 31 Dec 14:36): `werk2_story.json`, `makew2.py`, `mixw2.py`, cut9 EP werk2; song = own parody line "Bremsenlos durch die Stadt, weil der Schorsch keene Bremsen hat" (no foreign melody or lyrics). The owner wants good effects: smoke, sparks, flying boxes, police light, crash (pools in genw.py).
 - NO WHISPERING (owner, 31 Dec 07:24: everybody has to talk completely normally). Direction for every line starts with "normal full speaking voice, clear chest voice, loud enough for a noisy workshop, never whispering"; words like quiet, small, conspiratorial, shocked make the model whisper. Every cut line goes through `voiced.py`: below .5 it is recorded again.
