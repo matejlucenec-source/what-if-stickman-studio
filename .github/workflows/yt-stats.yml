@@ -6,7 +6,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
-      YT_API_KEY: ${{ secrets.YT_API_KEY }}
+      YT_API_KEY: ${{ secrets.YT_API_KEY || secrets.GOOGLE_TTS_KEY }}
       YT_REFRESH_TOKENS: ${{ secrets.YT_REFRESH_TOKENS }}
       YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
       YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
