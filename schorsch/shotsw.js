@@ -30,7 +30,7 @@
   if (id === 'arbeit') { jacked(); const j = Math.sin(l * 24) * (l % 1.1 < .5); under(IN, {}); S.root.position.x += .01 * j; carK.bd.rotation.x = .006 * j; carK.position.y += .006 * j; lady2({ worry: .5 * u, ly: -.35, turn: .1, browup: .4 }); const f = l - 1.25; if (f > 0) { nut.visible = true; const k = 1 - Math.pow(1 - cl(f / 1.1), 2); nut.position.set(lerp(-.3, .5, k), .045, lerp(KZ + 1.0, KZ + 3.1, k)); nut.rotation.set(1.571, 0, 0); nut.rotation.y = 0; nut.rotation.z = f * 12 * (1 - k * .5); } see([.32, 1.15, KZ + lerp(5.6, 5.4, u)], [.3, .82, KZ + .4], 46); }
   if (id === 'fertig') { jacked(); under(IN, {}); S.root.rotation.z = 0; lady2({ ly: -.4, browup: .6 }); see([-.1, .5, KZ + lerp(3.9, 3.8, u)], [-.08, .42, KZ + .6], 40); }
   if (id === 'repariert') { jacked(); under(IN); lady2({ browup: .8, smile: .35, ly: -.5, nod: .2, turn: .1 }); upK(); }
-  if (id === 'kaputt') { jacked(); const k = ease((l - .05) / .55); under(lerp(IN, OUT, k), { smile: .9, browup: .7, lid: .06, wide: .2, nod: .1 }); lady2({}); down(lerp(.95, .72, ease(l / 2.2)), 41); }
+  if (id === 'kaputt') { jacked(); const k = ease((l - .05) / .55); under(lerp(IN + .72, OUT, k), { smile: .9, browup: .7, lid: .06, wide: .2, nod: .1 }); lady2({}); down(lerp(.95, .72, ease(l / 2.2)), 41); }
   if (id === 'nurgequ') { jacked(); under(OUT); lady2({ worry: .9, angry: .3, browup: .9, wide: .6, ly: -.5, nod: .22, R: [-.3, 1.15, .3], hR: { curl: .1 } }); upK(); }
   if (id === 'quietschtnoch') { jacked(); under(OUT, { browup: .8, lid: .22, smile: .15, nod: .12, turn: .12 }); lady2({}); down(.62, 39); }
   if (id === 'nein') { jacked(); under(OUT); lady2({ worry: .6, lx: lerp(0, -.7, ease((l - .2) * 3)), ly: -.2, lid: .2, nod: .12 }); upK(); }
