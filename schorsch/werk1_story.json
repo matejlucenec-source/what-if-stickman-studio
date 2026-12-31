@@ -1,0 +1,188 @@
+{
+ "lines": [
+  {
+   "id": "h1",
+   "who": "S",
+   "say": "Hörste dit, Junge? Dit klingt nach JELD."
+  },
+  {
+   "id": "h2",
+   "who": "F",
+   "say": "Guten Tag, ich…"
+  },
+  {
+   "id": "h3",
+   "who": "S",
+   "say": "Motor? Im ARSCH."
+  },
+  {
+   "id": "h4",
+   "who": "S",
+   "say": "Jetriebe? Im ARSCH."
+  },
+  {
+   "id": "h5",
+   "who": "S",
+   "say": "Bremsen? Im ARSCH."
+  },
+  {
+   "id": "h6",
+   "who": "S",
+   "say": "Sitze? OOCH im Arsch."
+  },
+  {
+   "id": "h7",
+   "who": "F",
+   "say": "Ich wollte nur fragen, wo die Post ist."
+  },
+  {
+   "id": "h8",
+   "who": "S",
+   "say": "Die Post? Ooch im Arsch."
+  },
+  {
+   "id": "m1",
+   "who": "K",
+   "say": "Er quietscht ein bisschen."
+  },
+  {
+   "id": "m2",
+   "who": "S",
+   "say": "Ach du SCHEISSE. Wer hat'n DIT jemacht?"
+  },
+  {
+   "id": "m3",
+   "who": "K",
+   "say": "Die Werkstatt Müller."
+  },
+  {
+   "id": "m4",
+   "who": "S",
+   "say": "Stümper."
+  },
+  {
+   "id": "m5",
+   "who": "S",
+   "say": "Und die Bremsen?"
+  },
+  {
+   "id": "m6",
+   "who": "K",
+   "say": "Mein Schwager."
+  },
+  {
+   "id": "m7",
+   "who": "S",
+   "say": "STÜMPER."
+  },
+  {
+   "id": "m8",
+   "who": "S",
+   "say": "Und dit hier?"
+  },
+  {
+   "id": "m9",
+   "who": "K",
+   "say": "Das ist ab Werk."
+  },
+  {
+   "id": "m10",
+   "who": "S",
+   "say": "Ooch Stümper."
+  },
+  {
+   "id": "m11",
+   "who": "S",
+   "say": "Merk dir dit, Junge. In janz Berlin jibt et nur EEN' richtijen Mechaniker."
+  },
+  {
+   "id": "m12",
+   "who": "L",
+   "say": "Und wo arbeitet der?"
+  },
+  {
+   "id": "r1",
+   "who": "S",
+   "say": "So. Fertig."
+  },
+  {
+   "id": "r2",
+   "who": "K",
+   "say": "Ist er repariert?"
+  },
+  {
+   "id": "r3",
+   "who": "S",
+   "say": "Nee. Jetzt hab ich'n KOMPLETT kaputt jemacht."
+  },
+  {
+   "id": "r4",
+   "who": "K",
+   "say": "Er hat doch nur gequietscht!"
+  },
+  {
+   "id": "r5",
+   "who": "S",
+   "say": "Und? Quietscht er noch?"
+  },
+  {
+   "id": "r6",
+   "who": "K",
+   "say": "Nein."
+  },
+  {
+   "id": "r7",
+   "who": "S",
+   "say": "Na also."
+  },
+  {
+   "id": "r8",
+   "who": "K",
+   "say": "Und was kostet das?"
+  },
+  {
+   "id": "r9",
+   "who": "S",
+   "say": "Reparieren hundert. Kaputt machen ZWEEhundert. Is ja ooch mehr Arbeit."
+  },
+  {
+   "id": "r10",
+   "who": "K",
+   "say": "Und wie komm ich jetzt nach Hause?"
+  },
+  {
+   "id": "r11",
+   "who": "S",
+   "say": "Mit'm Bus. Uff Autos is ja keen Verlass."
+  },
+  {
+   "id": "e1",
+   "who": "S",
+   "say": "Dreitausend."
+  },
+  {
+   "id": "e2",
+   "who": "F",
+   "say": "Aber der ist NEU!"
+  },
+  {
+   "id": "e3",
+   "who": "S",
+   "say": "Denn is er NEU im Arsch."
+  }
+ ],
+ "voices": {
+  "S": [
+   "take"
+  ],
+  "L": [
+   "take"
+  ],
+  "K": [
+   "take"
+  ],
+  "F": [
+   "take"
+  ]
+ }
+}
