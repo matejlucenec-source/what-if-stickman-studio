@@ -1,0 +1,36 @@
+{
+ "design": {},
+ "lines": [
+  {
+   "id": "b1",
+   "who": "L",
+   "say": "Stimmt! Is ja nu nüscht mehr drin.",
+   "style": "loud everyday voice of a young man talking across a noisy yard, relaxed, agreeing cheerfully",
+   "part": "v"
+  },
+  {
+   "id": "b2",
+   "who": "L",
+   "say": "Senf?",
+   "style": "loud everyday voice of a young man talking across a noisy yard, relaxed, friendly question, offering something",
+   "part": "v"
+  },
+  {
+   "id": "b3",
+   "who": "L",
+   "say": "Mit Senf?",
+   "style": "loud everyday voice of a young man talking across a noisy yard, relaxed, friendly question, offering something",
+   "part": "v"
+  }
+ ],
+ "play": {
+  "L": [
+   "Ben"
+  ]
+ },
+ "models": [
+  "gemini-3.8-flash-tts",
+  "gemini-3.8-flash-lite-tts"
+ ],
+ "takes": 2
+}
