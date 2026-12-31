@@ -1,0 +1,48 @@
+name: They Sealed the Door - render (Blender Cycles, realistic look)
+# Renders a timed episode (sealed/voice/<ep>/sealed.json) on 20 runners at once, then adds HUD + captions + sound
+# and pushes the mp4 to the branch preview-sealed. Nothing is sent to Telegram or published.
+on:
+  workflow_dispatch:
+    inputs:
+      episode: {description: "voice folder", required: true, default: "sealed/voice/plane2"}
+      res: {description: "render size", required: false, default: "720x1280"}
+      samples: {description: "Cycles samples", required: false, default: "12"}
+permissions: {contents: write}
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    strategy: {fail-fast: false, matrix: {chunk: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19]}}
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: "sealed\nbuild3d/fonts"}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - run: pip install -q bpy==5.3.1 pillow numpy
+      - uses: actions/cache@v4
+        with: {path: sealed/blender/rbx, key: rocketbox-v1}
+      - run: bash sealed/blender/fetch_rocketbox.sh
+      - name: render my part
+        run: |
+          EP=${{ inputs.episode }}/sealed.json; N=$(python3 -c "import json;e=json.load(open('$EP'));print(round(e['video_seconds']*e['fps']))")
+          C=${{ matrix.chunk }}; K0=$(( N * C / 20 )); K1=$(( N * (C + 1) / 20 )); echo "frames $K0..$K1 of $N"
+          RES=${{ inputs.res }} SAMP=${{ inputs.samples }} python3 -I sealed/blender/render_plane.py $EP frames $K0 $K1 2>&1 | grep -E "^frame|Error|Traceback" || true
+          ls frames | wc -l
+      - uses: actions/upload-artifact@v4
+        with: {name: "frames-${{ matrix.chunk }}", path: frames, retention-days: 3}
+  assemble:
+    needs: render
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {pattern: "frames-*", path: raw, merge-multiple: true}
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null; pip install -q pillow numpy scipy
+          EP=${{ inputs.episode }}; ls raw | wc -l
+          python3 sealed/blender/overlay.py $EP/sealed.json raw final
+          S=$(basename $EP); python3 sealed/mix_plane.py $EP/sealed.json $EP/voice/en final "They Sealed the Door - $S.mp4"
+          mkdir -p out && mv "They Sealed the Door - $S.mp4" out/ && cp raw/f_00030.jpg out/still_030.jpg
+          git config user.name nowmation-bot; git config user.email bot@users.noreply.github.com
+          git fetch -q origin preview-sealed || true; git checkout -q --orphan preview-sealed; git rm -rq --cached . ; git clean -fdq -e out
+          git add out; git commit -qm "sealed: $S rendered"; git push -qf origin preview-sealed
