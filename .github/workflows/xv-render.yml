@@ -1,0 +1,43 @@
+name: xv-render
+# Renders one xv film (xv/films/<name>/index.html) in 10 parallel chunks; only on manual start.
+on:
+  workflow_dispatch:
+    inputs:
+      film: {description: "folder in xv/films", required: true}
+      aspect: {description: "9:16 or 16:9", default: "9:16"}
+      duration: {description: "seconds", required: true}
+      audio: {description: "optional wav path in repo", default: ""}
+permissions: {contents: write}
+jobs:
+  chunk:
+    runs-on: ubuntu-latest
+    strategy: {matrix: {i: [0,1,2,3,4,5,6,7,8,9]}}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - run: cd xv && npm i --no-save three@0.170 playwright-core@1.50 && npx playwright-core install --with-deps chromium
+      - run: |
+          cd xv
+          D=${{ inputs.duration }}; L=$(python3 -c "print($D/10)"); S=$(python3 -c "print(${{ matrix.i }}*$D/10)")
+          node core/render/render-video.mjs films/${{ inputs.film }}/index.html --aspect ${{ inputs.aspect }} --fps 24 --start $S --duration $L --out part${{ matrix.i }}.mp4
+      - uses: actions/upload-artifact@v4
+        with: {name: "part${{ matrix.i }}", path: "xv/part${{ matrix.i }}.mp4"}
+  assemble:
+    needs: chunk
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {path: parts}
+      - run: |
+          sudo apt-get -qq install -y ffmpeg >/dev/null
+          for i in 0 1 2 3 4 5 6 7 8 9; do echo "file 'parts/part$i/part$i.mp4'" >> list.txt; done
+          ffmpeg -y -f concat -safe 0 -i list.txt -c copy video.mp4
+          A="${{ inputs.audio }}"
+          if [ -n "$A" ]; then ffmpeg -y -i video.mp4 -i "$A" -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -shortest out.mp4; else mv video.mp4 out.mp4; fi
+          git config user.name nowmation-bot; git config user.email nowmation-bot@users.noreply.github.com
+          git fetch origin preview-xv 2>/dev/null && git checkout -B preview-xv origin/preview-xv || git checkout --orphan preview-xv
+          git rm -rq --cached . 2>/dev/null || true
+          mkdir -p out && mv out.mp4 "out/${{ inputs.film }}.mp4" && git add -f "out/${{ inputs.film }}.mp4"
+          git commit -qm "xv render ${{ inputs.film }}" && git push -q origin preview-xv
