@@ -1,0 +1,462 @@
+{
+ "slug": "gnid_ship",
+ "kind": "short",
+ "only": "en",
+ "trend": "gni_daily",
+ "angle": "number",
+ "mood": "tension",
+ "date": "2026-12-31",
+ "sources": [
+  "https://www.wartsila.com/encyclopedia/term/manoeuvring-criteria",
+  "https://www.deutsche-flagge.de/en/yarn-q-a/how-long-does-it-take-for-a-large-ship-to-come-to-a-stop",
+  "https://www.marineinsight.com/ships-stops-brakes/",
+  "https://en.wikipedia.org/wiki/2021_Suez_Canal_obstruction"
+ ],
+ "scenes": [
+  {
+   "say": "This ship is four hundred metres long, and it has no brakes.",
+   "bg": [
+    "navy",
+    "sky",
+    "bottom"
+   ],
+   "items": [
+    {
+     "img": "cship",
+     "x": 0.5,
+     "y": 0.4,
+     "h": 0.2,
+     "at": 0,
+     "bw": "raw",
+     "burst": "yellow"
+    }
+   ],
+   "labels": [
+    {
+     "t": "400 m",
+     "x": 0.5,
+     "y": 0.17,
+     "size": 0.11,
+     "style": "yellow",
+     "at": 0,
+     "rot": -4
+    },
+    {
+     "t": "NO BRAKES",
+     "x": 0.5,
+     "y": 0.62,
+     "size": 0.075,
+     "style": "red",
+     "at": "@brakes",
+     "rot": 4
+    }
+   ],
+   "marks": [
+    {
+     "type": "cross",
+     "x": 0.5,
+     "y": 0.62,
+     "r": 0.13,
+     "at": "@no",
+     "col": "yellow"
+    }
+   ],
+   "hold": 0.14
+  },
+  {
+   "say": "To stop, it throws its engine into reverse. Then it waits.",
+   "bg": [
+    "red",
+    "ink",
+    "bottom"
+   ],
+   "items": [
+    {
+     "img": "cship",
+     "x": 0.5,
+     "y": 0.38,
+     "h": 0.19,
+     "at": 0,
+     "bw": "raw",
+     "rot": 4,
+     "whip": "@reverse",
+     "amp": 30
+    }
+   ],
+   "labels": [
+    {
+     "t": "REVERSE",
+     "x": 0.5,
+     "y": 0.16,
+     "size": 0.085,
+     "style": "white",
+     "at": "@reverse",
+     "rot": -4
+    },
+    {
+     "t": "...WAIT",
+     "x": 0.5,
+     "y": 0.6,
+     "size": 0.08,
+     "style": "yellow",
+     "at": "@waits",
+     "rot": 5
+    }
+   ],
+   "marks": [
+    {
+     "type": "arrow",
+     "x": 0.72,
+     "y": 0.48,
+     "r": 0.1,
+     "at": "@reverse",
+     "col": "yellow",
+     "x2": 0.3,
+     "y2": 0.48
+    }
+   ],
+   "hold": 0.14
+  },
+  {
+   "say": "Rules allow up to fifteen ship lengths, sometimes twenty. Six kilometres or more.",
+   "bg": [
+    "yellow",
+    "navy",
+    "bottom"
+   ],
+   "items": [
+    {
+     "img": "cship",
+     "x": 0.16,
+     "y": 0.38,
+     "h": 0.07,
+     "at": 0,
+     "bw": "raw",
+     "n": 5,
+     "dx": 0.17,
+     "gap": 0.2
+    }
+   ],
+   "labels": [
+    {
+     "t": "15 x",
+     "x": 0.5,
+     "y": 0.2,
+     "size": 0.1,
+     "style": "black",
+     "at": "@fifteen",
+     "rot": -4
+    },
+    {
+     "t": "{} KM",
+     "x": 0.5,
+     "y": 0.56,
+     "size": 0.11,
+     "style": "red",
+     "at": "@six",
+     "rot": -3,
+     "from": 0,
+     "to": 6,
+     "dur": 1.2
+    }
+   ],
+   "marks": [],
+   "hold": 0.14
+  },
+  {
+   "say": "Turning is worse. The rudder only works while water rushes past it.",
+   "bg": [
+    "teal",
+    "cream",
+    "bottom"
+   ],
+   "items": [
+    {
+     "img": "rudder",
+     "x": 0.5,
+     "y": 0.4,
+     "h": 0.3,
+     "at": 0,
+     "bw": "raw",
+     "burst": "yellow"
+    }
+   ],
+   "labels": [
+    {
+     "t": "RUDDER",
+     "x": 0.5,
+     "y": 0.17,
+     "size": 0.08,
+     "style": "white",
+     "at": "@rudder",
+     "rot": -4
+    },
+    {
+     "t": "NEEDS WATER FLOW",
+     "x": 0.5,
+     "y": 0.62,
+     "size": 0.058,
+     "style": "black",
+     "at": "@water",
+     "rot": 3
+    }
+   ],
+   "marks": [
+    {
+     "type": "arrow",
+     "x": 0.15,
+     "y": 0.3,
+     "r": 0.1,
+     "at": "@rushes",
+     "col": "red",
+     "x2": 0.38,
+     "y2": 0.36
+    }
+   ],
+   "hold": 0.14
+  },
+  {
+   "say": "Slow down too much, and the giant stops steering.",
+   "bg": [
+    "ink",
+    "red",
+    "bottom"
+   ],
+   "items": [
+    {
+     "img": "cship",
+     "x": 0.5,
+     "y": 0.4,
+     "h": 0.2,
+     "at": 0,
+     "bw": "raw",
+     "rot": -8,
+     "whip": "@steering",
+     "amp": 40
+    }
+   ],
+   "labels": [
+    {
+     "t": "CAN'T STEER",
+     "x": 0.5,
+     "y": 0.62,
+     "size": 0.08,
+     "style": "yellow",
+     "at": "@stops",
+     "rot": 4
+    }
+   ],
+   "marks": [
+    {
+     "type": "circle",
+     "x": 0.5,
+     "y": 0.4,
+     "r": 0.2,
+     "at": "@giant",
+     "col": "yellow"
+    }
+   ],
+   "hold": 0.14
+  },
+  {
+   "say": "In twenty twenty-one, a ship this size got stuck across the Suez Canal.",
+   "bg": [
+    "cream",
+    "red",
+    "bottom"
+   ],
+   "items": [
+    {
+     "img": "sandstorm",
+     "x": 0.5,
+     "y": 0.38,
+     "h": 0.3,
+     "at": 0,
+     "bw": "raw"
+    },
+    {
+     "img": "cship",
+     "x": 0.5,
+     "y": 0.45,
+     "h": 0.16,
+     "at": "@ship",
+     "bw": "raw",
+     "rot": -24,
+     "in": "drop"
+    }
+   ],
+   "labels": [
+    {
+     "t": "2021",
+     "x": 0.5,
+     "y": 0.17,
+     "size": 0.1,
+     "style": "red",
+     "at": 0,
+     "rot": -4
+    },
+    {
+     "t": "SUEZ CANAL",
+     "x": 0.5,
+     "y": 0.63,
+     "size": 0.07,
+     "style": "black",
+     "at": "@suez",
+     "rot": 3
+    }
+   ],
+   "marks": [],
+   "hold": 0.14
+  },
+  {
+   "say": "Over four hundred ships waited. It took six days, fourteen tugboats and a full-moon tide to free it.",
+   "bg": [
+    "sky",
+    "navy",
+    "bottom"
+   ],
+   "items": [
+    {
+     "img": "cship",
+     "x": 0.16,
+     "y": 0.26,
+     "h": 0.055,
+     "at": 0,
+     "bw": "raw",
+     "n": 6,
+     "dx": 0.135,
+     "gap": 0.12
+    },
+    {
+     "img": "tug",
+     "x": 0.5,
+     "y": 0.45,
+     "h": 0.2,
+     "at": "@fourteen",
+     "bw": "raw",
+     "burst": "red"
+    },
+    {
+     "img": "moon",
+     "x": 0.8,
+     "y": 0.6,
+     "h": 0.1,
+     "at": "@full",
+     "bw": "raw"
+    }
+   ],
+   "labels": [
+    {
+     "t": "400+ SHIPS",
+     "x": 0.5,
+     "y": 0.16,
+     "size": 0.075,
+     "style": "white",
+     "at": "@four",
+     "rot": -4
+    },
+    {
+     "t": "6 DAYS",
+     "x": 0.26,
+     "y": 0.62,
+     "size": 0.075,
+     "style": "yellow",
+     "at": "@six",
+     "rot": -4
+    },
+    {
+     "t": "14 TUGS",
+     "x": 0.5,
+     "y": 0.32,
+     "size": 0.065,
+     "style": "red",
+     "at": "@fourteen",
+     "rot": 4
+    }
+   ],
+   "marks": [],
+   "hold": 0.14
+  },
+  {
+   "say": "Send this to the friend who brakes too late.",
+   "bg": [
+    "navy",
+    "yellow",
+    "bottom"
+   ],
+   "items": [
+    {
+     "img": "cship",
+     "x": 0.5,
+     "y": 0.4,
+     "h": 0.2,
+     "at": 0,
+     "bw": "raw",
+     "burst": "red"
+    }
+   ],
+   "labels": [
+    {
+     "t": "TOO LATE",
+     "x": 0.5,
+     "y": 0.17,
+     "size": 0.1,
+     "style": "yellow",
+     "at": "@late",
+     "rot": -4
+    }
+   ],
+   "marks": [],
+   "hold": 0.4
+  }
+ ],
+ "thumb": {
+  "say": "",
+  "bg": [
+   "ink",
+   "red",
+   "bottom"
+  ],
+  "items": [
+   {
+    "img": "cship",
+    "x": 0.5,
+    "y": 0.44,
+    "h": 0.24,
+    "at": 0,
+    "bw": "raw",
+    "burst": "yellow",
+    "rot": -3
+   }
+  ],
+  "labels": [
+   {
+    "t": "NO BRAKES",
+    "x": 0.5,
+    "y": 0.17,
+    "size": 0.075,
+    "style": "yellow",
+    "at": 0,
+    "rot": -5
+   },
+   {
+    "t": "400 m",
+    "x": 0.5,
+    "y": 0.64,
+    "size": 0.1,
+    "style": "white",
+    "at": 0,
+    "rot": 4
+   }
+  ],
+  "marks": []
+ },
+ "post": {
+  "en": {
+   "title": "How Does a 400 m Ship Stop Without Brakes?",
+   "description": "A 400-metre container ship has no brakes: it reverses its engine and waits, and the rules allow up to 15 ship lengths (about 6 km) to stop. Slow down too much and the rudder stops working. In 2021 the 400 m Ever Given blocked the Suez Canal for six days.\n\nSources: IMO manoeuvring criteria (Wärtsilä encyclopedia), Deutsche Flagge (German flag administration), Marine Insight, Wikipedia \"2021 Suez Canal obstruction\". Photos: Bernard Spragg (CC0), NPS White Sands (public domain); drawings are our own.",
+   "hashtags": "#Shorts #ships #suezcanal #engineering #shipping",
+   "question": "How long do you think a ship like this needs to stop?"
+  }
+ }
+}

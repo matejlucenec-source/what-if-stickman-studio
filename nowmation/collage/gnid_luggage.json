@@ -1,0 +1,432 @@
+{
+ "slug": "gnid_luggage",
+ "kind": "short",
+ "only": "en",
+ "trend": "gni_daily",
+ "angle": "shock",
+ "mood": "tension",
+ "date": "2026-12-31",
+ "sources": [
+  "https://cfotech.com.au/story/sita-says-baggage-mishandling-falls-as-travel-hits-5bn",
+  "https://www.sita.aero/pressroom/news-releases/more-air-passengers-than-ever-with-one-of-the-lowest-rates-of-mishandled-baggage-thanks-to-tech-investments/",
+  "https://en.wikipedia.org/wiki/Heathrow_Terminal_5",
+  "https://www.sita.aero/globalassets/docs/surveys--reports/sita_2026_it_baggage_report_digital.pdf"
+ ],
+ "scenes": [
+  {
+   "say": "In twenty twenty-five, airlines mishandled twenty-four million suitcases.",
+   "bg": [
+    "red",
+    "ink",
+    "bottom"
+   ],
+   "items": [
+    {
+     "img": "suitcase",
+     "x": 0.3,
+     "y": 0.38,
+     "h": 0.2,
+     "at": 0,
+     "bw": "raw",
+     "n": 3,
+     "dx": 0.2,
+     "gap": 0.15
+    }
+   ],
+   "labels": [
+    {
+     "t": "2025",
+     "x": 0.5,
+     "y": 0.16,
+     "size": 0.08,
+     "style": "white",
+     "at": 0,
+     "rot": -4
+    },
+    {
+     "t": "{}",
+     "x": 0.5,
+     "y": 0.6,
+     "size": 0.07,
+     "style": "yellow",
+     "at": "@twenty",
+     "rot": -3,
+     "from": 0,
+     "to": 24000000,
+     "dur": 1.4
+    }
+   ],
+   "marks": [],
+   "hold": 0.14
+  },
+  {
+   "say": "You drop yours on the belt, and it vanishes behind a rubber curtain.",
+   "bg": [
+    "teal",
+    "cream",
+    "bottom"
+   ],
+   "items": [
+    {
+     "img": "carousel",
+     "x": 0.5,
+     "y": 0.46,
+     "h": 0.24,
+     "at": 0,
+     "bw": "raw"
+    },
+    {
+     "img": "suitcase",
+     "x": 0.5,
+     "y": 0.34,
+     "h": 0.16,
+     "at": "@yours",
+     "bw": "raw",
+     "in": "drop"
+    }
+   ],
+   "labels": [
+    {
+     "t": "GONE",
+     "x": 0.5,
+     "y": 0.17,
+     "size": 0.1,
+     "style": "red",
+     "at": "@vanishes",
+     "rot": 5
+    }
+   ],
+   "marks": [],
+   "hold": 0.14
+  },
+  {
+   "say": "Its ticket is a barcode. Scanners read it, and belts pick its plane.",
+   "bg": [
+    "yellow",
+    "navy",
+    "bottom"
+   ],
+   "items": [
+    {
+     "img": "tag",
+     "x": 0.25,
+     "y": 0.4,
+     "h": 0.26,
+     "at": 0,
+     "bw": "raw",
+     "rot": -6
+    },
+    {
+     "img": "scanner",
+     "x": 0.72,
+     "y": 0.44,
+     "h": 0.14,
+     "at": "@scanners",
+     "bw": "raw",
+     "in": "right"
+    }
+   ],
+   "labels": [
+    {
+     "t": "BARCODE",
+     "x": 0.28,
+     "y": 0.17,
+     "size": 0.075,
+     "style": "black",
+     "at": "@barcode",
+     "rot": -4
+    },
+    {
+     "t": "WHICH PLANE?",
+     "x": 0.5,
+     "y": 0.62,
+     "size": 0.05,
+     "style": "red",
+     "at": "@plane",
+     "rot": 4
+    }
+   ],
+   "marks": [],
+   "hold": 0.14
+  },
+  {
+   "say": "At Heathrow's Terminal Five, that's eighteen kilometres of belts.",
+   "bg": [
+    "navy",
+    "sky",
+    "bottom"
+   ],
+   "items": [
+    {
+     "img": "carousel",
+     "x": 0.5,
+     "y": 0.42,
+     "h": 0.26,
+     "at": 0,
+     "bw": "raw",
+     "rot": -5
+    }
+   ],
+   "labels": [
+    {
+     "t": "18 KM",
+     "x": 0.5,
+     "y": 0.18,
+     "size": 0.13,
+     "style": "yellow",
+     "at": "@eighteen",
+     "rot": -4
+    },
+    {
+     "t": "OF BELTS",
+     "x": 0.5,
+     "y": 0.62,
+     "size": 0.07,
+     "style": "white",
+     "at": "@belts",
+     "rot": 3
+    }
+   ],
+   "marks": [],
+   "hold": 0.14
+  },
+  {
+   "say": "In its first ten days, in two thousand eight, forty-two thousand bags missed their owners.",
+   "bg": [
+    "ink",
+    "red",
+    "bottom"
+   ],
+   "items": [
+    {
+     "img": "suitcase",
+     "x": 0.18,
+     "y": 0.4,
+     "h": 0.14,
+     "at": 0,
+     "bw": "raw",
+     "n": 6,
+     "dx": 0.13,
+     "gap": 0.1,
+     "spready": 0.12
+    }
+   ],
+   "labels": [
+    {
+     "t": "2008",
+     "x": 0.5,
+     "y": 0.16,
+     "size": 0.08,
+     "style": "white",
+     "at": "@two",
+     "rot": -4
+    },
+    {
+     "t": "{} BAGS",
+     "x": 0.5,
+     "y": 0.62,
+     "size": 0.06,
+     "style": "yellow",
+     "at": "@forty",
+     "rot": -3,
+     "from": 0,
+     "to": 42000,
+     "dur": 1.3
+    }
+   ],
+   "marks": [],
+   "hold": 0.14
+  },
+  {
+   "say": "But the riskiest moment isn't the flight. It's when you change planes.",
+   "bg": [
+    "cream",
+    "teal",
+    "bottom"
+   ],
+   "items": [
+    {
+     "img": "plane",
+     "x": 0.3,
+     "y": 0.32,
+     "h": 0.16,
+     "at": 0,
+     "bw": "raw"
+    },
+    {
+     "img": "plane",
+     "x": 0.7,
+     "y": 0.5,
+     "h": 0.16,
+     "at": "@change",
+     "bw": "raw",
+     "rot": 12,
+     "in": "right"
+    }
+   ],
+   "labels": [
+    {
+     "t": "NOT THE FLIGHT",
+     "x": 0.5,
+     "y": 0.17,
+     "size": 0.05,
+     "style": "black",
+     "at": "@isn't",
+     "rot": -4
+    },
+    {
+     "t": "CHANGING PLANES",
+     "x": 0.5,
+     "y": 0.64,
+     "size": 0.05,
+     "style": "red",
+     "at": "@change",
+     "rot": 3
+    }
+   ],
+   "marks": [
+    {
+     "type": "cross",
+     "x": 0.3,
+     "y": 0.32,
+     "r": 0.12,
+     "at": "@isn't",
+     "col": "red"
+    }
+   ],
+   "hold": 0.14
+  },
+  {
+   "say": "Thirty-nine percent of mishandled bags went wrong during a transfer.",
+   "bg": [
+    "yellow",
+    "red",
+    "bottom"
+   ],
+   "items": [
+    {
+     "img": "suitcase",
+     "x": 0.5,
+     "y": 0.42,
+     "h": 0.24,
+     "at": 0,
+     "bw": "raw",
+     "burst": "red",
+     "whip": "@wrong",
+     "amp": 30
+    }
+   ],
+   "labels": [
+    {
+     "t": "39%",
+     "x": 0.5,
+     "y": 0.18,
+     "size": 0.14,
+     "style": "black",
+     "at": "@thirty",
+     "rot": -4
+    },
+    {
+     "t": "TRANSFER",
+     "x": 0.5,
+     "y": 0.65,
+     "size": 0.075,
+     "style": "white",
+     "at": "@transfer",
+     "rot": 3
+    }
+   ],
+   "marks": [],
+   "hold": 0.14
+  },
+  {
+   "say": "Send this to the friend whose suitcase always shows up a day late.",
+   "bg": [
+    "navy",
+    "yellow",
+    "bottom"
+   ],
+   "items": [
+    {
+     "img": "carousel",
+     "x": 0.5,
+     "y": 0.46,
+     "h": 0.24,
+     "at": 0,
+     "bw": "raw"
+    },
+    {
+     "img": "suitcase",
+     "x": 0.5,
+     "y": 0.34,
+     "h": 0.16,
+     "at": "@suitcase",
+     "bw": "raw",
+     "in": "drop"
+    }
+   ],
+   "labels": [
+    {
+     "t": "A DAY LATE",
+     "x": 0.5,
+     "y": 0.17,
+     "size": 0.09,
+     "style": "yellow",
+     "at": "@late",
+     "rot": -4
+    }
+   ],
+   "marks": [],
+   "hold": 0.4
+  }
+ ],
+ "thumb": {
+  "say": "",
+  "bg": [
+   "red",
+   "ink",
+   "bottom"
+  ],
+  "items": [
+   {
+    "img": "suitcase",
+    "x": 0.5,
+    "y": 0.44,
+    "h": 0.34,
+    "at": 0,
+    "bw": "raw",
+    "burst": "yellow",
+    "rot": -6
+   }
+  ],
+  "labels": [
+   {
+    "t": "WHERE IS IT?",
+    "x": 0.5,
+    "y": 0.16,
+    "size": 0.06,
+    "style": "yellow",
+    "at": 0,
+    "rot": -5
+   },
+   {
+    "t": "24 MILLION",
+    "x": 0.5,
+    "y": 0.65,
+    "size": 0.065,
+    "style": "white",
+    "at": 0,
+    "rot": 4
+   }
+  ],
+  "marks": []
+ },
+ "post": {
+  "en": {
+   "title": "What Happens to Your Suitcase After Check-In?",
+   "description": "Airlines mishandled 24 million bags in 2025 (SITA). After check-in your bag rides on a barcode through kilometres of belts: Heathrow Terminal 5 alone has 18 km. The riskiest moment is not the flight: 39 % of mishandled bags went wrong during a transfer.\n\nSources: SITA Baggage IT Insights 2025 and 2026 reports, Wikipedia \"Heathrow Terminal 5\". Photos: rawpixel (CC0), Justice Ender (public domain); drawings are our own. Not connected with any airline or airport.",
+   "hashtags": "#Shorts #travel #airport #luggage #traveltips",
+   "question": "Has an airline ever lost your bag?"
+  }
+ }
+}

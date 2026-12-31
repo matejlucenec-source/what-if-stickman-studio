@@ -105,5 +105,35 @@
   "by": "Queensland State Archives",
   "license": "pdm",
   "page": "https://www.flickr.com/photos/60455048@N02/39678919994"
+ },
+ "cship": {
+  "title": "ARUNA IPSA (Container Ship)",
+  "by": "Bernard Spragg",
+  "license": "cc0",
+  "page": "https://www.flickr.com/photos/88123769@N02/16998193220"
+ },
+ "tug": {
+  "title": "Comet Tugboat.",
+  "by": "Bernard Spragg",
+  "license": "cc0",
+  "page": "https://www.flickr.com/photos/88123769@N02/48830029626"
+ },
+ "carousel": {
+  "title": null,
+  "by": null,
+  "license": "cc0",
+  "page": "https://www.rawpixel.com/image/5959852/free-public-domain-cc0-photo"
+ },
+ "scanner": {
+  "title": "20161019_102508",
+  "by": "Justice Ender",
+  "license": "pdm",
+  "page": "https://www.flickr.com/photos/142358175@N06/30487134652"
+ },
+ "sandstorm": {
+  "title": "Sandstorm",
+  "by": "whitesands_nps",
+  "license": "pdm",
+  "page": "https://www.flickr.com/photos/99952719@N02/30325088970"
  }
 }

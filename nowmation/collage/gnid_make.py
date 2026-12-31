@@ -1,0 +1,43 @@
+#!/usr/bin/env python3
+"""Get New Infos daily Shorts (week/sets.json "gni_daily"), 2026-12-31: the giant ship without brakes, your suitcase after check-in.
+python3 gnid_make.py   (photos: CC0/PD in photos/credits.json; drawn props: props_gnid.py)"""
+import json, os
+H = os.path.dirname(os.path.abspath(__file__)); DRAWN = {'suitcase', 'plane', 'rudder', 'moon', 'tag'}
+def I(img, x=.5, y=.42, h=.4, at=0, **k): return dict(img=img, x=x, y=y, h=h, at=at, bw=k.pop('bw', 'raw'), **k)
+def T(t, x, y, size=.07, style='yellow', at=0, rot=-4, **k): return dict(t=t, x=x, y=y, size=size, style=style, at=at, rot=rot, **k)
+def M(type, x, y, at, r=.1, col='red', **k): return dict(type=type, x=x, y=y, r=r, at=at, col=col, **k)
+def S(say, bg, items, labels=(), marks=(), **k): return dict(say=say, bg=bg.split(), items=list(items), labels=list(labels), marks=list(marks), **{'hold': .14, **k})
+def save(name, **d):
+    json.dump(d, open(f'{H}/{name}.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1); print(name, sum(len(s['say'].split()) for s in d['scenes']), 'words', len(d['scenes']), 'scenes')
+
+SHIP_SRC = ['https://www.wartsila.com/encyclopedia/term/manoeuvring-criteria', 'https://www.deutsche-flagge.de/en/yarn-q-a/how-long-does-it-take-for-a-large-ship-to-come-to-a-stop',
+            'https://www.marineinsight.com/ships-stops-brakes/', 'https://en.wikipedia.org/wiki/2021_Suez_Canal_obstruction']
+save('gnid_ship', slug='gnid_ship', kind='short', only='en', trend='gni_daily', angle='number', mood='tension', date='2026-12-31', sources=SHIP_SRC, scenes=[
+ S("This ship is four hundred metres long, and it has no brakes.", 'navy sky bottom', [I('cship', .5, .4, .2, 0, burst='yellow')], [T('400 m', .5, .17, .11, 'yellow', 0), T('NO BRAKES', .5, .62, .075, 'red', '@brakes', 4)], [M('cross', .5, .62, '@no', r=.13, col='yellow')]),
+ S("To stop, it throws its engine into reverse. Then it waits.", 'red ink bottom', [I('cship', .5, .38, .19, 0, rot=4, whip='@reverse', amp=30)], [T('REVERSE', .5, .16, .085, 'white', '@reverse'), T('...WAIT', .5, .6, .08, 'yellow', '@waits', 5)], [M('arrow', .72, .48, '@reverse', x2=.3, y2=.48, col='yellow')]),
+ S("Rules allow up to fifteen ship lengths, sometimes twenty. Six kilometres or more.", 'yellow navy bottom', [I('cship', .16, .38, .07, 0, n=5, dx=.17, gap=.2)], [T('15 x', .5, .2, .1, 'black', '@fifteen'), dict(t='{} KM', x=.5, y=.56, size=.11, style='red', at='@six', rot=-3, **{'from': 0, 'to': 6}, dur=1.2)]),
+ S("Turning is worse. The rudder only works while water rushes past it.", 'teal cream bottom', [I('rudder', .5, .4, .3, 0, burst='yellow')], [T('RUDDER', .5, .17, .08, 'white', '@rudder'), T('NEEDS WATER FLOW', .5, .62, .058, 'black', '@water', 3)], [M('arrow', .15, .3, '@rushes', x2=.38, y2=.36, col='red')]),
+ S("Slow down too much, and the giant stops steering.", 'ink red bottom', [I('cship', .5, .4, .2, 0, rot=-8, whip='@steering', amp=40)], [T("CAN'T STEER", .5, .62, .08, 'yellow', '@stops', 4)], [M('circle', .5, .4, '@giant', r=.2, col='yellow')]),
+ S("In twenty twenty-one, a ship this size got stuck across the Suez Canal.", 'cream red bottom', [I('sandstorm', .5, .38, .3, 0), I('cship', .5, .45, .16, '@ship', rot=-24, **{'in': 'drop'})], [T('2021', .5, .17, .1, 'red', 0), T('SUEZ CANAL', .5, .63, .07, 'black', '@suez', 3)]),
+ S("Over four hundred ships waited. It took six days, fourteen tugboats and a full-moon tide to free it.", 'sky navy bottom', [I('cship', .16, .26, .055, 0, n=6, dx=.135, gap=.12), I('tug', .5, .45, .2, '@fourteen', burst='red'), I('moon', .8, .6, .1, '@full')], [T('400+ SHIPS', .5, .16, .075, 'white', '@four'), T('6 DAYS', .26, .62, .075, 'yellow', '@six', -4), T('14 TUGS', .5, .32, .065, 'red', '@fourteen', 4)]),
+ S("Send this to the friend who brakes too late.", 'navy yellow bottom', [I('cship', .5, .4, .2, 0, burst='red')], [T('TOO LATE', .5, .17, .1, 'yellow', '@late')], hold=.4),
+], thumb=dict(say='', bg=['ink', 'red', 'bottom'], items=[I('cship', .5, .44, .24, 0, burst='yellow', rot=-3)], labels=[T('NO BRAKES', .5, .17, .075, 'yellow', 0, -5), T('400 m', .5, .64, .1, 'white', 0, 4)], marks=[]),
+ post=dict(en=dict(title='How Does a 400 m Ship Stop Without Brakes?',
+   description='A 400-metre container ship has no brakes: it reverses its engine and waits, and the rules allow up to 15 ship lengths (about 6 km) to stop. Slow down too much and the rudder stops working. In 2021 the 400 m Ever Given blocked the Suez Canal for six days.\n\nSources: IMO manoeuvring criteria (Wärtsilä encyclopedia), Deutsche Flagge (German flag administration), Marine Insight, Wikipedia "2021 Suez Canal obstruction". Photos: Bernard Spragg (CC0), NPS White Sands (public domain); drawings are our own.',
+   hashtags='#Shorts #ships #suezcanal #engineering #shipping', question='How long do you think a ship like this needs to stop?')))
+
+BAG_SRC = ['https://cfotech.com.au/story/sita-says-baggage-mishandling-falls-as-travel-hits-5bn', 'https://www.sita.aero/pressroom/news-releases/more-air-passengers-than-ever-with-one-of-the-lowest-rates-of-mishandled-baggage-thanks-to-tech-investments/',
+           'https://en.wikipedia.org/wiki/Heathrow_Terminal_5', 'https://www.sita.aero/globalassets/docs/surveys--reports/sita_2026_it_baggage_report_digital.pdf']
+save('gnid_luggage', slug='gnid_luggage', kind='short', only='en', trend='gni_daily', angle='shock', mood='tension', date='2026-12-31', sources=BAG_SRC, scenes=[
+ S("In twenty twenty-five, airlines mishandled twenty-four million suitcases.", 'red ink bottom', [I('suitcase', .3, .38, .2, 0, n=3, dx=.2, gap=.15)], [T('2025', .5, .16, .08, 'white', 0), dict(t='{}', x=.5, y=.6, size=.07, style='yellow', at='@twenty', rot=-3, **{'from': 0, 'to': 24000000}, dur=1.4)]),
+ S("You drop yours on the belt, and it vanishes behind a rubber curtain.", 'teal cream bottom', [I('carousel', .5, .46, .24, 0), I('suitcase', .5, .34, .16, '@yours', **{'in': 'drop'})], [T('GONE', .5, .17, .1, 'red', '@vanishes', 5)]),
+ S("Its ticket is a barcode. Scanners read it, and belts pick its plane.", 'yellow navy bottom', [I('tag', .25, .4, .26, 0, rot=-6), I('scanner', .72, .44, .14, '@scanners', **{'in': 'right'})], [T('BARCODE', .28, .17, .075, 'black', '@barcode'), T('WHICH PLANE?', .5, .62, .05, 'red', '@plane', 4)]),
+ S("At Heathrow's Terminal Five, that's eighteen kilometres of belts.", 'navy sky bottom', [I('carousel', .5, .42, .26, 0, rot=-5)], [T('18 KM', .5, .18, .13, 'yellow', '@eighteen', -4), T('OF BELTS', .5, .62, .07, 'white', '@belts', 3)]),
+ S("In its first ten days, in two thousand eight, forty-two thousand bags missed their owners.", 'ink red bottom', [I('suitcase', .18, .4, .14, 0, n=6, dx=.13, gap=.1, spready=.12)], [T('2008', .5, .16, .08, 'white', '@two'), dict(t='{} BAGS', x=.5, y=.62, size=.06, style='yellow', at='@forty', rot=-3, **{'from': 0, 'to': 42000}, dur=1.3)]),
+ S("But the riskiest moment isn't the flight. It's when you change planes.", 'cream teal bottom', [I('plane', .3, .32, .16, 0), I('plane', .7, .5, .16, '@change', rot=12, **{'in': 'right'})], [T('NOT THE FLIGHT', .5, .17, .05, 'black', "@isn't"), T('CHANGING PLANES', .5, .64, .05, 'red', '@change', 3)], [M('cross', .3, .32, "@isn't", r=.12)]),
+ S("Thirty-nine percent of mishandled bags went wrong during a transfer.", 'yellow red bottom', [I('suitcase', .5, .42, .24, 0, burst='red', whip='@wrong', amp=30)], [T('39%', .5, .18, .14, 'black', '@thirty', -4), T('TRANSFER', .5, .65, .075, 'white', '@transfer', 3)]),
+ S("Send this to the friend whose suitcase always shows up a day late.", 'navy yellow bottom', [I('carousel', .5, .46, .24, 0), I('suitcase', .5, .34, .16, '@suitcase', **{'in': 'drop'})], [T('A DAY LATE', .5, .17, .09, 'yellow', '@late')], hold=.4),
+], thumb=dict(say='', bg=['red', 'ink', 'bottom'], items=[I('suitcase', .5, .44, .34, 0, burst='yellow', rot=-6)], labels=[T('WHERE IS IT?', .5, .16, .06, 'yellow', 0, -5), T('24 MILLION', .5, .65, .065, 'white', 0, 4)], marks=[]),
+ post=dict(en=dict(title='What Happens to Your Suitcase After Check-In?',
+   description='Airlines mishandled 24 million bags in 2025 (SITA). After check-in your bag rides on a barcode through kilometres of belts: Heathrow Terminal 5 alone has 18 km. The riskiest moment is not the flight: 39 % of mishandled bags went wrong during a transfer.\n\nSources: SITA Baggage IT Insights 2025 and 2026 reports, Wikipedia "Heathrow Terminal 5". Photos: rawpixel (CC0), Justice Ender (public domain); drawings are our own. Not connected with any airline or airport.',
+   hashtags='#Shorts #travel #airport #luggage #traveltips', question='Has an airline ever lost your bag?')))

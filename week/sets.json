@@ -88,5 +88,8 @@
    "title": "Švajčiarsko kúpilo zlato od Hitlera. Prečo?"
   }
  ],
- "gni_daily": []
+ "gni_daily": [
+  "nowmation/collage/gnid_ship.json",
+  "nowmation/collage/gnid_luggage.json"
+ ]
 }
