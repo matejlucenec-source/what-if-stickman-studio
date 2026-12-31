@@ -7,6 +7,11 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 X = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); R = os.path.dirname(X); FONTS = os.path.join(R, 'build3d', 'fonts')
 FPS, W, H, SR = 24, 1080, 1920, 48000
+def font(name, size):
+    for d in ('build3d/fonts', 'nowmation/fonts', 'nori/fonts'):
+        p = os.path.join(R, d, name)
+        if os.path.exists(p): return ImageFont.truetype(p, size)
+    return ImageFont.truetype(name, size)
 LOOK = {   # caption look per channel (never Nori's word boxes outside Nori channels)
  'They Sealed the Door': dict(font='Anton-Regular.ttf', size=112, y=.64, hi='#FFC21A', n=3, up=True),
  '3D Versteht': dict(font='ArchivoBlack-Regular.ttf', size=86, y=.66, hi='#FFB347', n=3, up=True),
@@ -33,10 +38,10 @@ def frame(args):
     t = k / FPS; im = Image.open(src).convert('RGB')
     g = next((c for c in caps if c['t0'] <= t < c['t1']), None)
     if g:
-        F = ImageFont.truetype(os.path.join(FONTS, look['font']), look['size'])
+        F = font(look['font'], look['size'])
         words = [w[2].upper() if look['up'] else w[2] for w in g['w']]
         sp = look['size'] * .25; ws = [F.getlength(w) for w in words]; tot = sum(ws) + sp * (len(ws) - 1)
-        f = min(1, (W - 200) / tot); F = ImageFont.truetype(os.path.join(FONTS, look['font']), int(look['size'] * f))
+        f = min(1, (W - 200) / tot); F = font(look['font'], int(look['size'] * f))
         ws = [F.getlength(w) for w in words]; sp *= f; tot = sum(ws) + sp * (len(ws) - 1); x = (W - 120 - tot) / 2 + 30; y = H * look['y']
         if look.get('soft'):
             sh = Image.new('RGBA', im.size); ds = ImageDraw.Draw(sh); xx = x

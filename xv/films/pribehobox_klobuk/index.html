@@ -452,8 +452,8 @@ function vacancy(t,st) {
     }
   });
   if(t>.4 && t<1.36) {
-    if(p) balloon(st,"Who gets the hat?",mid-393,safe.top+26,786,117,mid-68,327,t-.4);
-    else balloon(st,"Who gets the hat?",safe.x+4,safe.top+20,606,113,426,413,t-.4);
+    if(p) balloon(st,"Kto dostane klobúk?",mid-393,safe.top+26,786,117,mid-68,327,t-.4);
+    else balloon(st,"Kto dostane klobúk?",safe.x+4,safe.top+20,606,113,426,413,t-.4);
   }
 }
 
@@ -489,7 +489,7 @@ function vote(t,st) {
       });
     });
   });
-  if(t>.52) balloon(st,"One pirate, one vote.",mid-(p?413:571),st.safe.top+7,
+  if(t>.52) balloon(st,"Jeden pirát, jeden hlas.",mid-(p?413:571),st.safe.top+7,
                     p?826:795,p?123:104,p?mid-34:711,p?351:221,t-.52);
 }
 
@@ -708,7 +708,7 @@ function captain(t,st) {
     const w=order?392:(p?696:645);
     const top=st.safe.top+(p?77:17);
     const h=p?133:115;
-    balloon(st,order?"Now row.":"Four picked me.",mid-w/2-(p?0:order?82:154),top,w,h,
+    balloon(st,order?"Teraz veslujte.":"Mňa vybrali štyria.",mid-w/2-(p?0:order?82:154),top,w,h,
             mid-(order?55:119),top+h+(p?149:49),t-(order?2.1:.2));
   }
 }

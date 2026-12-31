@@ -54,7 +54,9 @@ F = {
    (9, 14, "Sčítanie: štyri, tri, dva. Vyhráva ten, kto má najviac."),
    (14, 19, "Lenže piati piráti chceli niekoho iného."),
    (19, 24, "Väčšina posádky si teda nového kapitána nevybrala. Je to podľa teba férové?")],
-   rep=[('"Five of us picked someone else!"', '"Piati z nás chceli niekoho iného!"'), ('"Who Gets the Hat?"', '"Kto dostane klobúk?"')]),
+   rep=[('"Five of us picked someone else!"', '"Piati z nás chceli niekoho iného!"'), ('"Who Gets the Hat?"', '"Kto dostane klobúk?"'),
+        ('balloon(st,"Who gets the hat?"', 'balloon(st,"Kto dostane klobúk?"'), ('"One pirate, one vote."', '"Jeden pirát, jeden hlas."'),
+        ('"Now row."', '"Teraz veslujte."'), ('"Four picked me."', '"Mňa vybrali štyria."')]),
  'atlas_filistinci': dict(style='ancient-civ-mapboard', ch='Atlas Geography', lang='en', voice='en-US-Chirp3-HD-Fenrir', col='#E8B04B', lines=[
    (0, 4.2, "Who were the Philistines?"),
    (4.2, 7.8, "Around 1200 BC, newcomers sailed across the eastern Mediterranean."),
