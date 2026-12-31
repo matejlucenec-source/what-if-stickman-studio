@@ -1,0 +1,105 @@
+{
+ "design": {
+  "S4b": {
+   "gender": "male",
+   "input": "A stocky Brandenburg handyman, 63, with a rough, croaky, loud everyday voice in the middle register, a broad Berlin-Brandenburg accent and a whiny, complaining sing-song; slightly deeper, worn and weathered by age and forty years of cigarettes."
+  },
+  "Fahrer": {
+   "gender": "male",
+   "input": "An ordinary friendly German office worker in his mid 40s, natural light tenor voice, plain everyday High German, slightly shy."
+  },
+  "Kundin": {
+   "gender": "female",
+   "input": "An ordinary German woman in her mid 40s, natural warm everyday voice, plain spoken High German with a trace of Berlin, a little worn out."
+  },
+  "Ben": {
+   "gender": "male",
+   "input": "A bored 18-year-old Berlin apprentice mechanic with a sleepy, dry, slightly nasal young voice and a light Berlin accent."
+  }
+ },
+ "lines": [
+  {
+   "id": "n1",
+   "who": "K",
+   "say": "Der zieht nicht richtig!",
+   "style": "loud everyday voice of a friendly woman talking across a noisy yard, lively, cheerful, complaining a little",
+   "part": "v"
+  },
+  {
+   "id": "n2",
+   "who": "K",
+   "say": "Und da leuchtet so eine Lampe!",
+   "style": "loud everyday voice of a friendly woman talking across a noisy yard, lively, cheerful, naive",
+   "part": "v"
+  },
+  {
+   "id": "n3",
+   "who": "K",
+   "say": "Mein Mann! Der ist Fahrlehrer.",
+   "style": "loud everyday voice of a friendly woman talking across a noisy yard, lively, very proud",
+   "part": "v"
+  },
+  {
+   "id": "k3",
+   "who": "K",
+   "say": "Sie googeln, wo der Motor ist?!",
+   "style": "loud everyday voice of a friendly woman talking across a noisy yard, lively, outraged, cannot believe it",
+   "part": "v"
+  },
+  {
+   "id": "k4",
+   "who": "K",
+   "say": "Das ist das Auto von meiner Oma!",
+   "style": "loud everyday voice of a friendly woman talking across a noisy yard, lively, laughing, incredulous",
+   "part": "v"
+  },
+  {
+   "id": "k5",
+   "who": "K",
+   "say": "Die Lampe ist aus!",
+   "style": "loud everyday voice of a friendly woman talking across a noisy yard, lively, overjoyed",
+   "part": "v"
+  },
+  {
+   "id": "k6",
+   "who": "K",
+   "say": "Mein Auto!",
+   "style": "loud everyday voice of a friendly woman talking across a noisy yard, lively, screaming in horror",
+   "part": "v"
+  },
+  {
+   "id": "t10",
+   "who": "L",
+   "say": "Fünf! Mit Ersatzrad.",
+   "style": "loud everyday voice of a young man talking across a noisy yard, relaxed, confident, correcting his boss",
+   "part": "v"
+  },
+  {
+   "id": "t11",
+   "who": "L",
+   "say": "Fünf! Mit Ersatzrad.",
+   "style": "loud everyday voice of a young man talking across a noisy yard, relaxed, confident, correcting his boss",
+   "part": "v"
+  },
+  {
+   "id": "t12",
+   "who": "L",
+   "say": "Fünf! Mit Ersatzrad.",
+   "style": "loud everyday voice of a young man talking across a noisy yard, relaxed, confident, correcting his boss",
+   "part": "v"
+  }
+ ],
+ "play": {
+  "K": [
+   "Kundin"
+  ],
+  "L": [
+   "Ben"
+  ]
+ },
+ "models": [
+  "gemini-3.8-flash-tts",
+  "gemini-3.8-flash-lite-tts"
+ ],
+ "takes": 2
+}
