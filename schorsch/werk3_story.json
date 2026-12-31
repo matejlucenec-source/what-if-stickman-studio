@@ -12,19 +12,24 @@
  },
  "lines": [
   {
-   "id": "k1",
+   "id": "n1",
    "who": "K",
-   "say": "Da leuchtet so eine Lampe."
+   "say": "Der zieht nicht richtig."
   },
   {
-   "id": "s1",
+   "id": "n2",
+   "who": "K",
+   "say": "Und da leuchtet so eine Lampe."
+  },
+  {
+   "id": "r1",
    "who": "S",
-   "say": "Wer war'n da zuletzt dran?"
+   "say": "Wer hat Ihnen denn dit Fahren beijebracht?"
   },
   {
-   "id": "k2",
+   "id": "n3",
    "who": "K",
-   "say": "Niemand. Der war noch nie kaputt."
+   "say": "Mein Mann. Der ist Fahrlehrer."
   },
   {
    "id": "s2",
@@ -52,29 +57,34 @@
    "say": "Das ist das Auto von meiner Oma."
   },
   {
-   "id": "s5",
-   "who": "S",
-   "say": "Siehste? Hightech."
-  },
-  {
-   "id": "s6",
+   "id": "r2",
    "who": "S",
    "say": "So. Erst ma eene roochen."
   },
   {
-   "id": "s7",
+   "id": "r3",
    "who": "S",
-   "say": "Hör ma zu, Junge. So'n Computer is nur so klug wie der, der davor sitzt."
+   "say": "Merk dir dit, Junge. So'n Computer kennt nur Null und Eins. Und een Auto hat vier Räder."
   },
   {
-   "id": "b1",
+   "id": "t1",
    "who": "L",
-   "say": "Dit erklärt allet."
+   "say": "Fünf. Mit Ersatzrad."
+  },
+  {
+   "id": "r4",
+   "who": "S",
+   "say": "Na siehste. Noch schlimmer."
+  },
+  {
+   "id": "s5",
+   "who": "S",
+   "say": "Hightech."
   },
   {
    "id": "s8",
    "who": "S",
-   "say": "Virus. Allet Stümper."
+   "say": "Virus."
   },
   {
    "id": "k5",

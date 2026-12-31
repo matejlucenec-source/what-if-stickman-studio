@@ -3,7 +3,7 @@
 import json, os, subprocess, sys, numpy as np
 H = os.path.dirname(os.path.abspath(__file__)); vd = sys.argv[1] if len(sys.argv) > 1 else None; FPS = 30
 L = {l['id']: l for l in json.load(open(H + '/werk3_story.json'))['lines']}
-CAP = {'k1': 'Da leuchtet so eine *Lampe.*', 's1': "Wer war'n da *zuletzt* dran?", 'k2': 'Niemand.|Der war noch *nie* kaputt.', 's2': '*Stümper.*', 's3': 'Da muss die *Autodiagnose* ran.|Dit is *Hightech.*', 'k3': 'Sie *googeln,* wo der Motor ist?!', 's4': 'Dit is een *Spezialmodell.*|Janz selten.', 'k4': 'Das ist das Auto|von meiner *Oma.*', 's5': 'Siehste? *Hightech.*', 's6': 'So.|Erst ma *eene roochen.*', 's7': "Hör ma zu, Junge.|So'n Computer is nur so *klug*|wie der, der *davor* sitzt.", 'b1': 'Dit *erklärt* allet.', 's8': '*Virus.*|Allet *Stümper.*', 'k5': 'Die Lampe ist *aus!*', 's9': 'Na *bitte.*', 'k6': 'Mein *Auto!*', 's10': 'Von *Auto* war keene Rede.|Nur von der *Lampe.*'}
+CAP = {'n1': 'Der *zieht* nicht richtig.', 'n2': 'Und da leuchtet so eine *Lampe.*', 'r1': 'Wer hat Ihnen denn|dit *Fahren* beijebracht?', 'n3': 'Mein *Mann.*|Der ist *Fahrlehrer.*', 's2': '*Stümper.*', 's3': 'Da muss die *Autodiagnose* ran.|Dit is *Hightech.*', 'k3': 'Sie *googeln,* wo der Motor ist?!', 's4': 'Dit is een *Spezialmodell.*|Janz selten.', 'k4': 'Das ist das Auto|von meiner *Oma.*', 'r2': 'So.|Erst ma *eene roochen.*', 'r3': "Merk dir dit, Junge.|So'n Computer kennt nur|*Null und Eins.*|Und een Auto hat *vier Räder.*", 't1': '*Fünf.*|Mit Ersatzrad.', 'r4': 'Na siehste.|Noch *schlimmer.*', 's5': '*Hightech.*', 's8': '*Virus.*', 'k5': 'Die Lampe ist *aus!*', 's9': 'Na *bitte.*', 'k6': 'Mein *Auto!*', 's10': 'Von *Auto* war keene Rede.|Nur von der *Lampe.*'}
 rep = {r['id']: r for r in json.load(open(vd + '/report.json'))} if vd else {}
 dur = lambda i: rep[i]['dur'] if i in rep else .35 + .062 * len(L[i]['say'])
 t = 0; shots, lines = [], []
@@ -12,9 +12,11 @@ def shot(id, pre, ls, post, **k):
     for l in ls: s['l' + l] = round(x - t, 3); lines.append(dict(id=l, who=L[l]['who'], t0=round(x, 3), t1=round(x + dur(l), 3))); x += dur(l) + .12
     s['t1'] = round((x - .12 if ls else x) + post, 3); shots.append(s); t = s['t1']
 P = .22      # breath between two lines, neither long nor extremely short
-shot('dlicht', .3, ['k1'], .12); shot('dzuletzt', .15, ['s1'], .15); shot('dnie', .15, ['k2'], .15); shot('dstuemper', .12, ['s2'], 0.21); shot('dhigh', .25, ['s3'], .25); shot('dsuche', 1.8, [], 0); shot('dgoogelt', .12, ['k3'], .15); shot('dspez', .3, ['s4'], .25); shot('dauto', 1.8, [], 0); shot('doma', .15, ['k4'], .35); shot('dscan', 2.3, [], 0); shot('dsiehste', .15, ['s5'], .3)
-shot('drauch1', .3, ['s6'], 1.5); shot('drauch2', .5, ['s7'], .4); shot('dben', .3, ['b1'], 0.23); shot('dschiel', .8, [], 0); shot('dfehler', 1.5, [], 0); shot('dvirus', .3, ['s8'], .2); shot('dbremse', 1.9, [], 0); shot('daus', .15, ['k5'], .15); shot('dbitte', .25, ['s9'], 2.2); shot('dknall', 2.3, [], 0); shot('dmein', .1, ['k6'], .25); shot('dlampe', .4, ['s10'], 1.1); shot('schwarz', .5, [], 0)
-VO = {'k1'}      # told by him, nobody moves the lips
+shot('dein1', .95, [], 0); shot('dein2', 1.5, [], 0); shot('dzieht', .12, ['n1'], .12); shot('dlicht', .1, ['n2'], .1); shot('dfahren', .15, ['r1'], .12); shot('dmann', .1, ['n3'], .2); shot('dstuemper', .1, ['s2'], .3); shot('dhigh', .25, ['s3'], .15); shot('dsuche', 2.7, [], 0); shot('dgoogelt', .1, ['k3'], .12); shot('dspez', .25, ['s4'], .2); shot('dauto', 1.7, [], 0); shot('doma', .12, ['k4'], .25); shot('dscan', 2.1, [], 0)
+shot('drauch1', .25, ['r2'], 1.6); shot('drauch2', .2, ['r3'], .3); shot('drauch3', .1, ['t1', 'r4'], .5); q = [s for s in shots if s['id'].startswith('drauch')]; [s.update(a=q[0]['t0'], b=q[-1]['t1']) for s in q]
+d_ = .5; [z.update(t0=round(z['t0'] + d_, 3), t1=round(z['t1'] + d_, 3)) for z in lines if z['id'] == 'r4']; q[-1]['lr4'] = round(q[-1]['lr4'] + d_, 3); q[-1]['t1'] = t = round(q[-1]['t1'] + d_, 3); [s.update(b=t) for s in q]      # he has to think about it
+shot('dvorne', 1.3, [], 0); shot('dsiehste', .12, ['s5'], .2); shot('dfehler', 1.35, [], 0); shot('dvirus', .4, ['s8'], .3); shot('dkein', 1.9, [], 0); shot('dschiel', .9, [], 0); shot('dbremse', 1.8, [], 0); shot('daus', .12, ['k5'], .12); shot('dbitte', .2, ['s9'], 2.2); shot('dknall', 2.2, [], 0); shot('dmein', .1, ['k6'], .15); shot('dlampe', .35, ['s10'], .85); shot('djesagt', 2.1, [], 0); shot('schwarz', .4, [], 0)
+VO = {'n2'}      # told by him, nobody moves the lips
 env = {k: np.zeros(int(t * FPS) + 2) for k in 'SLKF'}; caps = []
 for l in lines:
     r = rep.get(l['id']); f = r and f"{vd}/{r['id']}_{r['voice']}.mp3"
@@ -22,7 +24,7 @@ for l in lines:
     else: e = np.abs(np.sin(np.arange(int((l['t1'] - l['t0']) * FPS)) * .9))
     a = int(l['t0'] * FPS); m = min(len(e), len(env['S']) - a); env[l['who']][a:a + m] = np.maximum(env[l['who']][a:a + m], e[:m]); c = CAP[l['id']].split('|'); D = l['t1'] - l['t0']; nw = [len(q.split()) for q in c]; W = r['words'] if r else []; cuts = [0]; done = 0
     for q in nw[:-1]: done += q; cuts.append(W[done][0] if len(W) == sum(nw) else D * sum(len(z) for z in c[:len(cuts)]) / sum(len(z) for z in c))
-    G = {'k2': [.72], 's3': [2.4], 's4': [1.7], 's6': [.95], 's7': [1.2, 2.55], 's8': [.8], 's10': [2.0]}.get(l['id']); cuts = [0] + G if G else cuts
+    G = {'r1': [.7], 'n3': [1.2], 's3': [2.4], 's4': [1.7], 'k4': [.78], 'r2': [.85], 'r3': [1.4, 2.5, 3.85], 't1': [.85], 'r4': [1.2], 's10': [2.0]}.get(l['id']); cuts = [0] + G if G else cuts
     # two parts share one picture when both fit
     for i, q in enumerate(c): caps.append(dict(s=q, who=l['who'], t0=round(l['t0'] + cuts[i], 3), t1=round(l['t0'] + (cuts[i + 1] if i + 1 < len(c) else D + .2), 3)))
 caps.sort(key=lambda c: c['t0'])
