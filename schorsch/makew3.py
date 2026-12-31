@@ -12,10 +12,10 @@ def shot(id, pre, ls, post, **k):
     for l in ls: s['l' + l] = round(x - t, 3); lines.append(dict(id=l, who=L[l]['who'], t0=round(x, 3), t1=round(x + dur(l), 3))); x += dur(l) + .12
     s['t1'] = round((x - .12 if ls else x) + post, 3); shots.append(s); t = s['t1']
 P = .22      # breath between two lines, neither long nor extremely short
-shot('dein1', .95, [], 0); shot('dein2', 1.5, [], 0); shot('dzieht', .12, ['n1'], .12); shot('dlicht', .1, ['n2'], .1); shot('dfahren', .15, ['r1'], .12); shot('dmann', .1, ['n3'], .2); shot('dstuemper', .1, ['s2'], .3); shot('dhigh', .25, ['s3'], .15); shot('dsuche', 2.4, [], 0); shot('dgoogelt', .1, ['k3'], .12); shot('dspez', .25, ['s4'], .2); shot('dauto', 1.45, [], 0); shot('doma', .12, ['k4'], .25); shot('dscan', 1.95, [], 0)
-shot('drauch1', .25, ['r2'], 1.35); shot('drauch2', .2, ['r3'], .3); shot('drauch3', .1, ['t1', 'r4'], .5); q = [s for s in shots if s['id'].startswith('drauch')]; [s.update(a=q[0]['t0'], b=q[-1]['t1']) for s in q]
+shot('dein1', .95, [], 0); shot('dein2', 1.5, [], 0); shot('dzieht', .12, ['n1'], .12); shot('dlicht', .1, ['n2'], .1); shot('dfahren', .15, ['r1'], .12); shot('dmann', .1, ['n3'], .2); shot('dstuemper', .1, ['s2'], .3); shot('dhigh', .25, ['s3'], .15); shot('dsuche', 2.4, [], 0); shot('dgoogelt', .1, ['k3'], .12); shot('dspez', .25, ['s4'], .34); shot('dauto', 1.45, [], 0); shot('doma', .12, ['k4'], .25); shot('dscan', 1.95, [], 0)
+shot('drauch1', .25, ['r2'], 1.35); shot('drauch2', .2, ['r3'], .51); shot('drauch3', .1, ['t1', 'r4'], .49); q = [s for s in shots if s['id'].startswith('drauch')]; [s.update(a=q[0]['t0'], b=q[-1]['t1']) for s in q]
 d_ = .35; [z.update(t0=round(z['t0'] + d_, 3), t1=round(z['t1'] + d_, 3)) for z in lines if z['id'] == 'r4']; q[-1]['lr4'] = round(q[-1]['lr4'] + d_, 3); q[-1]['t1'] = t = round(q[-1]['t1'] + d_, 3); [s.update(b=t) for s in q]      # he has to think about it
-shot('dvorne', 1.1, [], 0); shot('dsiehste', .12, ['s5'], .2); shot('dfehler', 1.2, [], 0); shot('dvirus', .4, ['s8'], .3); shot('dkein', 1.7, [], 0); shot('dschiel', .65, [], 0); shot('dbremse', 1.65, [], 0); shot('daus', .12, ['k5'], .12); shot('dbitte', .2, ['s9'], 2.05); shot('dknall', 1.95, [], 0); shot('dmein', .1, ['k6'], .15); shot('dlampe', .35, ['s10'], .85); shot('djesagt', 1.95, [], 0); shot('schwarz', .4, [], 0)
+shot('dvorne', 1.1, [], 0); shot('dsiehste', .12, ['s5'], .37); shot('dfehler', 1.2, [], 0); shot('dvirus', .4, ['s8'], .3); shot('dkein', 1.7, [], 0); shot('dschiel', .65, [], 0); shot('dbremse', 1.65, [], 0); shot('daus', .12, ['k5'], .12); shot('dbitte', .2, ['s9'], 2.05); shot('dknall', 1.95, [], 0); shot('dmein', .1, ['k6'], .15); shot('dlampe', .35, ['s10'], .85); shot('djesagt', 1.95, [], 0); shot('schwarz', .4, [], 0)
 VO = {'n2'}      # told by him, nobody moves the lips
 env = {k: np.zeros(int(t * FPS) + 2) for k in 'SLKF'}; caps = []
 for l in lines:
@@ -24,7 +24,7 @@ for l in lines:
     else: e = np.abs(np.sin(np.arange(int((l['t1'] - l['t0']) * FPS)) * .9))
     a = int(l['t0'] * FPS); m = min(len(e), len(env['S']) - a); env[l['who']][a:a + m] = np.maximum(env[l['who']][a:a + m], e[:m]); c = CAP[l['id']].split('|'); D = l['t1'] - l['t0']; nw = [len(q.split()) for q in c]; W = r['words'] if r else []; cuts = [0]; done = 0
     for q in nw[:-1]: done += q; cuts.append(W[done][0] if len(W) == sum(nw) else D * sum(len(z) for z in c[:len(cuts)]) / sum(len(z) for z in c))
-    G = {'r1': [1.25], 'n3': [0.89], 's3': [2.17], 's4': [1.71], 'k4': [1.17], 'r2': [1.23], 'r3': [1.3, 2.46, 3.47], 't1': [1.0], 'r4': [0.87], 's5': [0.83], 's10': [1.41]}.get(l['id']); cuts = [0] + G if G else cuts
+    G = {'r1': [1.25], 'n3': [0.89], 's3': [2.17], 's4': [1.61], 'k4': [1.17], 'r2': [1.23], 'r3': [1.23, 2.4, 3.6], 't1': [1.0], 'r4': [0.89], 's5': [0.76], 's10': [1.41]}.get(l['id']); cuts = [0] + G if G else cuts
     # two parts share one picture when both fit
     for i, q in enumerate(c): caps.append(dict(s=q, who=l['who'], t0=round(l['t0'] + cuts[i], 3), t1=round(l['t0'] + (cuts[i + 1] if i + 1 < len(c) else D + .2), 3)))
 caps.sort(key=lambda c: c['t0'])
