@@ -1,0 +1,125 @@
+{
+ "design": {},
+ "lines": [
+  {
+   "id": "s1",
+   "who": "S",
+   "say": "Fünf Minuten noch! Die sind innen noch roh.",
+   "style": "loud everyday voice of a grumpy Berlin car mechanic talking across a noisy yard, busy, friendly, self-assured",
+   "part": "v"
+  },
+  {
+   "id": "s2",
+   "who": "S",
+   "say": "Is drin!",
+   "style": "loud everyday voice of a grumpy Berlin car mechanic talking across a noisy yard, proud, cheerful",
+   "part": "v"
+  },
+  {
+   "id": "s3",
+   "who": "S",
+   "say": "Heeßt doch Grill!",
+   "style": "loud everyday voice of a grumpy Berlin car mechanic talking across a noisy yard, indignant, arguing back, it is obvious",
+   "part": "v"
+  },
+  {
+   "id": "s4",
+   "who": "S",
+   "say": "Die Stümper im Werk! Machen da mit Absicht zu ville rin!",
+   "style": "loud everyday voice of a grumpy Berlin car mechanic talking across a noisy yard, angry, outraged about the factory",
+   "part": "v"
+  },
+  {
+   "id": "s5",
+   "who": "S",
+   "say": "So! Erst ma eene roochen.",
+   "style": "loud everyday voice of a grumpy Berlin car mechanic talking across a noisy yard, cheerful, relieved, looking forward to his break",
+   "part": "v"
+  },
+  {
+   "id": "s6",
+   "who": "S",
+   "say": "Merk dir dit, Junge! Wat nich drin is, kann ooch nich kaputtjehn!",
+   "style": "loud everyday voice of a grumpy Berlin car mechanic talking across a noisy yard, lecturing a pupil with great conviction, lively",
+   "part": "v"
+  },
+  {
+   "id": "s7",
+   "who": "S",
+   "say": "Ach, DA is die! Die war wichtig!",
+   "style": "loud everyday voice of a grumpy Berlin car mechanic talking across a noisy yard, happily surprised, delighted to have found it",
+   "part": "v"
+  },
+  {
+   "id": "f1",
+   "who": "F",
+   "say": "Ist mein Auto fertig?",
+   "style": "loud everyday voice of an ordinary man talking across a noisy yard, friendly, impatient",
+   "part": "v"
+  },
+  {
+   "id": "f2",
+   "who": "F",
+   "say": "Ich wollte nur Luft in die Reifen!",
+   "style": "loud everyday voice of an ordinary man talking across a noisy yard, outraged",
+   "part": "v"
+  },
+  {
+   "id": "f3",
+   "who": "F",
+   "say": "Wo ist mein Kühlergrill?!",
+   "style": "loud everyday voice of an ordinary man talking across a noisy yard, horrified, shouting",
+   "part": "v"
+  },
+  {
+   "id": "f4",
+   "who": "F",
+   "say": "Und die ganzen Schrauben?!",
+   "style": "loud everyday voice of an ordinary man talking across a noisy yard, horrified, voice cracking",
+   "part": "v"
+  },
+  {
+   "id": "f5",
+   "who": "F",
+   "say": "Au! Da ist eine Schraube drin!",
+   "style": "loud everyday voice of an ordinary man talking across a noisy yard, shouting in pain",
+   "part": "v"
+  },
+  {
+   "id": "b1",
+   "who": "L",
+   "say": "Stimmt! Is ja nu nüscht mehr drin.",
+   "style": "loud everyday voice of a young man talking across a noisy yard, relaxed, agreeing cheerfully",
+   "part": "v"
+  },
+  {
+   "id": "b2",
+   "who": "L",
+   "say": "Senf?",
+   "style": "loud everyday voice of a young man talking across a noisy yard, relaxed, friendly question, offering something",
+   "part": "v"
+  },
+  {
+   "id": "b3",
+   "who": "L",
+   "say": "Mit Senf?",
+   "style": "loud everyday voice of a young man talking across a noisy yard, relaxed, friendly question, offering something",
+   "part": "v"
+  }
+ ],
+ "play": {
+  "S": [
+   "S4b"
+  ],
+  "F": [
+   "Fahrer"
+  ],
+  "L": [
+   "Ben"
+  ]
+ },
+ "models": [
+  "gemini-3.8-flash-tts"
+ ],
+ "takes": 2
+}
