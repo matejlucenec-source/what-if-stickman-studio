@@ -1,0 +1,60 @@
+{
+ "design": {
+  "S4b": {
+   "gender": "male",
+   "input": "A stocky Brandenburg handyman, 63, with a rough, croaky, loud everyday voice in the middle register, a broad Berlin-Brandenburg accent and a whiny, complaining sing-song; slightly deeper, worn and weathered by age and forty years of cigarettes."
+  },
+  "Fahrer": {
+   "gender": "male",
+   "input": "An ordinary friendly German office worker in his mid 40s, natural light tenor voice, plain everyday High German, slightly shy."
+  },
+  "Kundin": {
+   "gender": "female",
+   "input": "An ordinary German woman in her mid 40s, natural warm everyday voice, plain spoken High German with a trace of Berlin, a little worn out."
+  },
+  "Ben": {
+   "gender": "male",
+   "input": "A bored 18-year-old Berlin apprentice mechanic with a sleepy, dry, slightly nasal young voice and a light Berlin accent."
+  }
+ },
+ "lines": [
+  {
+   "id": "v0",
+   "who": "S",
+   "say": "Bremsen mach ich morjen.",
+   "style": "normal full speaking voice, clear chest voice, loud enough for a noisy workshop, never whispering, never breathy; very clearly articulated, every syllable to the end, completely relaxed, matter of fact",
+   "part": "m"
+  },
+  {
+   "id": "v1",
+   "who": "S",
+   "say": "Die Bremsen? Die mach ich morjen.",
+   "style": "normal full speaking voice, clear chest voice, loud enough for a noisy workshop, never whispering, never breathy; very clearly articulated, every syllable to the end, completely relaxed, matter of fact",
+   "part": "m"
+  },
+  {
+   "id": "v2",
+   "who": "S",
+   "say": "Bremsen mach ich mor-jen.",
+   "style": "normal full speaking voice, clear chest voice, loud enough for a noisy workshop, never whispering, never breathy; very clearly articulated, every syllable to the end, completely relaxed, matter of fact",
+   "part": "m"
+  },
+  {
+   "id": "v3",
+   "who": "S",
+   "say": "Die Bremsen mach ich morgen.",
+   "style": "normal full speaking voice, clear chest voice, loud enough for a noisy workshop, never whispering, never breathy; very clearly articulated, every syllable to the end, completely relaxed, matter of fact",
+   "part": "m"
+  }
+ ],
+ "play": {
+  "S": [
+   "S4b"
+  ]
+ },
+ "models": [
+  "gemini-3.8-flash-tts",
+  "gemini-3.8-flash-lite-tts"
+ ],
+ "takes": 2
+}
