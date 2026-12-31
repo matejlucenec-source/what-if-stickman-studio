@@ -93,7 +93,7 @@
     if (id === 'dsuche') { mon('suche'); const k = ease((l - .95) * 1.6); see([LX + .05, 1.1, LZ + lerp(.6, .55, k)], [LX, lerp(1.045, 1.0, k), LZ - .15], 49); }
     if (id === 'dgoogelt') { sch(); S.root.visible = false; kun({ wide: .6, browup: .9, worry: .5, ly: -.15, turn: .1 }); cu('K', .05, .78); }
     if (id === 'dspez') { sch({ lid: .3, browup: .4, nod: -.08, turn: .15, R: [-.2, 1.42, .32], pR: [1, -.7, 0], hR: { point: 1, curl: .8 } }); cu('S', -.05, .92, 40, .08); }
-    if (id === 'dauto') { drum.visible = lap.visible = false; const a = lerp(-.95, -.45, u); see([Math.sin(a) * 5.3, lerp(.6, .85, u), CZ - Math.cos(a) * 5.4], [0, .62, CZ], 62); hemi.intensity = 1.6; key.intensity = 2; key.color.set('#ffdca0'); }
+    if (id === 'dauto') { drum.visible = lap.visible = false; const a = lerp(-1.02, -.74, u); see([Math.sin(a) * 5.3, lerp(.6, .85, u), CZ - Math.cos(a) * 5.4], [0, .62, CZ], 62); hemi.intensity = 1.6; key.intensity = 2; key.color.set('#ffdca0'); }
     if (id === 'doma') { sch(); S.root.visible = false; kun({ lid: .34, browup: .1, turn: .1, lx: .2 }); cu('K', .05, .72); }
     if (id === 'dscan') mon(l < .4 ? 'scan1' : l < .75 ? 'scan2' : 'warten');
     if (id === 'dvorne') mon('vorne', 1.5 * Math.exp(-l * 8));
