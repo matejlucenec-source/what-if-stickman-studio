@@ -1,0 +1,74 @@
+{
+ "design": {
+  "S4b": {
+   "gender": "male",
+   "input": "A stocky Brandenburg handyman, 63, with a rough, croaky, loud everyday voice in the middle register, a broad Berlin-Brandenburg accent and a whiny, complaining sing-song; slightly deeper, worn and weathered by age and forty years of cigarettes."
+  },
+  "Fahrer": {
+   "gender": "male",
+   "input": "An ordinary friendly German office worker in his mid 40s, natural light tenor voice, plain everyday High German, slightly shy."
+  },
+  "Kundin": {
+   "gender": "female",
+   "input": "An ordinary German woman in her mid 40s, natural warm everyday voice, plain spoken High German with a trace of Berlin, a little worn out."
+  },
+  "Ben": {
+   "gender": "male",
+   "input": "A bored 18-year-old Berlin apprentice mechanic with a sleepy, dry, slightly nasal young voice and a light Berlin accent."
+  }
+ },
+ "lines": [
+  {
+   "id": "x0",
+   "who": "S",
+   "say": "Ach du Scheiße!",
+   "style": "normal full speaking voice, clear chest voice, loud, talking across a noisy workshop, never whispering, never breathy; loud, annoyed"
+  },
+  {
+   "id": "x1",
+   "who": "S",
+   "say": "Wer hat denn dit jemacht?",
+   "style": "normal full speaking voice, clear chest voice, loud, talking across a noisy workshop, never whispering, never breathy; loud, annoyed, scolding"
+  },
+  {
+   "id": "x2",
+   "who": "S",
+   "say": "Ach du Scheiße! Wer hat denn dit jemacht?",
+   "style": "normal full speaking voice, clear chest voice, loud, talking across a noisy workshop, never whispering, never breathy; loud, scolding"
+  },
+  {
+   "id": "x3",
+   "who": "S",
+   "say": "Ach du Scheiße!",
+   "style": "normal full speaking voice, clear chest voice, loud, talking across a noisy workshop, never whispering, never breathy; calling out loudly"
+  },
+  {
+   "id": "x4",
+   "who": "S",
+   "say": "Wer hat'n dit jemacht?",
+   "style": "normal full speaking voice, clear chest voice, loud, talking across a noisy workshop, never whispering, never breathy; loud, strict"
+  },
+  {
+   "id": "x5",
+   "who": "S",
+   "say": "Stümper!",
+   "style": "normal full speaking voice, clear chest voice, loud, talking across a noisy workshop, never whispering, never breathy; loud, annoyed"
+  },
+  {
+   "id": "x6",
+   "who": "S",
+   "say": "Na also.",
+   "style": "normal full speaking voice, clear chest voice, loud, talking across a noisy workshop, never whispering, never breathy; loud, satisfied"
+  }
+ ],
+ "play": {
+  "S": [
+   "S4b"
+  ]
+ },
+ "models": [
+  "gemini-3.8-flash-tts",
+  "gemini-3.8-flash-lite-tts"
+ ],
+ "takes": 2
+}
