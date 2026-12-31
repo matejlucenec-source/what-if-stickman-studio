@@ -1,0 +1,85 @@
+{
+ "voices": {
+  "S": [
+   "S4b"
+  ],
+  "F": [
+   "Fahrer"
+  ],
+  "L": [
+   "Ben"
+  ]
+ },
+ "lines": [
+  {
+   "id": "f1",
+   "who": "F",
+   "say": "Ist mein Auto fertig?"
+  },
+  {
+   "id": "s1",
+   "who": "S",
+   "say": "Fünf Minuten noch! Die sind innen noch roh."
+  },
+  {
+   "id": "f2",
+   "who": "F",
+   "say": "Ich wollte nur Luft in die Reifen!"
+  },
+  {
+   "id": "s2",
+   "who": "S",
+   "say": "Is drin!"
+  },
+  {
+   "id": "f3",
+   "who": "F",
+   "say": "Wo ist mein Kühlergrill?!"
+  },
+  {
+   "id": "s3",
+   "who": "S",
+   "say": "Heeßt doch Grill!"
+  },
+  {
+   "id": "f4",
+   "who": "F",
+   "say": "Und die ganzen Schrauben?!"
+  },
+  {
+   "id": "s4",
+   "who": "S",
+   "say": "Die Stümper im Werk! Machen da mit Absicht zu ville rin!"
+  },
+  {
+   "id": "s5",
+   "who": "S",
+   "say": "So! Erst ma eene roochen."
+  },
+  {
+   "id": "s6",
+   "who": "S",
+   "say": "Merk dir dit, Junge! Wat nich drin is, kann ooch nich kaputtjehn!"
+  },
+  {
+   "id": "b1",
+   "who": "L",
+   "say": "Stimmt! Is ja nu nüscht mehr drin."
+  },
+  {
+   "id": "b2",
+   "who": "L",
+   "say": "Senf?"
+  },
+  {
+   "id": "f5",
+   "who": "F",
+   "say": "Au! Da ist eine Schraube drin!"
+  },
+  {
+   "id": "s7",
+   "who": "S",
+   "say": "Ach, DA is die! Die war wichtig!"
+  }
+ ]
+}
