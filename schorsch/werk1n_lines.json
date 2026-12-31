@@ -1,0 +1,276 @@
+{
+ "design": {
+  "S4b": {
+   "gender": "male",
+   "input": "A stocky Brandenburg handyman, 63, with a rough, croaky, loud everyday voice in the middle register, a broad Berlin-Brandenburg accent and a whiny, complaining sing-song; slightly deeper, worn and weathered by age and forty years of cigarettes."
+  },
+  "Fahrer": {
+   "gender": "male",
+   "input": "An ordinary friendly German office worker in his mid 40s, natural light tenor voice, plain everyday High German, slightly shy."
+  },
+  "Kundin": {
+   "gender": "female",
+   "input": "An ordinary German woman in her mid 40s, natural warm everyday voice, plain spoken High German with a trace of Berlin, a little worn out."
+  },
+  "Ben": {
+   "gender": "male",
+   "input": "A bored 18-year-old Berlin apprentice mechanic with a sleepy, dry, slightly nasal young voice and a light Berlin accent."
+  }
+ },
+ "lines": [
+  {
+   "id": "h1",
+   "who": "S",
+   "say": "Hörste dit, Junge? Dit klingt nach Jeld.",
+   "style": "normal full speaking voice, clear chest voice, loud enough for a noisy workshop, never whispering, never breathy; pleased",
+   "part": "a"
+  },
+  {
+   "id": "h2",
+   "who": "F",
+   "say": "Guten Tag, ich…",
+   "style": "normal full speaking voice, clear chest voice, loud enough for a noisy workshop, never whispering, never breathy; friendly",
+   "part": ""
+  },
+  {
+   "id": "h3",
+   "who": "S",
+   "say": "Motor? Im Arsch.",
+   "style": "normal full speaking voice, clear chest voice, loud enough for a noisy workshop, never whispering, never breathy; brisk",
+   "part": "a"
+  },
+  {
+   "id": "h4",
+   "who": "S",
+   "say": "Jetriebe? Im Arsch.",
+   "style": "normal full speaking voice, clear chest voice, loud enough for a noisy workshop, never whispering, never breathy; brisk",
+   "part": "a"
+  },
+  {
+   "id": "h5",
+   "who": "S",
+   "say": "Bremsen? Im Arsch.",
+   "style": "normal full speaking voice, clear chest voice, loud enough for a noisy workshop, never whispering, never breathy; brisk",
+   "part": "a"
+  },
+  {
+   "id": "h6",
+   "who": "S",
+   "say": "Sitze? ooch im Arsch.",
+   "style": "normal full speaking voice, clear chest voice, loud enough for a noisy workshop, never whispering, never breathy; brisk",
+   "part": "a"
+  },
+  {
+   "id": "h7",
+   "who": "F",
+   "say": "Ich wollte nur fragen, wo die Post ist.",
+   "style": "normal full speaking voice, clear chest voice, loud enough for a noisy workshop, never whispering, never breathy; polite",
+   "part": ""
+  },
+  {
+   "id": "h8",
+   "who": "S",
+   "say": "Die Post? Ooch im Arsch.",
+   "style": "normal full speaking voice, clear chest voice, loud enough for a noisy workshop, never whispering, never breathy; sure of himself",
+   "part": "a"
+  },
+  {
+   "id": "m1",
+   "who": "K",
+   "say": "Er quietscht ein bisschen.",
+   "style": "normal full speaking voice, clear chest voice, loud enough for a noisy workshop, never whispering, never breathy; friendly",
+   "part": ""
+  },
+  {
+   "id": "m2",
+   "who": "S",
+   "say": "Ach du Scheiße. Wer hat'n dit jemacht?",
+   "style": "normal full speaking voice, clear chest voice, loud enough for a noisy workshop, never whispering, never breathy; annoyed",
+   "part": "a"
+  },
+  {
+   "id": "m3",
+   "who": "K",
+   "say": "Die Werkstatt Müller.",
+   "style": "normal full speaking voice, clear chest voice, loud enough for a noisy workshop, never whispering, never breathy; friendly",
+   "part": ""
+  },
+  {
+   "id": "m4",
+   "who": "S",
+   "say": "Stümper.",
+   "style": "normal full speaking voice, clear chest voice, loud enough for a noisy workshop, never whispering, never breathy; annoyed",
+   "part": "a"
+  },
+  {
+   "id": "m5",
+   "who": "S",
+   "say": "Und die Bremsen?",
+   "style": "normal full speaking voice, clear chest voice, loud enough for a noisy workshop, never whispering, never breathy; strict",
+   "part": "a"
+  },
+  {
+   "id": "m6",
+   "who": "K",
+   "say": "Mein Schwager.",
+   "style": "normal full speaking voice, clear chest voice, loud enough for a noisy workshop, never whispering, never breathy; friendly",
+   "part": ""
+  },
+  {
+   "id": "m7",
+   "who": "S",
+   "say": "Stümper.",
+   "style": "normal full speaking voice, clear chest voice, loud enough for a noisy workshop, never whispering, never breathy; annoyed",
+   "part": "a"
+  },
+  {
+   "id": "m8",
+   "who": "S",
+   "say": "Und dit hier?",
+   "style": "normal full speaking voice, clear chest voice, loud enough for a noisy workshop, never whispering, never breathy; strict",
+   "part": "a"
+  },
+  {
+   "id": "m9",
+   "who": "K",
+   "say": "Das ist ab Werk.",
+   "style": "normal full speaking voice, clear chest voice, loud enough for a noisy workshop, never whispering, never breathy; puzzled",
+   "part": ""
+  },
+  {
+   "id": "m10",
+   "who": "S",
+   "say": "Ooch Stümper.",
+   "style": "normal full speaking voice, clear chest voice, loud enough for a noisy workshop, never whispering, never breathy; matter of fact",
+   "part": "a"
+  },
+  {
+   "id": "m11",
+   "who": "S",
+   "say": "Merk dir dit, Junge. In janz Berlin jibt et nur een' richtijen Mechaniker.",
+   "style": "normal full speaking voice, clear chest voice, loud enough for a noisy workshop, never whispering, never breathy; proud, explaining",
+   "part": "b"
+  },
+  {
+   "id": "m12",
+   "who": "B",
+   "say": "Und wo arbeitet der?",
+   "style": "normal full speaking voice, clear chest voice, loud enough for a noisy workshop, never whispering, never breathy; dry",
+   "part": ""
+  },
+  {
+   "id": "r1",
+   "who": "S",
+   "say": "So. Fertig.",
+   "style": "normal full speaking voice, clear chest voice, loud enough for a noisy workshop, never whispering, never breathy; satisfied",
+   "part": "b"
+  },
+  {
+   "id": "r2",
+   "who": "K",
+   "say": "Ist er repariert?",
+   "style": "normal full speaking voice, clear chest voice, loud enough for a noisy workshop, never whispering, never breathy; hopeful",
+   "part": ""
+  },
+  {
+   "id": "r3",
+   "who": "S",
+   "say": "Nee. Jetzt hab ich'n komplett kaputt jemacht.",
+   "style": "normal full speaking voice, clear chest voice, loud enough for a noisy workshop, never whispering, never breathy; cheerful, proud",
+   "part": "b"
+  },
+  {
+   "id": "r4",
+   "who": "K",
+   "say": "Er hat doch nur gequietscht!",
+   "style": "normal full speaking voice, clear chest voice, loud enough for a noisy workshop, never whispering, never breathy; upset, loud",
+   "part": ""
+  },
+  {
+   "id": "r5",
+   "who": "S",
+   "say": "Und? Quietscht er noch?",
+   "style": "normal full speaking voice, clear chest voice, loud enough for a noisy workshop, never whispering, never breathy; calm, superior",
+   "part": "b"
+  },
+  {
+   "id": "r6",
+   "who": "K",
+   "say": "Nein.",
+   "style": "normal full speaking voice, clear chest voice, loud enough for a noisy workshop, never whispering, never breathy; flat",
+   "part": ""
+  },
+  {
+   "id": "r7",
+   "who": "S",
+   "say": "Na also.",
+   "style": "normal full speaking voice, clear chest voice, loud enough for a noisy workshop, never whispering, never breathy; satisfied",
+   "part": "b"
+  },
+  {
+   "id": "r8",
+   "who": "K",
+   "say": "Und was kostet das?",
+   "style": "normal full speaking voice, clear chest voice, loud enough for a noisy workshop, never whispering, never breathy; tired",
+   "part": ""
+  },
+  {
+   "id": "r9",
+   "who": "S",
+   "say": "Reparieren hundert. Kaputt machen ZWEEhundert. Is ja ooch mehr Arbeit.",
+   "style": "normal full speaking voice, clear chest voice, loud enough for a noisy workshop, never whispering, never breathy; matter of fact",
+   "part": "b"
+  },
+  {
+   "id": "r10",
+   "who": "K",
+   "say": "Und wie komm ich jetzt nach Hause?",
+   "style": "normal full speaking voice, clear chest voice, loud enough for a noisy workshop, never whispering, never breathy; upset",
+   "part": ""
+  },
+  {
+   "id": "r11",
+   "who": "S",
+   "say": "Mit'm Bus. Uff Autos is ja keen Verlass.",
+   "style": "normal full speaking voice, clear chest voice, loud enough for a noisy workshop, never whispering, never breathy; matter of fact, friendly advice",
+   "part": "b"
+  },
+  {
+   "id": "e1",
+   "who": "S",
+   "say": "Dreitausend.",
+   "style": "normal full speaking voice, clear chest voice, loud enough for a noisy workshop, never whispering, never breathy; brisk",
+   "part": "b"
+  },
+  {
+   "id": "e2",
+   "who": "F",
+   "say": "Aber der ist neu!",
+   "style": "normal full speaking voice, clear chest voice, loud enough for a noisy workshop, never whispering, never breathy; outraged, loud",
+   "part": ""
+  },
+  {
+   "id": "e3",
+   "who": "S",
+   "say": "Denn is er neu im Arsch.",
+   "style": "normal full speaking voice, clear chest voice, loud enough for a noisy workshop, never whispering, never breathy; calm, matter of fact",
+   "part": "b"
+  }
+ ],
+ "play": {
+  "S": [
+   "S4b"
+  ],
+  "F": [
+   "Fahrer"
+  ],
+  "K": [
+   "Kundin"
+  ]
+ },
+ "models": [
+  "gemini-3.8-flash-tts",
+  "gemini-3.8-flash-lite-tts"
+ ],
+ "takes": 2
+}
