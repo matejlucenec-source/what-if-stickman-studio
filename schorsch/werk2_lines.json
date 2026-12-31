@@ -1,0 +1,140 @@
+{
+ "design": {
+  "S4b": {
+   "gender": "male",
+   "input": "A stocky Brandenburg handyman, 63, with a rough, croaky, loud everyday voice in the middle register, a broad Berlin-Brandenburg accent and a whiny, complaining sing-song; slightly deeper, worn and weathered by age and forty years of cigarettes."
+  },
+  "Fahrer": {
+   "gender": "male",
+   "input": "An ordinary friendly German office worker in his mid 40s, natural light tenor voice, plain everyday High German, slightly shy."
+  },
+  "Kundin": {
+   "gender": "female",
+   "input": "An ordinary German woman in her mid 40s, natural warm everyday voice, plain spoken High German with a trace of Berlin, a little worn out."
+  },
+  "Ben": {
+   "gender": "male",
+   "input": "A bored 18-year-old Berlin apprentice mechanic with a sleepy, dry, slightly nasal young voice and a light Berlin accent."
+  }
+ },
+ "lines": [
+  {
+   "id": "p1",
+   "who": "S",
+   "say": "So. Probefahrt war super.",
+   "style": "normal full speaking voice, clear chest voice, loud enough for a noisy workshop, never whispering, never breathy; very pleased with himself",
+   "part": "a"
+  },
+  {
+   "id": "p3",
+   "who": "S",
+   "say": "Dit war übrig.",
+   "style": "normal full speaking voice, clear chest voice, loud enough for a noisy workshop, never whispering, never breathy; dry, matter of fact",
+   "part": "a"
+  },
+  {
+   "id": "p5",
+   "who": "S",
+   "say": "Da.",
+   "style": "normal full speaking voice, clear chest voice, loud enough for a noisy workshop, never whispering, never breathy; casual, pointing",
+   "part": "a"
+  },
+  {
+   "id": "p7",
+   "who": "S",
+   "say": "Selbstfahrend. Kostet bei Tesla extra.",
+   "style": "normal full speaking voice, clear chest voice, loud enough for a noisy workshop, never whispering, never breathy; proud, explaining like an expert",
+   "part": "a"
+  },
+  {
+   "id": "p9",
+   "who": "S",
+   "say": "Nüscht. Janz normal jefahren.",
+   "style": "normal full speaking voice, clear chest voice, loud enough for a noisy workshop, never whispering, never breathy; a little offended",
+   "part": "a"
+  },
+  {
+   "id": "p11",
+   "who": "S",
+   "say": "Die kriegen den ooch nich.",
+   "style": "normal full speaking voice, clear chest voice, loud enough for a noisy workshop, never whispering, never breathy; proud and dry",
+   "part": "a"
+  },
+  {
+   "id": "p13",
+   "who": "S",
+   "say": "Bremsen mach ich morjen.",
+   "style": "normal full speaking voice, clear chest voice, loud enough for a noisy workshop, never whispering, never breathy; completely relaxed, matter of fact",
+   "part": "a"
+  },
+  {
+   "id": "p14",
+   "who": "S",
+   "say": "Na also. Hält doch.",
+   "style": "normal full speaking voice, clear chest voice, loud enough for a noisy workshop, never whispering, never breathy; satisfied, he was right all along",
+   "part": "a"
+  },
+  {
+   "id": "lied",
+   "who": "S",
+   "say": "Mein Auto hat keen Bremsen, keen Bremsen hat mein Auto!",
+   "style": "singing out loud, a real sung melody with long held notes, the tune of the German folk song 'Mein Hut, der hat drei Ecken', waltz time, happy, full chest voice, slightly out of tune, like a man singing alone in his car",
+   "part": "lied"
+  },
+  {
+   "id": "p2",
+   "who": "F",
+   "say": "Ist das mein Lenkrad?",
+   "style": "normal full speaking voice, clear chest voice, loud enough for a noisy workshop, never whispering, never breathy; puzzled, polite",
+   "part": ""
+  },
+  {
+   "id": "p4",
+   "who": "F",
+   "say": "Und wo ist mein Auto?",
+   "style": "normal full speaking voice, clear chest voice, loud enough for a noisy workshop, never whispering, never breathy; getting worried",
+   "part": ""
+  },
+  {
+   "id": "p6",
+   "who": "F",
+   "say": "Da sitzt ja keiner drin!",
+   "style": "normal full speaking voice, clear chest voice, loud enough for a noisy workshop, never whispering, never breathy; loud, horrified",
+   "part": ""
+  },
+  {
+   "id": "p8",
+   "who": "F",
+   "say": "Was haben Sie denn gemacht?",
+   "style": "normal full speaking voice, clear chest voice, loud enough for a noisy workshop, never whispering, never breathy; upset, loud",
+   "part": ""
+  },
+  {
+   "id": "p10",
+   "who": "F",
+   "say": "Da ist ja die Polizei hinter!",
+   "style": "normal full speaking voice, clear chest voice, loud enough for a noisy workshop, never whispering, never breathy; loud, panicking",
+   "part": ""
+  },
+  {
+   "id": "p12",
+   "who": "F",
+   "say": "Und wie hält der wieder an?",
+   "style": "normal full speaking voice, clear chest voice, loud enough for a noisy workshop, never whispering, never breathy; loud, desperate",
+   "part": ""
+  }
+ ],
+ "play": {
+  "S": [
+   "S4b"
+  ],
+  "F": [
+   "Fahrer"
+  ]
+ },
+ "models": [
+  "gemini-3.8-flash-tts",
+  "gemini-3.8-flash-lite-tts"
+ ],
+ "takes": 2
+}
