@@ -20,6 +20,7 @@
 - Cast: Schorsch (blue dungarees, mustard cap), Ben the apprentice (coffee, dry, sees everything), one new customer per episode.
 
 ## Episodes
-1. "Stuemper" (script waits for approval): hook = driver at the gate, middle = squeaking car, end = "Die is ooch hin."
+1. "Im Arsch" (approved 31 Dec 01:36, `werk1_lines.json`): hook = driver, "Motor? Im Arsch." in jump cuts, "Ich wollte nur fragen, wo die Post ist." - "Die Post? Ooch im Arsch."; middle = squeaking car, Stuemper, under the car; end = "Aber der ist NEU!" - "Denn is er neu im Arsch." Pauses neither long nor extremely short.
+Channel name: **Schorsch weiss Bescheid** (with sharp s: weiß).
 2. "Nicht mein Auto": he lists proudly what he changed; "Das ist nicht mein Auto." - "Da ham Se aber Glueck jehabt." (liked by the owner)
 Ideas kept: motorway phone call, left-over parts, guarantee up to the gate.

@@ -18,11 +18,11 @@ for n, d in L['design'].items():
     if not r: continue
     v = r.get('voice', r); V[n] = dict(id=v['id'], input=d['input']); json.dump(V, open(vf, 'w'), indent=1, ensure_ascii=False); print('designed', n, flush=True)
     if v.get('sample_audio', {}).get('data'): save(v['sample_audio']['data'], f'{out}/probe_{n}.mp3')
-for w, ns in L['play'].items():
-    ls = [l for l in L['lines'] if l['who'] == w]
+for w, pt, ns in [(w, p, ns) for w, ns in L['play'].items() for p in sorted({l.get('part', '') for l in L['lines'] if l['who'] == w})]:
+    ls = [l for l in L['lines'] if l['who'] == w and l.get('part', '') == pt]
     for n in ns:
         for t in range(L.get('takes', 1)):
-            f = f'{out}/{w}_{n}_{t + 1}.mp3'
+            f = f'{out}/{w}_{n}_{pt}{t + 1}.mp3'
             if os.path.exists(f) or n not in V: continue
             for m in L['models']:
                 r = post(f'models/{m}:generateContent', {'contents': [{'role': 'user', 'parts': [{'text': l['say'] + (' <long pause>' if l is not ls[-1] else ''), 'speech_metadata': {'style': l['style']}} for l in ls]}], 'generationConfig': {'responseModalities': ['AUDIO'], 'speechConfig': {'voiceConfig': {'voice': V[n]['id']}}}})

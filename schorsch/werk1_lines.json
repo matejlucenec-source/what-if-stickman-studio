@@ -1,0 +1,278 @@
+{
+ "design": {
+  "S4b": {
+   "gender": "male",
+   "input": "A stocky Brandenburg handyman, 63, with a rough, croaky, loud everyday voice in the middle register, a broad Berlin-Brandenburg accent and a whiny, complaining sing-song; slightly deeper, worn and weathered by age and forty years of cigarettes."
+  },
+  "Fahrer": {
+   "gender": "male",
+   "input": "An ordinary friendly German office worker in his mid 40s, natural light tenor voice, plain everyday High German, slightly shy."
+  },
+  "Kundin": {
+   "gender": "female",
+   "input": "An ordinary German woman in her mid 40s, natural warm everyday voice, plain spoken High German with a trace of Berlin, a little worn out."
+  },
+  "Ben": {
+   "gender": "male",
+   "input": "A bored 18-year-old Berlin apprentice mechanic with a sleepy, dry, slightly nasal young voice and a light Berlin accent."
+  }
+ },
+ "lines": [
+  {
+   "id": "h1",
+   "who": "S",
+   "say": "Hörste dit, Junge? Dit klingt nach JELD.",
+   "style": "smug, conspiratorial, savouring the last word",
+   "part": "a"
+  },
+  {
+   "id": "h2",
+   "who": "F",
+   "say": "Guten Tag, ich…",
+   "style": "friendly, interrupted in the middle",
+   "part": ""
+  },
+  {
+   "id": "h3",
+   "who": "S",
+   "say": "Motor? Im ARSCH.",
+   "style": "fast expert diagnosis, blunt, totally sure of himself",
+   "part": "a"
+  },
+  {
+   "id": "h4",
+   "who": "S",
+   "say": "Jetriebe? Im ARSCH.",
+   "style": "fast, blunt, even more sure",
+   "part": "a"
+  },
+  {
+   "id": "h5",
+   "who": "S",
+   "say": "Bremsen? Im ARSCH.",
+   "style": "fast, blunt, almost cheerful",
+   "part": "a"
+  },
+  {
+   "id": "h6",
+   "who": "S",
+   "say": "Sitze? OOCH im Arsch.",
+   "style": "fast, shaking his head, disgusted",
+   "part": "a"
+  },
+  {
+   "id": "h7",
+   "who": "F",
+   "say": "Ich wollte nur fragen, wo die Post ist.",
+   "style": "timid, polite, confused",
+   "part": ""
+  },
+  {
+   "id": "h8",
+   "who": "S",
+   "say": "Die Post? <short pause> Ooch im Arsch.",
+   "style": "thoughtful question, then dead sure and dry",
+   "part": "a"
+  },
+  {
+   "id": "m1",
+   "who": "K",
+   "say": "Er quietscht ein bisschen.",
+   "style": "friendly, harmless",
+   "part": ""
+  },
+  {
+   "id": "m2",
+   "who": "S",
+   "say": "Ach du SCHEISSE. Wer hat'n DIT jemacht?",
+   "style": "horrified, looking down on the work of others",
+   "part": "a"
+  },
+  {
+   "id": "m3",
+   "who": "K",
+   "say": "Die Werkstatt Müller.",
+   "style": "a little unsure",
+   "part": ""
+  },
+  {
+   "id": "m4",
+   "who": "S",
+   "say": "Stümper.",
+   "style": "contemptuous, spits the word out",
+   "part": "a"
+  },
+  {
+   "id": "m5",
+   "who": "S",
+   "say": "Und die Bremsen?",
+   "style": "strict, like an interrogation",
+   "part": "a"
+  },
+  {
+   "id": "m6",
+   "who": "K",
+   "say": "Mein Schwager.",
+   "style": "embarrassed",
+   "part": ""
+  },
+  {
+   "id": "m7",
+   "who": "S",
+   "say": "STÜMPER.",
+   "style": "louder, more contemptuous",
+   "part": "a"
+  },
+  {
+   "id": "m8",
+   "who": "S",
+   "say": "Und dit hier?",
+   "style": "disgusted, holding something up",
+   "part": "a"
+  },
+  {
+   "id": "m9",
+   "who": "K",
+   "say": "Das ist ab Werk.",
+   "style": "puzzled, matter of fact",
+   "part": ""
+  },
+  {
+   "id": "m10",
+   "who": "S",
+   "say": "Ooch Stümper.",
+   "style": "dry, without hesitation",
+   "part": "a"
+  },
+  {
+   "id": "m11",
+   "who": "S",
+   "say": "Merk dir dit, Junge. In janz Berlin jibt et nur EEN' richtijen Mechaniker.",
+   "style": "solemn, wise, very proud of himself",
+   "part": "b"
+  },
+  {
+   "id": "m12",
+   "who": "B",
+   "say": "Und wo arbeitet der?",
+   "style": "bone dry, bored, innocent",
+   "part": ""
+  },
+  {
+   "id": "r1",
+   "who": "S",
+   "say": "So. Fertig.",
+   "style": "satisfied, a job well done",
+   "part": "b"
+  },
+  {
+   "id": "r2",
+   "who": "K",
+   "say": "Ist er repariert?",
+   "style": "hopeful",
+   "part": ""
+  },
+  {
+   "id": "r3",
+   "who": "S",
+   "say": "Nee. Jetzt hab ich'n KOMPLETT kaputt jemacht.",
+   "style": "beaming with pride, cheerful",
+   "part": "b"
+  },
+  {
+   "id": "r4",
+   "who": "K",
+   "say": "Er hat doch nur gequietscht!",
+   "style": "desperate, outraged",
+   "part": ""
+  },
+  {
+   "id": "r5",
+   "who": "S",
+   "say": "Und? Quietscht er noch?",
+   "style": "superior, patient, like a teacher",
+   "part": "b"
+  },
+  {
+   "id": "r6",
+   "who": "K",
+   "say": "Nein.",
+   "style": "small, reluctant",
+   "part": ""
+  },
+  {
+   "id": "r7",
+   "who": "S",
+   "say": "Na also.",
+   "style": "triumphant, dry",
+   "part": "b"
+  },
+  {
+   "id": "r8",
+   "who": "K",
+   "say": "Und was kostet das?",
+   "style": "weary, fearing the answer",
+   "part": ""
+  },
+  {
+   "id": "r9",
+   "who": "S",
+   "say": "Reparieren hundert. Kaputt machen ZWEEhundert. Is ja ooch mehr Arbeit.",
+   "style": "businesslike, explains the obvious",
+   "part": "b"
+  },
+  {
+   "id": "r10",
+   "who": "K",
+   "say": "Und wie komm ich jetzt nach Hause?",
+   "style": "close to tears",
+   "part": ""
+  },
+  {
+   "id": "r11",
+   "who": "S",
+   "say": "Mit'm Bus. Uff Autos is ja keen Verlass.",
+   "style": "fatherly advice, completely serious",
+   "part": "b"
+  },
+  {
+   "id": "e1",
+   "who": "S",
+   "say": "Dreitausend.",
+   "style": "quick, businesslike",
+   "part": "b"
+  },
+  {
+   "id": "e2",
+   "who": "F",
+   "say": "Aber der ist NEU!",
+   "style": "outraged, voice cracks",
+   "part": ""
+  },
+  {
+   "id": "e3",
+   "who": "S",
+   "say": "Denn is er NEU im Arsch.",
+   "style": "instantly, calm, dry, final",
+   "part": "b"
+  }
+ ],
+ "play": {
+  "S": [
+   "S4b"
+  ],
+  "K": [
+   "Kundin"
+  ],
+  "F": [
+   "Fahrer"
+  ],
+  "B": [
+   "Ben"
+  ]
+ },
+ "models": [
+  "gemini-3.8-flash-tts",
+  "gemini-3.8-flash-lite-tts"
+ ]
+}
