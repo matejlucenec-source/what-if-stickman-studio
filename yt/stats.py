@@ -36,6 +36,7 @@ for ch, name in json.load(open('yt/channels.json')).items():
             for v in get('videos?part=snippet,statistics,contentDetails,status&id=' + ','.join(ids[k:k + 50]), at)['items']:
                 if v['status']['privacyStatus'] != 'public': continue
                 m = re.match(r'P(?:(\d+)D)?T?(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?', v['contentDetails']['duration']); d, h, mi, s = (int(x or 0) for x in m.groups())
-                st = v['statistics']; print('V', v['snippet']['publishedAt'][:10], h * 3600 + mi * 60 + s, st.get('viewCount'), st.get('likeCount'), st.get('commentCount'), v['snippet']['title'][:95], sep='\t')
+                st = v['statistics']; flags = ','.join(x for x, on in (('KIDS', v['status'].get('madeForKids')), ('AGE', v['contentDetails'].get('contentRating', {}).get('ytRating')), ('REGION', v['contentDetails'].get('regionRestriction')), ('NOEMBED', not v['status'].get('embeddable', True)), ('LICENSED', v['contentDetails'].get('licensedContent'))) if on) or '-'
+                print('V', v['snippet']['publishedAt'][:16], h * 3600 + mi * 60 + s, st.get('viewCount'), st.get('likeCount'), st.get('commentCount'), flags, v['snippet']['title'][:95], sep='\t')
     except urllib.error.HTTPError as e: print('##', name, 'ERR', e.code, e.read().decode()[:200])
     except Exception as e: print('##', name, 'ERR', type(e).__name__)
