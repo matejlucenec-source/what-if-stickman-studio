@@ -1,0 +1,97 @@
+{
+ "voices": {
+  "S": [
+   "S4b"
+  ],
+  "F": [
+   "Fahrer"
+  ]
+ },
+ "lines": [
+  {
+   "id": "p1",
+   "who": "S",
+   "say": "So. Probefahrt war super."
+  },
+  {
+   "id": "p2",
+   "who": "F",
+   "say": "Ist das mein Lenkrad?"
+  },
+  {
+   "id": "p3",
+   "who": "S",
+   "say": "Dit war übrig."
+  },
+  {
+   "id": "p4",
+   "who": "F",
+   "say": "Und wo ist mein Auto?"
+  },
+  {
+   "id": "p5",
+   "who": "S",
+   "say": "Da."
+  },
+  {
+   "id": "p6",
+   "who": "F",
+   "say": "Da sitzt ja keiner drin!"
+  },
+  {
+   "id": "p7",
+   "who": "S",
+   "say": "Selbstfahrend. Kostet bei Tesla extra."
+  },
+  {
+   "id": "p8",
+   "who": "F",
+   "say": "Was haben Sie denn gemacht?"
+  },
+  {
+   "id": "p9",
+   "who": "S",
+   "say": "Nüscht. Janz normal jefahren."
+  },
+  {
+   "id": "l1",
+   "who": "S",
+   "say": "Ohne Führerschein!"
+  },
+  {
+   "id": "l2",
+   "who": "S",
+   "say": "Ohne Führerschein!"
+  },
+  {
+   "id": "l3",
+   "who": "S",
+   "say": "So schön kann Autofahren sein!"
+  },
+  {
+   "id": "p10",
+   "who": "F",
+   "say": "Da ist ja die Polizei hinter!"
+  },
+  {
+   "id": "p11",
+   "who": "S",
+   "say": "Die kriegen den ooch nich."
+  },
+  {
+   "id": "p12",
+   "who": "F",
+   "say": "Und wie hält der wieder an?"
+  },
+  {
+   "id": "p13",
+   "who": "S",
+   "say": "Bremsen mach ich morjen."
+  },
+  {
+   "id": "p14",
+   "who": "S",
+   "say": "Na also. Hält doch."
+  }
+ ]
+}
