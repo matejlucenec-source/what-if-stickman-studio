@@ -1,0 +1,25 @@
+# Schorsch: the workshop (valid from 31 December 2026, wins over everything older in README.md)
+
+## The owner's requirements
+- One figure that is always the same and can become popular: Schorsch, car mechanic, own small garage in a Berlin back yard.
+- He is a complete know-it-all (Besserwisser): thinks he knows everything and is the best. In truth he is clumsy and wrong. All other mechanics are "Stuemper". He never apologises and is always proud of himself.
+- Pattern: a customer comes with something small. He "repairs" it. "So. Dit waer's." - "Ist er repariert?" - "Nee. Jetzt isser richtig kaputt."
+- Humour for adults: people talk dead serious, no props for children (no rubber duck, no taped mirror cabinet, no slapstick piles). Tape is only a detail in the background now.
+- The strongest scene is the hook in the first seconds; it is broken off and gets its punch line at the end.
+- Script first, the owner approves it, only then voices and picture. He judges the voice from a short sample before a whole video is made.
+- No music, no silly sounds, no "Ick" ("ich" stays), Berlin dialect g -> j. Never a robotic voice. Never use the words "jut/juten" for "gut" next to a noun: the voice says it like "Jud-".
+- Every customer opens with a sentence everybody knows. End on the last line, then black.
+
+## Voices
+- Schorsch = designed voice **S4b** in `voices.json` (chosen by the owner 31 Dec 01:15, "B"). Ben = Puck or a designed one. Customers: designed voices, one each.
+- Models gemini-3.8-flash-tts (10 requests a day), then gemini-3.8-flash-lite-tts; `design.py`, one direction per line.
+
+## The set (never changes)
+- Back yard, open gate to the street on the left, brick garage with roll door, lift, work bench. Sign over the door: "KFZ-MEISTERBETRIEB SCHORSCH", below smaller "Der Beste in Berlin", and in tiny letters "(laut Schorsch)".
+- Wall inside: twelve frames "Mitarbeiter des Monats", in every one of them Schorsch. Price board: "Reparatur 80 Euro/h, wenn Sie zuschauen 100, wenn Sie mithelfen 150". Calendar that stopped in 2019. Three customer cars that never left, weeds growing round the wheels.
+- Cast: Schorsch (blue dungarees, mustard cap), Ben the apprentice (coffee, dry, sees everything), one new customer per episode.
+
+## Episodes
+1. "Stuemper" (script waits for approval): hook = driver at the gate, middle = squeaking car, end = "Die is ooch hin."
+2. "Nicht mein Auto": he lists proudly what he changed; "Das ist nicht mein Auto." - "Da ham Se aber Glueck jehabt." (liked by the owner)
+Ideas kept: motorway phone call, left-over parts, guarantee up to the gate.
