@@ -3,7 +3,7 @@
 import json, os, subprocess, sys, numpy as np
 H = os.path.dirname(os.path.abspath(__file__)); vd = sys.argv[1] if len(sys.argv) > 1 else None; FPS = 30
 L = {l['id']: l for l in json.load(open(H + '/werk3_story.json'))['lines']}
-CAP = {'n1': 'Der *zieht* nicht richtig.', 'n2': 'Und da leuchtet so eine *Lampe.*', 'r1': 'Wer hat Ihnen denn|dit *Fahren* beijebracht?', 'n3': 'Mein *Mann.*|Der ist *Fahrlehrer.*', 's2': '*Stümper.*', 's3': 'Da muss die *Autodiagnose* ran.|Dit is *Hightech.*', 'k3': 'Sie *googeln,* wo der Motor ist?!', 's4': 'Dit is een *Spezialmodell.*|Janz selten.', 'k4': 'Das ist das Auto|von meiner *Oma.*', 'r2': 'So.|Erst ma *eene roochen.*', 'r3': "Merk dir dit, Junge.|So'n Computer kennt nur|*Null und Eins.*|Und een Auto hat *vier Räder.*", 't1': '*Fünf.*|Mit Ersatzrad.', 'r4': 'Na siehste.|Noch *schlimmer.*', 's5': '*Hightech.*', 's8': '*Virus.*', 'k5': 'Die Lampe ist *aus!*', 's9': 'Na *bitte.*', 'k6': 'Mein *Auto!*', 's10': 'Von *Auto* war keene Rede.|Nur von der *Lampe.*'}
+CAP = {'n1': 'Der *zieht* nicht richtig.', 'n2': 'Und da leuchtet so eine *Lampe.*', 'r1': 'Wer hat Ihnen denn|dit *Fahren* beijebracht?', 'n3': 'Mein *Mann.*|Der ist *Fahrlehrer.*', 's2': '*Stümper!*', 's3': 'Da muss die *Autodiagnose* ran.|Dit is *Hightech.*', 'k3': 'Sie *googeln,* wo der Motor ist?!', 's4': 'Dit is een *Spezialmodell.*|Janz selten.', 'k4': 'Das ist das Auto|von meiner *Oma.*', 'r2': 'So.|Erst ma *eene roochen.*', 'r3': "Merk dir dit, Junge.|So'n Computer kennt nur|*Null und Eins.*|Und een Auto hat *vier Räder.*", 't1': '*Fünf.*|Mit Ersatzrad.', 'r4': 'Na siehste.|Noch *schlimmer.*', 's5': 'Siehste?|*Hightech!*', 's8': '*Virus!*', 'k5': 'Die Lampe ist *aus!*', 's9': 'Na *bitte.*', 'k6': 'Mein *Auto!*', 's10': 'Von *Auto* war keene Rede.|Nur von der *Lampe.*'}
 rep = {r['id']: r for r in json.load(open(vd + '/report.json'))} if vd else {}
 dur = lambda i: rep[i]['dur'] if i in rep else .35 + .062 * len(L[i]['say'])
 t = 0; shots, lines = [], []
@@ -24,7 +24,7 @@ for l in lines:
     else: e = np.abs(np.sin(np.arange(int((l['t1'] - l['t0']) * FPS)) * .9))
     a = int(l['t0'] * FPS); m = min(len(e), len(env['S']) - a); env[l['who']][a:a + m] = np.maximum(env[l['who']][a:a + m], e[:m]); c = CAP[l['id']].split('|'); D = l['t1'] - l['t0']; nw = [len(q.split()) for q in c]; W = r['words'] if r else []; cuts = [0]; done = 0
     for q in nw[:-1]: done += q; cuts.append(W[done][0] if len(W) == sum(nw) else D * sum(len(z) for z in c[:len(cuts)]) / sum(len(z) for z in c))
-    G = {'r1': [.7], 'n3': [1.2], 's3': [2.4], 's4': [1.7], 'k4': [.78], 'r2': [.85], 'r3': [1.4, 2.5, 3.85], 't1': [.85], 'r4': [1.2], 's10': [2.0]}.get(l['id']); cuts = [0] + G if G else cuts
+    G = {'r1': [1.35], 'n3': [.96], 's3': [2.34], 's4': [1.85], 'k4': [1.26], 'r2': [1.33], 'r3': [1.4, 2.66, 3.75], 't1': [1.08], 'r4': [.94], 's5': [.9], 's10': [1.52]}.get(l['id']); cuts = [0] + G if G else cuts
     # two parts share one picture when both fit
     for i, q in enumerate(c): caps.append(dict(s=q, who=l['who'], t0=round(l['t0'] + cuts[i], 3), t1=round(l['t0'] + (cuts[i + 1] if i + 1 < len(c) else D + .2), 3)))
 caps.sort(key=lambda c: c['t0'])

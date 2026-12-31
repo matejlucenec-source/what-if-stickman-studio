@@ -52,7 +52,7 @@ put(fx, wet(squeal(2.25), YARD, .35), T0('dein1'), .2); engine(T0('dein1'), T1('
 play('creak', T0('dhigh') + .5, .3, 1.3); [put(fx, thump(.12, 210, 110), T0('dhigh') + .05, .3)]
 r_k = np.random.default_rng(4); [click(T0('dsuche') + .1 + i * .11 + r_k.random() * .05, .16) for i in range(12)]
 q = T0('dscan'); [beep(660 + 60 * i, .06, .014, q + i * .19) for i in range(4)]; beep(330, .35, .02, q + .77); beep(1047, .1, .02, T0('dvorne') + .02); beep(1397, .25, .02, T0('dvorne') + .14)
-q = T0('drauch1') + s['drauch1']['lr2'] + 2.25; [click(q + i * .09, .5) for i in (0, 2)]; put(fx, f(N(.5), 900, 5000) * np.exp(-t_(.5) * 6) * np.minimum(1, t_(.5) * 30), q + .2, .05)          # lighter, first draw
+q = T0('drauch1') + s['drauch1']['lr2'] + 3.35; [click(q + i * .09, .5) for i in (0, 2)]; put(fx, f(N(.5), 900, 5000) * np.exp(-t_(.5) * 6) * np.minimum(1, t_(.5) * 30), q + .2, .05)          # lighter, first draw
 [beep(740, .16, .03, T0('dfehler') + i / 3) for i in range(4)]; [beep(740, .16, .008, T0('dvirus') + i / 3 + .1) for i in range(4)]; put(fx, thump(.35, 120, 50), T0('dkein'), .7); beep(220, .5, .035, T0('dkein')); put(fx, thump(.35, 120, 50), T0('dkein') + .75, .8); [beep(988, .1, .035, T0('dkein') + .75 + i * .16) for i in range(6)]
 q = T0('dbremse'); play('creak', q + .3, .6, 1.1); [click(q + .4 + i * .06, .5) for i in range(8)]; play('metal1', q + .95, .8, 1.2); put(fx, thump(.2, 160, 70), q + .95, .6); play('clang2', q + 1.0, .3, 1.5)
 q = T0('dbitte'); d = T1('dbitte') - q - .6; t = t_(d); put(fx, f(N(d)[:len(t)], 60, 520) * (t / d) ** 1.2 * (1 + .4 * np.sin(2 * np.pi * (2 + 5 * t / d) * t)), q + .6, .16)      # tyres rolling on stone, nobody starts the engine
