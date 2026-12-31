@@ -44,3 +44,25 @@ Rank them together with the table above before production; never two near-identi
 20. How Tunnels Are Built Under Rivers · 21. How ATMs Actually Work · 22. How a Modern Warehouse Operates · 23. How Airports Refuel Aircraft ·
 24. How Traffic Lights Control Cities · 25. How Undersea Cables Are Repaired · 26. How Refrigerators Keep Food Cold · 27. How Dams Control Water ·
 28. How Public Transport Tracks Vehicles · 29. How Recycling Plants Sort Waste · 30. How Packages Travel Across the World
+
+
+## BAU: wie gebaut wird (Besitzer 31. 12. 2026: „3D Versteht = 3D-Videos, wie gebaut wird“). Recherche 31. 12. 2026
+Belege (Aufrufe von Posts anderer Kanäle, Selbstangaben von makeviral.ai, 2. 11. 2026, nicht auf YouTube nachgeprüft): You Built It, Loch im Garten wird Pool:
+13,2 Mio. TikTok, 8,1 Mio. YouTube; The Vessel (Hudson Yards) gebaut: 16,4 Mio.; Brückenpfeiler unter Wasser: 5,5 Mio.; Loch im Garten wird Bunker: 2,7 Mio.;
+Garten wird Zoo: 1 Mio.; Stützmauer: 910 Tsd.; Garten angelegt: 742 Tsd. Gemeinsames Muster: Ausgangszustand (leerer Garten, Loch) -> Problem -> Lösung -> Bauteil,
+Schicht für Schicht im 3D-Schnitt, jede 2–3 s ein neuer Schritt, am Ende das fertige Ding in Benutzung. Deutsche Nachfrage nicht gemessen.
+| # | DE Titel | Warum |
+|---|---|---|
+| 1 ★ | Aus diesem Loch im Garten wird ein Pool | stärkstes belegtes Thema (13,2 Mio. / 8,1 Mio.) |
+| 2 ★ | Unter deinem Garten: ein Bunker | 2,7 Mio. |
+| 3 ★ | Wie ein Brückenpfeiler mitten im Fluss entsteht | 5,5 Mio. |
+| 4 ★ | Wie ein Brunnen im Garten gebohrt wird | Referenz des Besitzers (PL Brunnen, 3D-Schnitt Boden + Haus) |
+| 5 | Warum dein Keller nicht vollläuft (Abdichtung, Drainage) | Alltag + Schnitt |
+| 6 | Was unter deinem Haus steckt: das Fundament | Fortsetzung von house_steps |
+| 7 | Wie eine Straße wirklich aufgebaut ist (alle Schichten) | Schnitt, Alltag |
+| 8 | Wie ein Tunnel unter einem Fluss gebaut wird | Riesenmaschine, große Zahl |
+| 9 | Wie ein Gartenteich mit Folie entsteht | Garten, einfach, schön |
+| 10 | Wie eine Stützmauer den Hang hält | 910 Tsd. |
+| 11 | Wie ein Fertighaus an einem Tag steht | große Zahl, Zeitraffer |
+| 12 | Wie eine Wärmepumpe im Garten Wärme aus der Erde holt | DE-Trend, Schnitt |
+Nie Kanäle, Titel oder Bilder kopieren; Thema geteilt, Geschichte und 3D unsere.
