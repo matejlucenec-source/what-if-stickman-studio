@@ -13,3 +13,4 @@
 2026-12-30 hp_school collage-short
 2026-12-30 banik_veza shadow-short
 2026-12-31 magpie_mafia nature-long
+2026-12-31 magpie_mafia_s1 nature-short
