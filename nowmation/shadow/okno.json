@@ -1,0 +1,2558 @@
+{
+ "slug": "okno",
+ "kind": "long",
+ "only": "sk",
+ "date": "2027-01-04",
+ "mood": "tension",
+ "scenes": [
+  {
+   "say": "Vyhodia ťa z okna Pražského hradu. A ty vstaneš.",
+   "set": "hradokno",
+   "cam": [
+    0.5,
+    0.5,
+    1.0,
+    1.2
+   ],
+   "puppets": [
+    {
+     "kind": "muz",
+     "x": 0.45,
+     "s": 0.22,
+     "face": 1,
+     "yfrom": 0.1,
+     "y": 0.78,
+     "spin": 6.283,
+     "dur": 1.6,
+     "at": "@okna",
+     "arm": [
+      2.6,
+      0.3
+     ]
+    }
+   ],
+   "hold": 0.14,
+   "red": {
+    "kind": "okno",
+    "x": 0.545,
+    "y": 0.2,
+    "at": 0
+   },
+   "sfx": [
+    [
+     "knock",
+     "@vstaneš"
+    ]
+   ]
+  },
+  {
+   "say": "Od okna k zemi je asi sedemnásť metrov. Nikto nečaká, že to prežiješ.",
+   "set": "hradokno",
+   "cam": [
+    0.55,
+    0.3,
+    1.3,
+    1.0
+   ],
+   "puppets": [
+    {
+     "kind": "muz",
+     "x": 0.45,
+     "s": 0.22,
+     "face": 1,
+     "y": 0.78
+    }
+   ],
+   "hold": 0.14,
+   "red": {
+    "kind": "okno",
+    "x": 0.545,
+    "y": 0.2,
+    "at": "@okna"
+   },
+   "big": [
+    {
+     "t": "17 m",
+     "at": "@sedemnásť",
+     "x": 0.25,
+     "y": 0.2
+    }
+   ]
+  },
+  {
+   "say": "Pritom teba dnes nikto vyhodiť nechcel.",
+   "set": "kancel",
+   "cam": [
+    0.5,
+    0.5,
+    1.0,
+    1.2
+   ],
+   "puppets": [
+    {
+     "kind": "muz",
+     "x": 0.5,
+     "s": 0.42,
+     "face": -1,
+     "hold": "quill",
+     "arm": [
+      1.0,
+      0.6
+     ],
+     "arm2": [
+      1.8,
+      0.4
+     ],
+     "arm_at": "@nechcel"
+    }
+   ],
+   "hold": 0.14,
+   "red": {
+    "kind": "pero",
+    "x": 0.22,
+    "y": 0.4,
+    "at": "@teba"
+   }
+  },
+  {
+   "say": "Chceli iného muža. A ten dnes ráno do kancelárie neprišiel.",
+   "set": "kancel",
+   "cam": [
+    0.6,
+    0.5,
+    1.1,
+    1.35
+   ],
+   "puppets": [
+    {
+     "kind": "muz",
+     "x": 0.4,
+     "s": 0.42,
+     "face": -1,
+     "hold": "quill",
+     "arm": [
+      0.3,
+      0.4
+     ]
+    },
+    {
+     "kind": "muz",
+     "x": 0.7,
+     "s": 0.42,
+     "face": -1,
+     "dur": 1.2,
+     "at": "@iného",
+     "from": 0.85
+    }
+   ],
+   "hold": 0.14,
+   "red": {
+    "kind": "candle",
+    "x": 0.82,
+    "y": 0.5,
+    "at": "@neprišiel"
+   },
+   "big": [
+    {
+     "t": "?",
+     "at": "@neprišiel",
+     "x": 0.5,
+     "y": 0.18
+    }
+   ],
+   "sfx": [
+    [
+     "knock",
+     "@neprišiel"
+    ]
+   ]
+  },
+  {
+   "say": "Z toho okna sa začne vzbura. Prerastie do vojny, ktorá potrvá tridsať rokov.",
+   "set": "hradokno",
+   "cam": [
+    0.55,
+    0.25,
+    1.0,
+    1.4
+   ],
+   "puppets": [],
+   "hold": 0.14,
+   "red": {
+    "kind": "okno",
+    "x": 0.545,
+    "y": 0.2,
+    "at": "@okna"
+   },
+   "big": [
+    {
+     "t": "30 ROKOV",
+     "at": "@tridsať",
+     "x": 0.25,
+     "y": 0.2
+    }
+   ]
+  },
+  {
+   "say": "Toto je celý ten deň, od rána do večera, hodinu po hodine.",
+   "set": "kancel",
+   "cam": [
+    0.5,
+    0.5,
+    1.2,
+    1.0
+   ],
+   "puppets": [
+    {
+     "kind": "muz",
+     "x": 0.5,
+     "s": 0.42,
+     "face": -1,
+     "hold": "quill",
+     "arm": [
+      1.0,
+      0.6
+     ],
+     "arm2": [
+      1.7,
+      0.3
+     ],
+     "arm_at": "@hodinu"
+    }
+   ],
+   "hold": 0.14,
+   "red": {
+    "kind": "candle",
+    "x": 0.2,
+    "y": 0.5,
+    "at": "@deň"
+   }
+  },
+  {
+   "say": "Praha, dvadsiateho tretieho mája tisíc šesťsto osemnásť. Je ráno.",
+   "set": "town",
+   "cam": [
+    0.5,
+    0.5,
+    1.0,
+    1.15
+   ],
+   "puppets": [
+    {
+     "kind": "muz",
+     "x": 0.3,
+     "s": 0.3,
+     "face": 1,
+     "dur": 2.5,
+     "from": 0.1
+    }
+   ],
+   "hold": 0.14,
+   "big": [
+    {
+     "t": "1618",
+     "at": "@tisíc",
+     "x": 0.5,
+     "y": 0.2
+    }
+   ]
+  },
+  {
+   "say": "Voláš sa Filip Fabricius a pochádzaš z Moravy. Si tajomník v kancelárii na Pražskom hrade.",
+   "set": "kancel",
+   "cam": [
+    0.5,
+    0.5,
+    1.1,
+    1.3
+   ],
+   "puppets": [
+    {
+     "kind": "muz",
+     "x": 0.4,
+     "s": 0.42,
+     "face": -1,
+     "hold": "quill",
+     "arm": [
+      1.0,
+      0.6
+     ],
+     "arm2": [
+      1.7,
+      0.3
+     ],
+     "arm_at": "@tajomník"
+    }
+   ],
+   "hold": 0.14,
+   "red": {
+    "kind": "pero",
+    "x": 0.2,
+    "y": 0.42,
+    "at": "@tajomník"
+   }
+  },
+  {
+   "say": "Píšeš listy pre mužov, ktorí za cisára vládnu Čechám.",
+   "set": "kancel",
+   "cam": [
+    0.5,
+    0.5,
+    1.0,
+    1.15
+   ],
+   "puppets": [
+    {
+     "kind": "muz",
+     "x": 0.3,
+     "s": 0.42,
+     "face": -1,
+     "hold": "quill",
+     "arm": [
+      1.0,
+      0.6
+     ],
+     "arm2": [
+      1.6,
+      0.5
+     ],
+     "arm_at": "@listy"
+    },
+    {
+     "kind": "richtar",
+     "x": 0.62,
+     "s": 0.44,
+     "face": -1
+    },
+    {
+     "kind": "richtar",
+     "x": 0.8,
+     "s": 0.44,
+     "face": -1
+    }
+   ],
+   "hold": 0.14,
+   "red": {
+    "kind": "letter",
+    "x": 0.46,
+    "y": 0.42,
+    "at": "@listy"
+   }
+  },
+  {
+   "say": "V kancelárii je ešte jeden tajomník, Pavel Michna. Zapamätaj si to meno.",
+   "set": "kancel",
+   "cam": [
+    0.5,
+    0.5,
+    1.05,
+    1.3
+   ],
+   "puppets": [
+    {
+     "kind": "muz",
+     "x": 0.3,
+     "s": 0.42,
+     "face": -1,
+     "hold": "quill",
+     "arm": [
+      1.0,
+      0.6
+     ]
+    },
+    {
+     "kind": "muz",
+     "x": 0.62,
+     "s": 0.42,
+     "face": -1,
+     "arm2": [
+      1.5,
+      0.3
+     ],
+     "arm_at": "@Michna"
+    }
+   ],
+   "hold": 0.14,
+   "big": [
+    {
+     "t": "MICHNA",
+     "at": "@Michna",
+     "x": 0.5,
+     "y": 0.18
+    }
+   ]
+  },
+  {
+   "say": "Večer predtým sa protestantskí páni potajme dohodli, čo urobia.",
+   "set": "townnight",
+   "cam": [
+    0.5,
+    0.5,
+    1.0,
+    1.2
+   ],
+   "puppets": [
+    {
+     "kind": "pan",
+     "x": 0.36,
+     "s": 0.38,
+     "face": 1
+    },
+    {
+     "kind": "pan",
+     "x": 0.5,
+     "s": 0.4,
+     "face": -1,
+     "arm2": [
+      1.6,
+      0.3
+     ],
+     "arm_at": "@dohodli"
+    },
+    {
+     "kind": "pan",
+     "x": 0.64,
+     "s": 0.38,
+     "face": -1
+    }
+   ],
+   "hold": 0.14,
+   "red": {
+    "kind": "candle",
+    "x": 0.5,
+    "y": 0.5,
+    "at": "@potajme"
+   }
+  },
+  {
+   "say": "O pol deviatej prídu do kancelárie štyria miestodržitelia. Dvaja z nich, Slavata a Martinic, majú veľa nepriateľov.",
+   "set": "kancel",
+   "cam": [
+    0.6,
+    0.5,
+    1.0,
+    1.2
+   ],
+   "puppets": [
+    {
+     "kind": "richtar",
+     "x": 0.55,
+     "s": 0.44,
+     "face": -1,
+     "dur": 2,
+     "from": 1.1
+    },
+    {
+     "kind": "richtar",
+     "x": 0.72,
+     "s": 0.44,
+     "face": -1,
+     "dur": 2.2,
+     "from": 1.2
+    },
+    {
+     "kind": "richtar",
+     "x": 0.87,
+     "s": 0.42,
+     "face": -1,
+     "dur": 2.4,
+     "from": 1.3
+    },
+    {
+     "kind": "muz",
+     "x": 0.22,
+     "s": 0.42,
+     "face": 1,
+     "hold": "quill",
+     "arm": [
+      1.0,
+      0.6
+     ]
+    }
+   ],
+   "hold": 0.14,
+   "big": [
+    {
+     "t": "8:30",
+     "at": "@deviatej",
+     "x": 0.5,
+     "y": 0.18
+    }
+   ]
+  },
+  {
+   "say": "Páni ich obviňujú, že protestantom berú slobodu viery.",
+   "set": "kancel",
+   "cam": [
+    0.6,
+    0.5,
+    1.15,
+    1.3
+   ],
+   "puppets": [
+    {
+     "kind": "richtar",
+     "x": 0.62,
+     "s": 0.44,
+     "face": -1,
+     "arm2": [
+      0.8,
+      0.9
+     ],
+     "arm_at": "@obviňujú"
+    },
+    {
+     "kind": "richtar",
+     "x": 0.8,
+     "s": 0.44,
+     "face": -1
+    }
+   ],
+   "hold": 0.14,
+   "red": {
+    "kind": "book",
+    "x": 0.3,
+    "y": 0.42,
+    "at": "@viery"
+   }
+  },
+  {
+   "say": "O deviatej sa rozletia dvere. Dnu sa natlačí dav šľachticov.",
+   "set": "kancel",
+   "cam": [
+    0.5,
+    0.5,
+    1.0,
+    1.15
+   ],
+   "puppets": [
+    {
+     "kind": "pan",
+     "x": 0.26,
+     "s": 0.46,
+     "face": 1,
+     "dur": 1.2,
+     "at": "@dvere",
+     "from": -0.1
+    },
+    {
+     "kind": "pan",
+     "x": 0.14,
+     "s": 0.42,
+     "face": 1,
+     "dur": 1.4,
+     "at": "@natlačí",
+     "from": -0.2
+    },
+    {
+     "kind": "pan",
+     "x": 0.36,
+     "s": 0.4,
+     "face": 1,
+     "dur": 1.6,
+     "at": "@dav",
+     "from": -0.15
+    },
+    {
+     "kind": "richtar",
+     "x": 0.7,
+     "s": 0.44,
+     "face": -1
+    },
+    {
+     "kind": "richtar",
+     "x": 0.84,
+     "s": 0.44,
+     "face": -1
+    }
+   ],
+   "hold": 0.14,
+   "big": [
+    {
+     "t": "9:00",
+     "at": "@deviatej",
+     "x": 0.5,
+     "y": 0.18
+    }
+   ],
+   "sfx": [
+    [
+     "knock",
+     "@dvere"
+    ]
+   ]
+  },
+  {
+   "say": "Na čele ide gróf Thurn. Niektorí majú zbrane schované pod plášťom.",
+   "set": "kancel",
+   "cam": [
+    0.3,
+    0.5,
+    1.1,
+    1.35
+   ],
+   "puppets": [
+    {
+     "kind": "pan",
+     "x": 0.3,
+     "s": 0.46,
+     "face": 1,
+     "arm2": [
+      1.7,
+      0.3
+     ],
+     "arm_at": "@Thurn"
+    },
+    {
+     "kind": "pan",
+     "x": 0.16,
+     "s": 0.42,
+     "face": 1,
+     "lean": 0.05
+    }
+   ],
+   "hold": 0.14
+  },
+  {
+   "say": "A Michna? Ten dnes nie je. Ty áno.",
+   "set": "kancel",
+   "cam": [
+    0.8,
+    0.5,
+    1.1,
+    1.45
+   ],
+   "puppets": [
+    {
+     "kind": "muz",
+     "x": 0.82,
+     "s": 0.42,
+     "face": -1,
+     "hold": "quill",
+     "arm": [
+      0.3,
+      0.4
+     ]
+    }
+   ],
+   "hold": 0.14,
+   "red": {
+    "kind": "heart",
+    "x": 0.82,
+    "y": 0.28,
+    "at": "@áno"
+   },
+   "sfx": [
+    [
+     "knock",
+     "@áno"
+    ]
+   ]
+  },
+  {
+   "say": "Jeden z pánov prečíta list. Chcú odpoveď hneď, nie zajtra.",
+   "set": "kancel",
+   "cam": [
+    0.4,
+    0.5,
+    1.05,
+    1.3
+   ],
+   "puppets": [
+    {
+     "kind": "pan",
+     "x": 0.3,
+     "s": 0.42,
+     "face": 1,
+     "arm": [
+      1.5,
+      0.5
+     ],
+     "arm2": [
+      1.7,
+      0.3
+     ],
+     "arm_at": "@prečíta"
+    },
+    {
+     "kind": "richtar",
+     "x": 0.66,
+     "s": 0.44,
+     "face": -1
+    },
+    {
+     "kind": "richtar",
+     "x": 0.8,
+     "s": 0.44,
+     "face": -1
+    }
+   ],
+   "hold": 0.14,
+   "red": {
+    "kind": "letter",
+    "x": 0.45,
+    "y": 0.4,
+    "at": "@list"
+   }
+  },
+  {
+   "say": "Potom dvoch zo štyroch miestodržiteľov vyvedú von.",
+   "set": "kancel",
+   "cam": [
+    0.6,
+    0.5,
+    1.0,
+    1.15
+   ],
+   "puppets": [
+    {
+     "kind": "richtar",
+     "x": 1.15,
+     "s": 0.42,
+     "face": -1,
+     "dur": 2.4,
+     "at": "@vyvedú",
+     "from": 0.7
+    },
+    {
+     "kind": "richtar",
+     "x": 1.25,
+     "s": 0.42,
+     "face": -1,
+     "dur": 2.6,
+     "at": "@vyvedú",
+     "from": 0.82
+    },
+    {
+     "kind": "pan",
+     "x": 0.3,
+     "s": 0.42,
+     "face": 1
+    }
+   ],
+   "hold": 0.14
+  },
+  {
+   "say": "Martinic chytí jedného z nich za rukáv. Prosí ho, aby neodchádzal.",
+   "set": "kancel",
+   "cam": [
+    0.7,
+    0.5,
+    1.1,
+    1.35
+   ],
+   "puppets": [
+    {
+     "kind": "richtar",
+     "x": 0.62,
+     "s": 0.44,
+     "face": 1,
+     "arm2": [
+      1.8,
+      0.2
+     ],
+     "arm_at": "@chytí"
+    },
+    {
+     "kind": "richtar",
+     "x": 0.82,
+     "s": 0.42,
+     "face": -1,
+     "dur": 1.5,
+     "from": 0.74
+    }
+   ],
+   "hold": 0.14
+  },
+  {
+   "say": "Nepomôže to. V miestnosti ostanú len dvaja. A ty.",
+   "set": "kancel",
+   "cam": [
+    0.55,
+    0.5,
+    1.0,
+    1.2
+   ],
+   "puppets": [
+    {
+     "kind": "richtar",
+     "x": 0.62,
+     "s": 0.44,
+     "face": -1
+    },
+    {
+     "kind": "richtar",
+     "x": 0.76,
+     "s": 0.44,
+     "face": -1
+    },
+    {
+     "kind": "muz",
+     "x": 0.88,
+     "s": 0.42,
+     "face": -1,
+     "hold": "quill",
+     "arm": [
+      1.0,
+      0.6
+     ]
+    }
+   ],
+   "hold": 0.14,
+   "big": [
+    {
+     "t": "A TY",
+     "at": "@ty",
+     "x": 0.5,
+     "y": 0.18
+    }
+   ],
+   "sfx": [
+    [
+     "knock",
+     "@ty"
+    ]
+   ]
+  },
+  {
+   "say": "Jeden z pánov ich vyhlási za nepriateľov krajiny.",
+   "set": "kancel",
+   "cam": [
+    0.45,
+    0.5,
+    1.05,
+    1.3
+   ],
+   "puppets": [
+    {
+     "kind": "pan",
+     "x": 0.28,
+     "s": 0.42,
+     "face": 1,
+     "arm2": [
+      1.75,
+      0.1
+     ],
+     "arm_at": "@vyhlási"
+    },
+    {
+     "kind": "richtar",
+     "x": 0.64,
+     "s": 0.44,
+     "face": -1
+    },
+    {
+     "kind": "richtar",
+     "x": 0.78,
+     "s": 0.44,
+     "face": -1
+    }
+   ],
+   "hold": 0.14,
+   "red": {
+    "kind": "letter",
+    "x": 0.44,
+    "y": 0.36,
+    "at": "@nepriateľov"
+   }
+  },
+  {
+   "say": "Slavata prosí, nech ich najprv riadne súdia.",
+   "set": "kancel",
+   "cam": [
+    0.65,
+    0.5,
+    1.1,
+    1.35
+   ],
+   "puppets": [
+    {
+     "kind": "richtar",
+     "x": 0.64,
+     "s": 0.44,
+     "face": -1,
+     "arm2": [
+      2.0,
+      0.6
+     ],
+     "arm_at": "@prosí"
+    },
+    {
+     "kind": "richtar",
+     "x": 0.78,
+     "s": 0.44,
+     "face": -1
+    }
+   ],
+   "hold": 0.14
+  },
+  {
+   "say": "Kto súhlasí? Takmer všetci naraz zakričia: Áno!",
+   "set": "kancel",
+   "cam": [
+    0.35,
+    0.5,
+    1.0,
+    1.2
+   ],
+   "puppets": [
+    {
+     "kind": "pan",
+     "x": 0.1,
+     "s": 0.42,
+     "face": 1,
+     "arm2": [
+      2.9,
+      0.1
+     ],
+     "arm_at": "@Áno"
+    },
+    {
+     "kind": "pan",
+     "x": 0.24,
+     "s": 0.42,
+     "face": 1,
+     "arm2": [
+      2.9,
+      0.1
+     ],
+     "arm_at": "@zakričia"
+    },
+    {
+     "kind": "pan",
+     "x": 0.38,
+     "s": 0.46,
+     "face": 1,
+     "arm2": [
+      2.8,
+      0.2
+     ],
+     "arm_at": "@všetci"
+    }
+   ],
+   "hold": 0.14,
+   "big": [
+    {
+     "t": "ÁNO!",
+     "at": "@Áno",
+     "x": 0.5,
+     "y": 0.18
+    }
+   ],
+   "sfx": [
+    [
+     "knock",
+     "@Áno"
+    ]
+   ]
+  },
+  {
+   "say": "Pero sa ti trasie nad papierom. Kto bude ďalší, ešte nevieš.",
+   "set": "kancel",
+   "cam": [
+    0.7,
+    0.45,
+    1.4,
+    1.7
+   ],
+   "puppets": [
+    {
+     "kind": "muz",
+     "x": 0.8,
+     "s": 0.42,
+     "face": -1,
+     "hold": "quill",
+     "arm": [
+      1.2,
+      0.5
+     ],
+     "beat": 0.15
+    }
+   ],
+   "hold": 0.14,
+   "red": {
+    "kind": "pero",
+    "x": 0.62,
+    "y": 0.42,
+    "at": 0
+   }
+  },
+  {
+   "say": "Šľachtici chytia Martinica a vlečú ho k oknu. On sa vzpiera.",
+   "set": "kancel",
+   "cam": [
+    0.55,
+    0.5,
+    1.0,
+    1.2
+   ],
+   "puppets": [
+    {
+     "kind": "richtar",
+     "x": 0.66,
+     "s": 0.44,
+     "face": -1,
+     "dur": 2.6,
+     "at": "@vlečú",
+     "lean": 0.3,
+     "from": 0.3
+    },
+    {
+     "kind": "pan",
+     "x": 0.56,
+     "s": 0.42,
+     "face": 1,
+     "dur": 2.6,
+     "at": "@vlečú",
+     "from": 0.2
+    },
+    {
+     "kind": "pan",
+     "x": 0.46,
+     "s": 0.42,
+     "face": 1,
+     "dur": 2.6,
+     "at": "@vlečú",
+     "from": 0.1
+    }
+   ],
+   "hold": 0.14,
+   "red": {
+    "kind": "okno",
+    "x": 0.68,
+    "y": 0.42,
+    "at": "@oknu"
+   }
+  },
+  {
+   "say": "Strhnú mu klobúk. Kričí: Panna Mária, ochraňuj ma!",
+   "set": "kancel",
+   "cam": [
+    0.68,
+    0.45,
+    1.2,
+    1.5
+   ],
+   "puppets": [
+    {
+     "kind": "richtar",
+     "x": 0.7,
+     "s": 0.44,
+     "face": -1,
+     "lean": 0.4,
+     "arm2": [
+      2.8,
+      0.2
+     ],
+     "arm_at": "@Kričí"
+    },
+    {
+     "kind": "pan",
+     "x": 0.56,
+     "s": 0.42,
+     "face": 1,
+     "arm2": [
+      1.8,
+      0.3
+     ],
+     "arm_at": "@Strhnú"
+    }
+   ],
+   "hold": 0.14
+  },
+  {
+   "say": "Vyhodia ho aj s plášťom, kordom a dýkou.",
+   "set": "hradokno",
+   "cam": [
+    0.55,
+    0.4,
+    1.0,
+    1.2
+   ],
+   "puppets": [
+    {
+     "kind": "richtar",
+     "x": 0.46,
+     "s": 0.22,
+     "face": 1,
+     "yfrom": 0.1,
+     "y": 0.82,
+     "spin": 1.45,
+     "dur": 1.4,
+     "at": 0,
+     "arm": [
+      2.6,
+      0.3
+     ]
+    }
+   ],
+   "hold": 0.14,
+   "red": {
+    "kind": "okno",
+    "x": 0.545,
+    "y": 0.2,
+    "at": 0
+   },
+   "sfx": [
+    [
+     "knock",
+     "@dýkou"
+    ]
+   ]
+  },
+  {
+   "say": "Pod oknom je kamenistá priekopa. Martinic zmizne v hĺbke.",
+   "set": "hradokno",
+   "cam": [
+    0.4,
+    0.7,
+    1.1,
+    1.35
+   ],
+   "puppets": [
+    {
+     "kind": "richtar",
+     "x": 0.4,
+     "s": 0.22,
+     "face": 1,
+     "y": 0.84,
+     "lean": 1.45
+    }
+   ],
+   "hold": 0.14,
+   "red": {
+    "kind": "okno",
+    "x": 0.545,
+    "y": 0.2,
+    "at": 0
+   }
+  },
+  {
+   "say": "Thurn ukáže na Slavatu: Páni, tu máte toho druhého.",
+   "set": "kancel",
+   "cam": [
+    0.5,
+    0.5,
+    1.05,
+    1.3
+   ],
+   "puppets": [
+    {
+     "kind": "pan",
+     "x": 0.36,
+     "s": 0.46,
+     "face": 1,
+     "arm2": [
+      1.75,
+      0.1
+     ],
+     "arm_at": "@ukáže"
+    },
+    {
+     "kind": "richtar",
+     "x": 0.66,
+     "s": 0.44,
+     "face": -1
+    },
+    {
+     "kind": "pan",
+     "x": 0.16,
+     "s": 0.42,
+     "face": 1
+    }
+   ],
+   "hold": 0.14
+  },
+  {
+   "say": "Slavata sa drží rámu okna. Bijú ho po prstoch, kým sa nepustí.",
+   "set": "kancel",
+   "cam": [
+    0.68,
+    0.4,
+    1.15,
+    1.5
+   ],
+   "puppets": [
+    {
+     "kind": "richtar",
+     "x": 0.66,
+     "s": 0.44,
+     "face": -1,
+     "lean": 0.5,
+     "arm": [
+      2.9,
+      0.1
+     ]
+    },
+    {
+     "kind": "pan",
+     "x": 0.5,
+     "s": 0.42,
+     "face": 1,
+     "arm2": [
+      2.7,
+      0.5
+     ],
+     "arm_at": "@Bijú",
+     "beat": 0.4
+    }
+   ],
+   "hold": 0.14,
+   "red": {
+    "kind": "okno",
+    "x": 0.68,
+    "y": 0.42,
+    "at": "@rámu"
+   }
+  },
+  {
+   "say": "Vyhodia ho s hlavou zakrútenou v plášti. Pri páde si udrie hlavu o rímsu a omdlie.",
+   "set": "hradokno",
+   "cam": [
+    0.55,
+    0.3,
+    1.2,
+    1.0
+   ],
+   "puppets": [
+    {
+     "kind": "richtar",
+     "x": 0.5,
+     "s": 0.22,
+     "face": 1,
+     "yfrom": 0.1,
+     "y": 0.83,
+     "spin": 1.45,
+     "dur": 1.3,
+     "at": "@Pri",
+     "arm": [
+      2.6,
+      0.3
+     ]
+    }
+   ],
+   "hold": 0.14,
+   "red": {
+    "kind": "okno",
+    "x": 0.545,
+    "y": 0.2,
+    "at": 0
+   },
+   "sfx": [
+    [
+     "knock",
+     "@udrie"
+    ]
+   ]
+  },
+  {
+   "say": "A potom sa všetky oči otočia na teba.",
+   "set": "kancel",
+   "cam": [
+    0.8,
+    0.5,
+    1.0,
+    1.6
+   ],
+   "puppets": [
+    {
+     "kind": "muz",
+     "x": 0.82,
+     "s": 0.42,
+     "face": -1,
+     "hold": "quill",
+     "arm": [
+      0.3,
+      0.4
+     ]
+    },
+    {
+     "kind": "pan",
+     "x": 0.5,
+     "s": 0.42,
+     "face": 1
+    },
+    {
+     "kind": "pan",
+     "x": 0.62,
+     "s": 0.46,
+     "face": 1
+    }
+   ],
+   "hold": 0.14,
+   "red": {
+    "kind": "heart",
+    "x": 0.82,
+    "y": 0.28,
+    "at": "@teba"
+   },
+   "sfx": [
+    [
+     "knock",
+     "@teba"
+    ]
+   ]
+  },
+  {
+   "say": "Mladý pán Smiřický ukáže na teba. Vraj si o ňom písal zle.",
+   "set": "kancel",
+   "cam": [
+    0.6,
+    0.5,
+    1.05,
+    1.3
+   ],
+   "puppets": [
+    {
+     "kind": "muz",
+     "x": 0.8,
+     "s": 0.42,
+     "face": -1,
+     "hold": "quill",
+     "arm": [
+      1.0,
+      0.6
+     ]
+    },
+    {
+     "kind": "pan",
+     "x": 0.4,
+     "s": 0.42,
+     "face": 1,
+     "arm2": [
+      1.75,
+      0.1
+     ],
+     "arm_at": "@ukáže"
+    }
+   ],
+   "hold": 0.14,
+   "red": {
+    "kind": "letter",
+    "x": 0.62,
+    "y": 0.36,
+    "at": "@písal"
+   }
+  },
+  {
+   "say": "S tebou nikto nepočítal. Teraz chcú aj teba.",
+   "set": "kancel",
+   "cam": [
+    0.7,
+    0.5,
+    1.1,
+    1.4
+   ],
+   "puppets": [
+    {
+     "kind": "muz",
+     "x": 0.78,
+     "s": 0.42,
+     "face": -1,
+     "hold": "quill",
+     "arm": [
+      0.3,
+      0.4
+     ]
+    },
+    {
+     "kind": "pan",
+     "x": 0.5,
+     "s": 0.42,
+     "face": 1
+    },
+    {
+     "kind": "pan",
+     "x": 0.6,
+     "s": 0.42,
+     "face": 1
+    }
+   ],
+   "hold": 0.14,
+   "red": {
+    "kind": "pero",
+    "x": 0.9,
+    "y": 0.42,
+    "at": "@nikto"
+   }
+  },
+  {
+   "say": "Ťahajú ťa za vlasy a za bradu.",
+   "set": "kancel",
+   "cam": [
+    0.65,
+    0.45,
+    1.0,
+    1.3
+   ],
+   "puppets": [
+    {
+     "kind": "muz",
+     "x": 0.66,
+     "s": 0.42,
+     "face": -1,
+     "hold": "quill",
+     "arm": [
+      2.6,
+      0.3
+     ],
+     "dur": 2.2,
+     "lean": 0.4,
+     "from": 0.5
+    },
+    {
+     "kind": "pan",
+     "x": 0.54,
+     "s": 0.42,
+     "face": 1,
+     "dur": 2.2,
+     "arm2": [
+      1.8,
+      0.2
+     ],
+     "arm_at": "@vlasy",
+     "from": 0.38
+    }
+   ],
+   "hold": 0.14,
+   "red": {
+    "kind": "okno",
+    "x": 0.68,
+    "y": 0.42,
+    "at": 0
+   }
+  },
+  {
+   "say": "Okno. Vzduch. Kričíš: Pane, zmiluj sa nad mojou dušou!",
+   "set": "hradokno",
+   "cam": [
+    0.55,
+    0.2,
+    1.4,
+    1.1
+   ],
+   "puppets": [
+    {
+     "kind": "muz",
+     "x": 0.48,
+     "s": 0.22,
+     "face": 1,
+     "yfrom": 0.1,
+     "y": 0.5,
+     "spin": 3.1,
+     "dur": 3.5,
+     "at": "@Vzduch",
+     "arm": [
+      2.6,
+      0.3
+     ]
+    }
+   ],
+   "hold": 0.14,
+   "red": {
+    "kind": "okno",
+    "x": 0.545,
+    "y": 0.2,
+    "at": 0
+   }
+  },
+  {
+   "say": "Letíš asi sedemnásť metrov.",
+   "set": "hradokno",
+   "cam": [
+    0.5,
+    0.5,
+    1.1,
+    1.0
+   ],
+   "puppets": [
+    {
+     "kind": "muz",
+     "x": 0.46,
+     "s": 0.22,
+     "face": 1,
+     "yfrom": 0.4,
+     "y": 0.66,
+     "spin": 3.1,
+     "dur": 1.6,
+     "arm": [
+      2.6,
+      0.3
+     ]
+    }
+   ],
+   "hold": 0.14,
+   "big": [
+    {
+     "t": "17 m",
+     "at": "@sedemnásť",
+     "x": 0.25,
+     "y": 0.2
+    }
+   ]
+  },
+  {
+   "say": "Dopadneš. A žiješ.",
+   "set": "hradokno",
+   "cam": [
+    0.42,
+    0.7,
+    1.4,
+    1.2
+   ],
+   "puppets": [
+    {
+     "kind": "muz",
+     "x": 0.42,
+     "s": 0.22,
+     "face": 1,
+     "yfrom": 0.6,
+     "y": 0.8,
+     "spin": 0,
+     "dur": 0.5,
+     "arm": [
+      0.3,
+      0.4
+     ],
+     "arm2": [
+      1.2,
+      0.4
+     ],
+     "arm_at": "@žiješ"
+    }
+   ],
+   "hold": 0.14,
+   "red": {
+    "kind": "heart",
+    "x": 0.44,
+    "y": 0.5,
+    "at": "@žiješ"
+   },
+   "sfx": [
+    [
+     "knock",
+     "@Dopadneš"
+    ]
+   ]
+  },
+  {
+   "say": "Máš len zopár modrín. Nohy ťa poslúchnu.",
+   "set": "hradokno",
+   "cam": [
+    0.45,
+    0.7,
+    1.3,
+    1.5
+   ],
+   "puppets": [
+    {
+     "kind": "muz",
+     "x": 0.44,
+     "s": 0.22,
+     "face": 1,
+     "y": 0.79,
+     "arm2": [
+      0.6,
+      0.4
+     ],
+     "arm_at": "@Nohy"
+    }
+   ],
+   "hold": 0.14
+  },
+  {
+   "say": "Martinic leží kúsok od teba. Slavata o niečo ďalej, bez pohybu.",
+   "set": "hradokno",
+   "cam": [
+    0.35,
+    0.7,
+    1.2,
+    1.4
+   ],
+   "puppets": [
+    {
+     "kind": "muz",
+     "x": 0.44,
+     "s": 0.22,
+     "face": 1,
+     "y": 0.79
+    },
+    {
+     "kind": "richtar",
+     "x": 0.3,
+     "s": 0.22,
+     "face": 1,
+     "y": 0.84,
+     "lean": 1.45
+    },
+    {
+     "kind": "richtar",
+     "x": 0.16,
+     "s": 0.22,
+     "face": 1,
+     "y": 0.86,
+     "lean": 1.45
+    }
+   ],
+   "hold": 0.14
+  },
+  {
+   "say": "Možno si teraz hovoríš: veď to vieme. Padli do hnoja.",
+   "set": "hradokno",
+   "cam": [
+    0.4,
+    0.6,
+    1.0,
+    1.25
+   ],
+   "puppets": [
+    {
+     "kind": "muz",
+     "x": 0.4,
+     "s": 0.22,
+     "face": 1,
+     "y": 0.79,
+     "lean": 1.45
+    }
+   ],
+   "hold": 0.14,
+   "red": {
+    "kind": "okno",
+    "x": 0.545,
+    "y": 0.2,
+    "at": 0
+   },
+   "big": [
+    {
+     "t": "HNOJ",
+     "at": "@hnoja",
+     "x": 0.25,
+     "y": 0.2
+    }
+   ]
+  },
+  {
+   "say": "Lenže príbeh o hnoji je asi neskorší výmysel protestantských letákov.",
+   "set": "desk",
+   "cam": [
+    0.5,
+    0.5,
+    1.0,
+    1.25
+   ],
+   "puppets": [
+    {
+     "kind": "muz",
+     "x": 0.36,
+     "s": 0.42,
+     "face": 1,
+     "arm": [
+      1.2,
+      0.4
+     ],
+     "arm2": [
+      1.5,
+      0.3
+     ],
+     "arm_at": "@výmysel"
+    }
+   ],
+   "hold": 0.14,
+   "red": {
+    "kind": "letter",
+    "x": 0.66,
+    "y": 0.46,
+    "at": "@letákov"
+   },
+   "big": [
+    {
+     "t": "VÝMYSEL?",
+     "at": "@výmysel",
+     "x": 0.5,
+     "y": 0.2
+    }
+   ],
+   "sfx": [
+    [
+     "knock",
+     "@výmysel"
+    ]
+   ]
+  },
+  {
+   "say": "Katolíci zase písali, že ich zachytila Panna Mária.",
+   "set": "church",
+   "cam": [
+    0.5,
+    0.4,
+    1.0,
+    1.2
+   ],
+   "puppets": [
+    {
+     "kind": "zena",
+     "x": 0.5,
+     "s": 0.5,
+     "face": -1,
+     "arm": [
+      0.6,
+      0.4
+     ],
+     "arm2": [
+      2.6,
+      0.3
+     ],
+     "arm_at": "@zachytila"
+    }
+   ],
+   "hold": 0.14,
+   "red": {
+    "kind": "heart",
+    "x": 0.5,
+    "y": 0.3,
+    "at": "@Mária"
+   }
+  },
+  {
+   "say": "Súdny lekár Jaromír Tesař hovorí o niečom obyčajnejšom. Pod oknom je strmý svah a ten pád pribrzdil.",
+   "set": "hradokno",
+   "cam": [
+    0.4,
+    0.65,
+    1.0,
+    1.35
+   ],
+   "puppets": [
+    {
+     "kind": "muz",
+     "x": 0.3,
+     "s": 0.2,
+     "face": 1,
+     "yfrom": 0.68,
+     "y": 0.83,
+     "spin": 0,
+     "lean": 0.5,
+     "dur": 2,
+     "at": "@svah",
+     "from": 0.48
+    }
+   ],
+   "hold": 0.14,
+   "red": {
+    "kind": "okno",
+    "x": 0.545,
+    "y": 0.2,
+    "at": "@oknom"
+   },
+   "big": [
+    {
+     "t": "SVAH",
+     "at": "@svah",
+     "x": 0.25,
+     "y": 0.2
+    }
+   ]
+  },
+  {
+   "say": "A vtedy z okna nad vami tresknú výstrely.",
+   "set": "hradokno",
+   "cam": [
+    0.55,
+    0.3,
+    1.0,
+    1.25
+   ],
+   "puppets": [
+    {
+     "kind": "muz",
+     "x": 0.3,
+     "s": 0.2,
+     "face": 1,
+     "y": 0.83,
+     "arm2": [
+      2.8,
+      0.2
+     ],
+     "arm_at": "@výstrely"
+    }
+   ],
+   "hold": 0.14,
+   "red": {
+    "kind": "okno",
+    "x": 0.545,
+    "y": 0.2,
+    "at": "@okna"
+   },
+   "big": [
+    {
+     "t": "PRÁSK!",
+     "at": "@výstrely",
+     "x": 0.25,
+     "y": 0.2
+    }
+   ],
+   "sfx": [
+    [
+     "knock",
+     "@výstrely"
+    ]
+   ]
+  },
+  {
+   "say": "Strieľajú naslepo, dole nevidia. Jedna guľka škrabne Martinica po ruke.",
+   "set": "hradokno",
+   "cam": [
+    0.35,
+    0.7,
+    1.2,
+    1.4
+   ],
+   "puppets": [
+    {
+     "kind": "richtar",
+     "x": 0.2,
+     "s": 0.2,
+     "face": 1,
+     "y": 0.85,
+     "arm2": [
+      1.6,
+      0.8
+     ],
+     "arm_at": "@škrabne"
+    },
+    {
+     "kind": "muz",
+     "x": 0.32,
+     "s": 0.2,
+     "face": 1,
+     "y": 0.83
+    }
+   ],
+   "hold": 0.14
+  },
+  {
+   "say": "Ostatné letia vedľa. Si celý od blata a niekto stále strieľa.",
+   "set": "hradokno",
+   "cam": [
+    0.35,
+    0.7,
+    1.3,
+    1.5
+   ],
+   "puppets": [
+    {
+     "kind": "muz",
+     "x": 0.32,
+     "s": 0.2,
+     "face": 1,
+     "y": 0.83,
+     "lean": 0.3
+    }
+   ],
+   "hold": 0.14,
+   "sfx": [
+    [
+     "knock",
+     "@strieľa"
+    ]
+   ]
+  },
+  {
+   "say": "Čo urobíš ty? Ostaneš pri Slavatovi, alebo utečeš?",
+   "set": "hradokno",
+   "cam": [
+    0.3,
+    0.7,
+    1.2,
+    1.3
+   ],
+   "puppets": [
+    {
+     "kind": "muz",
+     "x": 0.32,
+     "s": 0.2,
+     "face": -1,
+     "y": 0.83,
+     "arm2": [
+      1.6,
+      0.3
+     ],
+     "arm_at": "@Ostaneš"
+    },
+    {
+     "kind": "richtar",
+     "x": 0.16,
+     "s": 0.22,
+     "face": 1,
+     "y": 0.86,
+     "lean": 1.45
+    }
+   ],
+   "hold": 0.14,
+   "big": [
+    {
+     "t": "?",
+     "at": "@utečeš",
+     "x": 0.25,
+     "y": 0.2
+    }
+   ]
+  },
+  {
+   "say": "Utečieš. Dolu do mesta a odtiaľ do Viedne, za cisárom.",
+   "set": "road",
+   "cam": [
+    0.5,
+    0.5,
+    1.0,
+    1.2
+   ],
+   "puppets": [
+    {
+     "kind": "muz",
+     "x": 0.7,
+     "s": 0.3,
+     "face": -1,
+     "dur": 3.2,
+     "from": 0.2
+    }
+   ],
+   "hold": 0.14,
+   "big": [
+    {
+     "t": "VIEDEŇ",
+     "at": "@Viedne",
+     "x": 0.5,
+     "y": 0.2
+    }
+   ]
+  },
+  {
+   "say": "Cesta je dlhá a ty sa celý čas obzeráš.",
+   "set": "road",
+   "cam": [
+    0.5,
+    0.5,
+    1.1,
+    1.3
+   ],
+   "puppets": [
+    {
+     "kind": "muz",
+     "x": 0.6,
+     "s": 0.3,
+     "face": 1,
+     "dur": 3,
+     "arm2": [
+      0.4,
+      0.3
+     ],
+     "arm_at": "@obzeráš",
+     "from": 0.85
+    }
+   ],
+   "hold": 0.14
+  },
+  {
+   "say": "Slavatu v bezvedomí medzitým odnesú sluhovia do paláca Lobkovicovcov.",
+   "set": "town",
+   "cam": [
+    0.5,
+    0.55,
+    1.0,
+    1.2
+   ],
+   "puppets": [
+    {
+     "kind": "muz",
+     "x": 0.48,
+     "s": 0.32,
+     "face": -1,
+     "dur": 3.5,
+     "at": "@odnesú",
+     "from": 0.2
+    },
+    {
+     "kind": "muz",
+     "x": 0.66,
+     "s": 0.32,
+     "face": -1,
+     "dur": 3.5,
+     "at": "@odnesú",
+     "from": 0.38
+    },
+    {
+     "kind": "richtar",
+     "x": 0.58,
+     "s": 0.22,
+     "face": -1,
+     "dur": 3.5,
+     "at": "@odnesú",
+     "y": 0.64,
+     "lean": 1.45,
+     "from": 0.3
+    }
+   ],
+   "hold": 0.14
+  },
+  {
+   "say": "Ešte v ten deň tam búcha Thurn. Chce, aby mu Slavatu vydali.",
+   "set": "night",
+   "cam": [
+    0.65,
+    0.5,
+    1.0,
+    1.25
+   ],
+   "puppets": [
+    {
+     "kind": "pan",
+     "x": 0.8,
+     "s": 0.46,
+     "face": -1,
+     "arm2": [
+      1.9,
+      0.5
+     ],
+     "arm_at": "@búcha",
+     "beat": 0.4
+    },
+    {
+     "kind": "zena",
+     "x": 0.58,
+     "s": 0.42,
+     "face": 1
+    }
+   ],
+   "hold": 0.14,
+   "sfx": [
+    [
+     "knock",
+     "@búcha"
+    ]
+   ]
+  },
+  {
+   "say": "Pani domu Polyxena ho rázne odmietne. A Thurn odíde bez neho.",
+   "set": "night",
+   "cam": [
+    0.65,
+    0.5,
+    1.25,
+    1.05
+   ],
+   "puppets": [
+    {
+     "kind": "zena",
+     "x": 0.58,
+     "s": 0.42,
+     "face": 1,
+     "arm2": [
+      1.5,
+      0.2
+     ],
+     "arm_at": "@odmietne"
+    },
+    {
+     "kind": "pan",
+     "x": 1.15,
+     "s": 0.46,
+     "face": 1,
+     "dur": 2.5,
+     "at": "@odíde",
+     "from": 0.8
+    }
+   ],
+   "hold": 0.14,
+   "big": [
+    {
+     "t": "NIE",
+     "at": "@odmietne",
+     "x": 0.5,
+     "y": 0.2
+    }
+   ]
+  },
+  {
+   "say": "Večer sa Martinic prezlečie a utečie z Prahy do Bavorska.",
+   "set": "townnight",
+   "cam": [
+    0.5,
+    0.5,
+    1.0,
+    1.2
+   ],
+   "puppets": [
+    {
+     "kind": "muz",
+     "x": 0.85,
+     "s": 0.32,
+     "face": -1,
+     "dur": 4,
+     "at": "@utečie",
+     "lean": 0.1,
+     "from": 0.25
+    }
+   ],
+   "hold": 0.14,
+   "big": [
+    {
+     "t": "VEČER",
+     "at": "@Večer",
+     "x": 0.5,
+     "y": 0.2
+    }
+   ]
+  },
+  {
+   "say": "Ty medzitým dorazíš do Viedne. Na cisárskom dvore to povieš medzi prvými.",
+   "set": "throne",
+   "cam": [
+    0.6,
+    0.5,
+    1.0,
+    1.2
+   ],
+   "puppets": [
+    {
+     "kind": "cisar",
+     "x": 0.8,
+     "s": 0.46,
+     "face": -1
+    },
+    {
+     "kind": "muz",
+     "x": 0.4,
+     "s": 0.42,
+     "face": -1,
+     "hold": "quill",
+     "arm": [
+      1.0,
+      0.6
+     ],
+     "dur": 2,
+     "arm2": [
+      1.7,
+      0.3
+     ],
+     "arm_at": "@povieš",
+     "from": 0.1
+    }
+   ],
+   "hold": 0.14
+  },
+  {
+   "say": "A teraz to meno, ktoré si si mal zapamätať.",
+   "set": "kancel",
+   "cam": [
+    0.5,
+    0.5,
+    1.2,
+    1.0
+   ],
+   "puppets": [
+    {
+     "kind": "muz",
+     "x": 0.6,
+     "s": 0.42,
+     "face": -1
+    }
+   ],
+   "hold": 0.14,
+   "big": [
+    {
+     "t": "MICHNA",
+     "at": "@meno",
+     "x": 0.5,
+     "y": 0.18
+    }
+   ]
+  },
+  {
+   "say": "Podľa jedného prameňa chceli páni potrestať tajomníka Michnu. Ten v to ráno chýbal. Tak potrestali teba.",
+   "set": "kancel",
+   "cam": [
+    0.6,
+    0.5,
+    1.0,
+    1.3
+   ],
+   "puppets": [
+    {
+     "kind": "muz",
+     "x": 1.15,
+     "s": 0.42,
+     "face": 1,
+     "dur": 2,
+     "at": "@chýbal",
+     "from": 0.62
+    },
+    {
+     "kind": "muz",
+     "x": 0.4,
+     "s": 0.42,
+     "face": -1,
+     "hold": "quill",
+     "arm": [
+      1.0,
+      0.6
+     ],
+     "at": "@teba",
+     "dur": 1.2,
+     "from": 0.2
+    }
+   ],
+   "hold": 0.14,
+   "red": {
+    "kind": "okno",
+    "x": 0.68,
+    "y": 0.42,
+    "at": "@teba"
+   },
+   "sfx": [
+    [
+     "knock",
+     "@teba"
+    ]
+   ]
+  },
+  {
+   "say": "Letel si z okna namiesto iného muža.",
+   "set": "hradokno",
+   "cam": [
+    0.55,
+    0.3,
+    1.2,
+    1.0
+   ],
+   "puppets": [
+    {
+     "kind": "muz",
+     "x": 0.45,
+     "s": 0.22,
+     "face": 1,
+     "yfrom": 0.1,
+     "y": 0.5,
+     "spin": 3.1,
+     "dur": 3,
+     "at": 0,
+     "arm": [
+      2.6,
+      0.3
+     ]
+    }
+   ],
+   "hold": 0.14,
+   "red": {
+    "kind": "okno",
+    "x": 0.545,
+    "y": 0.2,
+    "at": 0
+   }
+  },
+  {
+   "say": "Z tej vzbury vyrastie vojna, ktorá potrvá tridsať rokov. Odhady hovoria o miliónoch mŕtvych.",
+   "set": "burn",
+   "cam": [
+    0.5,
+    0.5,
+    1.0,
+    1.25
+   ],
+   "puppets": [],
+   "hold": 0.14,
+   "red": {
+    "kind": "flames",
+    "x": 0.5,
+    "y": 0.6,
+    "at": 0
+   },
+   "big": [
+    {
+     "t": "30 ROKOV",
+     "at": "@tridsať",
+     "x": 0.5,
+     "y": 0.2
+    }
+   ]
+  },
+  {
+   "say": "A tí dvaja z okna? Slavata aj Martinic prežijú celú vojnu.",
+   "set": "castle",
+   "cam": [
+    0.5,
+    0.5,
+    1.0,
+    1.2
+   ],
+   "puppets": [
+    {
+     "kind": "richtar",
+     "x": 0.4,
+     "s": 0.4,
+     "face": 1
+    },
+    {
+     "kind": "richtar",
+     "x": 0.6,
+     "s": 0.4,
+     "face": -1
+    }
+   ],
+   "hold": 0.14,
+   "big": [
+    {
+     "t": "ŽIJÚ",
+     "at": "@prežijú",
+     "x": 0.5,
+     "y": 0.2
+    }
+   ],
+   "sfx": [
+    [
+     "knock",
+     "@prežijú"
+    ]
+   ]
+  },
+  {
+   "say": "A ty? O pár rokov neskôr ti nový cisár k menu pridá prídomok.",
+   "set": "throne",
+   "cam": [
+    0.6,
+    0.5,
+    1.05,
+    1.3
+   ],
+   "puppets": [
+    {
+     "kind": "cisar",
+     "x": 0.8,
+     "s": 0.46,
+     "face": -1,
+     "arm2": [
+      1.6,
+      0.4
+     ],
+     "arm_at": "@prídomok"
+    },
+    {
+     "kind": "muz",
+     "x": 0.5,
+     "s": 0.42,
+     "face": -1,
+     "hold": "quill",
+     "arm": [
+      1.0,
+      0.6
+     ],
+     "lean": 0.2
+    }
+   ],
+   "hold": 0.14,
+   "red": {
+    "kind": "letter",
+    "x": 0.66,
+    "y": 0.36,
+    "at": "@menu"
+   }
+  },
+  {
+   "say": "Von Hohenfall. Po slovensky: pán z Vysokého pádu.",
+   "set": "throne",
+   "cam": [
+    0.55,
+    0.45,
+    1.2,
+    1.45
+   ],
+   "puppets": [
+    {
+     "kind": "cisar",
+     "x": 0.8,
+     "s": 0.46,
+     "face": -1
+    },
+    {
+     "kind": "muz",
+     "x": 0.5,
+     "s": 0.42,
+     "face": -1,
+     "hold": "quill",
+     "arm": [
+      1.0,
+      0.6
+     ]
+    }
+   ],
+   "hold": 0.14,
+   "big": [
+    {
+     "t": "HOHENFALL",
+     "at": "@Hohenfall",
+     "x": 0.5,
+     "y": 0.18
+    },
+    {
+     "t": "Z VYSOKÉHO PÁDU",
+     "at": "@pádu",
+     "x": 0.5,
+     "y": 0.32
+    }
+   ],
+   "sfx": [
+    [
+     "knock",
+     "@pádu"
+    ]
+   ]
+  },
+  {
+   "say": "Najhorší deň svojho života nosíš odteraz v mene. Kvôli mužovi, ktorý v ten deň neprišiel.",
+   "set": "hradokno",
+   "cam": [
+    0.55,
+    0.25,
+    1.0,
+    1.3
+   ],
+   "puppets": [],
+   "hold": 0.14,
+   "red": {
+    "kind": "okno",
+    "x": 0.545,
+    "y": 0.2,
+    "at": "@deň"
+   }
+  },
+  {
+   "say": "A teraz ty. Ktorý svoj deň by si si dal do mena? Napíš to do komentárov.",
+   "set": "kancel",
+   "cam": [
+    0.6,
+    0.5,
+    1.25,
+    1.0
+   ],
+   "puppets": [
+    {
+     "kind": "muz",
+     "x": 0.6,
+     "s": 0.42,
+     "face": -1,
+     "hold": "quill",
+     "arm": [
+      1.0,
+      0.6
+     ],
+     "arm2": [
+      1.6,
+      0.3
+     ],
+     "arm_at": "@mena"
+    }
+   ],
+   "hold": 0.14,
+   "red": {
+    "kind": "pero",
+    "x": 0.3,
+    "y": 0.42,
+    "at": "@komentárov"
+   }
+  }
+ ],
+ "review": [
+  {
+   "round": 1,
+   "who": "fakty",
+   "hook": 8,
+   "twist": 5,
+   "tension": 6,
+   "truth": 6,
+   "weakest": "Zvrat (svah namiesto zázraku a hnoja) je sklamanie podané ako prednáška hneď po vrchole; skutočný zvrat Hohenfall prezrádza názov."
+  },
+  {
+   "round": 2,
+   "who": "fakty",
+   "hook": 8,
+   "twist": 5,
+   "tension": 6,
+   "truth": 7,
+   "weakest": "Koniec je prednáška a zhrnutie a skutočný zvrat (chceli Michnu) ostal nevyužitý."
+  },
+  {
+   "round": 3,
+   "who": "fakty",
+   "hook": 8,
+   "twist": 5,
+   "tension": 6,
+   "truth": 6,
+   "weakest": "Zvrat s Michnom je prezradený v scénach 2-3 a 15 a scéna 32 mu odporuje; svedectvo z 1618 hovorí, že Smiřický Fabriciusa prenasledoval, nie naopak."
+  }
+ ],
+ "shorts": [
+  "okno_pad",
+  "okno_dvere",
+  "okno_hnoj"
+ ],
+ "thumb_file": "okno_thumb.jpg",
+ "title5": [
+  "Vyhodili ťa z okna hradu. Namiesto iného muža",
+  "Prežili pád z okna hradu. Hnoj to nebol",
+  "Cisár ťa za to odmenil. Menom",
+  "Jedno okno a tridsať rokov vojny",
+  "Sedemnásť metrov z okna. A všetci žijú"
+ ],
+ "promise": "Ako ten deň prebehol hodinu po hodine, prečo traja muži prežili pád z hradného okna a prečo letel z okna aj tajomník, ktorého nikto nechcel, a čo za to dostal.",
+ "better_than": "Iné videá o pražskej defenestrácii ju vysvetľujú zvonka a opakujú hnoj; naše ťa postaví do kože pisára, ktorého vyhodili namiesto iného muža, prejde jeden deň od rána do večera a ukáže, čo ich naozaj zachránilo.",
+ "turns": [
+  3,
+  4,
+  13,
+  15,
+  17,
+  19,
+  24,
+  26,
+  31,
+  37,
+  41,
+  44,
+  48,
+  52,
+  56,
+  59,
+  61
+ ],
+ "choice": 47,
+ "objection": 40,
+ "payoff": 56,
+ "thumb": {
+  "set": "hradokno",
+  "cam": [
+   0.5,
+   0.5,
+   1,
+   1
+  ],
+  "puppets": []
+ },
+ "sources": [
+  "https://en.wikipedia.org/wiki/Defenestrations_of_Prague",
+  "https://en.wikipedia.org/wiki/Filip_Fabricius",
+  "https://www.novinky.cz/clanek/koktejl-da-habt-ihr-den-anderen-zazni-na-prazskem-hrade-a-slavata-leti-z-okna-15479",
+  "https://english.radio.cz/node/8889193",
+  "https://germanhistorydocs.ghi-dc.org/pdf/eng/83_Defenstration_ENG.pdf",
+  "https://en.wikipedia.org/wiki/Vilem_Slavata_of_Chlum",
+  "https://en.wikipedia.org/wiki/Polyxena_of_Lobkowicz",
+  "https://www.worldhistory.org/Thirty_Years'_War/"
+ ],
+ "post": {
+  "sk": {
+   "title": "Vyhodili ťa z okna hradu. Namiesto iného muža",
+   "question": "Ktorý svoj najhorší deň by si si dal do mena?",
+   "hashtags": "#história #praha #defenestrácia #príbeh #tridsaťročnávojna",
+   "description": "Praha, 23. mája 1618: šľachtici vyhodia z okna Pražského hradu dvoch cisárových miestodržiteľov aj ich pisára. Všetci traja prežijú a z toho dňa sa začne tridsaťročná vojna. „Ty“ je Filip Fabricius, tajomník českej dvorskej kancelárie. Udalosti, mená a čísla sú z prameňov nižšie; pocity a drobné gestá sú dokreslené. Prečo vyhodili aj Fabriciusa, pramene uvádzajú rôzne: podľa Wikipédie preto, že chýbal druhý tajomník Pavel Michna; podľa svedectva z roku 1618 to žiadal mladý Smiřický, o ktorom Fabricius písal; podľa Novinky.cz sa miestodržiteľov príliš zastával. Rodisko (Mikulov alebo Mohelnica) pramene tiež uvádzajú rôzne. Prídomok von Hohenfall mu pridal cisár až po bitke na Bielej hore (1620). Výšku pádu pramene uvádzajú rôzne (asi 17 m Rádio Praha a Novinky.cz, 21 m Wikipédia). Príbeh o hnoji sa podľa historikov objavil až v neskorších protestantských letákoch; katolícki svedkovia písali o Panne Márii. Vysvetlenie so strmým svahom uvádza súdny lekár Jaromír Tesař (Novinky.cz). Počty mŕtvych v tridsaťročnej vojne sú odhady (často okolo 8 miliónov).\n\nZdroje:\nhttps://en.wikipedia.org/wiki/Defenestrations_of_Prague\nhttps://en.wikipedia.org/wiki/Filip_Fabricius\nhttps://www.novinky.cz/clanek/koktejl-da-habt-ihr-den-anderen-zazni-na-prazskem-hrade-a-slavata-leti-z-okna-15479\nhttps://english.radio.cz/node/8889193\nhttps://germanhistorydocs.ghi-dc.org/pdf/eng/83_Defenstration_ENG.pdf\nhttps://en.wikipedia.org/wiki/Vilem_Slavata_of_Chlum\nhttps://en.wikipedia.org/wiki/Polyxena_of_Lobkowicz\nhttps://www.worldhistory.org/Thirty_Years'_War/"
+  }
+ }
+}

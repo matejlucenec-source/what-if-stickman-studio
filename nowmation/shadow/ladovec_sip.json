@@ -1,0 +1,342 @@
+{
+ "slug": "ladovec_sip",
+ "kind": "short",
+ "only": "sk",
+ "pair": "ladovec",
+ "angle": "shock",
+ "mood": "tension",
+ "date": "2027-01-04",
+ "scenes": [
+  {
+   "say": "Desať rokov si mysleli, že umrzol. Potom našli hrot šípu.",
+   "set": "ladovec",
+   "cam": [
+    0.5,
+    0.72,
+    1.3,
+    1.3
+   ],
+   "puppets": [
+    {
+     "kind": "otzi",
+     "x": 0.76,
+     "s": 0.26,
+     "face": 1,
+     "y": 0.8,
+     "lean": 1.45
+    }
+   ],
+   "hold": 0.14,
+   "red": {
+    "kind": "arrow",
+    "x": 0.5,
+    "y": 0.5,
+    "at": "@šípu"
+   },
+   "big": [
+    {
+     "t": "10 ROKOV",
+     "at": 0,
+     "x": 0.5,
+     "y": 0.2
+    }
+   ],
+   "sfx": [
+    [
+     "knock",
+     "@šípu"
+    ]
+   ]
+  },
+  {
+   "say": "Alpy, september tisíc deväťsto deväťdesiat jeden. Turisti uvidia v ľade telo muža.",
+   "set": "ladovec",
+   "cam": [
+    0.5,
+    0.72,
+    1.3,
+    1.3
+   ],
+   "puppets": [
+    {
+     "kind": "muz",
+     "x": 0.24,
+     "s": 0.24,
+     "face": 1
+    },
+    {
+     "kind": "zena",
+     "x": 0.36,
+     "s": 0.22,
+     "face": 1
+    },
+    {
+     "kind": "otzi",
+     "x": 0.86,
+     "s": 0.26,
+     "face": 1,
+     "y": 0.8,
+     "lean": 1.45
+    }
+   ],
+   "hold": 0.14,
+   "big": [
+    {
+     "t": "1991",
+     "at": "@tisíc",
+     "x": 0.5,
+     "y": 0.2
+    }
+   ]
+  },
+  {
+   "say": "Všetci si myslia, že je to horolezec, ktorý tu nedávno zahynul.",
+   "set": "ladovec",
+   "cam": [
+    0.5,
+    0.72,
+    1.3,
+    1.3
+   ],
+   "puppets": [
+    {
+     "kind": "muz",
+     "x": 0.3,
+     "s": 0.24,
+     "face": 1,
+     "arm2": [
+      1.6,
+      0.3
+     ],
+     "arm_at": "@myslia"
+    },
+    {
+     "kind": "otzi",
+     "x": 0.86,
+     "s": 0.26,
+     "face": 1,
+     "y": 0.8,
+     "lean": 1.45
+    }
+   ],
+   "hold": 0.14
+  },
+  {
+   "say": "Lenže pri ňom leží medená sekera. Neskôr sa ukáže, že je starý vyše päťtisíc rokov.",
+   "set": "room",
+   "cam": [
+    0.5,
+    0.72,
+    1.3,
+    1.3
+   ],
+   "puppets": [
+    {
+     "kind": "otzi",
+     "x": 0.66,
+     "s": 0.26,
+     "face": 1,
+     "y": 0.8,
+     "lean": 1.45
+    }
+   ],
+   "hold": 0.14,
+   "red": {
+    "kind": "axe",
+    "x": 0.66,
+    "y": 0.46,
+    "at": "@sekeru"
+   },
+   "big": [
+    {
+     "t": "5000+",
+     "at": "@päťtisíc",
+     "x": 0.5,
+     "y": 0.2
+    }
+   ],
+   "sfx": [
+    [
+     "knock",
+     "@päťtisíc"
+    ]
+   ]
+  },
+  {
+   "say": "Volajú ho Ötzi. A vraj ho v horách zabila zima.",
+   "set": "ladovec",
+   "cam": [
+    0.5,
+    0.5,
+    1.0,
+    1.2
+   ],
+   "puppets": [
+    {
+     "kind": "otzi",
+     "x": 0.5,
+     "s": 0.26,
+     "face": 1,
+     "arm": [
+      1.0,
+      0.6
+     ],
+     "hold": "bow",
+     "lean": 0.2
+    }
+   ],
+   "hold": 0.14,
+   "big": [
+    {
+     "t": "ÖTZI",
+     "at": "@Ötzi",
+     "x": 0.5,
+     "y": 0.2
+    }
+   ]
+  },
+  {
+   "say": "V roku dvetisíc jeden ho znova zrentgenujú.",
+   "set": "room",
+   "cam": [
+    0.5,
+    0.72,
+    1.3,
+    1.3
+   ],
+   "puppets": [
+    {
+     "kind": "otzi",
+     "x": 0.66,
+     "s": 0.26,
+     "face": 1,
+     "y": 0.8,
+     "lean": 1.45
+    },
+    {
+     "kind": "muz",
+     "x": 0.7,
+     "s": 0.28,
+     "face": -1
+    }
+   ],
+   "hold": 0.14,
+   "big": [
+    {
+     "t": "2001",
+     "at": "@dvetisíc",
+     "x": 0.5,
+     "y": 0.2
+    }
+   ]
+  },
+  {
+   "say": "V ľavom pleci má kamenný hrot šípu. Niekto ho zozadu trafil šípom.",
+   "set": "sedlo",
+   "cam": [
+    0.4,
+    0.55,
+    1.2,
+    1.5
+   ],
+   "puppets": [
+    {
+     "kind": "otzi",
+     "x": 0.5,
+     "s": 0.26,
+     "face": 1,
+     "sit": true,
+     "arm": [
+      1.4,
+      0.6
+     ],
+     "lean": 0.7
+    }
+   ],
+   "hold": 0.14,
+   "red": {
+    "kind": "arrow",
+    "x": 0.4,
+    "y": 0.45,
+    "at": "@hrot"
+   },
+   "big": [
+    {
+     "t": "ZABITÝ",
+     "at": "@trafil",
+     "x": 0.5,
+     "y": 0.2
+    }
+   ],
+   "sfx": [
+    [
+     "knock",
+     "@trafil"
+    ]
+   ]
+  },
+  {
+   "say": "A vrah mu nevzal najcennejšiu vec. Akú a prečo, sa dozvieš v dlhom videu.",
+   "set": "sedlo",
+   "cam": [
+    0.6,
+    0.72,
+    1.3,
+    1.3
+   ],
+   "puppets": [
+    {
+     "kind": "otzi",
+     "x": 0.62,
+     "s": 0.26,
+     "face": 1,
+     "y": 0.8,
+     "lean": 1.45
+    }
+   ],
+   "hold": 0.14,
+   "red": {
+    "kind": "axe",
+    "x": 0.66,
+    "y": 0.6,
+    "at": "@najcennejšiu"
+   },
+   "big": [
+    {
+     "t": "?",
+     "at": "@Akú",
+     "x": 0.5,
+     "y": 0.2
+    }
+   ]
+  }
+ ],
+ "thumb_file": "ladovec_sip_thumb.jpg",
+ "sources": [
+  "https://en.wikipedia.org/wiki/%C3%96tzi",
+  "https://www.iceman.it/en/the-discovery/",
+  "https://www.nationalgeographic.com/history/article/scientists-reconstruct-otzi-iceman-final-climb",
+  "https://www.nationalgeographic.com/history/article/tzi-the-iceman-what-we-know-30-years-after-his-discovery",
+  "https://www.history.com/articles/cracking-the-worlds-oldest-cold-case",
+  "https://www.livescience.com/56199-otzi-iceman-killed-by-sneak-attack.html",
+  "https://archive.archaeology.org/9805/newsbriefs/iceman.html"
+ ],
+ "thumb": {
+  "set": "sedlo",
+  "cam": [
+   0.5,
+   0.5,
+   1,
+   1
+  ],
+  "puppets": []
+ },
+ "post": {
+  "sk": {
+   "title": "Mysleli si, že umrzol. Potom našli hrot šípu",
+   "question": "Čo by si si myslel ty, keby si ho našiel?",
+   "hashtags": "#ötzi #história #alpy #shorts",
+   "description": "Ötzi, muž z ľadovca v Alpách: našli ho v roku 1991, je starý vyše 5000 rokov a v roku 2001 röntgen ukázal v jeho ľavom pleci kamenný hrot šípu. Celý príbeh je v dlhom videu.\n\nZdroje:\nhttps://en.wikipedia.org/wiki/%C3%96tzi\nhttps://www.iceman.it/en/the-discovery/\nhttps://www.nationalgeographic.com/history/article/scientists-reconstruct-otzi-iceman-final-climb\nhttps://www.nationalgeographic.com/history/article/tzi-the-iceman-what-we-know-30-years-after-his-discovery\nhttps://www.history.com/articles/cracking-the-worlds-oldest-cold-case\nhttps://www.livescience.com/56199-otzi-iceman-killed-by-sneak-attack.html\nhttps://archive.archaeology.org/9805/newsbriefs/iceman.html"
+  }
+ }
+}

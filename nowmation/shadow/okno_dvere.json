@@ -1,0 +1,353 @@
+{
+ "slug": "okno_dvere",
+ "kind": "short",
+ "only": "sk",
+ "pair": "okno",
+ "angle": "choice",
+ "mood": "tension",
+ "date": "2027-01-04",
+ "scenes": [
+  {
+   "say": "Na dvere ti búcha gróf Thurn. Chce, aby si mu vydala zraneného muža.",
+   "set": "night",
+   "cam": [
+    0.65,
+    0.5,
+    1.0,
+    1.25
+   ],
+   "puppets": [
+    {
+     "kind": "pan",
+     "x": 0.82,
+     "s": 0.3,
+     "face": -1,
+     "arm2": [
+      1.9,
+      0.5
+     ],
+     "arm_at": "@búcha",
+     "beat": 0.4
+    },
+    {
+     "kind": "zena",
+     "x": 0.56,
+     "s": 0.28,
+     "face": 1
+    }
+   ],
+   "hold": 0.14,
+   "big": [
+    {
+     "t": "BUM BUM",
+     "at": "@búcha",
+     "x": 0.5,
+     "y": 0.2
+    }
+   ],
+   "sfx": [
+    [
+     "knock",
+     "@búcha"
+    ]
+   ]
+  },
+  {
+   "say": "Praha, dvadsiateho tretieho mája tisíc šesťsto osemnásť.",
+   "set": "town",
+   "cam": [
+    0.5,
+    0.5,
+    1.0,
+    1.2
+   ],
+   "puppets": [
+    {
+     "kind": "muz",
+     "x": 0.4,
+     "s": 0.2,
+     "face": 1,
+     "dur": 2,
+     "from": 0.15
+    }
+   ],
+   "hold": 0.14,
+   "big": [
+    {
+     "t": "1618",
+     "at": "@tisíc",
+     "x": 0.5,
+     "y": 0.2
+    }
+   ]
+  },
+  {
+   "say": "Voláš sa Polyxena z Lobkovic. Tvoj muž je práve vo Viedni.",
+   "set": "room",
+   "cam": [
+    0.6,
+    0.5,
+    1.1,
+    1.35
+   ],
+   "puppets": [
+    {
+     "kind": "zena",
+     "x": 0.62,
+     "s": 0.3,
+     "face": -1,
+     "arm2": [
+      1.4,
+      0.4
+     ],
+     "arm_at": "@Polyxena"
+    }
+   ],
+   "hold": 0.14,
+   "big": [
+    {
+     "t": "POLYXENA",
+     "at": "@Polyxena",
+     "x": 0.5,
+     "y": 0.2
+    }
+   ]
+  },
+  {
+   "say": "V ten deň ráno vyhodili z okna hradu dvoch cisárových miestodržiteľov.",
+   "set": "hradokno",
+   "cam": [
+    0.5,
+    0.4,
+    1.0,
+    1.2
+   ],
+   "puppets": [
+    {
+     "kind": "richtar",
+     "x": 0.36,
+     "s": 0.14,
+     "face": 1,
+     "yfrom": 0.1,
+     "y": 0.86,
+     "spin": 1.45,
+     "dur": 1.3,
+     "at": "@vyhodili",
+     "arm": [
+      2.6,
+      0.3
+     ]
+    }
+   ],
+   "hold": 0.14,
+   "red": {
+    "kind": "okno",
+    "x": 0.5,
+    "y": 0.21,
+    "at": "@okna"
+   }
+  },
+  {
+   "say": "Jeden z nich, Slavata, teraz leží u teba doma v bezvedomí. Priniesli ho sluhovia.",
+   "set": "room",
+   "cam": [
+    0.5,
+    0.5,
+    1.05,
+    1.3
+   ],
+   "puppets": [
+    {
+     "kind": "richtar",
+     "x": 0.4,
+     "s": 0.18,
+     "face": 1,
+     "y": 0.79,
+     "lean": 1.45
+    },
+    {
+     "kind": "zena",
+     "x": 0.72,
+     "s": 0.28,
+     "face": -1
+    }
+   ],
+   "hold": 0.14,
+   "red": {
+    "kind": "candle",
+    "x": 0.7,
+    "y": 0.5,
+    "at": "@bezvedomí"
+   }
+  },
+  {
+   "say": "Za dverami stojí muž, ktorý dnes ráno viedol dav na hrade.",
+   "set": "night",
+   "cam": [
+    0.6,
+    0.5,
+    1.1,
+    1.3
+   ],
+   "puppets": [
+    {
+     "kind": "pan",
+     "x": 0.82,
+     "s": 0.3,
+     "face": -1,
+     "arm2": [
+      1.9,
+      0.5
+     ],
+     "arm_at": "@viedol"
+    },
+    {
+     "kind": "zena",
+     "x": 0.56,
+     "s": 0.28,
+     "face": 1
+    }
+   ],
+   "hold": 0.14
+  },
+  {
+   "say": "Vydáš ho, alebo povieš nie?",
+   "set": "night",
+   "cam": [
+    0.6,
+    0.5,
+    1.2,
+    1.4
+   ],
+   "puppets": [
+    {
+     "kind": "zena",
+     "x": 0.56,
+     "s": 0.28,
+     "face": 1,
+     "arm2": [
+      1.2,
+      0.3
+     ],
+     "arm_at": "@Vydáš"
+    },
+    {
+     "kind": "pan",
+     "x": 0.82,
+     "s": 0.3,
+     "face": -1
+    }
+   ],
+   "hold": 0.14,
+   "big": [
+    {
+     "t": "?",
+     "at": "@nie",
+     "x": 0.5,
+     "y": 0.2
+    }
+   ]
+  },
+  {
+   "say": "Ty povieš nie. A Thurn odíde bez neho.",
+   "set": "night",
+   "cam": [
+    0.6,
+    0.5,
+    1.25,
+    1.05
+   ],
+   "puppets": [
+    {
+     "kind": "zena",
+     "x": 0.56,
+     "s": 0.28,
+     "face": 1,
+     "arm2": [
+      1.5,
+      0.2
+     ],
+     "arm_at": "@nie"
+    },
+    {
+     "kind": "pan",
+     "x": 1.15,
+     "s": 0.3,
+     "face": 1,
+     "dur": 2.5,
+     "at": "@odíde",
+     "from": 0.8
+    }
+   ],
+   "hold": 0.14,
+   "big": [
+    {
+     "t": "NIE",
+     "at": "@nie",
+     "x": 0.5,
+     "y": 0.2
+    }
+   ],
+   "sfx": [
+    [
+     "knock",
+     "@nie"
+    ]
+   ]
+  },
+  {
+   "say": "Prečo Slavata letel z okna a kto letel s ním, je v dlhom videu.",
+   "set": "night",
+   "cam": [
+    0.6,
+    0.5,
+    1.0,
+    1.25
+   ],
+   "puppets": [
+    {
+     "kind": "zena",
+     "x": 0.56,
+     "s": 0.28,
+     "face": 1
+    }
+   ],
+   "hold": 0.14,
+   "red": {
+    "kind": "key",
+    "x": 0.3,
+    "y": 0.42,
+    "at": "@dlhom"
+   }
+  }
+ ],
+ "thumb_file": "okno_dvere_thumb.jpg",
+ "sources": [
+  "https://en.wikipedia.org/wiki/Defenestrations_of_Prague",
+  "https://en.wikipedia.org/wiki/Filip_Fabricius",
+  "https://www.novinky.cz/clanek/koktejl-da-habt-ihr-den-anderen-zazni-na-prazskem-hrade-a-slavata-leti-z-okna-15479",
+  "https://english.radio.cz/node/8889193",
+  "https://germanhistorydocs.ghi-dc.org/pdf/eng/83_Defenstration_ENG.pdf",
+  "https://en.wikipedia.org/wiki/Vilem_Slavata_of_Chlum",
+  "https://en.wikipedia.org/wiki/Polyxena_of_Lobkowicz",
+  "https://www.worldhistory.org/Thirty_Years'_War/"
+ ],
+ "thumb": {
+  "set": "hradokno",
+  "cam": [
+   0.5,
+   0.5,
+   1,
+   1
+  ],
+  "puppets": []
+ },
+ "post": {
+  "sk": {
+   "title": "Thurn búcha na dvere. Vydáš zraneného muža?",
+   "question": "Vydal by si ho, alebo by si povedal nie?",
+   "hashtags": "#história #praha #defenestrácia #shorts",
+   "description": "Praha, 23. mája 1618: sluhovia priniesli miestodržiteľa Viléma Slavatu, ktorého v ten deň vyhodili z okna Pražského hradu, do paláca Lobkovicovcov. Polyxena z Lobkovic ho grófovi Thurnovi nevydala. Pocity sú dokreslené. Celý príbeh je v dlhom videu.\n\nZdroje:\nhttps://en.wikipedia.org/wiki/Defenestrations_of_Prague\nhttps://en.wikipedia.org/wiki/Filip_Fabricius\nhttps://www.novinky.cz/clanek/koktejl-da-habt-ihr-den-anderen-zazni-na-prazskem-hrade-a-slavata-leti-z-okna-15479\nhttps://english.radio.cz/node/8889193\nhttps://germanhistorydocs.ghi-dc.org/pdf/eng/83_Defenstration_ENG.pdf\nhttps://en.wikipedia.org/wiki/Vilem_Slavata_of_Chlum\nhttps://en.wikipedia.org/wiki/Polyxena_of_Lobkowicz\nhttps://www.worldhistory.org/Thirty_Years'_War/"
+  }
+ }
+}

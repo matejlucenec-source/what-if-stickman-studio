@@ -3,7 +3,7 @@
     python3 shadow.py item.json out [--fmt 9x16|16x9] [--preview] [--stills 1.0,...]
 Paper scenery in layers with a lantern behind it, jointed black puppets with a warm rim, ONE red thing that matters.
 Item: {"slug","mood","post":{"sk":{..}},"scenes":[{"say","set":"town|townnight|tavern|church|night|room|gate|citygate|gateshut|road|lazaret","cam":[x,y,zoom0,zoom1],
-  "puppets":[{"kind":"kat|richtar|zena|chlapec|muz|turek|napoleon", "sit", "crown", "open"|"cut" (turek),"x","s","face":-1|1,"from":x0,"at","arm":[a0,a1],"arm_at","lean","walk":true,"hold":"sword|purse|lantern|bread"}],
+  "puppets":[{"kind":"kat|richtar|zena|chlapec|muz|turek|napoleon|pan", "yfrom"+"spin" (thrown: falls from yfrom to y), "sit", "crown", "open"|"cut" (turek),"x","s","face":-1|1,"from":x0,"at","arm":[a0,a1],"arm_at","lean","walk":true,"hold":"sword|purse|lantern|bread"}],
   "red":{"x","y","kind":"purse|heart|candle|door"}, "sfx":[["knock","@word"]]}]}      x in frame widths, s = puppet height in frame heights"""
 import argparse, json, math, os, random, sys
 import cairocffi as cairo, cv2, numpy as np
@@ -94,12 +94,26 @@ def puppet(c, p, t, a, b):
         c.save(); c.translate(9, -99); c.scale(1.2, .9); c.arc(0, 0, 11, 0, 2 * PI); c.restore(); c.fill(); c.arc(9, -110, 3, 0, 2 * PI); c.fill()                    # turban + plume
         c.set_line_width(2.2); c.move_to(20, -62); c.line_to(44, -86); c.stroke(); c.arc(45, -87, 2.6, 0, 2 * PI); c.fill()                     # the long pipe
         h = limb(c, 2, -76, a, b, 16, 16, 7, 5.4)
+    elif k == 'pan':                                                                    # 1618 nobleman: wide hat with a plume, short cape, rapier at the hip (okno, 2027-01-04)
+        legs(c, p.get('walk'), t, -40, 6.5); c.move_to(-8, -80); c.curve_to(-12, -66, -12, -52, -12, -40); c.line_to(12, -40); c.curve_to(12, -54, 12, -68, 9, -81); c.close_path(); c.fill()
+        c.move_to(6, -80); c.curve_to(16 + sw, -66, 20 + sw, -52, 22 + sw * 1.4, -44); c.line_to(8, -46); c.close_path(); c.fill()                    # cape
+        c.set_line_width(2.2); c.move_to(-4, -46); c.line_to(-26, -14); c.stroke()                                                                   # rapier
+        head(c, 0, -89, 7, .3, .1); c.move_to(-7.5, -86); c.curve_to(-12, -80, -9, -74, -5, -73); c.curve_to(-1, -78, 2, -82, 1, -86); c.close_path(); c.fill()   # pointed beard
+        c.save(); c.translate(1, -96); c.scale(1, .3); c.arc(0, 0, 16, 0, 2 * PI); c.restore(); c.fill(); fill(c, [(-8, -96), (-6, -106), (7, -106), (9, -96)])
+        c.move_to(6, -104); c.curve_to(16, -116, 24, -110, 28, -100); c.curve_to(22, -106, 16, -106, 9, -101); c.close_path(); c.fill(); h = limb(c, -4, -75, a, b, 16, 16, 7, 5.4)
+    elif k == 'otzi' and not p.get('sit'):                                                                 # the man from the ice: fur cap, grass cape, quiver on the back (ladovec, 2027-01-04)
+        legs(c, p.get('walk'), t, -40, 6.5); c.move_to(-8, -80); c.curve_to(-12, -66, -12, -52, -12, -38); c.line_to(12, -38); c.curve_to(12, -54, 12, -68, 9, -81); c.close_path(); c.fill()
+        fill(c, [(-10, -82), (12, -82), (16 + sw * .4, -44)] + [(16 - i * 4 + sw * .4 * (i % 2), -40 + (i % 2) * 5) for i in range(8)] + [(-14, -44)])     # grass cape with a ragged hem
+        c.save(); c.translate(13, -70); c.rotate(.35); c.rectangle(-3, -14, 6, 34); c.fill(); [(c.move_to(x, -14), c.line_to(x + 1, -24)) for x in (-2, 0, 2)]; c.set_line_width(1.2); c.stroke(); c.restore()   # quiver
+        head(c, 0, -89, 7, .3, .12); c.move_to(-7.5, -86); c.curve_to(-12, -80, -9, -72, -4, -70); c.curve_to(0, -76, 2, -82, 1, -86); c.close_path(); c.fill()   # beard
+        c.arc(0.5, -95, 8.6, PI * 1.02, PI * 1.98); c.fill(); fill(c, [(-8.6, -95), (9.6, -95), (9, -92), (-8, -92)]); h = limb(c, -4, -75, a, b, 16, 16, 7, 5.4)
     elif k == 'napoleon':
         legs(c, p.get('walk'), t, -40, 6.5); c.move_to(-7, -80); c.curve_to(-11, -64, -11, -50, -12, -38); c.line_to(12, -38); c.curve_to(14, -50, 17, -58, 19, -42); c.line_to(13, -66); c.curve_to(12, -72, 11, -78, 8, -81); c.close_path(); c.fill()
         head(c, 0, -89, 7, .26, .08); fill(c, [(-16, -93), (-14, -101), (-8, -108), (0, -111), (8, -108), (14, -101), (16, -93), (0, -96)]); h = limb(c, -4, -75, a, b, 16, 16, 7, 5.4)
     elif p.get('sit'):                                                                   # seated on a low stool (the hidden player in the box)
         c.set_line_cap(cairo.LINE_CAP_ROUND); c.set_line_width(6.5); c.move_to(0, -42); c.line_to(-20, -40); c.line_to(-22, -2); c.stroke(); c.move_to(-21, -1); c.line_to(-28, -1); c.stroke()
-        fill(c, [(-6, -42), (10, -42), (10, -38), (-6, -38)]); [fill(c, [(x - 1.4, -38), (x + 1.4, -38), (x + 1.4, 0), (x - 1.4, 0)]) for x in (-4, 8)]
+        if k == 'otzi': fill(c, [(-10, -38), (-6, -44), (8, -45), (16, -36), (20, 0), (-12, 0)])          # a rock on the mountain pass
+        else: fill(c, [(-6, -42), (10, -42), (10, -38), (-6, -38)]); [fill(c, [(x - 1.4, -38), (x + 1.4, -38), (x + 1.4, 0), (x - 1.4, 0)]) for x in (-4, 8)]
         c.move_to(-7, -80); c.curve_to(-11, -64, -10, -50, -8, -40); c.line_to(10, -40); c.curve_to(10, -52, 11, -66, 8, -81); c.close_path(); c.fill(); head(c, 0, -89, 7, .25, 0); c.arc(1, -93, 8, PI * .98, PI * 2.02); c.fill()
         h = limb(c, -3, -74, a, b, 15, 15, 6, 4.8)
     else:
@@ -115,6 +129,8 @@ def puppet(c, p, t, a, b):
     if hold == 'valaska': c.save(); c.translate(*h); c.rotate(p.get('sword', .2)); c.set_line_width(2.4); c.move_to(0, 30); c.line_to(0, -48); c.stroke(); fill(c, [(0, -50), (-11, -52), (-13, -44), (-9, -40), (0, -43)]); fill(c, [(0, -51), (5, -50), (0, -45)]); c.restore()
     if p.get('crown'): fill(c, [(-6, -95), (-7, -103), (-3.5, -99), (0, -105), (3.5, -99), (7, -103), (6, -95)])
     if hold == 'candle': c.rectangle(h[0] - 2, h[1] - 10, 4, 10); c.fill(); c.move_to(h[0], h[1] - 18); c.curve_to(h[0] + 3, h[1] - 13, h[0] + 2, h[1] - 10, h[0], h[1] - 10); c.curve_to(h[0] - 2, h[1] - 10, h[0] - 3, h[1] - 13, h[0], h[1] - 18); c.fill()
+    if hold == 'quill': c.save(); c.translate(*h); c.rotate(-.5); c.set_line_width(1.2); c.move_to(0, 4); c.line_to(0, -20); c.stroke(); c.move_to(0, -20); c.curve_to(5, -14, 5, -4, 0, 2); c.curve_to(-1, -8, -1, -14, 0, -20); c.fill(); c.restore()
+    if hold == 'bow': c.save(); c.translate(*h); c.set_line_width(2.4); c.arc(26, 0, 30, PI * .6, PI * 1.4); c.stroke(); c.set_line_width(.8); c.move_to(26 + 30 * math.cos(PI * .6), 30 * math.sin(PI * .6)); c.line_to(26 + 30 * math.cos(PI * 1.4), 30 * math.sin(PI * 1.4)); c.stroke(); c.restore()
     if hold == 'cane': c.set_line_width(2.4); c.move_to(*h); c.line_to(h[0] - 1, 0); c.stroke()
     return h
 
@@ -299,6 +315,35 @@ def L_museum(c, W, H):                                       # a big town buildi
     c.set_operator(cairo.OPERATOR_CLEAR)
     for i in range(6): X = x0 + (x1 - x0) * (i + .5) / 6; c.rectangle(X - (x1 - x0) * .035, H * .5, (x1 - x0) * .07, H * .14); c.fill()
     c.set_operator(cairo.OPERATOR_OVER)
+def L_bigwin(c, W, H):                                        # the Bohemian chancellery: dark wall, one tall arched window, a tiled stove (okno 2027-01-04)
+    c.rectangle(-W, -H, 3 * W, H * 1.8); c.fill(); c.set_operator(cairo.OPERATOR_CLEAR); x0, x1 = (W * .5, W * .86) if H > W else (W * .55, W * .78)
+    c.move_to(x0, H * .62); c.line_to(x0, H * .3); c.curve_to(x0, H * .2, x1, H * .2, x1, H * .3); c.line_to(x1, H * .62); c.close_path(); c.fill(); c.set_operator(cairo.OPERATOR_OVER)
+    c.set_line_width(H * .009); xm = (x0 + x1) / 2; c.move_to(xm, H * .22); c.line_to(xm, H * .62); c.move_to(x0, H * .42); c.line_to(x1, H * .42); c.stroke(); fill(c, [(x0 - H * .02, H * .62), (x1 + H * .02, H * .62), (x1 + H * .02, H * .64), (x0 - H * .02, H * .64)])
+def L_stove(c, W, H):
+    X = W * (.04 if H > W else .1); w = H * .14; fill(c, [(X, H * .8), (X, H * .42), (X + w * .1, H * .4), (X + w * .9, H * .4), (X + w, H * .42), (X + w, H * .8)]); fill(c, [(X + w * .2, H * .4), (X + w * .3, H * .33), (X + w * .7, H * .33), (X + w * .8, H * .4)])
+def L_facade(c, W, H):                                       # the castle wall from the moat: rows of windows, the open one up high, the steep slope under it
+    x0 = W * (.42 if H > W else .5); c.rectangle(x0, -H * .1, W * 1.2, H * .78); c.fill(); fill(c, [(x0 - H * .02, -H * .1), (x0, -H * .1), (x0, H * .68), (x0 - H * .02, H * .68)])
+    c.set_operator(cairo.OPERATOR_CLEAR)
+    for j, yy in enumerate((.12, .3, .48)):
+        for i in range(6):
+            X = x0 + H * (.05 + i * .11)
+            if X < W * 1.05: c.rectangle(X, H * yy, H * .045, H * .09); c.fill()
+    c.set_operator(cairo.OPERATOR_OVER)
+    c.move_to(-W, H * 1.2); c.line_to(-W, H * .86); c.line_to(W * .1, H * .86); c.curve_to(W * .25, H * .84, x0 - W * .08, H * .7, x0 + W * .05, H * .66); c.line_to(W * 2, H * .66); c.line_to(W * 2, H * 1.2); c.close_path(); c.fill()
+
+
+def L_peaks(y, seed, n, hmin, hmax, snow=False):              # Alpine ridge: sharp peaks; snow = pale ice tongues cut out of the dark (ladovec 2027-01-04)
+    def f(c, W, H):
+        r = random.Random(seed); pts = [(-W * .2, H * 1.2), (-W * .2, y * H)]; k = n if H > W else max(3, n // 2)
+        for i in range(k + 1): x = -W * .1 + i * W * 1.2 / k; pts += [(x - W * .6 / k, y * H - r.uniform(hmin, hmax) * H * .35), (x, y * H - r.uniform(hmin, hmax) * H)]
+        pts += [(W * 1.2, y * H), (W * 1.2, H * 1.2)]; fill(c, pts)
+        if snow:
+            c.set_operator(cairo.OPERATOR_CLEAR); r = random.Random(seed + 1)
+            for i in range(k + 1): x = -W * .1 + i * W * 1.2 / k; h = r.uniform(hmin, hmax) * H * .3; fill(c, [(x, y * H - h * 2.6), (x + W * .05 / k * 4, y * H - h * 1.6), (x + W * .02, y * H - h * 1.9), (x - W * .03, y * H - h * 1.5)])
+            c.set_operator(cairo.OPERATOR_OVER)
+    return f
+
+
 def L_firs(y, seed, n, hmin, hmax):                          # spruce forest of the Fatra
     def f(c, W, H):
         r = random.Random(seed)
@@ -334,6 +379,11 @@ SETS = {'mine': ('fire', (.5, .5), MINE), 'minelow': ('fire', (.42, .56), [(.5, 
         'salon': ('holy', (.5, .4), [(.7, L_arches(2, .62)), (.94, L_ground(.82))]),
         'skrina': ('fire', (.62, .6), [(.55, L_planks), (.95, L_boxframe)]),
         'burn': ('fire', (.5, .5), [(.42, L_town(.7, 13, .05, .09, .05, .1, 0)), (.86, L_museum), (.95, L_ground(.8))]),
+        'kancel': ('dusk', (.68, .4), [(.6, L_bigwin), (.88, L_stove), (.95, L_ground(.8))]),
+        'hradokno': ('dusk', (.7, .3), [(.42, L_hills(.7, 4, .03)), (.9, L_facade)]),
+        'ladovec': ('night', (.6, .3), [(.4, L_peaks(.62, 3, 7, .2, .34, True)), (.7, L_peaks(.74, 8, 5, .06, .14)), (.95, L_ground(.8))]),
+        'sedlo': ('dusk', (.7, .3), [(.4, L_peaks(.66, 5, 6, .14, .3, True)), (.95, L_ground(.8))]),
+        'udolie': ('dusk', (.5, .4), [(.4, L_peaks(.5, 9, 5, .1, .2)), (.7, L_firs(.72, 5, 14, .14, .24)), (.95, L_ground(.82))]),
         'forest': ('dusk', (.5, .4), [(.4, L_firs(.6, 2, 26, .1, .18)), (.7, L_firs(.72, 5, 14, .18, .28)), (.95, L_ground(.8))])}
 EXTRA = {'salon': [(.97, L_chandelier)], 'cell': [(.98, L_bars)], 'mine': [(.97, L_props((-.02, .86), .15, .81, .034))], 'minedark': [(.97, L_props((-.02, .86), .15, .81, .034))], 'crash': [(.97, L_props((.3,), .15, .81, .034, 0)), (.97, L_rubble(.82, 4))], 'square': [(.97, L_crowd(.74, .3, 6, 5))], 'council': [(.96, L_council)], 'desk': [(.97, L_desk)], 'tavern': [(.97, L_table(.06, .4, .655)), (.97, L_mugs((.14,), .655))], 'church': [(.95, L_pews(.665, (.72, .86, 1.0), .2))], 'room': []}
 
@@ -410,6 +460,14 @@ def red(frame, q, W, H, lt, hi):
     elif k == 'bellows':                                     # Kempelen's speaking machine: bellows (the lungs), a box, a mouth
         k_ = 1 + .12 * math.sin(lt * 3); fill(c, [(-130, -40 * k_), (-40, -10), (-40, 10), (-130, 40 * k_)]); c.rectangle(-40, -36, 80, 72); c.fill(); fill(c, [(40, -14), (110, -40), (110, 40), (40, 14)])
         c.set_source_rgb(1, .9, .7); c.set_line_width(4); [(c.move_to(-130 + d, -40 * k_ * (1 - d / 90) - 10 * d / 90), c.line_to(-130 + d, 40 * k_ * (1 - d / 90) + 10 * d / 90), c.stroke()) for d in (22, 45, 68)]
+    elif k == 'okno':                                        # the window of the chancellery: an arched frame with a cross
+        c.set_line_width(16); c.move_to(-60, 110); c.line_to(-60, -40); c.curve_to(-60, -110, 60, -110, 60, -40); c.line_to(60, 110); c.close_path(); c.stroke(); c.set_line_width(9); c.move_to(0, -96); c.line_to(0, 110); c.move_to(-60, 10); c.line_to(60, 10); c.stroke()
+    elif k == 'pero':                                        # a goose quill
+        c.save(); c.rotate(.5); c.move_to(0, -130); c.curve_to(44, -80, 40, 20, 4, 90); c.curve_to(-30, 20, -34, -80, 0, -130); c.fill(); c.set_source_rgb(.45, .04, .04); c.set_line_width(4); c.move_to(0, -120); c.line_to(4, 120); c.stroke(); c.restore()
+    elif k == 'axe':                                         # the copper axe: a yew haft, the small bright blade
+        c.save(); c.rotate(-.5); c.set_line_width(16); c.move_to(0, 130); c.curve_to(10, 40, -6, -40, 4, -110); c.stroke(); fill(c, [(0, -118), (60, -134), (74, -96), (62, -66), (0, -84)]); c.restore()
+    elif k == 'arrow':                                       # a flint arrowhead on a broken shaft
+        c.save(); c.rotate(.7); fill(c, [(0, -120), (34, -40), (12, -30), (12, -20), (-12, -20), (-12, -30), (-34, -40)]); c.set_line_width(12); c.move_to(0, -20); c.line_to(0, 80); c.stroke(); c.restore()
     elif k == 'heart': c.scale(1 + .08 * abs(math.sin(lt * 4)), 1 + .08 * abs(math.sin(lt * 4))); c.move_to(0, 52); c.curve_to(-88, -10, -46, -72, 0, -28); c.curve_to(46, -72, 88, -10, 0, 52); c.fill()
     m = arr(s); over(frame, m[..., :3], m[..., 3])
 
@@ -425,7 +483,9 @@ def draw(sc, st, lt, dur, W, H, words, cap, t):
         if v < 0: continue
         e = 1 - (1 - min(1, v / p.get('dur', .8))) ** 3; x = p.get('from', p['x']) + (p['x'] - p.get('from', p['x'])) * e; mov = e < .97 and 'from' in p; aa = p.get('arm', [.3, .5]); t1 = at_time(p.get('arm_at'), words); k = min(1, max(0, (lt - t1) / .35)); k = k * k * (3 - 2 * k); a2 = p.get('arm2', aa)
         a, b = aa[0] + (a2[0] - aa[0]) * k, aa[1] + (a2[1] - aa[1]) * k; a += .05 * math.sin(t * 2.2 + i) + p.get('beat', 0) * abs(math.sin(lt * 9)) * (1 if k > .5 or 'arm_at' not in p else 0)
-        s, c = surf(W, H); sc_ = p['s'] * H / 100; bob = abs(math.sin(t * 7)) * 1.2 if mov else .3 * math.sin(t * 1.9 + i); c.translate(x * W, (p.get('y', .802)) * H - bob * sc_); c.rotate((p.get('lean', 0) + .012 * math.sin(t * 1.6 + i * 2)) * (1 if p.get('face', -1) < 0 else -1)); c.scale(sc_ * (1 if p.get('face', -1) < 0 else -1), sc_); c.set_source_rgb(0, 0, 0); q = dict(p); q['walk'] = mov and p.get('walk', True)
+        y_ = p.get('y', .802); sp = 0
+        if 'yfrom' in p: ef = min(1, v / p.get('dur', .8)) ** 2; y_ = p['yfrom'] + (y_ - p['yfrom']) * ef; sp = p.get('spin', 0) * ef; mov = False    # thrown: falls with gravity, turns over (okno 2027-01-04)
+        s, c = surf(W, H); sc_ = p['s'] * H / 100; bob = abs(math.sin(t * 7)) * 1.2 if mov else .3 * math.sin(t * 1.9 + i); c.translate(x * W, y_ * H - bob * sc_); c.rotate((p.get('lean', 0) + sp + .012 * math.sin(t * 1.6 + i * 2)) * (1 if p.get('face', -1) < 0 else -1)); c.scale(sc_ * (1 if p.get('face', -1) < 0 else -1), sc_); c.set_source_rgb(0, 0, 0); q = dict(p); q['walk'] = mov and p.get('walk', True)
         puppet(c, q, t, a, b); m = arr(s)[..., 3]; solid(f, m, DARK, hi)
     if sc.get('red') and lt >= at_time(sc['red'].get('at'), words): red(f, sc['red'], W, H, t, hi)
     z = cam[2] + (cam[3] - cam[2]) * u; cx = min(max(cam[0] * W, W / 2 / z), W - W / 2 / z); cy = min(max(cam[1] * H, H / 2 / z), H - H / 2 / z); f = cv2.warpAffine(f, np.float32([[z, 0, W / 2 - cx * z], [0, z, H / 2 - cy * z]]), (W, H), borderMode=cv2.BORDER_REPLICATE)

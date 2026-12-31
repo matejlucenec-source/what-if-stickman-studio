@@ -1,0 +1,331 @@
+{
+ "slug": "ladovec_obzri",
+ "kind": "short",
+ "only": "sk",
+ "pair": "ladovec",
+ "angle": "choice",
+ "mood": "tension",
+ "date": "2027-01-04",
+ "scenes": [
+  {
+   "say": "Za tebou niekto napína luk. Obzrieš sa?",
+   "set": "sedlo",
+   "cam": [
+    0.6,
+    0.55,
+    1.0,
+    1.25
+   ],
+   "puppets": [
+    {
+     "kind": "otzi",
+     "x": 0.3,
+     "s": 0.28,
+     "face": 1,
+     "sit": true,
+     "arm": [
+      1.4,
+      0.6
+     ]
+    },
+    {
+     "kind": "muz",
+     "x": 0.86,
+     "s": 0.2,
+     "face": -1,
+     "hold": "bow",
+     "arm": [
+      1.6,
+      0.2
+     ],
+     "arm2": [
+      1.7,
+      0.1
+     ],
+     "arm_at": "@napína"
+    }
+   ],
+   "hold": 0.14,
+   "big": [
+    {
+     "t": "?",
+     "at": 0,
+     "x": 0.5,
+     "y": 0.2
+    }
+   ],
+   "sfx": [
+    [
+     "knock",
+     "@luk"
+    ]
+   ]
+  },
+  {
+   "say": "Alpy, pred vyše päťtisíc rokmi. Sedíš vo výške vyše tritisíc metrov.",
+   "set": "sedlo",
+   "cam": [
+    0.5,
+    0.5,
+    1.0,
+    1.2
+   ],
+   "puppets": [
+    {
+     "kind": "otzi",
+     "x": 0.42,
+     "s": 0.28,
+     "face": 1,
+     "sit": true,
+     "arm": [
+      1.4,
+      0.6
+     ]
+    }
+   ],
+   "hold": 0.14,
+   "big": [
+    {
+     "t": "3210 m",
+     "at": "@tritisíc",
+     "x": 0.5,
+     "y": 0.2
+    }
+   ]
+  },
+  {
+   "say": "Pol dňa si stúpal z údolia. Pravú ruku máš porezanú až po kosť.",
+   "set": "ladovec",
+   "cam": [
+    0.5,
+    0.5,
+    1.05,
+    1.3
+   ],
+   "puppets": [
+    {
+     "kind": "otzi",
+     "x": 0.5,
+     "s": 0.26,
+     "face": 1,
+     "arm": [
+      1.0,
+      0.6
+     ],
+     "hold": "bow",
+     "dur": 3,
+     "from": 0.2
+    }
+   ],
+   "hold": 0.14,
+   "red": {
+    "kind": "heart",
+    "x": 0.5,
+    "y": 0.36,
+    "at": "@kosť"
+   }
+  },
+  {
+   "say": "Teraz si zložíš veci, sadneš si a ješ mäso z kozorožca. Aspoň tak si to myslí vyšetrovateľ.",
+   "set": "sedlo",
+   "cam": [
+    0.45,
+    0.55,
+    1.1,
+    1.35
+   ],
+   "puppets": [
+    {
+     "kind": "otzi",
+     "x": 0.42,
+     "s": 0.28,
+     "face": 1,
+     "sit": true,
+     "arm": [
+      1.4,
+      0.6
+     ],
+     "arm2": [
+      2.2,
+      0.4
+     ],
+     "arm_at": "@ješ"
+    }
+   ],
+   "hold": 0.14,
+   "red": {
+    "kind": "axe",
+    "x": 0.74,
+    "y": 0.62,
+    "at": "@veci"
+   }
+  },
+  {
+   "say": "Tvoj luk ešte nie je hotový. Skoro žiadny šíp nemá hrot.",
+   "set": "udolie",
+   "cam": [
+    0.5,
+    0.5,
+    1.05,
+    1.3
+   ],
+   "puppets": [
+    {
+     "kind": "otzi",
+     "x": 0.45,
+     "s": 0.28,
+     "face": 1,
+     "arm": [
+      1.0,
+      0.6
+     ],
+     "hold": "bow"
+    }
+   ],
+   "hold": 0.14,
+   "red": {
+    "kind": "arrow",
+    "x": 0.72,
+    "y": 0.4,
+    "at": "@hrot"
+   }
+  },
+  {
+   "say": "Ostaneš sedieť, alebo sa obzrieš?",
+   "set": "sedlo",
+   "cam": [
+    0.45,
+    0.55,
+    1.2,
+    1.4
+   ],
+   "puppets": [
+    {
+     "kind": "otzi",
+     "x": 0.42,
+     "s": 0.28,
+     "face": 1,
+     "sit": true,
+     "arm": [
+      1.4,
+      0.6
+     ],
+     "arm2": [
+      0.6,
+      0.4
+     ],
+     "arm_at": "@obzrieš"
+    }
+   ],
+   "hold": 0.14,
+   "big": [
+    {
+     "t": "?",
+     "at": "@obzrieš",
+     "x": 0.5,
+     "y": 0.2
+    }
+   ]
+  },
+  {
+   "say": "Podľa vyšetrovateľa ostal Ötzi sedieť. Šíp ho zasiahol zozadu, asi z tridsiatich metrov.",
+   "set": "sedlo",
+   "cam": [
+    0.4,
+    0.55,
+    1.2,
+    1.5
+   ],
+   "puppets": [
+    {
+     "kind": "otzi",
+     "x": 0.5,
+     "s": 0.26,
+     "face": 1,
+     "sit": true,
+     "arm": [
+      1.4,
+      0.6
+     ],
+     "lean": 0.7
+    }
+   ],
+   "hold": 0.14,
+   "red": {
+    "kind": "arrow",
+    "x": 0.4,
+    "y": 0.45,
+    "at": "@Šíp"
+   },
+   "big": [
+    {
+     "t": "30 m",
+     "at": "@tridsiatich",
+     "x": 0.5,
+     "y": 0.2
+    }
+   ],
+   "sfx": [
+    [
+     "knock",
+     "@zasiahol"
+    ]
+   ]
+  },
+  {
+   "say": "Prečo pri ňom zostala medená sekera, je v dlhom videu.",
+   "set": "sedlo",
+   "cam": [
+    0.5,
+    0.72,
+    1.3,
+    1.3
+   ],
+   "puppets": [
+    {
+     "kind": "otzi",
+     "x": 0.66,
+     "s": 0.26,
+     "face": 1,
+     "y": 0.8,
+     "lean": 1.45
+    }
+   ],
+   "hold": 0.14,
+   "red": {
+    "kind": "axe",
+    "x": 0.7,
+    "y": 0.62,
+    "at": "@sekera"
+   }
+  }
+ ],
+ "thumb_file": "ladovec_obzri_thumb.jpg",
+ "sources": [
+  "https://en.wikipedia.org/wiki/%C3%96tzi",
+  "https://www.iceman.it/en/the-discovery/",
+  "https://www.nationalgeographic.com/history/article/scientists-reconstruct-otzi-iceman-final-climb",
+  "https://www.nationalgeographic.com/history/article/tzi-the-iceman-what-we-know-30-years-after-his-discovery",
+  "https://www.history.com/articles/cracking-the-worlds-oldest-cold-case",
+  "https://www.livescience.com/56199-otzi-iceman-killed-by-sneak-attack.html",
+  "https://archive.archaeology.org/9805/newsbriefs/iceman.html"
+ ],
+ "thumb": {
+  "set": "sedlo",
+  "cam": [
+   0.5,
+   0.5,
+   1,
+   1
+  ],
+  "puppets": []
+ },
+ "post": {
+  "sk": {
+   "title": "Za tebou niekto napína luk. Obzrieš sa?",
+   "question": "Ostal by si sedieť, alebo by si sa obzrel?",
+   "hashtags": "#ötzi #história #alpy #shorts",
+   "description": "Ötzi pred vyše 5000 rokmi: posledné jedlo zjedol krátko pred smrťou vo výške vyše 3000 metrov a šíp ho zasiahol zozadu. Že strieľal asi z 30 metrov, je záver kriminalistu Alexandra Horna. Pocity sú dokreslené. Celý príbeh je v dlhom videu.\n\nZdroje:\nhttps://en.wikipedia.org/wiki/%C3%96tzi\nhttps://www.iceman.it/en/the-discovery/\nhttps://www.nationalgeographic.com/history/article/scientists-reconstruct-otzi-iceman-final-climb\nhttps://www.nationalgeographic.com/history/article/tzi-the-iceman-what-we-know-30-years-after-his-discovery\nhttps://www.history.com/articles/cracking-the-worlds-oldest-cold-case\nhttps://www.livescience.com/56199-otzi-iceman-killed-by-sneak-attack.html\nhttps://archive.archaeology.org/9805/newsbriefs/iceman.html"
+  }
+ }
+}

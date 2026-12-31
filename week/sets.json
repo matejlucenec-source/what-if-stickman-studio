@@ -9,6 +9,16 @@
     "nowmation/shadow/banik_veza.json"
    ],
    "title": "V bani zaklopala stena. Starý baník zakričal: Von!"
+  },
+  {
+   "id": "ladovec",
+   "long": "nowmation/shadow/ladovec.json",
+   "shorts": [
+    "nowmation/shadow/ladovec_sip.json",
+    "nowmation/shadow/ladovec_obzri.json",
+    "nowmation/shadow/ladovec_metre.json"
+   ],
+   "title": "Desať rokov si mysleli, že umrzol. Potom röntgen"
   }
  ],
  "gni": [
