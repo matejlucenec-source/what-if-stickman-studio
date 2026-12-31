@@ -1,5 +1,7 @@
 # Jeden kalendár a jeden formát správ pre všetky kanály (majiteľ, 25. 12. 2026)
 
+> **NAJPRV: week/OPRAVA.md (majiteľ 31. 12. 2026, oprava všetkých kanálov). Shorty: SHORT 2 o 2 dni a SHORT 3 o 4 dni po dlhom.**
+
 | Deň | LONG + SHORT 1 | SHORT 2 | SHORT 3 | kľúč | repozitár |
 |---|---|---|---|---|---|
 | Po | Príbehobox | ut | st | pribehobox | what-if (nowmation/shadow) |
