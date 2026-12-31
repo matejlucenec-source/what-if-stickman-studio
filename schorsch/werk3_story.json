@@ -1,0 +1,100 @@
+{
+ "voices": {
+  "S": [
+   "S4b"
+  ],
+  "K": [
+   "Kundin"
+  ],
+  "L": [
+   "Ben"
+  ]
+ },
+ "lines": [
+  {
+   "id": "k1",
+   "who": "K",
+   "say": "Da leuchtet so eine Lampe."
+  },
+  {
+   "id": "s1",
+   "who": "S",
+   "say": "Wer war'n da zuletzt dran?"
+  },
+  {
+   "id": "k2",
+   "who": "K",
+   "say": "Niemand. Der war noch nie kaputt."
+  },
+  {
+   "id": "s2",
+   "who": "S",
+   "say": "Stümper."
+  },
+  {
+   "id": "s3",
+   "who": "S",
+   "say": "Da muss die Autodiagnose ran. Dit is Hightech."
+  },
+  {
+   "id": "k3",
+   "who": "K",
+   "say": "Sie googeln, wo der Motor ist?!"
+  },
+  {
+   "id": "s4",
+   "who": "S",
+   "say": "Dit is een Spezialmodell. Janz selten."
+  },
+  {
+   "id": "k4",
+   "who": "K",
+   "say": "Das ist das Auto von meiner Oma."
+  },
+  {
+   "id": "s5",
+   "who": "S",
+   "say": "Siehste? Hightech."
+  },
+  {
+   "id": "s6",
+   "who": "S",
+   "say": "So. Erst ma eene roochen."
+  },
+  {
+   "id": "s7",
+   "who": "S",
+   "say": "Hör ma zu, Junge. So'n Computer is nur so klug wie der, der davor sitzt."
+  },
+  {
+   "id": "b1",
+   "who": "L",
+   "say": "Dit erklärt et."
+  },
+  {
+   "id": "s8",
+   "who": "S",
+   "say": "Virus. Allet Stümper."
+  },
+  {
+   "id": "k5",
+   "who": "K",
+   "say": "Die Lampe ist aus!"
+  },
+  {
+   "id": "s9",
+   "who": "S",
+   "say": "Na bitte."
+  },
+  {
+   "id": "k6",
+   "who": "K",
+   "say": "Mein Auto!"
+  },
+  {
+   "id": "s10",
+   "who": "S",
+   "say": "Von Auto war keene Rede. Nur von der Lampe."
+  }
+ ]
+}
