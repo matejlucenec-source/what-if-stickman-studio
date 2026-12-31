@@ -27,7 +27,7 @@ F = {
    rep=[('["HOW IT","WORKS"]', '["SO","GEHT\'S"]'), ('["YOUR","SCREEN"]', '["DEIN","BILDSCHIRM"]'), ('["LOCAL","NETWORK"]', '["LOKALES","NETZ"]'),
         ('["BURIED","LINES"]', '["KABEL IM","BODEN"]'), ('["STEEL","ARMOR"]', '["STAHL","PANZER"]'), ('["GLASS","FIBERS"]', '["GLAS","FASERN"]'),
         ('["OCEAN","CROSSING"]', '["QUER DURCHS","MEER"]'), ('"How it works"', '"So geht\'s"'), ('"Under the street"', '"Unter der Straße"'),
-        ('"Inside the cable"', '"Im Kabel"'), ('"Across the Atlantic"', '"Über den Atlantik"'), ('"Back on land"', '"Wieder an Land"')]),
+        ('"Inside the cable"', '"Im Kabel"'), ('"Across the Atlantic"', '"Über den Atlantik"'), ('"Back on land"', '"Wieder an Land"'), ('if(cap) st.drawText', 'if(false&&cap) st.drawText')]),
  'gni_pankreas': dict(style='bio-cellular-micro', ch='Get New Infos', lang='en', voice='en-US-Chirp3-HD-Charon', col='#1FD5FF', lines=[
    (0, 4.5, "Every bite you eat wakes up an organ you've never seen."),
    (4.5, 8.5, "Your pancreas, hiding behind your stomach."),
@@ -61,7 +61,7 @@ F = {
    (7.8, 12, "Some settled on the southern coast of Canaan."),
    (12, 15.7, "Three of their cities stood right by the sea."),
    (15.7, 19, "Ekron and Gath lay farther inland."),
-   (19, 24, "And their potters painted clay in a style from the Aegean.")], rep=[]),
+   (19, 24, "And their potters painted clay in a style from the Aegean.")], rep=[('    caption(t, st);', '    /* our karaoke captions */')]),
  'ql_cip': dict(style='coldfusion-empire', ch='Quietly Legendary', lang='en', voice='en-US-Chirp3-HD-Orus', col='#F3E6C8', lines=None, rep=[]),
 }
 

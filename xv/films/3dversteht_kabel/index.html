@@ -1001,7 +1001,7 @@ function lettering(t,lines,macro) {
     fade.addColorStop(0,"#000a1300"); fade.addColorStop(.49,"#000911ae");
     fade.addColorStop(1,"#00060dd5");
     ctx.fillStyle=fade; ctx.fillRect(0,y-95,W,H-y+95);
-    if(cap) st.drawText(cap.text,W/2,y,{role:"caption",align:"center",baseline:"middle",
+    if(false&&cap) st.drawText(cap.text,W/2,y,{role:"caption",align:"center",baseline:"middle",
       size:P?50:49,weight:700,family:'"Helvetica Neue", Arial, sans-serif',
       shadowBlur:9,shadowColor:"#000000",maxWidth:safe.w-32});
   }
