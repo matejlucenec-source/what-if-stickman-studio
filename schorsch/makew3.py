@@ -3,7 +3,7 @@
 import json, os, subprocess, sys, numpy as np
 H = os.path.dirname(os.path.abspath(__file__)); vd = sys.argv[1] if len(sys.argv) > 1 else None; FPS = 30
 L = {l['id']: l for l in json.load(open(H + '/werk3_story.json'))['lines']}
-CAP = {'k1': 'Da leuchtet so eine *Lampe.*', 's1': "Wer war'n da *zuletzt* dran?", 'k2': 'Niemand.|Der war noch *nie* kaputt.', 's2': '*Stümper.*', 's3': 'Da muss die *Autodiagnose* ran.|Dit is *Hightech.*', 'k3': 'Sie *googeln,* wo der Motor ist?!', 's4': 'Dit is een *Spezialmodell.*|Janz selten.', 'k4': 'Das ist das Auto|von meiner *Oma.*', 's5': 'Siehste? *Hightech.*', 's6': 'So.|Erst ma *eene roochen.*', 's7': "Hör ma zu, Junge.|So'n Computer is nur so *klug*|wie der, der *davor* sitzt.", 'b1': 'Dit *erklärt* et.', 's8': '*Virus.*|Allet *Stümper.*', 'k5': 'Die Lampe ist *aus!*', 's9': 'Na *bitte.*', 'k6': 'Mein *Auto!*', 's10': 'Von *Auto* war keene Rede.|Nur von der *Lampe.*'}
+CAP = {'k1': 'Da leuchtet so eine *Lampe.*', 's1': "Wer war'n da *zuletzt* dran?", 'k2': 'Niemand.|Der war noch *nie* kaputt.', 's2': '*Stümper.*', 's3': 'Da muss die *Autodiagnose* ran.|Dit is *Hightech.*', 'k3': 'Sie *googeln,* wo der Motor ist?!', 's4': 'Dit is een *Spezialmodell.*|Janz selten.', 'k4': 'Das ist das Auto|von meiner *Oma.*', 's5': 'Siehste? *Hightech.*', 's6': 'So.|Erst ma *eene roochen.*', 's7': "Hör ma zu, Junge.|So'n Computer is nur so *klug*|wie der, der *davor* sitzt.", 'b1': 'Dit *erklärt* allet.', 's8': '*Virus.*|Allet *Stümper.*', 'k5': 'Die Lampe ist *aus!*', 's9': 'Na *bitte.*', 'k6': 'Mein *Auto!*', 's10': 'Von *Auto* war keene Rede.|Nur von der *Lampe.*'}
 rep = {r['id']: r for r in json.load(open(vd + '/report.json'))} if vd else {}
 dur = lambda i: rep[i]['dur'] if i in rep else .35 + .062 * len(L[i]['say'])
 t = 0; shots, lines = [], []
@@ -12,8 +12,8 @@ def shot(id, pre, ls, post, **k):
     for l in ls: s['l' + l] = round(x - t, 3); lines.append(dict(id=l, who=L[l]['who'], t0=round(x, 3), t1=round(x + dur(l), 3))); x += dur(l) + .12
     s['t1'] = round((x - .12 if ls else x) + post, 3); shots.append(s); t = s['t1']
 P = .22      # breath between two lines, neither long nor extremely short
-shot('dlicht', .3, ['k1'], .12); shot('dzuletzt', .15, ['s1'], .15); shot('dnie', .15, ['k2'], .15); shot('dstuemper', .25, ['s2'], .35); shot('dhigh', .25, ['s3'], .25); shot('dsuche', 1.8, [], 0); shot('dgoogelt', .12, ['k3'], .15); shot('dspez', .3, ['s4'], .25); shot('dauto', 1.8, [], 0); shot('doma', .15, ['k4'], .35); shot('dscan', 2.3, [], 0); shot('dsiehste', .15, ['s5'], .3)
-shot('drauch1', .3, ['s6'], 1.5); shot('drauch2', .5, ['s7'], .4); shot('dben', .5, ['b1'], .3); shot('dschiel', .8, [], 0); shot('dfehler', 1.5, [], 0); shot('dvirus', .3, ['s8'], .2); shot('dbremse', 1.9, [], 0); shot('daus', .15, ['k5'], .15); shot('dbitte', .25, ['s9'], 2.2); shot('dknall', 2.3, [], 0); shot('dmein', .1, ['k6'], .25); shot('dlampe', .4, ['s10'], 1.1); shot('schwarz', .5, [], 0)
+shot('dlicht', .3, ['k1'], .12); shot('dzuletzt', .15, ['s1'], .15); shot('dnie', .15, ['k2'], .15); shot('dstuemper', .12, ['s2'], 0.21); shot('dhigh', .25, ['s3'], .25); shot('dsuche', 1.8, [], 0); shot('dgoogelt', .12, ['k3'], .15); shot('dspez', .3, ['s4'], .25); shot('dauto', 1.8, [], 0); shot('doma', .15, ['k4'], .35); shot('dscan', 2.3, [], 0); shot('dsiehste', .15, ['s5'], .3)
+shot('drauch1', .3, ['s6'], 1.5); shot('drauch2', .5, ['s7'], .4); shot('dben', .3, ['b1'], 0.23); shot('dschiel', .8, [], 0); shot('dfehler', 1.5, [], 0); shot('dvirus', .3, ['s8'], .2); shot('dbremse', 1.9, [], 0); shot('daus', .15, ['k5'], .15); shot('dbitte', .25, ['s9'], 2.2); shot('dknall', 2.3, [], 0); shot('dmein', .1, ['k6'], .25); shot('dlampe', .4, ['s10'], 1.1); shot('schwarz', .5, [], 0)
 VO = {'k1'}      # told by him, nobody moves the lips
 env = {k: np.zeros(int(t * FPS) + 2) for k in 'SLKF'}; caps = []
 for l in lines:
