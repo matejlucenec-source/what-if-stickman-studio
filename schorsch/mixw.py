@@ -38,7 +38,7 @@ r_ = np.random.default_rng(3)
 def sparrow(): d = .07; t = t_(d); return np.sin(2 * np.pi * np.cumsum(3900 + 900 * np.sin(2 * np.pi * 15 * t + r_.random() * 6)) / SR) * np.sin(np.pi * t / d) ** 2
 for a in np.arange(T0('titel') + .3, T0('dreit'), 5.3): [put(fx, wet(sparrow(), YARD, .9), a + r_.random() * 2 + i * .13, .035) for i in range(3)]
 # his car comes in: a real engine, nearer and nearer, then idling
-cs = S_['carstart']; mid = cs[int(len(cs) * .55):int(len(cs) * .85)]; k_ = SR // 20; loop = mid.copy(); loop[:k_] *= np.linspace(0, 1, k_); loop[-k_:] *= np.linspace(1, 0, k_)
+cs = S_['carstart']; mid = cs[int(len(cs) * .16):int(len(cs) * .46)]; k_ = SR // 20; loop = mid.copy(); loop[:k_] *= np.linspace(0, 1, k_); loop[-k_:] *= np.linspace(1, 0, k_)
 def engine(a, z, g0, g1, hi): n = int((z - a) * SR); y = np.zeros(n + len(loop)); st = len(loop) - k_; [y.__setitem__(slice(q, q + len(loop)), y[q:q + len(loop)] + loop) for q in range(0, n, st)]; y = f(y[:n], 45, hi) * np.linspace(g0, g1, n); y[-SR // 30:] *= np.linspace(1, 0, SR // 30); put(fx, y, a, 1)
 engine(0, T1('kommt') - .1, .04, .42, 2200); engine(T0('tag'), T1('bremsen'), .10, .10, 900); engine(T0('sitze'), T1('postarsch'), .07, .07, 420); engine(T0('dreit'), T1('neuarsch'), .07, .07, 420)
 play('metal1', T0('motor') + .0, .32, 1.2); play('cloth', T0('getriebe'), .3); play('clang2', T0('bremsen') + .0, .22, 1.1); play('creak', T0('sitze') + .02, .5, 1.2); play('creak', T0('sitze') + .3, .4, 1.35)

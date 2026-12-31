@@ -1,0 +1,22 @@
+#!/usr/bin/env python3
+"""Channel art "Schorsch weiss Bescheid": enamel workshop sign, grease, the raised finger. python3 schorsch/artw.py <stills> <out> [cover still]"""
+import asyncio, base64, io, os, sys, numpy as np
+from PIL import Image, ImageFilter
+from playwright.async_api import async_playwright
+S, O = sys.argv[1:3]; H = os.path.dirname(os.path.abspath(__file__))
+def key(p): a = np.asarray(Image.open(p).convert('RGB')).astype(float); g = a[..., 1] - np.maximum(a[..., 0], a[..., 2]); al = np.clip(1 - (g - 25) / 70, 0, 1); a[..., 1] = np.minimum(a[..., 1], np.maximum(a[..., 0], a[..., 2]) + 12); im = Image.fromarray(np.dstack([a, al * 255]).clip(0, 255).astype(np.uint8)); im.putalpha(im.getchannel('A').filter(ImageFilter.MinFilter(3)).filter(ImageFilter.GaussianBlur(.6))); return im.crop(im.getbbox())
+def uri(im, f='PNG'): b = io.BytesIO(); im.save(b, f); return f'data:image/{f.lower()};base64,' + base64.b64encode(b.getvalue()).decode()
+F = base64.b64encode(open(H + '/../build3d/fonts/Anton-Regular.ttf', 'rb').read()).decode(); br = Image.open(H + '/../build3d/people/mat/p_brick.png').convert('RGB'); base = f'<style>@font-face{{font-family:Anton;src:url(data:font/ttf;base64,{F})}}*{{margin:0;box-sizing:border-box}}body{{overflow:hidden;position:relative;font-family:Anton}}.b{{position:absolute;inset:0;background:url({uri(br)});background-size:520px;filter:brightness(.62) saturate(1.1)}}</style>'
+def plate(w, h, x, y, rot, inner, bg='#f4ecd6', bd='#b3201a'): return f'<div style="position:absolute;left:{x}px;top:{y}px;width:{w}px;height:{h}px;transform:rotate({rot}deg);background:linear-gradient(160deg,#fffaf0 0,{bg} 45%,#e3d8b8 100%);border:{max(6, h // 22)}px solid {bd};border-radius:{h // 9}px;box-shadow:0 14px 26px rgba(0,0,0,.6),inset 0 0 0 {max(3, h // 50)}px #fff8e6;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;line-height:1.04">{inner}' + ''.join(f'<i style="position:absolute;{a}:{h // 16}px;{b}:{h // 16}px;width:{h // 14}px;height:{h // 14}px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#8b8f93 60%,#44474a)"></i>' for a in ('left', 'right') for b in ('top', 'bottom')) + '</div>'
+P = {}
+if os.path.exists(S + '/p.png'):
+    p, b = key(S + '/p.png'), key(S + '/b.png'); sh = 'drop-shadow(0 0 26px rgba(0,0,0,.65)) saturate(1.12) brightness(1.12)'
+    P['Schorsch-Weiss-Bescheid-Profil'] = (1000, 1000, f'{base}<body style="width:1000px;height:1000px"><div class=b style="filter:none;background:radial-gradient(circle at 50% 40%,#ffd23f 0,#f5a800 55%,#c97700 100%)"></div><img src="{uri(p)}" style="position:absolute;left:50%;top:70px;width:1180px;transform:translateX(-50%);filter:{sh}">')
+    P['Schorsch-Weiss-Bescheid-Banner'] = (2048, 1152, f'{base}<body style="width:2048px;height:1152px"><div class=b></div><div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,transparent 40%,rgba(0,0,0,.6) 100%)"></div>' + plate(800, 300, 425, 426, -1.2, '<div style="font-size:112px;color:#b3201a;letter-spacing:1px">SCHORSCH</div><div style="font-size:84px;color:#1c2733">WEISS BESCHEID</div>') + plate(620, 170, 330, 850, 2, '<div style="font-size:52px;color:#1c2733">DER BESTE IN BERLIN</div><div style="font:italic 400 30px Georgia,serif;color:#444">(laut Schorsch)</div>') + plate(560, 150, 640, 150, -2, '<div style="font-size:60px;color:#b3201a">KFZ-MEISTERBETRIEB</div>') + f'<img src="{uri(b)}" style="position:absolute;left:1185px;top:398px;height:800px;filter:{sh}">')
+if len(sys.argv) > 3: P['Schorsch-Im-Arsch-Cover'] = (1080, 1920, f'{base}<body style="width:1080px;height:1920px"><img src="{uri(Image.open(sys.argv[3]).convert("RGB"))}" style="position:absolute;inset:0;width:1080px;height:1920px;filter:saturate(1.22) contrast(1.06) brightness(1.12)"><div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 48%,transparent 50%,rgba(0,0,0,.5) 100%)"></div>' + plate(800, 210, 60, 1150, -3, '<div style="font-size:138px;color:#1c2733">MOTOR?</div>') + plate(860, 290, 170, 1335, 2, '<div style="font-size:205px;color:#b3201a">IM A****!</div>'))
+async def main():
+    async with async_playwright() as q:
+        z = await q.chromium.launch()
+        for n, (w, h, t) in P.items(): g = await z.new_page(viewport=dict(width=w, height=h)); await g.set_content(t); await g.evaluate('document.fonts.ready'); await g.wait_for_timeout(300); await g.screenshot(path=f'{O}/{n}.jpg', type='jpeg', quality=93); await g.close()
+        await z.close()
+asyncio.run(main())
