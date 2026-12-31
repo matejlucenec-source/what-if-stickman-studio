@@ -30,5 +30,17 @@
  "S4c": {
   "id": "voice_g5m9gcbo0rzm",
   "input": "A stocky old Brandenburg handyman, 67, shortly before retirement, with a rough, croaky, loud everyday voice in the middle register, a broad Berlin-Brandenburg accent and a whiny, complaining sing-song; hoarse, a little slower and tired, but still full of voice."
+ },
+ "Fahrer": {
+  "id": "voice_23c33nyukubo",
+  "input": "An ordinary friendly German office worker in his mid 40s, natural light tenor voice, plain everyday High German, slightly shy."
+ },
+ "Kundin": {
+  "id": "voice_6pvfts3ijz39",
+  "input": "An ordinary German woman in her mid 40s, natural warm everyday voice, plain spoken High German with a trace of Berlin, a little worn out."
+ },
+ "Ben": {
+  "id": "voice_jz7gaxy70ro4",
+  "input": "A bored 18-year-old Berlin apprentice mechanic with a sleepy, dry, slightly nasal young voice and a light Berlin accent."
  }
 }
