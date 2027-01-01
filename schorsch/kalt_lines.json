@@ -1,0 +1,56 @@
+{
+ "design": {
+  "S5kalt": {
+   "gender": "male",
+   "input": "A 60-year-old Berlin car mechanic with a low, dry, gravelly voice and a broad Berlin accent. He speaks slowly, flat and completely unimpressed, like a man who has seen everything and cares about nothing. He never sounds excited, never whiny, never sing-song."
+  }
+ },
+ "lines": [
+  {
+   "id": "k1",
+   "who": "S",
+   "say": "Is drin.",
+   "style": "normal full speaking voice, clear chest voice, loud enough for a noisy workshop, never whispering; completely flat and unbothered, bored, matter-of-fact, no emotion at all, slow and calm, as if this were totally normal",
+   "part": "v"
+  },
+  {
+   "id": "k2",
+   "who": "S",
+   "say": "Heeßt doch Grill.",
+   "style": "normal full speaking voice, clear chest voice, loud enough for a noisy workshop, never whispering; completely flat and unbothered, bored, matter-of-fact, no emotion at all, slow and calm, as if this were totally normal",
+   "part": "v"
+  },
+  {
+   "id": "k3",
+   "who": "S",
+   "say": "Dit sind nur die unwichtijen. Die wichtije hab ick drinjelassen.",
+   "style": "normal full speaking voice, clear chest voice, loud enough for a noisy workshop, never whispering; completely flat and unbothered, bored, matter-of-fact, no emotion at all, slow and calm, as if this were totally normal",
+   "part": "v"
+  },
+  {
+   "id": "k4",
+   "who": "S",
+   "say": "Irjendwo müssen die Würstchen ja druff.",
+   "style": "normal full speaking voice, clear chest voice, loud enough for a noisy workshop, never whispering; completely flat and unbothered, bored, matter-of-fact, no emotion at all, slow and calm, as if this were totally normal",
+   "part": "v"
+  },
+  {
+   "id": "k5",
+   "who": "S",
+   "say": "Ach, da is die. Die war wichtig.",
+   "style": "normal full speaking voice, clear chest voice, loud enough for a noisy workshop, never whispering; completely flat and unbothered, bored, matter-of-fact, no emotion at all, slow and calm, as if this were totally normal",
+   "part": "v"
+  }
+ ],
+ "play": {
+  "S": [
+   "S4b",
+   "S5kalt"
+  ]
+ },
+ "models": [
+  "gemini-3.8-flash-tts",
+  "gemini-3.8-flash-lite-tts"
+ ],
+ "takes": 1
+}
