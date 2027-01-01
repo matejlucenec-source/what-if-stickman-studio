@@ -42,5 +42,9 @@
  "Ben": {
   "id": "voice_jz7gaxy70ro4",
   "input": "A bored 18-year-old Berlin apprentice mechanic with a sleepy, dry, slightly nasal young voice and a light Berlin accent."
+ },
+ "S5kalt": {
+  "id": "voice_bdx59sqddq2c",
+  "input": "A 60-year-old Berlin car mechanic with a low, dry, gravelly voice and a broad Berlin accent. He speaks slowly, flat and completely unimpressed, like a man who has seen everything and cares about nothing. He never sounds excited, never whiny, never sing-song."
  }
 }
