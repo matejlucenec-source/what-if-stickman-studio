@@ -1,0 +1,36 @@
+{
+ "design": {},
+ "lines": [
+  {
+   "id": "e1",
+   "who": "S",
+   "say": "Na hör'n Se ma. Irjendwo muss ick die Würstchen ja hinlejen. Uff'm Boden? Dit wär ja eklich.",
+   "style": "normal full speaking voice, clear chest voice, never whispering; he EXPLAINS it to the customer as if the customer were slow: patient but a bit condescending, reasoning step by step, natural lively intonation with rises and falls, a short pause before the last part, as if it were the most logical thing in the world",
+   "part": "v"
+  },
+  {
+   "id": "e2",
+   "who": "S",
+   "say": "Wat denn? Soll ick die Würstchen etwa in der Hand halten? Dit is doch unhygienisch.",
+   "style": "normal full speaking voice, clear chest voice, never whispering; he EXPLAINS it to the customer as if the customer were slow: patient but a bit condescending, reasoning step by step, natural lively intonation with rises and falls, a short pause before the last part, as if it were the most logical thing in the world",
+   "part": "v"
+  },
+  {
+   "id": "e3",
+   "who": "S",
+   "say": "Kieken Se ma. Rund. Mit Griff. Dit is doch 'n Teller. Hat der Hersteller nur falsch einjebaut.",
+   "style": "normal full speaking voice, clear chest voice, never whispering; he EXPLAINS it to the customer as if the customer were slow: patient but a bit condescending, reasoning step by step, natural lively intonation with rises and falls, a short pause before the last part, as if it were the most logical thing in the world",
+   "part": "v"
+  }
+ ],
+ "play": {
+  "S": [
+   "S5kalt"
+  ]
+ },
+ "models": [
+  "gemini-3.8-flash-tts",
+  "gemini-3.8-flash-lite-tts"
+ ],
+ "takes": 2
+}
