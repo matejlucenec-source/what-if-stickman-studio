@@ -15,3 +15,4 @@
 2026-12-31 magpie_mafia nature-long
 2026-12-31 magpie_mafia_s1 nature-short
 2026-12-31 hp_2038 collage-short
+2027-01-01 gnid_ship collage-short
