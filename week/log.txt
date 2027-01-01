@@ -38,3 +38,4 @@
 2027-01-01 01:49 naucime LONG svajcizlato start
 2027-01-01 02:32 naucime LONG svajcizlato sent
 2027-01-01 02:32 naucime 1 svajcistraznik start
+2027-01-01 02:41 naucime 1 svajcistraznik sent
