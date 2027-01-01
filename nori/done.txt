@@ -10,3 +10,4 @@ xmaseve
 xmasban
 xmasspace
 svajcizlato
+svajcistraznik
