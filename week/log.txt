@@ -40,3 +40,4 @@
 2027-01-01 02:32 naucime 1 svajcistraznik start
 2027-01-01 02:41 naucime 1 svajcistraznik sent
 2027-01-01 02:41 gni EXTRA nowmation/collage/gnid_ship.json start
+2027-01-01 02:47 gni EXTRA nowmation/collage/gnid_ship.json sent
