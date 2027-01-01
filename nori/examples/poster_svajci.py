@@ -64,15 +64,32 @@ def pyramid(rows=(3, 2, 1), grey=(), text_at=None, text='1937', swiss=True):
     return out
 
 
+def swiss(front, flag=True, alps=True):
+    """owner 2027-01-01: "prečo tam nie je vlajka švajčiarska, prečo nie je nakreslené zlato a Švajčiarsko": Alps + a huge Swiss flag behind the gold"""
+    from PIL import ImageDraw
+    W, H = 2000, 1500; im = Image.new('RGBA', (W, H)); d = ImageDraw.Draw(im); K = (20, 20, 24, 255)
+    if alps:
+        for pts, snow in (([(0, 1150), (420, 520), (760, 1150)], [(420, 520), (330, 700), (390, 660), (450, 720), (500, 660)]),
+                          ([(560, 1150), (1060, 380), (1560, 1150)], [(1060, 380), (950, 570), (1020, 530), (1080, 600), (1150, 540)]),
+                          ([(1300, 1150), (1700, 600), (2000, 1000), (2000, 1150)], [(1700, 600), (1620, 720), (1680, 690), (1740, 740), (1790, 700)])):
+            d.polygon(pts, fill=(120, 132, 160, 255), outline=K, width=14); d.polygon(snow, fill=(255, 255, 255, 255), outline=K, width=10)
+    if flag:
+        x0, y0, s_ = 1300, 60, 520; d.rectangle([x0 - 34, y0 - 20, x0 - 6, 1160], fill=(90, 60, 40, 255), outline=K, width=10)
+        d.rectangle([x0, y0, x0 + s_, y0 + s_], fill=(218, 41, 28, 255), outline=K, width=16); b = s_ * .094
+        cx, cy = x0 + s_ / 2, y0 + s_ / 2; d.rectangle([cx - b, cy - s_ * .3, cx + b, cy + s_ * .3], fill=(255, 255, 255, 255)); d.rectangle([cx - s_ * .3, cy - b, cx + s_ * .3, cy + b], fill=(255, 255, 255, 255))
+    f = front.copy(); k = 1500 / max(f.width, 1); f = f.resize((int(f.width * k), int(f.height * k)))
+    f = f.crop((0, 0, f.width, min(f.height, H))); im.alpha_composite(f, ((W - f.width) // 2, H - f.height)); return im
+
+
 def main():
     N = lambda pose='shrug', keep=.62, expr='wow': mascot(NORI, expr, pose, keep)
     L = V + 'svajcizlato_sk/'
-    T.nori(pyramid((3, 2, 1), text_at=1), N(), 'ZLATO', 'Z BERLÍNA?', L + 'thumb.jpg', arrow_to=(1920 * .24, 1080 * .55))
+    T.nori(swiss(pyramid((3, 2, 1), text_at=1)), N(), 'ZLATO', 'Z BERLÍNA?', L + 'thumb.jpg', arrow_to=(1920 * .24, 1080 * .55))
     T.nori(gold(1, '1937'), N('point'), 'FALOŠNÝ', 'ROK', L + 'thumb_b.jpg', arrow_to=(1920 * .26, 1080 * .6), bg=((255, 120, 90), (110, 10, 60)))
     T.nori(pyramid((3, 2), grey=(0, 1, 2, 3), text_at=4, text=None, swiss=False), N('nono'), 'VRÁTILI', 'PÄTINU', L + 'thumb_c.jpg', arrow_to=(1920 * .46, 1080 * .55), bg=((120, 255, 170), (10, 70, 110)))
     T.nori(layer(prop({'type': 'shredder', 'shred': 1.0, 'save': 1.0}, .5, .5, .5)), mascot(GUARD, 'wow', 'point', .62), 'VYŠETROVALI', 'JEHO?', V + 'svajcistraznik_sk/thumb.jpg', tall=True, bg=((255, 120, 90), (110, 10, 60)))
-    T.nori(pyramid((3, 2, 1), text_at=1), N('think', .55), 'KÚPIŠ', 'TO ZLATO?', V + 'svajcivolba_sk/thumb.jpg', tall=True)
-    T.nori(pyramid((3, 2), grey=(0, 1, 2, 3), text_at=4, text=None, swiss=False), N('shrug', .55), 'IBA', 'PÄTINA?', V + 'svajcicislo_sk/thumb.jpg', tall=True, bg=((120, 255, 170), (10, 70, 110)))
+    T.nori(swiss(pyramid((3, 2, 1), text_at=1)), N('think', .55), 'KÚPIŠ', 'TO ZLATO?', V + 'svajcivolba_sk/thumb.jpg', tall=True)
+    T.nori(swiss(pyramid((3, 2), grey=(0, 1, 2, 3), text_at=4, text=None, swiss=False), alps=False), N('shrug', .55), 'IBA', 'PÄTINA?', V + 'svajcicislo_sk/thumb.jpg', tall=True, bg=((120, 255, 170), (10, 70, 110)))
 
 
 if __name__ == '__main__': main()

@@ -217,9 +217,9 @@ def render(it, out, lang, fmt, photos, preview=False, stills=None):
     for i, sc in enumerate(it['scenes']):
         pcm, wb = E.voice(sc['say'], lang, os.path.join(tmp, f'v{i}.mp3'), preview); d = (len(pcm) / SR if not preview else wb[-1][1]) + sc.get('hold', .12); T.append((t, d, wb)); pcms.append((t, pcm))
         for q in sc.get('items', []) + sc.get('labels', []):
-            for k in range(min(q.get('n', 1), 8)): hits.append((t + at_time(q.get('at'), wb) + k * q.get('gap', .09), 'hit' if q.get('in', 'slam') in ('slam', 'drop') else 'whoosh', .5 if k else .8))
-        for q in sc.get('marks', []): hits.append((t + at_time(q.get('at'), wb), 'whoosh', .5))
-        if i: hits.append((t - .05, 'whoosh', .9))
+            for k in range(min(q.get('n', 1), 8)): hits.append((t + at_time(q.get('at'), wb) + k * q.get('gap', .09), 'hit' if q.get('in', 'slam') in ('slam', 'drop') else 'whoosh', .12 if k else .22))   # owner 2027-01-01: fly-in sounds were far too loud
+        for q in sc.get('marks', []): hits.append((t + at_time(q.get('at'), wb), 'whoosh', .12))
+        if i: hits.append((t - .05, 'whoosh', .2))
         t += d
     total = t + .5; print(f'{lang} {fmt}: {len(T)} scenes, {total:.1f} s', flush=True); S = sprites(it, W, H, photos); bgs = [background(W, H, sc.get('bg', ['cream', 'red']), seed + i) for i, sc in enumerate(it['scenes'])]
     caps = [[(a, b, x, label_sprite(x, H * (.045 if W > H else .04), 'black', H, 5)) for a, b, x in phrases(wb, 6 if W > H else 3)] for _, _, wb in T]

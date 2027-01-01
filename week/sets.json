@@ -99,7 +99,9 @@
   }
  ],
  "gni_daily": [
-  "nowmation/collage/gnid_ship.json",
+  "nowmation/collage/gnid_ship.json"
+ ],
+ "gni_hold": [
   "nowmation/collage/gnid_luggage.json"
  ]
 }
