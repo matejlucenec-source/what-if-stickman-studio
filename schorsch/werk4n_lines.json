@@ -1,0 +1,154 @@
+{
+ "design": {},
+ "lines": [
+  {
+   "id": "s1",
+   "who": "S",
+   "say": "Fünf Minuten noch. Die sind innen noch roh.",
+   "style": "normal full speaking voice, clear chest voice, never whispering; flat, unbothered, matter-of-fact, dry, slow and calm, as if this were totally normal, turning sausages, not even looking up",
+   "part": "v"
+  },
+  {
+   "id": "s2",
+   "who": "S",
+   "say": "Is drin.",
+   "style": "normal full speaking voice, clear chest voice, never whispering; flat, unbothered, matter-of-fact, dry, slow and calm, as if this were totally normal, short and bored",
+   "part": "v"
+  },
+  {
+   "id": "s3",
+   "who": "S",
+   "say": "Heeßt doch Grill.",
+   "style": "normal full speaking voice, clear chest voice, never whispering; slightly louder and a bit annoyed that he has to explain something so obvious, then flat again",
+   "part": "v"
+  },
+  {
+   "id": "s4",
+   "who": "S",
+   "say": "Die Stümper im Werk! Machen da mit Absicht zu ville rin.",
+   "style": "normal full speaking voice, clear chest voice, never whispering; suddenly louder and grumpy on 'Die Stümper im Werk!', a short outburst of contempt, then back to a flat bored mumble for the rest",
+   "part": "v"
+  },
+  {
+   "id": "s8",
+   "who": "S",
+   "say": "Dit sind nur die unwichtijen. Die wichtije hab ick drinjelassen.",
+   "style": "normal full speaking voice, clear chest voice, never whispering; flat, unbothered, matter-of-fact, dry, slow and calm, as if this were totally normal, patient, explaining like to a child, slightly condescending",
+   "part": "v"
+  },
+  {
+   "id": "s9",
+   "who": "S",
+   "say": "Irjendwo müssen die Würstchen ja druff.",
+   "style": "normal full speaking voice, clear chest voice, never whispering; flat, unbothered, matter-of-fact, dry, slow and calm, as if this were totally normal, shrugging, lower pitch, totally logical to him",
+   "part": "v"
+  },
+  {
+   "id": "s5",
+   "who": "S",
+   "say": "So. Erst ma eeene roochen.",
+   "style": "normal full speaking voice, clear chest voice, never whispering; relaxed and content, a long satisfied drawn-out 'eeene', lower and slower, like the best moment of his day",
+   "part": "v"
+  },
+  {
+   "id": "s6",
+   "who": "S",
+   "say": "Merk dir dit, Junge! Wat nich drin is, kann ooch nich kaputtjehn.",
+   "style": "normal full speaking voice, clear chest voice, never whispering; louder and firm like a proud old master teaching his apprentice a great wisdom, the second sentence slower and very sure of himself",
+   "part": "v"
+  },
+  {
+   "id": "s7",
+   "who": "S",
+   "say": "Ach, DA is die. Die war wichtig.",
+   "style": "normal full speaking voice, clear chest voice, never whispering; a tiny bit of mild surprise on 'Ach, DA is die', then completely flat and calm on 'Die war wichtig', no regret at all",
+   "part": "v"
+  },
+  {
+   "id": "f1",
+   "who": "F",
+   "say": "Ist mein Auto fertig?",
+   "style": "voice of a nervous customer in a car workshop, normal full speaking voice, polite, hopeful",
+   "part": "v"
+  },
+  {
+   "id": "f2",
+   "who": "F",
+   "say": "Ich wollte nur Luft in die Reifen!",
+   "style": "normal full speaking voice, upset customer, rising panic",
+   "part": "v"
+  },
+  {
+   "id": "f3",
+   "who": "F",
+   "say": "Wo ist mein Kühlergrill?!",
+   "style": "normal full speaking voice, shocked and loud, panicking",
+   "part": "v"
+  },
+  {
+   "id": "f4",
+   "who": "F",
+   "say": "Und die ganzen Schrauben?!",
+   "style": "normal full speaking voice, shocked and loud, panicking more",
+   "part": "v"
+  },
+  {
+   "id": "f6",
+   "who": "F",
+   "say": "Aber das ist ein ganzer Eimer voll Schrauben!",
+   "style": "normal full speaking voice, loud, desperate, pointing at a full bucket",
+   "part": "v"
+  },
+  {
+   "id": "f7",
+   "who": "F",
+   "say": "Und wo ist mein Lenkrad?!",
+   "style": "normal full speaking voice, loud, his voice breaking in disbelief",
+   "part": "v"
+  },
+  {
+   "id": "f5",
+   "who": "F",
+   "say": "Au! Da ist eine Schraube drin!",
+   "style": "normal full speaking voice, pain after biting on metal, loud",
+   "part": "v"
+  },
+  {
+   "id": "b4",
+   "who": "L",
+   "say": "Hupe jeht noch.",
+   "style": "voice of a young apprentice, normal full speaking voice, completely dry and deadpan, not a joke to him, calm",
+   "part": "v"
+  },
+  {
+   "id": "b1",
+   "who": "L",
+   "say": "Stimmt. Is ja nu nüscht mehr drin.",
+   "style": "voice of a young apprentice, normal full speaking voice, dry and deadpan, calmly agreeing",
+   "part": "v"
+  },
+  {
+   "id": "b2",
+   "who": "L",
+   "say": "Senf?",
+   "style": "voice of a young apprentice, normal full speaking voice, friendly calm offer",
+   "part": "v"
+  }
+ ],
+ "play": {
+  "S": [
+   "S5kalt"
+  ],
+  "F": [
+   "Fahrer"
+  ],
+  "L": [
+   "Ben"
+  ]
+ },
+ "models": [
+  "gemini-3.8-flash-tts",
+  "gemini-3.8-flash-lite-tts"
+ ],
+ "takes": 2
+}
