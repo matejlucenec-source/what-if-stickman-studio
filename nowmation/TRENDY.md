@@ -1,102 +1,102 @@
-# Trendy 2027-01-01 (auto, 11:47 UTC)
+# Trendy 2027-01-02 (auto, 10:46 UTC)
 
 Pick topics from HERE first (owner 2026-12-17). Find an angle for our formats: what happens to YOU, 60 seconds in real time,
 what-if, how a giant thing works, a famous experiment. Skip: gore, victims of real crimes as entertainment, medical advice,
 taking political sides. Facts only from reputable sources.
 
 ## Google Trends USA
-- flash flood warning (200+) — Bay Area weather live updates: Bay Area assesses damage after atmospheric river storm - ABC7 San Francisco | California rainfall map: See exactly how much rain your neighborhood got during the latest storm
-- home prices (200+) — Home Asking Prices Dropped the Most in These Cities in 2026, Offering Buyers Some Relief | 104 housing markets where home prices are falling heading into 2027
-- housing market (100+) — 2027 housing market forecast: Mortgage rates, home prices and the AI wild card | ‘Playmakers’: Industry execs make bold predictions for 2027
-- movie times (1000+) — Movie Ticket Sales Hit a 7-Year High. But the Celebration May Be Brief. | The 5 Biggest Takeaways From a Resurgent, $10.5 Billion 2026 Box Office
-- jonesboro mayor donya sartor (100+) — Jonesboro mayor arrested, released from jail after felony charges | Arrest warrants filed against Jonesboro mayor after council votes to remove her
-- torrie wilson (200+) — Torrie Wilson geared up for New Year in nothing but lights, Alessandra Ambrosio surfs & Ric Flair is alive | 'Playboy' Legend Torrie Wilson, Now 51, Looks Completely Ageless in Head-Turning Cheeky Photo
-- tornado watch (10000+) — Live updates: Most dangerous storm of weeklong threat moving into Southern California | Tornado watch for Southern California until Friday midday
-- belinda bencic (200+) — United Cup Day 1 Predictions Including Maja Chwalinska vs Belinda Bencic | January 2, 2027: Laura Samson vs Maria Sakkari: Set 1 Winner Tennis Prediction Market
-- the twin netflix (200+) — ‘The Twin,’ and 5 More Things to Watch on TV This Week | The Twin review – double Jamie Dornan makes for irresistible fun
-- chiefs standings after week 16 (200+) — AFC playoff picture, wild-card race: Chiefs surge as Steelers, Patriots and Browns fight for final spots | Kansas City Chiefs reaffirmed that they're Super Bowl contenders in NFL's ugly Week 16
+- sydney fc (100+) — Sydney FC vs Brisbane Roar Prediction, Betting Tips, Lineups & Odds | 02 Jan 2027 | Sydney vs Brisbane Roar: A-League Men stats & head-to-head
+- la habana (100+) — En Vivo La Habana bajo tensión tres días después de los ataques de EE.UU. contra Cuba | En Vivo Díaz-Canel convoca a una concentración en La Habana tras los ataques de EE.UU.
+- ai chat (500+) — AI Companies Face Backlash Over Mishandling of User Data | Anthropic's privacy problem just hit Wall Street
+- michelle randolph (100+) — 'Landman' star Michelle Randolph welcomes the new year with a new bikini photo | Michelle Randolph Shares Bikini Photo to Welcome 2027
+- chuck schumer (5000+) — Massive Strikes and an Unclear End Game | Schumer, Jeffries vow Democrats will use every tool to rein in Trump’s Iran war in coming days
+- us embassy (500+) — U.S. Embassy in Riyadh Is Hit | US Embassy in Saudi Arabia Targeted After Attacks on Iran
+- 石油 (100+) — 全球去年「3原因」躲過經濟危機 分析示警今年注意2大風險 | 全球经济如何挺过历史性石油冲击_期市动态
+- coco gauff (200+) — United Cup 2027 Perth Media Day 2 | United Cup | Tennis | Coco Gauff And Ben Shelton Lead Team USA’s Bid For Third United Cup
+- bobby fischer (100+) — Fischer on the five greatest players | Fischer Ranks Spassky Among His Greatest Chess Opponents
+- newark liberty international airport (200+) — $230 Million: Newark Liberty’s Transformation Advances With Approval Of New Terminal B Plans | Newark Airport: $230 Million for a New Terminal B
 
 ## Google Trends Slovensko
-- magyar mozi tv (100+) — Kultúr - Megszűnik az egyik népszerű hazai tévécsatorna | Közönségkedvenc magyar tv-csatorna tűnik el végleg szilveszter éjfélkor
-- biatlon (100+) — Biatlonový program na Pokljuke dostal nový scenár. Dôvodom je počasie | Veľký návrat takmer po roku. Davidová sa po operácii vracia do Svetového pohára
-- majstrovstvá sveta v ľadovom hokeji (500+) — Slováci sú vo štvrťfinále po dráme, ktorá sa nemusela stať. Takéto sú zápasy MS, obhajuje tréner | Štúdio 24: Zranenie ho pripravilo o MS v hokeji U20. Straka verí v spoluhráčov
-- majstrovstvá sveta v ľadovom hokeji hráčov do 20 rokov 2027 (2000+) — 
-- real madrid cf (100+) — Medical Report on Courtois | Licensable picture: SOCCER - LaLiga - Real Madrid CF Open-Door Training Session
-- wall street (200+) — US stocks stumble to end 2026, down for fourth straight day | Stock market today: Dow, S&P 500, Nasdaq notch single-digit gains in 2026 despite late-year slump
-- novoročné vinše novoročné priania 2027 (100+) — Neviete, čo zaželať blízkym do nového roka? Vyberte si z novoročných vinšov na rok 2027 | Milí priatelia, všetko najlepšie v Novom roku 2027, nech vás smola a choroba obchádza, šťastie a zdravie sprevádza
-- maďarsko (500+) — Man shoots dead 9-year-old Roma girl in Hungary, shocking nation | Hungarian police to probe possible racist motive in fatal shooting of 9-year-old Roma girl
-- ms v hokeji do 20 rokov 2027 (500+) — Po päťgólovej nádielke Čech šokoval slovami o Slovákoch. A Kanaďania šli puknúť od jedu | Slovákov čaká po roku zámorský favorit. Pozrite si dvojice štvrťfinále MS v hokeji U20 2027
-- kalamita (500+) — Od podvečera sa rozfúka a nasneží. Meteorológovia vydali výstrahy prvého aj druhého stupňa | V častiach stredného a východného Slovenska platia počas silvestrovského večera výstrahy 2. a 1. stupňa pred silným dažďom
+- elle macpherson (200+) — 
+- jude law (200+) — Jude Law shares an update on 'Sherlock Holmes 3' | Robert Downey Jr. (And Guy Ritchie) Were Finally Asked About Another Sherlock Holmes Sequel
+- irán (2000+) — Irán USA Izrael Online: Irán podľa amerických tajných urýchľoval vývoj chemických zbraní. Teherán avizuje tvrdú reakciu | Trump udrel na režim, vojna však môže zasiahnuť aj Európu
+- orkán (500+) — Novoročný večer prinesie zlom v počasí. Okrem mohutnej víchrice a sneženia hrozia aj povodne - Domáce - Správy | Orkán a mohutná víchrica ohrozujú hory, záchranári odporúčajú odložiť túry
+- slovensko kanada u20 (2000+) — A teraz už o všetko. Dvadsiatky čaká štvrťfinále | Štvrťfinále MS v hokeji do 20 rokov, biatlon i šípky. Športový program na dnes (2. január)
+- új szó (100+) — Szörnyű halált halt egy fiatal férfi, autójával egy szennyvíztisztító medencéjébe zuhant | Halálos baleset történt Nógrád közelében: buliból tartott haza a fiatal sofőr – drámai fotók
+- zakopane (100+) — "Armagedon". Niszczycielski wiatr uderzył w Zakopane | Potężny żywioł przetoczył się przez Małopolskę. Ponad 500 interwencji służb
+- karlos vémola (100+) — KVÍZ Máš prehľad o MMA zápasníkoch? Tieto otázky ťa preveria | Karlos Vémola o jeho obžalovaní v sledovanej drogovej kauze: Bohužiaľ sa obávam, že to bude…
+- peniaze (2000+) — Rok 2027 preverí peňaženky Slovákov: Zdražejú nielen hypotéky a po voľbách príde tvrdá konsolidácia, varuje analytik | Slováci sa obávajú ďalšieho zdražovania, no plánujú aj zmeny. V novom roku chcú viac šetriť aj schudnúť
+- michal gašparík (200+) — Lukas Podolski má v Górniku Zabrze jasné požiadavky. V tíme s Michalom Gašparíkom si kladie podmienku | Dokázal to, čo päť reprezentačných trénerov pred ním nie. Slovák teraz môže v Poľsku dosiahnuť ešte viac
 
 ## Google Trends Česko
-- starlink (200+) — How Elon Musk Became a One-Man Superpower in the Ukraine War | Slowed by SpaceX, jammed by Russia: Ukraine and allies need a Starlink satellite substitute fast
-- zatmění slunce (200+) — Nový rok zahájí nebeská podívaná. Letos ji provázejí mimořádné podmínky | Čeká nás víkend plný padajících hvězd. Co dalšího uvidíme v roce 2027
-- únos (200+) — Neštěstí bratrů B. Honička policií, smrt na hausbótu, únos letadla se samopalem | Případ Olewnik: Zpackaný únos (Krzysztof Olewnik. Niewyjaśniona sprawa porwania)
-- tomio okamura (200+) — Okamura v novoročním projevu vyzval k přímé demokracii a popřál „mírový rok“ | Státníci se mají předhánět, kdo dokáže zachránit více životů, říká Okamura
-- novoroční projev prezidenta 2027 (100+) — Petr Pavel si v novoročním projevu kopnul do Babišovy vlády | ŽIVĚ: Novoroční projev prezidenta Petra Pavla
-- sanitka (500+) — Ze sanitky vyskočil u Plzně pacient. Přejelo ho auto a na místě zemřel | Pacient (†50) u Plzně vyskočil ze sanitky: Srazilo jej auto, na místě zemřel
-- neujahr (1000+) — WetterTicker: Sturmtief bringt am Neujahrstag Sturm und Schnee | Schneechaos jetzt akut: DWD warnt - bis zu 30 cm Neuschnee und Orkanböen – diese Regionen trifft es ab heute Mittag
-- bouře eric (2000+) — Evropu zasáhne novoroční bouře Eric | Francii zasáhla bouře Eric, v Bretani ji provází vichr o síle až 110 kilometrů za hodinu
-- prvni miminko 2027 (1000+) — Amálka se narodila minutu po půlnoci. Nový rok přinesl tři Olivie | Prvním miminkem roku 2027 nakonec není Alex. Amálka přišla na svět minutu po půlnoci
-- idnes (200+) — Pane prezidente, omluvte se, vyzývá hlavu státu poslanec za Motoristy Turek | Novoroční projev Filipa Turka: Urážel prezidenta, slíbil rychlou stavbu Dukovan
+- david pastrňák (200+) — Zkrvaveného Pastrňáka vytočili rozhodčí. Nechápu, pěnil. A vyčinil i vlastnímu týmu | Pastrňák bodoval, po porážce se zlobil na rozhodčí. Malkin chyběl z kuriózního důvodu
+- jan solfronk (200+) — Milionový risk Jana Solfronka si vybírá daň: Bachelor přiznal, co všechno musel obětovat | Galerie: Milionový risk Jana Solfronka si vybírá daň: Bachelor přiznal, co všechno musel obětovat
+- minimální mzda (500+) — Minimální mzda se zvyšuje. Ovlivní některé dávky i daňové a pojistné limity | ZMĚNY 2027: Minimální mzda stoupne o 2500 korun, průměrný výdělek překoná 55 tisíc
+- lavina (200+) — V rakouských Alpách zasypala lavina dva Čechy | Dva české skialpinisty zasáhla v rakouských Alpách lavina. Vyvázli a se zraněními jsou v nemocnici
+- fentanyl (200+) — Trump lashes out with madness and fire in Iran as his power grows weaker at home | IRGC rejects US claim of assassination plots, developing chemical weapons
+- moab (200+) — Live Updates: Iran Fires Missiles Across Middle East in Retaliation for U.S.-Israeli Strikes | Belgium voices concern over renewed US-Israel-Iran hostilities, urges diplomacy
+- manikúra (200+) — Galerie: Trend Alert: Horizontální francouzská manikúra! Lepší než růžovo-bílá klasika, obloučky mění k nepoznání
+- mobilní operátor (10000+) — Všichni tři operátoři mění podmínky. Pro zákazníky je to dobrá zpráva | ZMĚNY 2027: Od ledna více dat v zahraničí. Polepší si hlavně lidé s neomezenými tarify
+- andrea kimi antonelli (500+) — Peklo zamrzlo. Nejlepším sportovcem světa je podle novinářů jezdec formule 1 | Antonelli vyhrál anketu Mezinárodní asociace sportovních novinářů AIPS
+- airbus (500+) — Video shows JetBlue plane's crash-landing at Fort Lauderdale-Hollywood International Airport | Several passengers injured after JetBlue flight lands without front landing gear at Fort Lauderdale airport
 
 ## Wikipedia EN – najčítanejšie včera
-- Avengers: Doomsday (314,008 views) — 2026 Marvel Studios film
-- King (2026 film) (270,276 views) — Indian film by Siddharth Anand
-- National Payments Corporation of India (236,507 views) — Indian public sector company
-- Werwulf (208,736 views) — 2026 film by Robert Eggers
-- Diógenes (footballer, born 2001) (156,615 views) — Brazilian footballer (2001–2026)
-- Harry Potter (TV series) (155,740 views) — HBO fantasy television series
-- Irandu Vaanam (146,739 views) — 2026 Indian film
-- Deaths in 2026 (144,943 views) — 
-- 2027 PDC World Darts Championship (137,087 views) — Darts tournament
-- Dune: Part Three (135,431 views) — 2026 film by Denis Villeneuve
-- Clint Eastwood (114,666 views) — American actor and filmmaker (1930–2026)
-- Alexandr Wang (109,188 views) — American entrepreneur (born 1997)
-- The Further Mis-Adventures of Cliff Booth (101,866 views) — 2026 film by David Fincher
-- Fidel Castro (96,051 views) — Leader of Cuba from 1959 to 2008
-- Aakasamlo Oka Tara (90,792 views) — 2026 Indian film by Pavan Sadineni
-- Ansel Adams (88,984 views) — American photographer and environmentalist (1902–1984)
-- Cuba (86,180 views) — Country in the Caribbean
-- Spider-Man: Brand New Day (79,950 views) — 2026 Marvel Studios film
-- 2026 United States attack on Cuba (75,862 views) — Airstrikes on Havana, Cuba
-- Jumanji: Open World (65,723 views) — 2026 film by Jake Kasdan
+- Avengers: Doomsday (274,387 views) — 2026 Marvel Studios film
+- King (2026 film) (220,669 views) — Indian film by Siddharth Anand
+- Werwulf (184,047 views) — 2026 film by Robert Eggers
+- Lists of deaths by year (154,974 views) — 
+- Irandu Vaanam (147,504 views) — 2026 Indian film
+- Harry Potter (TV series) (125,013 views) — HBO fantasy television series
+- Dune: Part Three (115,905 views) — 2026 film by Denis Villeneuve
+- Mary Bell (98,033 views) — English killer (1957–2026)
+- New Year's Eve (92,074 views) — Last day of the Gregorian year
+- National Payments Corporation of India (89,898 views) — Indian public sector company
+- Peter Walker (actor) (88,159 views) — American film, stage and television actor (1927–2026)
+- The Further Mis-Adventures of Cliff Booth (87,836 views) — 2026 film by David Fincher
+- Clint Eastwood (87,156 views) — American actor and filmmaker (1930–2026)
+- Linford Christie (84,460 views) — Jamaican-born British sprinter (born 1960)
+- Ansel Adams (77,493 views) — American photographer and environmentalist (1902–1984)
+- Auld Lang Syne (73,504 views) — Robert Burns poem set to traditional melody
+- Jumanji: Open World (70,691 views) — 2026 film by Jake Kasdan
+- Aakasamlo Oka Tara (70,217 views) — 2026 Indian film by Pavan Sadineni
+- Spider-Man: Brand New Day (69,110 views) — 2026 Marvel Studios film
+- Devon Dampier (61,695 views) — American football player (born 2004)
 
 ## Wikipedia SK – najčítanejšie včera
-- Deep Purple (811 views) — 
-- Black Sabbath (750 views) — britská metalová skupina
-- Iron Maiden (678 views) — Britská kapela
-- Alžbeta Bavorská (Sissi) (629 views) — bavorská princezná, rakúska cisárovná, česká a uhorská kráľovná
-- Ozzy Osbourne (604 views) — anglický heavy metalový spevák a autor piesní (1948 – 2025)
-- Kuba (561 views) — 
-- Adéla (speváčka) (481 views) — slovenská speváčka (2003 – )
-- Majstrovstvá sveta v ľadovom hokeji hráčov do 20 rokov 2027 (446 views) — 51. ročník Majstrovstiev sveta juniorov v ľadovom hokeji
-- János Bán (428 views) — maďarský herec (1955 – )
-- Machmud Muradov (382 views) — uzbecký bojovník v zmiešaných bojových umeniach
-- Ian Gillan (382 views) — 
-- JonBenét Ramseyová (375 views) — 
-- Zdena Studenková (365 views) — slovenská herečka (1954 – )
-- Elvis Presley (321 views) — americký spevák a herec (1935 – 1977)
-- Harry Potter (seriál) (319 views) — televízny fantasy seriál stanice HBO
-- Sľub (seriál) (319 views) — slovenský denný výpravný rodinný televízny seriál
-- Rudolf Hrušínský (317 views) — rozlišovacia stránka
-- Libuše Šafránková (313 views) — česká herečka
-- Branislav Tvarožek (303 views) — príslušník Vysokoškolského strážneho oddielu generálov Goliana a Viesta (1925 – 2026)
-- Bruce Dickinson (299 views) — Britský hudobník
+- Martina Šindlerová (2,958 views) — slovenská speváčka
+- Céline Dionová (2,569 views) — kanadská speváčka
+- The Rolling Stones (2,151 views) — anglická rocková kapela
+- Karel Svoboda (hudobný skladateľ) (1,849 views) — český skladateľ
+- Mick Jagger (1,658 views) — britský hudobník
+- Dara Rolins (1,490 views) — slovenská speváčka (1972 – )
+- Kali (1,452 views) — slovenský raper
+- Gabriel Žifčák (1,425 views) — 
+- Hana Zagorová (1,335 views) — česká speváčka, textárka, herečka a moderátorka
+- Michal David (1,293 views) — český spevák a skladateľ
+- Ondrej Kandráč (1,251 views) — slovenský huslista, spevák, folklorista, moderátor a režisér
+- Helena Vondráčková (1,174 views) — česká speváčka a herečka
+- Lukáš Adamec (1,083 views) — slovenský pop rockový spevák a vodnopólista
+- Kylie Minogue (968 views) — austrálska speváčka a príležitostná herečka
+- Marek Ztracený (899 views) — 
+- Tomáš Holý (884 views) — český herec
+- Adéla (speváčka) (860 views) — slovenská speváčka (2003 – )
+- Majstrovstvá sveta v ľadovom hokeji hráčov do 20 rokov 2027 (828 views) — 51. ročník Majstrovstiev sveta juniorov v ľadovom hokeji
+- Dominika Fischer (741 views) — slovenská herečka
+- Iron Maiden (700 views) — Britská kapela
 
 ## Hacker News
-- Codex Desktop sends raw Git diffs to analytics with analytics disabled
-- The Last Shelf – A Project to Decentralize Anna's Archive
-- Dow dumped record amount of likely cancer-causing toxin into Mississippi River
-- River-1-Base: 2.66T-parameter open-weight model
-- A toy phone sold on Amazon had a hidden program in it to check in and send texts
-- Tell HN: Opus 5.5 is aggressively checking licenses
-- Another jaguar spotted in Arizona, raising hope for species in US
-- Squid reveal a different evolutionary route to complex nervous systems
-- Bliss lies on the other side of boredom
-- Optimus Gen 3 plays soccer [video]
-- Show HN: Plan all 12 months on one screen like a wall calendar, no scrolling
-- Espix: A small Unix-like operating system for the ESP32
-- "Read Kierkegaard. and Flush."
-- Open Problems in History
-- Show HN: Uncraq – Put Humpty Dumpty back together with AI in the browser
+- Stewart Brand has died
+- Blood language: More sweat and tears than proper benchmarking
+- Maple Mono 8: open-source rounded monospace font with variable weight
+- Ask HN: What tools are you using to avoid AI lock in?
+- StarCraft Ghost Full Game Restored (Mostly)
+- 3D printing: How we print our own server parts
+- 2026 in LLMs: The year of tools in a loop
+- How many hours does it take to make a friend?
+- TRELLIS.3
+- My 250-kilowatt home radar system
+- Show HN: OoOpsie – Out-of-order pipeline simulator and interactive explorer
+- Vim flaw allows Linux, macOS command execution when opening files
+- What if the bottleneck is software demand, not supply?
+- The 1931 Joy of Cooking’s ePub is ready for your phone or e-reader
+- Turn your Mermaid architecture into claymotion
